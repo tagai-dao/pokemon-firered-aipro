@@ -1,0 +1,200 @@
+import { GameState, roomRoute } from './rooms.mjs';
+import { home, script, style } from './site.mjs';
+import { builds } from './build-manifest.mjs';
+export { GameState };
+
+const enc = new TextEncoder();
+const sessionName = '__Host-pokemon';
+const flowName = '__Host-pokemon-flow';
+const confidential = { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' };
+const cookie = (name, value, age) => `${name}=${value}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=${age}`;
+const getCookie = (req, name) => (req.headers.get('Cookie') || '').split('; ').find(v => v.startsWith(name + '='))?.slice(name.length + 1);
+const json = (data, status = 200, headers = {}) => Response.json(data, { status, headers: { ...confidential, ...headers } });
+const go = (target, headers = {}) => new Response(null, { status: 303, headers: { ...confidential, Location: target, ...headers } });
+const state = (env, id) => env.GAME_STATE.get(env.GAME_STATE.idFromName(id));
+const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+const signKey = (env) => crypto.subtle.importKey('raw', enc.encode(env.SESSION_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+const base64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+const unbase64 = value => Uint8Array.from(atob(value.replaceAll('-', '+').replaceAll('_', '/')), c => c.charCodeAt(0));
+
+async function readSession(req, env) {
+    const value = getCookie(req, sessionName);
+    if (!value || value.length > 1800) return null;
+    try {
+        const [payload, sig, extra] = value.split('.');
+        if (extra || !await crypto.subtle.verify('HMAC', await signKey(env), unbase64(sig), enc.encode(payload))) return null;
+        const s = JSON.parse(new TextDecoder().decode(unbase64(payload)));
+        return s.exp > Date.now() && /^[0-9a-f]{64}$/.test(s.player) ? s : null;
+    } catch { return null; }
+}
+
+export async function body(req, limit = 65536) {
+    if (!req.headers.get('Content-Type')?.startsWith('application/json')) throw new Error('invalid_body');
+    const reader = req.body?.getReader();
+    if (!reader) throw new Error('invalid_body');
+    const decoder = new TextDecoder();
+    let size = 0;
+    let text = '';
+    while (true) {
+        const {done, value} = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > limit) { await reader.cancel(); throw new Error('body_too_large'); }
+        text += decoder.decode(value, { stream: true });
+    }
+    return JSON.parse(text + decoder.decode());
+}
+
+const assets = {
+    'index.html': 'text/html; charset=utf-8', 'index.js': 'text/javascript', 'index.wasm': 'application/wasm',
+    'index.pck': 'application/octet-stream', 'index.png': 'image/png', 'index.icon.png': 'image/png',
+    'index.apple-touch-icon.png': 'image/png', 'index.audio.worklet.js': 'text/javascript',
+    'index.audio.position.worklet.js': 'text/javascript',
+};
+
+async function gameAsset(req, env, pathname, player) {
+    const [, , version, file = 'index.html', extra] = pathname.split('/');
+    if (extra || version !== env.ASSET_PREFIX || !Object.hasOwn(assets, file || 'index.html')) return json({}, 404);
+    const name = file || 'index.html';
+    if (!['GET', 'HEAD'].includes(req.method)) return json({}, 405);
+    const fileInfo = builds[version]?.[name];
+    if (!fileInfo) return json({error: 'build_unavailable'}, 503);
+    const {size, parts} = fileInfo;
+    const headers = {'Content-Type': assets[name], 'Content-Length': String(size),
+        'Cache-Control': 'private, max-age=86400', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff'};
+    const getPart = part => env.GAME_ASSETS.fetch(new Request(new URL('/' + part, req.url)));
+    if (name === 'index.html') {
+        headers['Content-Security-Policy'] = "frame-ancestors 'none'; base-uri 'none'";
+        headers['Cache-Control'] = 'no-store';
+        delete headers['Content-Length'];
+        if (req.method === 'HEAD') return new Response(null, {headers});
+        const data = await getPart(parts[0]);
+        if (!data.ok) return json({error:'build_unavailable'}, 503);
+        const html = await data.text();
+        return new Response(html.replace('</head>', '<script>window.aiproPlayer="' + player + '";</script></head>'), {headers});
+    }
+    if (req.method === 'HEAD') return new Response(null, {headers});
+    let index = 0;
+    let reader;
+    const stream = new ReadableStream({
+        async pull(controller) {
+            while (true) {
+                if (!reader) {
+                    if (index === parts.length) { controller.close(); return; }
+                    const part = await getPart(parts[index++]);
+                    if (!part.ok || !part.body) throw Error('Missing build part');
+                    reader = part.body.getReader();
+                }
+                const next = await reader.read();
+                if (!next.done) { controller.enqueue(next.value); return; }
+                reader.releaseLock();
+                reader = null;
+            }
+        },
+        cancel(reason) { return reader?.cancel(reason); },
+    });
+    return new Response(stream, {headers});
+}
+
+export default {
+    async fetch(req, env) {
+        const url = new URL(req.url);
+        const path = url.pathname;
+        const origin = req.headers.get('Origin');
+        const cors = {'Access-Control-Allow-Origin': env.TAGAI_ORIGIN, Vary: 'Origin'};
+        const session = await readSession(req, env);
+        const ready = typeof env.SESSION_SECRET === 'string' && env.SESSION_SECRET.length >= 32;
+        if (path === '/healthz') return json({ready}, ready ? 200 : 503);
+        if (path === '/') return new Response(home(!!session, env.ASSET_PREFIX), {headers: {
+            ...confidential, 'Content-Type': 'text/html; charset=utf-8',
+            'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+        }});
+        if (path === '/site.js' || path === '/site.css') return new Response(path.endsWith('.js') ? script : style, {
+            headers: { ...confidential, 'Content-Type': path.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'text/css; charset=utf-8' },
+        });
+        if (path.startsWith('/game/')) return session ? gameAsset(req, env, path, session.player) : go('/');
+        if (path === '/api/session' && req.method === 'GET') return session ? json({player: session.player}) : json({}, 401);
+        if (path === '/auth/start' && req.method === 'POST' && origin === env.GAME_ORIGIN) {
+            if (!ready) return json({error: 'login_unavailable'}, 503);
+            const flow = crypto.randomUUID();
+            const created = await state(env, 'auth:' + flow).fetch('https://state/start', {method: 'POST'});
+            if (!created.ok) return json({error: 'login_unavailable'}, 503);
+            const login = new URL('/bsc/pokemon', env.TAGAI_ORIGIN);
+            login.searchParams.set('state', flow);
+            return go(login.href, {'Set-Cookie': cookie(flowName, flow, 900)});
+        }
+        if (path === '/auth/authorize') {
+            if (origin !== env.TAGAI_ORIGIN) return json({}, 403);
+            if (req.method === 'OPTIONS') return new Response(null, {status: 204, headers: {
+                ...cors, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'content-type',
+            }});
+            if (!ready || req.method !== 'POST') return json({}, 503, cors);
+            try {
+                const { flow, accessToken, privyAccessToken, twitterId } = await body(req, 18000);
+                if (!uuid.test(flow) || typeof twitterId !== 'string' || twitterId.length > 254 ||
+                    typeof accessToken !== 'string' || typeof privyAccessToken !== 'string') return json({}, 400, cors);
+                const flowState = state(env, 'auth:' + flow);
+                if (!(await flowState.fetch('https://state/pending')).ok) return json({error: 'expired'}, 410, cors);
+                const verified = await fetch(env.TAGAI_API + '/auth/pokemonIdentity', {
+                    method: 'POST', headers: {'Content-Type': 'application/json', accesstoken: accessToken},
+                    body: JSON.stringify({twitterId, privyAccessToken}), signal: AbortSignal.timeout(15000),
+                });
+                const result = await verified.json();
+                const did = result.data?.did;
+                if (!verified.ok || result.success !== true || typeof did !== 'string' || !did.startsWith('did:privy:')) {
+                    return json({error: result.error === 'wallet_pending' ? 'wallet_pending' : 'identity_unavailable'}, 401, cors);
+                }
+                const digest = await crypto.subtle.digest('SHA-256', enc.encode(did));
+                const player = [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, '0')).join('');
+                const code = crypto.randomUUID();
+                const stored = await flowState.fetch('https://state/issue', {method: 'POST', body: JSON.stringify({player, code})});
+                return stored.ok ? json({code}, 200, cors) : json({error: 'expired'}, 410, cors);
+            } catch {
+                return json({error: 'identity_unavailable'}, 502, cors);
+            }
+        }
+        if (path === '/auth/finish' && req.method === 'POST' && origin === env.GAME_ORIGIN) {
+            const flow = getCookie(req, flowName);
+            if (!ready || !uuid.test(flow)) return json({error: 'expired'}, 410);
+            const payload = await body(req, 1024).catch(() => null);
+            if (!uuid.test(payload?.code)) return json({error: 'expired'}, 410);
+            const consumed = await state(env, 'auth:' + flow).fetch('https://state/consume', {
+                method: 'POST', body: payload.code,
+            });
+            if (!consumed.ok) return json({error: 'expired'}, 410);
+            const { player } = await consumed.json();
+            const age = 86400;
+            const serialized = base64(enc.encode(JSON.stringify({player, exp: Date.now() + age * 1000})));
+            const sig = base64(await crypto.subtle.sign('HMAC', await signKey(env), enc.encode(serialized)));
+            const response = json({ok: true});
+            response.headers.append('Set-Cookie', cookie(sessionName, serialized + '.' + sig, age));
+            response.headers.append('Set-Cookie', cookie(flowName, '', 0));
+            return response;
+        }
+        if (path === '/auth/logout' && req.method === 'POST' && origin === env.GAME_ORIGIN) {
+            return go('/', {'Set-Cookie': cookie(sessionName, '', 0)});
+        }
+        if (path === '/api/ice' && req.method === 'GET' && session) {
+            return json({iceServers: await iceServers(env)});
+        }
+        if (path.startsWith('/api/room')) {
+            if (!session) return json({error: 'http'}, 401);
+            if (origin && origin !== env.GAME_ORIGIN) return json({error: 'http'}, 403);
+            return roomRoute(req, env, session.player, body);
+        }
+        return json({}, 404);
+    },
+};
+
+async function iceServers(env) {
+    const stun = [{urls: ['stun:stun.l.google.com:19302']}];
+    if (!env.TURN_KEY_ID || !env.TURN_KEY_TOKEN) return stun;
+    try {
+        const res = await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${env.TURN_KEY_ID}/credentials/generate-ice-servers`, {
+            method: 'POST', headers: {Authorization: 'Bearer ' + env.TURN_KEY_TOKEN, 'Content-Type': 'application/json'},
+            body: JSON.stringify({ttl: 3600}), signal: AbortSignal.timeout(5000),
+        });
+        const {iceServers} = await res.json();
+        return res.ok && Array.isArray(iceServers) ? iceServers : stun;
+    } catch { return stun; }
+}

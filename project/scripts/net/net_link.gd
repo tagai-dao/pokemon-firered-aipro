@@ -21,11 +21,12 @@ var _rt: WebRTCDataChannel
 
 
 func start(ice_servers: Array, offerer: bool) -> int:
+	return start_with_servers([] if ice_servers.is_empty() else [{"urls": ice_servers}], offerer)
+
+
+func start_with_servers(ice_servers: Array, offerer: bool) -> int:
 	_pc = WebRTCPeerConnection.new()
-	var cfg: = {"iceServers": []}
-	if not ice_servers.is_empty():
-		cfg = {"iceServers": [{"urls": ice_servers}]}
-	var e: = _pc.initialize(cfg)
+	var e := _pc.initialize({"iceServers": ice_servers})
 	if e != OK:
 		return e
 	_pc.session_description_created.connect(_on_sdp)

@@ -52,6 +52,7 @@ var api: Callable = _http_call
 
 var _server: = "https://pokemon-proto-matchmaker.vercel.app"
 var _stun: Array = ["stun:stun.l.google.com:19302"]
+var _hosted_web := false
 var _link: NetLink
 var _connected: = false
 var _hello_sent: = false
@@ -73,6 +74,9 @@ func _ready() -> void :
 			_server = String(d.get("server", _server))
 			if typeof(d.get("stun")) == TYPE_ARRAY:
 				_stun = d["stun"]
+	if OS.has_feature("web") and str(JavaScriptBridge.eval("location.hostname")) == "pokemon.tagai.fun":
+		_hosted_web = true
+		_server = "https://pokemon.tagai.fun"
 	if not api.is_valid():
 		api = _http_call
 
@@ -89,7 +93,9 @@ func host(kind_: String, pin_: String) -> void :
 	role = "host"
 	kind = kind_
 	pin = pin_
-	_start_link(true)
+	var servers := await _ice_servers()
+	if role == "host" and room_id.is_empty():
+		_start_link(true, servers)
 
 
 func join(kind_: String, id: String, pin_: String) -> void :
@@ -113,7 +119,12 @@ func join(kind_: String, id: String, pin_: String) -> void :
 	if offer == "":
 		_close("http")
 		return
-	_start_link(false)
+	var servers := await _ice_servers()
+	if role != "guest" or room_id != NetCodec.normalize_id(id):
+		return
+	_start_link(false, servers)
+	if _link == null:
+		return
 	_link.apply_sdp("offer", offer)
 	var host_ice: Array = r.body.get("host_ice", [])
 	for c in host_ice:
@@ -259,12 +270,20 @@ func _handle_ctl(m: Dictionary) -> void :
 
 
 
-func _start_link(offerer: bool) -> void :
+func _ice_servers() -> Array:
+	if _hosted_web:
+		var result := await _call(HTTPClient.METHOD_GET, "/api/ice")
+		if int(result.code) == 200 and result.body.get("iceServers") is Array:
+			return result.body.iceServers
+	return [] if _stun.is_empty() else [{"urls": _stun}]
+
+
+func _start_link(offerer: bool, servers: Array) -> void :
 	_link = NetLink.new()
 	_link.local_sdp.connect(_on_local_sdp)
 	_link.local_ice.connect( func(c): _ice_out.append(c))
 	_ice_elapsed = 0.0
-	if _link.start(_stun, offerer) != OK:
+	if _link.start_with_servers(servers, offerer) != OK:
 		_close("ice_timeout")
 
 

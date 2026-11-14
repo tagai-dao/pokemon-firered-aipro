@@ -46,7 +46,16 @@ func _ready() -> void :
 	theme = UiKit.theme()
 	UiKit.setup_input()
 	SaveGame.enabled = false
-	var preview := AiproPreview.requested()
+	var hosted := OS.has_feature("web") and str(JavaScriptBridge.eval("location.hostname")) == "pokemon.tagai.fun"
+	if hosted:
+		# The game host sets this only after authenticating the same-origin session.
+		var account := str(JavaScriptBridge.eval("window.aiproPlayer || ''"))
+		var pattern := RegEx.create_from_string("^[0-9a-f]{64}$")
+		if pattern.search(account) == null:
+			JavaScriptBridge.eval("location.replace('/')")
+			return
+		SaveGame.path = "user://pokemon-" + account + ".json"
+	var preview := "" if hosted else AiproPreview.requested()
 	if not preview.is_empty():
 		AiproPreview.open(get_tree().root, preview)
 		return
