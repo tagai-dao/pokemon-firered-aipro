@@ -119,7 +119,7 @@ export default {
             const flow = crypto.randomUUID();
             const created = await state(env, 'auth:' + flow).fetch('https://state/start', {method: 'POST'});
             if (!created.ok) return json({error: 'login_unavailable'}, 503);
-            const login = new URL('/bsc/pokemon', env.TAGAI_ORIGIN);
+            const login = new URL('/pokemon-login.html', env.TAGAI_ORIGIN);
             login.searchParams.set('state', flow);
             return json({login: login.href}, 200, {'Set-Cookie': cookie(flowName, flow, 900)});
         }
