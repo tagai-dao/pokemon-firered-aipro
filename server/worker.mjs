@@ -1,5 +1,5 @@
 import { GameState, roomRoute } from './rooms.mjs';
-import { home, script, gameLogin } from './site.mjs';
+import { home, script, gameLogin, titleCss } from './site.mjs';
 import { builds } from './build-manifest.mjs';
 export { GameState };
 
@@ -104,6 +104,9 @@ export default {
             ...confidential, 'Content-Type': 'text/html; charset=utf-8',
             'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
         }});
+        if (path === '/title.css') return new Response(titleCss, {
+            headers: {'Content-Type': 'text/css; charset=utf-8', 'Cache-Control': 'public, max-age=300'},
+        });
         if (path === '/site.js' || path === '/game-login.js') return new Response(path === '/site.js' ? script : gameLogin, {
             headers: { ...confidential, 'Content-Type': 'text/javascript; charset=utf-8' },
         });
@@ -113,6 +116,7 @@ export default {
             if (!ready) return json({error: 'login_unavailable'}, 503);
             const {action} = await body(req, 1024).catch(() => ({}));
             if (!['new_game', 'continue'].includes(action)) return json({error: 'invalid_action'}, 400);
+            if (session) return json({authenticated: true});
             const flow = crypto.randomUUID();
             const created = await state(env, 'auth:' + flow).fetch('https://state/start', {method: 'POST', body: action});
             if (!created.ok) return json({error: 'login_unavailable'}, 503);
