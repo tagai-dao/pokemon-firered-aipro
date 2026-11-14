@@ -1,0 +1,4224 @@
+{
+ "id": "route_1",
+ "name": "ROUTE 1",
+ "rect": [
+  -33,
+  -105,
+  66,
+  85.5
+ ],
+ "neighbors": [
+  "pallet_town",
+  "viridian_city"
+ ],
+ "paths": [
+  [
+   -1.5,
+   -30,
+   3.0,
+   12
+  ],
+  [
+   -10,
+   -33,
+   11.5,
+   3
+  ],
+  [
+   -10,
+   -44,
+   3,
+   11
+  ],
+  [
+   -10,
+   -56,
+   3,
+   12
+  ],
+  [
+   -10,
+   -59,
+   18,
+   3
+  ],
+  [
+   5,
+   -68,
+   3,
+   9
+  ],
+  [
+   5,
+   -82,
+   3,
+   14
+  ],
+  [
+   -1.5,
+   -85,
+   9.5,
+   3
+  ],
+  [
+   -1.5,
+   -90,
+   3.0,
+   5
+  ],
+  [
+   -1.5,
+   -105,
+   3.0,
+   15
+  ]
+ ],
+ "courts": [],
+ "water": [],
+ "buildings": [],
+ "tree_lines": [
+  {
+   "from": [
+    -31.5,
+    -103
+   ],
+   "to": [
+    -31.5,
+    -20.5
+   ],
+   "rows": 3,
+   "out": [
+    -1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    31.5,
+    -103
+   ],
+   "to": [
+    31.5,
+    -20.5
+   ],
+   "rows": 3,
+   "out": [
+    1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    -31.5,
+    -103.5
+   ],
+   "to": [
+    -14,
+    -103.5
+   ],
+   "rows": 3,
+   "out": [
+    0,
+    -1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    14,
+    -103.5
+   ],
+   "to": [
+    31.5,
+    -103.5
+   ],
+   "rows": 3,
+   "out": [
+    0,
+    -1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    -30,
+    -20.5
+   ],
+   "to": [
+    -21,
+    -20.5
+   ],
+   "rows": 1,
+   "out": [
+    0,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    21,
+    -20.5
+   ],
+   "to": [
+    30,
+    -20.5
+   ],
+   "rows": 1,
+   "out": [
+    0,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  }
+ ],
+ "trees": [
+  {
+   "pos": [
+    -25.202477549626842,
+    -47.64022673582363
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -21.799355780619386,
+    -48.12677575501589
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -23.21647040442093,
+    -46.189011486541446
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -26.6632395578974,
+    -49.911378440341124
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -25.6465716937916,
+    -45.293306448106236
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -27.870202352641762,
+    -47.08438528796431
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -23.20980740663581,
+    -44.23391656102915
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -13.814453048562518,
+    -51.27841968665414
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -13.494573829647411,
+    -53.08987700511816
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    10.46711362453912,
+    -66.01668420582658
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    11.797353395814543,
+    -62.12316757577099
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    13.787195610370691,
+    -63.56974406965588
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    12.169968393269984,
+    -65.85961977942243
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    23.816465673815376,
+    -33.64072274606205
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    23.80095259394352,
+    -35.5919464131013
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    26.212191624058644,
+    -33.60618645460962
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    26.207379688909214,
+    -35.945300625807015
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    26.19070684548841,
+    -31.429455396588576
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    7.89843811455517,
+    -99.19762403825843
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    10.462965385967172,
+    -97.79520964568316
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    9.041705281917658,
+    -95.32295091799308
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    10.18145335684567,
+    -100.47029116981587
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    7.580545403946466,
+    -96.28574765743893
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -27.54664608949675,
+    -102.83572005588563
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -25.823522720138964,
+    -100.92970044764272
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -27.651159445466455,
+    -100.12884678660417
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -29.597845461227934,
+    -101.1616750893559
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    26.940799218147934,
+    -96.78189630267478
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    28.99730488734758,
+    -93.12667813559544
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    29.92525612972083,
+    -97.09169171412731
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    28.557253821723116,
+    -98.53254091614464
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    24.948459844502132,
+    -95.36036722311205
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -31.55679561803481,
+    -70.18054100129868
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -28.984323307203802,
+    -70.19220485183001
+   ],
+   "model": "hgss/common/tree",
+   "y": 4.5
+  },
+  {
+   "pos": [
+    -29.662885237731626,
+    -68.79834725740699
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -27.39444188996159,
+    -68.82251580776722
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    21.158838518531002,
+    -88.16350458716944
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    18.580450611696172,
+    -85.8082239034097
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    22.016001514529755,
+    -86.3047806436513
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    21.470877405995086,
+    -84.15774698079247
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -12.873896178345909,
+    -63.861673473188205
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -13.427699329055857,
+    -60.601278834469056
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -14.729268124253233,
+    -62.53010699957881
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -15.348920699565964,
+    -65.0269179108371
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    27.422332529079988,
+    -61.765787321493875
+   ],
+   "model": "hgss/common/tree",
+   "y": 3.2
+  },
+  {
+   "pos": [
+    24.155016687259447,
+    -61.22593952225272
+   ],
+   "model": "hgss/common/tree",
+   "y": 3.2
+  },
+  {
+   "pos": [
+    26.0809980695726,
+    -60.259106794163266
+   ],
+   "model": "hgss/common/tree",
+   "y": 3.2
+  },
+  {
+   "pos": [
+    24.06304260259863,
+    -64.3553328627255
+   ],
+   "model": "hgss/common/tree",
+   "y": 3.2
+  },
+  {
+   "pos": [
+    -7.211212858062904,
+    -102.7246450626302
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -5.310411415318678,
+    -101.15237324294417
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -7.190236724879408,
+    -99.06834133416349
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -4.8343501410714875,
+    -99.00287055183327
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -25.94914532320908,
+    -38.819626990749526
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -23.708461831671798,
+    -36.82923285205181
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -23.495651583281337,
+    -38.88650792143238
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -25.794279036711774,
+    -35.70770896232676
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    13.80145369795311,
+    -87.37248206664417
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    16.437046098448494,
+    -88.84444588942523
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    14.688283029748153,
+    -89.76974564610434
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    16.332804753496788,
+    -86.87083149712336
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    12.48833091673407,
+    -88.60138340161613
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -14.623806314377005,
+    -86.91204679670993
+   ],
+   "model": "hgss/common/tree",
+   "y": 6.0
+  },
+  {
+   "pos": [
+    -13.351899354858901,
+    -85.81730785423655
+   ],
+   "model": "hgss/common/tree",
+   "y": 4.5
+  },
+  {
+   "pos": [
+    -13.390623572261218,
+    -88.01663702305923
+   ],
+   "model": "hgss/common/tree",
+   "y": 4.5
+  },
+  {
+   "pos": [
+    16.44691697358411,
+    -97.18836949054231
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    15.01310088737533,
+    -100.75975321606687
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    16.95972553114893,
+    -100.51821546533755
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    14.688665684444608,
+    -97.94765851724664
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    17.616007894099017,
+    -49.43458596605424
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    22.426500657008912,
+    -48.48148407156803
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    18.417930488767144,
+    -47.27338351807349
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    20.11497367211892,
+    -48.30197220528523
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    7.605635372729879,
+    -25.02181437956637
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    7.498496566665244,
+    -22.250477879611847
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    10.089358110808462,
+    -23.837868957472953
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    6.366698466709316,
+    -23.316435622304645
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -10.754382942264478,
+    -20.381837998621773
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -6.560293933010307,
+    -73.81190167328427
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -6.681330939033453,
+    -76.36920044307868
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -8.321214640390263,
+    -75.05698040168406
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -5.312174182082458,
+    -75.50111875637228
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -7.685389273210484,
+    -86.19323197194515
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -5.786043046221119,
+    -87.01615146973676
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -6.737702968503693,
+    -84.58557637524005
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -7.881211315893109,
+    -88.1870135653964
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    28.082712283423014,
+    -52.88555167195938
+   ],
+   "model": "hgss/common/tree",
+   "y": 3.2
+  },
+  {
+   "pos": [
+    24.967992312154003,
+    -52.852538754212155
+   ],
+   "model": "hgss/common/tree",
+   "y": 3.2
+  },
+  {
+   "pos": [
+    27.43253887078122,
+    -54.28068148065881
+   ],
+   "model": "hgss/common/tree",
+   "y": 3.2
+  },
+  {
+   "pos": [
+    25.95542965273006,
+    -51.817918156409206
+   ],
+   "model": "hgss/common/tree",
+   "y": 3.2
+  },
+  {
+   "pos": [
+    11.029580458110237,
+    -48.724179571138706
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    10.812021065550079,
+    -45.92470358730011
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    12.388890778471422,
+    -45.54529101400364
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    13.832972049718794,
+    -47.89898178117389
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -9.427198502750239,
+    -94.2857019978216
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -8.113850552573506,
+    -94.98980019839642
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -6.293114606758662,
+    -96.2484209416153
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -6.820614499590452,
+    -93.52632570928077
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  }
+ ],
+ "props": [
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -29.8,
+    -45.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -28.900000000000002,
+    -45.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -25.8,
+    -45.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -24.900000000000002,
+    -45.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -21.8,
+    -45.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -20.900000000000002,
+    -45.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -17.8,
+    -45.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -16.900000000000002,
+    -45.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -13.8,
+    -45.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -12.9,
+    -45.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -4.8,
+    -45.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -3.9,
+    -45.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -0.7999999999999998,
+    -45.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    0.1000000000000002,
+    -45.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    3.2,
+    -45.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    4.1000000000000005,
+    -45.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    7.2,
+    -45.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    8.1,
+    -45.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    11.2,
+    -45.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    12.1,
+    -45.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    15.2,
+    -45.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    16.099999999999998,
+    -45.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    19.2,
+    -45.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    20.099999999999998,
+    -45.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    23.2,
+    -45.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    24.099999999999998,
+    -45.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    27.2,
+    -45.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    28.099999999999998,
+    -45.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -29.8,
+    -69.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -28.900000000000002,
+    -69.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -25.8,
+    -69.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -24.900000000000002,
+    -69.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -21.8,
+    -69.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -20.900000000000002,
+    -69.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -17.8,
+    -69.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -16.900000000000002,
+    -69.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -13.8,
+    -69.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -12.9,
+    -69.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -9.8,
+    -69.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -8.9,
+    -69.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -5.800000000000001,
+    -69.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -4.9,
+    -69.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -1.8000000000000007,
+    -69.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -0.9000000000000007,
+    -69.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    2.1999999999999993,
+    -69.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    3.099999999999999,
+    -69.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    11.2,
+    -69.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    12.1,
+    -69.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    15.2,
+    -69.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    16.099999999999998,
+    -69.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    19.2,
+    -69.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    20.099999999999998,
+    -69.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    23.2,
+    -69.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    24.099999999999998,
+    -69.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    27.2,
+    -69.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    28.099999999999998,
+    -69.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -9.8,
+    -91.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -8.9,
+    -91.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -5.800000000000001,
+    -91.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -4.9,
+    -91.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    5.2,
+    -91.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    6.1000000000000005,
+    -91.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.2,
+    -91.1
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    10.1,
+    -91.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -55.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -54.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -53.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -52.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -51.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -50.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -49.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -48.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -47.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -46.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -45.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -43.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -42.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -41.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -40.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -39.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -38.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -37.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -36.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -35.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -34.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.0,
+    -67.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.0,
+    -66.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.0,
+    -65.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.0,
+    -64.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.0,
+    -63.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.0,
+    -62.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.0,
+    -61.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.0,
+    -60.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -3.0,
+    -89.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -3.0,
+    -88.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -3.0,
+    -87.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -3.0,
+    -86.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.2,
+    -41.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.2,
+    -40.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.2,
+    -39.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.2,
+    -38.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.2,
+    -37.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.2,
+    -36.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.2,
+    -35.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.2,
+    -34.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    4.0,
+    -86.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    5.04,
+    -86.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    6.08,
+    -86.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    7.119999999999999,
+    -86.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    8.16,
+    -86.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.2,
+    -86.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -33.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -32.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -31.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.0,
+    -103.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -10.0,
+    -103.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -9.0,
+    -103.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -8.0,
+    -103.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -7.0,
+    -103.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -6.0,
+    -103.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -5.0,
+    -103.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -4.0,
+    -103.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -3.0,
+    -103.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    3.0,
+    -103.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    4.0,
+    -103.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    5.0,
+    -103.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    6.0,
+    -103.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    7.0,
+    -103.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    8.0,
+    -103.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.0,
+    -103.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    10.0,
+    -103.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    11.0,
+    -103.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    16.5,
+    -66.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 3.2
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    16.5,
+    -65.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 3.2
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    16.5,
+    -64.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 3.2
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    16.5,
+    -63.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 3.2
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    16.5,
+    -62.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 3.2
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    16.5,
+    -61.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 3.2
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    16.5,
+    -60.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 3.2
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    16.5,
+    -59.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 3.2
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.5,
+    -33.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.5,
+    -32.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.5,
+    -31.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.5,
+    -30.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.5,
+    -29.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.5,
+    -28.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.5,
+    -27.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.5,
+    -26.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -6.0,
+    -33.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -5.0,
+    -33.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -4.0,
+    -33.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -3.0,
+    -33.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -2.0,
+    -33.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -1.0,
+    -33.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    0.0,
+    -33.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    1.0,
+    -33.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    2.0,
+    -33.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    3.0,
+    -33.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    4.0,
+    -33.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    5.0,
+    -33.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    6.0,
+    -33.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    7.0,
+    -33.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    8.0,
+    -33.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.0,
+    -33.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    10.0,
+    -33.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    11.0,
+    -33.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -92.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -91.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -90.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -89.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -88.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -87.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.4,
+    -86.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.5,
+    -90.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.5,
+    -89.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.5,
+    -88.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.5,
+    -87.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.5,
+    -86.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.5,
+    -85.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.5,
+    -84.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.6,
+    -90
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.6,
+    -87
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.6,
+    -84
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.6,
+    -81
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -29,
+    -70.6
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 4.5
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -26.5,
+    -70.6
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 4.5
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -21.2,
+    -76.6
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 6.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -19.6,
+    -76.6
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 6.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -29.4,
+    -89.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 6.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -29.4,
+    -85.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 6.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -29.4,
+    -81.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 6.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -22.0,
+    -84.0
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -15.6,
+    -84.0
+   ],
+   "scale": 2.464579199184864,
+   "rot": 328,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -15.69,
+    -82.95
+   ],
+   "scale": 2.332965172483982,
+   "rot": 230,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    -15.95,
+    -81.92
+   ],
+   "scale": 2.582756441494152,
+   "rot": 147,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    -16.37,
+    -80.95
+   ],
+   "scale": 3.0733847585324776,
+   "rot": 315,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    -16.95,
+    -80.07
+   ],
+   "scale": 2.5271405391206576,
+   "rot": 296,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    -20.43,
+    -77.8
+   ],
+   "scale": 2.9032093171682414,
+   "rot": 231,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    -21.47,
+    -77.62
+   ],
+   "scale": 2.82794416766067,
+   "rot": 31,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -22.53,
+    -77.62
+   ],
+   "scale": 2.9265992323603625,
+   "rot": 68,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    -23.57,
+    -77.8
+   ],
+   "scale": 2.32772354593537,
+   "rot": 150,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    -24.57,
+    -78.14
+   ],
+   "scale": 2.437765929770393,
+   "rot": 309,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -25.5,
+    -78.64
+   ],
+   "scale": 2.908989874600403,
+   "rot": 38,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -26.33,
+    -79.29
+   ],
+   "scale": 2.4611344960231167,
+   "rot": 64,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -27.05,
+    -80.07
+   ],
+   "scale": 2.404969553464546,
+   "rot": 116,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -27.63,
+    -80.95
+   ],
+   "scale": 2.5107549597611034,
+   "rot": 128,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -28.05,
+    -81.92
+   ],
+   "scale": 2.682851800327947,
+   "rot": 343,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    -28.31,
+    -82.95
+   ],
+   "scale": 2.769590067549306,
+   "rot": 343,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    -28.4,
+    -84.0
+   ],
+   "scale": 2.7672473931308454,
+   "rot": 65,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    -28.31,
+    -85.05
+   ],
+   "scale": 2.5058123660384966,
+   "rot": 236,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -28.05,
+    -86.08
+   ],
+   "scale": 2.787878663705336,
+   "rot": 232,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -27.63,
+    -87.05
+   ],
+   "scale": 2.4416907604065754,
+   "rot": 44,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    -27.05,
+    -87.93
+   ],
+   "scale": 2.877003307928258,
+   "rot": 164,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    -26.33,
+    -88.71
+   ],
+   "scale": 2.688939769604966,
+   "rot": 250,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -25.5,
+    -89.36
+   ],
+   "scale": 2.9214790103169053,
+   "rot": 356,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -24.57,
+    -89.86
+   ],
+   "scale": 2.4025821390416686,
+   "rot": 265,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -23.57,
+    -90.2
+   ],
+   "scale": 2.327313365261641,
+   "rot": 30,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -22.53,
+    -90.38
+   ],
+   "scale": 2.4654282306156565,
+   "rot": 35,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -21.47,
+    -90.38
+   ],
+   "scale": 3.063380128432276,
+   "rot": 251,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -20.43,
+    -90.2
+   ],
+   "scale": 2.7424682911329246,
+   "rot": 143,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    -19.43,
+    -89.86
+   ],
+   "scale": 2.9620019537410602,
+   "rot": 306,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    -18.5,
+    -89.36
+   ],
+   "scale": 2.5521490067790498,
+   "rot": 30,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    -17.67,
+    -88.71
+   ],
+   "scale": 3.0887794498868475,
+   "rot": 66,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -16.95,
+    -87.93
+   ],
+   "scale": 2.4626334050934573,
+   "rot": 104,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    -16.37,
+    -87.05
+   ],
+   "scale": 2.6302751666513546,
+   "rot": 249,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -15.95,
+    -86.08
+   ],
+   "scale": 2.462536315731298,
+   "rot": 293,
+   "arena_wall": 0.55,
+   "y": 6.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    -15.69,
+    -85.05
+   ],
+   "scale": 2.9065825523487367,
+   "rot": 22,
+   "arena_wall": 0.55,
+   "y": 6.0
+  }
+ ],
+ "fences": [],
+ "flower_beds": [
+  {
+   "center": [
+    -5,
+    -27
+   ],
+   "radius": 1.4,
+   "tile": true
+  },
+  {
+   "center": [
+    5,
+    -40
+   ],
+   "radius": 1.6,
+   "tile": true
+  },
+  {
+   "center": [
+    -12,
+    -63
+   ],
+   "radius": 1.5,
+   "tile": true
+  },
+  {
+   "center": [
+    11,
+    -88
+   ],
+   "radius": 1.4,
+   "tile": true
+  },
+  {
+   "center": [
+    -24,
+    -36
+   ],
+   "radius": 1.4,
+   "tile": true
+  },
+  {
+   "center": [
+    -19,
+    -34.5
+   ],
+   "radius": 1.2,
+   "tile": true
+  },
+  {
+   "center": [
+    -12,
+    -36
+   ],
+   "radius": 1.1,
+   "tile": true
+  },
+  {
+   "center": [
+    9.5,
+    -70
+   ],
+   "radius": 1.4,
+   "tile": true
+  },
+  {
+   "center": [
+    22,
+    -63
+   ],
+   "radius": 2.0,
+   "tile": true
+  },
+  {
+   "center": [
+    16.5,
+    -100
+   ],
+   "radius": 1.2,
+   "tile": true
+  },
+  {
+   "center": [
+    -6,
+    -99.5
+   ],
+   "radius": 1.3,
+   "tile": true
+  },
+  {
+   "center": [
+    -13,
+    -72.5
+   ],
+   "radius": 1.1,
+   "tile": true
+  },
+  {
+   "center": [
+    -13,
+    -88.5
+   ],
+   "radius": 1.1,
+   "tile": true
+  },
+  {
+   "center": [
+    -3,
+    -23
+   ],
+   "radius": 1.2,
+   "tile": true
+  },
+  {
+   "center": [
+    3,
+    -26
+   ],
+   "radius": 1.0,
+   "tile": true
+  },
+  {
+   "center": [
+    19,
+    -61
+   ],
+   "radius": 1.2,
+   "tile": true
+  },
+  {
+   "center": [
+    24,
+    -59
+   ],
+   "radius": 1.0,
+   "tile": true
+  },
+  {
+   "center": [
+    27,
+    -64
+   ],
+   "radius": 1.2,
+   "tile": true
+  },
+  {
+   "center": [
+    6,
+    -96
+   ],
+   "radius": 1.2,
+   "tile": true
+  },
+  {
+   "center": [
+    -4,
+    -102
+   ],
+   "radius": 1.0,
+   "tile": true
+  },
+  {
+   "center": [
+    10,
+    -28
+   ],
+   "radius": 1.1,
+   "tile": true
+  },
+  {
+   "center": [
+    -4,
+    -80
+   ],
+   "radius": 1.2,
+   "tile": true
+  },
+  {
+   "center": [
+    -8,
+    -82
+   ],
+   "radius": 1.1,
+   "tile": true
+  },
+  {
+   "center": [
+    -8,
+    -90
+   ],
+   "radius": 1.0,
+   "tile": true
+  }
+ ],
+ "ledges": [],
+ "ledge_lines": [
+  {
+   "from": [
+    -33,
+    -44
+   ],
+   "to": [
+    -10.5,
+    -44
+   ],
+   "dir": "s"
+  },
+  {
+   "from": [
+    -6.5,
+    -44
+   ],
+   "to": [
+    33,
+    -44
+   ],
+   "dir": "s"
+  },
+  {
+   "from": [
+    -33,
+    -68
+   ],
+   "to": [
+    4,
+    -68
+   ],
+   "dir": "s"
+  },
+  {
+   "from": [
+    9,
+    -68
+   ],
+   "to": [
+    33,
+    -68
+   ],
+   "dir": "s"
+  },
+  {
+   "from": [
+    -11,
+    -90
+   ],
+   "to": [
+    -3,
+    -90
+   ],
+   "dir": "s"
+  },
+  {
+   "from": [
+    3,
+    -90
+   ],
+   "to": [
+    14,
+    -90
+   ],
+   "dir": "s"
+  }
+ ],
+ "walls": [
+  [
+   -31,
+   -105,
+   1,
+   87
+  ],
+  [
+   30,
+   -105,
+   1,
+   87
+  ],
+  [
+   -31,
+   -103,
+   28,
+   1
+  ],
+  [
+   3,
+   -103,
+   28,
+   1
+  ],
+  [
+   -33,
+   -19,
+   13,
+   1
+  ],
+  [
+   20,
+   -19,
+   13,
+   1
+  ]
+ ],
+ "tall_grass": [
+  {
+   "pos": [
+    -19,
+    -27
+   ],
+   "size": [
+    12,
+    7
+   ],
+   "table": "route_1",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    17,
+    -33
+   ],
+   "size": [
+    12,
+    9
+   ],
+   "table": "route_1",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -20,
+    -56
+   ],
+   "size": [
+    14,
+    9
+   ],
+   "table": "route_1",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    17,
+    -77
+   ],
+   "size": [
+    12,
+    10
+   ],
+   "table": "route_1",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -17,
+    -96
+   ],
+   "size": [
+    12,
+    8
+   ],
+   "table": "route_1",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    19,
+    -96
+   ],
+   "size": [
+    10,
+    8
+   ],
+   "table": "route_1",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -8.5,
+    -44
+   ],
+   "size": [
+    4.4,
+    3.0
+   ],
+   "table": "route_1",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    0,
+    -50
+   ],
+   "size": [
+    8,
+    6
+   ],
+   "table": "route_1",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    14,
+    -47
+   ],
+   "size": [
+    8,
+    5
+   ],
+   "table": "route_1",
+   "y": 0.0
+  }
+ ],
+ "plateaus": [
+  {
+   "id": "west_hill",
+   "rect": [
+    -30,
+    -92,
+    18,
+    22
+   ],
+   "h": 4.5,
+   "ramps": [
+    {
+     "side": "s",
+     "from": "e",
+     "width": 4.0,
+     "inset": true
+    }
+   ],
+   "ledges": [],
+   "open": []
+  },
+  {
+   "id": "west_hill_top",
+   "rect": [
+    -30,
+    -92,
+    16,
+    16
+   ],
+   "h": 6.0,
+   "ramps": [
+    {
+     "side": "s",
+     "from": "e",
+     "width": 3.5,
+     "inset": true
+    }
+   ],
+   "ledges": [],
+   "open": []
+  },
+  {
+   "id": "east_terrace",
+   "rect": [
+    16,
+    -66,
+    14,
+    16
+   ],
+   "h": 3.2,
+   "ramps": [
+    {
+     "side": "s",
+     "from": "w",
+     "width": 4.0,
+     "inset": true
+    }
+   ],
+   "ledges": [],
+   "open": []
+  }
+ ],
+ "spawn_zones": [
+  {
+   "name": "R1SpawnSouth",
+   "pos": [
+    6,
+    -36
+   ],
+   "size": [
+    9,
+    9
+   ],
+   "max": 4,
+   "table": "route_1",
+   "y": 0.0
+  },
+  {
+   "name": "R1SpawnSouthWest",
+   "pos": [
+    -24,
+    -33
+   ],
+   "size": [
+    9,
+    9
+   ],
+   "max": 4,
+   "table": "route_1",
+   "y": 0.0
+  },
+  {
+   "name": "R1SpawnSouthEast",
+   "pos": [
+    24,
+    -30
+   ],
+   "size": [
+    9,
+    9
+   ],
+   "max": 4,
+   "table": "route_1",
+   "y": 0.0
+  },
+  {
+   "name": "R1SpawnWest",
+   "pos": [
+    -20,
+    -66
+   ],
+   "size": [
+    10.5,
+    10.5
+   ],
+   "max": 5,
+   "table": "route_1",
+   "y": 0.0
+  },
+  {
+   "name": "R1SpawnEast",
+   "pos": [
+    20,
+    -60
+   ],
+   "size": [
+    9,
+    9
+   ],
+   "max": 5,
+   "table": "route_1",
+   "y": 3.2
+  },
+  {
+   "name": "R1SpawnBand2East",
+   "pos": [
+    26,
+    -76
+   ],
+   "size": [
+    9,
+    9
+   ],
+   "max": 4,
+   "table": "route_1",
+   "y": 0.0
+  },
+  {
+   "name": "R1SpawnBand3West",
+   "pos": [
+    -27,
+    -98
+   ],
+   "size": [
+    8,
+    8
+   ],
+   "max": 3,
+   "table": "route_1",
+   "y": 0.0
+  },
+  {
+   "name": "R1SpawnNorth",
+   "pos": [
+    12,
+    -95
+   ],
+   "size": [
+    9,
+    9
+   ],
+   "max": 4,
+   "table": "route_1",
+   "y": 0.0
+  },
+  {
+   "name": "R1GroveWest",
+   "pos": [
+    -23.5,
+    -48
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "max": 2,
+   "table": "route_1_grove",
+   "y": 0.0
+  },
+  {
+   "name": "R1GroveEast",
+   "pos": [
+    12.5,
+    -64
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "max": 2,
+   "table": "route_1_grove",
+   "y": 0.0
+  },
+  {
+   "name": "R1SouthGate",
+   "pos": [
+    -6,
+    -24
+   ],
+   "size": [
+    7,
+    7
+   ],
+   "max": 3,
+   "table": "route_1",
+   "y": 0.0
+  }
+ ],
+ "npcs": [
+  {
+   "name": "Youngster Tom",
+   "node": "NPC_Kid",
+   "pos": [
+    -4,
+    -60
+   ],
+   "sprite": "npc_kid.png",
+   "wander": 1.5,
+   "lines": [
+    "I saw a Rattata in the grass! It charged straight at me!",
+    "See those ledges along the road?",
+    "It's a bit scary, but you can jump\nfrom them.",
+    "You can get back to PALLET TOWN\nquicker that way.",
+    "Tip: if a battle goes badly, press Esc to run away."
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "Camper Ray",
+   "node": "NPC_Camper",
+   "pos": [
+    4.0,
+    -72.0
+   ],
+   "sprite": "npc_camper.png",
+   "facing": 1,
+   "lines": [
+    "Something big rustled up the hill west of here.",
+    "It had a long tail and a nasty set of teeth. I'm not going back for my sandwich!"
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "Mart Clerk",
+   "node": "NPC_MartClerk",
+   "pos": [
+    6.0,
+    -27.0
+   ],
+   "sprite": "npc_clerk.png",
+   "facing": 0,
+   "action": 4,
+   "gift": "potion",
+   "gift_label": "a Potion",
+   "lines": [
+    "Hi! I work at a POKéMON MART.",
+    "It's part of a convenient chain selling\nall sorts of items.",
+    "Please, visit us in VIRIDIAN CITY.",
+    "I know, I'll give you a sample.\nHere you go!"
+   ],
+   "y": 0.0
+  }
+ ],
+ "signs": [
+  {
+   "name": "Route1Sign",
+   "pos": [
+    3,
+    -21
+   ],
+   "title": "Sign",
+   "model": "hgss/route_1/sign_route",
+   "model_scale": 0.8,
+   "lines": [
+    "ROUTE 1",
+    "PALLET TOWN - VIRIDIAN CITY"
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "ViridianSign",
+   "pos": [
+    3,
+    -99
+   ],
+   "title": "Sign",
+   "model": "hgss/route_1/sign_route",
+   "model_scale": 0.8,
+   "lines": [
+    "VIRIDIAN CITY ahead."
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "RestSign",
+   "pos": [
+    9.5,
+    -71.5
+   ],
+   "title": "Sign",
+   "model": "hgss/route_1/sign_route",
+   "model_scale": 0.8,
+   "lines": [
+    "ROUTE 1 REST STOP",
+    "Rest here before the climb north.",
+    "Pokemon slowly regain PP while you walk.",
+    "Let them rest if a move runs dry."
+   ],
+   "y": 0.0
+  }
+ ],
+ "arrivals": [
+  {
+   "name": "r1_south",
+   "pos": [
+    0,
+    -24
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "r1_hill_foot",
+   "pos": [
+    0,
+    -74
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "r1_band1",
+   "pos": [
+    -20,
+    -48
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "r1_road",
+   "pos": [
+    -8.5,
+    -38
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "r1_hill",
+   "pos": [
+    -20,
+    -75
+   ],
+   "y": 4.5
+  },
+  {
+   "name": "r1_hilltop",
+   "pos": [
+    -26,
+    -88
+   ],
+   "y": 6.0
+  }
+ ],
+ "items": [
+  {
+   "uid": "r1_potion_grass",
+   "item": "potion",
+   "count": 1,
+   "pos": [
+    -24,
+    -29
+   ],
+   "hidden": false,
+   "y": 0.0
+  },
+  {
+   "uid": "r1_poke_balls",
+   "item": "poke_ball",
+   "count": 3,
+   "pos": [
+    27,
+    -36
+   ],
+   "hidden": false,
+   "y": 0.0
+  },
+  {
+   "uid": "r1_antidote",
+   "item": "antidote",
+   "count": 1,
+   "pos": [
+    -16,
+    -52
+   ],
+   "hidden": false,
+   "y": 0.0
+  },
+  {
+   "uid": "r1_oran_berry",
+   "item": "oran_berry",
+   "count": 2,
+   "pos": [
+    19,
+    -64
+   ],
+   "hidden": false,
+   "y": 3.2
+  },
+  {
+   "uid": "r1_rare_candy",
+   "item": "rare_candy",
+   "count": 1,
+   "pos": [
+    -20,
+    -80
+   ],
+   "hidden": false,
+   "y": 6.0
+  },
+  {
+   "uid": "r1_super_potion",
+   "item": "super_potion",
+   "count": 1,
+   "pos": [
+    9,
+    -98
+   ],
+   "hidden": false,
+   "y": 0.0
+  },
+  {
+   "uid": "r1_hidden_pecha",
+   "item": "pecha_berry",
+   "count": 1,
+   "pos": [
+    5.5,
+    -21.5
+   ],
+   "hidden": true,
+   "y": 0.0
+  },
+  {
+   "uid": "r1_hidden_potion",
+   "item": "potion",
+   "count": 1,
+   "pos": [
+    -14,
+    -46
+   ],
+   "hidden": true,
+   "y": 0.0
+  },
+  {
+   "uid": "r1_hidden_repel",
+   "item": "repel",
+   "count": 1,
+   "pos": [
+    -27,
+    -70.5
+   ],
+   "hidden": true,
+   "y": 4.5
+  }
+ ],
+ "triggers": [],
+ "cut_trees": [],
+ "trainers": [],
+ "flag_walls": [],
+ "statics": [
+  {
+   "uid": "r1_raticate",
+   "species": "Raticate",
+   "level": 11,
+   "pos": [
+    -22.0,
+    -84.0
+   ],
+   "hidden": true,
+   "facing": 0,
+   "arena": {
+    "center": [
+     -22,
+     -84
+    ],
+    "size": [
+     13,
+     13
+    ]
+   },
+   "y": 6.0
+  }
+ ],
+ "sun_shafts": [],
+ "doors": [],
+ "markers": [],
+ "scatter": [
+  {
+   "name": "Grass",
+   "models": [
+    "nature/grass",
+    "nature/grass",
+    "nature/grass_large"
+   ],
+   "areas": [
+    [
+     -30,
+     -102,
+     60,
+     10
+    ],
+    [
+     -30,
+     -76,
+     60,
+     58
+    ],
+    [
+     -14,
+     -92,
+     44,
+     16
+    ]
+   ],
+   "density": 4.0,
+   "scale": [
+    0.9099999999999999,
+    1.6099999999999999
+   ]
+  }
+ ]
+}

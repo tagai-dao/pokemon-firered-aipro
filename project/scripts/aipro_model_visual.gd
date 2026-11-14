@@ -1,0 +1,240 @@
+extends Node3D
+## Render-only replacement for a Sprite3D. The original node still receives poses and effects.
+
+const MODELS := {
+	"field_kid": ["field_kid", 1.74],
+	"field_camper": ["field_camper", 1.74],
+	"field_clerk": ["field_clerk", 1.74],
+	"field_aide": ["field_aide", 1.72],
+	"field_oak": ["field_oak", 1.72],
+	"field_elder": ["field_elder", 1.72],
+	"field_blue": ["field_blue", 1.72],
+	"field_resident": ["field_resident", 1.72],
+	"red": ["lets_go_red", 1.73],
+	"green": ["lets_go_elaine", 1.73],
+	"chase": ["lets_go_chase", 1.73],
+	"Bulbasaur": ["bulbasaur", 1.15],
+	"Pidgey": ["pidgey", 1.04],
+}
+const LETS_GO_CAST := {
+	"field_aide": "scientist",
+	"field_bill": "bill",
+	"field_blaine": "blaine",
+	"field_blue": "blue",
+	"field_brock": "brock",
+	"field_clerk": "clerk_male",
+	"field_erika": "erika",
+	"field_giovanni_gym": "giovanni",
+	"field_koga": "koga",
+	"field_misty": "misty",
+	"field_nurse": "nurse_joy",
+	"field_oak": "oak",
+	"field_sabrina": "sabrina",
+	"field_surge": "lt_surge",
+	"field_mother": "mother",
+	"field_captain": "captain",
+	"field_warden": "warden",
+	"field_fuji": "mr_fuji",
+	"field_gym_guide": "gym_guide",
+	"field_archer": "archer",
+	"field_cook": "cook",
+	"field_guard": "guard",
+	"field_fat": "fat",
+	"field_muscle": "muscle",
+	"field_jenny": "officer_jenny",
+	"field_clerk_female": "clerk_female",
+}
+const DexData := preload("res://scripts/dex.gd")
+const RigMotion := preload("res://scripts/aipro_model_motion.gd")
+const Props := preload("res://scripts/world/props.gd")
+const SMALL_STANCE_HEIGHT := {
+	"Pidgey": 0.86, "Spearow": 0.87, "Rattata": 0.83,
+	"Caterpie": 0.69, "Weedle": 0.72,
+}
+const WINGED := [
+	"Pidgey", "Pidgeotto", "Pidgeot", "Spearow", "Fearow", "Zubat", "Golbat",
+	"Doduo", "Dodrio", "Aerodactyl", "Articuno", "Zapdos", "Moltres",
+]
+
+var _sprite: Sprite3D
+var _layers: int
+var _shadow: GeometryInstance3D.ShadowCastingSetting
+var _animation: AnimationPlayer
+var _motion: Node3D
+var _clip: StringName
+var _enabled := false
+var _heading := 0.0
+var display_height := 1.0
+var _rest_scale := Vector3.ONE
+var _rider: RefCounted
+
+
+
+static func pokemon_height(species: String, sprite_height: float) -> float:
+	var dex_height := float(DexData.species(species).get("height_m", 0.0))
+	if dex_height <= 0.0:
+		return sprite_height
+	# Pokédex height is sometimes a length. Compress the tallest species to
+	# fit the original interiors while keeping small species legible.
+	var readable := 0.43 + sqrt(dex_height) * 0.57
+	readable = maxf(readable, float(SMALL_STANCE_HEIGHT.get(species, 0.0)))
+	return clampf(maxf(sprite_height * 1.22, readable), 0.50, 3.35)
+
+
+static func attach(sprite: Sprite3D, species: String, height: float) -> Node3D:
+	var path := ""
+	var asset_height := 1.0
+	var dex_number := int(DexData.species(species).get("dex_no", 0))
+	var fit_bounds := false
+	var authored_rig := false
+	if species.begins_with("lets_go_"):
+		path = "res://assets/aipro_3d/%s.glb" % species
+		asset_height = 1.73
+	elif species in ["Pikachu", "Eevee"]:
+		var pet := "pikachu" if species == "Pikachu" else "partner_eevee"
+		path = "res://assets/aipro_3d/lets_go_%s.glb" % pet
+		fit_bounds = true
+	elif LETS_GO_CAST.has(species) and ResourceLoader.exists("res://assets/aipro_3d/lets_go_%s.glb" % LETS_GO_CAST[species]):
+		path = "res://assets/aipro_3d/lets_go_%s.glb" % LETS_GO_CAST[species]
+		asset_height = 1.73
+	elif species.begins_with("field_"):
+		path = "res://assets/aipro_3d/%s.glb" % species
+		asset_height = 1.73
+	elif dex_number >= 1 and dex_number <= 151:
+		path = "res://assets/aipro_3d/kanto/%s.glb" % dex_number
+		fit_bounds = true
+	if (path.is_empty() or not ResourceLoader.exists(path)) and MODELS.has(species):
+		fit_bounds = false
+		var entry: Array = MODELS[species]
+		path = "res://assets/aipro_3d/%s.glb" % entry[0]
+		asset_height = float(entry[1])
+	if path.is_empty() or not ResourceLoader.exists(path):
+		return null
+	authored_rig = path.get_file().begins_with("lets_go_")
+	if authored_rig:
+		fit_bounds = false
+		asset_height = 1.73
+	var asset := load(path) as PackedScene
+	if asset == null:
+		return null
+	var rig: Node3D = new()
+	rig.name = "AIPROModel"
+	rig.display_height = height
+	rig._setup(sprite, asset, height / asset_height, species in WINGED, fit_bounds, authored_rig)
+	return rig
+
+
+func _setup(sprite: Sprite3D, asset: PackedScene, size: float, winged: bool, fit_bounds: bool, authored_rig: bool) -> void:
+	_sprite = sprite
+	_layers = sprite.layers
+	_shadow = sprite.cast_shadow
+	visible = false
+	sprite.add_child(self)
+	var model := asset.instantiate() as Node3D
+	_motion = RigMotion.new()
+	_motion.name = "Motion"
+	add_child(_motion)
+	_motion.add_child(model)
+	if fit_bounds:
+		_fit_imported_model(model)
+	_rest_scale = Vector3.ONE * size
+	scale = _rest_scale
+	if authored_rig:
+		# Some imported skin bounds describe bind-space geometry only. Keep the
+		# animated character inside the culling bounds in mesh-local coordinates.
+		var extent := AABB(Vector3(-1.5, -0.5, -1.5), Vector3(3, 3, 3))
+		for mesh: MeshInstance3D in Props.meshes(model):
+			if mesh.skin != null:
+				mesh.custom_aabb = (mesh.global_transform.affine_inverse() * model.global_transform) * extent
+	_motion.bind(model, winged)
+	_animation = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if _animation:
+		for clip in ["Idle", "Walk", "Run", "Fly", "Ride", "Swim"]:
+			if _animation.has_animation(clip):
+				_animation.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+
+
+func _fit_imported_model(model: Node3D) -> void:
+	var to_rig := global_transform.affine_inverse()
+	var bounds := AABB()
+	var first := true
+	for mesh: MeshInstance3D in Props.meshes(model):
+		var mesh_bounds := (to_rig * mesh.global_transform) * mesh.get_aabb()
+		bounds = mesh_bounds if first else bounds.merge(mesh_bounds)
+		first = false
+	if bounds.size.y <= 0.001:
+		return
+	var origin := bounds.get_center()
+	origin.y = bounds.position.y
+	# Fit the imported scene beneath Motion so hops and attack lunges keep
+	# their original distance in game units.
+	var normalization := 1.0 / bounds.size.y
+	model.position = (model.position - origin) * normalization
+	model.scale *= normalization
+
+
+func set_enabled(enabled: bool) -> void:
+	if _enabled == enabled:
+		return
+	_enabled = enabled
+	visible = enabled
+	_sprite.layers = 0 if enabled else _layers
+	_sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if enabled else _shadow
+
+
+func set_appearance_scale(amount: float) -> void:
+	scale = _rest_scale * maxf(amount, 0.01)
+
+
+static func set_subject_opacity(amount: float, sprite: Sprite3D) -> void:
+	sprite.modulate.a = amount
+	var visual := sprite.get_node_or_null("AIPROModel")
+	if visual != null and visual._enabled:
+		visual.visible = amount > 0.001
+		visual.set_appearance_scale(amount)
+
+
+func set_pose_pitch(pitch: float) -> void:
+	_motion.rotation.x = pitch
+
+
+func set_pose_height(height: float) -> void:
+	_motion.position.y = height
+
+
+func pose(direction: Vector3, clip: StringName, delta: float, progress := -1.0) -> void:
+	if not _enabled:
+		return
+	_face(direction, delta)
+	if _animation == null or not _animation.has_animation(clip):
+		if _animation != null:
+			_animation.stop()
+		_clip = &""
+		_motion.update_pose(clip, delta, progress)
+		return
+	_motion.clear_pose()
+	if _clip != clip:
+		_clip = clip
+		_animation.play(clip, 0.12, 0.0 if progress >= 0.0 else 1.0)
+	if progress >= 0.0:
+		var length := _animation.get_animation(clip).length
+		_animation.seek(length * clampf(progress, 0.0, 1.0), true)
+
+
+func _face(direction: Vector3, delta: float) -> void:
+	if Vector2(direction.x, direction.z).length_squared() > 0.001:
+		var desired := atan2(direction.x, direction.z)
+		_heading = lerp_angle(_heading, desired, 1.0 - exp(-18.0 * delta))
+		rotation.y = _heading
+
+
+func pose_rider(direction: Vector3, flying: bool, delta: float) -> void:
+	_face(direction, delta)
+	if _rider == null:
+		_rider = preload("res://scripts/aipro_rider_pose.gd").new(self)
+	if _clip != &"Seated":
+		if _animation != null:
+			_animation.stop()
+		_motion.clear_pose()
+		_clip = &"Seated"
+	_rider.apply(self, flying)

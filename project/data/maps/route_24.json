@@ -1,0 +1,741 @@
+{
+ "id": "route_24",
+ "name": "ROUTE 24",
+ "rect": [
+  456,
+  -546,
+  48,
+  80
+ ],
+ "neighbors": [
+  "cerulean_city",
+  "route_25"
+ ],
+ "paths": [
+  [
+   476,
+   -512,
+   4,
+   46
+  ],
+  [
+   476,
+   -532,
+   4,
+   20
+  ],
+  [
+   476,
+   -534,
+   28,
+   4
+  ],
+  [
+   464,
+   -534,
+   16,
+   4
+  ],
+  [
+   476,
+   -539,
+   4,
+   9
+  ]
+ ],
+ "courts": [
+  {
+   "rect": [
+    464,
+    -539,
+    12,
+    6
+   ],
+   "tex": "court_dirt"
+  }
+ ],
+ "water": [
+  {
+   "rect": [
+    462,
+    -482,
+    12,
+    16
+   ],
+   "level": -0.5,
+   "body": "cerulean_cape_lake",
+   "shores": {
+    "w": "bank",
+    "e": "bank",
+    "n": "bank",
+    "s": "open"
+   }
+  },
+  {
+   "rect": [
+    468,
+    -512,
+    6,
+    30
+   ],
+   "level": -0.5,
+   "body": "cerulean_cape_lake"
+  },
+  {
+   "rect": [
+    474,
+    -512,
+    8,
+    46
+   ],
+   "level": -0.5,
+   "body": "cerulean_cape_lake",
+   "shores": {
+    "w": "bank",
+    "e": "bank",
+    "n": "bank",
+    "s": "open"
+   }
+  },
+  {
+   "rect": [
+    482,
+    -492,
+    22,
+    26
+   ],
+   "level": -0.5,
+   "body": "cerulean_cape_lake",
+   "shores": {
+    "w": "bank",
+    "e": "bank",
+    "n": "bank",
+    "s": "open"
+   }
+  }
+ ],
+ "buildings": [],
+ "tree_lines": [],
+ "trees": [],
+ "props": [
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    473.0,
+    -526.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    473.0,
+    -525.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    473.0,
+    -524.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    473.0,
+    -523.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    473.0,
+    -522.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    473.0,
+    -521.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    473.0,
+    -520.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    473.0,
+    -519.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    473.0,
+    -518.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    473.0,
+    -517.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    473.0,
+    -516.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    473.0,
+    -515.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  }
+ ],
+ "fences": [],
+ "flower_beds": [
+  {
+   "center": [
+    464,
+    -522
+   ],
+   "radius": 1.1,
+   "tile": true
+  },
+  {
+   "center": [
+    466,
+    -525
+   ],
+   "radius": 1.0,
+   "tile": true
+  }
+ ],
+ "ledges": [],
+ "ledge_lines": [
+  {
+   "from": [
+    482,
+    -540
+   ],
+   "to": [
+    482,
+    -534
+   ],
+   "dir": "e"
+  },
+  {
+   "from": [
+    490,
+    -540
+   ],
+   "to": [
+    490,
+    -534
+   ],
+   "dir": "w"
+  },
+  {
+   "from": [
+    462,
+    -534
+   ],
+   "to": [
+    480,
+    -534
+   ],
+   "dir": "s"
+  },
+  {
+   "from": [
+    492,
+    -534
+   ],
+   "to": [
+    504,
+    -534
+   ],
+   "dir": "s"
+  }
+ ],
+ "walls": [],
+ "tall_grass": [
+  {
+   "pos": [
+    465,
+    -507
+   ],
+   "size": [
+    5,
+    8
+   ],
+   "table": "route_24",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    465,
+    -497
+   ],
+   "size": [
+    5,
+    8
+   ],
+   "table": "route_24",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    465,
+    -487
+   ],
+   "size": [
+    5,
+    6
+   ],
+   "table": "route_24",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    498,
+    -537
+   ],
+   "size": [
+    8,
+    4
+   ],
+   "table": "route_24",
+   "y": 0.0
+  }
+ ],
+ "plateaus": [
+  {
+   "id": "north_wall",
+   "rect": [
+    456,
+    -546,
+    48,
+    6
+   ],
+   "h": 6,
+   "ramps": [],
+   "ledges": [],
+   "open": []
+  },
+  {
+   "id": "west_wall",
+   "rect": [
+    456,
+    -540,
+    6,
+    74
+   ],
+   "h": 6,
+   "ramps": [],
+   "ledges": [],
+   "open": []
+  },
+  {
+   "id": "east_massif",
+   "rect": [
+    490,
+    -522,
+    14,
+    30
+   ],
+   "h": 0.5,
+   "ramps": [],
+   "ledges": [],
+   "open": []
+  }
+ ],
+ "spawn_zones": [
+  {
+   "name": "R24Reeds",
+   "pos": [
+    465.0,
+    -497.0
+   ],
+   "size": [
+    6,
+    26
+   ],
+   "max": 5,
+   "table": "route_24",
+   "y": 0.0
+  },
+  {
+   "name": "R24NorthGrass",
+   "pos": [
+    496.5,
+    -536.5
+   ],
+   "size": [
+    11,
+    5
+   ],
+   "max": 3,
+   "table": "route_24",
+   "y": 0.0
+  },
+  {
+   "name": "R24River",
+   "pos": [
+    492.5,
+    -479.0
+   ],
+   "size": [
+    19,
+    22
+   ],
+   "max": 4,
+   "table": "route_24_water",
+   "mode": "swim",
+   "y": 0.0
+  }
+ ],
+ "npcs": [
+  {
+   "name": "Nugget steward",
+   "node": "NPC_Steward24",
+   "pos": [
+    482.0,
+    -516.0
+   ],
+   "sprite": "npc_balding_man.png",
+   "facing": 0,
+   "lines": [
+    "Beat all five before the Rocket challenge."
+   ],
+   "y": 0.0
+  }
+ ],
+ "signs": [
+  {
+   "name": "Route24Sign",
+   "pos": [
+    483.0,
+    -537.0
+   ],
+   "title": "Sign",
+   "model": "hgss/route_1/sign_route",
+   "model_scale": 0.8,
+   "lines": [
+    "ROUTE 24",
+    "NUGGET BRIDGE"
+   ],
+   "y": 0.0
+  }
+ ],
+ "arrivals": [
+  {
+   "name": "r24_south",
+   "pos": [
+    478.0,
+    -468.0
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "r24_east",
+   "pos": [
+    502.0,
+    -532.0
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "r24_cap",
+   "pos": [
+    478.0,
+    -536.0
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "r24_shoal",
+   "pos": [
+    465.0,
+    -510.0
+   ],
+   "y": 0.0
+  }
+ ],
+ "items": [
+  {
+   "uid": "r24_tm45",
+   "item": "tm45",
+   "count": 1,
+   "pos": [
+    475.0,
+    -537.0
+   ],
+   "hidden": false,
+   "y": 0.0
+  },
+  {
+   "uid": "r24_hidden_pecha",
+   "item": "pecha_berry",
+   "count": 1,
+   "pos": [
+    495.0,
+    -537.0
+   ],
+   "hidden": true,
+   "y": 0.0
+  },
+  {
+   "uid": "r24_hidden_repel",
+   "item": "repel",
+   "count": 1,
+   "pos": [
+    487.0,
+    -526.0
+   ],
+   "hidden": true,
+   "y": 0.0
+  },
+  {
+   "uid": "r24_super_potion",
+   "item": "super_potion",
+   "count": 1,
+   "pos": [
+    465.0,
+    -504.0
+   ],
+   "hidden": false,
+   "y": 0.0
+  },
+  {
+   "uid": "r24_hidden_great_ball",
+   "item": "great_ball",
+   "count": 1,
+   "pos": [
+    463.5,
+    -536.0
+   ],
+   "hidden": true,
+   "y": 0.0
+  }
+ ],
+ "triggers": [],
+ "cut_trees": [],
+ "trainers": [
+  {
+   "id": "route24_cale",
+   "node": "Trainer_Cale",
+   "pos": [
+    480.0,
+    -483.0
+   ],
+   "facing": 1,
+   "sight": 5.0,
+   "avoidable": true,
+   "y": 0.0
+  },
+  {
+   "id": "route24_ali",
+   "node": "Trainer_Ali",
+   "pos": [
+    476.0,
+    -489.0
+   ],
+   "facing": 2,
+   "sight": 5.0,
+   "avoidable": true,
+   "y": 0.0
+  },
+  {
+   "id": "route24_timmy",
+   "node": "Trainer_Timmy",
+   "pos": [
+    480.0,
+    -495.0
+   ],
+   "facing": 1,
+   "sight": 5.0,
+   "avoidable": true,
+   "y": 0.0
+  },
+  {
+   "id": "route24_reli",
+   "node": "Trainer_Reli",
+   "pos": [
+    476.0,
+    -501.0
+   ],
+   "facing": 2,
+   "sight": 5.0,
+   "avoidable": true,
+   "y": 0.0
+  },
+  {
+   "id": "route24_ethan",
+   "node": "Trainer_Ethan",
+   "pos": [
+    480.0,
+    -507.0
+   ],
+   "facing": 1,
+   "sight": 5.0,
+   "avoidable": true,
+   "y": 0.0
+  },
+  {
+   "id": "route24_shane",
+   "node": "Trainer_Shane",
+   "pos": [
+    465.0,
+    -495.0
+   ],
+   "facing": 3,
+   "sight": 5.0,
+   "avoidable": true,
+   "y": 0.0
+  },
+  {
+   "id": "route24_rocket",
+   "node": "Trainer_Rocket",
+   "pos": [
+    480.0,
+    -515.0
+   ],
+   "facing": 1,
+   "sight": 5.0,
+   "avoidable": true,
+   "y": 0.0
+  }
+ ],
+ "flag_walls": [],
+ "statics": [],
+ "sun_shafts": [],
+ "doors": [],
+ "markers": [
+  {
+   "name": "R24RingCale",
+   "pos": [
+    478.0,
+    -483.0
+   ],
+   "arena": [
+    6,
+    6
+   ]
+  },
+  {
+   "name": "R24RingAli",
+   "pos": [
+    478.0,
+    -489.0
+   ],
+   "arena": [
+    6,
+    6
+   ]
+  },
+  {
+   "name": "R24RingTimmy",
+   "pos": [
+    478.0,
+    -495.0
+   ],
+   "arena": [
+    6,
+    6
+   ]
+  },
+  {
+   "name": "R24RingReli",
+   "pos": [
+    478.0,
+    -501.0
+   ],
+   "arena": [
+    6,
+    6
+   ]
+  },
+  {
+   "name": "R24RingEthan",
+   "pos": [
+    478.0,
+    -507.0
+   ],
+   "arena": [
+    6,
+    6
+   ]
+  },
+  {
+   "name": "R24RingRocket",
+   "pos": [
+    478.0,
+    -515.0
+   ],
+   "arena": [
+    6,
+    6
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "rect": [
+    475,
+    -512,
+    6,
+    46
+   ],
+   "dir": "ns",
+   "model": "wood"
+  }
+ ]
+}

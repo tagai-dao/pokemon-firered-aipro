@@ -1,0 +1,2017 @@
+{
+ "id": "lavender_town",
+ "name": "LAVENDER TOWN",
+ "rect": [
+  712,
+  -286,
+  48,
+  40
+ ],
+ "neighbors": [
+  "route_10",
+  "route_8",
+  "route_12"
+ ],
+ "paths": [
+  [
+   731,
+   -286,
+   3,
+   15.199999999999989
+  ],
+  [
+   712,
+   -264,
+   45.39999999999998,
+   3
+  ],
+  [
+   716,
+   -275.6,
+   15,
+   2.2000000000000455
+  ],
+  [
+   723.4,
+   -273.4,
+   2.0,
+   9.399999999999977
+  ],
+  [
+   716,
+   -256.4,
+   30,
+   2.3999999999999773
+  ],
+  [
+   731,
+   -273.4,
+   19.600000000000023,
+   2.599999999999966
+  ],
+  [
+   734,
+   -261,
+   3,
+   9.400000000000006
+  ],
+  [
+   733.5,
+   -251.6,
+   3.0,
+   5.599999999999994
+  ],
+  [
+   721.4,
+   -257.6,
+   1.2000000000000455,
+   1.2000000000000455
+  ],
+  [
+   726.9,
+   -257.6,
+   1.2000000000000455,
+   1.2000000000000455
+  ],
+  [
+   743.4,
+   -257.1,
+   1.2000000000000455,
+   0.7000000000000455
+  ]
+ ],
+ "courts": [],
+ "water": [],
+ "buildings": [
+  {
+   "id": "pokecenter",
+   "model": "hgss/lavender_town/pokecenter",
+   "pos": [
+    724.0,
+    -277.324
+   ],
+   "scale": 0.8,
+   "door_dx": -0.15,
+   "board": {
+    "text": "POKéMON\nCENTER",
+    "color": "#d8423a",
+    "ball": true,
+    "side": 1
+   },
+   "door": {
+    "target_spawn": "lv_center_in",
+    "spawn": "lv_center_door",
+    "target_scene": "res://scenes/interiors/lavender_interiors.tscn"
+   }
+  },
+  {
+   "id": "volunteer_house",
+   "model": "hgss/lavender_town/memorial_house",
+   "pos": [
+    732.0,
+    -265.76
+   ],
+   "scale": 0.8,
+   "door_dx": 0.0,
+   "door": {
+    "target_spawn": "lv_volunteer_in",
+    "spawn": "lv_volunteer_door",
+    "target_scene": "res://scenes/interiors/lavender_interiors.tscn"
+   }
+  },
+  {
+   "id": "house1",
+   "model": "hgss/lavender_town/house_a",
+   "pos": [
+    722.0,
+    -258.668
+   ],
+   "scale": 0.8,
+   "door_dx": -0.33,
+   "door": {
+    "target_spawn": "lv_house1_in",
+    "spawn": "lv_house1_door",
+    "target_scene": "res://scenes/interiors/lavender_interiors.tscn"
+   }
+  },
+  {
+   "id": "house2",
+   "model": "hgss/lavender_town/house_a",
+   "pos": [
+    727.5,
+    -258.668
+   ],
+   "scale": 0.8,
+   "door_dx": -0.33,
+   "door": {
+    "target_spawn": "lv_house2_in",
+    "spawn": "lv_house2_door",
+    "target_scene": "res://scenes/interiors/lavender_interiors.tscn"
+   }
+  },
+  {
+   "id": "pokemart",
+   "model": "hgss/lavender_town/pokemart",
+   "pos": [
+    745.0,
+    -258.24
+   ],
+   "scale": 0.8,
+   "door_dx": -1.05,
+   "board": {
+    "text": "POKé\nMART",
+    "color": "#2f6cc9",
+    "ball": false,
+    "side": -1
+   },
+   "door": {
+    "target_spawn": "lv_mart_in",
+    "spawn": "lv_mart_door",
+    "target_scene": "res://scenes/interiors/lavender_interiors.tscn"
+   }
+  },
+  {
+   "id": "poke_tower",
+   "model": "hgss/lavender_town/pokemon_tower",
+   "pos": [
+    748.0,
+    -278.875
+   ],
+   "scale": 1.5,
+   "door_dx": 0.0,
+   "door": {
+    "target_spawn": "lv_tower_in",
+    "spawn": "lv_tower_door",
+    "target_scene": "res://scenes/interiors/lavender_interiors.tscn"
+   }
+  }
+ ],
+ "tree_lines": [],
+ "trees": [
+  {
+   "pos": [
+    715.85,
+    -284.1
+   ],
+   "model": "hgss/common/tree",
+   "y": 5.0
+  },
+  {
+   "pos": [
+    718.65,
+    -284.28
+   ],
+   "model": "hgss/common/tree",
+   "y": 5.0
+  },
+  {
+   "pos": [
+    721.09,
+    -284.2
+   ],
+   "model": "hgss/common/tree",
+   "y": 5.0
+  },
+  {
+   "pos": [
+    715.57,
+    -280.94
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    718.45,
+    -280.95
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    720.77,
+    -280.94
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    716.19,
+    -277.45
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    718.13,
+    -277.41
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    750.32,
+    -251.2
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    755.6,
+    -248.66
+   ],
+   "model": "hgss/common/tree",
+   "y": 2.5
+  },
+  {
+   "pos": [
+    753.02,
+    -247.04
+   ],
+   "model": "hgss/common/tree",
+   "y": 2.5
+  }
+ ],
+ "props": [
+  {
+   "model": "hgss/common/lamp",
+   "pos": [
+    730.2,
+    -282.2
+   ],
+   "scale": 0.8,
+   "collide": "trunk",
+   "light": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/lamp",
+   "pos": [
+    734.2,
+    -282.2
+   ],
+   "scale": 0.8,
+   "collide": "trunk",
+   "light": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/camp_bench",
+   "pos": [
+    728.4,
+    -279.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/camp_bench",
+   "pos": [
+    735.6,
+    -279.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    726.6,
+    -281.4
+   ],
+   "scale": 0.8,
+   "rot": 11,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    737.4,
+    -281.6
+   ],
+   "scale": 0.8,
+   "rot": 17,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    715.6,
+    -279.6
+   ],
+   "scale": 0.8,
+   "rot": -1,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    718.8,
+    -278.4
+   ],
+   "scale": 0.8,
+   "rot": 90,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    723.2,
+    -285.0
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 5.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    723.2,
+    -284.0
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 5.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    723.2,
+    -283.0
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 5.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    723.2,
+    -282.0
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    723.2,
+    -281.0
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    723.2,
+    -280.0
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    723.2,
+    -279.0
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    723.2,
+    -278.0
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/fountain",
+   "pos": [
+    718.0,
+    -268.6
+   ],
+   "scale": 0.8,
+   "collide": "box",
+   "on_path": false,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/camp_bench",
+   "pos": [
+    716.2,
+    -269.6
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/camp_bench",
+   "pos": [
+    719.8,
+    -269.6
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/camp_bench",
+   "pos": [
+    716.2,
+    -267.4
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/camp_bench",
+   "pos": [
+    719.8,
+    -267.4
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    715.8,
+    -271.6
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    715.8,
+    -270.56666666666666
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    715.8,
+    -269.53333333333336
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    715.8,
+    -268.5
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    715.8,
+    -267.46666666666664
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    715.8,
+    -266.43333333333334
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    715.8,
+    -265.4
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    722.6,
+    -271.6
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    722.6,
+    -270.0
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    735.4,
+    -269.4
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    737.7,
+    -269.4
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    740.0,
+    -269.4
+   ],
+   "scale": 0.8,
+   "rot": 270,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    742.3,
+    -269.4
+   ],
+   "scale": 0.8,
+   "rot": 180,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    735.4,
+    -266.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    737.7,
+    -266.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    740.0,
+    -266.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    742.3,
+    -266.8
+   ],
+   "scale": 0.8,
+   "rot": 270,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/camp_bench",
+   "pos": [
+    734.6,
+    -265.0
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/camp_bench",
+   "pos": [
+    743.2,
+    -265.0
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    741.6,
+    -269.0
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    744.0,
+    -269.0
+   ],
+   "scale": 0.8,
+   "rot": 180,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    746.4,
+    -269.0
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    748.8,
+    -269.0
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    751.2,
+    -269.0
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    741.6,
+    -266.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    744.0,
+    -266.8
+   ],
+   "scale": 0.8,
+   "rot": 90,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    746.4,
+    -266.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    748.8,
+    -266.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    751.2,
+    -266.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    752.8,
+    -268.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    754.2,
+    -268.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    755.6,
+    -268.8
+   ],
+   "scale": 0.8,
+   "rot": 180,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    757.0,
+    -268.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    752.8,
+    -266.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    754.2,
+    -266.8
+   ],
+   "scale": 0.8,
+   "rot": 270,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    755.6,
+    -266.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    757.0,
+    -266.8
+   ],
+   "scale": 0.8,
+   "rot": 90,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/lamp",
+   "pos": [
+    745.4,
+    -270.0
+   ],
+   "scale": 0.8,
+   "collide": "trunk",
+   "light": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/lamp",
+   "pos": [
+    750.6,
+    -270.0
+   ],
+   "scale": 0.8,
+   "collide": "trunk",
+   "light": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/camp_bench",
+   "pos": [
+    748.0,
+    -265.2
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    713.0,
+    -258.8
+   ],
+   "scale": 1.1303368408361225,
+   "rot": 16,
+   "collide": "box",
+   "y": 5.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    714.4,
+    -257.2
+   ],
+   "scale": 1.1798323029185782,
+   "rot": 13,
+   "collide": "box",
+   "y": 5.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    713.2,
+    -255.4
+   ],
+   "scale": 1.1071529001787814,
+   "rot": -21,
+   "collide": "box",
+   "y": 5.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    715.0,
+    -254.2
+   ],
+   "scale": 1.1316467334419935,
+   "rot": 7,
+   "collide": "box",
+   "y": 5.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    713.4,
+    -252.6
+   ],
+   "scale": 1.0505752459712592,
+   "rot": -11,
+   "collide": "box",
+   "y": 5.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    715.4,
+    -251.2
+   ],
+   "scale": 0.8949045921502083,
+   "rot": -22,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    713.6,
+    -249.6
+   ],
+   "scale": 1.0496699345898846,
+   "rot": 8,
+   "collide": "box",
+   "y": 5.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    716.6,
+    -249.4
+   ],
+   "scale": 0.8192156298369,
+   "rot": 8,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    717.6,
+    -252.0
+   ],
+   "scale": 0.8611149657237842,
+   "rot": 22,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    716.2,
+    -253.4
+   ],
+   "scale": 0.8543128464537834,
+   "rot": 8,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    718.0,
+    -257.4
+   ],
+   "scale": 0.8290857910317568,
+   "rot": 4,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    717.0,
+    -259.4
+   ],
+   "scale": 1.0609507274966918,
+   "rot": 21,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/camp_bench",
+   "pos": [
+    718.0,
+    -248.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "y": 2.5
+  },
+  {
+   "model": "hgss/common/market_stall",
+   "pos": [
+    733.0,
+    -259.0
+   ],
+   "scale": 1.0,
+   "collide": "box",
+   "on_path": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/market_sign_persim",
+   "pos": [
+    731.4,
+    -257.4
+   ],
+   "scale": 1.0,
+   "rot": 180,
+   "collide": "box",
+   "on_path": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/market_stall",
+   "pos": [
+    738.0,
+    -259.0
+   ],
+   "scale": 1.0,
+   "collide": "box",
+   "on_path": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/market_sign_ingredients",
+   "pos": [
+    739.6,
+    -257.4
+   ],
+   "scale": 1.0,
+   "rot": 180,
+   "collide": "box",
+   "on_path": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/camp_bench",
+   "pos": [
+    738.0,
+    -249.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/camp_bench",
+   "pos": [
+    742.8,
+    -249.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    737.4,
+    -253.4
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    737.4,
+    -252.2
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    737.4,
+    -251.0
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    737.4,
+    -249.8
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    737.4,
+    -248.6
+   ],
+   "scale": 0.8,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/camp_bench",
+   "pos": [
+    729.0,
+    -251.4
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/camp_bench",
+   "pos": [
+    729.0,
+    -249.0
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "y": 2.5
+  },
+  {
+   "model": "hgss/common/lamp",
+   "pos": [
+    737.6,
+    -252.4
+   ],
+   "scale": 0.8,
+   "collide": "trunk",
+   "light": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    751.4,
+    -254.0
+   ],
+   "scale": 0.8,
+   "rot": 180,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    753.7,
+    -254.0
+   ],
+   "scale": 0.8,
+   "rot": 180,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    756.0,
+    -254.0
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    751.4,
+    -251.4
+   ],
+   "scale": 0.8,
+   "rot": 90,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    753.7,
+    -251.4
+   ],
+   "scale": 0.8,
+   "rot": 180,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    756.0,
+    -251.4
+   ],
+   "scale": 0.8,
+   "rot": 90,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    751.4,
+    -248.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 2.5
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    753.7,
+    -248.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 2.5
+  },
+  {
+   "model": "hgss/lavender_town/stone",
+   "pos": [
+    756.0,
+    -248.8
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "collide": "box",
+   "y": 2.5
+  },
+  {
+   "model": "hgss/common/camp_bench",
+   "pos": [
+    754.4,
+    -255.0
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/camp_bench",
+   "pos": [
+    756.4,
+    -255.0
+   ],
+   "scale": 0.8,
+   "rot": 0,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    756.4,
+    -247.0
+   ],
+   "scale": 0.8,
+   "rot": 14,
+   "collide": "box",
+   "y": 2.5
+  }
+ ],
+ "fences": [
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    740.4,
+    -269.8
+   ],
+   "to": [
+    757.6,
+    -269.8
+   ]
+  },
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    740.4,
+    -264.6
+   ],
+   "to": [
+    746.8,
+    -264.6
+   ]
+  },
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    749.2,
+    -264.6
+   ],
+   "to": [
+    757.6,
+    -264.6
+   ]
+  },
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    740.4,
+    -269.8
+   ],
+   "to": [
+    740.4,
+    -264.6
+   ]
+  },
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    757.6,
+    -269.8
+   ],
+   "to": [
+    757.6,
+    -264.6
+   ]
+  }
+ ],
+ "flower_beds": [
+  {
+   "center": [
+    727.2,
+    -282.0
+   ],
+   "radius": 1.2,
+   "tile": true
+  },
+  {
+   "center": [
+    737.0,
+    -282.0
+   ],
+   "radius": 1.2,
+   "tile": true
+  },
+  {
+   "center": [
+    714.8,
+    -266.0
+   ],
+   "radius": 1.3,
+   "tile": true
+  },
+  {
+   "center": [
+    721.2,
+    -266.0
+   ],
+   "radius": 1.3,
+   "tile": true
+  },
+  {
+   "center": [
+    714.6,
+    -271.2
+   ],
+   "radius": 1.0,
+   "tile": true
+  },
+  {
+   "center": [
+    722.0,
+    -271.2
+   ],
+   "radius": 1.0,
+   "tile": true
+  },
+  {
+   "center": [
+    739.0,
+    -265.2
+   ],
+   "radius": 1.2,
+   "tile": true
+  },
+  {
+   "center": [
+    743.0,
+    -265.5
+   ],
+   "radius": 1.1,
+   "tile": true
+  },
+  {
+   "center": [
+    754.4,
+    -265.5
+   ],
+   "radius": 1.1,
+   "tile": true
+  },
+  {
+   "center": [
+    738.0,
+    -252.6
+   ],
+   "radius": 0.9,
+   "tile": true
+  },
+  {
+   "center": [
+    740.2,
+    -252.6
+   ],
+   "radius": 0.9,
+   "tile": true
+  },
+  {
+   "center": [
+    742.4,
+    -252.6
+   ],
+   "radius": 0.9,
+   "tile": true
+  },
+  {
+   "center": [
+    738.0,
+    -249.6
+   ],
+   "radius": 0.9,
+   "tile": true
+  },
+  {
+   "center": [
+    740.2,
+    -249.6
+   ],
+   "radius": 0.9,
+   "tile": true
+  },
+  {
+   "center": [
+    742.4,
+    -249.6
+   ],
+   "radius": 0.9,
+   "tile": true
+  },
+  {
+   "center": [
+    718.2,
+    -257.6
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    731.4,
+    -251.8
+   ],
+   "radius": 1.0,
+   "tile": true
+  },
+  {
+   "center": [
+    732.4,
+    -251.0
+   ],
+   "radius": 1.0,
+   "tile": true
+  },
+  {
+   "center": [
+    754.6,
+    -247.0
+   ],
+   "radius": 1.0,
+   "tile": true
+  }
+ ],
+ "ledges": [],
+ "ledge_lines": [],
+ "walls": [],
+ "tall_grass": [],
+ "plateaus": [
+  {
+   "id": "lv_massif_nw",
+   "rect": [
+    712,
+    -286,
+    17.5,
+    3
+   ],
+   "h": 5.0,
+   "ramps": [],
+   "ledges": [],
+   "open": [],
+   "top": "rock"
+  },
+  {
+   "id": "lv_massif_ne",
+   "rect": [
+    735.5,
+    -286,
+    2.5,
+    3
+   ],
+   "h": 5.0,
+   "ramps": [],
+   "ledges": [],
+   "open": [],
+   "top": "rock"
+  },
+  {
+   "id": "lv_massif_w1",
+   "rect": [
+    712,
+    -283,
+    3,
+    17
+   ],
+   "h": 5.0,
+   "ramps": [],
+   "ledges": [],
+   "open": [],
+   "top": "rock"
+  },
+  {
+   "id": "lv_massif_w2",
+   "rect": [
+    712,
+    -259,
+    3,
+    13
+   ],
+   "h": 5.0,
+   "ramps": [],
+   "ledges": [],
+   "open": [],
+   "top": "rock"
+  },
+  {
+   "id": "lv_massif_s1",
+   "rect": [
+    715,
+    -249,
+    17,
+    3
+   ],
+   "h": 2.5,
+   "ramps": [],
+   "ledges": [],
+   "open": [],
+   "top": "rock"
+  },
+  {
+   "id": "lv_massif_s2",
+   "rect": [
+    739,
+    -249,
+    21,
+    3
+   ],
+   "h": 2.5,
+   "ramps": [],
+   "ledges": [],
+   "open": [],
+   "top": "rock"
+  },
+  {
+   "id": "lv_massif_e",
+   "rect": [
+    758,
+    -283,
+    2,
+    34
+   ],
+   "h": 5.0,
+   "ramps": [],
+   "ledges": [],
+   "open": [],
+   "top": "rock"
+  },
+  {
+   "id": "lv_massif_tower_n",
+   "rect": [
+    738,
+    -286,
+    22,
+    3
+   ],
+   "h": 5.0,
+   "ramps": [],
+   "ledges": [],
+   "open": [],
+   "top": "rock"
+  },
+  {
+   "id": "lv_massif_tower_e",
+   "rect": [
+    753.6,
+    -283,
+    4.4,
+    12
+   ],
+   "h": 5.0,
+   "ramps": [],
+   "ledges": [],
+   "open": [],
+   "top": "rock"
+  }
+ ],
+ "spawn_zones": [
+  {
+   "name": "lv_old_grove",
+   "pos": [
+    716.6,
+    -279.1
+   ],
+   "size": [
+    7.2,
+    11.8
+   ],
+   "max": 3,
+   "table": "lavender_grove",
+   "y": 0.0
+  },
+  {
+   "name": "lv_memorial_garden",
+   "pos": [
+    738.9,
+    -267.4
+   ],
+   "size": [
+    9.4,
+    6.0
+   ],
+   "max": 2,
+   "table": "lavender_grove",
+   "y": 0.0
+  },
+  {
+   "name": "lv_tower_yard",
+   "pos": [
+    749.0,
+    -267.1
+   ],
+   "size": [
+    16.0,
+    4.6
+   ],
+   "max": 3,
+   "table": "lavender_tower_yard",
+   "y": 0.0
+  },
+  {
+   "name": "lv_east_terrace",
+   "pos": [
+    754.8,
+    -251.7
+   ],
+   "size": [
+    8.4,
+    8.6
+   ],
+   "max": 1,
+   "table": "lavender_grove",
+   "y": 0.0
+  }
+ ],
+ "npcs": [
+  {
+   "name": "Berry Merchant",
+   "node": "NPC_MarketBerries",
+   "pos": [
+    733.0,
+    -257.8
+   ],
+   "sprite": "npc_woman.png",
+   "facing": 0,
+   "action": 2,
+   "shop": "lavender_berries",
+   "lines": [
+    "Hi there! May I help you?"
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "Ingredient Merchant",
+   "node": "NPC_MarketIngredients",
+   "pos": [
+    738.0,
+    -257.8
+   ],
+   "sprite": "npc_balding_man.png",
+   "facing": 0,
+   "action": 2,
+   "shop": "lavender_ingredients",
+   "lines": [
+    "Hi there! May I help you?"
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "Little Girl",
+   "node": "NPC_LittleGirl",
+   "pos": [
+    731.0,
+    -269.4
+   ],
+   "sprite": "npc_girl.png",
+   "facing": 0,
+   "lines": [
+    "Do you believe in ghosts?",
+    "Hahaha, I guess not.",
+    "That white hand on your shoulder... I'm just imagining it."
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "Worker",
+   "node": "NPC_Worker",
+   "pos": [
+    724.6,
+    -262.0
+   ],
+   "sprite": "npc_balding_man.png",
+   "facing": 0,
+   "lines": [
+    "This town is known as the grave site of POKéMON.",
+    "Memorial services are held in POKéMON TOWER."
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "Boy",
+   "node": "NPC_Boy",
+   "pos": [
+    725.4,
+    -273.6
+   ],
+   "sprite": "npc_youngster.png",
+   "facing": 1,
+   "lines": [
+    "Ghosts appeared in POKéMON TOWER.",
+    "I think they're the spirits of POKéMON that the ROCKETS killed."
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "Mourner",
+   "node": "NPC_Mourner",
+   "pos": [
+    742.0,
+    -264.5
+   ],
+   "sprite": "npc_lass.png",
+   "facing": 3,
+   "lines": [
+    "She liked the quiet.",
+    "This is the quietest place left."
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "Gravedigger",
+   "node": "NPC_Gravedigger",
+   "pos": [
+    754.0,
+    -264.0
+   ],
+   "sprite": "npc_hiker.png",
+   "facing": 1,
+   "lines": [
+    "Night shift.",
+    "Somebody has to be here when they come out."
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "Groundskeeper",
+   "node": "NPC_Groundskeeper",
+   "pos": [
+    727.0,
+    -251.0
+   ],
+   "sprite": "npc_oldman.png",
+   "facing": 2,
+   "lines": [
+    "Incense first, flowers after.",
+    "That's how they do it here."
+   ],
+   "y": 0.0
+  }
+ ],
+ "signs": [
+  {
+   "name": "CitySign",
+   "pos": [
+    735.2,
+    -280.6
+   ],
+   "title": "LAVENDER TOWN",
+   "lines": [
+    "LAVENDER TOWN",
+    "The noble purple town."
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "TowerSign",
+   "pos": [
+    738.4,
+    -271.8
+   ],
+   "title": "POKéMON TOWER",
+   "lines": [
+    "POKéMON TOWER",
+    "Memorial services are held here."
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "VolunteerSign",
+   "pos": [
+    729.2,
+    -265.4
+   ],
+   "title": "VOLUNTEER HOUSE",
+   "lines": [
+    "LAVENDER VOLUNTEER HOUSE",
+    "Mr. FUJI's Pokémon shelter."
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "MartSign",
+   "pos": [
+    751.6,
+    -257.4
+   ],
+   "title": "POKé MART",
+   "lines": [
+    "POKé MART"
+   ],
+   "y": 0.0
+  }
+ ],
+ "arrivals": [
+  {
+   "name": "lv_north",
+   "pos": [
+    732.5,
+    -284.5
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "lv_west",
+   "pos": [
+    713.5,
+    -262.5
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "lv_south",
+   "pos": [
+    735.5,
+    -248.5
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "lv_tower",
+   "pos": [
+    748.0,
+    -272.5
+   ],
+   "y": 0.0
+  }
+ ],
+ "items": [
+  {
+   "uid": "lv_antidote",
+   "item": "antidote",
+   "count": 1,
+   "pos": [
+    721.8,
+    -273.6
+   ],
+   "hidden": true,
+   "y": 0.0
+  },
+  {
+   "uid": "lv_revive",
+   "item": "revive",
+   "count": 1,
+   "pos": [
+    714.2,
+    -254.4
+   ],
+   "hidden": true,
+   "y": 5.0
+  }
+ ],
+ "triggers": [],
+ "cut_trees": [],
+ "trainers": [],
+ "flag_walls": [],
+ "statics": [],
+ "sun_shafts": [],
+ "doors": [],
+ "markers": [],
+ "look": {
+  "env": "res://resources/look/overworld_env.tres",
+  "sun_energy": 1.05,
+  "path_tint": "#b9ad97",
+  "path_mix": 0.8,
+  "ground": {
+   "tint_a": "#8f9a86",
+   "tint_b": "#6f7d6b",
+   "tint_c": "#a8ae9c",
+   "desaturate": 0.18
+  },
+  "rock_palette": {
+   "dirt": "#7c7570",
+   "grass": "#6f7a68"
+  },
+  "tree_palette": {
+   "leafsGreen": "#3f5440",
+   "leafsDark": "#2c3b2e"
+  },
+  "fog_density": 0.006
+ }
+}

@@ -1,0 +1,457 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cqrhwq541w4b0" path="res://scripts/world/zone.gd" id="1"]
+[ext_resource type="Script" uid="uid://dsrisntadms64" path="res://scripts/world/world_builder.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="3"]
+[ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="4"]
+[ext_resource type="Script" uid="uid://clw8juc1sypgx" path="res://scripts/tall_grass.gd" id="5"]
+[ext_resource type="Script" uid="uid://b3thag1pwxb7w" path="res://scripts/spawn_zone.gd" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="7"]
+[ext_resource type="Texture2D" uid="uid://8vy80ugtrobf" path="res://assets/sprites/npc_woman.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://fjd1f2xk3goa" path="res://assets/sprites/npc_balding_man.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://cnqf781ybynr0" path="res://assets/sprites/npc_kid.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://cerermfgsa1w8" path="res://assets/sprites/npc_scientist.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://dup4crndo4a0y" path="res://assets/sprites/npc_youngster.png" id="12"]
+[ext_resource type="Script" uid="uid://dby1uy5gdxkaq" path="res://scripts/world/training_attendant.gd" id="13"]
+[ext_resource type="Texture2D" uid="uid://cbovfrjs1oaqm" path="res://assets/sprites/npc_hiker.png" id="14"]
+[ext_resource type="Texture2D" uid="uid://bc254ht080h63" path="res://assets/sprites/npc_camper.png" id="15"]
+[ext_resource type="Texture2D" uid="uid://b7n6omo444yle" path="res://assets/sprites/npc_lass.png" id="16"]
+[ext_resource type="Texture2D" uid="uid://c8rg6c7e56aet" path="res://assets/sprites/npc_super_nerd.png" id="17"]
+[ext_resource type="Script" uid="uid://cfra8s1cw4euk" path="res://scripts/world/sign_post.gd" id="18"]
+[ext_resource type="Script" uid="uid://duiuago7coixe" path="res://scripts/world/item_pickup.gd" id="19"]
+[ext_resource type="Script" uid="uid://c2emrqjhvd58b" path="res://scripts/world/story_trigger.gd" id="20"]
+
+[node name="Zone_pewter_city" type="Node3D" unique_id=335434063]
+script = ExtResource("1")
+zone_id = "pewter_city"
+display_name = "PEWTER CITY"
+
+[node name="World" type="Node3D" parent="." unique_id=725591710]
+script = ExtResource("2")
+map_file = "res://data/maps/pewter_city.json"
+
+[node name="Doors" type="Node3D" parent="." unique_id=1512678226]
+
+[node name="Door_museum" parent="Doors" unique_id=261121178 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.53, 0, -445.35)
+target_scene = "res://scenes/interiors/pewter_city_interiors.tscn"
+target_spawn = "pw_museum_in"
+
+[node name="pw_museum_door" type="Marker3D" parent="Doors" unique_id=1942651737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.53, 0, -443.9)
+script = ExtResource("4")
+
+[node name="Door_house2" parent="Doors" unique_id=497692082 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.42, 0, -445.35)
+target_scene = "res://scenes/interiors/pewter_city_interiors.tscn"
+target_spawn = "pw_house2_in"
+
+[node name="pw_house2_door" type="Marker3D" parent="Doors" unique_id=1858087416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.42, 0, -443.9)
+script = ExtResource("4")
+
+[node name="Door_gym" parent="Doors" unique_id=676443865 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.15, 0, -432.85)
+target_scene = "res://scenes/interiors/pewter_city_interiors.tscn"
+target_spawn = "pw_gym_in"
+
+[node name="pw_gym_door" type="Marker3D" parent="Doors" unique_id=1079443971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.15, 0, -431.4)
+script = ExtResource("4")
+
+[node name="Door_pokemart" parent="Doors" unique_id=1725711406 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, 0, -432.85)
+target_scene = "res://scenes/interiors/pewter_city_interiors.tscn"
+target_spawn = "pw_mart_in"
+
+[node name="pw_mart_door" type="Marker3D" parent="Doors" unique_id=1262900254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, 0, -431.4)
+script = ExtResource("4")
+
+[node name="Door_house1" parent="Doors" unique_id=1671230336 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.92, 0, -419.35)
+target_scene = "res://scenes/interiors/pewter_city_interiors.tscn"
+target_spawn = "pw_house1_in"
+
+[node name="pw_house1_door" type="Marker3D" parent="Doors" unique_id=664089771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.92, 0, -417.9)
+script = ExtResource("4")
+
+[node name="Door_pokecenter" parent="Doors" unique_id=1063293370 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -419.35)
+target_scene = "res://scenes/interiors/pewter_city_interiors.tscn"
+target_spawn = "pw_center_in"
+
+[node name="pw_center_door" type="Marker3D" parent="Doors" unique_id=1187885399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -417.9)
+script = ExtResource("4")
+
+[node name="pw_south" type="Marker3D" parent="Doors" unique_id=234102691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -386)
+script = ExtResource("4")
+
+[node name="pw_lamps" type="Marker3D" parent="Doors" unique_id=97147640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -433)
+script = ExtResource("4")
+
+[node name="pw_center_front" type="Marker3D" parent="Doors" unique_id=147181464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -416.2)
+script = ExtResource("4")
+
+[node name="pw_gym_front" type="Marker3D" parent="Doors" unique_id=905533903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.15, 0, -429.5)
+script = ExtResource("4")
+
+[node name="pw_museum" type="Marker3D" parent="Doors" unique_id=191436675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.53, 0, -442.6)
+script = ExtResource("4")
+
+[node name="pw_mart" type="Marker3D" parent="Doors" unique_id=1483908645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, 0, -429.5)
+script = ExtResource("4")
+
+[node name="pw_east" type="Marker3D" parent="Doors" unique_id=1778716161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 0, -429)
+script = ExtResource("4")
+
+[node name="pw_camp" type="Marker3D" parent="Doors" unique_id=177999194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0, -410.5)
+script = ExtResource("4")
+
+[node name="TallGrass" type="Node3D" parent="." unique_id=3529288]
+
+[node name="Grass1" type="Area3D" parent="TallGrass" unique_id=561361885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0, -450)
+script = ExtResource("5")
+size = Vector2(9, 6)
+encounter_table = "res://data/encounters/pewter_grove.json"
+
+[node name="Grass2" type="Area3D" parent="TallGrass" unique_id=1550593961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0, -430)
+script = ExtResource("5")
+size = Vector2(9, 6)
+encounter_table = "res://data/encounters/pewter_grove.json"
+
+[node name="Grass3" type="Area3D" parent="TallGrass" unique_id=1588118645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0, -398)
+script = ExtResource("5")
+size = Vector2(9, 6)
+encounter_table = "res://data/encounters/pewter_grove.json"
+
+[node name="Grass4" type="Area3D" parent="TallGrass" unique_id=1152527735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -457)
+script = ExtResource("5")
+size = Vector2(9, 5)
+encounter_table = "res://data/encounters/pewter_grove.json"
+
+[node name="Grass5" type="Area3D" parent="TallGrass" unique_id=370196242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -445)
+script = ExtResource("5")
+size = Vector2(9, 5)
+encounter_table = "res://data/encounters/pewter_grove.json"
+
+[node name="Grass6" type="Area3D" parent="TallGrass" unique_id=1266061650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -423)
+script = ExtResource("5")
+size = Vector2(10, 5)
+encounter_table = "res://data/encounters/pewter_city.json"
+
+[node name="Grass7" type="Area3D" parent="TallGrass" unique_id=1013205924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -420)
+script = ExtResource("5")
+size = Vector2(8, 6)
+encounter_table = "res://data/encounters/pewter_city.json"
+
+[node name="Grass8" type="Area3D" parent="TallGrass" unique_id=1125728031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -395)
+script = ExtResource("5")
+size = Vector2(10, 7)
+encounter_table = "res://data/encounters/pewter_city.json"
+
+[node name="Grass9" type="Area3D" parent="TallGrass" unique_id=618753733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, -389)
+script = ExtResource("5")
+size = Vector2(8, 5)
+encounter_table = "res://data/encounters/pewter_city.json"
+
+[node name="Grass10" type="Area3D" parent="TallGrass" unique_id=2074840971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -406)
+script = ExtResource("5")
+size = Vector2(10, 7)
+encounter_table = "res://data/encounters/pewter_city.json"
+
+[node name="Grass11" type="Area3D" parent="TallGrass" unique_id=906922715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -398)
+script = ExtResource("5")
+size = Vector2(10, 7)
+encounter_table = "res://data/encounters/pewter_city.json"
+
+[node name="Grass12" type="Area3D" parent="TallGrass" unique_id=1192381671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -390)
+script = ExtResource("5")
+size = Vector2(9, 6)
+encounter_table = "res://data/encounters/pewter_city.json"
+
+[node name="Grass13" type="Area3D" parent="TallGrass" unique_id=581974136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -396)
+script = ExtResource("5")
+size = Vector2(8, 5)
+encounter_table = "res://data/encounters/pewter_city.json"
+
+[node name="Grass14" type="Area3D" parent="TallGrass" unique_id=100720281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, -408)
+script = ExtResource("5")
+size = Vector2(7, 5)
+encounter_table = "res://data/encounters/pewter_city.json"
+
+[node name="SpawnZones" type="Node3D" parent="." unique_id=1876994548]
+
+[node name="PewterWestWood" type="Node3D" parent="SpawnZones" unique_id=1642257464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0, -450)
+script = ExtResource("6")
+encounter_table = "res://data/encounters/pewter_grove.json"
+size = Vector2(7, 7)
+max_alive = 5
+
+[node name="PewterWestWoodS" type="Node3D" parent="SpawnZones" unique_id=434152320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0, -430)
+script = ExtResource("6")
+encounter_table = "res://data/encounters/pewter_grove.json"
+size = Vector2(7, 7)
+max_alive = 4
+
+[node name="PewterNorthWood" type="Node3D" parent="SpawnZones" unique_id=157297860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -457)
+script = ExtResource("6")
+encounter_table = "res://data/encounters/pewter_grove.json"
+size = Vector2(7, 7)
+max_alive = 5
+
+[node name="PewterEastWood" type="Node3D" parent="SpawnZones" unique_id=2130898061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -445)
+script = ExtResource("6")
+encounter_table = "res://data/encounters/pewter_grove.json"
+size = Vector2(7, 7)
+max_alive = 5
+
+[node name="PewterRockyOutcrop" type="Node3D" parent="SpawnZones" unique_id=1300424110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 0, -421)
+script = ExtResource("6")
+encounter_table = "res://data/encounters/pewter_city.json"
+size = Vector2(5.5, 5.5)
+
+[node name="PewterEastMeadow" type="Node3D" parent="SpawnZones" unique_id=664178128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -424)
+script = ExtResource("6")
+encounter_table = "res://data/encounters/pewter_city.json"
+size = Vector2(7, 7)
+max_alive = 4
+
+[node name="PewterEastMeadow2" type="Node3D" parent="SpawnZones" unique_id=311170166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -420)
+script = ExtResource("6")
+encounter_table = "res://data/encounters/pewter_city.json"
+size = Vector2(6, 6)
+
+[node name="PewterEntranceWest" type="Node3D" parent="SpawnZones" unique_id=280617844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -395)
+script = ExtResource("6")
+encounter_table = "res://data/encounters/pewter_city.json"
+size = Vector2(7, 7)
+max_alive = 4
+
+[node name="PewterSouthMeadow" type="Node3D" parent="SpawnZones" unique_id=1471968814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -398)
+script = ExtResource("6")
+encounter_table = "res://data/encounters/pewter_city.json"
+size = Vector2(7, 7)
+max_alive = 4
+
+[node name="PewterSouthEastWood" type="Node3D" parent="SpawnZones" unique_id=980256454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, -400)
+script = ExtResource("6")
+encounter_table = "res://data/encounters/pewter_grove.json"
+size = Vector2(7, 7)
+max_alive = 4
+
+[node name="PewterEntranceSouth" type="Node3D" parent="SpawnZones" unique_id=698599982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, -389)
+script = ExtResource("6")
+encounter_table = "res://data/encounters/pewter_city.json"
+size = Vector2(6, 6)
+max_alive = 4
+
+[node name="NPCs" type="Node3D" parent="." unique_id=765789265]
+
+[node name="NPC_MarketBerries" parent="NPCs" unique_id=1777396087 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8, 0, -438.3)
+npc_name = "Berry Merchant"
+sprite_sheet = ExtResource("8")
+lines = PackedStringArray("Hi there! May I help you?")
+action = 2
+shop_id = "pewter_berries"
+
+[node name="NPC_MarketIngredients" parent="NPCs" unique_id=1004468493 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -438.3)
+npc_name = "Ingredient Merchant"
+sprite_sheet = ExtResource("9")
+lines = PackedStringArray("Hi there! May I help you?")
+action = 2
+shop_id = "pewter_ingredients"
+
+[node name="NPC_GymGuide" parent="NPCs" unique_id=228771933 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0, -432)
+npc_name = "Gym Guide"
+sprite_sheet = ExtResource("10")
+lines = PackedStringArray("There aren\'t many serious POKéMON\nTRAINERS here.", "They\'re all like BUG CATCHERS,\nyou know, just hobbyists.", "But PEWTER GYM\'s BROCK isn\'t like\nthat, not one bit.")
+
+[node name="NPC_MuseumGoer" parent="NPCs" unique_id=1968435298 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0, -441.4)
+npc_name = "Museum Goer"
+sprite_sheet = ExtResource("11")
+lines = PackedStringArray("This is it, the MUSEUM.", "You have to pay to get in, but it\'s\nworth it. See you around!")
+
+[node name="NPC_Youngster" parent="NPCs" unique_id=1853289563 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 0, -425.5)
+npc_name = "Youngster"
+sprite_sheet = ExtResource("12")
+lines = PackedStringArray("You can\'t go east to Route 3 without the Boulder Badge.", "Beat Leader Brock at the Pewter Gym and come back!")
+start_facing = 2
+
+[node name="NPC_CampCoordinator" parent="NPCs" unique_id=360850638 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0, -412.3)
+script = ExtResource("13")
+train_options = PackedStringArray("Geodude|9|prop_dummy_geodude", "Ekans|9|prop_dummy_ekans", "Zubat|9|prop_dummy_zubat")
+arena_center = Vector3(-18.5, 0, -408)
+arena_size = Vector2(8, 4)
+npc_name = "Camp Coordinator"
+sprite_sheet = ExtResource("14")
+lines = PackedStringArray("Welcome to the Pewter training camp! Hit a board and it gives your Pokémon real EV training — the effort points behind its stats.", "Pick a board by what it trains: GEODUDE gives DEFENSE, EKANS ATTACK, ZUBAT SPEED.", "The board matches your Pokémon\'s level and refills every time you knock it down — keep hitting it as long as you like.", "When you\'ve had enough, open the pause menu and RUN.")
+start_facing = 3
+
+[node name="NPC_CampTraineeRun" parent="NPCs" unique_id=1883694482 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0, -404)
+npc_name = "Camper Ray"
+sprite_sheet = ExtResource("15")
+lines = PackedStringArray("Caught in a wild fight you don\'t want? Open the pause menu with Esc and pick RUN.", "TRAINER battles refuse — you have to win or lose those.", "The practice boards count as wild, so RUN is how you end a session.")
+start_facing = 3
+
+[node name="NPC_CampTraineeJump" parent="NPCs" unique_id=201130249 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.6, 0, -404)
+npc_name = "Lass June"
+sprite_sheet = ExtResource("16")
+lines = PackedStringArray("See the disc on the ground? That\'s a ground move telegraphing where it will hit.", "Jump while it shows and moves like EARTHQUAKE and MAGNITUDE miss you clean.", "Watch for the disc, then jump — timing beats raw power.")
+start_facing = 3
+
+[node name="NPC_CampTraineeStatus" parent="NPCs" unique_id=1510696091 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0, -408)
+npc_name = "Super Nerd Gil"
+sprite_sheet = ExtResource("17")
+lines = PackedStringArray("A burn halves your Attack and ticks off HP every beat.", "Paralysis and sleep stop you acting at all — a bad status can lose a fight on its own.", "Status lingers after the battle ends. A POKéMON CENTER heals it.")
+start_facing = 1
+
+[node name="NPC_CampTraineeStats" parent="NPCs" unique_id=347079845 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.6, 0, -408)
+npc_name = "Youngster Ned"
+sprite_sheet = ExtResource("12")
+lines = PackedStringArray("Moves like GROWL lower one of the foe\'s stats for the rest of the fight.", "They stack, so two GROWLs cut Attack twice as hard.", "The drops wear off when the battle ends — hit hard while they last.")
+start_facing = 1
+
+[node name="Signs" type="Node3D" parent="." unique_id=418723072]
+
+[node name="PewterSign" type="Node3D" parent="Signs" unique_id=303500005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -387)
+script = ExtResource("18")
+lines = PackedStringArray("PEWTER CITY", "A Stone Gray City")
+model = "hgss/common/sign_a"
+model_scale = 0.8
+
+[node name="GymSign" type="Node3D" parent="Signs" unique_id=729678812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0, -432.2)
+script = ExtResource("18")
+lines = PackedStringArray("PEWTER CITY POKéMON GYM\nLEADER: BROCK\nThe Rock-Solid POKéMON TRAINER!")
+model = "hgss/common/sign_a"
+model_scale = 0.8
+
+[node name="MartSign" type="Node3D" parent="Signs" unique_id=940356003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -432.3)
+script = ExtResource("18")
+lines = PackedStringArray("PEWTER CITY POKé MART")
+model = "hgss/common/sign_a"
+model_scale = 0.8
+
+[node name="CenterSign" type="Node3D" parent="Signs" unique_id=564134082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -418.7)
+script = ExtResource("18")
+lines = PackedStringArray("POKéMON CENTER")
+model = "hgss/common/sign_a"
+model_scale = 0.8
+
+[node name="MuseumSign" type="Node3D" parent="Signs" unique_id=1599072751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -442.5)
+script = ExtResource("18")
+lines = PackedStringArray("PEWTER MUSEUM OF SCIENCE")
+model = "hgss/common/sign_a"
+model_scale = 0.8
+
+[node name="FossilNotice" type="Node3D" parent="Signs" unique_id=1669922098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, -441.5)
+script = ExtResource("18")
+lines = PackedStringArray("NOTICE!", "Thieves have been stealing POKéMON\nfossils from MT. MOON.", "Please call the PEWTER POLICE if\nyou have any information.")
+model = "hgss/common/sign_a"
+model_scale = 0.8
+
+[node name="TipsSign" type="Node3D" parent="Signs" unique_id=2009715915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -409)
+script = ExtResource("18")
+title = "Trainer Tips"
+lines = PackedStringArray("TRAINER TIPS", "All POKéMON that appear in battle, however briefly, earn EXP Points.")
+model = "hgss/common/sign_a"
+model_scale = 0.8
+
+[node name="Route3Sign" type="Node3D" parent="Signs" unique_id=1202337331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, -431.6)
+script = ExtResource("18")
+lines = PackedStringArray("ROUTE 3", "PEWTER CITY - MT. MOON")
+model = "hgss/common/sign_a"
+model_scale = 0.8
+
+[node name="Items" type="Node3D" parent="." unique_id=550724713]
+
+[node name="Item_pw_hidden_poke_ball" type="Node3D" parent="Items" unique_id=1460989357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0, -450)
+script = ExtResource("19")
+uid = "pw_hidden_poke_ball"
+item_id = "poke_ball"
+hidden = true
+
+[node name="Item_pw_hidden_revive" type="Node3D" parent="Items" unique_id=305592128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, -421)
+script = ExtResource("19")
+uid = "pw_hidden_revive"
+item_id = "revive"
+hidden = true
+
+[node name="CutTrees" type="Node3D" parent="." unique_id=1658633470]
+
+[node name="Statics" type="Node3D" parent="." unique_id=1291565115]
+
+[node name="FlagWalls" type="Node3D" parent="." unique_id=425943849]
+
+[node name="Triggers" type="Node3D" parent="." unique_id=684581937]
+
+[node name="PewterEastBlock" type="Area3D" parent="Triggers" unique_id=866369675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 0, -427.5)
+script = ExtResource("20")
+event = "pewter_east_block"
+requires_flags = PackedStringArray()
+blocks_flags = PackedStringArray("boulder_badge")
+size = Vector3(5, 3, 4)
+
+[node name="PewterAideTrigger" type="Area3D" parent="Triggers" unique_id=406755773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -379)
+script = ExtResource("20")
+event = "pewter_aide"
+requires_flags = PackedStringArray("starter_chosen")
+blocks_flags = PackedStringArray("starter_stolen")
+size = Vector3(8, 3, 2)

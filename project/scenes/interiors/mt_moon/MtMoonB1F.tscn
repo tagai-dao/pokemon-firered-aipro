@@ -1,0 +1,5324 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://m7wldfr8fec3" path="res://scripts/room.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dr8uvkcuhr26x" path="res://assets/textures/interior/cave_floor_slate.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://bgqvlwoeskxdb" path="res://assets/textures/interior/cave_band_b1f.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bdnkcm8popto" path="res://assets/textures/interior/cave_wall.png" id="4"]
+[ext_resource type="Script" uid="uid://d1l5p7hown3so" path="res://scripts/interiors/prop_model.gd" id="5"]
+[ext_resource type="Script" uid="uid://bb4cnwqjekehv" path="res://scripts/prop.gd" id="6"]
+[ext_resource type="Script" uid="uid://d3p564y65qeaf" path="res://scripts/interiors/sprite_prop.gd" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="8"]
+[ext_resource type="Texture2D" uid="uid://voyoq2xgwg3k" path="res://assets/sprites/npc_rocket_m.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://4u7mkc5plswg" path="res://assets/sprites/npc_rocket_f.png" id="10"]
+[ext_resource type="Script" uid="uid://b3thag1pwxb7w" path="res://scripts/spawn_zone.gd" id="11"]
+[ext_resource type="Script" uid="uid://dwm36v78gerod" path="res://scripts/world/forage_patch.gd" id="12"]
+[ext_resource type="Script" uid="uid://c2emrqjhvd58b" path="res://scripts/world/story_trigger.gd" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="14"]
+[ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="15"]
+
+[node name="MtMoonB1F" type="Node3D" unique_id=1927064473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 0, 0)
+metadata/music = "music/indoors"
+metadata/env = "res://resources/look/cave_env.tres"
+metadata/sun_scale = 0.0
+metadata/field = "rock"
+
+[node name="Room" type="Node3D" parent="." unique_id=1864452459]
+script = ExtResource("1")
+size = Vector2(43.2, 36)
+floor_texture = ExtResource("2")
+floor_band_texture = ExtResource("3")
+wall_texture = ExtResource("4")
+wall_tint = Color(0, 0, 0, 1)
+exit_width = 0.0
+
+[node name="Props" type="Node3D" parent="." unique_id=732059235]
+
+[node name="Ladder1FUp1Up" type="Node3D" parent="Props" unique_id=495547925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.45, 0, -15.3)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/ladder_up"
+model_scale = 0.45
+collide = false
+
+[node name="Ladder1FUp2Up" type="Node3D" parent="Props" unique_id=1285517373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -14.4)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/ladder_up"
+model_scale = 0.45
+collide = false
+
+[node name="Ladder1FUp3Up" type="Node3D" parent="Props" unique_id=2098049694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.55, 0, 0.9)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/ladder_up"
+model_scale = 0.45
+collide = false
+
+[node name="Ladder2FDown1Shadow" type="Node3D" parent="Props" unique_id=2012567925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.01, -1.35)
+script = ExtResource("6")
+shape = 1
+size = Vector3(1.3, 0.02, 1.3)
+color = Color(0.04, 0.04, 0.045, 1)
+collide = false
+
+[node name="Ladder2FDown1Hole" type="Node3D" parent="Props" unique_id=748107058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, -0.48, -1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/stair_hole"
+model_scale = 0.9
+model_stretch = Vector3(1, 0.35, 1)
+collide = false
+
+[node name="Ladder2FDown1Down" type="Node3D" parent="Props" unique_id=1025290481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, -0.4, -1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/ladder_down"
+model_scale = 0.45
+collide = false
+
+[node name="Ladder2FDown2Shadow" type="Node3D" parent="Props" unique_id=2117858333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0.01, -13.05)
+script = ExtResource("6")
+shape = 1
+size = Vector3(1.3, 0.02, 1.3)
+color = Color(0.04, 0.04, 0.045, 1)
+collide = false
+
+[node name="Ladder2FDown2Hole" type="Node3D" parent="Props" unique_id=1822604773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, -0.48, -13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/stair_hole"
+model_scale = 0.9
+model_stretch = Vector3(1, 0.35, 1)
+collide = false
+
+[node name="Ladder2FDown2Down" type="Node3D" parent="Props" unique_id=1581117913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, -0.4, -13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/ladder_down"
+model_scale = 0.45
+collide = false
+
+[node name="Ladder2FDown3Shadow" type="Node3D" parent="Props" unique_id=459425161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0.01, 14.85)
+script = ExtResource("6")
+shape = 1
+size = Vector3(1.3, 0.02, 1.3)
+color = Color(0.04, 0.04, 0.045, 1)
+collide = false
+
+[node name="Ladder2FDown3Hole" type="Node3D" parent="Props" unique_id=136479908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, -0.48, 14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/stair_hole"
+model_scale = 0.9
+model_stretch = Vector3(1, 0.35, 1)
+collide = false
+
+[node name="Ladder2FDown3Down" type="Node3D" parent="Props" unique_id=1561051014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, -0.4, 14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/ladder_down"
+model_scale = 0.45
+collide = false
+
+[node name="Ladder2FDown4Shadow" type="Node3D" parent="Props" unique_id=2041759528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0.01, -13.95)
+script = ExtResource("6")
+shape = 1
+size = Vector3(1.3, 0.02, 1.3)
+color = Color(0.04, 0.04, 0.045, 1)
+collide = false
+
+[node name="Ladder2FDown4Hole" type="Node3D" parent="Props" unique_id=173761611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, -0.48, -13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/stair_hole"
+model_scale = 0.9
+model_stretch = Vector3(1, 0.35, 1)
+collide = false
+
+[node name="Ladder2FDown4Down" type="Node3D" parent="Props" unique_id=1298957072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, -0.4, -13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/ladder_down"
+model_scale = 0.45
+collide = false
+
+[node name="ExitB1FMouth" type="Node3D" parent="Props" unique_id=1826672727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.15, 0, -13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/exit_mouth"
+rot = 270.0
+model_scale = 0.9
+collide = false
+
+[node name="Cornerb1f_17_0" type="Node3D" parent="Props" unique_id=1637337081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_18_0" type="Node3D" parent="Props" unique_id=1173453770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_19_0" type="Node3D" parent="Props" unique_id=119887549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_20_0" type="Node3D" parent="Props" unique_id=67089101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_21_0" type="Node3D" parent="Props" unique_id=117010804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_22_0" type="Node3D" parent="Props" unique_id=952803009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_23_0" type="Node3D" parent="Props" unique_id=440686824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_24_0" type="Node3D" parent="Props" unique_id=244500884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_25_0" type="Node3D" parent="Props" unique_id=705114535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_26_0" type="Node3D" parent="Props" unique_id=767779321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_27_0" type="Node3D" parent="Props" unique_id=621203958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_sw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_40_0" type="Node3D" parent="Props" unique_id=1339905398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_41_0" type="Node3D" parent="Props" unique_id=246133189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_42_0" type="Node3D" parent="Props" unique_id=646378415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.65, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_43_0" type="Node3D" parent="Props" unique_id=1976991229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.55, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_44_0" type="Node3D" parent="Props" unique_id=848824304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.45, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_0" type="Node3D" parent="Props" unique_id=1325732473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_0" type="Node3D" parent="Props" unique_id=939673135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_47_0" type="Node3D" parent="Props" unique_id=1732195854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.15, 0, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_sw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_1_1" type="Node3D" parent="Props" unique_id=832591433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_2_1" type="Node3D" parent="Props" unique_id=880322593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.35, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_3_1" type="Node3D" parent="Props" unique_id=765428926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.45, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_4_1" type="Node3D" parent="Props" unique_id=2104531586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.55, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_5_1" type="Node3D" parent="Props" unique_id=1029066765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.65, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_6_1" type="Node3D" parent="Props" unique_id=429280074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.75, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_7_1" type="Node3D" parent="Props" unique_id=618985550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_sw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_16_1" type="Node3D" parent="Props" unique_id=1440921498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_17_1" type="Node3D" parent="Props" unique_id=1197901003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_18_1" type="Node3D" parent="Props" unique_id=1289687191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_19_1" type="Node3D" parent="Props" unique_id=174502210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_20_1" type="Node3D" parent="Props" unique_id=781427953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_21_1" type="Node3D" parent="Props" unique_id=1682102180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_22_1" type="Node3D" parent="Props" unique_id=15306569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_23_1" type="Node3D" parent="Props" unique_id=454232864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_24_1" type="Node3D" parent="Props" unique_id=425243075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_25_1" type="Node3D" parent="Props" unique_id=25372140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_26_1" type="Node3D" parent="Props" unique_id=15836244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_27_1" type="Node3D" parent="Props" unique_id=1509720243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_sw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_28_1" type="Node3D" parent="Props" unique_id=408116684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_sw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_37_1" type="Node3D" parent="Props" unique_id=819872195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.15, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_38_1" type="Node3D" parent="Props" unique_id=1724960188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.05, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_39_1" type="Node3D" parent="Props" unique_id=1386957819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_1" type="Node3D" parent="Props" unique_id=1331861332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_41_1" type="Node3D" parent="Props" unique_id=1599471840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_42_1" type="Node3D" parent="Props" unique_id=785804666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.65, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_43_1" type="Node3D" parent="Props" unique_id=673338480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.55, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_44_1" type="Node3D" parent="Props" unique_id=78076835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.45, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_1" type="Node3D" parent="Props" unique_id=1032158348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_1" type="Node3D" parent="Props" unique_id=669450284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_47_1" type="Node3D" parent="Props" unique_id=409776467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.15, 0, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_sw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_0_2" type="Node3D" parent="Props" unique_id=297365188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_2" type="Node3D" parent="Props" unique_id=1933873094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_2_2" type="Node3D" parent="Props" unique_id=706281131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.35, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_3_2" type="Node3D" parent="Props" unique_id=1681122325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.45, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_4_2" type="Node3D" parent="Props" unique_id=1688140118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.55, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_5_2" type="Node3D" parent="Props" unique_id=388773994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.65, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_6_2" type="Node3D" parent="Props" unique_id=1560885945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.75, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_7_2" type="Node3D" parent="Props" unique_id=1341559595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_sw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_8_2" type="Node3D" parent="Props" unique_id=61471444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_sw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_15_2" type="Node3D" parent="Props" unique_id=821557660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_16_2" type="Node3D" parent="Props" unique_id=1121612801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_17_2" type="Node3D" parent="Props" unique_id=1682009563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_27_2" type="Node3D" parent="Props" unique_id=57088497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_28_2" type="Node3D" parent="Props" unique_id=1803772385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_36_2" type="Node3D" parent="Props" unique_id=614492184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_37_2" type="Node3D" parent="Props" unique_id=1847329508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.15, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_38_2" type="Node3D" parent="Props" unique_id=692079243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.05, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_39_2" type="Node3D" parent="Props" unique_id=2075746393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_2" type="Node3D" parent="Props" unique_id=1582825581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_47_2" type="Node3D" parent="Props" unique_id=1115631187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.15, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_0_3" type="Node3D" parent="Props" unique_id=1362473520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 0, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_3" type="Node3D" parent="Props" unique_id=371425312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_7_3" type="Node3D" parent="Props" unique_id=1894347354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_8_3" type="Node3D" parent="Props" unique_id=41916643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_14_3" type="Node3D" parent="Props" unique_id=528804196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 0, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_15_3" type="Node3D" parent="Props" unique_id=23049474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_16_3" type="Node3D" parent="Props" unique_id=2055524059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 0, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_25_3" type="Node3D" parent="Props" unique_id=1490018398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_nsw"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_26_3" type="Node3D" parent="Props" unique_id=499231693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_ns"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_27_3" type="Node3D" parent="Props" unique_id=1468513268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_nsw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_28_3" type="Node3D" parent="Props" unique_id=331917369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_nw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_35_3" type="Node3D" parent="Props" unique_id=1409888931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_36_3" type="Node3D" parent="Props" unique_id=492471125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_37_3" type="Node3D" parent="Props" unique_id=2053226702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.15, 0, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_3" type="Node3D" parent="Props" unique_id=1589265341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_nsw"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_3" type="Node3D" parent="Props" unique_id=1487792911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_ns"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_47_3" type="Node3D" parent="Props" unique_id=1123448828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.15, 0, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_nsw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_0_4" type="Node3D" parent="Props" unique_id=810479242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 0, -13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_4" type="Node3D" parent="Props" unique_id=1492202828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_7_4" type="Node3D" parent="Props" unique_id=1840065900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, -13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_8_4" type="Node3D" parent="Props" unique_id=485407825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_14_4" type="Node3D" parent="Props" unique_id=630761661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 0, -13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_15_4" type="Node3D" parent="Props" unique_id=663791824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, -13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_27_4" type="Node3D" parent="Props" unique_id=1334121425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, -13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_28_4" type="Node3D" parent="Props" unique_id=1656981919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, -13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_34_4" type="Node3D" parent="Props" unique_id=615884076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.45, 0, -13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_35_4" type="Node3D" parent="Props" unique_id=309744372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, -13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_36_4" type="Node3D" parent="Props" unique_id=2005248496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0, -13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_47_4" type="Node3D" parent="Props" unique_id=1011169972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.15, 0, -13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_0_5" type="Node3D" parent="Props" unique_id=1227729303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 0, -13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_5" type="Node3D" parent="Props" unique_id=837159790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_7_5" type="Node3D" parent="Props" unique_id=1448960646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, -13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_8_5" type="Node3D" parent="Props" unique_id=1813313067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_14_5" type="Node3D" parent="Props" unique_id=1699178145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 0, -13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_15_5" type="Node3D" parent="Props" unique_id=930500928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, -13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_27_5" type="Node3D" parent="Props" unique_id=53342907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, -13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_28_5" type="Node3D" parent="Props" unique_id=1005892293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, -13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_34_5" type="Node3D" parent="Props" unique_id=387789050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.45, 0, -13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_35_5" type="Node3D" parent="Props" unique_id=1602193998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, -13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_47_5" type="Node3D" parent="Props" unique_id=576245554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.15, 0, -13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_0_6" type="Node3D" parent="Props" unique_id=1886496576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_6" type="Node3D" parent="Props" unique_id=1431497548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_7_6" type="Node3D" parent="Props" unique_id=664176735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_8_6" type="Node3D" parent="Props" unique_id=450886959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_14_6" type="Node3D" parent="Props" unique_id=1551721996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_ne_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_15_6" type="Node3D" parent="Props" unique_id=2034323032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_ne_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_16_6" type="Node3D" parent="Props" unique_id=1731419307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_17_6" type="Node3D" parent="Props" unique_id=1429067848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_18_6" type="Node3D" parent="Props" unique_id=1945921075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_19_6" type="Node3D" parent="Props" unique_id=1548675237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_20_6" type="Node3D" parent="Props" unique_id=1164976044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_21_6" type="Node3D" parent="Props" unique_id=1562936969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_22_6" type="Node3D" parent="Props" unique_id=212378603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_23_6" type="Node3D" parent="Props" unique_id=659113382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_24_6" type="Node3D" parent="Props" unique_id=275415096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_25_6" type="Node3D" parent="Props" unique_id=1072897213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_26_6" type="Node3D" parent="Props" unique_id=1881444574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_27_6" type="Node3D" parent="Props" unique_id=941143436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_nw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_28_6" type="Node3D" parent="Props" unique_id=705002790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_nw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_34_6" type="Node3D" parent="Props" unique_id=2084130611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.45, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_ne_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_35_6" type="Node3D" parent="Props" unique_id=248662643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_ne_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_36_6" type="Node3D" parent="Props" unique_id=726629683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_37_6" type="Node3D" parent="Props" unique_id=1006343628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.15, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_38_6" type="Node3D" parent="Props" unique_id=126073500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.05, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_39_6" type="Node3D" parent="Props" unique_id=782207366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_6" type="Node3D" parent="Props" unique_id=1886302178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_41_6" type="Node3D" parent="Props" unique_id=317549597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_42_6" type="Node3D" parent="Props" unique_id=834179424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.65, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_43_6" type="Node3D" parent="Props" unique_id=789812733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.55, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_44_6" type="Node3D" parent="Props" unique_id=80021962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.45, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_6" type="Node3D" parent="Props" unique_id=2017614697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_6" type="Node3D" parent="Props" unique_id=117087361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_47_6" type="Node3D" parent="Props" unique_id=1838847291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.15, 0, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_nw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_0_7" type="Node3D" parent="Props" unique_id=1982902742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 0, -11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_7" type="Node3D" parent="Props" unique_id=91320118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_7_7" type="Node3D" parent="Props" unique_id=875181428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, -11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_8_7" type="Node3D" parent="Props" unique_id=1900731058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_15_7" type="Node3D" parent="Props" unique_id=1198801683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, -11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_27_7" type="Node3D" parent="Props" unique_id=232320066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, -11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_35_7" type="Node3D" parent="Props" unique_id=1587991632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, -11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_47_7" type="Node3D" parent="Props" unique_id=1003957084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.15, 0, -11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_0_8" type="Node3D" parent="Props" unique_id=1068743235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_8" type="Node3D" parent="Props" unique_id=1369852036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_7_8" type="Node3D" parent="Props" unique_id=359549203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_8_8" type="Node3D" parent="Props" unique_id=1518235445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_15_8" type="Node3D" parent="Props" unique_id=766126092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_ne_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_16_8" type="Node3D" parent="Props" unique_id=1612077872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_17_8" type="Node3D" parent="Props" unique_id=876827707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_18_8" type="Node3D" parent="Props" unique_id=1044413475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_19_8" type="Node3D" parent="Props" unique_id=1741426841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_20_8" type="Node3D" parent="Props" unique_id=1518103884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_21_8" type="Node3D" parent="Props" unique_id=125973743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_22_8" type="Node3D" parent="Props" unique_id=402619740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_23_8" type="Node3D" parent="Props" unique_id=1556806596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_24_8" type="Node3D" parent="Props" unique_id=1989423253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_25_8" type="Node3D" parent="Props" unique_id=1230594435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_26_8" type="Node3D" parent="Props" unique_id=883036109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_27_8" type="Node3D" parent="Props" unique_id=677484326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_nw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_35_8" type="Node3D" parent="Props" unique_id=1765152521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_ne_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_36_8" type="Node3D" parent="Props" unique_id=1679926758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_37_8" type="Node3D" parent="Props" unique_id=577982322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.15, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_38_8" type="Node3D" parent="Props" unique_id=971220775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.05, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_39_8" type="Node3D" parent="Props" unique_id=1930086108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_8" type="Node3D" parent="Props" unique_id=1295684182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_41_8" type="Node3D" parent="Props" unique_id=1638537003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_42_8" type="Node3D" parent="Props" unique_id=62714635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.65, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_43_8" type="Node3D" parent="Props" unique_id=1846816623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.55, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_44_8" type="Node3D" parent="Props" unique_id=1706177955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.45, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_8" type="Node3D" parent="Props" unique_id=1999948571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_8" type="Node3D" parent="Props" unique_id=224743499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_47_8" type="Node3D" parent="Props" unique_id=371898051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.15, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_nw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_0_9" type="Node3D" parent="Props" unique_id=1218421836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 0, -9.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_9" type="Node3D" parent="Props" unique_id=2050499189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -9.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_6_9" type="Node3D" parent="Props" unique_id=659778376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.75, 0, -9.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_nsw"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_7_9" type="Node3D" parent="Props" unique_id=36998385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, -9.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_nsw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_8_9" type="Node3D" parent="Props" unique_id=968763417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -9.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_nw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_0_10" type="Node3D" parent="Props" unique_id=1181985074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 0, -8.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_10" type="Node3D" parent="Props" unique_id=615924753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -8.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_7_10" type="Node3D" parent="Props" unique_id=1785707027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, -8.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_8_10" type="Node3D" parent="Props" unique_id=988954031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -8.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_0_11" type="Node3D" parent="Props" unique_id=115544127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 0, -7.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_11" type="Node3D" parent="Props" unique_id=1560336429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -7.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_7_11" type="Node3D" parent="Props" unique_id=1050685638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, -7.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_8_11" type="Node3D" parent="Props" unique_id=929312102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -7.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_0_12" type="Node3D" parent="Props" unique_id=1948943842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 0, -6.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_12" type="Node3D" parent="Props" unique_id=1431760295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -6.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_7_12" type="Node3D" parent="Props" unique_id=1551071762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, -6.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_8_12" type="Node3D" parent="Props" unique_id=338981693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -6.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_0_13" type="Node3D" parent="Props" unique_id=253023067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 0, -5.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_13" type="Node3D" parent="Props" unique_id=1605805302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -5.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_7_13" type="Node3D" parent="Props" unique_id=1966024839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, -5.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_8_13" type="Node3D" parent="Props" unique_id=1083700493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -5.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_0_14" type="Node3D" parent="Props" unique_id=1128398663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_14" type="Node3D" parent="Props" unique_id=205975018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_7_14" type="Node3D" parent="Props" unique_id=1578499650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_8_14" type="Node3D" parent="Props" unique_id=639642331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_sw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_9_14" type="Node3D" parent="Props" unique_id=1709956531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.05, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_10_14" type="Node3D" parent="Props" unique_id=2033582738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.15, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_11_14" type="Node3D" parent="Props" unique_id=1201789117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_12_14" type="Node3D" parent="Props" unique_id=727005808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_13_14" type="Node3D" parent="Props" unique_id=1613281999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_14_14" type="Node3D" parent="Props" unique_id=1323259649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_15_14" type="Node3D" parent="Props" unique_id=1151053034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_16_14" type="Node3D" parent="Props" unique_id=1538440392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_17_14" type="Node3D" parent="Props" unique_id=1169367774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_18_14" type="Node3D" parent="Props" unique_id=1735254400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_19_14" type="Node3D" parent="Props" unique_id=1589474440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_20_14" type="Node3D" parent="Props" unique_id=1624996502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_21_14" type="Node3D" parent="Props" unique_id=803047876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_22_14" type="Node3D" parent="Props" unique_id=2012100287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_23_14" type="Node3D" parent="Props" unique_id=367291012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_24_14" type="Node3D" parent="Props" unique_id=834476774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_sw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_0_15" type="Node3D" parent="Props" unique_id=66554862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_15" type="Node3D" parent="Props" unique_id=647740608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_7_15" type="Node3D" parent="Props" unique_id=2077785633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_sw"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_8_15" type="Node3D" parent="Props" unique_id=45764161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_9_15" type="Node3D" parent="Props" unique_id=564690715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.05, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_10_15" type="Node3D" parent="Props" unique_id=433708036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.15, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_11_15" type="Node3D" parent="Props" unique_id=771905519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_12_15" type="Node3D" parent="Props" unique_id=2125198222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_13_15" type="Node3D" parent="Props" unique_id=1689100465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_14_15" type="Node3D" parent="Props" unique_id=1952458429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_15_15" type="Node3D" parent="Props" unique_id=95229999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_16_15" type="Node3D" parent="Props" unique_id=1204189953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_17_15" type="Node3D" parent="Props" unique_id=693942575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_18_15" type="Node3D" parent="Props" unique_id=1139859812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_19_15" type="Node3D" parent="Props" unique_id=674144251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_20_15" type="Node3D" parent="Props" unique_id=1788176009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_21_15" type="Node3D" parent="Props" unique_id=443242058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_22_15" type="Node3D" parent="Props" unique_id=567008134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_23_15" type="Node3D" parent="Props" unique_id=494496811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_24_15" type="Node3D" parent="Props" unique_id=2083599342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_sw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_25_15" type="Node3D" parent="Props" unique_id=1449796318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_sw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_0_16" type="Node3D" parent="Props" unique_id=713762170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 0, -3.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_16" type="Node3D" parent="Props" unique_id=1466062879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -3.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_24_16" type="Node3D" parent="Props" unique_id=1794756510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -3.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_25_16" type="Node3D" parent="Props" unique_id=220361735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -3.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_0_17" type="Node3D" parent="Props" unique_id=1919574715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 0, -2.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_17" type="Node3D" parent="Props" unique_id=1681388588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -2.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_24_17" type="Node3D" parent="Props" unique_id=580115002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -2.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_25_17" type="Node3D" parent="Props" unique_id=189031014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -2.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_0_18" type="Node3D" parent="Props" unique_id=669875100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 0, -1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_18" type="Node3D" parent="Props" unique_id=1700791084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_24_18" type="Node3D" parent="Props" unique_id=1765333892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_25_18" type="Node3D" parent="Props" unique_id=1763272078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_0_19" type="Node3D" parent="Props" unique_id=312013571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_ne_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_19" type="Node3D" parent="Props" unique_id=1855042715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_ne_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_2_19" type="Node3D" parent="Props" unique_id=38935925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.35, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_3_19" type="Node3D" parent="Props" unique_id=1402452761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.45, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_4_19" type="Node3D" parent="Props" unique_id=493479365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.55, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_5_19" type="Node3D" parent="Props" unique_id=334565714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.65, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_6_19" type="Node3D" parent="Props" unique_id=153122773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.75, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_7_19" type="Node3D" parent="Props" unique_id=1463141413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_8_19" type="Node3D" parent="Props" unique_id=1929840329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_9_19" type="Node3D" parent="Props" unique_id=1085076230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.05, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_10_19" type="Node3D" parent="Props" unique_id=528861265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.15, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_11_19" type="Node3D" parent="Props" unique_id=834926221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_12_19" type="Node3D" parent="Props" unique_id=1919358721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_13_19" type="Node3D" parent="Props" unique_id=1949368522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_14_19" type="Node3D" parent="Props" unique_id=1314759992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_15_19" type="Node3D" parent="Props" unique_id=1746641477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_16_19" type="Node3D" parent="Props" unique_id=1742083070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_17_19" type="Node3D" parent="Props" unique_id=570355145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_18_19" type="Node3D" parent="Props" unique_id=1839568505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_19_19" type="Node3D" parent="Props" unique_id=1376323889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_20_19" type="Node3D" parent="Props" unique_id=656159712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_21_19" type="Node3D" parent="Props" unique_id=1185577819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_22_19" type="Node3D" parent="Props" unique_id=1140793925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_23_19" type="Node3D" parent="Props" unique_id=2110150206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_24_19" type="Node3D" parent="Props" unique_id=332851213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_nw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_25_19" type="Node3D" parent="Props" unique_id=14318438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_nw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_40_19" type="Node3D" parent="Props" unique_id=295265530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_41_19" type="Node3D" parent="Props" unique_id=689490745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_42_19" type="Node3D" parent="Props" unique_id=557147940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.65, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_43_19" type="Node3D" parent="Props" unique_id=1126127893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.55, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_44_19" type="Node3D" parent="Props" unique_id=698935915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.45, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_45_19" type="Node3D" parent="Props" unique_id=143379496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_sw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_1_20" type="Node3D" parent="Props" unique_id=1176099068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, 0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_24_20" type="Node3D" parent="Props" unique_id=2087078816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_39_20" type="Node3D" parent="Props" unique_id=1945468612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, 0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_20" type="Node3D" parent="Props" unique_id=875247997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, 0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_41_20" type="Node3D" parent="Props" unique_id=179937099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_42_20" type="Node3D" parent="Props" unique_id=2138229971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.65, 0, 0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_43_20" type="Node3D" parent="Props" unique_id=296145639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.55, 0, 0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_44_20" type="Node3D" parent="Props" unique_id=1791153554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.45, 0, 0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_20" type="Node3D" parent="Props" unique_id=46758880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_sw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_46_20" type="Node3D" parent="Props" unique_id=662199075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_sw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_1_21" type="Node3D" parent="Props" unique_id=942965574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_ne_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_2_21" type="Node3D" parent="Props" unique_id=978510979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.35, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_3_21" type="Node3D" parent="Props" unique_id=1876321441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.45, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_4_21" type="Node3D" parent="Props" unique_id=2120763818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.55, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_5_21" type="Node3D" parent="Props" unique_id=933790432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.65, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_6_21" type="Node3D" parent="Props" unique_id=1939528040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.75, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_7_21" type="Node3D" parent="Props" unique_id=903964200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_8_21" type="Node3D" parent="Props" unique_id=667516918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_9_21" type="Node3D" parent="Props" unique_id=45445651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.05, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_10_21" type="Node3D" parent="Props" unique_id=1239747418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.15, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_11_21" type="Node3D" parent="Props" unique_id=573094071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_12_21" type="Node3D" parent="Props" unique_id=829948660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_13_21" type="Node3D" parent="Props" unique_id=2094136206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_14_21" type="Node3D" parent="Props" unique_id=2092561709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_15_21" type="Node3D" parent="Props" unique_id=26473920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_16_21" type="Node3D" parent="Props" unique_id=128733700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_17_21" type="Node3D" parent="Props" unique_id=584044884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_18_21" type="Node3D" parent="Props" unique_id=970884667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_19_21" type="Node3D" parent="Props" unique_id=432359018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_20_21" type="Node3D" parent="Props" unique_id=1805439133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_21_21" type="Node3D" parent="Props" unique_id=1756127084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_22_21" type="Node3D" parent="Props" unique_id=1520273398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_23_21" type="Node3D" parent="Props" unique_id=640703069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_24_21" type="Node3D" parent="Props" unique_id=1065038640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_nw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_39_21" type="Node3D" parent="Props" unique_id=1448934082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_21" type="Node3D" parent="Props" unique_id=247488033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_21" type="Node3D" parent="Props" unique_id=1239579255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_21" type="Node3D" parent="Props" unique_id=1759375378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_39_22" type="Node3D" parent="Props" unique_id=349590598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, 2.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_22" type="Node3D" parent="Props" unique_id=1411482414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, 2.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_22" type="Node3D" parent="Props" unique_id=470262588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 2.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_22" type="Node3D" parent="Props" unique_id=1397844660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 2.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_39_23" type="Node3D" parent="Props" unique_id=787352878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, 3.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_23" type="Node3D" parent="Props" unique_id=282729790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, 3.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_23" type="Node3D" parent="Props" unique_id=596329779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 3.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_23" type="Node3D" parent="Props" unique_id=1510702060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 3.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_39_24" type="Node3D" parent="Props" unique_id=1794923235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, 4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_24" type="Node3D" parent="Props" unique_id=1136056804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, 4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_24" type="Node3D" parent="Props" unique_id=1849037559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_24" type="Node3D" parent="Props" unique_id=1205703476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_39_25" type="Node3D" parent="Props" unique_id=1608827867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, 4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_25" type="Node3D" parent="Props" unique_id=432828695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, 4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_25" type="Node3D" parent="Props" unique_id=598361773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_25" type="Node3D" parent="Props" unique_id=2053973092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_39_26" type="Node3D" parent="Props" unique_id=325962634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, 5.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_26" type="Node3D" parent="Props" unique_id=562905694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, 5.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_26" type="Node3D" parent="Props" unique_id=204597117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 5.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_26" type="Node3D" parent="Props" unique_id=1693717266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 5.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_39_27" type="Node3D" parent="Props" unique_id=249871713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, 6.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_27" type="Node3D" parent="Props" unique_id=1847108591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, 6.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_27" type="Node3D" parent="Props" unique_id=1375324176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 6.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_27" type="Node3D" parent="Props" unique_id=917856088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 6.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_39_28" type="Node3D" parent="Props" unique_id=378738053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, 7.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_28" type="Node3D" parent="Props" unique_id=1710807969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, 7.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_28" type="Node3D" parent="Props" unique_id=1324218920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 7.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_28" type="Node3D" parent="Props" unique_id=422648224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 7.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_39_29" type="Node3D" parent="Props" unique_id=1474473754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, 8.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_29" type="Node3D" parent="Props" unique_id=210973205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, 8.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_29" type="Node3D" parent="Props" unique_id=794783784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 8.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_29" type="Node3D" parent="Props" unique_id=565485128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 8.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_39_30" type="Node3D" parent="Props" unique_id=1894691059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, 9.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_30" type="Node3D" parent="Props" unique_id=1622650175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, 9.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_30" type="Node3D" parent="Props" unique_id=45189852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 9.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_30" type="Node3D" parent="Props" unique_id=1766863815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 9.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_39_31" type="Node3D" parent="Props" unique_id=1797884888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, 10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_ne_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_31" type="Node3D" parent="Props" unique_id=33910336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, 10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_ne_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_41_31" type="Node3D" parent="Props" unique_id=968359467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_ne"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_31" type="Node3D" parent="Props" unique_id=153888220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_31" type="Node3D" parent="Props" unique_id=1806035086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_24_32" type="Node3D" parent="Props" unique_id=2132596764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_25_32" type="Node3D" parent="Props" unique_id=64709836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_26_32" type="Node3D" parent="Props" unique_id=1765556666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_27_32" type="Node3D" parent="Props" unique_id=13994576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_28_32" type="Node3D" parent="Props" unique_id=541291228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_29_32" type="Node3D" parent="Props" unique_id=1720916452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_30_32" type="Node3D" parent="Props" unique_id=593594172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_31_32" type="Node3D" parent="Props" unique_id=1927265677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_32_32" type="Node3D" parent="Props" unique_id=709143844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_33_32" type="Node3D" parent="Props" unique_id=287698565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.55, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_34_32" type="Node3D" parent="Props" unique_id=1336133830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.45, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_35_32" type="Node3D" parent="Props" unique_id=1137423993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_36_32" type="Node3D" parent="Props" unique_id=2019639414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_37_32" type="Node3D" parent="Props" unique_id=1596188512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.15, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_sw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_38_32" type="Node3D" parent="Props" unique_id=351857722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.05, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_39_32" type="Node3D" parent="Props" unique_id=1729943350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_32" type="Node3D" parent="Props" unique_id=642915137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_41_32" type="Node3D" parent="Props" unique_id=1592542320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_32" type="Node3D" parent="Props" unique_id=788533289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_32" type="Node3D" parent="Props" unique_id=582039717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_23_33" type="Node3D" parent="Props" unique_id=1806758040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_24_33" type="Node3D" parent="Props" unique_id=476800309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_25_33" type="Node3D" parent="Props" unique_id=1848730262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_26_33" type="Node3D" parent="Props" unique_id=1934369621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_27_33" type="Node3D" parent="Props" unique_id=2122094114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_28_33" type="Node3D" parent="Props" unique_id=537591403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_29_33" type="Node3D" parent="Props" unique_id=652895824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_30_33" type="Node3D" parent="Props" unique_id=1571583913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_31_33" type="Node3D" parent="Props" unique_id=1440229173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_32_33" type="Node3D" parent="Props" unique_id=1222774848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_33_33" type="Node3D" parent="Props" unique_id=124977440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.55, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_34_33" type="Node3D" parent="Props" unique_id=845720979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.45, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_35_33" type="Node3D" parent="Props" unique_id=2090099756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_36_33" type="Node3D" parent="Props" unique_id=206486741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_37_33" type="Node3D" parent="Props" unique_id=2082593996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.15, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_sw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_38_33" type="Node3D" parent="Props" unique_id=2019112683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.05, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_39_33" type="Node3D" parent="Props" unique_id=703756772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_s"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_33" type="Node3D" parent="Props" unique_id=242252806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_sew_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_41_33" type="Node3D" parent="Props" unique_id=388466151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_33" type="Node3D" parent="Props" unique_id=2004691080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_33" type="Node3D" parent="Props" unique_id=406363988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_22_34" type="Node3D" parent="Props" unique_id=1183504418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, 13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_23_34" type="Node3D" parent="Props" unique_id=288343194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, 13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_24_34" type="Node3D" parent="Props" unique_id=1794828622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_37_34" type="Node3D" parent="Props" unique_id=484329145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.15, 0, 13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_sw"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_38_34" type="Node3D" parent="Props" unique_id=491981473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.05, 0, 13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_se"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_34" type="Node3D" parent="Props" unique_id=467499483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, 13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_sew"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_34" type="Node3D" parent="Props" unique_id=107102307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_34" type="Node3D" parent="Props" unique_id=2038723234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_22_35" type="Node3D" parent="Props" unique_id=515534686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, 13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_23_35" type="Node3D" parent="Props" unique_id=1297676426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, 13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_35" type="Node3D" parent="Props" unique_id=24617934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_35" type="Node3D" parent="Props" unique_id=1421484075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_22_36" type="Node3D" parent="Props" unique_id=1168522643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, 14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_23_36" type="Node3D" parent="Props" unique_id=469406264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, 14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_36" type="Node3D" parent="Props" unique_id=2055892252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_46_36" type="Node3D" parent="Props" unique_id=1507078924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_22_37" type="Node3D" parent="Props" unique_id=1068414899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_ne_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_23_37" type="Node3D" parent="Props" unique_id=1104752730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_ne_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_24_37" type="Node3D" parent="Props" unique_id=2101949376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_25_37" type="Node3D" parent="Props" unique_id=1641943599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_26_37" type="Node3D" parent="Props" unique_id=1538260773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_27_37" type="Node3D" parent="Props" unique_id=1394040685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_28_37" type="Node3D" parent="Props" unique_id=112964680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_29_37" type="Node3D" parent="Props" unique_id=1556530669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_30_37" type="Node3D" parent="Props" unique_id=1717578901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_31_37" type="Node3D" parent="Props" unique_id=1211666048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_32_37" type="Node3D" parent="Props" unique_id=1742171399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_33_37" type="Node3D" parent="Props" unique_id=1585800545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.55, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_34_37" type="Node3D" parent="Props" unique_id=1442720398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.45, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_35_37" type="Node3D" parent="Props" unique_id=367200151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_36_37" type="Node3D" parent="Props" unique_id=768549139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_37_37" type="Node3D" parent="Props" unique_id=453509470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.15, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_38_37" type="Node3D" parent="Props" unique_id=1208440045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.05, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_39_37" type="Node3D" parent="Props" unique_id=1005980880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_37" type="Node3D" parent="Props" unique_id=97659330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_41_37" type="Node3D" parent="Props" unique_id=1583536218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_42_37" type="Node3D" parent="Props" unique_id=703238266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.65, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_43_37" type="Node3D" parent="Props" unique_id=1338568194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.55, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_44_37" type="Node3D" parent="Props" unique_id=128345459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.45, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_37" type="Node3D" parent="Props" unique_id=1593737313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_nw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_46_37" type="Node3D" parent="Props" unique_id=934061520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_nw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_23_38" type="Node3D" parent="Props" unique_id=15765459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, 16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_e_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_45_38" type="Node3D" parent="Props" unique_id=1619675159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_23_39" type="Node3D" parent="Props" unique_id=605795446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_ne_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_24_39" type="Node3D" parent="Props" unique_id=1511661646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_25_39" type="Node3D" parent="Props" unique_id=235221499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_26_39" type="Node3D" parent="Props" unique_id=1622161883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_27_39" type="Node3D" parent="Props" unique_id=1045727591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_28_39" type="Node3D" parent="Props" unique_id=645218306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_29_39" type="Node3D" parent="Props" unique_id=1456197906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_30_39" type="Node3D" parent="Props" unique_id=586698485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_31_39" type="Node3D" parent="Props" unique_id=1565295000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_32_39" type="Node3D" parent="Props" unique_id=1348608891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_33_39" type="Node3D" parent="Props" unique_id=1291867197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.55, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_34_39" type="Node3D" parent="Props" unique_id=1829141430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.45, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_35_39" type="Node3D" parent="Props" unique_id=1808808678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_36_39" type="Node3D" parent="Props" unique_id=1827659434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_37_39" type="Node3D" parent="Props" unique_id=1195224210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.15, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_38_39" type="Node3D" parent="Props" unique_id=300251992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.05, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_39_39" type="Node3D" parent="Props" unique_id=2033218441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_40_39" type="Node3D" parent="Props" unique_id=687631476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_41_39" type="Node3D" parent="Props" unique_id=1197225800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_42_39" type="Node3D" parent="Props" unique_id=1920593505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.65, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_43_39" type="Node3D" parent="Props" unique_id=306340504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.55, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="TierEnvb1f_44_39" type="Node3D" parent="Props" unique_id=1633323003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.45, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="Cornerb1f_45_39" type="Node3D" parent="Props" unique_id=1889831717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, 17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/wall_envd_nw_hi"
+model_scale = 0.9
+collide = false
+fade_when_blocking = true
+
+[node name="RockTopb1f1_0" type="Node3D" parent="Props" unique_id=1496177693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.9, 0.912, 0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_fill"
+model_scale = 0.9
+model_stretch = Vector3(22, 1, 1)
+model_uv_scale = Vector2(22, 1)
+collide = false
+fade_when_blocking = true
+
+[node name="RockTopb1f1_1" type="Node3D" parent="Props" unique_id=1793020003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0.912, -11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_fill"
+model_scale = 0.9
+model_stretch = Vector3(11, 1, 1)
+model_uv_scale = Vector2(11, 1)
+collide = false
+fade_when_blocking = true
+
+[node name="RockTopb1f1_2" type="Node3D" parent="Props" unique_id=663138656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.45, 0.912, 16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_fill"
+model_scale = 0.9
+model_stretch = Vector3(21, 1, 1)
+model_uv_scale = Vector2(21, 1)
+collide = false
+fade_when_blocking = true
+
+[node name="RockTopb1f1_3" type="Node3D" parent="Props" unique_id=1142095595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0.912, -11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_fill"
+model_scale = 0.9
+model_stretch = Vector3(11, 1, 1)
+model_uv_scale = Vector2(11, 1)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_0" type="Node3D" parent="Props" unique_id=611364862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 1.812, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(3.825, 1, 0.1125)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_1" type="Node3D" parent="Props" unique_id=541297176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 1.812, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(0.225, 1, 0.1125)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_2" type="Node3D" parent="Props" unique_id=592780875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.15, 1.812, 9)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(0.225, 1, 2.25)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_3" type="Node3D" parent="Props" unique_id=335564156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 1.812, 6.3)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(8.55, 1, 1.125)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_4" type="Node3D" parent="Props" unique_id=669628947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 1.812, 11.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(5.175, 1, 0.1125)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_5" type="Node3D" parent="Props" unique_id=1314352498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, 1.812, 12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(4.95, 1, 0.1125)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_6" type="Node3D" parent="Props" unique_id=1691342919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 1.812, 15.3)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(4.725, 1, 0.675)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_7" type="Node3D" parent="Props" unique_id=1622903744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, 1.812, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(1.8, 1, 0.1125)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_8" type="Node3D" parent="Props" unique_id=460492162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, 1.812, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(1.35, 1, 0.1125)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_9" type="Node3D" parent="Props" unique_id=1568646534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 1.812, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(1.125, 1, 1.2375)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_10" type="Node3D" parent="Props" unique_id=105013828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 1.812, -8.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(0.225, 1, 0.7875)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_11" type="Node3D" parent="Props" unique_id=137560666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 1.812, -7.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(7.425, 1, 0.5625)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_12" type="Node3D" parent="Props" unique_id=1770383232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.812, 17.1)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(0.225, 1, 0.225)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_13" type="Node3D" parent="Props" unique_id=430066421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 1.812, -4.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(5.175, 1, 0.1125)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_14" type="Node3D" parent="Props" unique_id=2133607022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 1.812, 0.9)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(3.15, 1, 0.225)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_15" type="Node3D" parent="Props" unique_id=957961491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.7, 1.812, -2.7)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(4.95, 1, 0.45)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_16" type="Node3D" parent="Props" unique_id=1072986127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 1.812, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(3.15, 1, 0.1125)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_17" type="Node3D" parent="Props" unique_id=477300464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.812, -17.55)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(2.7, 1, 0.1125)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_18" type="Node3D" parent="Props" unique_id=1674541052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 1.812, -10.8)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(1.575, 1, 0.225)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_19" type="Node3D" parent="Props" unique_id=1981603241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 1.812, -16.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(1.8, 1, 0.1125)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_20" type="Node3D" parent="Props" unique_id=1864297539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 1.812, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(1.575, 1, 0.1125)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_21" type="Node3D" parent="Props" unique_id=1255106175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 1.812, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(1.35, 1, 0.1125)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_22" type="Node3D" parent="Props" unique_id=1104824649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 1.812, -13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(1.125, 1, 0.3375)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_23" type="Node3D" parent="Props" unique_id=1307436131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.7, 1.812, -0.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(0.45, 1, 0.1125)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_24" type="Node3D" parent="Props" unique_id=345328852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.7, 1.812, 17.1)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(0.45, 1, 0.225)
+collide = false
+fade_when_blocking = true
+
+[node name="Voidb1f2_25" type="Node3D" parent="Props" unique_id=766168464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.15, 1.812, 8.1)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/void"
+model_stretch = Vector3(0.225, 1, 2.025)
+collide = false
+fade_when_blocking = true
+
+[node name="Wallb1fBlock0" type="Node3D" parent="Props" unique_id=611155029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.1)
+visible = false
+script = ExtResource("6")
+size = Vector3(43, 1.8, 1.6)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock1" type="Node3D" parent="Props" unique_id=1565449638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0, -15.75)
+visible = false
+script = ExtResource("6")
+size = Vector3(16, 1.8, 0.7)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock2" type="Node3D" parent="Props" unique_id=1503132631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -15.75)
+visible = false
+script = ExtResource("6")
+size = Vector3(12.4, 1.8, 0.7)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock3" type="Node3D" parent="Props" unique_id=1303653748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.15, 0, 0.9)
+visible = false
+script = ExtResource("6")
+size = Vector3(0.7, 1.8, 34)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock4" type="Node3D" parent="Props" unique_id=644265295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.7, 0, 1.35)
+visible = false
+script = ExtResource("6")
+size = Vector3(1.6, 1.8, 33.1)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock5" type="Node3D" parent="Props" unique_id=2118119484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, 0, -14.85)
+visible = false
+script = ExtResource("6")
+size = Vector3(8.8, 1.8, 0.7)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock6" type="Node3D" parent="Props" unique_id=157504448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 0, -14.85)
+visible = false
+script = ExtResource("6")
+size = Vector3(11.5, 1.8, 0.7)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock7" type="Node3D" parent="Props" unique_id=956057353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 0, -14.85)
+visible = false
+script = ExtResource("6")
+size = Vector3(1.6, 1.8, 0.7)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock8" type="Node3D" parent="Props" unique_id=1994225198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 0, -9)
+visible = false
+script = ExtResource("6")
+size = Vector3(7.9, 1.8, 10.6)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock9" type="Node3D" parent="Props" unique_id=38815035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -13.95)
+visible = false
+script = ExtResource("6")
+size = Vector3(8.8, 1.8, 0.7)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock10" type="Node3D" parent="Props" unique_id=608639283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 0, -0.45)
+visible = false
+script = ExtResource("6")
+size = Vector3(7.9, 1.8, 25.9)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock11" type="Node3D" parent="Props" unique_id=69298410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, -8.1)
+visible = false
+script = ExtResource("6")
+size = Vector3(9.7, 1.8, 8.8)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock12" type="Node3D" parent="Props" unique_id=1776209702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, -5.85)
+visible = false
+script = ExtResource("6")
+size = Vector3(9.7, 1.8, 13.3)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock13" type="Node3D" parent="Props" unique_id=152135137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.75, 0, -9.45)
+visible = false
+script = ExtResource("6")
+size = Vector3(0.7, 1.8, 0.7)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock14" type="Node3D" parent="Props" unique_id=1622031389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.65, 0, -7.65)
+visible = false
+script = ExtResource("6")
+size = Vector3(0.7, 1.8, 0.7)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock15" type="Node3D" parent="Props" unique_id=1753856427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 4.5)
+visible = false
+script = ExtResource("6")
+size = Vector3(2.5, 1.8, 16)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock16" type="Node3D" parent="Props" unique_id=1314233445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.9, 0, 8.55)
+visible = false
+script = ExtResource("6")
+size = Vector3(19.6, 1.8, 18.7)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock17" type="Node3D" parent="Props" unique_id=2017865320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.05, 0, 6.75)
+visible = false
+script = ExtResource("6")
+size = Vector3(4.3, 1.8, 11.5)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock18" type="Node3D" parent="Props" unique_id=52236697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 0, 9.45)
+visible = false
+script = ExtResource("6")
+size = Vector3(1.6, 1.8, 16.9)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock19" type="Node3D" parent="Props" unique_id=1565824358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 11.25)
+visible = false
+script = ExtResource("6")
+size = Vector3(0.7, 1.8, 2.5)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock20" type="Node3D" parent="Props" unique_id=238457259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 13.05)
+visible = false
+script = ExtResource("6")
+size = Vector3(0.7, 1.8, 0.7)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock21" type="Node3D" parent="Props" unique_id=1370293498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, 13.05)
+visible = false
+script = ExtResource("6")
+size = Vector3(1.6, 1.8, 0.7)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock22" type="Node3D" parent="Props" unique_id=1065125362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0, 13.05)
+visible = false
+script = ExtResource("6")
+size = Vector3(0.7, 1.8, 0.7)
+color = Color(0, 0, 0, 1)
+
+[node name="Wallb1fBlock23" type="Node3D" parent="Props" unique_id=651804047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.45, 0, 16.65)
+visible = false
+script = ExtResource("6")
+size = Vector3(18.7, 1.8, 2.5)
+color = Color(0, 0, 0, 1)
+
+[node name="TrampledMushroom1" type="Node3D" parent="Props" unique_id=762990782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, -2.25)
+script = ExtResource("7")
+texture = "res://assets/sprites/prop_mushroom_tiny_blue.png"
+height = 0.3
+requires_flag = "FLAG_MTMOON_ROCKET_BEATEN"
+
+[node name="TrampledMushroom2" type="Node3D" parent="Props" unique_id=420635567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, -2.25)
+script = ExtResource("7")
+texture = "res://assets/sprites/prop_mushroom_tiny_pair.png"
+height = 0.35
+requires_flag = "FLAG_MTMOON_ROCKET_BEATEN"
+
+[node name="TinyRockb1f_5_11" type="Node3D" parent="Props" unique_id=1642765406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.65, 0, -7.65)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_card_small"
+model_scale = 0.9
+collide = false
+billboard = true
+
+[node name="RockCardb1f_39_34" type="Node3D" parent="Props" unique_id=625012619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, 13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_card_small"
+model_scale = 0.9
+collide = false
+billboard = true
+
+[node name="RockCardb1f_41_30" type="Node3D" parent="Props" unique_id=1802776646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 9.45)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_card_small"
+model_scale = 0.9
+collide = false
+billboard = true
+
+[node name="RockCardb1f_6_8" type="Node3D" parent="Props" unique_id=810232598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.75, 0, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_card"
+model_scale = 0.9
+collide = false
+billboard = true
+
+[node name="RockCardb1f_41_34" type="Node3D" parent="Props" unique_id=1871320990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_card_small"
+model_scale = 0.9
+collide = false
+billboard = true
+
+[node name="RockCardb1f_2_18" type="Node3D" parent="Props" unique_id=2032579213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.35, 0, -1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_card"
+model_scale = 0.9
+collide = false
+billboard = true
+
+[node name="RockCardb1f_6_3" type="Node3D" parent="Props" unique_id=1275862769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.75, 0, -14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_card_small"
+model_scale = 0.9
+collide = false
+billboard = true
+
+[node name="RockCardb1f_36_5" type="Node3D" parent="Props" unique_id=1770138229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0, -13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_card_small"
+model_scale = 0.9
+collide = false
+billboard = true
+
+[node name="RockCardb1f_41_21" type="Node3D" parent="Props" unique_id=1591443867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 1.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_card"
+model_scale = 0.9
+collide = false
+billboard = true
+
+[node name="RockCardb1f_41_2" type="Node3D" parent="Props" unique_id=1176610905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_card_small"
+model_scale = 0.9
+collide = false
+billboard = true
+
+[node name="RockCardb1f_36_34" type="Node3D" parent="Props" unique_id=678588739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0, 13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_card"
+model_scale = 0.9
+collide = false
+billboard = true
+
+[node name="RockCardb1f_24_36" type="Node3D" parent="Props" unique_id=1856657383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 14.85)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_card"
+model_scale = 0.9
+collide = false
+billboard = true
+
+[node name="RockCardb1f_18_2" type="Node3D" parent="Props" unique_id=1497184331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_card"
+model_scale = 0.9
+collide = false
+billboard = true
+
+[node name="RockCardb1f_46_2" type="Node3D" parent="Props" unique_id=1977917433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, -15.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_card"
+model_scale = 0.9
+collide = false
+billboard = true
+
+[node name="RockCardb1f_25_34" type="Node3D" parent="Props" unique_id=39972100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/rock_card_small"
+model_scale = 0.9
+collide = false
+billboard = true
+
+[node name="FloorPatchb1f_5_5" type="Node3D" parent="Props" unique_id=822979383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.65, 0.01, -13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/floor_patch_big"
+model_scale = 0.9
+collide = false
+
+[node name="FloorPatchb1f_5_4" type="Node3D" parent="Props" unique_id=50735020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.65, 0.01, -13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/floor_patch_big"
+model_scale = 0.9
+collide = false
+
+[node name="FloorPatchb1f_5_6" type="Node3D" parent="Props" unique_id=529155139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.65, 0.01, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/floor_patch_big"
+model_scale = 0.9
+collide = false
+
+[node name="FloorPatchb1f_42_35" type="Node3D" parent="Props" unique_id=2145633531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.65, 0.01, 13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/floor_patch"
+model_scale = 0.9
+collide = false
+
+[node name="FloorPatchb1f_4_6" type="Node3D" parent="Props" unique_id=684771016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.55, 0.01, -12.15)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/floor_patch"
+model_scale = 0.9
+collide = false
+
+[node name="FloorPatchb1f_43_35" type="Node3D" parent="Props" unique_id=809728135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.55, 0.01, 13.95)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/floor_patch"
+model_scale = 0.9
+collide = false
+
+[node name="FloorPatchb1f_4_5" type="Node3D" parent="Props" unique_id=1626613656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.55, 0.01, -13.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/floor_patch"
+model_scale = 0.9
+collide = false
+
+[node name="GardenMushroom1" type="Node3D" parent="Props" unique_id=1832161544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -1.35)
+script = ExtResource("7")
+texture = "res://assets/sprites/prop_mushroom_tiny_tan.png"
+height = 0.3
+
+[node name="GardenMushroom2" type="Node3D" parent="Props" unique_id=1599192137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.05, 0, -3.15)
+script = ExtResource("7")
+texture = "res://assets/sprites/prop_mushroom_tiny_blue.png"
+height = 0.3
+
+[node name="GardenMushroom3" type="Node3D" parent="Props" unique_id=1485674907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.15, 0, -1.35)
+script = ExtResource("7")
+texture = "res://assets/sprites/prop_mushroom_tiny_cluster.png"
+height = 0.35
+
+[node name="GardenMushroom4" type="Node3D" parent="Props" unique_id=744861242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0, -3.15)
+script = ExtResource("7")
+texture = "res://assets/sprites/prop_mushroom_tiny_pair.png"
+height = 0.35
+
+[node name="GardenMushroom5" type="Node3D" parent="Props" unique_id=1511137667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0, -1.35)
+script = ExtResource("7")
+texture = "res://assets/sprites/prop_mushroom_tiny_tan.png"
+height = 0.3
+
+[node name="GardenMushroom6" type="Node3D" parent="Props" unique_id=1789908345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 0, -3.15)
+script = ExtResource("7")
+texture = "res://assets/sprites/prop_mushroom_tiny_blue.png"
+height = 0.3
+
+[node name="GardenMushroom7" type="Node3D" parent="Props" unique_id=962119858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 0, -1.35)
+script = ExtResource("7")
+texture = "res://assets/sprites/prop_mushroom_tiny_cluster.png"
+height = 0.35
+
+[node name="GardenMushroom8" type="Node3D" parent="Props" unique_id=953946649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.75, 0, -6.75)
+script = ExtResource("7")
+texture = "res://assets/sprites/prop_mushroom_tiny_pair.png"
+height = 0.35
+
+[node name="GardenMushroom9" type="Node3D" parent="Props" unique_id=1880024152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.65, 0, -14.85)
+script = ExtResource("7")
+texture = "res://assets/sprites/prop_mushroom_tiny_tan.png"
+height = 0.3
+
+[node name="GardenMushroom10" type="Node3D" parent="Props" unique_id=1142229046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.75, 0, -11.25)
+script = ExtResource("7")
+texture = "res://assets/sprites/prop_mushroom_tiny_blue.png"
+height = 0.3
+
+[node name="GardenMushroom11" type="Node3D" parent="Props" unique_id=1690681929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.75, 0, -8.55)
+script = ExtResource("7")
+texture = "res://assets/sprites/prop_mushroom_tiny_cluster.png"
+height = 0.35
+
+[node name="GardenMushroom12" type="Node3D" parent="Props" unique_id=2086857381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.75, 0, -13.05)
+script = ExtResource("7")
+texture = "res://assets/sprites/prop_mushroom_tiny_pair.png"
+height = 0.35
+
+[node name="GardenPatch1" type="Node3D" parent="Props" unique_id=573075636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0.01, -2.25)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/floor_patch_big"
+model_scale = 0.9
+collide = false
+
+[node name="GardenPatch2" type="Node3D" parent="Props" unique_id=464350647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.45, 0.01, -6.75)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/floor_patch_big"
+model_scale = 0.9
+collide = false
+
+[node name="GardenPatch3" type="Node3D" parent="Props" unique_id=1116470796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.55, 0.01, -4.05)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/floor_patch"
+model_scale = 0.9
+collide = false
+
+[node name="GardenPatch4" type="Node3D" parent="Props" unique_id=838150545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.45, 0.01, -10.35)
+script = ExtResource("5")
+base = "res://assets/models/"
+model = "hgss/mt_moon/floor_patch"
+model_scale = 0.9
+collide = false
+
+[node name="Lamp0" type="OmniLight3D" parent="." unique_id=1449841332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 1.4, -13.95)
+light_color = Color(0.82, 0.88, 1, 1)
+light_energy = 4.2
+shadow_enabled = true
+omni_range = 10.0
+
+[node name="NPC_RocketShakedownM" parent="." unique_id=50516306 instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, -3.15)
+npc_name = "Rocket Grunt"
+sprite_sheet = ExtResource("9")
+lines = PackedStringArray("Hand over your POKéMON, kid.", "This garden is TEAM ROCKET\'s now.")
+hidden_by_flag = "mtmoon_rocket_shakedown"
+
+[node name="NPC_RocketShakedownF" parent="." unique_id=2049015468 instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, -3.15)
+npc_name = "Rocket Grunt"
+sprite_sheet = ExtResource("10")
+lines = PackedStringArray("Aw, look at the little TRAINER.", "Beat it before the boss sees you.")
+hidden_by_flag = "mtmoon_rocket_shakedown"
+
+[node name="MMB1FGarden1" type="Node3D" parent="." unique_id=1307553981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.55, 0, -3.15)
+script = ExtResource("11")
+encounter_table = "res://data/encounters/mt_moon_b1f.json"
+size = Vector2(4.5, 4.5)
+roam_radius = 12.0
+
+[node name="MMB1FGarden2" type="Node3D" parent="." unique_id=1144254827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.55, 0, -4.95)
+script = ExtResource("11")
+encounter_table = "res://data/encounters/mt_moon_b1f.json"
+size = Vector2(4.5, 4.5)
+roam_radius = 12.0
+
+[node name="MMB1FPocket11" type="Node3D" parent="." unique_id=845457738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.55, 0, 13.95)
+script = ExtResource("11")
+encounter_table = "res://data/encounters/mt_moon_b1f.json"
+size = Vector2(4.5, 4.5)
+max_alive = 2
+roam_radius = 8.0
+
+[node name="MMB1FPocket21" type="Node3D" parent="." unique_id=189839189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, -13.95)
+script = ExtResource("11")
+encounter_table = "res://data/encounters/mt_moon_b1f.json"
+size = Vector2(4.5, 4.5)
+max_alive = 2
+roam_radius = 8.0
+
+[node name="MMB1FPocket31" type="Node3D" parent="." unique_id=1289468598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.65, 0, -13.95)
+script = ExtResource("11")
+encounter_table = "res://data/encounters/mt_moon_b1f.json"
+size = Vector2(4.5, 4.5)
+max_alive = 2
+roam_radius = 8.0
+
+[node name="GardenForage" type="Node3D" parent="." unique_id=1740972811]
+script = ExtResource("12")
+spots = PackedVector3Array(-18.45, 0, -10.35, -17.55, 0, -10.35, -18.45, 0, -9.45, -17.55, 0, -9.45, -18.45, 0, -8.55, -18.45, 0, -7.65, -18.45, 0, -6.75, -18.45, 0, -5.85, -17.55, 0, -5.85, -16.65, 0, -5.85, -18.45, 0, -4.95, -17.55, 0, -4.95, -16.65, 0, -4.95, -18.45, 0, -4.05, -17.55, 0, -4.05, -16.65, 0, -4.05, -18.45, 0, -3.15, -17.55, 0, -3.15, -16.65, 0, -3.15, -18.45, 0, -2.25, -17.55, 0, -2.25, -16.65, 0, -2.25, -15.75, 0, -2.25, -14.85, 0, -2.25, -13.95, 0, -2.25, -13.05, 0, -2.25, -12.15, 0, -2.25, -11.25, 0, -2.25, -10.35, 0, -2.25, -9.45, 0, -2.25, -8.55, 0, -2.25, -7.65, 0, -2.25, -6.75, 0, -2.25, -5.85, 0, -2.25)
+
+[node name="RocketShakedownTrigger" type="Area3D" parent="." unique_id=438240504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, -2.7)
+script = ExtResource("13")
+event = "mt_moon_shakedown"
+requires_flags = PackedStringArray()
+blocks_flags = PackedStringArray("mtmoon_rocket_shakedown")
+size = Vector3(3, 3, 2.6)
+
+[node name="Ladder1FUp1" parent="." unique_id=211979562 instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.45, 0, -14.85)
+target_scene = "res://scenes/interiors/mt_moon_interiors.tscn"
+target_spawn = "mm_1f_from_b1f_1"
+
+[node name="Ladder1FUp2" parent="." unique_id=599904109 instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -13.95)
+target_scene = "res://scenes/interiors/mt_moon_interiors.tscn"
+target_spawn = "mm_1f_from_b1f_2"
+
+[node name="Ladder1FUp3" parent="." unique_id=1462563945 instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.55, 0, 1.35)
+target_scene = "res://scenes/interiors/mt_moon_interiors.tscn"
+target_spawn = "mm_1f_from_b1f_3"
+
+[node name="Ladder2FDown1" parent="." unique_id=58970269 instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, -1.35)
+target_scene = "res://scenes/interiors/mt_moon_interiors.tscn"
+target_spawn = "mm_b2f_from_b1f_1"
+
+[node name="Ladder2FDown2" parent="." unique_id=857555990 instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, -13.05)
+target_scene = "res://scenes/interiors/mt_moon_interiors.tscn"
+target_spawn = "mm_b2f_from_b1f_2"
+
+[node name="Ladder2FDown3" parent="." unique_id=1758753918 instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, 14.85)
+target_scene = "res://scenes/interiors/mt_moon_interiors.tscn"
+target_spawn = "mm_b2f_from_b1f_3"
+
+[node name="Ladder2FDown4" parent="." unique_id=640391937 instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.95, 0, -13.95)
+target_scene = "res://scenes/interiors/mt_moon_interiors.tscn"
+target_spawn = "mm_b2f_from_b1f_4"
+
+[node name="mm_b1f_east_in" type="Marker3D" parent="." unique_id=1130850644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.65, 0, -14.85)
+script = ExtResource("15")
+facing = 3
+
+[node name="mm_b1f_from_1f_1" type="Marker3D" parent="." unique_id=872698803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.45, 0, -13.05)
+script = ExtResource("15")
+
+[node name="mm_b1f_from_1f_2" type="Marker3D" parent="." unique_id=1641718381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, -14.85)
+script = ExtResource("15")
+
+[node name="mm_b1f_from_1f_3" type="Marker3D" parent="." unique_id=725310315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.65, 0, 3.15)
+script = ExtResource("15")
+
+[node name="mm_b1f_from_b2f_1" type="Marker3D" parent="." unique_id=923421387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, -2.25)
+script = ExtResource("15")
+
+[node name="mm_b1f_from_b2f_2" type="Marker3D" parent="." unique_id=1087833934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, -14.85)
+script = ExtResource("15")
+
+[node name="mm_b1f_from_b2f_3" type="Marker3D" parent="." unique_id=27987189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, 13.95)
+script = ExtResource("15")
+
+[node name="mm_b1f_from_b2f_4" type="Marker3D" parent="." unique_id=880099295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, -13.95)
+script = ExtResource("15")
+
+[node name="ExitDoor" parent="." unique_id=499509011 instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35, 0, -13.95)
+target_scene = "res://scenes/world/overworld.tscn"
+target_spawn = "r4_east_mouth"

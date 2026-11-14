@@ -1,0 +1,1018 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cqrhwq541w4b0" path="res://scripts/world/zone.gd" id="1"]
+[ext_resource type="Script" uid="uid://dsrisntadms64" path="res://scripts/world/world_builder.gd" id="2"]
+[ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="4"]
+[ext_resource type="Script" uid="uid://b3thag1pwxb7w" path="res://scripts/spawn_zone.gd" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="6"]
+[ext_resource type="Script" uid="uid://cg51640j4full" path="res://scripts/trainer.gd" id="7"]
+[ext_resource type="Texture2D" uid="uid://dmfr6q2w1drs" path="res://assets/sprites/npc_swimmer_m.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://c7f8vrfuu325i" path="res://assets/sprites/npc_swimmer_f.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://b7n6omo444yle" path="res://assets/sprites/npc_lass.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://bc254ht080h63" path="res://assets/sprites/npc_camper.png" id="11"]
+[ext_resource type="Script" uid="uid://cfra8s1cw4euk" path="res://scripts/world/sign_post.gd" id="12"]
+[ext_resource type="Script" uid="uid://duiuago7coixe" path="res://scripts/world/item_pickup.gd" id="13"]
+[ext_resource type="Script" uid="uid://cq5o0taun2ekv" path="res://scripts/world/static_mon.gd" id="14"]
+
+[node name="Zone_route_20" type="Node3D" unique_id=1775469916]
+script = ExtResource("1")
+zone_id = "route_20"
+display_name = "ROUTE 20"
+
+[node name="World" type="Node3D" parent="." unique_id=1194034299]
+script = ExtResource("2")
+map_file = "res://data/maps/route_20.json"
+
+[node name="Doors" type="Node3D" parent="." unique_id=615296886]
+
+[node name="r20_entrance" type="Marker3D" parent="Doors" unique_id=352634104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 249, 0, 240.5)
+script = ExtResource("3")
+
+[node name="r20_exit" type="Marker3D" parent="Doors" unique_id=313311317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197, 0, 232)
+script = ExtResource("3")
+
+[node name="r20_big" type="Marker3D" parent="Doors" unique_id=1146831275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137, 0, 225)
+script = ExtResource("3")
+
+[node name="r20_roger" type="Marker3D" parent="Doors" unique_id=31942794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173, 0, 231)
+script = ExtResource("3")
+
+[node name="Door_seafoam_east" parent="Doors" unique_id=32166064 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 246.6, 0, 242)
+target_scene = "res://scenes/interiors/seafoam_interiors.tscn"
+target_spawn = "sf_east_in"
+
+[node name="r20_entrance2" type="Marker3D" parent="Doors" unique_id=803896396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 246.6, 0, 243.6)
+script = ExtResource("3")
+
+[node name="Door_seafoam_west" parent="Doors" unique_id=1102249750 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.4, 0, 234)
+target_scene = "res://scenes/interiors/seafoam_interiors.tscn"
+target_spawn = "sf_west_in"
+
+[node name="r20_exit2" type="Marker3D" parent="Doors" unique_id=1398184554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.4, 0, 235.6)
+script = ExtResource("3")
+
+[node name="Markers" type="Node3D" parent="." unique_id=509823882]
+
+[node name="R20LandingEast" type="Marker3D" parent="Markers" unique_id=1440370801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 248.5, 0, 242)
+
+[node name="R20LandingWest" type="Marker3D" parent="Markers" unique_id=682158696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197.5, 0, 234)
+
+[node name="R20RingBarry" type="Marker3D" parent="Markers" unique_id=1530617931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 311, 0, 233)
+
+[node name="R20RingDarrin" type="Marker3D" parent="Markers" unique_id=136447961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 301, 0, 237)
+
+[node name="R20RingShirley" type="Marker3D" parent="Markers" unique_id=1822397463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275, 0, 235)
+
+[node name="R20RingTiffany" type="Marker3D" parent="Markers" unique_id=2080570867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 196, 0, 237)
+
+[node name="R20RingIrene" type="Marker3D" parent="Markers" unique_id=1847746920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 249, 0, 243.8)
+
+[node name="R20RingRoger" type="Marker3D" parent="Markers" unique_id=994607803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, 231)
+
+[node name="R20RingNora" type="Marker3D" parent="Markers" unique_id=837556918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157, 0, 232)
+
+[node name="R20RingDean" type="Marker3D" parent="Markers" unique_id=1934888387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135, 0, 235)
+
+[node name="R20RingMissy" type="Marker3D" parent="Markers" unique_id=203300041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121, 0, 243)
+
+[node name="R20RingMelissa" type="Marker3D" parent="Markers" unique_id=981076975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105, 0, 237)
+
+[node name="TallGrass" type="Node3D" parent="." unique_id=1417381852]
+
+[node name="SpawnZones" type="Node3D" parent="." unique_id=1372563265]
+
+[node name="R20Sea1" type="Node3D" parent="SpawnZones" unique_id=1087716855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea2" type="Node3D" parent="SpawnZones" unique_id=531800683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea3" type="Node3D" parent="SpawnZones" unique_id=1445999101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea4" type="Node3D" parent="SpawnZones" unique_id=1188015043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea5" type="Node3D" parent="SpawnZones" unique_id=1467009739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea6" type="Node3D" parent="SpawnZones" unique_id=680557408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea7" type="Node3D" parent="SpawnZones" unique_id=168168785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea8" type="Node3D" parent="SpawnZones" unique_id=82745605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea9" type="Node3D" parent="SpawnZones" unique_id=1670859637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea10" type="Node3D" parent="SpawnZones" unique_id=840048261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea11" type="Node3D" parent="SpawnZones" unique_id=475301363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea12" type="Node3D" parent="SpawnZones" unique_id=737109367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea13" type="Node3D" parent="SpawnZones" unique_id=453988753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea14" type="Node3D" parent="SpawnZones" unique_id=1112741700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea15" type="Node3D" parent="SpawnZones" unique_id=1468858115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea16" type="Node3D" parent="SpawnZones" unique_id=895351373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea17" type="Node3D" parent="SpawnZones" unique_id=764987876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea18" type="Node3D" parent="SpawnZones" unique_id=1147615574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea19" type="Node3D" parent="SpawnZones" unique_id=1559815605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea20" type="Node3D" parent="SpawnZones" unique_id=863461146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea21" type="Node3D" parent="SpawnZones" unique_id=1238972045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea22" type="Node3D" parent="SpawnZones" unique_id=1010107374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea23" type="Node3D" parent="SpawnZones" unique_id=1924037690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea24" type="Node3D" parent="SpawnZones" unique_id=914271632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea25" type="Node3D" parent="SpawnZones" unique_id=595911415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea26" type="Node3D" parent="SpawnZones" unique_id=892751481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea27" type="Node3D" parent="SpawnZones" unique_id=108542889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea28" type="Node3D" parent="SpawnZones" unique_id=170486521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea29" type="Node3D" parent="SpawnZones" unique_id=420780093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea30" type="Node3D" parent="SpawnZones" unique_id=940892083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea31" type="Node3D" parent="SpawnZones" unique_id=310080217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea32" type="Node3D" parent="SpawnZones" unique_id=835768662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea33" type="Node3D" parent="SpawnZones" unique_id=706775116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea34" type="Node3D" parent="SpawnZones" unique_id=1044090329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea35" type="Node3D" parent="SpawnZones" unique_id=2094242349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea36" type="Node3D" parent="SpawnZones" unique_id=744947346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea37" type="Node3D" parent="SpawnZones" unique_id=360567282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea38" type="Node3D" parent="SpawnZones" unique_id=1406587901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea39" type="Node3D" parent="SpawnZones" unique_id=960073863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea40" type="Node3D" parent="SpawnZones" unique_id=1268681818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea41" type="Node3D" parent="SpawnZones" unique_id=837899588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea42" type="Node3D" parent="SpawnZones" unique_id=1178639684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea43" type="Node3D" parent="SpawnZones" unique_id=2141175063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea44" type="Node3D" parent="SpawnZones" unique_id=1051255095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 251, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea45" type="Node3D" parent="SpawnZones" unique_id=142640892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 251, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea46" type="Node3D" parent="SpawnZones" unique_id=790985868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 257, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea47" type="Node3D" parent="SpawnZones" unique_id=1731954241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 257, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea48" type="Node3D" parent="SpawnZones" unique_id=1715499214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 257, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea49" type="Node3D" parent="SpawnZones" unique_id=1446089489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 257, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea50" type="Node3D" parent="SpawnZones" unique_id=1330555846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 263, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea51" type="Node3D" parent="SpawnZones" unique_id=1719261788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 263, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea52" type="Node3D" parent="SpawnZones" unique_id=496974810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 263, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea53" type="Node3D" parent="SpawnZones" unique_id=1989785852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 263, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea54" type="Node3D" parent="SpawnZones" unique_id=1614363699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 269, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea55" type="Node3D" parent="SpawnZones" unique_id=380240708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 269, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea56" type="Node3D" parent="SpawnZones" unique_id=1683280658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 269, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea57" type="Node3D" parent="SpawnZones" unique_id=1131401649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 269, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea58" type="Node3D" parent="SpawnZones" unique_id=1836493213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea59" type="Node3D" parent="SpawnZones" unique_id=874239363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea60" type="Node3D" parent="SpawnZones" unique_id=1051984165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea61" type="Node3D" parent="SpawnZones" unique_id=801890955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea62" type="Node3D" parent="SpawnZones" unique_id=1918920378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea63" type="Node3D" parent="SpawnZones" unique_id=285644767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea64" type="Node3D" parent="SpawnZones" unique_id=491176694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea65" type="Node3D" parent="SpawnZones" unique_id=1550488002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea66" type="Node3D" parent="SpawnZones" unique_id=432562848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea67" type="Node3D" parent="SpawnZones" unique_id=721315369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea68" type="Node3D" parent="SpawnZones" unique_id=1215701213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea69" type="Node3D" parent="SpawnZones" unique_id=1027890089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea70" type="Node3D" parent="SpawnZones" unique_id=913300896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 293, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea71" type="Node3D" parent="SpawnZones" unique_id=1309732513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 293, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea72" type="Node3D" parent="SpawnZones" unique_id=1401344736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 293, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea73" type="Node3D" parent="SpawnZones" unique_id=1829440974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 293, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea74" type="Node3D" parent="SpawnZones" unique_id=1088340450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 299, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea75" type="Node3D" parent="SpawnZones" unique_id=1781075116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 299, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea76" type="Node3D" parent="SpawnZones" unique_id=190978868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 299, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea77" type="Node3D" parent="SpawnZones" unique_id=1842035022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 299, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea78" type="Node3D" parent="SpawnZones" unique_id=1070960501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 305, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea79" type="Node3D" parent="SpawnZones" unique_id=819130972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 305, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea80" type="Node3D" parent="SpawnZones" unique_id=2013456776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 305, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea81" type="Node3D" parent="SpawnZones" unique_id=1119465812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 305, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea82" type="Node3D" parent="SpawnZones" unique_id=388551087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 311, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea83" type="Node3D" parent="SpawnZones" unique_id=43546576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 311, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea84" type="Node3D" parent="SpawnZones" unique_id=365989304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 311, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea85" type="Node3D" parent="SpawnZones" unique_id=86539181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 311, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea86" type="Node3D" parent="SpawnZones" unique_id=260318318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 317, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea87" type="Node3D" parent="SpawnZones" unique_id=1996376452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 317, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea88" type="Node3D" parent="SpawnZones" unique_id=1923692498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 317, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea89" type="Node3D" parent="SpawnZones" unique_id=643482343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 317, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea90" type="Node3D" parent="SpawnZones" unique_id=194748850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 323, 0, 223.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea91" type="Node3D" parent="SpawnZones" unique_id=1592579647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 323, 0, 230.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea92" type="Node3D" parent="SpawnZones" unique_id=40044707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 323, 0, 237.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Sea93" type="Node3D" parent="SpawnZones" unique_id=1689850404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 323, 0, 244.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_water.json"
+size = Vector2(6, 7)
+max_alive = 1
+mode = "swim"
+
+[node name="R20Roger" type="Node3D" parent="SpawnZones" unique_id=1877065325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174, 0, 233)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_grove.json"
+size = Vector2(8, 6)
+max_alive = 1
+
+[node name="R20Big" type="Node3D" parent="SpawnZones" unique_id=2073404314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137, 0, 227)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_grove.json"
+size = Vector2(10, 6)
+max_alive = 1
+
+[node name="R20PadE" type="Node3D" parent="SpawnZones" unique_id=2045320235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 249, 0, 242)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_grove.json"
+size = Vector2(4, 6)
+max_alive = 1
+
+[node name="R20PadW" type="Node3D" parent="SpawnZones" unique_id=1335196012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197, 0, 234)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_20_grove.json"
+size = Vector2(4, 6)
+max_alive = 1
+
+[node name="NPCs" type="Node3D" parent="." unique_id=115116520]
+
+[node name="Trainer_barry" parent="NPCs" unique_id=1584427362 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 311, -0.5, 233)
+script = ExtResource("7")
+trainer_id = "route20_barry"
+sight = 2.0
+sprite_sheet = ExtResource("8")
+bob_height = 0.04
+swim_sink = 0.4
+wander_radius = 2.5
+
+[node name="Trainer_darrin" parent="NPCs" unique_id=1070350787 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 301, -0.5, 237)
+script = ExtResource("7")
+trainer_id = "route20_darrin"
+sight = 2.0
+sprite_sheet = ExtResource("8")
+bob_height = 0.04
+swim_sink = 0.4
+wander_radius = 2.5
+
+[node name="Trainer_shirley" parent="NPCs" unique_id=657247287 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275, -0.5, 235)
+script = ExtResource("7")
+trainer_id = "route20_shirley"
+sight = 10.0
+sprite_sheet = ExtResource("9")
+bob_height = 0.04
+swim_sink = 0.4
+look_mode = 1
+
+[node name="Trainer_tiffany" parent="NPCs" unique_id=696532910 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197, -0.5, 237)
+script = ExtResource("7")
+trainer_id = "route20_tiffany"
+sight = 2.0
+sprite_sheet = ExtResource("9")
+bob_height = 0.04
+swim_sink = 0.4
+look_mode = 1
+
+[node name="Trainer_irene" parent="NPCs" unique_id=513122198 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 249, 0, 243.8)
+script = ExtResource("7")
+trainer_id = "route20_irene"
+sight = 4.0
+sprite_sheet = ExtResource("10")
+start_facing = 1
+
+[node name="Trainer_roger" parent="NPCs" unique_id=1155038945 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, 233)
+script = ExtResource("7")
+trainer_id = "route20_roger"
+sight = 2.0
+sprite_sheet = ExtResource("11")
+wander_radius = 1.5
+
+[node name="Trainer_nora" parent="NPCs" unique_id=331575601 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157, -0.5, 229)
+script = ExtResource("7")
+trainer_id = "route20_nora"
+sight = 8.0
+sprite_sheet = ExtResource("9")
+bob_height = 0.04
+swim_sink = 0.4
+
+[node name="Trainer_dean" parent="NPCs" unique_id=829523894 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135, -0.5, 235)
+script = ExtResource("7")
+trainer_id = "route20_dean"
+sight = 2.0
+sprite_sheet = ExtResource("8")
+bob_height = 0.04
+swim_sink = 0.4
+wander_radius = 2.5
+
+[node name="Trainer_missy" parent="NPCs" unique_id=1068499298 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121, 0, 243)
+script = ExtResource("7")
+trainer_id = "route20_missy"
+sight = 2.0
+sprite_sheet = ExtResource("10")
+
+[node name="Trainer_melissa" parent="NPCs" unique_id=1946616098 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105, -0.5, 237)
+script = ExtResource("7")
+trainer_id = "route20_melissa"
+sight = 6.0
+sprite_sheet = ExtResource("9")
+bob_height = 0.04
+swim_sink = 0.4
+look_mode = 2
+
+[node name="Signs" type="Node3D" parent="." unique_id=1954889499]
+
+[node name="SeafoamSignE" type="Node3D" parent="Signs" unique_id=1399413619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250.4, 0, 245.4)
+script = ExtResource("12")
+lines = PackedStringArray("SEAFOAM ISLANDS")
+model = "hgss/route_1/sign_route"
+model_scale = 0.8
+
+[node name="SeafoamSignW" type="Node3D" parent="Signs" unique_id=789047089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 195.6, 0, 237.4)
+script = ExtResource("12")
+lines = PackedStringArray("SEAFOAM ISLANDS")
+model = "hgss/route_1/sign_route"
+model_scale = 0.8
+
+[node name="Items" type="Node3D" parent="." unique_id=842467789]
+
+[node name="Item_r20_stardust" type="Node3D" parent="Items" unique_id=943159716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135, 0, 227)
+script = ExtResource("13")
+uid = "r20_stardust"
+item_id = "stardust"
+hidden = true
+
+[node name="Item_r20_pearl" type="Node3D" parent="Items" unique_id=485088145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 172, 0, 236.2)
+script = ExtResource("13")
+uid = "r20_pearl"
+item_id = "pearl"
+hidden = true
+
+[node name="CutTrees" type="Node3D" parent="." unique_id=932464053]
+
+[node name="Statics" type="Node3D" parent="." unique_id=841206416]
+
+[node name="Static_r20_boss" type="Node3D" parent="Statics" unique_id=968325216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300, 0, 236)
+script = ExtResource("14")
+uid = "r20_boss"
+species = "Kingdra"
+level = 38
+arena_center = Vector3(300, 0, 236)
+arena_size = Vector2(12, 12)
+
+[node name="FlagWalls" type="Node3D" parent="." unique_id=597607386]
+
+[node name="Triggers" type="Node3D" parent="." unique_id=2046466007]

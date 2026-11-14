@@ -1,0 +1,234 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cqrhwq541w4b0" path="res://scripts/world/zone.gd" id="1"]
+[ext_resource type="Script" uid="uid://dsrisntadms64" path="res://scripts/world/world_builder.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="3"]
+[ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="4"]
+[ext_resource type="Script" uid="uid://b3thag1pwxb7w" path="res://scripts/spawn_zone.gd" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="6"]
+[ext_resource type="Texture2D" uid="uid://8vy80ugtrobf" path="res://assets/sprites/npc_woman.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://fjd1f2xk3goa" path="res://assets/sprites/npc_balding_man.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://dup4crndo4a0y" path="res://assets/sprites/npc_youngster.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://b7n6omo444yle" path="res://assets/sprites/npc_lass.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://cbovfrjs1oaqm" path="res://assets/sprites/npc_hiker.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://ccsf6wddmu3t3" path="res://assets/sprites/npc_oldman.png" id="12"]
+[ext_resource type="Script" uid="uid://cfra8s1cw4euk" path="res://scripts/world/sign_post.gd" id="13"]
+[ext_resource type="Script" uid="uid://duiuago7coixe" path="res://scripts/world/item_pickup.gd" id="14"]
+
+[node name="Zone_lavender_town" type="Node3D" unique_id=1202423974]
+script = ExtResource("1")
+zone_id = "lavender_town"
+display_name = "LAVENDER TOWN"
+
+[node name="World" type="Node3D" parent="." unique_id=832090455]
+script = ExtResource("2")
+map_file = "res://data/maps/lavender_town.json"
+
+[node name="Doors" type="Node3D" parent="." unique_id=210825795]
+
+[node name="Door_pokecenter" parent="Doors" unique_id=150588910 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 723.85, 0, -275.45)
+target_scene = "res://scenes/interiors/lavender_interiors.tscn"
+target_spawn = "lv_center_in"
+
+[node name="lv_center_door" type="Marker3D" parent="Doors" unique_id=747667261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 723.85, 0, -274)
+script = ExtResource("4")
+
+[node name="Door_volunteer_house" parent="Doors" unique_id=956226627 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 732, 0, -263.85)
+target_scene = "res://scenes/interiors/lavender_interiors.tscn"
+target_spawn = "lv_volunteer_in"
+
+[node name="lv_volunteer_door" type="Marker3D" parent="Doors" unique_id=882054631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 732, 0, -262.4)
+script = ExtResource("4")
+
+[node name="Door_house1" parent="Doors" unique_id=1782780923 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 721.67, 0, -257.45)
+target_scene = "res://scenes/interiors/lavender_interiors.tscn"
+target_spawn = "lv_house1_in"
+
+[node name="lv_house1_door" type="Marker3D" parent="Doors" unique_id=144413296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 721.67, 0, -256)
+script = ExtResource("4")
+
+[node name="Door_house2" parent="Doors" unique_id=863563136 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 727.17, 0, -257.45)
+target_scene = "res://scenes/interiors/lavender_interiors.tscn"
+target_spawn = "lv_house2_in"
+
+[node name="lv_house2_door" type="Marker3D" parent="Doors" unique_id=716304999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 727.17, 0, -256)
+script = ExtResource("4")
+
+[node name="Door_pokemart" parent="Doors" unique_id=2071694785 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 743.95, 0, -256.95)
+target_scene = "res://scenes/interiors/lavender_interiors.tscn"
+target_spawn = "lv_mart_in"
+
+[node name="lv_mart_door" type="Marker3D" parent="Doors" unique_id=923785965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 743.95, 0, -255.5)
+script = ExtResource("4")
+
+[node name="Door_poke_tower" parent="Doors" unique_id=1256877557 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 748, 0, -273.85)
+target_scene = "res://scenes/interiors/lavender_interiors.tscn"
+target_spawn = "lv_tower_in"
+
+[node name="lv_tower_door" type="Marker3D" parent="Doors" unique_id=321836943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 748, 0, -272.4)
+script = ExtResource("4")
+
+[node name="lv_north" type="Marker3D" parent="Doors" unique_id=340893971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 732.5, 0, -284.5)
+script = ExtResource("4")
+
+[node name="lv_west" type="Marker3D" parent="Doors" unique_id=461819402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 713.5, 0, -262.5)
+script = ExtResource("4")
+
+[node name="lv_south" type="Marker3D" parent="Doors" unique_id=324475301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 735.5, 0, -248.5)
+script = ExtResource("4")
+
+[node name="lv_tower" type="Marker3D" parent="Doors" unique_id=1332224677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 748, 0, -272.5)
+script = ExtResource("4")
+
+[node name="TallGrass" type="Node3D" parent="." unique_id=372295416]
+
+[node name="SpawnZones" type="Node3D" parent="." unique_id=1409022960]
+
+[node name="lv_old_grove" type="Node3D" parent="SpawnZones" unique_id=1395924606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 716.6, 0, -279.1)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/lavender_grove.json"
+size = Vector2(7.2, 11.8)
+
+[node name="lv_memorial_garden" type="Node3D" parent="SpawnZones" unique_id=1318751430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 738.9, 0, -267.4)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/lavender_grove.json"
+size = Vector2(9.4, 6)
+max_alive = 2
+
+[node name="lv_tower_yard" type="Node3D" parent="SpawnZones" unique_id=593419744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 749, 0, -267.1)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/lavender_tower_yard.json"
+size = Vector2(16, 4.6)
+
+[node name="lv_east_terrace" type="Node3D" parent="SpawnZones" unique_id=46098370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 754.8, 0, -251.7)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/lavender_grove.json"
+size = Vector2(8.4, 8.6)
+max_alive = 1
+
+[node name="NPCs" type="Node3D" parent="." unique_id=2036290903]
+
+[node name="NPC_MarketBerries" parent="NPCs" unique_id=1703009920 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 733, 0, -257.8)
+npc_name = "Berry Merchant"
+sprite_sheet = ExtResource("7")
+lines = PackedStringArray("Hi there! May I help you?")
+action = 2
+shop_id = "lavender_berries"
+
+[node name="NPC_MarketIngredients" parent="NPCs" unique_id=1696156614 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 738, 0, -257.8)
+npc_name = "Ingredient Merchant"
+sprite_sheet = ExtResource("8")
+lines = PackedStringArray("Hi there! May I help you?")
+action = 2
+shop_id = "lavender_ingredients"
+
+[node name="NPC_LittleGirl" parent="NPCs" unique_id=792432242 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 731, 0, -269.4)
+npc_name = "Little Girl"
+lines = PackedStringArray("Do you believe in ghosts?", "Hahaha, I guess not.", "That white hand on your shoulder... I\'m just imagining it.")
+
+[node name="NPC_Worker" parent="NPCs" unique_id=316363277 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 724.6, 0, -262)
+npc_name = "Worker"
+sprite_sheet = ExtResource("8")
+lines = PackedStringArray("This town is known as the grave site of POKéMON.", "Memorial services are held in POKéMON TOWER.")
+
+[node name="NPC_Boy" parent="NPCs" unique_id=1818011995 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 725.4, 0, -273.6)
+npc_name = "Boy"
+sprite_sheet = ExtResource("9")
+lines = PackedStringArray("Ghosts appeared in POKéMON TOWER.", "I think they\'re the spirits of POKéMON that the ROCKETS killed.")
+start_facing = 1
+
+[node name="NPC_Mourner" parent="NPCs" unique_id=743146815 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 742, 0, -264.5)
+npc_name = "Mourner"
+sprite_sheet = ExtResource("10")
+lines = PackedStringArray("She liked the quiet.", "This is the quietest place left.")
+start_facing = 3
+
+[node name="NPC_Gravedigger" parent="NPCs" unique_id=1744338170 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 754, 0, -264)
+npc_name = "Gravedigger"
+sprite_sheet = ExtResource("11")
+lines = PackedStringArray("Night shift.", "Somebody has to be here when they come out.")
+start_facing = 1
+
+[node name="NPC_Groundskeeper" parent="NPCs" unique_id=326755508 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 727, 0, -251)
+npc_name = "Groundskeeper"
+sprite_sheet = ExtResource("12")
+lines = PackedStringArray("Incense first, flowers after.", "That\'s how they do it here.")
+start_facing = 2
+
+[node name="Signs" type="Node3D" parent="." unique_id=710640748]
+
+[node name="CitySign" type="Node3D" parent="Signs" unique_id=1444264072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 735.2, 0, -280.6)
+script = ExtResource("13")
+title = "LAVENDER TOWN"
+lines = PackedStringArray("LAVENDER TOWN", "The noble purple town.")
+
+[node name="TowerSign" type="Node3D" parent="Signs" unique_id=314700062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 738.4, 0, -271.8)
+script = ExtResource("13")
+title = "POKéMON TOWER"
+lines = PackedStringArray("POKéMON TOWER", "Memorial services are held here.")
+
+[node name="VolunteerSign" type="Node3D" parent="Signs" unique_id=1123476367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 729.2, 0, -265.4)
+script = ExtResource("13")
+title = "VOLUNTEER HOUSE"
+lines = PackedStringArray("LAVENDER VOLUNTEER HOUSE", "Mr. FUJI\'s Pokémon shelter.")
+
+[node name="MartSign" type="Node3D" parent="Signs" unique_id=1863578694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 751.6, 0, -257.4)
+script = ExtResource("13")
+title = "POKé MART"
+lines = PackedStringArray("POKé MART")
+
+[node name="Items" type="Node3D" parent="." unique_id=1890639519]
+
+[node name="Item_lv_antidote" type="Node3D" parent="Items" unique_id=1446942193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 721.8, 0, -273.6)
+script = ExtResource("14")
+uid = "lv_antidote"
+item_id = "antidote"
+hidden = true
+
+[node name="Item_lv_revive" type="Node3D" parent="Items" unique_id=577839538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 714.2, 5, -254.4)
+script = ExtResource("14")
+uid = "lv_revive"
+item_id = "revive"
+hidden = true
+
+[node name="CutTrees" type="Node3D" parent="." unique_id=1430923593]
+
+[node name="Statics" type="Node3D" parent="." unique_id=394123042]
+
+[node name="FlagWalls" type="Node3D" parent="." unique_id=1714374961]
+
+[node name="Triggers" type="Node3D" parent="." unique_id=1171281723]

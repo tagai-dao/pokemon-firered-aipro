@@ -1,0 +1,2314 @@
+{
+ "id": "route_25",
+ "name": "ROUTE 25",
+ "rect": [
+  504,
+  -546,
+  144,
+  40
+ ],
+ "neighbors": [
+  "route_24"
+ ],
+ "paths": [
+  [
+   504,
+   -534,
+   8,
+   4
+  ],
+  [
+   508,
+   -533,
+   25,
+   3
+  ],
+  [
+   530,
+   -538,
+   3,
+   8
+  ],
+  [
+   530,
+   -538,
+   14,
+   3
+  ],
+  [
+   541,
+   -535,
+   3,
+   5
+  ],
+  [
+   541,
+   -533,
+   17,
+   3
+  ],
+  [
+   555,
+   -537,
+   3,
+   7
+  ],
+  [
+   555,
+   -537,
+   23,
+   3
+  ],
+  [
+   575,
+   -534,
+   3,
+   5
+  ],
+  [
+   575,
+   -532,
+   19,
+   3
+  ],
+  [
+   591,
+   -536,
+   3,
+   7
+  ],
+  [
+   591,
+   -536,
+   19,
+   3
+  ],
+  [
+   605,
+   -538,
+   3,
+   5
+  ]
+ ],
+ "courts": [
+  {
+   "rect": [
+    599,
+    -533.5,
+    16,
+    3.5
+   ],
+   "tex": "court_dirt"
+  }
+ ],
+ "water": [
+  {
+   "rect": [
+    628,
+    -536,
+    20,
+    30
+   ],
+   "level": -0.5,
+   "shores": {
+    "w": "bank",
+    "e": "bank",
+    "n": "bank",
+    "s": "bank"
+   }
+  },
+  {
+   "rect": [
+    628,
+    -540,
+    8,
+    4
+   ],
+   "level": -0.5,
+   "shores": {
+    "w": "bank",
+    "e": "bank",
+    "n": "bank",
+    "s": "bank"
+   }
+  },
+  {
+   "rect": [
+    586,
+    -512,
+    42,
+    6
+   ],
+   "level": -0.5,
+   "shores": {
+    "w": "bank",
+    "e": "bank",
+    "n": "bank",
+    "s": "bank"
+   }
+  },
+  {
+   "rect": [
+    590,
+    -528,
+    12,
+    6
+   ],
+   "level": -0.5,
+   "shores": {
+    "w": "bank",
+    "e": "bank",
+    "n": "bank",
+    "s": "bank"
+   }
+  },
+  {
+   "rect": [
+    612,
+    -528,
+    12,
+    6
+   ],
+   "level": -0.5,
+   "shores": {
+    "w": "bank",
+    "e": "bank",
+    "n": "bank",
+    "s": "bank"
+   }
+  },
+  {
+   "rect": [
+    586,
+    -518,
+    16,
+    6
+   ],
+   "level": -0.5,
+   "shores": {
+    "w": "bank",
+    "n": "bank",
+    "s": "bank"
+   }
+  },
+  {
+   "rect": [
+    610,
+    -518,
+    18,
+    6
+   ],
+   "level": -0.5,
+   "shores": {
+    "e": "bank",
+    "n": "bank",
+    "s": "bank"
+   }
+  }
+ ],
+ "buildings": [
+  {
+   "id": "sea_cottage",
+   "model": "hgss/route_25/sea_cottage",
+   "pos": [
+    606.0,
+    -540.0
+   ],
+   "scale": 1.0,
+   "door_dx": -0.44,
+   "door": {
+    "target_spawn": "r25_cottage_in",
+    "spawn": "r25_cottage_door",
+    "target_scene": "res://scenes/interiors/route_25_interiors.tscn"
+   }
+  }
+ ],
+ "tree_lines": [
+  {
+   "from": [
+    591,
+    -542.5
+   ],
+   "to": [
+    599,
+    -542.5
+   ],
+   "rows": 1,
+   "out": [
+    0,
+    -1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    613,
+    -542.5
+   ],
+   "to": [
+    625,
+    -542.5
+   ],
+   "rows": 1,
+   "out": [
+    0,
+    -1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  }
+ ],
+ "trees": [],
+ "props": [
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    545.0,
+    -542.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    546.0,
+    -542.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    547.0,
+    -542.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    548.0,
+    -542.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    549.0,
+    -542.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    550.0,
+    -542.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    551.0,
+    -542.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    552.0,
+    -542.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    553.0,
+    -542.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    554.0,
+    -542.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    555.0,
+    -542.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    556.0,
+    -542.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    557.0,
+    -542.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    558.0,
+    -542.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    534.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    535.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    536.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    537.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    538.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    539.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    540.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    541.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    542.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    543.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    544.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    545.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    546.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    547.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    548.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    549.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    550.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    551.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    552.0,
+    -541.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    526.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    527.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    528.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    529.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    560.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    561.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    562.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    563.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    564.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    565.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    566.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    567.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    568.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    569.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    570.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    571.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    572.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    573.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    574.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    575.0,
+    -539.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    545.0,
+    -538.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    546.0,
+    -538.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    547.0,
+    -538.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    548.0,
+    -538.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    549.0,
+    -538.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    550.0,
+    -538.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    551.0,
+    -538.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    580.0,
+    -536.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    581.0,
+    -536.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    582.0,
+    -536.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    583.0,
+    -536.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    584.0,
+    -536.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    585.0,
+    -536.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    586.0,
+    -536.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    587.0,
+    -536.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    560.0,
+    -529.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    561.0,
+    -529.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    562.0,
+    -529.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    563.0,
+    -529.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    564.0,
+    -529.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    565.0,
+    -529.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    566.0,
+    -529.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    567.0,
+    -529.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    568.0,
+    -529.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    569.0,
+    -529.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    570.0,
+    -529.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    571.0,
+    -529.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    572.0,
+    -529.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    573.0,
+    -529.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    535.0,
+    -528.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    536.0,
+    -528.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    537.0,
+    -528.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    538.0,
+    -528.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    539.0,
+    -528.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    540.0,
+    -528.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    541.0,
+    -528.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    542.0,
+    -528.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    543.0,
+    -528.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    544.0,
+    -528.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    545.0,
+    -528.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    546.0,
+    -528.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    547.0,
+    -528.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    559.4,
+    -542.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    559.4,
+    -541.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    559.4,
+    -540.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    559.4,
+    -539.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    559.4,
+    -538.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    535.0,
+    -532.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    535.0,
+    -531.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    535.0,
+    -530.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    535.0,
+    -529.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    535.0,
+    -528.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    585.0,
+    -527.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    585.0,
+    -526.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    585.0,
+    -525.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    585.0,
+    -524.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    585.0,
+    -523.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    529,
+    -527
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    530.1,
+    -527.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    529.6,
+    -526
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    530.8,
+    -526.2
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    580,
+    -525
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    581.0,
+    -524.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    580.7,
+    -523.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    581.8,
+    -523.7
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    550,
+    -540
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    551,
+    -539.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    551.7,
+    -540.7
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    552.4,
+    -539.9
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    606.0,
+    -514.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  }
+ ],
+ "fences": [
+  {
+   "from": [
+    586,
+    -520
+   ],
+   "to": [
+    603,
+    -520
+   ]
+  },
+  {
+   "from": [
+    609,
+    -520
+   ],
+   "to": [
+    627,
+    -520
+   ]
+  },
+  {
+   "from": [
+    627,
+    -540
+   ],
+   "to": [
+    627,
+    -534
+   ]
+  },
+  {
+   "from": [
+    627,
+    -526
+   ],
+   "to": [
+    627,
+    -520
+   ]
+  }
+ ],
+ "flower_beds": [
+  {
+   "center": [
+    588,
+    -537.8
+   ],
+   "radius": 1.1,
+   "tile": true
+  },
+  {
+   "center": [
+    591,
+    -537.8
+   ],
+   "radius": 1.1,
+   "tile": true
+  },
+  {
+   "center": [
+    594,
+    -537.8
+   ],
+   "radius": 1.1,
+   "tile": true
+  },
+  {
+   "center": [
+    597,
+    -537.8
+   ],
+   "radius": 1.1,
+   "tile": true
+  },
+  {
+   "center": [
+    614,
+    -537.8
+   ],
+   "radius": 1.1,
+   "tile": true
+  },
+  {
+   "center": [
+    617,
+    -537.8
+   ],
+   "radius": 1.1,
+   "tile": true
+  },
+  {
+   "center": [
+    620,
+    -537.8
+   ],
+   "radius": 1.1,
+   "tile": true
+  },
+  {
+   "center": [
+    623,
+    -537.8
+   ],
+   "radius": 1.1,
+   "tile": true
+  }
+ ],
+ "ledges": [],
+ "ledge_lines": [
+  {
+   "from": [
+    504,
+    -534
+   ],
+   "to": [
+    522,
+    -534
+   ],
+   "dir": "s"
+  }
+ ],
+ "walls": [],
+ "tall_grass": [
+  {
+   "pos": [
+    513,
+    -537
+   ],
+   "size": [
+    14,
+    4
+   ],
+   "table": "route_25",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    551.5,
+    -526
+   ],
+   "size": [
+    9,
+    4
+   ],
+   "table": "route_25",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    550,
+    -539
+   ],
+   "size": [
+    6,
+    3
+   ],
+   "table": "route_25",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    568,
+    -528
+   ],
+   "size": [
+    10,
+    4
+   ],
+   "table": "route_25",
+   "y": 0.0
+  }
+ ],
+ "plateaus": [
+  {
+   "id": "north_rock",
+   "rect": [
+    504,
+    -546,
+    144,
+    2
+   ],
+   "h": 6,
+   "ramps": [],
+   "ledges": [],
+   "open": [],
+   "top": "rock"
+  },
+  {
+   "id": "north_west_rock",
+   "rect": [
+    504,
+    -544,
+    22,
+    4
+   ],
+   "h": 6,
+   "ramps": [],
+   "ledges": [],
+   "open": [],
+   "top": "rock"
+  },
+  {
+   "id": "south_massif",
+   "rect": [
+    504,
+    -522,
+    80,
+    16
+   ],
+   "h": 0.5,
+   "ramps": [],
+   "ledges": [],
+   "open": [],
+   "top": "rock"
+  },
+  {
+   "id": "south_east_shoulder",
+   "rect": [
+    584,
+    -520,
+    2,
+    14
+   ],
+   "h": 0.5,
+   "ramps": [],
+   "ledges": [],
+   "open": [],
+   "top": "rock"
+  },
+  {
+   "id": "north_east_rock",
+   "rect": [
+    636,
+    -544,
+    12,
+    8
+   ],
+   "h": 6,
+   "ramps": [],
+   "ledges": [],
+   "open": [],
+   "top": "rock"
+  }
+ ],
+ "spawn_zones": [
+  {
+   "name": "R25WestGrass",
+   "pos": [
+    513.0,
+    -537.0
+   ],
+   "size": [
+    14,
+    4
+   ],
+   "max": 3,
+   "table": "route_25",
+   "y": 0.0
+  },
+  {
+   "name": "R25HollowGrass",
+   "pos": [
+    544.0,
+    -526.0
+   ],
+   "size": [
+    10,
+    4
+   ],
+   "max": 3,
+   "table": "route_25",
+   "y": 0.0
+  },
+  {
+   "name": "R25CapeGrass",
+   "pos": [
+    568.0,
+    -528.0
+   ],
+   "size": [
+    10,
+    4
+   ],
+   "max": 3,
+   "table": "route_25",
+   "y": 0.0
+  },
+  {
+   "name": "R25Garden",
+   "pos": [
+    620.0,
+    -532.5
+   ],
+   "size": [
+    8,
+    5
+   ],
+   "max": 2,
+   "table": "route_25",
+   "y": 0.0
+  },
+  {
+   "name": "R25Cove",
+   "pos": [
+    606.0,
+    -509.0
+   ],
+   "size": [
+    20,
+    5
+   ],
+   "max": 3,
+   "table": "route_25_cove",
+   "mode": "swim",
+   "y": 0.0
+  },
+  {
+   "name": "R25MainLake",
+   "pos": [
+    638.0,
+    -522.0
+   ],
+   "size": [
+    16,
+    24
+   ],
+   "max": 5,
+   "table": "route_25_water",
+   "mode": "swim",
+   "y": 0.0
+  }
+ ],
+ "npcs": [
+  {
+   "name": "Misty",
+   "node": "NPC_MistyCape",
+   "pos": [
+    625.0,
+    -528.5
+   ],
+   "sprite": "hd2d/NPC_149_Gym_Leader_Misty.png",
+   "facing": 2,
+   "hidden_by_flag": "gyarados_done",
+   "story_event": "cape_gyarados",
+   "lines": [
+    "MISTY: Stay back! This GYARADOS is out of control!"
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "Bill",
+   "node": "NPC_BillCape",
+   "pos": [
+    625.0,
+    -531.5
+   ],
+   "sprite": "npc_bill.png",
+   "facing": 2,
+   "hidden_by_flag": "gyarados_done",
+   "lines": [
+    "BILL: That GYARADOS is going berserk!"
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "Beauty",
+   "node": "NPC_Beauty25",
+   "pos": [
+    606.0,
+    -524.0
+   ],
+   "sprite": "npc_girl.png",
+   "facing": 2,
+   "frlg": "Route25_EventScript_Beauty",
+   "lines": [
+    "Hello, are you here alone?",
+    "If you're out at CERULEAN's cape...",
+    "Well, it should be as a couple."
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "Man",
+   "node": "NPC_Man25",
+   "pos": [
+    608.0,
+    -524.0
+   ],
+   "sprite": "npc_balding_man.png",
+   "facing": 1,
+   "frlg": "Route25_EventScript_Man",
+   "lines": [
+    "BILL's cottage is just along the cape.",
+    "Something big rustled down by the sea cliff, though.",
+    "There's a gap in the garden fence\nthat goes down to the cove."
+   ],
+   "y": 0.0
+  }
+ ],
+ "signs": [
+  {
+   "name": "SeaCottageSign",
+   "pos": [
+    600.0,
+    -536.7
+   ],
+   "title": "Sign",
+   "model": "hgss/route_1/sign_route",
+   "model_scale": 0.8,
+   "lines": [
+    "SEA COTTAGE",
+    "BILL lives here!"
+   ],
+   "y": 0.0
+  }
+ ],
+ "arrivals": [
+  {
+   "name": "r25_west",
+   "pos": [
+    506.0,
+    -532.0
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "r25_cottage",
+   "pos": [
+    607.0,
+    -534.0
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "r25_lookout",
+   "pos": [
+    625.0,
+    -532.0
+   ],
+   "y": 0.0
+  }
+ ],
+ "items": [
+  {
+   "uid": "r25_hidden_elixir",
+   "item": "elixir",
+   "count": 1,
+   "pos": [
+    533.0,
+    -542.5
+   ],
+   "hidden": true,
+   "y": 0.0
+  },
+  {
+   "uid": "r25_tm43",
+   "item": "tm43",
+   "count": 1,
+   "pos": [
+    555.0,
+    -541.5
+   ],
+   "hidden": false,
+   "y": 0.0
+  },
+  {
+   "uid": "r25_hidden_oran",
+   "item": "oran_berry",
+   "count": 1,
+   "pos": [
+    570.0,
+    -528.0
+   ],
+   "hidden": true,
+   "y": 0.0
+  },
+  {
+   "uid": "r25_hidden_bluk",
+   "item": "bluk_berry",
+   "count": 1,
+   "pos": [
+    583.0,
+    -537.5
+   ],
+   "hidden": true,
+   "y": 0.0
+  },
+  {
+   "uid": "r25_hidden_ether",
+   "item": "ether",
+   "count": 1,
+   "pos": [
+    620.0,
+    -534.0
+   ],
+   "hidden": true,
+   "y": 0.0
+  }
+ ],
+ "triggers": [
+  {
+   "node": "CapeGyaradosTrigger",
+   "event": "cape_gyarados",
+   "pos": [
+    620.0,
+    -530.0
+   ],
+   "size": [
+    4,
+    3,
+    20
+   ],
+   "requires": [],
+   "blocks": [
+    "gyarados_done",
+    "cape_scene_seen"
+   ],
+   "y": 0.0
+  }
+ ],
+ "cut_trees": [
+  {
+   "uid": "r25_cut_hollow",
+   "pos": [
+    554.0,
+    -540.0
+   ],
+   "y": 0.0
+  }
+ ],
+ "trainers": [
+  {
+   "id": "route25_franklin",
+   "node": "Trainer_Franklin",
+   "pos": [
+    528.8,
+    -536.5
+   ],
+   "facing": 2,
+   "sight": 5.0,
+   "avoidable": true,
+   "y": 0.0
+  },
+  {
+   "id": "route25_wayne",
+   "node": "Trainer_Wayne",
+   "pos": [
+    539.8,
+    -531.5
+   ],
+   "facing": 2,
+   "sight": 5.0,
+   "avoidable": true,
+   "y": 0.0
+  },
+  {
+   "id": "route25_joey",
+   "node": "Trainer_Joey",
+   "pos": [
+    537.0,
+    -539.2
+   ],
+   "facing": 0,
+   "sight": 5.0,
+   "avoidable": true,
+   "y": 0.0
+  },
+  {
+   "id": "route25_dan",
+   "node": "Trainer_Dan",
+   "pos": [
+    548.0,
+    -534.2
+   ],
+   "facing": 0,
+   "sight": 5.0,
+   "avoidable": true,
+   "y": 0.0
+  },
+  {
+   "id": "route25_kelsey",
+   "node": "Trainer_Kelsey",
+   "pos": [
+    552.0,
+    -528.8
+   ],
+   "facing": 3,
+   "sight": 5.0,
+   "avoidable": true,
+   "y": 0.0
+  },
+  {
+   "id": "route25_nob",
+   "node": "Trainer_Nob",
+   "pos": [
+    559.2,
+    -532.0
+   ],
+   "facing": 1,
+   "sight": 5.0,
+   "avoidable": true,
+   "y": 0.0
+  },
+  {
+   "id": "route25_flint",
+   "node": "Trainer_Flint",
+   "pos": [
+    564.0,
+    -538.2
+   ],
+   "facing": 0,
+   "sight": 5.0,
+   "avoidable": true,
+   "y": 0.0
+  },
+  {
+   "id": "route25_chad",
+   "node": "Trainer_Chad",
+   "pos": [
+    580.0,
+    -533.2
+   ],
+   "facing": 0,
+   "sight": 5.0,
+   "avoidable": true,
+   "y": 0.0
+  },
+  {
+   "id": "route25_haley",
+   "node": "Trainer_Haley",
+   "pos": [
+    588.0,
+    -533.2
+   ],
+   "facing": 0,
+   "sight": 5.0,
+   "avoidable": true,
+   "y": 0.0
+  }
+ ],
+ "flag_walls": [],
+ "statics": [
+  {
+   "uid": "r25_staryu",
+   "species": "Staryu",
+   "level": 16,
+   "pos": [
+    606.0,
+    -514.5
+   ],
+   "hidden": true,
+   "facing": 0,
+   "water_arena": true,
+   "arena": {
+    "center": [
+     606.0,
+     -513.0
+    ],
+    "size": [
+     18.0,
+     12.0
+    ]
+   },
+   "y": 0.0
+  },
+  {
+   "uid": "r25_gyarados",
+   "species": "Gyarados",
+   "level": 24,
+   "pos": [
+    633.0,
+    -530.0
+   ],
+   "hidden": false,
+   "facing": 1,
+   "serum": true,
+   "on_water": true,
+   "hidden_by_flag": "gyarados_done",
+   "moves": [
+    "bite",
+    "dragon_rage",
+    "hydro_pump",
+    "hyper_beam"
+   ],
+   "water_arena": true,
+   "arena": {
+    "center": [
+     631.0,
+     -530.0
+    ],
+    "size": [
+     13.0,
+     10.0
+    ]
+   },
+   "y": 0.0
+  }
+ ],
+ "sun_shafts": [],
+ "doors": [],
+ "markers": [],
+ "pads": [
+  {
+   "pos": [
+    597.5,
+    -515.5
+   ],
+   "radius": 1.5,
+   "phase": 0.0,
+   "water_y": -0.5,
+   "y": -0.2,
+   "rock": true,
+   "thickness": 0.6
+  },
+  {
+   "pos": [
+    614.5,
+    -515.5
+   ],
+   "radius": 1.5,
+   "phase": 1.3,
+   "water_y": -0.5,
+   "y": -0.2,
+   "rock": true,
+   "thickness": 0.6
+  },
+  {
+   "pos": [
+    600.0,
+    -510.5
+   ],
+   "radius": 1.3,
+   "phase": 2.6,
+   "water_y": -0.5,
+   "y": -0.2,
+   "rock": true,
+   "thickness": 0.6
+  },
+  {
+   "pos": [
+    612.0,
+    -510.5
+   ],
+   "radius": 1.3,
+   "phase": 3.9,
+   "water_y": -0.5,
+   "y": -0.2,
+   "rock": true,
+   "thickness": 0.6
+  }
+ ],
+ "scatter": [
+  {
+   "name": "Grass",
+   "models": [
+    "nature/grass",
+    "nature/grass",
+    "nature/grass_large"
+   ],
+   "areas": [
+    [
+     504,
+     -536,
+     144,
+     3
+    ],
+    [
+     504,
+     -540,
+     132,
+     4
+    ],
+    [
+     526,
+     -544,
+     110,
+     4
+    ],
+    [
+     628,
+     -519,
+     20,
+     13
+    ],
+    [
+     504,
+     -533,
+     129,
+     11
+    ],
+    [
+     584,
+     -522,
+     49,
+     2
+    ],
+    [
+     628,
+     -520,
+     5,
+     1
+    ],
+    [
+     647,
+     -533,
+     1,
+     14
+    ]
+   ],
+   "density": 4.0,
+   "scale": [
+    0.9099999999999999,
+    1.6099999999999999
+   ]
+  }
+ ]
+}

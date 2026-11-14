@@ -1,0 +1,118 @@
+extends Control
+
+
+
+
+
+
+const BreederLevel: = preload("res://scripts/stats/breeder_level.gd")
+
+const HEIGHT: = 34.0
+const MAX_DISTANCE: = 22.0
+const GENDER_PAD: = 6.0
+const ICON: = 16.0
+const ICON_PAD: = 6.0
+
+
+const POTENTIAL_ICONS: = {
+	"common": preload("res://assets/ui/breeder/potential_common.png"), 
+	"good": preload("res://assets/ui/breeder/potential_good.png"), 
+	"great": preload("res://assets/ui/breeder/potential_great.png"), 
+	"excellent": preload("res://assets/ui/breeder/potential_excellent.png"), 
+	"perfect": preload("res://assets/ui/breeder/potential_perfect.png"), 
+}
+
+var body: Node3D
+var requested: = false
+var _title: = ""
+var _level: = 0
+var _gender: = ""
+var _show_sex: = false
+var _band: = ""
+var _breeder_lv: = -1
+var _width: = 120.0
+var _plate: = StyleBoxFlat.new()
+
+
+func _ready() -> void :
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	visible = false
+	_plate.bg_color = Color("0f172a", 0.96)
+	_plate.border_color = Color("64748b")
+	_plate.set_border_width_all(2)
+	_plate.set_corner_radius_all(8)
+	_plate.shadow_color = Color(0, 0, 0, 0.3)
+	_plate.shadow_size = 3
+
+
+func update_mon(mon: RefCounted) -> void :
+	var title: String = str(mon.species).to_upper()
+	var level: int = mon.level
+
+	var lv: int = Game.state.breeder_level()
+	var sex: bool = BreederLevel.sex_visible(lv)
+	var gender: String = str(mon.gender) if sex else ""
+	var band: String = BreederLevel.icon_band(BreederLevel.total_ivs(mon.ivs), lv)
+	if title == _title and level == _level and gender == _gender and sex == _show_sex and band == _band:
+		return
+	_title = title
+	_level = level
+	_gender = gender
+	_show_sex = sex
+	_band = band
+	_relayout()
+
+
+func _relayout() -> void :
+	var name_width: = UiKit.header_font().get_string_size(LocalLanguage.text(_title), HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
+	var level_width: = UiKit.body_font().get_string_size(LocalLanguage.text("Lv. %d" % _level), HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+	_width = name_width + level_width + 34.0
+	if _gender != "":
+		_width += UiKit.body_font().get_string_size("♀", HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + GENDER_PAD
+	if _band != "":
+		_width += ICON + ICON_PAD
+	size = Vector2(_width, HEIGHT + 8.0)
+	queue_redraw()
+
+
+func _process(_delta: float) -> void :
+	visible = false
+	if Game.night_prologue_active():
+		return
+	if not requested or not is_instance_valid(body) or not body.is_visible_in_tree():
+		return
+	if not body.is_wild or body.trainer_owned or body.mode not in [body.Mode.WANDER, body.Mode.IDLE]:
+		return
+	var lv: int = Game.state.breeder_level()
+	if lv != _breeder_lv and body.mon != null:
+		update_mon(body.mon)
+	_breeder_lv = lv
+	var camera: = get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var anchor: Vector3 = body.model_nameplate_anchor()
+	if camera.is_position_behind(anchor) or camera.global_position.distance_to(anchor) > MAX_DISTANCE:
+		return
+	position = camera.unproject_position(anchor) - Vector2(_width * 0.5, HEIGHT + 8.0)
+	visible = get_viewport_rect().intersects(Rect2(position, size))
+
+
+func _draw() -> void :
+	draw_style_box(_plate, Rect2(0, 0, _width, HEIGHT))
+	var f: = UiKit.header_font()
+	var x: = 12.0
+
+	if _band != "" and POTENTIAL_ICONS.has(_band):
+		draw_texture_rect(POTENTIAL_ICONS[_band], Rect2(x, (HEIGHT - ICON) * 0.5, ICON, ICON), false)
+		x += ICON + ICON_PAD
+	draw_string(f, Vector2(x, 23), LocalLanguage.text(_title), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, UiKit.WHITE)
+	var name_width: = f.get_string_size(LocalLanguage.text(_title), HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
+
+	if _gender != "":
+		var male: = _gender == "male"
+		draw_string(UiKit.body_font(), Vector2(x + name_width + GENDER_PAD, 22), LocalLanguage.text("♂" if male else "♀"), 
+			HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UiKit.BLUE if male else Color("fb7185"))
+	var level_text: = "Lv. %d" % _level
+	var level_width: = UiKit.body_font().get_string_size(LocalLanguage.text(level_text), HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+	draw_string(UiKit.body_font(), Vector2(_width - level_width - 12, 23), LocalLanguage.text(level_text), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, UiKit.SLATE_300)
+	draw_colored_polygon(PackedVector2Array([Vector2(_width * 0.5 - 6, HEIGHT + 3), Vector2(_width * 0.5 + 6, HEIGHT + 3), Vector2(_width * 0.5, HEIGHT + 9)]), UiKit.SLATE_200)

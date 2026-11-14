@@ -1,0 +1,119 @@
+{
+ "area": "Route 5",
+ "_doc": "FRLG Route 5 base (Pidgey 40, Meowth 35, Oddish/Bellsprout 25; Bulbapedia, docs/superpowers/references/frlg/zones/route_5.json) reshaped by N15 day/night/rain: day = Pidgey, Rattata, Bellsprout, r.Pidgeotto; night = Meowth (nocturnal, the Persian-boss payoff), Oddish, r.Gloom, r.Raticate; rain adds Poliwag by day (the pond meadow) and extra Oddish by night. Rattata/Pidgeotto/Gloom/Raticate/Poliwag are ours (not FRLG Route 5). Land rows mode both, rate 20.",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Pidgey",
+   "level_range": [
+    13,
+    16
+   ],
+   "weight": 40,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Rattata",
+   "level_range": [
+    12,
+    15
+   ],
+   "weight": 35,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Bellsprout",
+   "level_range": [
+    13,
+    16
+   ],
+   "weight": 25,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Pidgeotto",
+   "level_range": [
+    15,
+    16
+   ],
+   "weight": 10,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Meowth",
+   "level_range": [
+    12,
+    16
+   ],
+   "weight": 50,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Oddish",
+   "level_range": [
+    13,
+    16
+   ],
+   "weight": 30,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Gloom",
+   "level_range": [
+    15,
+    16
+   ],
+   "weight": 10,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Raticate",
+   "level_range": [
+    14,
+    16
+   ],
+   "weight": 10,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Poliwag",
+   "level_range": [
+    12,
+    14
+   ],
+   "weight": 25,
+   "mode": "both",
+   "time": "day",
+   "weather": "rain",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Oddish",
+   "level_range": [
+    13,
+    16
+   ],
+   "weight": 25,
+   "mode": "both",
+   "time": "night",
+   "weather": "rain",
+   "behaviour": "passive"
+  }
+ ]
+}

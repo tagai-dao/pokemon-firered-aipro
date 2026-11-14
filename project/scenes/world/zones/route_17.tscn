@@ -1,0 +1,406 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cqrhwq541w4b0" path="res://scripts/world/zone.gd" id="1"]
+[ext_resource type="Script" uid="uid://dsrisntadms64" path="res://scripts/world/world_builder.gd" id="2"]
+[ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="3"]
+[ext_resource type="Script" uid="uid://clw8juc1sypgx" path="res://scripts/tall_grass.gd" id="4"]
+[ext_resource type="Script" uid="uid://b3thag1pwxb7w" path="res://scripts/spawn_zone.gd" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="6"]
+[ext_resource type="Texture2D" uid="uid://b2vvd4averjqt" path="res://assets/sprites/hd2d/NPC_020_Cyclist_F.png" id="7"]
+[ext_resource type="Script" uid="uid://cg51640j4full" path="res://scripts/trainer.gd" id="8"]
+[ext_resource type="Texture2D" uid="uid://cmoypulnjsd35" path="res://assets/sprites/hd2d/NPC_019_Cyclist_M.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://da5ebk135jfnn" path="res://assets/sprites/hd2d/NPC_018_Biker.png" id="10"]
+[ext_resource type="Script" uid="uid://cfra8s1cw4euk" path="res://scripts/world/sign_post.gd" id="11"]
+[ext_resource type="Script" uid="uid://duiuago7coixe" path="res://scripts/world/item_pickup.gd" id="12"]
+[ext_resource type="Script" uid="uid://cq5o0taun2ekv" path="res://scripts/world/static_mon.gd" id="13"]
+
+[node name="Zone_route_17" type="Node3D" unique_id=522895570]
+script = ExtResource("1")
+zone_id = "route_17"
+display_name = "ROUTE 17"
+
+[node name="World" type="Node3D" parent="." unique_id=1258187772]
+script = ExtResource("2")
+map_file = "res://data/maps/route_17.json"
+
+[node name="Doors" type="Node3D" parent="." unique_id=1482926712]
+
+[node name="r17_north" type="Marker3D" parent="Doors" unique_id=1701167984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 176, 0, -240)
+script = ExtResource("3")
+
+[node name="r17_meadow" type="Marker3D" parent="Doors" unique_id=1766028481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190, 0, -212)
+script = ExtResource("3")
+
+[node name="r17_cross" type="Marker3D" parent="Doors" unique_id=1245747474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 186, 0, -174)
+script = ExtResource("3")
+
+[node name="r17_causeway" type="Marker3D" parent="Doors" unique_id=1034477846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190, 0, -130)
+script = ExtResource("3")
+
+[node name="r17_east" type="Marker3D" parent="Doors" unique_id=13426776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206, 0, -40)
+script = ExtResource("3")
+
+[node name="r17_plain" type="Marker3D" parent="Doors" unique_id=1522033282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 0, 22)
+script = ExtResource("3")
+
+[node name="r17_south" type="Marker3D" parent="Doors" unique_id=1346747814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, 60)
+script = ExtResource("3")
+
+[node name="Markers" type="Node3D" parent="." unique_id=1444915805]
+
+[node name="R17RingIsaiah" type="Marker3D" parent="Markers" unique_id=2098401899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 176, 0, -236)
+
+[node name="R17RingVirgil" type="Marker3D" parent="Markers" unique_id=1434205535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 176, 0, -226)
+
+[node name="R17RingRaul" type="Marker3D" parent="Markers" unique_id=1973060483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179, 0, -204)
+
+[node name="R17RingBilly" type="Marker3D" parent="Markers" unique_id=281341491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185.5, 0, -174)
+
+[node name="R17RingNikolas" type="Marker3D" parent="Markers" unique_id=851423657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, -162)
+
+[node name="R17RingJamal" type="Marker3D" parent="Markers" unique_id=400433454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 189, 0, -137)
+
+[node name="R17RingZeek" type="Marker3D" parent="Markers" unique_id=2073138756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, -111)
+
+[node name="R17RingCorey" type="Marker3D" parent="Markers" unique_id=18204257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 195, 0, -85)
+
+[node name="R17RingJaxon" type="Marker3D" parent="Markers" unique_id=2090558597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206, 0, -46)
+
+[node name="R17RingWilliam" type="Marker3D" parent="Markers" unique_id=2131427138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 203, 0, -19)
+
+[node name="TallGrass" type="Node3D" parent="." unique_id=976624834]
+
+[node name="Grass1" type="Area3D" parent="TallGrass" unique_id=1601940227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, -103)
+script = ExtResource("4")
+size = Vector2(5, 4)
+encounter_table = "res://data/encounters/route_17.json"
+
+[node name="Grass2" type="Area3D" parent="TallGrass" unique_id=1442305392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199, 0, -204)
+script = ExtResource("4")
+size = Vector2(6, 6)
+encounter_table = "res://data/encounters/route_17.json"
+
+[node name="Grass3" type="Area3D" parent="TallGrass" unique_id=263543149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 208.5, 0, -204)
+script = ExtResource("4")
+size = Vector2(6, 6)
+encounter_table = "res://data/encounters/route_17.json"
+
+[node name="Grass4" type="Area3D" parent="TallGrass" unique_id=1628893623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 201, 0, 10)
+script = ExtResource("4")
+size = Vector2(8, 6)
+encounter_table = "res://data/encounters/route_17.json"
+
+[node name="SpawnZones" type="Node3D" parent="." unique_id=328856313]
+
+[node name="R17Lake0" type="Node3D" parent="SpawnZones" unique_id=849863270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.25, 0, -51)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_17_water.json"
+size = Vector2(15.5, 30)
+max_alive = 2
+mode = "swim"
+
+[node name="R17Lake1" type="Node3D" parent="SpawnZones" unique_id=1481688820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 205.25, 0, -97)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_17_water.json"
+size = Vector2(12.5, 30)
+max_alive = 2
+mode = "swim"
+
+[node name="R17Lake2" type="Node3D" parent="SpawnZones" unique_id=1348065468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 203.75, 0, 52.5)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_17_water.json"
+size = Vector2(15.5, 30)
+max_alive = 2
+mode = "swim"
+
+[node name="R17Lake3" type="Node3D" parent="SpawnZones" unique_id=4099474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178.75, 0, 49.75)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_17_water.json"
+size = Vector2(12.5, 30)
+max_alive = 2
+mode = "swim"
+
+[node name="R17Lake4" type="Node3D" parent="SpawnZones" unique_id=1035601354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194, 0, -28.75)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_17_water.json"
+size = Vector2(10, 30)
+max_alive = 2
+mode = "swim"
+
+[node name="R17SeaW" type="Node3D" parent="SpawnZones" unique_id=1682629466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170, 0, -86)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_17_water.json"
+size = Vector2(3, 300)
+mode = "swim"
+
+[node name="R17SeaE" type="Node3D" parent="SpawnZones" unique_id=1652586971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 214, 0, -86)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_17_water.json"
+size = Vector2(3, 300)
+mode = "swim"
+
+[node name="R17Meadow" type="Node3D" parent="SpawnZones" unique_id=2146572340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 204, 0, -218)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_17.json"
+size = Vector2(14, 40)
+max_alive = 4
+
+[node name="R17Plain" type="Node3D" parent="SpawnZones" unique_id=969973151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 204, 0, 14)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_17_grove.json"
+size = Vector2(14, 30)
+max_alive = 4
+
+[node name="R17LaneW" type="Node3D" parent="SpawnZones" unique_id=1669517405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177, 0, -212)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_17_grove.json"
+size = Vector2(6, 70)
+
+[node name="R17Causeway" type="Node3D" parent="SpawnZones" unique_id=1053674015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, -112)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_17_grove.json"
+size = Vector2(6, 100)
+
+[node name="R17LaneE" type="Node3D" parent="SpawnZones" unique_id=751986843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 205, 0, -30)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_17_grove.json"
+size = Vector2(6, 60)
+
+[node name="R17Funnel" type="Node3D" parent="SpawnZones" unique_id=659901223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191, 0, 52)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/route_17_grove.json"
+size = Vector2(6, 40)
+max_alive = 2
+
+[node name="NPCs" type="Node3D" parent="." unique_id=500433786]
+
+[node name="NPC_R17Cyclist" parent="NPCs" unique_id=1320926249 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.75, 0, -200)
+npc_name = "Cyclist"
+sprite_sheet = ExtResource("7")
+lines = PackedStringArray("I like to ride the slope. Beware: a wild PRIMEAPE has taken over the meadow east of this road.", "Take the side road at the bend just north of here, and keep to the middle of the meadow.")
+start_facing = 3
+
+[node name="Trainer_isaiah" parent="NPCs" unique_id=1362849174 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177.75, 0, -236)
+script = ExtResource("8")
+trainer_id = "route17_isaiah"
+sight = 5.0
+sprite_sheet = ExtResource("9")
+start_facing = 1
+
+[node name="Trainer_virgil" parent="NPCs" unique_id=1109734377 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174.25, 0, -226)
+script = ExtResource("8")
+trainer_id = "route17_virgil"
+sight = 5.0
+sprite_sheet = ExtResource("10")
+start_facing = 2
+
+[node name="Trainer_raul" parent="NPCs" unique_id=1614933734 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177.25, 0, -204)
+script = ExtResource("8")
+trainer_id = "route17_raul"
+sight = 5.0
+sprite_sheet = ExtResource("9")
+start_facing = 2
+
+[node name="Trainer_billy" parent="NPCs" unique_id=67766028 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184, 0, -175.75)
+script = ExtResource("8")
+trainer_id = "route17_billy"
+sight = 5.0
+sprite_sheet = ExtResource("10")
+
+[node name="Trainer_nikolas" parent="NPCs" unique_id=2034426860 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193.75, 0, -162)
+script = ExtResource("8")
+trainer_id = "route17_nikolas"
+sight = 5.0
+sprite_sheet = ExtResource("10")
+start_facing = 1
+
+[node name="Trainer_jamal" parent="NPCs" unique_id=214953065 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 187.25, 0, -137)
+script = ExtResource("8")
+trainer_id = "route17_jamal"
+sight = 5.0
+sprite_sheet = ExtResource("9")
+start_facing = 2
+
+[node name="Trainer_zeek" parent="NPCs" unique_id=715639140 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193.75, 0, -111)
+script = ExtResource("8")
+trainer_id = "route17_zeek"
+sight = 5.0
+sprite_sheet = ExtResource("9")
+start_facing = 1
+
+[node name="Trainer_corey" parent="NPCs" unique_id=655666654 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193.25, 0, -85)
+script = ExtResource("8")
+trainer_id = "route17_corey"
+sight = 5.0
+sprite_sheet = ExtResource("9")
+start_facing = 2
+
+[node name="Trainer_jaxon" parent="NPCs" unique_id=984658218 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 204.25, 0, -46)
+script = ExtResource("8")
+trainer_id = "route17_jaxon"
+sight = 5.0
+sprite_sheet = ExtResource("10")
+start_facing = 2
+
+[node name="Trainer_william" parent="NPCs" unique_id=330101185 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 204.75, 0, -19)
+script = ExtResource("8")
+trainer_id = "route17_william"
+sight = 5.0
+sprite_sheet = ExtResource("10")
+start_facing = 1
+
+[node name="Signs" type="Node3D" parent="." unique_id=1602499263]
+
+[node name="Route17NoticeSign" type="Node3D" parent="Signs" unique_id=761535897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191.3, 0, -140)
+script = ExtResource("11")
+lines = PackedStringArray("It\'s a notice.", "Watch out for discarded items.")
+model = "hgss/route_1/sign_route"
+model_scale = 0.8
+
+[node name="Route17TipsSign1" type="Node3D" parent="Signs" unique_id=847016500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194.3, 0, -118)
+script = ExtResource("11")
+lines = PackedStringArray("TRAINER TIPS", "All POKéMON are unique.", "Even POKéMON of the same species and level grow at different rates.")
+model = "hgss/route_1/sign_route"
+model_scale = 0.8
+
+[node name="Route17TipsSign2" type="Node3D" parent="Signs" unique_id=2093642891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197.3, 0, -80)
+script = ExtResource("11")
+lines = PackedStringArray("TRAINER TIPS", "Press the B Button to stay in place while on a slope.")
+model = "hgss/route_1/sign_route"
+model_scale = 0.8
+
+[node name="Route17Sign" type="Node3D" parent="Signs" unique_id=332341441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194.3, 0, -66)
+script = ExtResource("11")
+lines = PackedStringArray("ROUTE 17", "CELADON CITY - FUCHSIA CITY")
+model = "hgss/route_1/sign_route"
+model_scale = 0.8
+
+[node name="Route17ThrowSign" type="Node3D" parent="Signs" unique_id=1515132010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 208.3, 0, 2)
+script = ExtResource("11")
+lines = PackedStringArray("It\'s a notice!", "Don\'t throw the game, throw POKé BALLS instead!")
+model = "hgss/route_1/sign_route"
+model_scale = 0.8
+
+[node name="CyclingRoadEndSign" type="Node3D" parent="Signs" unique_id=1906835526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190.4, 0, 68)
+script = ExtResource("11")
+lines = PackedStringArray("CYCLING ROAD", "Slope ends here!")
+model = "hgss/route_1/sign_route"
+model_scale = 0.8
+
+[node name="Items" type="Node3D" parent="." unique_id=882273298]
+
+[node name="Item_r17_full_restore" type="Node3D" parent="Items" unique_id=2015074199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 188, 0, -140)
+script = ExtResource("12")
+uid = "r17_full_restore"
+item_id = "full_restore"
+hidden = true
+
+[node name="Item_r17_pp_up" type="Node3D" parent="Items" unique_id=1744258015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178, 0, -138.5)
+script = ExtResource("12")
+uid = "r17_pp_up"
+item_id = "pp_up"
+hidden = true
+
+[node name="Item_r17_rare_candy" type="Node3D" parent="Items" unique_id=2028137739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206, 0, -138.5)
+script = ExtResource("12")
+uid = "r17_rare_candy"
+item_id = "rare_candy"
+hidden = true
+
+[node name="Item_r17_max_revive" type="Node3D" parent="Items" unique_id=1160496818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178, 0, 22)
+script = ExtResource("12")
+uid = "r17_max_revive"
+item_id = "max_revive"
+hidden = true
+
+[node name="Item_r17_max_elixir" type="Node3D" parent="Items" unique_id=178104816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193, 0, 66)
+script = ExtResource("12")
+uid = "r17_max_elixir"
+item_id = "max_elixir"
+hidden = true
+
+[node name="Item_r17_super_potion" type="Node3D" parent="Items" unique_id=840387409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 208.5, 0, -236)
+script = ExtResource("12")
+uid = "r17_super_potion"
+item_id = "super_potion"
+
+[node name="Item_r17_great_ball" type="Node3D" parent="Items" unique_id=430806100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 198, 0, 28)
+script = ExtResource("12")
+uid = "r17_great_ball"
+item_id = "great_ball"
+
+[node name="CutTrees" type="Node3D" parent="." unique_id=1460304070]
+
+[node name="Statics" type="Node3D" parent="." unique_id=427611662]
+
+[node name="Static_r17_boss" type="Node3D" parent="Statics" unique_id=1418501303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 204, 0, -226)
+script = ExtResource("13")
+uid = "r17_boss"
+species = "Primeape"
+level = 32
+hidden = true
+arena_center = Vector3(204, 0, -226)
+arena_size = Vector2(12, 12)
+
+[node name="FlagWalls" type="Node3D" parent="." unique_id=595088322]
+
+[node name="Triggers" type="Node3D" parent="." unique_id=1140389484]

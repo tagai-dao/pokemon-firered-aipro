@@ -1,0 +1,519 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cqrhwq541w4b0" path="res://scripts/world/zone.gd" id="1"]
+[ext_resource type="Script" uid="uid://dsrisntadms64" path="res://scripts/world/world_builder.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="3"]
+[ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="4"]
+[ext_resource type="Script" uid="uid://b3thag1pwxb7w" path="res://scripts/spawn_zone.gd" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="6"]
+[ext_resource type="Texture2D" uid="uid://de0q6t7b1eh4t" path="res://assets/sprites/npc_policeman.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://ccsf6wddmu3t3" path="res://assets/sprites/npc_oldman.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://dxd2mw0js4nud" path="res://assets/sprites/npc_worker.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://voyoq2xgwg3k" path="res://assets/sprites/npc_rocket_m.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://8vy80ugtrobf" path="res://assets/sprites/npc_woman.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://fjd1f2xk3goa" path="res://assets/sprites/npc_balding_man.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://cnqf781ybynr0" path="res://assets/sprites/npc_kid.png" id="13"]
+[ext_resource type="Texture2D" uid="uid://dup4crndo4a0y" path="res://assets/sprites/npc_youngster.png" id="14"]
+[ext_resource type="Texture2D" uid="uid://b7n6omo444yle" path="res://assets/sprites/npc_lass.png" id="15"]
+[ext_resource type="Texture2D" uid="uid://cbovfrjs1oaqm" path="res://assets/sprites/npc_hiker.png" id="16"]
+[ext_resource type="Script" uid="uid://dby1uy5gdxkaq" path="res://scripts/world/training_attendant.gd" id="17"]
+[ext_resource type="Script" uid="uid://cg51640j4full" path="res://scripts/trainer.gd" id="18"]
+[ext_resource type="Texture2D" uid="uid://4u7mkc5plswg" path="res://assets/sprites/npc_rocket_f.png" id="19"]
+[ext_resource type="Texture2D" uid="uid://cffnnsaow8umt" path="res://assets/sprites/npc_proton.png" id="20"]
+[ext_resource type="Script" uid="uid://cfra8s1cw4euk" path="res://scripts/world/sign_post.gd" id="21"]
+[ext_resource type="Script" uid="uid://duiuago7coixe" path="res://scripts/world/item_pickup.gd" id="22"]
+[ext_resource type="Script" uid="uid://42ink30h1xiq" path="res://scripts/world/flag_wall.gd" id="23"]
+[ext_resource type="Script" uid="uid://c2emrqjhvd58b" path="res://scripts/world/story_trigger.gd" id="24"]
+
+[node name="Zone_cerulean_city" type="Node3D" unique_id=1764469103]
+script = ExtResource("1")
+zone_id = "cerulean_city"
+display_name = "CERULEAN CITY"
+
+[node name="World" type="Node3D" parent="." unique_id=1663599707]
+script = ExtResource("2")
+map_file = "res://data/maps/cerulean_city.json"
+
+[node name="Doors" type="Node3D" parent="." unique_id=1721821140]
+
+[node name="Door_house1" parent="Doors" unique_id=1752029115 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 454.37, 0, -443.85)
+target_scene = "res://scenes/interiors/cerulean_interiors.tscn"
+target_spawn = "ce_house1_in"
+
+[node name="ce_house1_door" type="Marker3D" parent="Doors" unique_id=879414867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 454.37, 0, -442.4)
+script = ExtResource("4")
+
+[node name="Door_house5" parent="Doors" unique_id=1273469833 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 459.67, 0, -443.85)
+target_scene = "res://scenes/interiors/cerulean_interiors.tscn"
+target_spawn = "ce_house5_in"
+
+[node name="ce_house5_door" type="Marker3D" parent="Doors" unique_id=1749453285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 459.67, 0, -442.4)
+script = ExtResource("4")
+
+[node name="Door_house6" parent="Doors" unique_id=545388417 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 464.97, 0, -443.85)
+target_scene = "res://scenes/interiors/cerulean_interiors.tscn"
+target_spawn = "ce_house6_in"
+
+[node name="ce_house6_door" type="Marker3D" parent="Doors" unique_id=1779605135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 464.97, 0, -442.4)
+script = ExtResource("4")
+
+[node name="Door_house2" parent="Doors" unique_id=244235410 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 483.37, 0, -443.85)
+target_scene = "res://scenes/interiors/cerulean_interiors.tscn"
+target_spawn = "ce_house2_in"
+requires_flag = "cerulean_robbery_open"
+locked_lines = PackedStringArray("The door is bolted from the inside.", "The POLICEMAN is standing in the way.")
+
+[node name="ce_house2_door" type="Marker3D" parent="Doors" unique_id=1833832267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 483.37, 0, -442.4)
+script = ExtResource("4")
+
+[node name="Door_house3" parent="Doors" unique_id=844005797 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 455.37, 0, -431.85)
+target_scene = "res://scenes/interiors/cerulean_interiors.tscn"
+target_spawn = "ce_house3_in"
+
+[node name="ce_house3_door" type="Marker3D" parent="Doors" unique_id=1498594889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 455.37, 0, -430.4)
+script = ExtResource("4")
+
+[node name="Door_pokecenter" parent="Doors" unique_id=2091492212 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 462.71, 0, -431.85)
+target_scene = "res://scenes/interiors/cerulean_interiors.tscn"
+target_spawn = "ce_center_in"
+
+[node name="ce_center_door" type="Marker3D" parent="Doors" unique_id=1539102938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 462.71, 0, -430.4)
+script = ExtResource("4")
+
+[node name="Door_gym" parent="Doors" unique_id=1096512515 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 470.9, 0, -431.85)
+target_scene = "res://scenes/interiors/cerulean_interiors.tscn"
+target_spawn = "pw_gym_in"
+
+[node name="ce_gym_door" type="Marker3D" parent="Doors" unique_id=2073368657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 470.9, 0, -430.4)
+script = ExtResource("4")
+
+[node name="Door_bike_shop" parent="Doors" unique_id=2054045289 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 455.9, 0, -419.85)
+target_scene = "res://scenes/interiors/cerulean_interiors.tscn"
+target_spawn = "ce_bike_in"
+
+[node name="ce_bike_door" type="Marker3D" parent="Doors" unique_id=1164998588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 455.9, 0, -418.4)
+script = ExtResource("4")
+
+[node name="Door_house4" parent="Doors" unique_id=180911030 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 462.17, 0, -419.85)
+target_scene = "res://scenes/interiors/cerulean_interiors.tscn"
+target_spawn = "ce_house4_in"
+
+[node name="ce_house4_door" type="Marker3D" parent="Doors" unique_id=703832519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 462.17, 0, -418.4)
+script = ExtResource("4")
+
+[node name="Door_pokemart" parent="Doors" unique_id=1180035841 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 468.41, 0, -419.85)
+target_scene = "res://scenes/interiors/cerulean_interiors.tscn"
+target_spawn = "ce_mart_in"
+
+[node name="ce_mart_door" type="Marker3D" parent="Doors" unique_id=2060114024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 468.41, 0, -418.4)
+script = ExtResource("4")
+
+[node name="Door_house7" parent="Doors" unique_id=387813703 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 476.07, 0, -419.85)
+target_scene = "res://scenes/interiors/cerulean_interiors.tscn"
+target_spawn = "ce_house7_in"
+
+[node name="ce_house7_door" type="Marker3D" parent="Doors" unique_id=1653565334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 476.07, 0, -418.4)
+script = ExtResource("4")
+
+[node name="ce_camp" type="Marker3D" parent="Doors" unique_id=1932463600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 447, 0, -419.5)
+script = ExtResource("4")
+
+[node name="ce_west" type="Marker3D" parent="Doors" unique_id=1655236040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 438, 0, -436)
+script = ExtResource("4")
+
+[node name="ce_center" type="Marker3D" parent="Doors" unique_id=1916104176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 467, 0, -434.5)
+script = ExtResource("4")
+
+[node name="ce_gym_front" type="Marker3D" parent="Doors" unique_id=145071936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 495, 0, -424)
+script = ExtResource("4")
+
+[node name="ce_center_front" type="Marker3D" parent="Doors" unique_id=328215720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 477, 0, -426)
+script = ExtResource("4")
+
+[node name="ce_house2_front" type="Marker3D" parent="Doors" unique_id=444783811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 483.4, 0, -441.4)
+script = ExtResource("4")
+
+[node name="ce_pocket" type="Marker3D" parent="Doors" unique_id=1121711930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 539.5, 0, -434)
+script = ExtResource("4")
+
+[node name="ce_mart" type="Marker3D" parent="Doors" unique_id=778024752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 468.4, 0, -418.5)
+script = ExtResource("4")
+
+[node name="ce_south" type="Marker3D" parent="Doors" unique_id=297207108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 471, 0, -397.5)
+script = ExtResource("4")
+
+[node name="ce_north" type="Marker3D" parent="Doors" unique_id=1806638602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 477, 0, -450)
+script = ExtResource("4")
+
+[node name="ce_cave" type="Marker3D" parent="Doors" unique_id=45939247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 438, 0, -437.5)
+script = ExtResource("4")
+
+[node name="Markers" type="Node3D" parent="." unique_id=508386127]
+
+[node name="AlcoveArena" type="Marker3D" parent="Markers" unique_id=754070020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 540, 0, -443)
+
+[node name="CeruleanRivalArena" type="Marker3D" parent="Markers" unique_id=6312034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 478, 0, -450.5)
+
+[node name="CeruleanRivalSpot" type="Marker3D" parent="Markers" unique_id=119667571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 478, 0, -461)
+
+[node name="CeruleanRivalMeet" type="Marker3D" parent="Markers" unique_id=1920132927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 478, 0, -454.5)
+
+[node name="TallGrass" type="Node3D" parent="." unique_id=373667229]
+
+[node name="SpawnZones" type="Node3D" parent="." unique_id=1265998585]
+
+[node name="CeruleanLakeSwim" type="Node3D" parent="SpawnZones" unique_id=1569249966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 444, 0, -450)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/cerulean_lake.json"
+size = Vector2(14, 14)
+max_alive = 4
+mode = "swim"
+
+[node name="RiverBank" type="Node3D" parent="SpawnZones" unique_id=121610729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 490, 0, -450)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/cerulean_city.json"
+size = Vector2(72, 6)
+max_alive = 7
+
+[node name="EastWood" type="Node3D" parent="SpawnZones" unique_id=906873597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 506, 0, -423)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/cerulean_grove.json"
+size = Vector2(32, 34)
+max_alive = 12
+
+[node name="WestShore" type="Node3D" parent="SpawnZones" unique_id=1346217441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 443, 0, -400)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/cerulean_city.json"
+size = Vector2(18, 16)
+max_alive = 6
+
+[node name="SouthGreen" type="Node3D" parent="SpawnZones" unique_id=350513030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 473, 0, -401)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/cerulean_city.json"
+size = Vector2(34, 18)
+max_alive = 7
+
+[node name="NPCs" type="Node3D" parent="." unique_id=372220355]
+
+[node name="NPC_GatePolice" parent="NPCs" unique_id=327277572 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 525.2, 0, -430)
+npc_name = "Police Officer"
+model_override = "field_jenny"
+sprite_sheet = ExtResource("7")
+lines = PackedStringArray("Tch. Nobody goes out the east gate.", "TEAM ROCKET\'s dig brought the whole ridge down on ROUTE 9.", "LEADER MISTY left orders before she went to the cape: nobody goes out without her CASCADE BADGE.")
+start_facing = 2
+hidden_by_flag = "cascade_badge"
+
+[node name="NPC_Witness" parent="NPCs" unique_id=361685392 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 532.6, 0, -431.4)
+npc_name = "Man"
+sprite_sheet = ExtResource("8")
+lines = PackedStringArray("I saw three guys going north, past the boulders.", "Team Rocket, if you ask me.", "One of them was carrying something.")
+start_facing = 3
+
+[node name="SlideWorker1" parent="NPCs" unique_id=271250931 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 547.4, 0, -427.6)
+npc_name = "Worker"
+sprite_sheet = ExtResource("9")
+lines = PackedStringArray("Half the hill came down. We\'re not shifting that by hand.", "Dig brought it down. Dig\'ll bring it down on them, if you ask me.")
+hidden_by_flag = "thunder_badge"
+
+[node name="SlideWorker2" parent="NPCs" unique_id=1301148875 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 550.6, 0, -432.4)
+npc_name = "Worker"
+sprite_sheet = ExtResource("9")
+lines = PackedStringArray("Cones go out, cones come back. Nobody\'s getting past the slide.")
+start_facing = 3
+hidden_by_flag = "thunder_badge"
+
+[node name="SlideGrunt" parent="NPCs" unique_id=458862210 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 553.4, 0, -430)
+npc_name = "Team Rocket"
+sprite_sheet = ExtResource("10")
+lines = PackedStringArray("You\'re looking at the boss\'s handiwork.", "Dig a little, the hill comes down, the road shuts.", "Nobody gets through until we say so.")
+start_facing = 1
+hidden_by_flag = "thunder_badge"
+
+[node name="NPC_MarketBerries" parent="NPCs" unique_id=1745117733 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 484, 0, -437.4)
+npc_name = "Berry Merchant"
+sprite_sheet = ExtResource("11")
+lines = PackedStringArray("Hi there! May I help you?")
+action = 2
+shop_id = "cerulean_berries"
+
+[node name="NPC_MarketIngredients" parent="NPCs" unique_id=12560078 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 487.4, 0, -437.4)
+npc_name = "Ingredient Merchant"
+sprite_sheet = ExtResource("12")
+lines = PackedStringArray("Hi there! May I help you?")
+action = 2
+shop_id = "cerulean_ingredients"
+
+[node name="NPC_Policeman" parent="NPCs" unique_id=599006556 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 483.37, 0, -443)
+npc_name = "Policeman"
+sprite_sheet = ExtResource("7")
+lines = PackedStringArray("The people here were robbed…", "Even our CERULEAN CAVE guard couldn\'t stop them.", "Nobody\'s going in that house\nuntil we\'ve been through it.", "LEADER MISTY ran off to the cape on\nROUTE 25. A wild GYARADOS went berserk.", "That\'s when it happened. Funny timing.\nCome back once she\'s home.")
+start_facing = 3
+story_event = "cerulean_police"
+
+[node name="NPC_LittleBoy" parent="NPCs" unique_id=1415558684 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 460, 0, -424)
+npc_name = "Little Boy"
+sprite_sheet = ExtResource("13")
+lines = PackedStringArray("My SLOWBRO loves to swim in the lake.", "It won\'t move from the tree over there. Maybe a Pokémon could cut it down?")
+
+[node name="NPC_BaldingMan" parent="NPCs" unique_id=695133865 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 452.5, 0, -419.5)
+npc_name = "Balding Man"
+sprite_sheet = ExtResource("8")
+lines = PackedStringArray("Technology is amazing!", "Now you can carry a POKéDEX and record every Pokémon you meet.")
+
+[node name="NPC_Youngster" parent="NPCs" unique_id=1687893352 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 508, 0, -421.5)
+npc_name = "Youngster"
+sprite_sheet = ExtResource("14")
+lines = PackedStringArray("A trainer\'s life is all about winning battles.", "The GYM LEADER here is a sight to behold!")
+
+[node name="NPC_Lass" parent="NPCs" unique_id=21899843 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 484.5, 0, -412.5)
+npc_name = "Lass"
+sprite_sheet = ExtResource("15")
+lines = PackedStringArray("My SLOWBRO is training its SONICBOOM on the lake.", "It\'s practising for the GYM.")
+start_facing = 2
+
+[node name="NPC_Woman" parent="NPCs" unique_id=2042236297 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 456, 0, -406.5)
+npc_name = "Woman"
+sprite_sheet = ExtResource("11")
+lines = PackedStringArray("I want a bright red bicycle.", "The shop down the street sells them, but they\'re so expensive!")
+
+[node name="NPC_CaveGuard" parent="NPCs" unique_id=707921978 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 438, 0, -436.5)
+npc_name = "Cave Guard"
+sprite_sheet = ExtResource("16")
+lines = PackedStringArray("Whoa there! The CERULEAN CAVE has collapsed.", "Some powerful Pokémon live in there — it\'s no place for a kid.")
+
+[node name="NPC_WaterCampCoordinator" parent="NPCs" unique_id=316511876 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 447, 0, -424)
+script = ExtResource("17")
+train_options = PackedStringArray("Psyduck|18|prop_dummy_psyduck", "Poliwag|18|prop_dummy_poliwag", "Goldeen|18|prop_dummy_goldeen", "Staryu|18|prop_dummy_staryu", "Shellder|18|prop_dummy_shellder", "Horsea|18|prop_dummy_horsea")
+arena_center = Vector3(438, 0.3, -423)
+arena_size = Vector2(10, 10)
+npc_name = "Water Camp Coordinator"
+sprite_sheet = ExtResource("16")
+lines = PackedStringArray("Welcome to the CERULEAN water camp! Hit a board and it pays real EV training.", "PSYDUCK and HORSEA train SPECIAL ATTACK; POLIWAG and STARYU train SPEED.", "GOLDEEN trains ATTACK and SHELLDER trains DEFENSE.", "The boards refill every time you knock one down — train as long as you like.")
+start_facing = 3
+
+[node name="Trainer_Pocket1" parent="NPCs" unique_id=1993700072 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 539, 0, -445.9)
+script = ExtResource("18")
+trainer_id = "rocket_pocket_1"
+sight = 5.0
+sprite_sheet = ExtResource("19")
+hidden_by_flag = "cerulean_tm_recovered"
+
+[node name="Trainer_Pocket2" parent="NPCs" unique_id=1150465598 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 540, 0, -447.1)
+script = ExtResource("18")
+trainer_id = "rocket_pocket_2"
+sight = 5.0
+sprite_sheet = ExtResource("10")
+hidden_by_flag = "cerulean_tm_recovered"
+
+[node name="Trainer_PocketBoss" parent="NPCs" unique_id=582306995 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 539.4, 0, -448.5)
+script = ExtResource("18")
+trainer_id = "rocket_pocket_boss"
+sight = 5.0
+sprite_sheet = ExtResource("20")
+hidden_by_flag = "cerulean_tm_recovered"
+
+[node name="Signs" type="Node3D" parent="." unique_id=369443332]
+
+[node name="CeruleanSign" type="Node3D" parent="Signs" unique_id=1552154472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 479, 0, -422.5)
+script = ExtResource("21")
+lines = PackedStringArray("CERULEAN CITY", "A Mysterious, Blue Aura\nSurrounds It.")
+model = "hgss/cerulean_city/sign_board"
+model_scale = 0.8
+
+[node name="GymSign" type="Node3D" parent="Signs" unique_id=203431117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 474.5, 0, -430)
+script = ExtResource("21")
+lines = PackedStringArray("CERULEAN CITY POKéMON GYM\nLEADER: MISTY\nThe Tomboyish Mermaid!")
+model = "hgss/cerulean_city/sign_board"
+model_scale = 0.8
+
+[node name="BikeSign" type="Node3D" parent="Signs" unique_id=749600988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 459.5, 0, -421)
+script = ExtResource("21")
+lines = PackedStringArray("BIKE SHOP", "Bicycles are for sale!")
+model = "hgss/cerulean_city/sign_board"
+model_scale = 0.8
+
+[node name="TipsSign" type="Node3D" parent="Signs" unique_id=1149498710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 470, 0, -402)
+script = ExtResource("21")
+title = "Trainer Tips"
+lines = PackedStringArray("TRAINER TIPS", "Press START to check your\nBadges and Pokémon.")
+model = "hgss/cerulean_city/sign_board"
+model_scale = 0.8
+
+[node name="TrainerTipsSign" type="Node3D" parent="Signs" unique_id=3172939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 468, 0, -405)
+script = ExtResource("21")
+title = "Trainer Tips"
+lines = PackedStringArray("TRAINER TIPS", "A paved square is a fine place to rest.")
+model = "hgss/cerulean_city/sign_board"
+model_scale = 0.8
+
+[node name="CenterSign" type="Node3D" parent="Signs" unique_id=1904338180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 459, 0, -434)
+script = ExtResource("21")
+lines = PackedStringArray("POKéMON CENTER")
+model = "hgss/cerulean_city/sign_board"
+model_scale = 0.8
+
+[node name="MartSign" type="Node3D" parent="Signs" unique_id=1291398817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 473.5, 0, -421)
+script = ExtResource("21")
+lines = PackedStringArray("POKé MON MART")
+model = "hgss/cerulean_city/sign_board"
+model_scale = 0.8
+
+[node name="BikeSign412" type="Node3D" parent="Signs" unique_id=1888361545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 455, 0, -412)
+script = ExtResource("21")
+lines = PackedStringArray("BICYCLES ARE GREAT!", "The road is long. Ride in style.")
+model = "hgss/cerulean_city/sign_board"
+model_scale = 0.8
+
+[node name="BikeSign414" type="Node3D" parent="Signs" unique_id=1420992788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 455, 0, -414)
+script = ExtResource("21")
+lines = PackedStringArray("BICYCLES ARE GREAT!", "The road is long. Ride in style.")
+model = "hgss/cerulean_city/sign_board"
+model_scale = 0.8
+
+[node name="CaveSign" type="Node3D" parent="Signs" unique_id=1147351741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 438.5, 2.5, -443.2)
+script = ExtResource("21")
+lines = PackedStringArray("CERULEAN CAVE", "The cave mouth is sealed for now.")
+model = "hgss/cerulean_city/sign_board"
+model_scale = 0.8
+
+[node name="Route24Sign" type="Node3D" parent="Signs" unique_id=1420252359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 471, 0, -451)
+script = ExtResource("21")
+lines = PackedStringArray("ROUTE 24", "NUGGET BRIDGE")
+model = "hgss/cerulean_city/sign_board"
+model_scale = 0.8
+
+[node name="Route5Sign" type="Node3D" parent="Signs" unique_id=1193262943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 471, 0, -400)
+script = ExtResource("21")
+lines = PackedStringArray("ROUTE 5", "CERULEAN CITY - SAFFRON CITY")
+model = "hgss/cerulean_city/sign_board"
+model_scale = 0.8
+
+[node name="GateSign" type="Node3D" parent="Signs" unique_id=594833013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 524, 0, -433)
+script = ExtResource("21")
+lines = PackedStringArray("ROUTE 9 - EAST", "ROUTE 5 - SOUTH,", "round the outside of the fence")
+model = "hgss/cerulean_city/sign_board"
+model_scale = 0.8
+
+[node name="LookoutSign" type="Node3D" parent="Signs" unique_id=1414825809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 513.5, 0, -429)
+script = ExtResource("21")
+lines = PackedStringArray("LOOKOUT", "ROUTE 9 climbs east from here.")
+model = "hgss/cerulean_city/sign_board"
+model_scale = 0.8
+
+[node name="SlowbroSign" type="Node3D" parent="Signs" unique_id=1600931314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 481.5, 0, -414.5)
+script = ExtResource("21")
+lines = PackedStringArray("SLOWBRO YARD", "TRAINING IN PROGRESS.")
+model = "hgss/cerulean_city/sign_board"
+model_scale = 0.8
+
+[node name="Items" type="Node3D" parent="." unique_id=1101948503]
+
+[node name="Item_ce_hidden_rare_candy" type="Node3D" parent="Items" unique_id=208877849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 468, 0, -450)
+script = ExtResource("22")
+uid = "ce_hidden_rare_candy"
+item_id = "rare_candy"
+hidden = true
+
+[node name="CutTrees" type="Node3D" parent="." unique_id=748316661]
+
+[node name="Statics" type="Node3D" parent="." unique_id=1451538398]
+
+[node name="FlagWalls" type="Node3D" parent="." unique_id=881493579]
+
+[node name="FlagWall_cascade_badge" type="StaticBody3D" parent="FlagWalls" unique_id=1261488185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 527.2, 0, -430)
+script = ExtResource("23")
+until_flag = "cascade_badge"
+size = Vector3(1.6, 6, 3.8)
+
+[node name="FlagWall_thunder_badge" type="StaticBody3D" parent="FlagWalls" unique_id=1532049079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 557, 0, -430)
+script = ExtResource("23")
+until_flag = "thunder_badge"
+size = Vector3(1.6, 6, 4)
+
+[node name="Triggers" type="Node3D" parent="." unique_id=477440915]
+
+[node name="CeruleanRivalTrigger" type="Area3D" parent="Triggers" unique_id=1785375174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 478, 0, -451.5)
+script = ExtResource("24")
+event = "cerulean_rival"
+requires_flags = PackedStringArray()
+blocks_flags = PackedStringArray("cerulean_rival_done", "route24_gauntlet_done", "gyarados_done", "cape_scene_seen")
+size = Vector3(6, 3, 1.5)

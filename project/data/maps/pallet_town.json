@@ -1,0 +1,1994 @@
+{
+ "id": "pallet_town",
+ "name": "PALLET TOWN",
+ "rect": [
+  -22,
+  -19.5,
+  44,
+  40
+ ],
+ "neighbors": [
+  "route_1",
+  "pallet_woods",
+  "route_21"
+ ],
+ "paths": [
+  [
+   -1.5,
+   -18,
+   3.0,
+   25.5
+  ],
+  [
+   -13,
+   -3.5,
+   25,
+   3.0
+  ],
+  [
+   -22,
+   -3.5,
+   9,
+   3.0
+  ],
+  [
+   -9.3,
+   -6.0,
+   2.0,
+   2.5
+  ],
+  [
+   5.7,
+   -6.0,
+   2.0,
+   2.5
+  ],
+  [
+   -1.5,
+   5.5,
+   13.5,
+   2.0
+  ],
+  [
+   6.2,
+   3.5,
+   1.9999999999999991,
+   2.0
+  ],
+  [
+   -10,
+   -0.5,
+   6,
+   7.5
+  ],
+  [
+   -6.5,
+   7,
+   2.0,
+   3
+  ],
+  [
+   -6.5,
+   8.5,
+   9.5,
+   2.0
+  ]
+ ],
+ "courts": [],
+ "water": [
+  {
+   "rect": [
+    -20,
+    10,
+    13,
+    8
+   ],
+   "level": -0.5,
+   "shores": {
+    "w": "bank",
+    "e": "bank",
+    "n": "bank",
+    "s": "bank"
+   }
+  },
+  {
+   "rect": [
+    -20,
+    18,
+    13,
+    2.5
+   ],
+   "level": -0.5,
+   "shores": {
+    "w": "bank",
+    "e": "bank",
+    "n": "bank",
+    "s": "open"
+   }
+  }
+ ],
+ "buildings": [
+  {
+   "id": "player_house",
+   "model": "hgss/pallet/house_player",
+   "pos": [
+    -7.5,
+    -7.8
+   ],
+   "scale": 0.8,
+   "door_dx": -0.8,
+   "door": {
+    "target_spawn": "player_house",
+    "spawn": "player_house_door",
+    "requires_flag": "night_prologue_done",
+    "locked_lines": [
+     "I can't sleep yet..."
+    ]
+   }
+  },
+  {
+   "id": "rival_house",
+   "model": "hgss/pallet/house_rival",
+   "pos": [
+    7.5,
+    -7.8
+   ],
+   "scale": 0.8,
+   "door_dx": -0.8,
+   "door": {
+    "target_spawn": "rival_house",
+    "spawn": "rival_house_door",
+    "requires_flag": "night_prologue_done",
+    "locked_lines": [
+     "It's late. Everyone is asleep."
+    ]
+   }
+  },
+  {
+   "id": "lab",
+   "model": "hgss/pallet/lab",
+   "pos": [
+    7.2,
+    2.0
+   ],
+   "scale": 0.8,
+   "door": {
+    "target_spawn": "lab",
+    "spawn": "lab_door",
+    "requires_flag": "night_prologue_done",
+    "locked_lines": [
+     "The lab is closed for the night."
+    ]
+   }
+  }
+ ],
+ "tree_lines": [
+  {
+   "from": [
+    -21.5,
+    -19
+   ],
+   "to": [
+    -21.5,
+    -5.5
+   ],
+   "rows": 2,
+   "out": [
+    -1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    -21.5,
+    1.5
+   ],
+   "to": [
+    -21.5,
+    19
+   ],
+   "rows": 2,
+   "out": [
+    -1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    21.5,
+    -19
+   ],
+   "to": [
+    21.5,
+    19
+   ],
+   "rows": 2,
+   "out": [
+    1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    -5,
+    19.5
+   ],
+   "to": [
+    21.5,
+    19.5
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    -19,
+    -19.5
+   ],
+   "to": [
+    -4.2,
+    -19.5
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    -1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    4.2,
+    -19.5
+   ],
+   "to": [
+    19,
+    -19.5
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    -1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  }
+ ],
+ "trees": [
+  {
+   "pos": [
+    -18.285935733692103,
+    -14.679464752989416
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -17.331431513739663,
+    -15.381886743944888
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -16.49860446474411,
+    -13.97298990134364
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -18.23065230474046,
+    -12.16751663144222
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -17.066391672414007,
+    -12.636413966464522
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -17.554542221209715,
+    -10.289506629446535
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -15.988583658345073,
+    -12.976193837040512
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -18.746412712116094,
+    -11.356252506980626
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -19.221410387189824,
+    1.6385675816547765
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -18.633447174388248,
+    0.4531839480492033
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -17.14328218003125,
+    2.464140914765284
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -18.708808528428886,
+    3.6254229823388298
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -17.599185050742808,
+    4.628283822841642
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -16.642139433257444,
+    3.243335212857697
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -8.208890964089274,
+    -15.207232766998047
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -7.1661805133417245,
+    -14.086615952085097
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -8.828658158671873,
+    -13.124683644251574
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -6.346379090654528,
+    -16.15914216120845
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    -8.880673386139252,
+    -11.571381598888825
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    7.527658790864804,
+    -15.158629368419499
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    8.3583870525565,
+    -14.265254950169718
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    6.725067288160424,
+    -13.024189463922301
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    7.837007937898303,
+    -15.907583915820087
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    12.98836199146564,
+    -15.194500346699725
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    15.762211456757264,
+    -15.2305065552263
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    18.066944685080465,
+    -15.090535353157339
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    13.196864205438626,
+    -12.368270887598344
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    15.743446710168593,
+    -12.533089858871014
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    18.41335396654638,
+    -12.561138993572799
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    12.831934268284902,
+    -9.642000166815905
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    15.468385596398937,
+    -9.426429335449107
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    18.144673627946567,
+    -9.510451064136127
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    14.82241391288556,
+    16.16945983364282
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    16.453405191344793,
+    17.073179436798366
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    17.639038848140533,
+    15.990344534167498
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    19.003618289284027,
+    16.547943232313997
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    16.27870600380814,
+    15.31541443125445
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  }
+ ],
+ "props": [
+  {
+   "model": "hgss/common/lamp",
+   "pos": [
+    -11.5,
+    5.5
+   ],
+   "scale": 0.8,
+   "collide": "trunk",
+   "light": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/lamp",
+   "pos": [
+    -4.6,
+    5.6
+   ],
+   "scale": 0.8,
+   "collide": "trunk",
+   "light": true,
+   "on_path": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/lamp",
+   "pos": [
+    -13.6,
+    0.6
+   ],
+   "scale": 0.8,
+   "collide": "trunk",
+   "light": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/lamp",
+   "pos": [
+    -6.2,
+    10.9
+   ],
+   "scale": 0.8,
+   "collide": "trunk",
+   "light": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/fountain",
+   "pos": [
+    -7.0,
+    3.3
+   ],
+   "scale": 0.8,
+   "collide": "box",
+   "on_path": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bench",
+   "pos": [
+    -9.4,
+    1.6
+   ],
+   "scale": 1.0,
+   "rot": 0,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bench",
+   "pos": [
+    -5.4,
+    1.6
+   ],
+   "scale": 1.0,
+   "rot": 0,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -12.0,
+    0.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -12.0,
+    1.0833333333333333
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -12.0,
+    2.1666666666666665
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -12.0,
+    3.25
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -12.0,
+    4.333333333333333
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -12.0,
+    5.416666666666667
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -12.0,
+    6.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -12.0,
+    6.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -11.0,
+    6.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -10.0,
+    6.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "on_path": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -9.0,
+    6.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "on_path": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -8.0,
+    6.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "on_path": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -7.0,
+    6.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "on_path": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -6.0,
+    6.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "on_path": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -5.0,
+    6.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "on_path": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -4.0,
+    6.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "on_path": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -19.6,
+    -16.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -18.6,
+    -15.2
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -19.6,
+    -8.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -18.6,
+    -6.7
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -19.6,
+    -0.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "on_path": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -18.6,
+    0.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -19.6,
+    6.5
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -18.6,
+    7.8
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -20.0,
+    -5.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -18.9,
+    -5.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -17.8,
+    -5.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -16.7,
+    -5.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -15.600000000000001,
+    -5.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -14.5,
+    -5.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -13.400000000000002,
+    -5.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -9.4,
+    -19.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -8.0,
+    -19.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    8.0,
+    -19.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    9.4,
+    -19.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    12.4,
+    -16.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    13.4,
+    -16.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    14.4,
+    -16.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    14.1,
+    4.6
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    16.0,
+    4.6
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    17.9,
+    4.6
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    13.2,
+    7.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    15.1,
+    7.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    17.0,
+    7.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    18.9,
+    7.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    14.1,
+    9.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    16.0,
+    9.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    17.9,
+    9.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -19.6,
+    9.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -18.2,
+    9.3
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -8.4,
+    9.2
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    -0.5,
+    18.2
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    0.5166666666666666,
+    18.2
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    1.5333333333333332,
+    18.2
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    2.5499999999999994,
+    18.2
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    3.5666666666666664,
+    18.2
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    4.583333333333333,
+    18.2
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    5.599999999999999,
+    18.2
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  }
+ ],
+ "fences": [
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    -11.8,
+    -12.1
+   ],
+   "to": [
+    -5.2,
+    -12.1
+   ]
+  },
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    -11.8,
+    -12.1
+   ],
+   "to": [
+    -11.8,
+    -6.0
+   ]
+  },
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    5.2,
+    -12.1
+   ],
+   "to": [
+    11.8,
+    -12.1
+   ]
+  },
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    11.8,
+    -12.1
+   ],
+   "to": [
+    11.8,
+    -6.0
+   ]
+  },
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    12.5,
+    2
+   ],
+   "to": [
+    19.5,
+    2
+   ]
+  },
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    12.5,
+    2
+   ],
+   "to": [
+    12.5,
+    5.5
+   ]
+  },
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    12.5,
+    7.5
+   ],
+   "to": [
+    12.5,
+    18
+   ]
+  },
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    12.5,
+    18
+   ],
+   "to": [
+    19.5,
+    18
+   ]
+  },
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    19.5,
+    2
+   ],
+   "to": [
+    19.5,
+    18
+   ]
+  }
+ ],
+ "flower_beds": [
+  {
+   "center": [
+    -11.4,
+    1.0
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    -11.4,
+    2.6
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    -11.4,
+    4.2
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    -10.4,
+    1.0
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    -10.4,
+    2.6
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    -10.4,
+    4.2
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    -5.2,
+    5.6
+   ],
+   "radius": 1.0,
+   "tile": true
+  },
+  {
+   "center": [
+    -4.8,
+    0.6
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    -12.7,
+    0.4
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    -8.2,
+    0.4
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    -19.4,
+    -17.6
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    -15.0,
+    -17.6
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    -9.6,
+    -17.4
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    -7.199999999999999,
+    -17.4
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    -4.8,
+    -17.4
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    -2.4000000000000004,
+    -17.4
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    2.4,
+    -17.4
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    4.8,
+    -17.4
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    7.199999999999999,
+    -17.4
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    9.6,
+    -17.4
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    -6.0,
+    -14.0
+   ],
+   "radius": 1.1,
+   "tile": true
+  },
+  {
+   "center": [
+    6.0,
+    -14.0
+   ],
+   "radius": 1.1,
+   "tile": true
+  },
+  {
+   "center": [
+    12.6,
+    -14.0
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    19.0,
+    -14.0
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    12.6,
+    -11.0
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    19.0,
+    -11.0
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    13.4,
+    12.8
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    15.4,
+    12.8
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    13.4,
+    14.0
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    15.4,
+    14.0
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    -19.5,
+    9.2
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    -15.5,
+    9.2
+   ],
+   "radius": 0.7,
+   "tile": true
+  },
+  {
+   "center": [
+    -1.0,
+    12.6
+   ],
+   "radius": 1.2,
+   "tile": true
+  },
+  {
+   "center": [
+    2.0,
+    15.4
+   ],
+   "radius": 1.2,
+   "tile": true
+  },
+  {
+   "center": [
+    4.6,
+    12.2
+   ],
+   "radius": 1.2,
+   "tile": true
+  }
+ ],
+ "ledges": [],
+ "ledge_lines": [],
+ "walls": [
+  [
+   -21,
+   -18,
+   1,
+   14
+  ],
+  [
+   -21,
+   0,
+   1,
+   19
+  ],
+  [
+   20,
+   -18,
+   1,
+   37
+  ],
+  [
+   -21.5,
+   18,
+   1.5,
+   1
+  ],
+  [
+   -7,
+   18,
+   28.5,
+   1
+  ],
+  [
+   -20,
+   -19,
+   17.0,
+   1
+  ],
+  [
+   3.0,
+   -19,
+   17.0,
+   1
+  ]
+ ],
+ "tall_grass": [],
+ "plateaus": [],
+ "spawn_zones": [
+  {
+   "name": "TownSpawnPondSwim",
+   "pos": [
+    -13.5,
+    14
+   ],
+   "max": 2,
+   "table": "pond_swim",
+   "mode": "swim",
+   "size": [
+    7.0,
+    7.0
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "TownSpawnWestMeadow",
+   "pos": [
+    -17,
+    0.5
+   ],
+   "max": 2,
+   "table": "pallet_grove",
+   "size": [
+    5.5,
+    5.5
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "TownSpawnMeadowNorth",
+   "pos": [
+    -17.5,
+    -10
+   ],
+   "max": 1,
+   "table": "pallet_grove",
+   "size": [
+    4.5,
+    4.5
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "TownSpawnOrchard",
+   "pos": [
+    16.5,
+    -11.5
+   ],
+   "max": 2,
+   "table": "pallet_grove",
+   "size": [
+    5.5,
+    5.5
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "TownSpawnNorthLawn",
+   "pos": [
+    -7,
+    -15
+   ],
+   "max": 1,
+   "table": "pallet_town",
+   "size": [
+    5.5,
+    5.5
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "TownSpawnShore",
+   "pos": [
+    -1.5,
+    14
+   ],
+   "max": 2,
+   "table": "pallet_town",
+   "size": [
+    6.0,
+    6.0
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "OakField",
+   "pos": [
+    16,
+    10
+   ],
+   "max": 2,
+   "table": "pallet_town",
+   "size": [
+    7.0,
+    7.0
+   ],
+   "y": 0.0
+  }
+ ],
+ "npcs": [
+  {
+   "name": "Lily",
+   "node": "NPC_Girl",
+   "pos": [
+    -6,
+    5.5
+   ],
+   "sprite": "npc_girl.png",
+   "wander": 3.0,
+   "lines": [
+    "The Pokémon in town are so calm. They never pick a fight!",
+    "Route 1 is just north of here. The tall grass there is full of surprises."
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "Lab Aide",
+   "node": "NPC_Scientist",
+   "pos": [
+    3.2,
+    4.4
+   ],
+   "sprite": "npc_scientist.png",
+   "lines": [
+    "Ah, welcome! I study how Pokémon behave in the wild.",
+    "Have you noticed? Some Pokémon run away from you, others charge right at you!",
+    "Press 1 to 6 to let your partners out of their balls. They love walking with you."
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "Old Man",
+   "node": "NPC_OldMan",
+   "pos": [
+    4,
+    -16.5
+   ],
+   "sprite": "npc_oldman.png",
+   "lines": [
+    "Heading out to Route 1, are you?",
+    "The longer you wander in tall grass, the more likely something jumps out at you.",
+    "Stick to the path if you'd rather avoid trouble. Ho ho!"
+   ],
+   "y": 0.0
+  }
+ ],
+ "signs": [
+  {
+   "name": "PalletSign",
+   "pos": [
+    -3.6,
+    1.0
+   ],
+   "title": "Sign",
+   "model": "hgss/common/sign_a",
+   "model_scale": 0.8,
+   "lines": [
+    "PALLET TOWN",
+    "Shades of your journey await!"
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "LabSign",
+   "pos": [
+    5.6,
+    4.9
+   ],
+   "title": "Sign",
+   "model": "hgss/common/sign_a",
+   "model_scale": 0.8,
+   "lines": [
+    "OAK POKéMON RESEARCH LAB"
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "PlayerMailbox",
+   "pos": [
+    -9.9,
+    -5.2
+   ],
+   "title": "Mailbox",
+   "model": "hgss/common/mailbox",
+   "model_scale": 0.8,
+   "lines": [
+    "{PLAYER}'s house"
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "RivalMailbox",
+   "pos": [
+    8.3,
+    -5.2
+   ],
+   "title": "Mailbox",
+   "model": "hgss/common/mailbox",
+   "model_scale": 0.8,
+   "lines": [
+    "{RIVAL}'s house"
+   ],
+   "y": 0.0
+  }
+ ],
+ "arrivals": [
+  {
+   "name": "start",
+   "pos": [
+    -8.3,
+    -4.2
+   ],
+   "y": 0.0
+  }
+ ],
+ "items": [
+  {
+   "uid": "pt_hidden_potion",
+   "item": "potion",
+   "count": 1,
+   "pos": [
+    -6,
+    11.2
+   ],
+   "hidden": true,
+   "y": 0.0
+  },
+  {
+   "uid": "pt_field_potion",
+   "item": "super_potion",
+   "count": 1,
+   "pos": [
+    17.8,
+    14.6
+   ],
+   "hidden": true,
+   "y": 0.0
+  }
+ ],
+ "triggers": [
+  {
+   "node": "OakStopTrigger",
+   "event": "oak_stop",
+   "pos": [
+    0,
+    -16.5
+   ],
+   "size": [
+    44,
+    3,
+    1.5
+   ],
+   "requires": [
+    "night_prologue_done"
+   ],
+   "blocks": [
+    "starter_chosen",
+    "oak_stopped"
+   ],
+   "y": 0.0
+  }
+ ],
+ "cut_trees": [],
+ "trainers": [],
+ "flag_walls": [
+  {
+   "rect": [
+    -3.5,
+    -18.5,
+    7.0,
+    1.2
+   ],
+   "until_flag": "night_prologue_done"
+  }
+ ],
+ "statics": [],
+ "sun_shafts": [],
+ "doors": [],
+ "markers": [],
+ "paving": [
+  {
+   "rect": [
+    -10,
+    -0.5,
+    6,
+    7.5
+   ],
+   "tex": "slabs"
+  }
+ ],
+ "scatter": [
+  {
+   "name": "Grass",
+   "models": [
+    "nature/grass",
+    "nature/grass",
+    "nature/grass_large"
+   ],
+   "areas": [
+    [
+     -20,
+     -18,
+     40,
+     36
+    ]
+   ],
+   "density": 4.0,
+   "scale": [
+    0.8450000000000001,
+    1.4949999999999999
+   ]
+  }
+ ]
+}

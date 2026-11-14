@@ -1,0 +1,10 @@
+.DS_Store
+*.blend1
+project/.godot/
+web/
+android/
+node_modules/
+.env
+.env.*
+!.env.example
+*.sqlite*

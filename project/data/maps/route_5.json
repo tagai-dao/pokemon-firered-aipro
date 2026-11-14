@@ -1,0 +1,3834 @@
+{
+ "id": "route_5",
+ "name": "ROUTE 5",
+ "rect": [
+  432,
+  -386,
+  96,
+  80
+ ],
+ "neighbors": [
+  "cerulean_city"
+ ],
+ "paths": [
+  [
+   483,
+   -386,
+   3,
+   3
+  ],
+  [
+   479,
+   -383,
+   13,
+   3
+  ],
+  [
+   479,
+   -380,
+   3,
+   12
+  ],
+  [
+   476,
+   -368,
+   6,
+   3
+  ],
+  [
+   476,
+   -365,
+   3,
+   16
+  ],
+  [
+   476,
+   -349,
+   6,
+   3
+  ],
+  [
+   479,
+   -346,
+   3,
+   24
+  ],
+  [
+   478,
+   -322,
+   4,
+   3
+  ],
+  [
+   478,
+   -319,
+   3,
+   12
+  ],
+  [
+   468,
+   -374,
+   11,
+   2
+  ],
+  [
+   468,
+   -360,
+   11,
+   2
+  ],
+  [
+   482,
+   -347,
+   10,
+   2
+  ],
+  [
+   490,
+   -354,
+   2,
+   9
+  ],
+  [
+   470,
+   -338,
+   9,
+   2
+  ],
+  [
+   473,
+   -340,
+   2,
+   2
+  ],
+  [
+   456,
+   -328,
+   24,
+   2
+  ],
+  [
+   482,
+   -322,
+   15,
+   3
+  ],
+  [
+   464,
+   -380,
+   15,
+   2
+  ]
+ ],
+ "courts": [
+  {
+   "rect": [
+    464.5,
+    -380,
+    3.5,
+    4.0
+   ],
+   "tex": "ground_path"
+  },
+  {
+   "rect": [
+    464.5,
+    -376,
+    3.5,
+    4.0
+   ],
+   "tex": "ground_path"
+  },
+  {
+   "rect": [
+    464.5,
+    -372,
+    3.5,
+    4.0
+   ],
+   "tex": "ground_path"
+  },
+  {
+   "rect": [
+    464.5,
+    -368,
+    3.5,
+    4.0
+   ],
+   "tex": "ground_path"
+  },
+  {
+   "rect": [
+    464.5,
+    -364,
+    3.5,
+    4.0
+   ],
+   "tex": "ground_path"
+  },
+  {
+   "rect": [
+    464.5,
+    -360,
+    3.5,
+    4.0
+   ],
+   "tex": "ground_path"
+  },
+  {
+   "rect": [
+    464.5,
+    -356,
+    3.5,
+    4.0
+   ],
+   "tex": "ground_path"
+  },
+  {
+   "rect": [
+    464.5,
+    -352,
+    3.5,
+    4.0
+   ],
+   "tex": "ground_path"
+  },
+  {
+   "rect": [
+    464.5,
+    -348,
+    3.5,
+    4.0
+   ],
+   "tex": "ground_path"
+  },
+  {
+   "rect": [
+    464.5,
+    -344,
+    3.5,
+    4.0
+   ],
+   "tex": "ground_path"
+  },
+  {
+   "rect": [
+    464.5,
+    -340,
+    3.5,
+    4.0
+   ],
+   "tex": "ground_path"
+  },
+  {
+   "rect": [
+    464.5,
+    -336,
+    3.5,
+    4.0
+   ],
+   "tex": "ground_path"
+  },
+  {
+   "rect": [
+    464.5,
+    -332,
+    3.5,
+    4.0
+   ],
+   "tex": "ground_path"
+  },
+  {
+   "rect": [
+    464.5,
+    -328,
+    3.5,
+    4.0
+   ],
+   "tex": "ground_path"
+  },
+  {
+   "rect": [
+    476,
+    -314,
+    7,
+    8
+   ],
+   "tex": "court_dirt"
+  }
+ ],
+ "water": [
+  {
+   "rect": [
+    500,
+    -358,
+    16,
+    10
+   ],
+   "level": -0.5,
+   "shores": {
+    "w": "bank",
+    "e": "bank",
+    "n": "bank",
+    "s": "bank"
+   }
+  }
+ ],
+ "buildings": [
+  {
+   "id": "saffron_gate",
+   "model": "hgss/route_2/gatehouse",
+   "pos": [
+    479.5,
+    -302.9
+   ],
+   "scale": 0.8,
+   "rot": 180.0,
+   "door": {
+    "spawn": "r5_gate_door",
+    "target_scene": "res://scenes/interiors/route_5_interiors.tscn",
+    "target_spawn": "r5_gate_in"
+   }
+  },
+  {
+   "id": "day_care",
+   "model": "hgss/cerulean_city/house_a",
+   "pos": [
+    474.63,
+    -341.3
+   ],
+   "scale": 0.8,
+   "rot": 0.0,
+   "door_dx": -0.63,
+   "door": {
+    "target_spawn": "r5_daycare_in",
+    "spawn": "r5_daycare_door",
+    "target_scene": "res://scenes/interiors/route_5_interiors.tscn"
+   }
+  },
+  {
+   "id": "underground_path_entrance",
+   "model": "hgss/pewter_city/house",
+   "pos": [
+    496.0,
+    -323.3
+   ],
+   "scale": 0.8,
+   "rot": 0.0,
+   "door_dx": -0.42,
+   "board": {
+    "text": "UNDER\nGROUND",
+    "color": "#3f5a46",
+    "side": 1
+   },
+   "door": {
+    "target_spawn": "r5_ug_in",
+    "spawn": "r5_ug_door",
+    "target_scene": "res://scenes/interiors/route_5_interiors.tscn"
+   }
+  }
+ ],
+ "tree_lines": [
+  {
+   "from": [
+    472,
+    -369.5
+   ],
+   "to": [
+    472,
+    -362.5
+   ],
+   "rows": 2,
+   "out": [
+    -1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    472,
+    -355.5
+   ],
+   "to": [
+    472,
+    -342.5
+   ],
+   "rows": 2,
+   "out": [
+    -1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    472,
+    -334.5
+   ],
+   "to": [
+    472,
+    -332
+   ],
+   "rows": 2,
+   "out": [
+    -1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    486,
+    -377.5
+   ],
+   "to": [
+    486,
+    -356.5
+   ],
+   "rows": 2,
+   "out": [
+    1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    486,
+    -343.5
+   ],
+   "to": [
+    486,
+    -332
+   ],
+   "rows": 2,
+   "out": [
+    1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    432,
+    -380
+   ],
+   "to": [
+    461.5,
+    -380
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    -1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    432,
+    -364
+   ],
+   "to": [
+    463.5,
+    -364
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    432,
+    -348
+   ],
+   "to": [
+    463.5,
+    -348
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    432,
+    -333
+   ],
+   "to": [
+    463.5,
+    -333
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    486,
+    -366
+   ],
+   "to": [
+    528,
+    -366
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    488,
+    -342
+   ],
+   "to": [
+    510,
+    -342
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    512,
+    -342
+   ],
+   "to": [
+    528,
+    -342
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    462,
+    -332
+   ],
+   "to": [
+    462,
+    -330.5
+   ],
+   "rows": 2,
+   "out": [
+    -1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    462,
+    -323.5
+   ],
+   "to": [
+    462,
+    -316
+   ],
+   "rows": 2,
+   "out": [
+    -1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    502,
+    -332
+   ],
+   "to": [
+    502,
+    -316
+   ],
+   "rows": 2,
+   "out": [
+    1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    432,
+    -331
+   ],
+   "to": [
+    458,
+    -331
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    -1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    432,
+    -311
+   ],
+   "to": [
+    458,
+    -311
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    432.5,
+    -331
+   ],
+   "to": [
+    432.5,
+    -311
+   ],
+   "rows": 2,
+   "out": [
+    -1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    458,
+    -331
+   ],
+   "to": [
+    458,
+    -330.5
+   ],
+   "rows": 2,
+   "out": [
+    1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    458,
+    -323.5
+   ],
+   "to": [
+    458,
+    -311
+   ],
+   "rows": 2,
+   "out": [
+    1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    466,
+    -316
+   ],
+   "to": [
+    466,
+    -306
+   ],
+   "rows": 2,
+   "out": [
+    -1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    494,
+    -316
+   ],
+   "to": [
+    494,
+    -306
+   ],
+   "rows": 2,
+   "out": [
+    1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    432,
+    -386
+   ],
+   "to": [
+    481.5,
+    -386
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    -1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    487.5,
+    -386
+   ],
+   "to": [
+    528,
+    -386
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    -1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    432,
+    -386
+   ],
+   "to": [
+    432,
+    -306
+   ],
+   "rows": 2,
+   "out": [
+    -1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    528,
+    -386
+   ],
+   "to": [
+    528,
+    -306
+   ],
+   "rows": 2,
+   "out": [
+    1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    432,
+    -306
+   ],
+   "to": [
+    476.6,
+    -306
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    482.2,
+    -306
+   ],
+   "to": [
+    528,
+    -306
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  }
+ ],
+ "trees": [
+  {
+   "pos": [
+    444.634374302557,
+    -377.89027390698686
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    446.5618589857501,
+    -375.73493740838643
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    446.89961447605515,
+    -376.8043787705693
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    449.8153494644497,
+    -374.92985402447806
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    447.26769038879314,
+    -373.62133835453636
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    444.73471509930806,
+    -371.71621465343026
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    445.248304889276,
+    -376.1468915881299
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    446.5665766024416,
+    -373.4735376665112
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    448.4093889406673,
+    -372.8536819011471
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    457.21974799679856,
+    -368.9609460296568
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    457.3435199556585,
+    -367.3564660581008
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    459.0781626784996,
+    -367.8467707197101
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    457.4516436047674,
+    -367.04528200861324
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    458.3289053180551,
+    -370.36799509729747
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    453.42855800370427,
+    -369.21109506223013
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    457.2553142394176,
+    -368.1473522227335
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    439.55012170241383,
+    -369.2827761878994
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    442.7195322292055,
+    -366.9252979862998
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    441.0616385464357,
+    -368.6391437276333
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    442.74786794529115,
+    -370.2935241777589
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    441.1882674003702,
+    -367.30336641992136
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    441.8350719449881,
+    -367.5928511973352
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    443.7116090189594,
+    -356.0084955641776
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    445.58723818994673,
+    -355.18943217140577
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    446.6294615941671,
+    -356.10097724363226
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    446.4764017052111,
+    -354.74946949315444
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    444.1291384124756,
+    -358.2941461262016
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    444.3898535744604,
+    -358.90046559668605
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    444.2771002333512,
+    -356.01563257637565
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    442.16072054424336,
+    -355.7707960625184
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    457.6516406053843,
+    -357.51982136513175
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    454.22734358655316,
+    -355.8337857572499
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    454.80749364614314,
+    -360.6032143842084
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    454.6478560958294,
+    -360.9417346141919
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    452.1180056561845,
+    -357.41598549708215
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    457.21519156447624,
+    -355.91895899046335
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    454.3733474103574,
+    -358.35273200491616
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    460.27283750654993,
+    -350.20990478639374
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    461.33143336022744,
+    -349.9372013150939
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    459.88653076862903,
+    -352.58756183129543
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    504.206190646829,
+    -379.2893471446901
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    508.07887910163066,
+    -377.04863408663914
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    504.85128967346606,
+    -377.9157017077732
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    503.23877178526106,
+    -376.2534443716966
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    507.1516149562747,
+    -379.80844042738465
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    503.6835277153991,
+    -373.02378681081825
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    506.9654654240971,
+    -377.5863230592071
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    502.9969957245957,
+    -376.02207033527264
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    505.55326986627034,
+    -374.34291267920173
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    518.6648510103003,
+    -370.0107652733353
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    515.8806100137401,
+    -372.55757239419296
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    519.7951783120575,
+    -372.1860345709113
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    517.6398544830458,
+    -366.6363952749906
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    518.1276187878786,
+    -372.427657862457
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    518.6037691541522,
+    -371.0296909092742
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    517.9901281119049,
+    -373.3102531478784
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    493.37240418278327,
+    -368.8014148381748
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    494.9155663953983,
+    -370.4410872318294
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    496.0608626083825,
+    -367.74242496317447
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    497.9586583848726,
+    -369.7802803090263
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    495.206935909702,
+    -370.41813987026745
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    493.7778401987591,
+    -368.4767012574008
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    517.5065672973774,
+    -377.0
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    516.6282614081249,
+    -375.3761301181992
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    513.8581218996454,
+    -373.96069417593486
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    510.0,
+    -373.5843055775001
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    506.30933291236903,
+    -374.00900773054053
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    503.5683908823096,
+    -375.3023786579158
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    502.5490603911855,
+    -377.0
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    503.60690375272475,
+    -378.8149517972096
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    506.2067480928499,
+    -380.1302989618504
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    510.0,
+    -380.3513037685592
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    513.7810091915907,
+    -379.80910419202553
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    516.6860108227074,
+    -378.65804864094923
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    517.5342059216973,
+    -332.8421406710988
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    511.9189311512549,
+    -333.3776296579629
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    515.7262247100382,
+    -332.2505185321406
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    515.3794589884884,
+    -331.13266265716106
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    511.40142674146483,
+    -332.734079938371
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    516.0149577029429,
+    -333.1788770625846
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    516.9154473892938,
+    -330.5030335242696
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    514.5738558016334,
+    -330.76255807113705
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    512.8223812017175,
+    -333.6961505545109
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    510.52657633589536,
+    -334.1566232715253
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    523.1412770399072,
+    -324.5822118779017
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    520.6140784225772,
+    -322.98219383557415
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    518.0907529921196,
+    -325.54150437065636
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    523.5644516242634,
+    -321.09940147907344
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    516.799397210031,
+    -323.1839372882302
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    519.3329322352707,
+    -323.55443576052795
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    518.0082653495001,
+    -318.75639425400664
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    516.6506334858803,
+    -322.40913799967615
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    523.981050563556,
+    -323.104169234665
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    512.5901572298085,
+    -313.3380539626057
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    509.75179143491823,
+    -312.02483482136125
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    509.53510224312964,
+    -311.90527738416574
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    511.2037654999588,
+    -313.4804070314017
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    507.4718670234197,
+    -316.24235451878394
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    508.6260243852861,
+    -313.3306720330073
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    506.7898024900793,
+    -312.9828363573048
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    509.33085183373555,
+    -312.5319124421672
+   ],
+   "model": "hgss/common/tree",
+   "y": 0.0
+  }
+ ],
+ "props": [
+  {
+   "model": "hgss/common/bench",
+   "pos": [
+    491.0,
+    -378.0
+   ],
+   "scale": 0.8,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    497.3,
+    -385.2
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    501.0,
+    -384.6
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bench",
+   "pos": [
+    455.0,
+    -371.0
+   ],
+   "scale": 0.8,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bench",
+   "pos": [
+    520.0,
+    -349.5
+   ],
+   "scale": 0.8,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    517.0,
+    -357.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bench",
+   "pos": [
+    459.5,
+    -340.5
+   ],
+   "scale": 0.8,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    493.4,
+    -322.4
+   ],
+   "scale": 1.2000000000000002,
+   "rot": -6,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    498.6,
+    -322.4
+   ],
+   "scale": 1.2000000000000002,
+   "rot": -22,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    499.5,
+    -317.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bench",
+   "pos": [
+    494.0,
+    -334.0
+   ],
+   "scale": 0.8,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    446.0,
+    -321.0
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    451.5,
+    -321.0
+   ],
+   "scale": 2.7901944260350415,
+   "rot": 110,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    451.4,
+    -319.96
+   ],
+   "scale": 2.492158569734287,
+   "rot": 126,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    451.11,
+    -318.96
+   ],
+   "scale": 2.346720209370692,
+   "rot": 111,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    450.63,
+    -318.03
+   ],
+   "scale": 3.0398928333942252,
+   "rot": 143,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    449.98,
+    -317.2
+   ],
+   "scale": 2.7732897246224284,
+   "rot": 185,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    449.19,
+    -316.52
+   ],
+   "scale": 2.58605518533043,
+   "rot": 179,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    448.28,
+    -316.0
+   ],
+   "scale": 2.7388222706128578,
+   "rot": 319,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    447.3,
+    -315.66
+   ],
+   "scale": 2.6519379511086387,
+   "rot": 337,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    446.26,
+    -315.51
+   ],
+   "scale": 2.595506223324086,
+   "rot": 180,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    445.22,
+    -315.56
+   ],
+   "scale": 2.37426846006674,
+   "rot": 312,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    444.2,
+    -315.8
+   ],
+   "scale": 2.360417769642845,
+   "rot": 121,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    443.25,
+    -316.24
+   ],
+   "scale": 2.647112215281657,
+   "rot": 339,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    442.4,
+    -316.84
+   ],
+   "scale": 2.7371034229711024,
+   "rot": 288,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    441.68,
+    -317.6
+   ],
+   "scale": 2.762150481784386,
+   "rot": 282,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    441.11,
+    -318.48
+   ],
+   "scale": 2.7479793680212143,
+   "rot": 90,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    440.72,
+    -319.45
+   ],
+   "scale": 3.09423731109782,
+   "rot": 202,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    440.52,
+    -320.48
+   ],
+   "scale": 2.779553429411078,
+   "rot": 336,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    440.52,
+    -321.52
+   ],
+   "scale": 2.3836181167771384,
+   "rot": 115,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    440.72,
+    -322.55
+   ],
+   "scale": 2.5031474923047656,
+   "rot": 176,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    441.11,
+    -323.52
+   ],
+   "scale": 2.716639373635077,
+   "rot": 55,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    441.68,
+    -324.4
+   ],
+   "scale": 2.779353376834198,
+   "rot": 94,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    442.4,
+    -325.16
+   ],
+   "scale": 3.0444414782054405,
+   "rot": 56,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    443.25,
+    -325.76
+   ],
+   "scale": 2.4885617823571824,
+   "rot": 213,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    444.2,
+    -326.2
+   ],
+   "scale": 2.5112539855567375,
+   "rot": 38,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    445.22,
+    -326.44
+   ],
+   "scale": 2.929309794708483,
+   "rot": 261,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    446.26,
+    -326.49
+   ],
+   "scale": 2.615595261946372,
+   "rot": 178,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    447.3,
+    -326.34
+   ],
+   "scale": 2.9676412579380296,
+   "rot": 0,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    448.28,
+    -326.0
+   ],
+   "scale": 2.8785713332681553,
+   "rot": 310,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    449.19,
+    -325.48
+   ],
+   "scale": 2.5706393452051515,
+   "rot": 102,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    449.98,
+    -324.8
+   ],
+   "scale": 2.449911152463726,
+   "rot": 205,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    451.4,
+    -322.04
+   ],
+   "scale": 2.918713872452774,
+   "rot": 174,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    435.0,
+    -329.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    455.0,
+    -312.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    521.0,
+    -337.0
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    519.0,
+    -335.6
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    466.0,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    466.8,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    467.6,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    468.4,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    469.2,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    470.0,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    470.8,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    471.6,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    472.4,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    473.2,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    474.0,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    474.8,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    475.6,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    476.4,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    482.6,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    483.36,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    484.12,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    484.88,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    485.64,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    486.4,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    487.16,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    487.92,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    488.68,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    489.44,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    490.2,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    490.96,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    491.72,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    492.48,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    493.24,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    494.0,
+    -306.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/lamp",
+   "pos": [
+    470.0,
+    -313.0
+   ],
+   "scale": 0.8,
+   "collide": "trunk",
+   "light": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/lamp",
+   "pos": [
+    490.0,
+    -313.0
+   ],
+   "scale": 0.8,
+   "collide": "trunk",
+   "light": true,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bench",
+   "pos": [
+    486.0,
+    -313.0
+   ],
+   "scale": 0.8,
+   "collide": "box",
+   "y": 0.0
+  }
+ ],
+ "fences": [
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    438,
+    -345
+   ],
+   "to": [
+    462,
+    -345
+   ]
+  },
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    438,
+    -334
+   ],
+   "to": [
+    462,
+    -334
+   ]
+  },
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    438,
+    -345
+   ],
+   "to": [
+    438,
+    -344
+   ]
+  },
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    438,
+    -340
+   ],
+   "to": [
+    438,
+    -334
+   ]
+  },
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    462,
+    -345
+   ],
+   "to": [
+    462,
+    -340
+   ]
+  },
+  {
+   "model": "hgss/common/fence",
+   "scale": 0.8,
+   "from": [
+    462,
+    -338
+   ],
+   "to": [
+    462,
+    -334
+   ]
+  }
+ ],
+ "flower_beds": [
+  {
+   "center": [
+    438,
+    -366.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    442,
+    -366.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    446,
+    -366.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    450,
+    -366.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    499.0,
+    -357.0
+   ],
+   "radius": 0.9,
+   "tile": true,
+   "water_decor": true
+  },
+  {
+   "center": [
+    499.6,
+    -354.5
+   ],
+   "radius": 0.9,
+   "tile": true,
+   "water_decor": true
+  },
+  {
+   "center": [
+    499.2,
+    -351.0
+   ],
+   "radius": 0.9,
+   "tile": true,
+   "water_decor": true
+  },
+  {
+   "center": [
+    498.0,
+    -349.0
+   ],
+   "radius": 0.9,
+   "tile": true,
+   "water_decor": true
+  },
+  {
+   "center": [
+    517.0,
+    -357.2
+   ],
+   "radius": 0.9,
+   "tile": true,
+   "water_decor": true
+  },
+  {
+   "center": [
+    516.4,
+    -353.4
+   ],
+   "radius": 0.9,
+   "tile": true,
+   "water_decor": true
+  },
+  {
+   "center": [
+    517.4,
+    -350.0
+   ],
+   "radius": 0.9,
+   "tile": true,
+   "water_decor": true
+  },
+  {
+   "center": [
+    515.0,
+    -347.2
+   ],
+   "radius": 0.9,
+   "tile": true,
+   "water_decor": true
+  },
+  {
+   "center": [
+    524.0,
+    -340
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    524.0,
+    -337
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    524.0,
+    -334
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    524.0,
+    -331
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    524.0,
+    -328
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    439,
+    -335.5
+   ],
+   "radius": 1.0,
+   "tile": true
+  },
+  {
+   "center": [
+    442,
+    -335.5
+   ],
+   "radius": 1.0,
+   "tile": true
+  },
+  {
+   "center": [
+    445,
+    -335.5
+   ],
+   "radius": 1.0,
+   "tile": true
+  },
+  {
+   "center": [
+    440,
+    -343.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    443,
+    -343.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    446,
+    -343.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    449,
+    -343.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    492,
+    -327.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    495,
+    -327.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    498,
+    -327.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    438,
+    -312.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    442,
+    -312.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    446,
+    -312.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    450,
+    -312.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    470,
+    -308.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    473,
+    -308.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    485,
+    -308.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    488,
+    -308.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  },
+  {
+   "center": [
+    491,
+    -308.0
+   ],
+   "radius": 0.8,
+   "tile": true
+  }
+ ],
+ "ledges": [],
+ "ledge_lines": [
+  {
+   "from": [
+    472,
+    -378
+   ],
+   "to": [
+    486,
+    -378
+   ],
+   "dir": "s"
+  },
+  {
+   "from": [
+    472,
+    -368
+   ],
+   "to": [
+    486,
+    -368
+   ],
+   "dir": "s"
+  },
+  {
+   "from": [
+    472,
+    -358
+   ],
+   "to": [
+    486,
+    -358
+   ],
+   "dir": "s"
+  },
+  {
+   "from": [
+    472,
+    -348
+   ],
+   "to": [
+    486,
+    -348
+   ],
+   "dir": "s"
+  },
+  {
+   "from": [
+    470,
+    -332
+   ],
+   "to": [
+    490,
+    -332
+   ],
+   "dir": "s"
+  }
+ ],
+ "walls": [
+  [
+   471.75,
+   -369.5,
+   0.5,
+   7.0
+  ],
+  [
+   471.75,
+   -355.5,
+   0.5,
+   13.0
+  ],
+  [
+   471.75,
+   -334.5,
+   0.5,
+   2.5
+  ],
+  [
+   485.75,
+   -377.5,
+   0.5,
+   21.0
+  ],
+  [
+   485.75,
+   -343.5,
+   0.5,
+   11.5
+  ],
+  [
+   432,
+   -380.25,
+   29.5,
+   0.5
+  ],
+  [
+   432,
+   -364.25,
+   31.5,
+   0.5
+  ],
+  [
+   432,
+   -348.25,
+   31.5,
+   0.5
+  ],
+  [
+   432,
+   -333.25,
+   31.5,
+   0.5
+  ],
+  [
+   486,
+   -366.25,
+   42,
+   0.5
+  ],
+  [
+   488,
+   -342.25,
+   22,
+   0.5
+  ],
+  [
+   512,
+   -342.25,
+   16,
+   0.5
+  ],
+  [
+   461.75,
+   -332,
+   0.5,
+   1.5
+  ],
+  [
+   461.75,
+   -323.5,
+   0.5,
+   7.5
+  ],
+  [
+   501.75,
+   -332,
+   0.5,
+   16
+  ],
+  [
+   432,
+   -331.25,
+   26,
+   0.5
+  ],
+  [
+   432,
+   -311.25,
+   26,
+   0.5
+  ],
+  [
+   432.25,
+   -331,
+   0.5,
+   20
+  ],
+  [
+   457.75,
+   -331,
+   0.5,
+   0.5
+  ],
+  [
+   457.75,
+   -323.5,
+   0.5,
+   12.5
+  ],
+  [
+   465.75,
+   -316,
+   0.5,
+   10
+  ],
+  [
+   493.75,
+   -316,
+   0.5,
+   10
+  ],
+  [
+   432,
+   -386.25,
+   49.5,
+   0.5
+  ],
+  [
+   487.5,
+   -386.25,
+   40.5,
+   0.5
+  ],
+  [
+   431.75,
+   -386,
+   0.5,
+   80
+  ],
+  [
+   527.75,
+   -386,
+   0.5,
+   80
+  ],
+  [
+   432,
+   -306.25,
+   44.60000000000002,
+   0.5
+  ],
+  [
+   482.2,
+   -306.25,
+   45.80000000000001,
+   0.5
+  ]
+ ],
+ "tall_grass": [
+  {
+   "pos": [
+    475,
+    -374
+   ],
+   "size": [
+    6,
+    4
+   ],
+   "table": "route_5",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    479,
+    -364
+   ],
+   "size": [
+    14,
+    4
+   ],
+   "table": "route_5",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    483,
+    -354
+   ],
+   "size": [
+    6,
+    4
+   ],
+   "table": "route_5",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    458,
+    -376
+   ],
+   "size": [
+    8,
+    4
+   ],
+   "table": "route_5_grove",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    444,
+    -377
+   ],
+   "size": [
+    8,
+    4
+   ],
+   "table": "route_5_grove",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    444,
+    -356
+   ],
+   "size": [
+    8,
+    4
+   ],
+   "table": "route_5_grove",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    458,
+    -350
+   ],
+   "size": [
+    8,
+    4
+   ],
+   "table": "route_5_grove",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    503,
+    -372
+   ],
+   "size": [
+    8,
+    4
+   ],
+   "table": "route_5_grove",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    496,
+    -355
+   ],
+   "size": [
+    6,
+    4
+   ],
+   "table": "route_5",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    520,
+    -346
+   ],
+   "size": [
+    6,
+    4
+   ],
+   "table": "route_5",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    504,
+    -338
+   ],
+   "size": [
+    8,
+    4
+   ],
+   "table": "route_5",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    446,
+    -341
+   ],
+   "size": [
+    8,
+    4
+   ],
+   "table": "route_5",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    451,
+    -314
+   ],
+   "size": [
+    8,
+    4
+   ],
+   "table": "route_5_grove",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    518,
+    -322
+   ],
+   "size": [
+    8,
+    4
+   ],
+   "table": "route_5_grove",
+   "y": 0.0
+  }
+ ],
+ "plateaus": [],
+ "spawn_zones": [
+  {
+   "name": "R5NorthLawn",
+   "pos": [
+    485.0,
+    -382.5
+   ],
+   "size": [
+    38,
+    7
+   ],
+   "max": 6,
+   "table": "route_5",
+   "y": 0.0
+  },
+  {
+   "name": "R5FirstStep",
+   "pos": [
+    479.0,
+    -373.5
+   ],
+   "size": [
+    14,
+    9
+   ],
+   "max": 4,
+   "table": "route_5",
+   "y": 0.0
+  },
+  {
+   "name": "R5SecondStep",
+   "pos": [
+    479.0,
+    -363.5
+   ],
+   "size": [
+    14,
+    9
+   ],
+   "max": 4,
+   "table": "route_5",
+   "y": 0.0
+  },
+  {
+   "name": "R5ThirdStep",
+   "pos": [
+    479.0,
+    -353.5
+   ],
+   "size": [
+    14,
+    9
+   ],
+   "max": 4,
+   "table": "route_5",
+   "y": 0.0
+  },
+  {
+   "name": "R5WestGrove",
+   "pos": [
+    453.0,
+    -372.0
+   ],
+   "size": [
+    34,
+    14
+   ],
+   "max": 6,
+   "table": "route_5_grove",
+   "y": 0.0
+  },
+  {
+   "name": "R5BugGrove",
+   "pos": [
+    453.0,
+    -355.0
+   ],
+   "size": [
+    34,
+    12
+   ],
+   "max": 6,
+   "table": "route_5_grove",
+   "y": 0.0
+  },
+  {
+   "name": "R5EastGrove",
+   "pos": [
+    507.0,
+    -374.0
+   ],
+   "size": [
+    34,
+    14
+   ],
+   "max": 6,
+   "table": "route_5_grove",
+   "y": 0.0
+  },
+  {
+   "name": "R5PondMeadow",
+   "pos": [
+    495.0,
+    -351.0
+   ],
+   "size": [
+    10,
+    16
+   ],
+   "max": 5,
+   "table": "route_5",
+   "y": 0.0
+  },
+  {
+   "name": "R5Pond",
+   "pos": [
+    508.0,
+    -353.0
+   ],
+   "size": [
+    16,
+    10
+   ],
+   "max": 0,
+   "table": "pond_swim",
+   "mode": "swim",
+   "y": 0.0
+  },
+  {
+   "name": "R5DayCare",
+   "pos": [
+    451.0,
+    -338.0
+   ],
+   "size": [
+    30,
+    12
+   ],
+   "max": 5,
+   "table": "route_5",
+   "y": 0.0
+  },
+  {
+   "name": "R5SouthWalk",
+   "pos": [
+    482.0,
+    -324.0
+   ],
+   "size": [
+    36,
+    14
+   ],
+   "max": 5,
+   "table": "route_5",
+   "y": 0.0
+  },
+  {
+   "name": "R5BossPocket",
+   "pos": [
+    446.0,
+    -321.5
+   ],
+   "size": [
+    20,
+    17
+   ],
+   "max": 3,
+   "table": "route_5_grove",
+   "y": 0.0
+  },
+  {
+   "name": "R5EastThicket",
+   "pos": [
+    515.0,
+    -324.0
+   ],
+   "size": [
+    18,
+    28
+   ],
+   "max": 3,
+   "table": "route_5_grove",
+   "y": 0.0
+  }
+ ],
+ "npcs": [
+  {
+   "name": "Day-Care Lady",
+   "node": "NPC_DayCareLady",
+   "pos": [
+    470.0,
+    -340.0
+   ],
+   "sprite": "npc_girl.png",
+   "facing": 0,
+   "lines": [
+    "Welcome to the POKéMON DAY CARE!",
+    "Leave a POKéMON and we'll raise it while you travel."
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "Hiker",
+   "node": "NPC_Hiker5",
+   "pos": [
+    477.0,
+    -330.0
+   ],
+   "sprite": "npc_hiker.png",
+   "facing": 0,
+   "lines": [
+    "Something big rustled in the trees west of here.",
+    "I'm not going in there without a reason."
+   ],
+   "y": 0.0
+  }
+ ],
+ "signs": [
+  {
+   "name": "Route5Board",
+   "pos": [
+    487.8,
+    -384.3
+   ],
+   "title": "Sign",
+   "model": "hgss/common/sign_a",
+   "model_scale": 0.8,
+   "lines": [
+    "ROUTE 5",
+    "CERULEAN CITY - SAFFRON CITY"
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "DayCareSign",
+   "pos": [
+    476.8,
+    -339.2
+   ],
+   "title": "Sign",
+   "model": "hgss/common/sign_a",
+   "model_scale": 0.8,
+   "lines": [
+    "POKéMON DAY CARE",
+    "Where every day is a good day!"
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "UndergroundPathSign",
+   "pos": [
+    483.6,
+    -318.2
+   ],
+   "title": "Sign",
+   "model": "hgss/common/sign_a",
+   "model_scale": 0.8,
+   "lines": [
+    "UNDERGROUND PATH",
+    "CERULEAN CITY - VERMILION CITY"
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "GateSign",
+   "pos": [
+    473.2,
+    -314.0
+   ],
+   "title": "Sign",
+   "model": "hgss/common/sign_a",
+   "model_scale": 0.8,
+   "lines": [
+    "SAFFRON CITY",
+    "Ahead: the south gate."
+   ],
+   "y": 0.0
+  }
+ ],
+ "arrivals": [
+  {
+   "name": "r5_north",
+   "pos": [
+    484.5,
+    -383.0
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "r5_south",
+   "pos": [
+    482.0,
+    -318.0
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "r5_gate",
+   "pos": [
+    479.5,
+    -308.0
+   ],
+   "y": 0.0
+  }
+ ],
+ "items": [
+  {
+   "uid": "r5_awakening",
+   "item": "awakening",
+   "count": 1,
+   "pos": [
+    474.0,
+    -379.2
+   ],
+   "hidden": false,
+   "y": 0.0
+  },
+  {
+   "uid": "r5_potion",
+   "item": "potion",
+   "count": 1,
+   "pos": [
+    496.0,
+    -384.4
+   ],
+   "hidden": false,
+   "y": 0.0
+  },
+  {
+   "uid": "r5_oran_berry",
+   "item": "oran_berry",
+   "count": 1,
+   "pos": [
+    449.0,
+    -370.0
+   ],
+   "hidden": true,
+   "y": 0.0
+  },
+  {
+   "uid": "r5_pecha_berry",
+   "item": "pecha_berry",
+   "count": 1,
+   "pos": [
+    446.0,
+    -351.0
+   ],
+   "hidden": true,
+   "y": 0.0
+  },
+  {
+   "uid": "r5_burn_heal",
+   "item": "burn_heal",
+   "count": 1,
+   "pos": [
+    452.0,
+    -359.6
+   ],
+   "hidden": false,
+   "y": 0.0
+  },
+  {
+   "uid": "r5_antidote",
+   "item": "antidote",
+   "count": 1,
+   "pos": [
+    508.0,
+    -368.5
+   ],
+   "hidden": false,
+   "y": 0.0
+  },
+  {
+   "uid": "r5_paralyze_heal",
+   "item": "paralyze_heal",
+   "count": 1,
+   "pos": [
+    514.0,
+    -373.0
+   ],
+   "hidden": false,
+   "y": 0.0
+  },
+  {
+   "uid": "r5_super_potion",
+   "item": "super_potion",
+   "count": 1,
+   "pos": [
+    521.0,
+    -345.0
+   ],
+   "hidden": false,
+   "y": 0.0
+  },
+  {
+   "uid": "r5_repel",
+   "item": "repel",
+   "count": 1,
+   "pos": [
+    441.0,
+    -335.0
+   ],
+   "hidden": false,
+   "y": 0.0
+  },
+  {
+   "uid": "r5_ether",
+   "item": "ether",
+   "count": 1,
+   "pos": [
+    436.0,
+    -314.0
+   ],
+   "hidden": true,
+   "y": 0.0
+  },
+  {
+   "uid": "r5_escape_rope",
+   "item": "escape_rope",
+   "count": 1,
+   "pos": [
+    504.0,
+    -320.0
+   ],
+   "hidden": true,
+   "y": 0.0
+  },
+  {
+   "uid": "r5_elixir",
+   "item": "elixir",
+   "count": 1,
+   "pos": [
+    520.0,
+    -324.0
+   ],
+   "hidden": true,
+   "y": 0.0
+  }
+ ],
+ "triggers": [],
+ "cut_trees": [],
+ "trainers": [],
+ "flag_walls": [],
+ "statics": [
+  {
+   "uid": "r5_daycare_yard",
+   "species": "Pikachu",
+   "level": 5,
+   "pos": [
+    452.0,
+    -339.0
+   ],
+   "hidden": false,
+   "facing": 0,
+   "daycare": true,
+   "battle": false,
+   "y": 0.0
+  },
+  {
+   "uid": "r5_boss",
+   "species": "Persian",
+   "level": 18,
+   "pos": [
+    446.0,
+    -321.0
+   ],
+   "hidden": true,
+   "facing": 0,
+   "arena": {
+    "center": [
+     446.0,
+     -321.0
+    ],
+    "size": [
+     12.0,
+     12.0
+    ]
+   },
+   "y": 0.0
+  }
+ ],
+ "sun_shafts": [],
+ "doors": [],
+ "markers": [],
+ "scatter": [
+  {
+   "name": "Grass",
+   "models": [
+    "nature/grass",
+    "nature/grass",
+    "nature/grass_large"
+   ],
+   "areas": [
+    [
+     432,
+     -386,
+     96,
+     5
+    ],
+    [
+     432,
+     -381,
+     32,
+     23
+    ],
+    [
+     469,
+     -381,
+     59,
+     23
+    ],
+    [
+     432,
+     -348,
+     32,
+     21
+    ],
+    [
+     469,
+     -348,
+     59,
+     21
+    ],
+    [
+     432,
+     -358,
+     32,
+     10
+    ],
+    [
+     469,
+     -358,
+     31,
+     10
+    ],
+    [
+     516,
+     -358,
+     12,
+     10
+    ],
+    [
+     432,
+     -315,
+     96,
+     9
+    ],
+    [
+     432,
+     -327,
+     8,
+     12
+    ],
+    [
+     452,
+     -324,
+     76,
+     9
+    ],
+    [
+     452,
+     -327,
+     12,
+     3
+    ],
+    [
+     469,
+     -327,
+     59,
+     3
+    ]
+   ],
+   "density": 4.0,
+   "scale": [
+    0.9099999999999999,
+    1.6099999999999999
+   ]
+  }
+ ]
+}

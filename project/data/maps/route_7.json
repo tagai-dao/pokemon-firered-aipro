@@ -1,0 +1,1416 @@
+{
+ "id": "route_7",
+ "name": "ROUTE 7",
+ "rect": [
+  384,
+  -286,
+  48,
+  40
+ ],
+ "neighbors": [
+  "celadon_city"
+ ],
+ "paths": [
+  [
+   384,
+   -281,
+   6,
+   4
+  ],
+  [
+   390,
+   -281,
+   17,
+   4
+  ],
+  [
+   404,
+   -280.5,
+   3,
+   17.5
+  ],
+  [
+   404,
+   -266,
+   28,
+   3
+  ]
+ ],
+ "courts": [],
+ "water": [],
+ "buildings": [
+  {
+   "id": "r7_ug_hut",
+   "model": "hgss/pewter_city/house",
+   "pos": [
+    417.0,
+    -270.6
+   ],
+   "scale": 0.8,
+   "rot": 0.0,
+   "door_dx": -0.42,
+   "board": {
+    "text": "UNDER\nGROUND",
+    "color": "#3f5a46",
+    "side": 1
+   },
+   "door": {
+    "spawn": "r7_ug_door",
+    "target_scene": "res://scenes/interiors/route_7_interiors.tscn",
+    "target_spawn": "r7_ug_in"
+   }
+  },
+  {
+   "id": "r7_saffron_gate",
+   "model": "hgss/route_2/gatehouse",
+   "pos": [
+    435.1,
+    -264.5
+   ],
+   "scale": 0.8,
+   "rot": -90.0,
+   "door": {
+    "spawn": "r7_gate_door",
+    "target_scene": "res://scenes/interiors/route_7_interiors.tscn",
+    "target_spawn": "r7_gate_in"
+   }
+  }
+ ],
+ "tree_lines": [
+  {
+   "from": [
+    390.0,
+    -285.0
+   ],
+   "to": [
+    402.0,
+    -285.0
+   ],
+   "rows": 1,
+   "out": [
+    0,
+    -1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    388.5,
+    -256.0
+   ],
+   "to": [
+    397.0,
+    -256.0
+   ],
+   "rows": 1,
+   "out": [
+    0,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    400.5,
+    -274.5
+   ],
+   "to": [
+    400.5,
+    -245.5
+   ],
+   "rows": 2,
+   "out": [
+    -1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    410.5,
+    -286.5
+   ],
+   "to": [
+    410.5,
+    -268.8
+   ],
+   "rows": 2,
+   "out": [
+    1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    414.5,
+    -260.8
+   ],
+   "to": [
+    431.5,
+    -260.8
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    411.5,
+    -260.8
+   ],
+   "to": [
+    411.5,
+    -245.5
+   ],
+   "rows": 2,
+   "out": [
+    -1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    384,
+    -287.6
+   ],
+   "to": [
+    432,
+    -287.6
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    -1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    384,
+    -244.4
+   ],
+   "to": [
+    432,
+    -244.4
+   ],
+   "rows": 2,
+   "out": [
+    0,
+    1
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    384.5,
+    -286.0
+   ],
+   "to": [
+    384.5,
+    -283.0
+   ],
+   "rows": 1,
+   "out": [
+    -1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    384.5,
+    -275.0
+   ],
+   "to": [
+    384.5,
+    -246.0
+   ],
+   "rows": 1,
+   "out": [
+    -1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    431.8,
+    -286.0
+   ],
+   "to": [
+    431.8,
+    -267.4
+   ],
+   "rows": 2,
+   "out": [
+    1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  },
+  {
+   "from": [
+    431.8,
+    -261.8
+   ],
+   "to": [
+    431.8,
+    -246.0
+   ],
+   "rows": 2,
+   "out": [
+    1,
+    0
+   ],
+   "models": [
+    "hgss/common/tree"
+   ]
+  }
+ ],
+ "trees": [],
+ "props": [
+  {
+   "model": "hgss/common/log_bench",
+   "pos": [
+    398.2,
+    -266.0
+   ],
+   "scale": 1.0,
+   "rot": 90,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/log_bench",
+   "pos": [
+    392.5,
+    -271.8
+   ],
+   "scale": 1.0,
+   "rot": 0,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/log_bench",
+   "pos": [
+    392.5,
+    -266.2
+   ],
+   "scale": 1.0,
+   "rot": 180,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    386.07456581087047,
+    -250.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    386.90829767983894,
+    -250.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    388.04172618580026,
+    -250.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    389.0141163920674,
+    -250.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    389.96180607028197,
+    -250.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    391.0583027043403,
+    -250.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    390.90382280296234,
+    -250.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    390.9271762317496,
+    -249.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    390.9909664827435,
+    -248.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    390.9049453016657,
+    -247.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    391.0659336868918,
+    -246.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    414.4,
+    -270.0
+   ],
+   "scale": 1.2000000000000002,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/boulder",
+   "pos": [
+    419.6,
+    -270.0
+   ],
+   "scale": 1.2000000000000002,
+   "rot": 0,
+   "collide": "box",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    424.947481801777,
+    -282.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    425.9281749051762,
+    -282.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    426.90938851383925,
+    -282.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    428.025836061113,
+    -282.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    428.9892961533502,
+    -282.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    430.0259928472868,
+    -282.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    431.0310086081027,
+    -282.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    430.66147698218924,
+    -282.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    430.69169213038384,
+    -283.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    430.63689854919625,
+    -284.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    430.53986828449945,
+    -285.4
+   ],
+   "scale": 1.1199999999999999,
+   "collide": "round",
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/log_bench",
+   "pos": [
+    419.0,
+    -261.6
+   ],
+   "scale": 1.0,
+   "y": 0.0
+  },
+  {
+   "model": "hgss/common/bush",
+   "pos": [
+    422.0,
+    -251.8
+   ],
+   "scale": 1.1199999999999999,
+   "cover": true,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    428.5,
+    -251.8
+   ],
+   "scale": 2.552931920388272,
+   "rot": 345,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    428.42,
+    -250.76
+   ],
+   "scale": 2.7323025115053827,
+   "rot": 57,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    428.17,
+    -249.74
+   ],
+   "scale": 2.3161206372366983,
+   "rot": 60,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    427.76,
+    -248.78
+   ],
+   "scale": 2.49757192760901,
+   "rot": 215,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    427.2,
+    -247.9
+   ],
+   "scale": 2.623291349588108,
+   "rot": 95,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    426.5,
+    -247.11
+   ],
+   "scale": 2.7934204788610013,
+   "rot": 252,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    425.69,
+    -246.45
+   ],
+   "scale": 3.0871387273553226,
+   "rot": 265,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    424.79,
+    -245.93
+   ],
+   "scale": 3.0001388096989885,
+   "rot": 74,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    423.81,
+    -245.56
+   ],
+   "scale": 2.4550251514984835,
+   "rot": 75,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    422.78,
+    -245.35
+   ],
+   "scale": 2.9975448810671974,
+   "rot": 300,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    421.74,
+    -245.31
+   ],
+   "scale": 2.8462637045995876,
+   "rot": 97,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    420.7,
+    -245.43
+   ],
+   "scale": 2.454962274869942,
+   "rot": 204,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    419.7,
+    -245.72
+   ],
+   "scale": 2.5124817990875217,
+   "rot": 93,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    418.75,
+    -246.17
+   ],
+   "scale": 2.363419994262626,
+   "rot": 299,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    417.89,
+    -246.77
+   ],
+   "scale": 2.575834022961397,
+   "rot": 153,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    417.13,
+    -247.49
+   ],
+   "scale": 2.8749364251377636,
+   "rot": 200,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    416.51,
+    -248.33
+   ],
+   "scale": 2.6967297412558437,
+   "rot": 87,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    416.02,
+    -249.25
+   ],
+   "scale": 2.5159146501159575,
+   "rot": 311,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    415.69,
+    -250.24
+   ],
+   "scale": 2.8426013890419504,
+   "rot": 234,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    415.52,
+    -251.28
+   ],
+   "scale": 2.4727363946395493,
+   "rot": 71,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    415.52,
+    -252.32
+   ],
+   "scale": 2.514360477897844,
+   "rot": 79,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    415.69,
+    -253.36
+   ],
+   "scale": 2.825056168009255,
+   "rot": 277,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    416.02,
+    -254.35
+   ],
+   "scale": 2.3059653165114242,
+   "rot": 41,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    418.75,
+    -257.43
+   ],
+   "scale": 3.0667781878414693,
+   "rot": 333,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    419.7,
+    -257.88
+   ],
+   "scale": 2.977221833308434,
+   "rot": 307,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    420.7,
+    -258.17
+   ],
+   "scale": 2.4189530273364803,
+   "rot": 303,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    421.74,
+    -258.29
+   ],
+   "scale": 2.6528952146072373,
+   "rot": 294,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    422.78,
+    -258.25
+   ],
+   "scale": 2.5938271711514336,
+   "rot": 149,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    423.81,
+    -258.04
+   ],
+   "scale": 2.4134074613543435,
+   "rot": 252,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    424.79,
+    -257.67
+   ],
+   "scale": 2.77197796343651,
+   "rot": 169,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    425.69,
+    -257.15
+   ],
+   "scale": 2.766533077164174,
+   "rot": 305,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    426.5,
+    -256.49
+   ],
+   "scale": 2.4424834560977846,
+   "rot": 38,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    427.2,
+    -255.7
+   ],
+   "scale": 2.720171284861919,
+   "rot": 239,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    427.76,
+    -254.82
+   ],
+   "scale": 2.897773343519623,
+   "rot": 11,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallA",
+   "pos": [
+    428.17,
+    -253.86
+   ],
+   "scale": 2.97448077613661,
+   "rot": 73,
+   "arena_wall": 0.55,
+   "y": 0.0
+  },
+  {
+   "model": "nature/rock_smallC",
+   "pos": [
+    428.42,
+    -252.84
+   ],
+   "scale": 2.9754675305959504,
+   "rot": 137,
+   "arena_wall": 0.55,
+   "y": 0.0
+  }
+ ],
+ "fences": [],
+ "flower_beds": [
+  {
+   "center": [
+    392.0,
+    -282.6
+   ],
+   "radius": 0.9,
+   "tile": true
+  },
+  {
+   "center": [
+    395.0,
+    -282.6
+   ],
+   "radius": 0.9,
+   "tile": true
+  },
+  {
+   "center": [
+    398.0,
+    -282.6
+   ],
+   "radius": 0.9,
+   "tile": true
+  },
+  {
+   "center": [
+    392.5,
+    -269.0
+   ],
+   "radius": 1.8,
+   "tile": true
+  },
+  {
+   "center": [
+    392.0,
+    -275.6
+   ],
+   "radius": 0.9,
+   "tile": true
+  },
+  {
+   "center": [
+    395.0,
+    -275.6
+   ],
+   "radius": 0.9,
+   "tile": true
+  },
+  {
+   "center": [
+    398.0,
+    -275.6
+   ],
+   "radius": 0.9,
+   "tile": true
+  },
+  {
+   "center": [
+    421.0,
+    -260.0
+   ],
+   "radius": 0.9,
+   "tile": true
+  },
+  {
+   "center": [
+    424.0,
+    -260.0
+   ],
+   "radius": 0.9,
+   "tile": true
+  },
+  {
+   "center": [
+    427.0,
+    -260.0
+   ],
+   "radius": 0.9,
+   "tile": true
+  },
+  {
+   "center": [
+    403.0,
+    -261.6
+   ],
+   "radius": 0.9,
+   "tile": true
+  },
+  {
+   "center": [
+    406.0,
+    -261.6
+   ],
+   "radius": 0.9,
+   "tile": true
+  },
+  {
+   "center": [
+    409.0,
+    -261.6
+   ],
+   "radius": 0.9,
+   "tile": true
+  }
+ ],
+ "ledges": [],
+ "ledge_lines": [],
+ "walls": [
+  [
+   384,
+   -287,
+   48,
+   1
+  ],
+  [
+   384,
+   -245,
+   48,
+   1
+  ],
+  [
+   432,
+   -286,
+   1,
+   19
+  ],
+  [
+   432,
+   -262,
+   1,
+   16
+  ]
+ ],
+ "tall_grass": [
+  {
+   "pos": [
+    391.5,
+    -261.5
+   ],
+   "size": [
+    5,
+    4
+   ],
+   "table": "route_7",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    405.5,
+    -271.0
+   ],
+   "size": [
+    9.6,
+    7
+   ],
+   "table": "route_7",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    422.0,
+    -277.0
+   ],
+   "size": [
+    6,
+    4
+   ],
+   "table": "route_7",
+   "y": 0.0
+  },
+  {
+   "pos": [
+    406.0,
+    -254.0
+   ],
+   "size": [
+    6,
+    5
+   ],
+   "table": "route_7",
+   "y": 0.0
+  }
+ ],
+ "plateaus": [],
+ "spawn_zones": [
+  {
+   "name": "R7WestLawn",
+   "pos": [
+    393.0,
+    -266.5
+   ],
+   "size": [
+    12,
+    16
+   ],
+   "max": 4,
+   "table": "route_7",
+   "y": 0.0
+  },
+  {
+   "name": "R7WestApproach",
+   "pos": [
+    394.0,
+    -282.5
+   ],
+   "size": [
+    14,
+    5
+   ],
+   "max": 2,
+   "table": "route_7",
+   "y": 0.0
+  },
+  {
+   "name": "R7NorthGrove",
+   "pos": [
+    421.0,
+    -278.0
+   ],
+   "size": [
+    18,
+    14
+   ],
+   "max": 4,
+   "table": "route_7",
+   "y": 0.0
+  },
+  {
+   "name": "R7SouthLawn",
+   "pos": [
+    406.0,
+    -254.0
+   ],
+   "size": [
+    9,
+    14
+   ],
+   "max": 3,
+   "table": "route_7",
+   "y": 0.0
+  },
+  {
+   "name": "R7GateLawn",
+   "pos": [
+    424.0,
+    -260.0
+   ],
+   "size": [
+    10,
+    4
+   ],
+   "max": 2,
+   "table": "route_7",
+   "y": 0.0
+  }
+ ],
+ "npcs": [
+  {
+   "name": "Attendant",
+   "node": "NPC_R7Attendant",
+   "pos": [
+    420.0,
+    -267.6
+   ],
+   "sprite": "npc_clerk.png",
+   "facing": 0,
+   "lines": [
+    "The UNDERGROUND PATH runs east under the hills to ROUTE 8.",
+    "It's a long, quiet walk, but it saves you going through SAFFRON."
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "Hiker",
+   "node": "NPC_R7Hiker",
+   "pos": [
+    409.2,
+    -261.6
+   ],
+   "sprite": "npc_hiker.png",
+   "facing": 2,
+   "lines": [
+    "Something big sleeps in the far south-east corner of this route.",
+    "There's a narrow trail into it, just east of here. Watch yourself."
+   ],
+   "y": 0.0
+  }
+ ],
+ "signs": [
+  {
+   "name": "Route7Board",
+   "pos": [
+    388.0,
+    -283.0
+   ],
+   "title": "Sign",
+   "model": "hgss/route_1/sign_route",
+   "model_scale": 0.8,
+   "lines": [
+    "ROUTE 7",
+    "CELADON CITY - SAFFRON CITY"
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "UndergroundPathSign",
+   "pos": [
+    414.0,
+    -267.4
+   ],
+   "title": "Sign",
+   "model": "hgss/route_1/sign_route",
+   "model_scale": 0.8,
+   "lines": [
+    "UNDERGROUND PATH",
+    "CELADON CITY - LAVENDER TOWN"
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "Route7GateSign",
+   "pos": [
+    427.0,
+    -267.2
+   ],
+   "title": "Sign",
+   "model": "hgss/route_1/sign_route",
+   "model_scale": 0.8,
+   "lines": [
+    "SAFFRON CITY",
+    "WEST GATE - CLOSED"
+   ],
+   "y": 0.0
+  }
+ ],
+ "arrivals": [
+  {
+   "name": "r7_west",
+   "pos": [
+    388.0,
+    -279.0
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "r7_grass",
+   "pos": [
+    405.5,
+    -278.5
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "r7_east",
+   "pos": [
+    430.0,
+    -264.5
+   ],
+   "y": 0.0
+  }
+ ],
+ "items": [
+  {
+   "uid": "r7_super_potion",
+   "item": "super_potion",
+   "count": 1,
+   "pos": [
+    388.0,
+    -248.5
+   ],
+   "hidden": false,
+   "y": 0.0
+  },
+  {
+   "uid": "r7_oran_berry",
+   "item": "oran_berry",
+   "count": 1,
+   "pos": [
+    428.5,
+    -284.0
+   ],
+   "hidden": true,
+   "y": 0.0
+  }
+ ],
+ "triggers": [],
+ "cut_trees": [],
+ "trainers": [],
+ "flag_walls": [],
+ "statics": [
+  {
+   "uid": "r7_boss",
+   "species": "Growlithe",
+   "level": 24,
+   "pos": [
+    422.0,
+    -251.8
+   ],
+   "hidden": true,
+   "facing": 0,
+   "arena": {
+    "center": [
+     422.0,
+     -251.8
+    ],
+    "size": [
+     12.0,
+     12.0
+    ]
+   },
+   "y": 0.0
+  }
+ ],
+ "sun_shafts": [],
+ "doors": [],
+ "markers": [],
+ "paving": [
+  {
+   "rect": [
+    384,
+    -281,
+    6,
+    4
+   ],
+   "tex": "asphalt"
+  }
+ ]
+}

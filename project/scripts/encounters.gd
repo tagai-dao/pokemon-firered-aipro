@@ -1,0 +1,200 @@
+extends Node
+
+
+
+const Trainers: = preload("res://scripts/trainers.gd")
+const PokemonSprites: = preload("res://scripts/pokemon_sprites.gd")
+const CreatureDef: = preload("res://scripts/creature.gd")
+const MonScript: = preload("res://scripts/stats/mon.gd")
+const CREATURE_SCENE: = preload("res://scenes/creature.tscn")
+const MonLightScript: = preload("res://scripts/world/mon_light.gd")
+
+
+var _tables: = {}
+
+var _rates: = {}
+
+
+
+
+func prepare_scene(scene: PackedScene) -> void :
+	var species: = {}
+	_collect_scene_species(scene.get_state(), species, {})
+	for mon in Game.party:
+		species[String(mon.species)] = true
+	for name: String in species:
+		await PokemonSprites.prepare_species(name)
+
+
+func _collect_scene_species(state: SceneState, species: Dictionary, visited: Dictionary) -> void :
+	if visited.has(state.get_instance_id()):
+		return
+	visited[state.get_instance_id()] = true
+	var base: = state.get_base_scene_state()
+	if base != null:
+		_collect_scene_species(base, species, visited)
+	for i in state.get_node_count():
+		var nested: = state.get_node_instance(i)
+		if nested != null:
+			_collect_scene_species(nested.get_state(), species, visited)
+		for j in state.get_node_property_count(i):
+			var key: = state.get_node_property_name(i, j)
+			var value = state.get_node_property_value(i, j)
+			if key == "species" and value is String and value != "":
+				species[value] = true
+			elif key == "trainer_id" and value is String:
+				var trainer: = Trainers.get_def(value)
+				var party: Array = trainer.get("party", [])
+				var variants: Dictionary = trainer.get("parties", {})
+				if not variants.is_empty():
+					party = variants.get(String(Game.flags.get(String(trainer.get("party_flag", "")), "")), party)
+				for mon in party:
+					var name: = String(mon[0])
+					if name.begins_with("@"):
+						name = String(Game.flags.get(name.substr(1), ""))
+					if name != "":
+						species[name] = true
+			elif key == "encounter_table" and value is String:
+				for entry in load_table(value):
+					species[String(entry.species)] = true
+
+
+func prepare_table(path: String) -> void :
+	for entry in load_table(path):
+		await PokemonSprites.prepare_species(String(entry.species))
+
+
+
+
+func load_table(path: String) -> Array:
+	if not _tables.has(path):
+		var entries: Array = []
+		var f: = FileAccess.open(path, FileAccess.READ)
+		if f:
+			var data = JSON.parse_string(f.get_as_text())
+			if data is Dictionary:
+				entries = data.get("entries", [])
+		_tables[path] = entries
+	return _tables[path]
+
+
+
+
+
+func table_rate(path: String) -> int:
+	if not _rates.has(path):
+		var rate: = 21
+		var f: = FileAccess.open(path, FileAccess.READ)
+		if f:
+			var data = JSON.parse_string(f.get_as_text())
+			if data is Dictionary and data.has("rate"):
+				rate = int(data["rate"])
+		_rates[path] = rate
+	return _rates[path]
+
+
+
+
+
+
+static func eligible(e: Dictionary, ctx: Dictionary) -> bool:
+	if ctx.is_empty():
+		return true
+	var period: = String(ctx.get("period", ""))
+	var t: String = e.get("time", "any")
+	if t == "day" and not period in ["morning", "midday", "afternoon"]:
+		return false
+	if t == "night" and not period in ["sunset", "night"]:
+		return false
+	if e.get("weather", "any") == "rain":
+		return bool(ctx.get("wet", false))
+	return true
+
+
+
+func ctx_at(pos: Vector3) -> Dictionary:
+	return {"period": Clock.period(), "wet": Game._rain_at(pos)}
+
+
+
+func roll(path: String, mode: String, ctx: = {}) -> Dictionary:
+	var pool: Array = []
+	var total: = 0.0
+	for e in load_table(path):
+		var m: String = e.get("mode", "both")
+		if (m == mode or m == "both") and eligible(e, ctx):
+			pool.append(e)
+			total += float(e.get("weight", 1))
+	if pool.is_empty():
+		return {}
+	var r: = randf() * total
+	for e in pool:
+		r -= float(e.get("weight", 1))
+		if r <= 0.0:
+			return e
+	return pool[-1]
+
+
+
+func spawn_creature(entry: Dictionary, parent: Node, pos: Vector3, is_wild: = true) -> CreatureDef:
+	var lr: Array = entry.get("level_range", [2, 4])
+	var lv: = int(entry.level) if entry.has("level") else randi_range(int(lr[0]), int(lr[1]))
+	var m = MonScript.create(entry.get("species", "Bulbasaur"), lv)
+	var behaviours: = {"passive": CreatureDef.Behaviour.PASSIVE, "flee": CreatureDef.Behaviour.FLEE, "aggressive": CreatureDef.Behaviour.AGGRESSIVE}
+	return spawn_mon(m, parent, pos, is_wild, behaviours.get(entry.get("behaviour", "passive"), CreatureDef.Behaviour.PASSIVE))
+
+
+
+func spawn_mon(m: RefCounted, parent: Node, pos: Vector3, is_wild: = true, behaviour: = 0) -> CreatureDef:
+	var c: CreatureDef = CREATURE_SCENE.instantiate()
+	c.mon = m
+	c.is_wild = is_wild
+	c.species = m.species
+	c.level = m.level
+	c.behaviour = behaviour
+	parent.add_child(c)
+	c.global_position = pos
+	Transitions.reset_interp(c)
+	c.set_home_here()
+
+
+	if not is_wild and not Battle.in_battle:
+		MonLightScript.attach(c, m.species)
+	return c
+
+
+
+
+func grass_encounter(p: Node3D, table: String) -> void :
+	if Game.is_busy() or Game.party.is_empty():
+		return
+	var e: = roll(table, "grass", ctx_at(p.global_position))
+	if e.is_empty():
+		return
+	Battle._ambush = true
+	Battle.snapshot_out()
+	p.controls_enabled = false
+
+
+	var grass = p.get("_grass")
+	if grass is Array and not grass.is_empty():
+		var g: Node = grass[-1]
+		if g.has_method("shake"):
+			g.shake(p.global_position)
+	p.show_alert(true)
+	await get_tree().create_timer(0.6).timeout
+	p.show_alert(false)
+	var target: Vector3 = p.global_position + p.facing_vector() * 2.2
+	target.y = Transitions.ground_y(target, p.global_position.y)
+	await PokemonSprites.prepare_species(String(e.species))
+	if not is_instance_valid(p):
+		Battle._ambush = false
+		return
+	var c: = spawn_creature(e, p.get_parent(), target + Vector3(0, -0.8, 0))
+	c.mode = CreatureDef.Mode.IDLE
+	var tw: = create_tween()
+	tw.tween_property(c, "position", target + Vector3(0, 1.3, 0), 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(c, "position", target, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await tw.finished
+	Battle._ambush = false
+	Battle.start_battle(c)

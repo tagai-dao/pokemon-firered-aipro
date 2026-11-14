@@ -1,0 +1,260 @@
+{
+  "sections": [
+    {
+      "title": "POKÉMON SPRITES",
+      "lines": [
+        "Pokémon Mystery Dungeon sprites from PMD SpriteCollab — sprites.pmdcollab.org",
+        "Licensed under CC BY-NC 4.0"
+      ],
+      "entries": [
+        {
+          "name": "Spike Chunsoft",
+          "detail": "Abra, Alakazam, Articuno, Beedrill, Caterpie, Chansey, Cubone, Dewgong, Diglett, Doduo, Dugtrio, Eevee, Electabuzz, Exeggcute, Fearow, Flareon, Gastly, Gengar, Growlithe, Haunter, Hitmonchan, Hypno, Jolteon, Jynx, Kabuto, Kadabra, Kakuna, Lapras, Machamp, Machop, Magikarp, Magmar, Meowth, Metapod, Mew, Mewtwo, Moltres, Nidoqueen, Nidoran F, Omanyte, Omastar, Persian, Pidgeot, Pidgeotto, Pidgey, Pikachu, Poliwag, Poliwhirl, Poliwrath, Ponyta, Psyduck, Raichu, Rapidash, Rhyhorn, Sandshrew, Sandslash, Seel, Slowbro, Spearow, Squirtle, Venusaur"
+        },
+        {
+          "name": "3P1C",
+          "detail": "Sandshrew"
+        },
+        {
+          "name": "Deeshura",
+          "detail": "Dragonite, Dratini, Nidorina"
+        },
+        {
+          "name": "Emboarger",
+          "detail": "Gengar, Machop, Sandshrew"
+        },
+        {
+          "name": "Emmuffin",
+          "detail": "Abra, Blastoise, Butterfree, Charmander, Charmeleon, Cubone, Dodrio, Dragonair, Geodude, Goldeen, Golem, Graveler, Growlithe, Gyarados, Hitmonlee, Kabutops, Lickitung, Mankey, Pinsir, Raticate, Rhydon, Sandslash, Seaking, Slowpoke, Snorlax, Vaporeon, Venonat, Vulpix, Wartortle, Weedle"
+        },
+        {
+          "name": "Ginnie",
+          "detail": "Flareon"
+        },
+        {
+          "name": "Grimlin",
+          "detail": "Raichu"
+        },
+        {
+          "name": "Gust",
+          "detail": "Bulbasaur, Exeggutor, Golduck, Ivysaur, Kangaskhan, Marowak, Mr Mime, Scyther, Tangela, Tauros"
+        },
+        {
+          "name": "G〜",
+          "detail": "Aerodactyl, Charizard, Ditto, Drowzee, Nidoking, Onix, Porygon, Venomoth"
+        },
+        {
+          "name": "JFain",
+          "detail": "Flareon, Mew, Mewtwo, Pidgey, Ponyta"
+        },
+        {
+          "name": "JustAGunk",
+          "detail": "Growlithe"
+        },
+        {
+          "name": "Lovi",
+          "detail": "Ninetales"
+        },
+        {
+          "name": "Morei",
+          "detail": "Farfetchd, Golem"
+        },
+        {
+          "name": "NeonCityRain",
+          "detail": "Primeape"
+        },
+        {
+          "name": "Prismatic",
+          "detail": "Nidoran M, Nidorino"
+        },
+        {
+          "name": "Sceptile",
+          "detail": "Cubone"
+        },
+        {
+          "name": "ShyStarryRain",
+          "detail": "Rattata"
+        },
+        {
+          "name": "SpectrumStars",
+          "detail": "Zapdos"
+        },
+        {
+          "name": "Top_Kec",
+          "detail": "Raichu"
+        },
+        {
+          "name": "anomalocaris",
+          "detail": "Kabuto"
+        },
+        {
+          "name": "baronessfaron",
+          "detail": "Arcanine"
+        },
+        {
+          "name": "dmDash",
+          "detail": "Jolteon"
+        }
+      ]
+    },
+    {
+      "title": "MOVE EFFECTS",
+      "lines": [
+        "Pokémon Mystery Dungeon Origins asset collection (PMDCollab)",
+        "Effects from Pokémon Mystery Dungeon, Pokémon Ruby & Sapphire & Emerald and Pokémon Ranger",
+        "Bind / Wrap body sprites: G〜 (Onix), Spike Chunsoft (Ekans, Arbok) — PMD SpriteCollab",
+        "Petting hearts: original 8-frame spritesheet generated with OpenAI ImageGen"
+      ],
+      "entries": []
+    },
+    {
+      "title": "MUSIC & SOUND",
+      "lines": [],
+      "entries": [
+        {
+          "name": "Kenney",
+          "detail": "Interface, UI, Impact, RPG, Digital and Sci-Fi Sounds, Music Jingles — CC0"
+        },
+        {
+          "name": "Aureolus_Omicron",
+          "detail": "15 Melodic RPG Chiptunes — CC0"
+        },
+        {
+          "name": "AkitsukiShintai",
+          "detail": "Move sound effects (Pokémon HD-2D pack)"
+        },
+        {
+          "name": "Original sounds",
+          "detail": "Synthesized cries and effects made for this game"
+        }
+      ]
+    },
+    {
+      "title": "3D MODELS",
+      "lines": [],
+      "entries": [
+        {
+          "name": "Kenney",
+          "detail": "City Kit Suburban, Nature Kit, Fantasy Town Kit — CC0"
+        },
+        {
+          "name": "Pokémon HeartGold & SoulSilver",
+          "detail": "World models © Nintendo / Creatures Inc. / GAME FREAK inc."
+        }
+      ]
+    },
+    {
+      "title": "FONTS",
+      "lines": [],
+      "entries": [
+        {
+          "name": "Nunito",
+          "detail": "The Nunito Project Authors — SIL Open Font License 1.1"
+        },
+        {
+          "name": "Pixelify Sans",
+          "detail": "The Pixelify Sans Project Authors — SIL Open Font License 1.1"
+        }
+      ]
+    },
+    {
+      "title": "PATREON SUPPORTERS",
+      "lines": [
+        "Thank you to everyone supporting development on Patreon"
+      ],
+      "entries": [
+        {
+          "name": "alex cooper",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Bar Nisim",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Christian W",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "David Quinley",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "HMLSS",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Ian",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "icez speedy",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Jorge Alberto Valeriano Guerrero",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Ken Cosgrove",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Phillip Smallwood",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Syed Ali Haider Zahidi",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Thornton Parker",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "بدر الجافور",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "DoritoDust",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Gunbot Binance Crypto Pairs",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Jed Potts",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Jonathan Montgomery",
+          "detail": "Youngster"
+        },
+        {
+          "name": "João Guilherme Siqueira Monteiro",
+          "detail": "Youngster"
+        },
+        {
+          "name": "LofiLogia",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Luis Daniel",
+          "detail": "Youngster"
+        },
+        {
+          "name": "siah",
+          "detail": "Youngster"
+        }
+      ]
+    },
+    {
+      "title": "POKÉMON",
+      "lines": [
+        "Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc. Pokémon Mystery Dungeon © Spike Chunsoft. This is a free, non-commercial fan project and is not affiliated with or endorsed by them."
+      ],
+      "entries": []
+    }
+  ]
+}
