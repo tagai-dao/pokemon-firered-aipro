@@ -39,6 +39,9 @@ var _oak: Control
 var _name_entry: Control
 var _gender_pick: Control
 var _intro_skipped: = false
+var _hosted := false
+var _has_game_session := false
+var _login_failed: JavaScriptObject
 
 
 func _ready() -> void :
@@ -46,16 +49,13 @@ func _ready() -> void :
 	theme = UiKit.theme()
 	UiKit.setup_input()
 	SaveGame.enabled = false
-	var hosted := OS.has_feature("web") and str(JavaScriptBridge.eval("location.hostname")) == "pokemon.tagai.fun"
-	if hosted:
-		# The game host sets this only after authenticating the same-origin session.
+	_hosted = OS.has_feature("web") and str(JavaScriptBridge.eval("location.hostname")) == "pokemon.tagai.fun"
+	if _hosted:
 		var account := str(JavaScriptBridge.eval("window.aiproPlayer || ''"))
-		var pattern := RegEx.create_from_string("^[0-9a-f]{64}$")
-		if pattern.search(account) == null:
-			JavaScriptBridge.eval("location.replace('/')")
-			return
-		SaveGame.path = "user://pokemon-" + account + ".json"
-	var preview := "" if hosted else AiproPreview.requested()
+		_has_game_session = RegEx.create_from_string("^[0-9a-f]{64}$").search(account) != null
+		if _has_game_session:
+			SaveGame.path = "user://pokemon-" + account + ".json"
+	var preview := "" if _hosted else AiproPreview.requested()
 	if not preview.is_empty():
 		AiproPreview.open(get_tree().root, preview)
 		return
@@ -105,6 +105,17 @@ func _ready() -> void :
 			_prewarm.queue_free())
 		_prewarm.start()
 	Audio.set_area_music("music/title", 1.0)
+	if _hosted:
+		state = S.TITLE
+		_title.show_instant()
+		_title.show_press_start(true)
+		if _has_game_session:
+			var action := str(JavaScriptBridge.eval("window.aiproLaunchAction || ''"))
+			JavaScriptBridge.eval("delete window.aiproLaunchAction")
+			if action in ["new_game", "continue"]:
+				_open_menu()
+				_on_menu(action)
+		return
 	if boot_to_menu:
 		boot_to_menu = false
 		_title.show_instant()
@@ -166,7 +177,7 @@ func _open_menu() -> void :
 	_title.show_menu_brand()
 	_hints.set_hints([["pk_ok", "Select"], [["pk_up", "pk_down"], "Move"]])
 	_hints.visible = true
-	_menu.open(SaveGame.peek())
+	_menu.open(SaveGame.peek() if not _hosted or _has_game_session else {}, _hosted and not _has_game_session)
 
 
 func _open_options() -> void :
@@ -176,6 +187,12 @@ func _open_options() -> void :
 
 
 func _on_menu(id: String) -> void :
+	if _hosted and not _has_game_session and id in ["new_game", "continue"]:
+		state = S.BUSY
+		_menu.list.active = false
+		_login_failed = JavaScriptBridge.create_callback(_on_login_failed)
+		JavaScriptBridge.get_interface("window").aiproLogin(id, _login_failed)
+		return
 	Analytics.track("title_choice", {"choice": id, "has_save": SaveGame.exists()})
 	match id:
 		"continue":
@@ -190,6 +207,12 @@ func _on_menu(id: String) -> void :
 			_open_options()
 		"quit":
 			Analytics.quit_game()
+
+
+func _on_login_failed(_args: Array) -> void:
+	await _dialog.say("", [LocalLanguage.text("Could not open TagAI login. Please try again.")])
+	_open_menu()
+	_login_failed = null
 
 
 func new_game() -> void :
@@ -298,7 +321,7 @@ func continue_game() -> void :
 	_menu.list.active = false
 	if SaveGame.peek().is_empty():
 		_hints.visible = false
-		await _dialog.say("", ["This save is from an older version and can't be loaded. Start a new game." if SaveGame.too_old() else "The save file could not be loaded."])
+		await _dialog.say("", ["This save is from an older version and can't be loaded. Start a new game." if SaveGame.too_old() else LocalLanguage.text("No save found for this account.") if _hosted and not SaveGame.has_file() else "The save file could not be loaded."])
 		_hints.visible = true
 		_open_menu()
 		return

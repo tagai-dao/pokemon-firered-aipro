@@ -6,6 +6,8 @@
   "Huh? [b]%s[/b] stopped evolving!": "咦？[b]%s[/b]停止进化了！",
   "Congratulations! Your [b]%s[/b] evolved into [b]%s[/b]!": "恭喜！你的[b]%s[/b]进化成了[b]%s[/b]！",
   "[b]%s[/b] evolved into [b]%s[/b]!": "[b]%s[/b]进化成了[b]%s[/b]！",
+  "Could not open TagAI login. Please try again.": "无法打开 TagAI 登录，请重试。",
+  "No save found for this account.": "此账户在当前浏览器没有存档。",
   "CONTINUE": "继续游戏",
   "NEW GAME": "开始新游戏",
   "OPTIONS": "设置",

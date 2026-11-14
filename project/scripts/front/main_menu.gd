@@ -33,9 +33,9 @@ func _init() -> void :
 	visible = false
 
 
-func open(save: Dictionary) -> void :
+func open(save: Dictionary, offer_continue := false) -> void :
 	var items: = []
-	if not save.is_empty():
+	if offer_continue or not save.is_empty():
 		items.append({"id": "continue", "label": "CONTINUE"})
 	items += [{"id": "new_game", "label": "NEW GAME"}, {"id": "options", "label": "OPTIONS"}, 
 		{"id": "language", "label": "English" if TranslationServer.get_locale() == "zh_CN" else "简体中文"}]

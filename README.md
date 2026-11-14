@@ -43,7 +43,7 @@
 
 ## TagAI 网页版
 
-`https://pokemon.tagai.fun` 由 `server/wrangler.toml` 对应的 Cloudflare Worker 提供。AIPRO 小镇链接和直接访问使用同一入口。TagAI 负责 X 或邮箱登录，并通过 `POST /auth/pokemonIdentity` 核对 TagAI 会话、Privy 身份及已绑定的嵌入式钱包。授权码只能由发起登录的浏览器兑换一次，游戏站为该浏览器签发自己的会话 Cookie。浏览器存档按游戏账户标识存放；另一浏览器或本机旧版存档需要另外迁移。
+`https://pokemon.tagai.fun` 由 `server/wrangler.toml` 对应的 Cloudflare Worker 提供。AIPRO 小镇链接和直接访问都先启动 Godot 标题画面。按 S 打开菜单，选择开始新游戏或继续游戏，确认后按需转到 TagAI 登录。授权完成后继续执行原来的选择。TagAI 负责 X 或邮箱登录，并通过 `POST /auth/pokemonIdentity` 核对 TagAI 会话、Privy 身份及已绑定的嵌入式钱包。授权码只能由发起登录的浏览器兑换一次，游戏站为该浏览器签发自己的会话 Cookie。浏览器存档按游戏账户标识存放；另一浏览器或本机旧版存档需要另外迁移。
 
 发布顺序：
 

@@ -46,7 +46,7 @@ export class GameState {
     async fetch(req) {
         const path = new URL(req.url).pathname;
         if (path === '/start') {
-            await this.store.put('flow', { expires:Date.now() + 900000 });
+            await this.store.put('flow', { action: await req.text(), expires:Date.now() + 900000 });
             await this.store.setAlarm(Date.now() + 910000);
             return response({});
         }
@@ -83,7 +83,7 @@ export class GameState {
             }
             if (path === '/consume' && flow.code && flow.code === payload) {
                 await tx.delete('flow');
-                return response({player:flow.player});
+                return response({player:flow.player, action:flow.action});
             }
             return fail('expired', 410);
         });

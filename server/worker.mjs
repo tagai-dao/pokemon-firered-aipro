@@ -1,5 +1,5 @@
 import { GameState, roomRoute } from './rooms.mjs';
-import { home, script, style } from './site.mjs';
+import { home, script, gameLogin } from './site.mjs';
 import { builds } from './build-manifest.mjs';
 export { GameState };
 
@@ -10,7 +10,6 @@ const confidential = { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-refer
 const cookie = (name, value, age) => `${name}=${value}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=${age}`;
 const getCookie = (req, name) => (req.headers.get('Cookie') || '').split('; ').find(v => v.startsWith(name + '='))?.slice(name.length + 1);
 const json = (data, status = 200, headers = {}) => Response.json(data, { status, headers: { ...confidential, ...headers } });
-const go = (target, headers = {}) => new Response(null, { status: 303, headers: { ...confidential, Location: target, ...headers } });
 const state = (env, id) => env.GAME_STATE.get(env.GAME_STATE.idFromName(id));
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const signKey = (env) => crypto.subtle.importKey('raw', enc.encode(env.SESSION_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
@@ -71,7 +70,7 @@ async function gameAsset(req, env, pathname, player) {
         const data = await getPart(parts[0]);
         if (!data.ok) return json({error:'build_unavailable'}, 503);
         const html = await data.text();
-        return new Response(html.replace('</head>', '<script>window.aiproPlayer="' + player + '";</script></head>'), {headers});
+        return new Response(html.replace('</head>', '<script>window.aiproPlayer=' + JSON.stringify(player ?? '') + ';</script><script src="/game-login.js"></script></head>'), {headers});
     }
     if (req.method === 'HEAD') return new Response(null, {headers});
     let index = 0;
@@ -105,19 +104,21 @@ export default {
         const session = await readSession(req, env);
         const ready = typeof env.SESSION_SECRET === 'string' && env.SESSION_SECRET.length >= 32;
         if (path === '/healthz') return json({ready}, ready ? 200 : 503);
-        if (path === '/') return new Response(home(!!session, env.ASSET_PREFIX), {headers: {
+        if (path === '/') return new Response(home(env.ASSET_PREFIX), {headers: {
             ...confidential, 'Content-Type': 'text/html; charset=utf-8',
             'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
         }});
-        if (path === '/site.js' || path === '/site.css') return new Response(path.endsWith('.js') ? script : style, {
-            headers: { ...confidential, 'Content-Type': path.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'text/css; charset=utf-8' },
+        if (path === '/site.js' || path === '/game-login.js') return new Response(path === '/site.js' ? script : gameLogin, {
+            headers: { ...confidential, 'Content-Type': 'text/javascript; charset=utf-8' },
         });
-        if (path.startsWith('/game/')) return session ? gameAsset(req, env, path, session.player) : go('/');
+        if (path.startsWith('/game/')) return gameAsset(req, env, path, session?.player);
         if (path === '/api/session' && req.method === 'GET') return session ? json({player: session.player}) : json({}, 401);
         if (path === '/auth/start' && req.method === 'POST' && origin === env.GAME_ORIGIN) {
             if (!ready) return json({error: 'login_unavailable'}, 503);
+            const {action} = await body(req, 1024).catch(() => ({}));
+            if (!['new_game', 'continue'].includes(action)) return json({error: 'invalid_action'}, 400);
             const flow = crypto.randomUUID();
-            const created = await state(env, 'auth:' + flow).fetch('https://state/start', {method: 'POST'});
+            const created = await state(env, 'auth:' + flow).fetch('https://state/start', {method: 'POST', body: action});
             if (!created.ok) return json({error: 'login_unavailable'}, 503);
             const login = new URL('/pokemon-login.html', env.TAGAI_ORIGIN);
             login.searchParams.set('state', flow);
@@ -162,11 +163,11 @@ export default {
                 method: 'POST', body: payload.code,
             });
             if (!consumed.ok) return json({error: 'expired'}, 410);
-            const { player } = await consumed.json();
+            const { player, action } = await consumed.json();
             const age = 86400;
             const serialized = base64(enc.encode(JSON.stringify({player, exp: Date.now() + age * 1000})));
             const sig = base64(await crypto.subtle.sign('HMAC', await signKey(env), enc.encode(serialized)));
-            const response = json({ok: true});
+            const response = json({action});
             response.headers.append('Set-Cookie', cookie(sessionName, serialized + '.' + sig, age));
             response.headers.append('Set-Cookie', cookie(flowName, '', 0));
             return response;
