@@ -1,7 +1,7 @@
 export const home = (authenticated, version) => `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pokémon FireRed AIPRO</title><link rel="stylesheet" href="/site.css"><script type="module" src="/site.js"></script></head>
-<body><main><p class="version">v0.1.0</p><h1>Pokémon FireRed AIPRO</h1>
+<body data-game-path="/game/${version}/index.html"><main><p class="version">v0.1.0</p><h1>Pokémon FireRed AIPRO</h1>
 ${authenticated ? `<p>已连接 TagAI 账户</p><a class="button" href="/game/${version}/index.html">开始游戏</a>
 <form action="/auth/logout" method="post"><button class="secondary">退出游戏账户</button></form>`
 : '<p>用 TagAI 账户进入关都。支持 X 授权和邮箱验证码。</p><form action="/auth/start" method="post"><button>使用 TagAI 登录</button></form>'}
@@ -15,7 +15,7 @@ if (code) {
     const status = document.getElementById('status');
     status.textContent = '正在验证登录…';
     fetch('/auth/finish', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({code})})
-        .then(res => { if (!res.ok) throw Error(); location.replace('/'); })
+        .then(res => { if (!res.ok) throw Error(); location.replace(document.body.dataset.gamePath); })
         .catch(() => { status.textContent = '登录验证未完成，请重新点击登录。'; });
 }
 `;

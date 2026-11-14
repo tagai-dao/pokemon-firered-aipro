@@ -40,3 +40,17 @@
 地图对齐方法参考 [FireRed Remake and Remaster 的实现记录](https://github.com/benpushkarev-commits/FireRed-remake-and-remaster/blob/main/docs/STATE.md)。关东宝可梦模型沿用上一版的 [Pokémon 3D API 资源](https://github.com/Pokemon-3D-api/assets/tree/429de1288cea0d43f5b4f56305d2276e94239d65/models/opt/regular)。
 
 男女主角、大木博士、劲敌青绿、小刚、小霞和乔伊护士的人物模型在 Blender 中重建，保留游戏原有的动作接口。模型源文件位于 `art/`，成品 GLB 位于 `project/assets/aipro_3d/`。造型参考 [《Pokémon: Let’s Go, Pikachu! / Eevee!》人物预览](https://models.spriters-resource.com/nintendo_switch/pokemonletsgopikachueevee/)。
+
+## TagAI 网页版
+
+`https://pokemon.tagai.fun` 由 `server/wrangler.toml` 对应的 Cloudflare Worker 提供。AIPRO 小镇链接和直接访问使用同一入口。TagAI 负责 X 或邮箱登录，并通过 `POST /auth/pokemonIdentity` 核对 TagAI 会话、Privy 身份及已绑定的嵌入式钱包。授权码只能由发起登录的浏览器兑换一次，游戏站为该浏览器签发自己的会话 Cookie。浏览器存档按游戏账户标识存放；另一浏览器或本机旧版存档需要另外迁移。
+
+发布顺序：
+
+1. 发布 `tiptag-api` 的 `bsc` 分支并验证 `POST /auth/pokemonIdentity` 已由生产服务处理。无会话时应返回认证错误。
+2. 发布 `tagai-ui` 的 `main`，确认 `https://tagai.fun/bsc/pokemon` 加载登录交接页面。
+3. 使用 Godot 4.7.1 的 `Web Local` 预设导出到空目录。运行 `node server/prepare-build.mjs <导出目录> <资源版本>`，并把 `server/wrangler.toml` 的 `ASSET_PREFIX` 设为同一个版本。资源分块上传，Worker 将其还原为原始游戏响应。
+4. 首次部署时用 `wrangler secret put SESSION_SECRET --config server/wrangler.toml` 配置随机会话密钥，此后按需轮换。运行 `wrangler deploy --config server/wrangler.toml`。发布后验证两个真实 TagAI 账户能建房、加入、交换或对战，并测试不同网络。
+5. 生产配对由同源 Worker 的房间 API 和 Durable Objects 保存。默认 STUN 适用于能点对点直连的网络。需要跨严格 NAT 或防火墙时，在 Worker 配置 Cloudflare Realtime 的 `TURN_KEY_ID` 和 `TURN_KEY_TOKEN` 两项 Secret，游戏端会向 Worker 请求临时 TURN 凭据。
+
+运行 `node --test server/worker.test.mjs` 检查登录交接、资源响应及房间协议。本地静态试玩仍使用 `浏览器试玩.command`。

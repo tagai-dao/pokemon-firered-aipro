@@ -1,0 +1,76 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import worker, {GameState} from './worker.mjs';
+
+test('login binds the redirect to the originating browser, and two players exchange room data', async (t) => {
+    const states = new Map();
+    const GAME_STATE = {
+        idFromName: name => name,
+        get(name) {
+            if (!states.has(name)) {
+                const data = new Map();
+                const storage = { get: async key => structuredClone(data.get(key)), put: async (key, value) => data.set(key, structuredClone(value)),
+                    delete: async key => data.delete(key), setAlarm: async () => {} };
+                storage.transaction = f => f(storage);
+                const object = new GameState({storage});
+                states.set(name, {fetch: (url, init) => object.fetch(new Request(url, init))});
+            }
+            return states.get(name);
+        },
+    };
+    const env = {GAME_STATE, GAME_ORIGIN:'https://pokemon.tagai.fun', TAGAI_ORIGIN:'https://tagai.fun',
+        TAGAI_API:'https://tagai-api.invalid', SESSION_SECRET:'local test secret only 123456789000', ASSET_PREFIX:'v0.1.0',
+        GAME_ASSETS: {fetch: async request => new URL(request.url).pathname.endsWith('.html')
+            ? new Response('<html><head></head><body></body></html>') : new Response(new Uint8Array([1, 2, 3]))}};
+    t.mock.method(globalThis, 'fetch', async (url, init) => {
+        assert.equal(url, env.TAGAI_API + '/auth/pokemonIdentity');
+        const {twitterId} = JSON.parse(init.body);
+        return Response.json({success: true, data: {did: 'did:privy:' + twitterId}});
+    });
+    function call(path, method = 'GET', data, origin, cookie) {
+        const headers = {};
+        if (origin) headers.Origin = origin;
+        if (cookie) headers.Cookie = cookie;
+        if (data) headers['Content-Type'] = 'application/json';
+        return worker.fetch(new Request(env.GAME_ORIGIN + path, {method, headers, body:data && JSON.stringify(data)}), env);
+    }
+    async function login(twitterId) {
+        const start = await call('/auth/start', 'POST', null, env.GAME_ORIGIN);
+        assert.equal(start.status, 303);
+        const flow = new URL(start.headers.get('Location')).searchParams.get('state');
+        const flowCookie = start.headers.getSetCookie()[0].split(';')[0];
+        const {code} = await (await call('/auth/authorize', 'POST', {flow, twitterId, accessToken:'test', privyAccessToken:'test'}, env.TAGAI_ORIGIN)).json();
+        assert.equal((await call('/auth/finish', 'POST', {code}, env.GAME_ORIGIN)).status, 410);
+        const finish = await call('/auth/finish', 'POST', {code}, env.GAME_ORIGIN, flowCookie);
+        assert.equal(finish.status, 200);
+        assert.equal((await call('/auth/finish', 'POST', {code}, env.GAME_ORIGIN, flowCookie)).status, 410);
+        return finish.headers.getSetCookie()[0].split(';')[0];
+    }
+
+    assert.equal((await call('/game/v0.1.0/index.html')).status, 303);
+    assert.equal((await call('/api/room', 'POST', {pin:'1234'})).status, 401);
+    const host = await login('1');
+    const guest = await login('2');
+    const {player} = await (await call('/api/session','GET',null,null,host)).json();
+    assert.match(player, /^[0-9a-f]{64}$/);
+    const html = await (await call('/game/v0.1.0/index.html','GET',null,null,host)).text();
+    assert.ok(html.includes(player));
+    const part = await call('/game/v0.1.0/index.wasm','GET',null,null,host);
+    assert.deepEqual(new Uint8Array(await part.arrayBuffer()), new Uint8Array([1,2,3,1,2,3]));
+
+    for (const [kind,v] of [['trade',1],['battle',2]]) {
+        const pin = '1234';
+        const post = (path, data, who) => call(path,'POST',{...data,pin},env.GAME_ORIGIN,who);
+        const {id} = await (await post('/api/room',{kind,v,offer:'v=0 host'},host)).json();
+        const room = '/api/room/' + id;
+        assert.equal((await post(room + '/join',{kind,v},host)).status,409);
+        assert.equal((await call(room + '/join','POST',{kind,v,pin:'0000'},env.GAME_ORIGIN,guest)).status,403);
+        assert.equal((await post(room + '/join',{kind,v},guest)).status,200);
+        assert.equal((await post(room + '/answer',{answer:'v=0 guest'},guest)).status,200);
+        const ice = {n:'candidate:1',m:'0',i:0};
+        assert.equal((await post(room + '/ice',{side:'guest',candidates:[ice]},guest)).status,200);
+        assert.deepEqual(await (await call(room + '?pin=1234&side=host','GET',null,null,host)).json(), {answer:'v=0 guest',ice:[ice]});
+        assert.equal((await call(room + '?pin=1234','DELETE',null,env.GAME_ORIGIN,guest)).status,403);
+        assert.equal((await call(room + '?pin=1234','DELETE',null,env.GAME_ORIGIN,host)).status,200);
+    }
+});
