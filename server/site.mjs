@@ -8,11 +8,28 @@ ${authenticated ? `<p>已连接 TagAI 账户</p><a class="button" href="/game/${
 <p id="status" role="status"></p></main></body></html>`;
 
 export const script = `
+const status = document.getElementById('status');
+for (const form of document.querySelectorAll('form')) {
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const button = form.querySelector('button');
+        button.disabled = true;
+        status.textContent = '正在连接…';
+        try {
+            const res = await fetch(form.action, {method:'POST'});
+            if (!res.ok) throw Error();
+            const result = await res.json();
+            location.assign(result.login || '/');
+        } catch {
+            status.textContent = '连接未完成，请重试。';
+            button.disabled = false;
+        }
+    });
+}
 const params = new URLSearchParams(location.hash.slice(1));
 const code = params.get('code');
 if (code) {
     history.replaceState(null, '', '/');
-    const status = document.getElementById('status');
     status.textContent = '正在验证登录…';
     fetch('/auth/finish', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({code})})
         .then(res => { if (!res.ok) throw Error(); location.replace(document.body.dataset.gamePath); })

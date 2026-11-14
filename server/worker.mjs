@@ -121,7 +121,7 @@ export default {
             if (!created.ok) return json({error: 'login_unavailable'}, 503);
             const login = new URL('/bsc/pokemon', env.TAGAI_ORIGIN);
             login.searchParams.set('state', flow);
-            return go(login.href, {'Set-Cookie': cookie(flowName, flow, 900)});
+            return json({login: login.href}, 200, {'Set-Cookie': cookie(flowName, flow, 900)});
         }
         if (path === '/auth/authorize') {
             if (origin !== env.TAGAI_ORIGIN) return json({}, 403);
@@ -172,7 +172,7 @@ export default {
             return response;
         }
         if (path === '/auth/logout' && req.method === 'POST' && origin === env.GAME_ORIGIN) {
-            return go('/', {'Set-Cookie': cookie(sessionName, '', 0)});
+            return json({ok: true}, 200, {'Set-Cookie': cookie(sessionName, '', 0)});
         }
         if (path === '/api/ice' && req.method === 'GET' && session) {
             return json({iceServers: await iceServers(env)});

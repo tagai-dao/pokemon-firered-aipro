@@ -36,8 +36,8 @@ test('login binds the redirect to the originating browser, and two players excha
     }
     async function login(twitterId) {
         const start = await call('/auth/start', 'POST', null, env.GAME_ORIGIN);
-        assert.equal(start.status, 303);
-        const flow = new URL(start.headers.get('Location')).searchParams.get('state');
+        assert.equal(start.status, 200);
+        const flow = new URL((await start.json()).login).searchParams.get('state');
         const flowCookie = start.headers.getSetCookie()[0].split(';')[0];
         const {code} = await (await call('/auth/authorize', 'POST', {flow, twitterId, accessToken:'test', privyAccessToken:'test'}, env.TAGAI_ORIGIN)).json();
         assert.equal((await call('/auth/finish', 'POST', {code}, env.GAME_ORIGIN)).status, 410);
