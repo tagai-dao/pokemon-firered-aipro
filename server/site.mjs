@@ -1,14 +1,18 @@
+import { installHead } from './pwa.mjs';
+
 export const home = version => `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+${installHead}
 <title>Pokémon FireRed AIPRO</title><link rel="stylesheet" href="/title.css"><script type="module" src="/site.js"></script></head>
 <body data-game-path="/game/${version}/index.html">
 <main>
 <h1><span>Pokémon</span> FireRed AIPRO</h1>
-<button id="start" type="button" hidden>按 S 启动游戏</button>
+<button id="start" type="button" hidden><span class="keyboard">按 S </span>启动游戏</button>
 <div id="menu" aria-label="游戏菜单" hidden>
 <button type="button" data-action="continue">继续游戏</button>
 <button type="button" data-action="new_game">开始新游戏</button>
 </div>
+<a id="open-login" target="_blank" rel="noopener noreferrer" hidden>打开 TagAI 登录</a>
 <p id="status" role="status">正在启动…</p>
 <noscript>请启用 JavaScript 以启动游戏。</noscript>
 </main>
@@ -24,7 +28,9 @@ h1 span{display:block;color:#ffdb38;text-shadow:.055em .06em #254b86,-.04em -.04
 button{display:block;margin:.75rem auto;padding:.7rem 1.5rem;color:#232138;background:#fff6df;border:2px solid transparent;border-radius:.5rem;font:inherit;font-weight:700;cursor:pointer}
 button:focus-visible{border-color:#ffcb45;outline:3px solid #241935;outline-offset:2px}
 button:disabled{opacity:.65;cursor:wait}
+#open-login{display:inline-block;color:#fff;padding:.7rem;font-weight:700}
 #status{min-height:1.5em}
+@media(pointer:coarse){#start .keyboard{display:none}}
 `;
 
 export const script = `
@@ -34,8 +40,55 @@ const start = document.getElementById('start');
 const menu = document.getElementById('menu');
 const status = document.getElementById('status');
 const choices = [...menu.querySelectorAll('button')];
+const openLogin = document.getElementById('open-login');
+const installed = navigator.standalone === true;
+const pendingKey = 'aipro-app-login-until';
 let busy = false;
+let checking = false;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+
+function pendingUntil(value) {
+    try {
+        if (value !== undefined) localStorage.setItem(pendingKey, String(value));
+        return Number(localStorage.getItem(pendingKey));
+    } catch {
+        return 0;
+    }
+}
+async function checkAppLogin() {
+    if (checking || document.hidden) return;
+    if (!pendingUntil()) return;
+    if (Date.now() >= pendingUntil()) {
+        pendingUntil(0);
+        openLogin.hidden = true;
+        showTitle('登录已过期，请重新选择游戏模式。');
+        return;
+    }
+    checking = true;
+    try {
+        const response = await fetch('/auth/app-finish', {method: 'POST'});
+        if (response.status === 410) {
+            pendingUntil(0);
+            openLogin.hidden = true;
+            showTitle('登录已过期，请重新选择游戏模式。');
+        } else if (response.ok && response.status !== 202) {
+            const {action} = await response.json();
+            pendingUntil(0);
+            launch(action);
+        }
+    } catch {
+        // Keep the attempt available when switching windows or networks.
+    } finally {
+        checking = false;
+    }
+}
+if (installed) {
+    setInterval(checkAppLogin, 2500);
+    document.addEventListener('visibilitychange', checkAppLogin);
+    window.addEventListener('pageshow', checkAppLogin);
+}
 function showTitle(message = '') {
+    menu.hidden = true;
     status.textContent = message;
     start.hidden = false;
 }
@@ -58,9 +111,17 @@ async function choose(action) {
     choices.forEach(button => button.disabled = true);
     status.textContent = '正在打开 TagAI 登录…';
     try {
-        const {login, authenticated} = await post('/auth/start', {action});
+        const {login, authenticated} = await post('/auth/start', {action, installed});
         if (authenticated) launch(action);
-        else if (login) location.assign(login);
+        else if (login && installed) {
+            openLogin.href = login;
+            openLogin.hidden = false;
+            pendingUntil(Date.now() + 900000);
+            status.textContent = '在新窗口完成授权后，返回主屏幕游戏。';
+            busy = false;
+            choices.forEach(button => button.disabled = false);
+            openLogin.focus();
+        } else if (login) location.assign(login);
         else throw Error('Missing login destination');
     } catch {
         status.textContent = '暂时无法打开 TagAI 登录，请重试。';
@@ -90,10 +151,11 @@ if (code) {
         const {action} = await post('/auth/finish', {code});
         launch(action);
     } catch {
-        showTitle('登录验证未完成，请重新选择游戏模式。');
+        showTitle('如从主屏幕应用发起登录，请返回主屏幕游戏继续。也可以重新选择游戏模式。');
     }
 } else {
     showTitle();
+    if (installed && pendingUntil()) void checkAppLogin();
 }
 `;
 

@@ -1,11 +1,13 @@
 import { GameState, roomRoute } from './rooms.mjs';
 import { home, script, gameLogin, titleCss } from './site.mjs';
+import { androidAssetLinks, installHead, manifest, serviceWorker } from './pwa.mjs';
 import { builds } from './build-manifest.mjs';
 export { GameState };
 
 const enc = new TextEncoder();
 const sessionName = '__Host-pokemon';
 const flowName = '__Host-pokemon-flow';
+const appKeyName = '__Host-pokemon-app-key';
 const confidential = { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' };
 const cookie = (name, value, age) => `${name}=${value}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=${age}`;
 const getCookie = (req, name) => (req.headers.get('Cookie') || '').split('; ').find(v => v.startsWith(name + '='))?.slice(name.length + 1);
@@ -70,7 +72,7 @@ async function gameAsset(req, env, pathname, player) {
         const data = await getPart(parts[0]);
         if (!data.ok) return json({error:'build_unavailable'}, 503);
         const html = await data.text();
-        return new Response(html.replace('</head>', '<script>window.aiproPlayer=' + JSON.stringify(player ?? '') + ';</script><script src="/game-login.js"></script></head>'), {headers});
+        return new Response(html.replace('</head>', installHead + '<script>window.aiproPlayer=' + JSON.stringify(player ?? '') + ';</script><script src="/game-login.js"></script></head>'), {headers});
     }
     if (req.method === 'HEAD') return new Response(null, {headers});
     // Keep the declared length on the wire and let a failed part abort the download.
@@ -104,6 +106,26 @@ export default {
             ...confidential, 'Content-Type': 'text/html; charset=utf-8',
             'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
         }});
+        if (path === '/manifest.webmanifest') return Response.json(manifest, {headers: {
+            'Content-Type': 'application/manifest+json', 'Cache-Control': 'public, max-age=300',
+        }});
+        if (path === '/.well-known/assetlinks.json') return Response.json(androidAssetLinks, {headers: {
+            'Cache-Control': 'public, max-age=300',
+        }});
+        if (path === '/sw.js') return new Response(serviceWorker, {headers: {
+            ...confidential, 'Content-Type': 'text/javascript; charset=utf-8',
+        }});
+        if (/^\/icons\/(icon-(192|512)|apple-touch-icon)\.png$/.test(path)) {
+            return env.GAME_ASSETS.fetch(new Request(new URL('/public/' + path.split('/').pop(), req.url), req));
+        }
+        if (path === '/download/Pokemon-FireRed-AIPRO-Online.apk' && ['GET', 'HEAD'].includes(req.method)) {
+            const asset = await env.GAME_ASSETS.fetch(req);
+            if (!asset.ok) return json({}, 404);
+            const headers = new Headers(asset.headers);
+            headers.set('Content-Type', 'application/vnd.android.package-archive');
+            headers.set('Content-Disposition', 'attachment; filename="Pokemon-FireRed-AIPRO-Online.apk"');
+            return new Response(asset.body, {status: asset.status, headers});
+        }
         if (path === '/title.css') return new Response(titleCss, {
             headers: {'Content-Type': 'text/css; charset=utf-8', 'Cache-Control': 'public, max-age=300'},
         });
@@ -114,15 +136,20 @@ export default {
         if (path === '/api/session' && req.method === 'GET') return session ? json({player: session.player}) : json({}, 401);
         if (path === '/auth/start' && req.method === 'POST' && origin === env.GAME_ORIGIN) {
             if (!ready) return json({error: 'login_unavailable'}, 503);
-            const {action} = await body(req, 1024).catch(() => ({}));
+            const {action, installed} = await body(req, 1024).catch(() => ({}));
             if (!['new_game', 'continue'].includes(action)) return json({error: 'invalid_action'}, 400);
             if (session) return json({authenticated: true});
             const flow = crypto.randomUUID();
-            const created = await state(env, 'auth:' + flow).fetch('https://state/start', {method: 'POST', body: action});
+            const appKey = installed === true ? crypto.randomUUID() : null;
+            const created = await state(env, 'auth:' + flow).fetch('https://state/start', {
+                method: 'POST', body: JSON.stringify({action, appKey}),
+            });
             if (!created.ok) return json({error: 'login_unavailable'}, 503);
             const login = new URL('/pokemon-login.html', env.TAGAI_ORIGIN);
             login.searchParams.set('state', flow);
-            return json({login: login.href}, 200, {'Set-Cookie': cookie(flowName, flow, 900)});
+            const response = json({login: login.href}, 200, {'Set-Cookie': cookie(flowName, flow, 900)});
+            if (appKey) response.headers.append('Set-Cookie', cookie(appKeyName, appKey, 900));
+            return response;
         }
         if (path === '/auth/authorize') {
             if (origin !== env.TAGAI_ORIGIN) return json({}, 403);
@@ -154,14 +181,17 @@ export default {
                 return json({error: 'identity_unavailable'}, 502, cors);
             }
         }
-        if (path === '/auth/finish' && req.method === 'POST' && origin === env.GAME_ORIGIN) {
+        if (['/auth/finish', '/auth/app-finish'].includes(path) && req.method === 'POST' && origin === env.GAME_ORIGIN) {
             const flow = getCookie(req, flowName);
             if (!ready || !uuid.test(flow)) return json({error: 'expired'}, 410);
-            const payload = await body(req, 1024).catch(() => null);
-            if (!uuid.test(payload?.code)) return json({error: 'expired'}, 410);
-            const consumed = await state(env, 'auth:' + flow).fetch('https://state/consume', {
-                method: 'POST', body: payload.code,
+            const appFinish = path === '/auth/app-finish';
+            const key = appFinish ? getCookie(req, appKeyName) : (await body(req, 1024).catch(() => null))?.code;
+            if (!uuid.test(key)) return json({error: 'expired'}, 410);
+            const operation = appFinish ? 'app-finish' : 'consume';
+            const consumed = await state(env, 'auth:' + flow).fetch('https://state/' + operation, {
+                method: 'POST', body: key,
             });
+            if (consumed.status === 202) return json({pending: true}, 202);
             if (!consumed.ok) return json({error: 'expired'}, 410);
             const { player, action } = await consumed.json();
             const age = 86400;
@@ -170,6 +200,7 @@ export default {
             const response = json({action});
             response.headers.append('Set-Cookie', cookie(sessionName, serialized + '.' + sig, age));
             response.headers.append('Set-Cookie', cookie(flowName, '', 0));
+            if (appFinish) response.headers.append('Set-Cookie', cookie(appKeyName, '', 0));
             return response;
         }
         if (path === '/auth/logout' && req.method === 'POST' && origin === env.GAME_ORIGIN) {

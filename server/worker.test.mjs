@@ -51,10 +51,33 @@ test('login binds the redirect to the originating browser, and two players excha
     }
 
     const entry = await (await call('/')).text();
-    assert.match(entry, /按 S 启动游戏/);
+    assert.match(entry, /按 S <\/span>启动游戏/);
     assert.match(entry, /data-action="continue"/);
     assert.match(entry, /data-action="new_game"/);
     assert.doesNotMatch(entry, /index\.(pck|wasm)/);
+    const manifest = await (await call('/manifest.webmanifest')).json();
+    assert.equal(manifest.display, 'standalone');
+    assert.equal(manifest.scope, '/');
+    const links = await (await call('/.well-known/assetlinks.json')).json();
+    assert.equal(links[0].target.package_name, 'com.aipro.firered');
+    assert.match(links[0].target.sha256_cert_fingerprints[0], /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/);
+
+    const start = await call('/auth/start', 'POST', {action:'continue', installed:true}, env.GAME_ORIGIN);
+    const flow = new URL((await start.json()).login).searchParams.get('state');
+    const appCookies = start.headers.getSetCookie().map(value => value.split(';')[0]);
+    const finishApp = cookie => call('/auth/app-finish', 'POST', null, env.GAME_ORIGIN, cookie);
+    assert.equal((await finishApp(appCookies.join('; '))).status, 202);
+    assert.equal((await finishApp(appCookies[0])).status, 410);
+    assert.equal((await finishApp(appCookies.join('; '))).status, 202);
+    const authorized = await call('/auth/authorize', 'POST', {flow, twitterId:'3', accessToken:'test', privyAccessToken:'test'}, env.TAGAI_ORIGIN);
+    assert.equal(authorized.status, 200);
+    const {code} = await authorized.json();
+    assert.equal((await call('/auth/finish', 'POST', {code}, env.GAME_ORIGIN, appCookies[0])).status, 410);
+    assert.equal((await finishApp(appCookies[0])).status, 410);
+    const appSession = await finishApp(appCookies.join('; '));
+    assert.deepEqual(await appSession.json(), {action:'continue'});
+    assert.equal((await finishApp(appCookies.join('; '))).status, 410);
+
     const title = await call('/game/v0.1.0-title-login/index.html');
     assert.equal(title.status, 200);
     assert.match(await title.text(), /window.aiproPlayer=""/);

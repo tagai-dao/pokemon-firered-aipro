@@ -1,4 +1,4 @@
-import { mkdir, open, writeFile } from 'node:fs/promises';
+import { cp, mkdir, open, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -7,6 +7,7 @@ if (!source || !/^v[0-9]+\.[0-9]+\.[0-9]+(?:-[a-z0-9-]+)?$/.test(version)) throw
 const here = new URL('.', import.meta.url);
 const target = fileURLToPath(new URL('./static/' + version, here));
 await mkdir(target, {recursive:true});
+await cp(new URL('./public/', here), new URL('./static/public/', here), {recursive:true});
 const files = ['index.html','index.js','index.wasm','index.pck','index.png','index.icon.png',
     'index.apple-touch-icon.png','index.audio.worklet.js','index.audio.position.worklet.js'];
 const chunkSize = 24 * 1024 * 1024;

@@ -54,3 +54,7 @@
 5. 生产配对由同源 Worker 的房间 API 和 Durable Objects 保存。默认 STUN 适用于能点对点直连的网络。需要跨严格 NAT 或防火墙时，在 Worker 配置 Cloudflare Realtime 的 `TURN_KEY_ID` 和 `TURN_KEY_TOKEN` 两项 Secret，游戏端会向 Worker 请求临时 TURN 凭据。
 
 运行 `node --test server/worker.test.mjs` 检查登录交接、资源响应及房间协议。本地静态试玩仍使用 `浏览器试玩.command`。
+
+在 iPhone 或 iPad 上，用 Safari 打开游戏首页，通过「分享 → 添加到主屏幕」安装。如果系统显示「作为网页 App 打开」，请保持开启。游戏需要联网。游戏存档仍按浏览器或主屏幕应用的本地存储保存。主屏幕应用会打开独立的 TagAI 登录窗口，完成登录后回到原来的应用继续。
+
+在线安卓版使用 Trusted Web Activity 打开同一个网站。APK 包名为 `com.aipro.firered`，和原生离线试玩版分别安装。构建需要 JDK 17、Android SDK Platform 35、Build Tools 35.0.1，以及发布签名。运行 `mobile/android/build.sh /path/to/Pokemon-FireRed-AIPRO-Online.apk`，通过环境变量提供 `JAVA_HOME`、`ANDROID_HOME`、`APK_KEYSTORE` 和 `APK_STORE_PASS`。发布时将签名后的 APK 放到 `server/static/download/`。升级 APK 时继续使用相同签名证书。签名证书的 SHA-256 指纹必须与 `server/pwa.mjs` 中的 Digital Asset Links 一致。
