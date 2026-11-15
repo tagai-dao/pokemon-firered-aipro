@@ -50,6 +50,11 @@ test('login binds the redirect to the originating browser, and two players excha
         return finish.headers.getSetCookie()[0].split(';')[0];
     }
 
+    const entry = await (await call('/')).text();
+    assert.match(entry, /按 S 启动游戏/);
+    assert.match(entry, /data-action="continue"/);
+    assert.match(entry, /data-action="new_game"/);
+    assert.doesNotMatch(entry, /index\.(pck|wasm)/);
     const title = await call('/game/v0.1.0-title-login/index.html');
     assert.equal(title.status, 200);
     assert.match(await title.text(), /window.aiproPlayer=""/);
@@ -57,6 +62,9 @@ test('login binds the redirect to the originating browser, and two players excha
     assert.equal((await call('/api/room', 'POST', {pin:'1234'})).status, 401);
     const host = await login('1', 'new_game');
     const guest = await login('2', 'continue');
+    const existing = await call('/auth/start', 'POST', {action:'continue'}, env.GAME_ORIGIN, host);
+    assert.deepEqual(await existing.json(), {authenticated:true});
+    assert.equal(existing.headers.has('Set-Cookie'), false);
     const {player} = await (await call('/api/session','GET',null,null,host)).json();
     assert.match(player, /^[0-9a-f]{64}$/);
     const html = await (await call('/game/v0.1.0-title-login/index.html','GET',null,null,host)).text();

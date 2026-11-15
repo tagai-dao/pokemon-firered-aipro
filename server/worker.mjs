@@ -1,5 +1,5 @@
 import { GameState, roomRoute } from './rooms.mjs';
-import { home, script, gameLogin } from './site.mjs';
+import { home, script, gameLogin, titleCss } from './site.mjs';
 import { builds } from './build-manifest.mjs';
 export { GameState };
 
@@ -60,8 +60,8 @@ async function gameAsset(req, env, pathname, player) {
     if (!fileInfo) return json({error: 'build_unavailable'}, 503);
     const {size, parts} = fileInfo;
     const headers = {'Content-Type': assets[name], 'Content-Length': String(size),
-        'Cache-Control': 'private, max-age=86400', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff'};
-    const getPart = part => env.GAME_ASSETS.fetch(new Request(new URL('/' + part, req.url)));
+        'Cache-Control': 'public, max-age=86400, no-transform', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff'};
+    const getPart = part => env.GAME_ASSETS.fetch(new Request(new URL('/' + part, req.url), {headers: {'Accept-Encoding': 'identity'}}));
     if (name === 'index.html') {
         headers['Content-Security-Policy'] = "frame-ancestors 'none'; base-uri 'none'";
         headers['Cache-Control'] = 'no-store';
@@ -73,26 +73,22 @@ async function gameAsset(req, env, pathname, player) {
         return new Response(html.replace('</head>', '<script>window.aiproPlayer=' + JSON.stringify(player ?? '') + ';</script><script src="/game-login.js"></script></head>'), {headers});
     }
     if (req.method === 'HEAD') return new Response(null, {headers});
-    let index = 0;
-    let reader;
-    const stream = new ReadableStream({
-        async pull(controller) {
-            while (true) {
-                if (!reader) {
-                    if (index === parts.length) { controller.close(); return; }
-                    const part = await getPart(parts[index++]);
-                    if (!part.ok || !part.body) throw Error('Missing build part');
-                    reader = part.body.getReader();
-                }
-                const next = await reader.read();
-                if (!next.done) { controller.enqueue(next.value); return; }
-                reader.releaseLock();
-                reader = null;
+    // Keep the declared length on the wire and let a failed part abort the download.
+    const {readable, writable} = typeof FixedLengthStream === 'function'
+        ? new FixedLengthStream(size) : new TransformStream();
+    void (async () => {
+        try {
+            for (const part of parts) {
+                const response = await getPart(part);
+                if (!response.ok || !response.body) throw Error('Missing build part');
+                await response.body.pipeTo(writable, {preventClose: true, preventAbort: true});
             }
-        },
-        cancel(reason) { return reader?.cancel(reason); },
-    });
-    return new Response(stream, {headers});
+            await writable.close();
+        } catch (error) {
+            await writable.abort(error).catch(() => {});
+        }
+    })();
+    return new Response(readable, {headers});
 }
 
 export default {
@@ -108,6 +104,9 @@ export default {
             ...confidential, 'Content-Type': 'text/html; charset=utf-8',
             'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
         }});
+        if (path === '/title.css') return new Response(titleCss, {
+            headers: {'Content-Type': 'text/css; charset=utf-8', 'Cache-Control': 'public, max-age=300'},
+        });
         if (path === '/site.js' || path === '/game-login.js') return new Response(path === '/site.js' ? script : gameLogin, {
             headers: { ...confidential, 'Content-Type': 'text/javascript; charset=utf-8' },
         });
@@ -117,6 +116,7 @@ export default {
             if (!ready) return json({error: 'login_unavailable'}, 503);
             const {action} = await body(req, 1024).catch(() => ({}));
             if (!['new_game', 'continue'].includes(action)) return json({error: 'invalid_action'}, 400);
+            if (session) return json({authenticated: true});
             const flow = crypto.randomUUID();
             const created = await state(env, 'auth:' + flow).fetch('https://state/start', {method: 'POST', body: action});
             if (!created.ok) return json({error: 'login_unavailable'}, 503);
