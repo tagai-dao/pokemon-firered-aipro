@@ -49,7 +49,7 @@
 
 1. 发布 `tiptag-api` 的 `bsc` 分支并验证 `POST /auth/pokemonIdentity` 已由生产服务处理。无会话时应返回认证错误。
 2. 发布 `tagai-ui` 的 `main`，确认 `https://tagai.fun/pokemon-login.html` 加载登录交接页面。
-3. 使用 Godot 4.7.1 的 `Web Local` 预设导出到空目录。运行 `node server/prepare-build.mjs <导出目录> <资源版本>`，并把 `server/wrangler.toml` 的 `ASSET_PREFIX` 设为同一个版本。资源分块上传，Worker 将其还原为原始游戏响应。
+3. 使用 Godot 4.7.1 的 `Web Local` 预设导出到空目录。运行 `node server/prepare-build.mjs <导出目录> <资源版本>`，并把 `server/wrangler.toml` 的 `ASSET_PREFIX` 设为同一个版本。新版浏览器直接从 Cloudflare 并行下载可校验的资源块，失败的块单独重试，已下载的块在浏览器允许时保留。较旧的浏览器可用原来的合并下载路径。
 4. 首次部署时用 `wrangler secret put SESSION_SECRET --config server/wrangler.toml` 配置随机会话密钥，此后按需轮换。运行 `wrangler deploy --config server/wrangler.toml`。发布后验证两个真实 TagAI 账户能建房、加入、交换或对战，并测试不同网络。
 5. 生产配对由同源 Worker 的房间 API 和 Durable Objects 保存。默认 STUN 适用于能点对点直连的网络。需要跨严格 NAT 或防火墙时，在 Worker 配置 Cloudflare Realtime 的 `TURN_KEY_ID` 和 `TURN_KEY_TOKEN` 两项 Secret，游戏端会向 Worker 请求临时 TURN 凭据。
 
