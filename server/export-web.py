@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Export the web build from a temporary copy with compact trainer textures."""
+import argparse
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+
+def configure_web_copy(project):
+    presets = project / "export_presets.cfg"
+    first, separator, rest = presets.read_text().partition("[preset.1]")
+    first = first.replace(
+        'exclude_filter="addons/webrtc_native/*"',
+        'exclude_filter="addons/webrtc_native/*,marketing/*"',
+    )
+    presets.write_text(first + separator + rest)
+
+    for sidecar in (project / "assets/aipro_3d").glob("lets_go_*.png.import"):
+        if not re.search(r"_(col|albedo|diffuse)(?:[_.]|$)", sidecar.name, re.I):
+            continue
+        text = sidecar.read_text()
+        if "compress/mode=0\n" not in text:
+            continue
+        # Keep dimensions, mipmaps and alpha. Leave mask and normal maps alone.
+        text = text.replace("compress/mode=0\n", "compress/mode=1\n")
+        text = re.sub(r"(?m)^compress/lossy_quality=.*$", "compress/lossy_quality=0.86", text)
+        text = re.sub(r"(?m)^detect_3d/compress_to=.*$", "detect_3d/compress_to=0", text)
+        sidecar.write_text(text)
+        for relative in re.findall(r'path="res://(\.godot/imported/[^"]+\.ctex)"', text):
+            texture = project / relative
+            texture.unlink(missing_ok=True)
+            texture.with_suffix(".md5").unlink(missing_ok=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, help="directory that will receive index.html et al.")
+    parser.add_argument("--godot", default="godot", help="Godot 4.7.1 executable")
+    args = parser.parse_args()
+    source = Path(__file__).resolve().parents[1] / "project"
+    output = args.output.resolve()
+    if output.is_relative_to(source):
+        parser.error("Keep the output directory outside the project.")
+    with tempfile.TemporaryDirectory(prefix="aipro-web-export-") as folder:
+        copy = Path(folder) / "project"
+        shutil.copytree(source, copy)
+        configure_web_copy(copy)
+        output.mkdir(parents=True, exist_ok=True)
+        cmd = [args.godot, "--headless", "--path", str(copy)]
+        subprocess.run(cmd + ["--import"], check=True)
+        subprocess.run(cmd + ["--export-release", "Web Local", str(output / "index.html")], check=True)
+
+
+if __name__ == "__main__":
+    main()

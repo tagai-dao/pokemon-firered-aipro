@@ -141,6 +141,12 @@ export default {
         if (path === '/site.js' || path === '/game-login.js') return new Response(path === '/site.js' ? script : gameLogin, {
             headers: { ...confidential, 'Content-Type': 'text/javascript; charset=utf-8' },
         });
+        if (['GET', 'HEAD'].includes(req.method) &&
+            /^\/game\/v0\.1\.0-title-login(?:\/index\.html|\/)?$/.test(path) &&
+            env.ASSET_PREFIX !== 'v0.1.0-title-login') {
+            const target = '/game/' + env.ASSET_PREFIX + '/index.html' + url.search;
+            return new Response(null, {status: 302, headers: {...confidential, Location: target}});
+        }
         if (path.startsWith('/game/')) return gameAsset(req, env, path, session?.player);
         if (path === '/api/session' && req.method === 'GET') return session ? json({player: session.player}) : json({}, 401);
         if (path === '/auth/start' && req.method === 'POST' && origin === env.GAME_ORIGIN) {

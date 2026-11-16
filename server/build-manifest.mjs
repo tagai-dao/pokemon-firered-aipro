@@ -1,26 +1,26 @@
 export const builds = {
-  "v0.1.0-title-login": {
+  "v0.1.0-web-compact": {
     "index.html": {
       "size": 5456,
       "parts": [
-        "v0.1.0-title-login/index.html"
+        "v0.1.0-web-compact/index.html"
       ]
     },
     "index.js": {
       "size": 279903,
       "parts": [
-        "v0.1.0-title-login/index.js"
+        "v0.1.0-web-compact/index.js"
       ]
     },
     "index.wasm": {
       "size": 39513091,
       "parts": [
-        "v0.1.0-title-login/index.wasm.00",
-        "v0.1.0-title-login/index.wasm.01"
+        "v0.1.0-web-compact/index.wasm.00",
+        "v0.1.0-web-compact/index.wasm.01"
       ],
       "payload": [
         {
-          "url": "/payload/v0.1.0-title-login/index.wasm.7a2980252aa8593b283f99ca4c288a1874032c6216955634736e4a94b0c7956b.bin",
+          "url": "/payload/v0.1.0-web-compact/index.wasm.7a2980252aa8593b283f99ca4c288a1874032c6216955634736e4a94b0c7956b.bin",
           "offset": 0,
           "length": 4194304,
           "bytes": 1388350,
@@ -28,7 +28,7 @@ export const builds = {
           "sha256": "7a2980252aa8593b283f99ca4c288a1874032c6216955634736e4a94b0c7956b"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.wasm.af3509b195ea777235095e645fdddc1d9bc7e18f46d0e340899286614909d151.bin",
+          "url": "/payload/v0.1.0-web-compact/index.wasm.af3509b195ea777235095e645fdddc1d9bc7e18f46d0e340899286614909d151.bin",
           "offset": 4194304,
           "length": 4194304,
           "bytes": 1268884,
@@ -36,7 +36,7 @@ export const builds = {
           "sha256": "af3509b195ea777235095e645fdddc1d9bc7e18f46d0e340899286614909d151"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.wasm.2914b499f81578d2e64400962458e5ffbd03f6808c0f169629f161ae1271fc05.bin",
+          "url": "/payload/v0.1.0-web-compact/index.wasm.2914b499f81578d2e64400962458e5ffbd03f6808c0f169629f161ae1271fc05.bin",
           "offset": 8388608,
           "length": 4194304,
           "bytes": 1172690,
@@ -44,7 +44,7 @@ export const builds = {
           "sha256": "2914b499f81578d2e64400962458e5ffbd03f6808c0f169629f161ae1271fc05"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.wasm.2b2836ff332f04a7229046056c34da27b8abe5e39b41ae56a5446a7c4a515d90.bin",
+          "url": "/payload/v0.1.0-web-compact/index.wasm.2b2836ff332f04a7229046056c34da27b8abe5e39b41ae56a5446a7c4a515d90.bin",
           "offset": 12582912,
           "length": 4194304,
           "bytes": 930745,
@@ -52,7 +52,7 @@ export const builds = {
           "sha256": "2b2836ff332f04a7229046056c34da27b8abe5e39b41ae56a5446a7c4a515d90"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.wasm.bd9def1e57cb25116dfc703f86c9af983d4655d49568d968a02510c7be87c525.bin",
+          "url": "/payload/v0.1.0-web-compact/index.wasm.bd9def1e57cb25116dfc703f86c9af983d4655d49568d968a02510c7be87c525.bin",
           "offset": 16777216,
           "length": 4194304,
           "bytes": 860646,
@@ -60,7 +60,7 @@ export const builds = {
           "sha256": "bd9def1e57cb25116dfc703f86c9af983d4655d49568d968a02510c7be87c525"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.wasm.c27cd283131beda7271b3c725101be22ec09868aedfac64415ef28ab45f8630c.bin",
+          "url": "/payload/v0.1.0-web-compact/index.wasm.c27cd283131beda7271b3c725101be22ec09868aedfac64415ef28ab45f8630c.bin",
           "offset": 20971520,
           "length": 4194304,
           "bytes": 1055818,
@@ -68,7 +68,7 @@ export const builds = {
           "sha256": "c27cd283131beda7271b3c725101be22ec09868aedfac64415ef28ab45f8630c"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.wasm.48f554c32d2f20948602c8da650ecc7631ca69a280e61e300ee26b87c87dba32.bin",
+          "url": "/payload/v0.1.0-web-compact/index.wasm.48f554c32d2f20948602c8da650ecc7631ca69a280e61e300ee26b87c87dba32.bin",
           "offset": 25165824,
           "length": 4194304,
           "bytes": 875822,
@@ -76,7 +76,7 @@ export const builds = {
           "sha256": "48f554c32d2f20948602c8da650ecc7631ca69a280e61e300ee26b87c87dba32"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.wasm.bce372349e46ede044a5bb5729e7d40d7796f7d8f293a93057f576ae54119c61.bin",
+          "url": "/payload/v0.1.0-web-compact/index.wasm.bce372349e46ede044a5bb5729e7d40d7796f7d8f293a93057f576ae54119c61.bin",
           "offset": 29360128,
           "length": 4194304,
           "bytes": 1155059,
@@ -84,7 +84,7 @@ export const builds = {
           "sha256": "bce372349e46ede044a5bb5729e7d40d7796f7d8f293a93057f576ae54119c61"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.wasm.aaed4797fd7ab7c259fed98c52331de8b1a5465b2981bf7a67db49d95ee45cab.bin",
+          "url": "/payload/v0.1.0-web-compact/index.wasm.aaed4797fd7ab7c259fed98c52331de8b1a5465b2981bf7a67db49d95ee45cab.bin",
           "offset": 33554432,
           "length": 4194304,
           "bytes": 1484569,
@@ -92,7 +92,7 @@ export const builds = {
           "sha256": "aaed4797fd7ab7c259fed98c52331de8b1a5465b2981bf7a67db49d95ee45cab"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.wasm.e45e358d15b4dd3ea84a3d359931d313b775c057b1a4d658bdbcad320a68bd94.bin",
+          "url": "/payload/v0.1.0-web-compact/index.wasm.e45e358d15b4dd3ea84a3d359931d313b775c057b1a4d658bdbcad320a68bd94.bin",
           "offset": 37748736,
           "length": 1764355,
           "bytes": 799741,
@@ -102,34 +102,31 @@ export const builds = {
       ]
     },
     "index.pck": {
-      "size": 345966756,
+      "size": 252891916,
       "parts": [
-        "v0.1.0-title-login/index.pck.00",
-        "v0.1.0-title-login/index.pck.01",
-        "v0.1.0-title-login/index.pck.02",
-        "v0.1.0-title-login/index.pck.03",
-        "v0.1.0-title-login/index.pck.04",
-        "v0.1.0-title-login/index.pck.05",
-        "v0.1.0-title-login/index.pck.06",
-        "v0.1.0-title-login/index.pck.07",
-        "v0.1.0-title-login/index.pck.08",
-        "v0.1.0-title-login/index.pck.09",
-        "v0.1.0-title-login/index.pck.10",
-        "v0.1.0-title-login/index.pck.11",
-        "v0.1.0-title-login/index.pck.12",
-        "v0.1.0-title-login/index.pck.13"
+        "v0.1.0-web-compact/index.pck.00",
+        "v0.1.0-web-compact/index.pck.01",
+        "v0.1.0-web-compact/index.pck.02",
+        "v0.1.0-web-compact/index.pck.03",
+        "v0.1.0-web-compact/index.pck.04",
+        "v0.1.0-web-compact/index.pck.05",
+        "v0.1.0-web-compact/index.pck.06",
+        "v0.1.0-web-compact/index.pck.07",
+        "v0.1.0-web-compact/index.pck.08",
+        "v0.1.0-web-compact/index.pck.09",
+        "v0.1.0-web-compact/index.pck.10"
       ],
       "payload": [
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.e0b13c09562dc04387b553e3fbbc8149a06e36c9d91e40b581f6315f363c5b1b.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.7aff2cee44870dc311e1f38b3a687b10fdd5f3ced1f5aee4cb27ca0de4a87f3f.bin",
           "offset": 0,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "e0b13c09562dc04387b553e3fbbc8149a06e36c9d91e40b581f6315f363c5b1b"
+          "sha256": "7aff2cee44870dc311e1f38b3a687b10fdd5f3ced1f5aee4cb27ca0de4a87f3f"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.07172050c1bd1b9f42c01ffb1db1e59f7530487ed075e347674f03f4dc7f9973.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.07172050c1bd1b9f42c01ffb1db1e59f7530487ed075e347674f03f4dc7f9973.bin",
           "offset": 4194304,
           "length": 4194304,
           "bytes": 4194304,
@@ -137,7 +134,7 @@ export const builds = {
           "sha256": "07172050c1bd1b9f42c01ffb1db1e59f7530487ed075e347674f03f4dc7f9973"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.c686cd418d744300d1e86bf33ebfec12001f87fdf93cc731e96c09a4fa5940fc.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.c686cd418d744300d1e86bf33ebfec12001f87fdf93cc731e96c09a4fa5940fc.bin",
           "offset": 8388608,
           "length": 4194304,
           "bytes": 4194304,
@@ -145,7 +142,7 @@ export const builds = {
           "sha256": "c686cd418d744300d1e86bf33ebfec12001f87fdf93cc731e96c09a4fa5940fc"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.728841ecfbbb1958dc70d1b168dcc571056bbeadda4a62a2432953bb1e9cdc34.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.728841ecfbbb1958dc70d1b168dcc571056bbeadda4a62a2432953bb1e9cdc34.bin",
           "offset": 12582912,
           "length": 4194304,
           "bytes": 4194304,
@@ -153,7 +150,7 @@ export const builds = {
           "sha256": "728841ecfbbb1958dc70d1b168dcc571056bbeadda4a62a2432953bb1e9cdc34"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.fa42287b049c85f033d9914ccc887a5a05f1e4199ed471dd84ef00eb4aa11d6b.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.fa42287b049c85f033d9914ccc887a5a05f1e4199ed471dd84ef00eb4aa11d6b.bin",
           "offset": 16777216,
           "length": 4194304,
           "bytes": 4194304,
@@ -161,7 +158,7 @@ export const builds = {
           "sha256": "fa42287b049c85f033d9914ccc887a5a05f1e4199ed471dd84ef00eb4aa11d6b"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.38d5871c43e9038fdebfe207dfec24d13bce5e98e5d537409533e967f6d26555.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.38d5871c43e9038fdebfe207dfec24d13bce5e98e5d537409533e967f6d26555.bin",
           "offset": 20971520,
           "length": 4194304,
           "bytes": 4194304,
@@ -169,7 +166,7 @@ export const builds = {
           "sha256": "38d5871c43e9038fdebfe207dfec24d13bce5e98e5d537409533e967f6d26555"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.e8b35009e4316e4bbb3e385a779ac96131423fe70a2b48cb75795f983000b0c9.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.e8b35009e4316e4bbb3e385a779ac96131423fe70a2b48cb75795f983000b0c9.bin",
           "offset": 25165824,
           "length": 4194304,
           "bytes": 4194304,
@@ -177,7 +174,7 @@ export const builds = {
           "sha256": "e8b35009e4316e4bbb3e385a779ac96131423fe70a2b48cb75795f983000b0c9"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.4bc8779181659d3aa30469b6268fbd9aa4384a476e9f8d8205ae715630f67215.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.4bc8779181659d3aa30469b6268fbd9aa4384a476e9f8d8205ae715630f67215.bin",
           "offset": 29360128,
           "length": 4194304,
           "bytes": 4194304,
@@ -185,7 +182,7 @@ export const builds = {
           "sha256": "4bc8779181659d3aa30469b6268fbd9aa4384a476e9f8d8205ae715630f67215"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.7ef86c5bff0b97376af3a2e996dd8d8e6ec653833a086d11a75281b6c1b817a4.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.7ef86c5bff0b97376af3a2e996dd8d8e6ec653833a086d11a75281b6c1b817a4.bin",
           "offset": 33554432,
           "length": 4194304,
           "bytes": 4194304,
@@ -193,7 +190,7 @@ export const builds = {
           "sha256": "7ef86c5bff0b97376af3a2e996dd8d8e6ec653833a086d11a75281b6c1b817a4"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.e2edda01c0690b799ee602a363591a0a69ae26ccaec580c74c519aed093b75e1.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.e2edda01c0690b799ee602a363591a0a69ae26ccaec580c74c519aed093b75e1.bin",
           "offset": 37748736,
           "length": 4194304,
           "bytes": 4194304,
@@ -201,7 +198,7 @@ export const builds = {
           "sha256": "e2edda01c0690b799ee602a363591a0a69ae26ccaec580c74c519aed093b75e1"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.9f9e18a3a0bd8c550c94d9b6fde784aca07dcb678545165dddb9c43bb5a431cb.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.9f9e18a3a0bd8c550c94d9b6fde784aca07dcb678545165dddb9c43bb5a431cb.bin",
           "offset": 41943040,
           "length": 4194304,
           "bytes": 4194304,
@@ -209,7 +206,7 @@ export const builds = {
           "sha256": "9f9e18a3a0bd8c550c94d9b6fde784aca07dcb678545165dddb9c43bb5a431cb"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.530653689d5435c899e9daab6614da172e62a5a0f239e323e71224708b29584b.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.530653689d5435c899e9daab6614da172e62a5a0f239e323e71224708b29584b.bin",
           "offset": 46137344,
           "length": 4194304,
           "bytes": 4194304,
@@ -217,7 +214,7 @@ export const builds = {
           "sha256": "530653689d5435c899e9daab6614da172e62a5a0f239e323e71224708b29584b"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.e16d3c161dd598f82adab62c9b156054a517cbb5f7706ed7f46d33a105c99c0c.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.e16d3c161dd598f82adab62c9b156054a517cbb5f7706ed7f46d33a105c99c0c.bin",
           "offset": 50331648,
           "length": 4194304,
           "bytes": 4194304,
@@ -225,7 +222,7 @@ export const builds = {
           "sha256": "e16d3c161dd598f82adab62c9b156054a517cbb5f7706ed7f46d33a105c99c0c"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.5d95321e59411593482e599ca9998bc2a07aa8b559b094622aead288976b23f2.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.5d95321e59411593482e599ca9998bc2a07aa8b559b094622aead288976b23f2.bin",
           "offset": 54525952,
           "length": 4194304,
           "bytes": 4194304,
@@ -233,7 +230,7 @@ export const builds = {
           "sha256": "5d95321e59411593482e599ca9998bc2a07aa8b559b094622aead288976b23f2"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.f661d04e3eea63a539b34d7587cf8f75af0c83e1b8a850cc172af3eecfa3921f.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.f661d04e3eea63a539b34d7587cf8f75af0c83e1b8a850cc172af3eecfa3921f.bin",
           "offset": 58720256,
           "length": 4194304,
           "bytes": 4194304,
@@ -241,7 +238,7 @@ export const builds = {
           "sha256": "f661d04e3eea63a539b34d7587cf8f75af0c83e1b8a850cc172af3eecfa3921f"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.24975a67c4cbadd24a6784e7e9b80dc318a3e7f6349042634d5a3afcc99fd430.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.24975a67c4cbadd24a6784e7e9b80dc318a3e7f6349042634d5a3afcc99fd430.bin",
           "offset": 62914560,
           "length": 4194304,
           "bytes": 4194304,
@@ -249,7 +246,7 @@ export const builds = {
           "sha256": "24975a67c4cbadd24a6784e7e9b80dc318a3e7f6349042634d5a3afcc99fd430"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.b034cba9e962d92cc95f56a0907c833b124c2a52841723b5be8dddcdd1cf445a.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.b034cba9e962d92cc95f56a0907c833b124c2a52841723b5be8dddcdd1cf445a.bin",
           "offset": 67108864,
           "length": 4194304,
           "bytes": 4194304,
@@ -257,7 +254,7 @@ export const builds = {
           "sha256": "b034cba9e962d92cc95f56a0907c833b124c2a52841723b5be8dddcdd1cf445a"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.e29b5881e4ee784d21284d46da14089855b628ae7e50f65d014b2aefa5f5a66e.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.e29b5881e4ee784d21284d46da14089855b628ae7e50f65d014b2aefa5f5a66e.bin",
           "offset": 71303168,
           "length": 4194304,
           "bytes": 4194304,
@@ -265,555 +262,379 @@ export const builds = {
           "sha256": "e29b5881e4ee784d21284d46da14089855b628ae7e50f65d014b2aefa5f5a66e"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.f8f63f7001f4444b1eb0670c74912bd8eaa356edbd03ce8add975b01fa74677b.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.f7ecbd26e38cbd65bb2b1adafbadc9b1a7c8f6cc7115f3edfc0187bdd8571df0.bin",
           "offset": 75497472,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "f8f63f7001f4444b1eb0670c74912bd8eaa356edbd03ce8add975b01fa74677b"
+          "sha256": "f7ecbd26e38cbd65bb2b1adafbadc9b1a7c8f6cc7115f3edfc0187bdd8571df0"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.748fe18fc086647f73469f4f3ed22eb275f13cf04c83fd695ec08771cbaf2f9d.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.efe6569e1b57133bb50e3231faaefbbce0cdfeceb56dec0e158d08c2203ba663.bin",
           "offset": 79691776,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "748fe18fc086647f73469f4f3ed22eb275f13cf04c83fd695ec08771cbaf2f9d"
+          "sha256": "efe6569e1b57133bb50e3231faaefbbce0cdfeceb56dec0e158d08c2203ba663"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.691babf7b0755beb322502457d704faeed09d130efc633d5615c44159127b12b.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.9358bf4881abf7ea777b3baa0d632c2fd6926398eae7fe1ec78423924fc45f32.bin",
           "offset": 83886080,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "691babf7b0755beb322502457d704faeed09d130efc633d5615c44159127b12b"
+          "sha256": "9358bf4881abf7ea777b3baa0d632c2fd6926398eae7fe1ec78423924fc45f32"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.cd79c82deeac98573772804504cebcb39d8154460eed0e797d3b6186b04bc292.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.2a4e963f56a86202898db9584a6dba4483fab03d469026e5ab8b4baa35f9f98a.bin",
           "offset": 88080384,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "cd79c82deeac98573772804504cebcb39d8154460eed0e797d3b6186b04bc292"
+          "sha256": "2a4e963f56a86202898db9584a6dba4483fab03d469026e5ab8b4baa35f9f98a"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.8cac8103aa2330815e1e9f5c00dd97548fbabd57eac180945809c04fb7511f9d.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.f62e3417387d3806ea2b49631085297ebb17340bba45ad908ce8193331109661.bin",
           "offset": 92274688,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "8cac8103aa2330815e1e9f5c00dd97548fbabd57eac180945809c04fb7511f9d"
+          "sha256": "f62e3417387d3806ea2b49631085297ebb17340bba45ad908ce8193331109661"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.622ba1899628e52b6a8684f994bcde999525123af5af5556753df9d9471dca6d.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.7568614d73d6a18516fc82929aba566b022fe4de7522f1ba254ef2824d409f88.bin",
           "offset": 96468992,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "622ba1899628e52b6a8684f994bcde999525123af5af5556753df9d9471dca6d"
+          "sha256": "7568614d73d6a18516fc82929aba566b022fe4de7522f1ba254ef2824d409f88"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.c030a4ed9d772d9b0d0c565e1002c93f8927bb7e1bcc1f8e9854172273c70523.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.64b05b74d4a96ffbb65854941d41cf33ed0fa6e36a24e57ea09821c1384a7d46.bin",
           "offset": 100663296,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "c030a4ed9d772d9b0d0c565e1002c93f8927bb7e1bcc1f8e9854172273c70523"
+          "sha256": "64b05b74d4a96ffbb65854941d41cf33ed0fa6e36a24e57ea09821c1384a7d46"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.5ab510278768a3a757325e8f025df94b5d25614726051b86cb96bb768e38fc20.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.d507ca1b9f3c439bd0fe66002ce04cd3daa7e703adbaff74aca36153def4f599.bin",
           "offset": 104857600,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "5ab510278768a3a757325e8f025df94b5d25614726051b86cb96bb768e38fc20"
+          "sha256": "d507ca1b9f3c439bd0fe66002ce04cd3daa7e703adbaff74aca36153def4f599"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.2a8629e7c293f3cfab3fbc9abaf12b5b613297c8ae7c34b1e389042e05feeeab.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.be2f5a5f2414096b27ea5f7584b5b051bc546860cee674957d8b3759fa7a1436.bin",
           "offset": 109051904,
           "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "2a8629e7c293f3cfab3fbc9abaf12b5b613297c8ae7c34b1e389042e05feeeab"
+          "bytes": 3576505,
+          "gzip": true,
+          "sha256": "be2f5a5f2414096b27ea5f7584b5b051bc546860cee674957d8b3759fa7a1436"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.c4ee1885b516bdc6abe9e9ff7bd0a4475a741ccd88e4fc115cc121c1445ed9f3.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.ba0f3ac70bc978513e729dacfcd582a07a980f41dbcb41021f8ed66e0754df48.bin",
           "offset": 113246208,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "c4ee1885b516bdc6abe9e9ff7bd0a4475a741ccd88e4fc115cc121c1445ed9f3"
+          "sha256": "ba0f3ac70bc978513e729dacfcd582a07a980f41dbcb41021f8ed66e0754df48"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.86a7f7ed05104ada4849a2771cebc93f37faa433edca216cf1de50bea6105d4a.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.279744f4827718ff137f9ff1ffc1c0ce6424de49ad42c6df527023db91b85227.bin",
           "offset": 117440512,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "86a7f7ed05104ada4849a2771cebc93f37faa433edca216cf1de50bea6105d4a"
+          "sha256": "279744f4827718ff137f9ff1ffc1c0ce6424de49ad42c6df527023db91b85227"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.bfcd841d4c99e5323038844d75e1c0474afe4b19f30ab466cd37ae5d6080b4de.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.ad880fd8a46d8f2970446e3790af1f12ef9289ebac6ae19fd6fa1da6c0a3b9e0.bin",
           "offset": 121634816,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "bfcd841d4c99e5323038844d75e1c0474afe4b19f30ab466cd37ae5d6080b4de"
+          "sha256": "ad880fd8a46d8f2970446e3790af1f12ef9289ebac6ae19fd6fa1da6c0a3b9e0"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.41b3e1044af4c2b2b0486b7bd8cb004b3d217f5d2620d255354258b3d53f2020.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.6b16d11f3e400d1998fa913dd3dc35f08770d8c16d705308e8c01c6b568149c0.bin",
           "offset": 125829120,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "41b3e1044af4c2b2b0486b7bd8cb004b3d217f5d2620d255354258b3d53f2020"
+          "sha256": "6b16d11f3e400d1998fa913dd3dc35f08770d8c16d705308e8c01c6b568149c0"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.6861e012eb1bf46ee7cf89f2b59f090cc61d7b38665ea96f673a30690c2d0cd9.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.b7095d50a7712da3e52afce48bcf627ed676c3ce1ba2b81fa00ac3ac07aa8e00.bin",
           "offset": 130023424,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "6861e012eb1bf46ee7cf89f2b59f090cc61d7b38665ea96f673a30690c2d0cd9"
+          "sha256": "b7095d50a7712da3e52afce48bcf627ed676c3ce1ba2b81fa00ac3ac07aa8e00"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.0d0e0996285d85ac0851b449aeef53ebdfe92c988008bf016f190b11da6fd371.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.aa5af7b87d39af48ee6f33d085c75a78c2b401a435617e7094d4381aa7e97dfe.bin",
           "offset": 134217728,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "0d0e0996285d85ac0851b449aeef53ebdfe92c988008bf016f190b11da6fd371"
+          "sha256": "aa5af7b87d39af48ee6f33d085c75a78c2b401a435617e7094d4381aa7e97dfe"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.d0b61e99e310de71443406efdcd5ec8522e84f59dbdb84ce07b26d13e5e7e382.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.f50c93ffa48841d86c39899b4f1f2c062797d90626e9676eee203319cf495270.bin",
           "offset": 138412032,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "d0b61e99e310de71443406efdcd5ec8522e84f59dbdb84ce07b26d13e5e7e382"
+          "sha256": "f50c93ffa48841d86c39899b4f1f2c062797d90626e9676eee203319cf495270"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.37e21d548496890bd37a9c4372add557edebe51c0fd391320b2fba034ad9dbc3.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.0a3cd88e4425e44d44eef628377c15cb189a2850b25d453fce9be6da6c056c7a.bin",
           "offset": 142606336,
           "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "37e21d548496890bd37a9c4372add557edebe51c0fd391320b2fba034ad9dbc3"
+          "bytes": 3619777,
+          "gzip": true,
+          "sha256": "0a3cd88e4425e44d44eef628377c15cb189a2850b25d453fce9be6da6c056c7a"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.9fda5c02c59050b9cfc2d5815ca4a02221664b5b6ab16e701c8d20dd1b4524c1.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.01241fdab5c007d250cc4e61bdb59802923f338bf39ffd008d24ccbe5917ff1e.bin",
           "offset": 146800640,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "9fda5c02c59050b9cfc2d5815ca4a02221664b5b6ab16e701c8d20dd1b4524c1"
+          "sha256": "01241fdab5c007d250cc4e61bdb59802923f338bf39ffd008d24ccbe5917ff1e"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.e53090fb37d48f8a17d8ed884f3dcc4f04be1587ac67f9eb9e2b870b8197b129.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.2723f6886b23084ee8e1c6d0cfb7527b970b319a0843ada9828915163b44d41b.bin",
           "offset": 150994944,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "e53090fb37d48f8a17d8ed884f3dcc4f04be1587ac67f9eb9e2b870b8197b129"
+          "sha256": "2723f6886b23084ee8e1c6d0cfb7527b970b319a0843ada9828915163b44d41b"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.9419a64d859395c2b72e9911d2279ee5e2355f894d664b7aba9121715713e26a.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.99606c72608733694479af1808f44ea0a91e822ec90c5af9e11b29321ea7dd8a.bin",
           "offset": 155189248,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "9419a64d859395c2b72e9911d2279ee5e2355f894d664b7aba9121715713e26a"
+          "sha256": "99606c72608733694479af1808f44ea0a91e822ec90c5af9e11b29321ea7dd8a"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.6f52a3e0f51e2732f1b221c57ecc7f9d38c3546632d1aad2e0bd9f0ecef067aa.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.b9d33fddab94e1b84a9381e55ca4b7a93fe282eac95a0fa8b9f7fd64c828a3a3.bin",
           "offset": 159383552,
           "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "6f52a3e0f51e2732f1b221c57ecc7f9d38c3546632d1aad2e0bd9f0ecef067aa"
+          "bytes": 2634059,
+          "gzip": true,
+          "sha256": "b9d33fddab94e1b84a9381e55ca4b7a93fe282eac95a0fa8b9f7fd64c828a3a3"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.8b22a636046335fa1c26d8cac9ad27182b85e22630c2975752ab2dc99a09a296.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.ac836bf06f175d43e19e705976d5d2ad733f8bb38d0e03a0e5d3d2b5ab16058e.bin",
           "offset": 163577856,
           "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "8b22a636046335fa1c26d8cac9ad27182b85e22630c2975752ab2dc99a09a296"
+          "bytes": 2120111,
+          "gzip": true,
+          "sha256": "ac836bf06f175d43e19e705976d5d2ad733f8bb38d0e03a0e5d3d2b5ab16058e"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.4b203e938c31b1582c50ccd9eea16a4eb57eb0803a9ebddac1b841889eb6cbe2.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.39c45ee90b2310008dd9a672166d434dd14c2561f49a7d6e0e5cd91ae7e0c5e8.bin",
           "offset": 167772160,
           "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "4b203e938c31b1582c50ccd9eea16a4eb57eb0803a9ebddac1b841889eb6cbe2"
+          "bytes": 3300658,
+          "gzip": true,
+          "sha256": "39c45ee90b2310008dd9a672166d434dd14c2561f49a7d6e0e5cd91ae7e0c5e8"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.61fedeccd3ce6b28259de2a652d5e6107fe31eb6ebebc76a7b47045f9c310784.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.bc4dc8a4633598835fa2d7c7bdb8b8ea4b2fb0ddd7506ec8e00f5481448611e3.bin",
           "offset": 171966464,
           "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "61fedeccd3ce6b28259de2a652d5e6107fe31eb6ebebc76a7b47045f9c310784"
+          "bytes": 3617008,
+          "gzip": true,
+          "sha256": "bc4dc8a4633598835fa2d7c7bdb8b8ea4b2fb0ddd7506ec8e00f5481448611e3"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.001e4ff853196bdd83d3d2dfd7748a81b3d1108a55bf5b0b57ea4e6b537efb9b.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.72e12a0f2b4ac09ca2f0c3cb3585fc50e4495a0f9b5f776f42f5c1bcb681c5ec.bin",
           "offset": 176160768,
           "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "001e4ff853196bdd83d3d2dfd7748a81b3d1108a55bf5b0b57ea4e6b537efb9b"
+          "bytes": 3563748,
+          "gzip": true,
+          "sha256": "72e12a0f2b4ac09ca2f0c3cb3585fc50e4495a0f9b5f776f42f5c1bcb681c5ec"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.629ab87aac53af470671767a41ab2068ae2cdd410f92b9bec756286703c3906d.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.348831f1d506fda39f6f5017f24eae26acda7aa118dbe2dcb89d53556009d266.bin",
           "offset": 180355072,
           "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "629ab87aac53af470671767a41ab2068ae2cdd410f92b9bec756286703c3906d"
+          "bytes": 3614890,
+          "gzip": true,
+          "sha256": "348831f1d506fda39f6f5017f24eae26acda7aa118dbe2dcb89d53556009d266"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.5b7be03f112fbf4453d0e3adcb8ae0c30b8e8afbb99b69c11fbad7922d617f7b.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.14790f861e8a2b93bd032d2846aa8d70ed30a72dab97f3370d63abded849e0f2.bin",
           "offset": 184549376,
           "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "5b7be03f112fbf4453d0e3adcb8ae0c30b8e8afbb99b69c11fbad7922d617f7b"
+          "bytes": 3653423,
+          "gzip": true,
+          "sha256": "14790f861e8a2b93bd032d2846aa8d70ed30a72dab97f3370d63abded849e0f2"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.b645e386e2b86dfac6f35fe81f86fb1392ad8f2184570b5272f32b3712c22718.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.86ca2baf17df7c3025848dc06d1bbdc11aabb1b9105d8209c38af59785056dbd.bin",
           "offset": 188743680,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "b645e386e2b86dfac6f35fe81f86fb1392ad8f2184570b5272f32b3712c22718"
+          "sha256": "86ca2baf17df7c3025848dc06d1bbdc11aabb1b9105d8209c38af59785056dbd"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.e080c0a4be662679dd3e61956a80adcf3a61296beb628cf6bab595b71be406d0.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.1c4a03d6550bedb33ef749e3c8e9d7ff816f097f8473eb6ed1925f8be3adb7be.bin",
           "offset": 192937984,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "e080c0a4be662679dd3e61956a80adcf3a61296beb628cf6bab595b71be406d0"
+          "sha256": "1c4a03d6550bedb33ef749e3c8e9d7ff816f097f8473eb6ed1925f8be3adb7be"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.315f393700c4b1729c5fedefa2b2848e03f0c03190b6e1a984759cbbdfe210af.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.8e716b54dcf5426d2f0ce96aeb109d1837a2163381b31e626b15bb0a078fb811.bin",
           "offset": 197132288,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "315f393700c4b1729c5fedefa2b2848e03f0c03190b6e1a984759cbbdfe210af"
+          "sha256": "8e716b54dcf5426d2f0ce96aeb109d1837a2163381b31e626b15bb0a078fb811"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.285c707dda55ca6cea8d97da9cc3d2239de6cf38a1dc1118a959fbe701aae81b.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.01aafc6b12195d4225ae921e587eb9321f8ce259cdcaae5af704f6074a772470.bin",
           "offset": 201326592,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "285c707dda55ca6cea8d97da9cc3d2239de6cf38a1dc1118a959fbe701aae81b"
+          "sha256": "01aafc6b12195d4225ae921e587eb9321f8ce259cdcaae5af704f6074a772470"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.6baa0271173383268a9c5fe449fc9a7714ccaa704bc82ff02086261f77cf8c85.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.8fb00343c27aecda4e2fbb6c4961a8776853de51e038e6171bf3e0df92e06523.bin",
           "offset": 205520896,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "6baa0271173383268a9c5fe449fc9a7714ccaa704bc82ff02086261f77cf8c85"
+          "sha256": "8fb00343c27aecda4e2fbb6c4961a8776853de51e038e6171bf3e0df92e06523"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.a311822c758f20e92484b9b9d56e1daefe5fcf710a2b50ff2b3fc963f11e7b07.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.3402e52743809898e45fb8351ecc666759f6e65b9765fa0af749f3894f051285.bin",
           "offset": 209715200,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "a311822c758f20e92484b9b9d56e1daefe5fcf710a2b50ff2b3fc963f11e7b07"
+          "sha256": "3402e52743809898e45fb8351ecc666759f6e65b9765fa0af749f3894f051285"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.3b50e7cfac2560c312ec21ef503e5d513ffa150a98fc2e37741aebf261803e6e.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.a796231d01e63b3bb8a8761074c13f4e2ad0ae8c1b474c7661f63c32193a91ce.bin",
           "offset": 213909504,
           "length": 4194304,
-          "bytes": 3748543,
-          "gzip": true,
-          "sha256": "3b50e7cfac2560c312ec21ef503e5d513ffa150a98fc2e37741aebf261803e6e"
+          "bytes": 4194304,
+          "gzip": false,
+          "sha256": "a796231d01e63b3bb8a8761074c13f4e2ad0ae8c1b474c7661f63c32193a91ce"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.a0489fdd9d1dd081c18255c677892ac41a9465749195498bd37b7e73ac2ede54.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.c4e1181529805a5f9002a8ca977ba344d0789d2686e1fb2f60533e62bd4ff36d.bin",
           "offset": 218103808,
           "length": 4194304,
-          "bytes": 3707077,
-          "gzip": true,
-          "sha256": "a0489fdd9d1dd081c18255c677892ac41a9465749195498bd37b7e73ac2ede54"
+          "bytes": 4194304,
+          "gzip": false,
+          "sha256": "c4e1181529805a5f9002a8ca977ba344d0789d2686e1fb2f60533e62bd4ff36d"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.a546e6cdc856c135092217ad5f0fba4ea9ceec79b9588f1d831da311dd07e5e1.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.85e34453d9db25e3e4fd2dd7706dc1fd4e7693d0577ad97eaf3ebc6f17a927a7.bin",
           "offset": 222298112,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "a546e6cdc856c135092217ad5f0fba4ea9ceec79b9588f1d831da311dd07e5e1"
+          "sha256": "85e34453d9db25e3e4fd2dd7706dc1fd4e7693d0577ad97eaf3ebc6f17a927a7"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.670d75cc1cbed769669c02268886750c5c9844d8a741c58d7a2a293d7da383ad.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.1225b39ca3894e64d9f76ff01f24883bd3da84de5f753c69001a8dd65b848872.bin",
           "offset": 226492416,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "670d75cc1cbed769669c02268886750c5c9844d8a741c58d7a2a293d7da383ad"
+          "sha256": "1225b39ca3894e64d9f76ff01f24883bd3da84de5f753c69001a8dd65b848872"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.3a4ade5e07b4eb8096e91a36bf7502ba20eb800c075d0a925243148d50b9217f.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.748e00a98fa86e6c8e8fa503bf8790dbb65e43315dc9af5951e463f82e6d8cd0.bin",
           "offset": 230686720,
           "length": 4194304,
-          "bytes": 3601646,
-          "gzip": true,
-          "sha256": "3a4ade5e07b4eb8096e91a36bf7502ba20eb800c075d0a925243148d50b9217f"
+          "bytes": 4194304,
+          "gzip": false,
+          "sha256": "748e00a98fa86e6c8e8fa503bf8790dbb65e43315dc9af5951e463f82e6d8cd0"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.94c889a559d106004945c34f4fe543ff295ec62f1eeea5a4200475c1e3d48157.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.e3637a72fbbb655e8e032fcbe2e679ad39ffe81fff872e408aa04a40ca6a8ada.bin",
           "offset": 234881024,
           "length": 4194304,
-          "bytes": 2243124,
+          "bytes": 1305479,
           "gzip": true,
-          "sha256": "94c889a559d106004945c34f4fe543ff295ec62f1eeea5a4200475c1e3d48157"
+          "sha256": "e3637a72fbbb655e8e032fcbe2e679ad39ffe81fff872e408aa04a40ca6a8ada"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.ae03ba01e012014dc3959f9904f6dd20b4f8caf56491273f9d1ac628c92e1a06.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.7b06ebddd069d909b5354fcd0e605376119da9b3a685f2d96d549519ff34e87e.bin",
           "offset": 239075328,
           "length": 4194304,
-          "bytes": 2398424,
+          "bytes": 887268,
           "gzip": true,
-          "sha256": "ae03ba01e012014dc3959f9904f6dd20b4f8caf56491273f9d1ac628c92e1a06"
+          "sha256": "7b06ebddd069d909b5354fcd0e605376119da9b3a685f2d96d549519ff34e87e"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.4f83bba7858cff52aa666ecb90a432dee8e99bdb40ed836e4cc94d1bc87e1891.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.1bb59023802cccb6bef606ec347df6f56f55cb155ab74f4dbdaba54451d0d275.bin",
           "offset": 243269632,
           "length": 4194304,
-          "bytes": 3587575,
+          "bytes": 1081790,
           "gzip": true,
-          "sha256": "4f83bba7858cff52aa666ecb90a432dee8e99bdb40ed836e4cc94d1bc87e1891"
+          "sha256": "1bb59023802cccb6bef606ec347df6f56f55cb155ab74f4dbdaba54451d0d275"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.bc266c95639d538ebaf10b025daef74c198406e4918f2ddc79fed2bbcd2fdd83.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.214b7d82a8919db5b7de061b366e6c5869bab17f614b78ac88ee0fdf8efa8f03.bin",
           "offset": 247463936,
           "length": 4194304,
-          "bytes": 3609397,
+          "bytes": 3557279,
           "gzip": true,
-          "sha256": "bc266c95639d538ebaf10b025daef74c198406e4918f2ddc79fed2bbcd2fdd83"
+          "sha256": "214b7d82a8919db5b7de061b366e6c5869bab17f614b78ac88ee0fdf8efa8f03"
         },
         {
-          "url": "/payload/v0.1.0-title-login/index.pck.80c5a5cf7b89252a00dca5fe02bfab2bd728061bacf6f880138d2d357eaa6b13.bin",
+          "url": "/payload/v0.1.0-web-compact/index.pck.30b2c1bbef0912abecbe9fb21bb70642557cdf95053be23a4bdbe26fc0e35c99.bin",
           "offset": 251658240,
-          "length": 4194304,
-          "bytes": 3585604,
+          "length": 1233676,
+          "bytes": 488917,
           "gzip": true,
-          "sha256": "80c5a5cf7b89252a00dca5fe02bfab2bd728061bacf6f880138d2d357eaa6b13"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.ce23c4a89af89743a668b6293f2f01713937c0f833a8386c2933db61cde2b444.bin",
-          "offset": 255852544,
-          "length": 4194304,
-          "bytes": 3764090,
-          "gzip": true,
-          "sha256": "ce23c4a89af89743a668b6293f2f01713937c0f833a8386c2933db61cde2b444"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.ddc8fdf99e34c0a242c0592676aa86eb890ae7e1e1213d8af2c7bf419bf741a9.bin",
-          "offset": 260046848,
-          "length": 4194304,
-          "bytes": 3607338,
-          "gzip": true,
-          "sha256": "ddc8fdf99e34c0a242c0592676aa86eb890ae7e1e1213d8af2c7bf419bf741a9"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.d44e07ae0208ade1577e05952d60955dc86ab838a232e0d0bb8e524d003ff954.bin",
-          "offset": 264241152,
-          "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "d44e07ae0208ade1577e05952d60955dc86ab838a232e0d0bb8e524d003ff954"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.6e788d71ce01c18e2b462ee92098a294ec051fe30980baebe200b2938857fb34.bin",
-          "offset": 268435456,
-          "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "6e788d71ce01c18e2b462ee92098a294ec051fe30980baebe200b2938857fb34"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.c70f6b31dd2d2fc3098c0415d1a94693b04d902e21b4772d61321da6a47af0eb.bin",
-          "offset": 272629760,
-          "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "c70f6b31dd2d2fc3098c0415d1a94693b04d902e21b4772d61321da6a47af0eb"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.38ec14f1ae84d493f0cb5a8cc3fa861011cbab17297c131fa94837ce8d9ae143.bin",
-          "offset": 276824064,
-          "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "38ec14f1ae84d493f0cb5a8cc3fa861011cbab17297c131fa94837ce8d9ae143"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.e2d00da06d52e3d4ad993fe841345e36b39267b3302db1bf8bdf19cd32146425.bin",
-          "offset": 281018368,
-          "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "e2d00da06d52e3d4ad993fe841345e36b39267b3302db1bf8bdf19cd32146425"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.2b0ef9356a75018a28d2e57934b33b822a8ad467ea0579337f87041cc2a4edb1.bin",
-          "offset": 285212672,
-          "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "2b0ef9356a75018a28d2e57934b33b822a8ad467ea0579337f87041cc2a4edb1"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.f724e4a4462096539546d1b145307779a9f404afcff4ed46373a807663ab499f.bin",
-          "offset": 289406976,
-          "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "f724e4a4462096539546d1b145307779a9f404afcff4ed46373a807663ab499f"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.67fe32e68046783ff2a696338e9f9d8c7b57f1db020bded4081bdf55b7a30b80.bin",
-          "offset": 293601280,
-          "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "67fe32e68046783ff2a696338e9f9d8c7b57f1db020bded4081bdf55b7a30b80"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.b0c08461a3af48179baa038f39f589a37b6cf478153d574490d5093c72801f7f.bin",
-          "offset": 297795584,
-          "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "b0c08461a3af48179baa038f39f589a37b6cf478153d574490d5093c72801f7f"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.451f93c2d3c7ac3e71de0b542c4f4b57194369113ecd99d3429fc1bc2a03a0e4.bin",
-          "offset": 301989888,
-          "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "451f93c2d3c7ac3e71de0b542c4f4b57194369113ecd99d3429fc1bc2a03a0e4"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.4d5f71b0661a93443929d04ac91adc3b90413ddfd82c43fe8658fb09e08e5daf.bin",
-          "offset": 306184192,
-          "length": 4194304,
-          "bytes": 3749204,
-          "gzip": true,
-          "sha256": "4d5f71b0661a93443929d04ac91adc3b90413ddfd82c43fe8658fb09e08e5daf"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.e42c4e628ffd1258966163e4b740601b6f65d417167447094a838286db82b34d.bin",
-          "offset": 310378496,
-          "length": 4194304,
-          "bytes": 735567,
-          "gzip": true,
-          "sha256": "e42c4e628ffd1258966163e4b740601b6f65d417167447094a838286db82b34d"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.a09da3a386cb25774435233a9f2a218ce2c23ee71ce03cbeb7d3c0221d9b6062.bin",
-          "offset": 314572800,
-          "length": 4194304,
-          "bytes": 1969386,
-          "gzip": true,
-          "sha256": "a09da3a386cb25774435233a9f2a218ce2c23ee71ce03cbeb7d3c0221d9b6062"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.2a16763ed9431dc516ca9ebdbe29fb619631064543a9e6aeebe7eb66f744e4d1.bin",
-          "offset": 318767104,
-          "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "2a16763ed9431dc516ca9ebdbe29fb619631064543a9e6aeebe7eb66f744e4d1"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.b20d401d7549e22811239e0b4652b0acc67c5d2012e2abf97875405df0c2a72d.bin",
-          "offset": 322961408,
-          "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "b20d401d7549e22811239e0b4652b0acc67c5d2012e2abf97875405df0c2a72d"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.43ece45221106da9fe6465d3293dd422747ce66f4350bdaa2727f628a49e9440.bin",
-          "offset": 327155712,
-          "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "43ece45221106da9fe6465d3293dd422747ce66f4350bdaa2727f628a49e9440"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.f7666cc1bb41acf4592dd650678d8becc683d5dbbb96c8ffe37f3a758ee370f4.bin",
-          "offset": 331350016,
-          "length": 4194304,
-          "bytes": 4194304,
-          "gzip": false,
-          "sha256": "f7666cc1bb41acf4592dd650678d8becc683d5dbbb96c8ffe37f3a758ee370f4"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.d3832b617b9f5ec9bd036e20d8979371deec465102e220a965a856695ccfd301.bin",
-          "offset": 335544320,
-          "length": 4194304,
-          "bytes": 1193911,
-          "gzip": true,
-          "sha256": "d3832b617b9f5ec9bd036e20d8979371deec465102e220a965a856695ccfd301"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.5585caa337be5e93a7fec2f912b6df493d39b1fb5ff14fee0ee4d07157facaeb.bin",
-          "offset": 339738624,
-          "length": 4194304,
-          "bytes": 3747097,
-          "gzip": true,
-          "sha256": "5585caa337be5e93a7fec2f912b6df493d39b1fb5ff14fee0ee4d07157facaeb"
-        },
-        {
-          "url": "/payload/v0.1.0-title-login/index.pck.b567a45c1bed812f39bcd5d466fb2f6474e13fb626764657489b379e50a6c032.bin",
-          "offset": 343932928,
-          "length": 2033828,
-          "bytes": 799705,
-          "gzip": true,
-          "sha256": "b567a45c1bed812f39bcd5d466fb2f6474e13fb626764657489b379e50a6c032"
+          "sha256": "30b2c1bbef0912abecbe9fb21bb70642557cdf95053be23a4bdbe26fc0e35c99"
         }
       ]
     },
     "index.png": {
       "size": 174135,
       "parts": [
-        "v0.1.0-title-login/index.png"
+        "v0.1.0-web-compact/index.png"
       ]
     },
     "index.icon.png": {
       "size": 174135,
       "parts": [
-        "v0.1.0-title-login/index.icon.png"
+        "v0.1.0-web-compact/index.icon.png"
       ]
     },
     "index.apple-touch-icon.png": {
       "size": 25238,
       "parts": [
-        "v0.1.0-title-login/index.apple-touch-icon.png"
+        "v0.1.0-web-compact/index.apple-touch-icon.png"
       ]
     },
     "index.audio.worklet.js": {
       "size": 7298,
       "parts": [
-        "v0.1.0-title-login/index.audio.worklet.js"
+        "v0.1.0-web-compact/index.audio.worklet.js"
       ]
     },
     "index.audio.position.worklet.js": {
       "size": 2973,
       "parts": [
-        "v0.1.0-title-login/index.audio.position.worklet.js"
+        "v0.1.0-web-compact/index.audio.position.worklet.js"
       ]
     }
   }
