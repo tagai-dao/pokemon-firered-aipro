@@ -71,7 +71,16 @@ async function gameAsset(req, env, pathname, player) {
         if (req.method === 'HEAD') return new Response(null, {headers});
         const data = await getPart(parts[0]);
         if (!data.ok) return json({error:'build_unavailable'}, 503);
-        const html = await data.text();
+        let html = await data.text();
+        const payload = ['index.wasm', 'index.pck'].map(file => ({
+            size: builds[version][file].size, parts: builds[version][file].payload,
+        }));
+        if (payload.every(file => file.parts)) {
+            html = html.replace('src="index.js"', 'src="index.js?payload=1"')
+                .replace('engine.startGame({', 'window.aiproStartGame(engine, GODOT_CONFIG, {')
+                .replace("setStatusMode('notice');", "setStatusMode('notice'); window.aiproAddLoadRetry(statusNotice);")
+                .replace('</head>', '<style>.aipro-load-detail{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:white;text-shadow:0 1px 3px black;font:16px system-ui;pointer-events:none} #status-notice button{margin-top:1em;padding:0.5em 1em}</style><script>window.aiproBuildPayload=' + JSON.stringify(payload) + ';</script><script src="/public/game-loader.js?v=1"></script></head>');
+        }
         return new Response(html.replace('</head>', installHead + '<script>window.aiproPlayer=' + JSON.stringify(player ?? '') + ';</script><script src="/game-login.js"></script></head>'), {headers});
     }
     if (req.method === 'HEAD') return new Response(null, {headers});
