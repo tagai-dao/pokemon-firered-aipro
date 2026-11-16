@@ -1,4 +1,4 @@
-import { cp, mkdir, open, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, cp, mkdir, open, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
@@ -12,6 +12,10 @@ await mkdir(target, {recursive:true});
 await cp(new URL('./public/', here), new URL('./static/public/', here), {recursive:true});
 const files = ['index.html','index.js','index.wasm','index.pck','index.png','index.icon.png',
     'index.apple-touch-icon.png','index.audio.worklet.js','index.audio.position.worklet.js'];
+const stageFiles = ['index-boot.pck', 'index-world.pck'];
+const staged = await Promise.all(stageFiles.map(name => access(join(source, name)).then(() => true, () => false)));
+if (staged.some(Boolean) && !staged.every(Boolean)) throw Error('Both staged PCK files are required');
+if (staged[0]) files.push(...stageFiles);
 const chunkSize = 24 * 1024 * 1024;
 const manifest = {};
 const payloadSize = 4 * 1024 * 1024;
@@ -30,7 +34,7 @@ for (const name of files) {
         }
         const script = original
             .replace(fetchCall, 'return (window.aiproFetchEngine || fetch)(file).then(function (response)')
-            .replace(fileWrite, 'FS.writeFile(path,new Uint8Array(buffer),{canOwn:path==="index.pck"&&buffer instanceof ArrayBuffer})');
+            .replace(fileWrite, 'FS.writeFile(path,new Uint8Array(buffer),{canOwn:(path==="index.pck"||path==="index-world.pck")&&buffer instanceof ArrayBuffer})');
         await writeFile(join(target, name), script);
         manifest[name] = {size: Buffer.byteLength(script), parts: [version + '/' + name]};
         continue;
@@ -39,7 +43,7 @@ for (const name of files) {
     try {
         const {size} = await file.stat();
         const parts = [];
-        for (let offset = 0; offset < size; offset += chunkSize) {
+        for (let offset = 0; !stageFiles.includes(name) && offset < size; offset += chunkSize) {
             const length = Math.min(chunkSize,size-offset);
             const bytes = Buffer.alloc(length);
             const {bytesRead} = await file.read(bytes,0,length,offset);
@@ -49,7 +53,7 @@ for (const name of files) {
             parts.push(version+'/'+part);
         }
         manifest[name] = {size,parts};
-        if (name === 'index.wasm' || name === 'index.pck') {
+        if (name === 'index.wasm' || stageFiles.includes(name) || (!staged[0] && name === 'index.pck')) {
             const payload = [];
             for (let offset = 0; offset < size; offset += payloadSize) {
                 const length = Math.min(payloadSize, size - offset);

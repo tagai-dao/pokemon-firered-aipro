@@ -19,7 +19,7 @@ test('login binds the redirect to the originating browser, and two players excha
         },
     };
     const env = {GAME_STATE, GAME_ORIGIN:'https://pokemon.tagai.fun', TAGAI_ORIGIN:'https://tagai.fun',
-        TAGAI_API:'https://tagai-api.invalid', SESSION_SECRET:'local test secret only 123456789000', ASSET_PREFIX:'v0.1.0-web-compact',
+        TAGAI_API:'https://tagai-api.invalid', SESSION_SECRET:'local test secret only 123456789000', ASSET_PREFIX:'v0.1.0-web-staged',
         GAME_ASSETS: {fetch: async request => new URL(request.url).pathname.endsWith('.html')
             ? new Response('<html><head></head><body></body></html>') : new Response(new Uint8Array([1, 2, 3]))}};
     t.mock.method(globalThis, 'fetch', async (url, init) => {
@@ -80,8 +80,11 @@ test('login binds the redirect to the originating browser, and two players excha
 
     const bookmark = await call('/game/v0.1.0-title-login/index.html?source=bookmark');
     assert.equal(bookmark.status, 302);
-    assert.equal(bookmark.headers.get('Location'), '/game/v0.1.0-web-compact/index.html?source=bookmark');
-    const title = await call('/game/v0.1.0-web-compact/index.html');
+    assert.equal(bookmark.headers.get('Location'), '/game/v0.1.0-web-staged/index.html?source=bookmark');
+    const compactURL = await call('/game/v0.1.0-web-compact/index.html');
+    assert.equal(compactURL.status, 302);
+    assert.equal(compactURL.headers.get('Location'), '/game/v0.1.0-web-staged/index.html');
+    const title = await call('/game/v0.1.0-web-staged/index.html');
     assert.equal(title.status, 200);
     assert.match(await title.text(), /window.aiproPlayer=""/);
     assert.equal((await call('/auth/start', 'POST', {action:'invalid'}, env.GAME_ORIGIN)).status, 400);
@@ -93,9 +96,9 @@ test('login binds the redirect to the originating browser, and two players excha
     assert.equal(existing.headers.has('Set-Cookie'), false);
     const {player} = await (await call('/api/session','GET',null,null,host)).json();
     assert.match(player, /^[0-9a-f]{64}$/);
-    const html = await (await call('/game/v0.1.0-web-compact/index.html','GET',null,null,host)).text();
+    const html = await (await call('/game/v0.1.0-web-staged/index.html','GET',null,null,host)).text();
     assert.ok(html.includes(player));
-    const part = await call('/game/v0.1.0-web-compact/index.wasm','GET',null,null,host);
+    const part = await call('/game/v0.1.0-web-staged/index.wasm','GET',null,null,host);
     assert.deepEqual(new Uint8Array(await part.arrayBuffer()), new Uint8Array([1,2,3,1,2,3]));
 
     for (const [kind,v] of [['trade',1],['battle',2]]) {

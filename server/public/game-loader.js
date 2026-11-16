@@ -133,16 +133,77 @@
         }
     }
 
+    function setupWorldDownload(engine, world) {
+        const panel = document.createElement('div');
+        panel.setAttribute('role', 'status');
+        panel.style.cssText = 'position:fixed;z-index:10;inset:auto 0 9%;width:min(90%,26rem);margin:auto;text-align:center;background:#19172f;color:#fff;border:1px solid #8174aa;border-radius:12px;padding:14px;font:16px system-ui;box-sizing:border-box';
+        const text = document.createElement('div');
+        const bar = document.createElement('progress');
+        bar.style.cssText = 'width:100%;margin-top:8px';
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.hidden = true;
+        retry.textContent = message('重试', 'Retry');
+        panel.append(text, bar, retry);
+        window.aiproStagedWorld = true;
+        window.aiproWorldReady = false;
+        window.aiproRequireWorld = () => {
+            if (!window.aiproWorldReady) document.body.appendChild(panel);
+        };
+        window.aiproWorldMounted = () => panel.remove();
+        let active = false;
+        async function loadWorld() {
+            if (active || window.aiproWorldReady) return;
+            active = true;
+            retry.hidden = true;
+            try {
+                await download([world], (loaded, total, retrying) => {
+                    text.textContent = (retrying ? message('正在重试 · ', 'Retrying · ') : '') +
+                        message('正在加载冒险地图 ', 'Downloading the world ') + mib(loaded) + ' / ' + mib(total) + ' MiB';
+                    bar.max = total;
+                    bar.value = loaded;
+                });
+                text.textContent = message('正在打开地图…', 'Opening the world…');
+                engine.copyToFS('index-world.pck', world.buffer.buffer);
+                window.aiproWorldReady = true;
+            } catch (error) {
+                console.error('[AIPRO world download]', error);
+                text.textContent = message('地图下载中断，重试可继续。', 'World download interrupted. Retry to resume.');
+                retry.hidden = false;
+            } finally {
+                delete world.buffer;
+                active = false;
+            }
+        }
+        retry.addEventListener('click', loadWorld);
+        window.aiproWorldMountFailed = () => {
+            text.textContent = message('地图无法打开，请使用完整包重试。', 'Could not open the world. Restart with the full pack.');
+            retry.hidden = true;
+            bar.hidden = true;
+            const full = document.createElement('a');
+            const url = new URL(location.href);
+            url.searchParams.set('full', '1');
+            if (launchAction) url.hash = new URLSearchParams({play: launchAction}).toString();
+            full.href = url.href;
+            full.textContent = message('加载完整包', 'Load full game');
+            full.style.color = 'white';
+            panel.appendChild(full);
+            document.body.appendChild(panel);
+        };
+        const launchAction = window.aiproLaunchAction;
+        return loadWorld;
+    }
+
     window.aiproStartGame = async function (engine, config, originalOptions) {
         const progress = document.getElementById('status-progress');
         progress.after(output);
         try {
-            if (!window.DecompressionStream) {
+            if (!window.DecompressionStream || new URLSearchParams(location.search).has('full')) {
                 return await engine.startGame(originalOptions);
             }
             const build = window.aiproBuildPayload;
-            if (!Array.isArray(build) || build.length !== 2) throw new Error('Missing game payload');
-            await download(build, (loaded, total, retrying) => {
+            if (!Array.isArray(build) || ![2, 3].includes(build.length)) throw new Error('Missing game payload');
+            await download(build.slice(0, 2), (loaded, total, retrying) => {
                 progress.max = total;
                 progress.value = loaded;
                 output.textContent = (retrying ? message('正在重试网络连接 · ', 'Retrying connection · ') : '') +
@@ -156,7 +217,9 @@
             // The patched web export transfers this ArrayBuffer straight into MEMFS.
             engine.copyToFS('index.pck', build[1].buffer.buffer);
             delete build[1].buffer;
+            const loadWorld = build[2] && setupWorldDownload(engine, build[2]);
             await engine.start({args: ['--main-pack', 'index.pck', ...config.args]});
+            if (loadWorld) void loadWorld();
         } catch (error) {
             console.error('[AIPRO loader]', error);
             throw new Error(message('游戏加载失败，请点击下方重试。已下载的资源会尽量保留。', 'Game loading failed. Retry below to reuse files already downloaded.'));
