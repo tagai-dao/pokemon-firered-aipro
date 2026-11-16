@@ -4,6 +4,7 @@ import argparse
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -51,6 +52,10 @@ def main():
         cmd = [args.godot, "--headless", "--path", str(copy)]
         subprocess.run(cmd + ["--import"], check=True)
         subprocess.run(cmd + ["--export-release", "Web Local", str(output / "index.html")], check=True)
+    subprocess.run(
+        [sys.executable, str(Path(__file__).with_name("split-web-pack.py")), str(output / "index.pck")],
+        check=True,
+    )
 
 
 if __name__ == "__main__":

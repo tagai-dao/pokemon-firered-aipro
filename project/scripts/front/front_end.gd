@@ -57,6 +57,7 @@ func _ready() -> void :
 			SaveGame.path = "user://pokemon-" + account + ".json"
 	var preview := "" if _hosted else AiproPreview.requested()
 	if not preview.is_empty():
+		await _wait_for_web_world()
 		AiproPreview.open(get_tree().root, preview)
 		return
 	if Debug.checkpoint != "":
@@ -90,7 +91,7 @@ func _ready() -> void :
 		_menu.list.active = true)
 	add_child(_options)
 
-	if Prewarm.wanted():
+	if Prewarm.wanted() and not _staged_web():
 		_loading = PkLoadingScript.new()
 		_loading.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_loading.z_index = 100
@@ -232,6 +233,7 @@ func new_game() -> void :
 	_hints.visible = false
 	Audio.set_area_music("music/oak", 0.5)
 	await _run_intro()
+	await _wait_for_web_world()
 	SaveGame.enabled = true
 
 	Transitions.go_to(NEW_GAME_SCENE, NEW_GAME_SPAWN, true)
@@ -325,4 +327,26 @@ func continue_game() -> void :
 		_hints.visible = true
 		_open_menu()
 		return
+	await _wait_for_web_world()
 	SaveGame.restore()
+
+
+static func _staged_web() -> bool:
+	return OS.has_feature("web") and bool(JavaScriptBridge.eval("!!window.aiproStagedWorld"))
+
+
+func _wait_for_web_world() -> void:
+	if not _staged_web() or OS.get_meta(&"aipro_world_loaded", false):
+		return
+	state = S.BUSY
+	JavaScriptBridge.eval("window.aiproRequireWorld()")
+	while not bool(JavaScriptBridge.eval("window.aiproWorldReady === true")):
+		await get_tree().process_frame
+	if ProjectSettings.load_resource_pack("/index-world.pck", false):
+		OS.set_meta(&"aipro_world_loaded", true)
+		JavaScriptBridge.eval("window.aiproWorldMounted()")
+	else:
+		JavaScriptBridge.eval("window.aiproWorldMountFailed()")
+		# Keep the transition paused while the player retries with the full pack.
+		while is_inside_tree():
+			await get_tree().process_frame

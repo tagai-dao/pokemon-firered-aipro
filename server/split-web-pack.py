@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Split a Godot 4.7 web PCK into opening assets and a world pack, without changing any resource."""
+import argparse
+import re
+import struct
+from pathlib import Path
+
+U32 = struct.Struct("<I")
+ENTRY = struct.Struct("<QQ16sI")
+HEADER = struct.Struct("<4sIIIIIQQ")
+AUDIO_OPEN = {"oak.ogg", "title.ogg"}
+# The main title, Oak's welcome, and the identity selector use these species and trainers.
+OPEN_DEX = {"6", "33"}
+OPEN_ACTORS = ("red", "elaine", "chase")
+
+
+def deferred(name):
+    name = name.removeprefix("res://").removesuffix(".import").removesuffix(".remap")
+    if name.startswith("assets/audio/music/"):
+        return Path(name).suffix in {".ogg", ".wav", ".mp3"} and Path(name).name not in AUDIO_OPEN
+    if not name.startswith("assets/aipro_3d/"):
+        return False
+    if name.startswith("assets/aipro_3d/kanto/"):
+        number = re.match(r"^(\d+)[_.]", Path(name).name)
+        return not number or number.group(1) not in OPEN_DEX
+    leaf = Path(name).name
+    return not leaf.startswith(("charizard.", "nidorino.", *(
+        prefix for actor in OPEN_ACTORS for prefix in (f"lets_go_{actor}.", f"lets_go_{actor}_")
+    )))
+
+
+def write_pack(out, raw, header, base, rows):
+    with out.open("wb") as file:
+        file.write(raw[:base])
+        directory = []
+        for name, offset, length, md5, flags in rows:
+            aligned = (-file.tell()) % 32
+            file.write(b"\0" * aligned)
+            directory.append((name, file.tell()-base, length, md5, flags))
+            file.write(raw[base + offset:base + offset + length])
+        directory_offset = file.tell()
+        file.write(U32.pack(len(directory)))
+        for name, *entry in directory:
+            file.write(U32.pack(len(name)))
+            file.write(name)
+            file.write(ENTRY.pack(*entry))
+        file.seek(0)
+        file.write(HEADER.pack(*header[:-1], directory_offset))
+
+
+def split(source):
+    raw = source.read_bytes()
+    header = HEADER.unpack_from(raw)
+    magic, version, major, minor, _, flags, base, directory = header
+    if (magic, version, major, minor, flags) != (b"GDPC", 4, 4, 7, 2):
+        raise ValueError("Expected an unencrypted Godot 4.7 PCK with relative offsets")
+    if not HEADER.size <= base <= directory <= len(raw) - U32.size:
+        raise ValueError("Invalid PCK directory")
+    count, = U32.unpack_from(raw, directory)
+    pos = directory + U32.size
+    rows = []
+    companions = set()
+    for _ in range(count):
+        size, = U32.unpack_from(raw, pos)
+        pos += U32.size
+        name = raw[pos:pos+size]
+        pos += size
+        offset, length, digest, file_flags = ENTRY.unpack_from(raw, pos)
+        pos += ENTRY.size
+        if file_flags or base + offset + length > directory:
+            raise ValueError("Unsupported or invalid pack entry")
+        path = name.rstrip(b"\0").decode()
+        rows.append((path, (name, offset, length, digest, file_flags)))
+        if path.endswith((".import", ".remap")) and deferred(path):
+            content = raw[base + offset:base + offset + length]
+            companions.update(value.decode() for value in re.findall(rb'"res://(\.godot/[^"]+)"', content))
+
+    boot, world = [], []
+    for path, row in rows:
+        key = path.removeprefix("res://")
+        (world if key in companions or deferred(path) else boot).append(row)
+    if not world or not boot:
+        raise ValueError("Expected two nonempty packs")
+    for suffix, entries in (("boot", boot), ("world", world)):
+        target = source.with_name(f"index-{suffix}.pck")
+        write_pack(target, raw, header, base, entries)
+        print(f"{target}: {len(entries)} entries, {target.stat().st_size / 2**20:.1f} MiB")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pack", type=Path)
+    split(parser.parse_args().pack)
