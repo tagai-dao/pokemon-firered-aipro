@@ -46,7 +46,7 @@ export class GameState {
     async fetch(req) {
         const path = new URL(req.url).pathname;
         if (path === '/start') {
-            await this.store.put('flow', { action: await req.text(), expires:Date.now() + 900000 });
+            await this.store.put('flow', { ...await req.json(), expires:Date.now() + 900000 });
             await this.store.setAlarm(Date.now() + 910000);
             return response({});
         }
@@ -71,6 +71,7 @@ export class GameState {
             const flow = await tx.get('flow');
             if (!flow || flow.expires < Date.now()) return fail('expired', 410);
             if (flow.code && flow.codeExpires < Date.now()) {
+                if (flow.appKey) return fail('expired', 410);
                 delete flow.code;
                 delete flow.player;
                 delete flow.codeExpires;
@@ -78,10 +79,12 @@ export class GameState {
             }
             if (path === '/pending' && !flow.code) return response({});
             if (path === '/issue' && !flow.code) {
-                await tx.put('flow', {...flow, ...JSON.parse(payload), codeExpires:Date.now()+60000});
+                await tx.put('flow', {...flow, ...JSON.parse(payload), codeExpires:flow.appKey ? flow.expires : Date.now()+60000});
                 return response({});
             }
-            if (path === '/consume' && flow.code && flow.code === payload) {
+            const appFinish = path === '/app-finish' && flow.appKey && flow.appKey === payload;
+            if (appFinish && !flow.code) return response({pending: true}, 202);
+            if (flow.code && (appFinish || (path === '/consume' && !flow.appKey && flow.code === payload))) {
                 await tx.delete('flow');
                 return response({player:flow.player, action:flow.action});
             }
