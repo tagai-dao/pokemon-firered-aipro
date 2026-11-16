@@ -17,7 +17,7 @@
         return fetch(path);
     };
 
-    async function timedDownload(part, signal, report) {
+    async function timedDownload(part, signal, report, attempt) {
         const controller = new AbortController();
         const cancel = () => controller.abort();
         signal.addEventListener('abort', cancel, {once: true});
@@ -25,11 +25,11 @@
         let timer;
         const watchdog = () => {
             clearTimeout(timer);
-            timer = setTimeout(cancel, 20000);
+            timer = setTimeout(cancel, 25000 + 10000 * attempt);
         };
         try {
             watchdog();
-            const response = await fetch(part.url, {signal: controller.signal, credentials: 'omit'});
+            const response = await fetch(part.url, {signal: controller.signal, credentials: 'omit', cache: attempt ? 'reload' : 'default'});
             if (!response.ok || !response.body) throw new Error('HTTP ' + response.status);
             const data = new Uint8Array(part.bytes);
             const reader = response.body.getReader();
@@ -98,13 +98,13 @@
                     await cache.delete(part.url).catch(() => {});
                 }
             }
-            for (let attempt = 0; attempt < 4; attempt++) {
+            for (let attempt = 0; attempt < 5; attempt++) {
                 if (abort.signal.aborted) throw new Error('Cancelled');
                 try {
                     const bytes = await timedDownload(part, abort.signal, loaded => {
                         pending.set(part.url, loaded);
                         report();
-                    });
+                    }, attempt);
                     await unpack(part, bytes, target);
                     completed += part.bytes;
                     pending.delete(part.url);
@@ -113,7 +113,7 @@
                     return;
                 } catch (error) {
                     pending.delete(part.url);
-                    if (abort.signal.aborted || attempt === 3) throw error;
+                    if (abort.signal.aborted || attempt === 4) throw error;
                     retrying++;
                     report();
                     await wait(600 * 2 ** attempt + Math.random() * 400);
