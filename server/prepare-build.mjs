@@ -29,11 +29,17 @@ for (const name of files) {
         const original = await readFile(join(source, name), 'utf8');
         const fetchCall = 'return fetch(file).then(function (response)';
         const fileWrite = 'FS.writeFile(path,new Uint8Array(buffer))';
-        if (!original.includes(fetchCall) || !original.includes(fileWrite)) {
+        const audioInit = 'GodotAudio.ctx=ctx;';
+        const audioResume = 'GodotAudio.ctx.resume()';
+        const screenScale = 'GodotDisplayScreen.hidpi?window.devicePixelRatio||1:1';
+        if (![fetchCall, fileWrite, audioInit, audioResume, screenScale].every(token => original.includes(token))) {
             throw Error('Unsupported Godot web template: review the loader hooks');
         }
         const script = original
             .replace(fetchCall, 'return (window.aiproFetchEngine || fetch)(file).then(function (response)')
+            .replace(audioInit, audioInit + 'window.aiproBindAudio?.(ctx);')
+            .replace(audioResume, audioResume + '.catch(()=>{})')
+            .replace(screenScale, 'GodotDisplayScreen.hidpi?(window.aiproDisplayScale?.()??(window.devicePixelRatio||1)):1')
             .replace(fileWrite, 'FS.writeFile(path,new Uint8Array(buffer),{canOwn:(path==="index.pck"||path==="index-world.pck")&&buffer instanceof ArrayBuffer})');
         await writeFile(join(target, name), script);
         manifest[name] = {size: Buffer.byteLength(script), parts: [version + '/' + name]};

@@ -7,6 +7,102 @@
     const message = (zh, en) => chinese ? zh : en;
     const mib = bytes => (bytes / (1024 * 1024)).toFixed(1);
     let engineResponse;
+
+    // iPad can report a desktop user agent even in a Home Screen web app.
+    const appleMobile = /iP(hone|od|ad)/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (appleMobile) {
+        window.aiproDisplayScale = () => {
+            const cssPixels = innerWidth * innerHeight;
+            // Limit the physical backing buffer, not the size of the game or touch targets.
+            return Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(1000000 / Math.max(1, cssPixels)));
+        };
+    }
+
+    function installAudioUnlock(ctx) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.hidden = true;
+        button.textContent = message('启用声音', 'Enable sound');
+        button.style.cssText = 'position:fixed;z-index:9;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));color:white;background:#201b34;border:1px solid #9082ba;border-radius:8px;padding:8px 13px;font:15px system-ui';
+        document.body.appendChild(button);
+        const refresh = () => {
+            button.hidden = document.hidden || ctx.state === 'running' || ctx.state === 'closed';
+        };
+        const resume = () => {
+            if (!document.hidden && (ctx.state === 'suspended' || ctx.state === 'interrupted')) {
+                // Invoke synchronously inside the real tap, without waiting for downloads or timers.
+                void ctx.resume().then(refresh, refresh);
+            }
+            refresh();
+        };
+        let enabledByGesture = false;
+        const syncSession = () => {
+            if (!navigator.audioSession || !enabledByGesture) return;
+            const type = document.hidden ? 'auto' : 'playback';
+            try {
+                if (navigator.audioSession.type !== type) navigator.audioSession.type = type;
+            } catch { /* optional WebKit API */ }
+        };
+        const onGesture = event => {
+            if (!event.isTrusted) return;
+            enabledByGesture = true;
+            syncSession();
+            resume();
+        };
+        const onForegroundChange = () => {
+            syncSession();
+            resume();
+        };
+        button.addEventListener('click', onGesture);
+        const gestures = ['pointerup', 'touchend', 'keydown'];
+        gestures.forEach(type => window.addEventListener(type, onGesture, {capture: true, passive: true}));
+        document.addEventListener('visibilitychange', onForegroundChange);
+        window.addEventListener('pageshow', onForegroundChange);
+        ctx.addEventListener('statechange', () => {
+            refresh();
+            if (ctx.state !== 'closed') return;
+            gestures.forEach(type => window.removeEventListener(type, onGesture, true));
+            document.removeEventListener('visibilitychange', onForegroundChange);
+            window.removeEventListener('pageshow', onForegroundChange);
+            button.remove();
+        });
+        refresh();
+    }
+    if (appleMobile) window.aiproBindAudio = installAudioUnlock;
+
+    // Safari may reload a killed web process. Do not automatically repeat a failed launch.
+    const launchKey = 'aipro-ios-boot-v1:' + location.pathname;
+    let launchAction;
+    let launchMarker;
+    function hasInterruptedLaunch() {
+        if (!appleMobile) return false;
+        try {
+            const previous = JSON.parse(sessionStorage.getItem(launchKey));
+            if (!previous || Date.now() - previous.time >= 120000) return false;
+            if (!window.aiproLaunchAction && ['new_game', 'continue'].includes(previous.action)) {
+                window.aiproLaunchAction = previous.action;
+            }
+            return true;
+        } catch { return false; }
+    }
+
+    function markLaunch(running, graceMs = 0) {
+        if (!appleMobile) return;
+        try {
+            if (running) {
+                launchMarker = JSON.stringify({time: Date.now(), action: launchAction});
+                sessionStorage.setItem(launchKey, launchMarker);
+            } else if (graceMs) {
+                const current = launchMarker;
+                setTimeout(() => { if (launchMarker === current) markLaunch(false); }, graceMs);
+            } else {
+                launchMarker = undefined;
+                sessionStorage.removeItem(launchKey);
+            }
+        } catch { /* unavailable in some WebKit storage modes */ }
+    }
+    window.addEventListener('pagehide', () => markLaunch(false));
     // The packaged Godot engine calls this only for its own WebAssembly payload.
     window.aiproFetchEngine = function (path) {
         if (path === 'index.wasm' && engineResponse) {
@@ -56,7 +152,7 @@
         }
     }
 
-    async function unpack(part, bytes, target) {
+    async function unpack(part, bytes) {
         if (bytes.byteLength !== part.bytes) throw new Error('Unexpected download length');
         const digest = await crypto.subtle.digest('SHA-256', bytes);
         const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
@@ -65,14 +161,18 @@
             ? new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
             : bytes;
         if (content.length !== part.length) throw new Error('Unexpected unpacked length');
-        target.set(content, part.offset);
+        return content;
     }
 
     const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
     async function download(build, progress) {
         const jobs = build.flatMap(file => {
-            file.buffer = new Uint8Array(file.size);
-            return file.parts.map((part) => ({part, target: file.buffer}));
+            if (file.stream) file.blocks = [];
+            else file.buffer = new Uint8Array(file.size);
+            return file.parts.map((part, index) => ({part, store: content => {
+                if (file.stream) file.blocks[index] = content;
+                else file.buffer.set(content, part.offset);
+            }}));
         });
         const total = jobs.reduce((sum, job) => sum + job.part.bytes, 0);
         const pending = new Map();
@@ -84,12 +184,12 @@
         let retrying = 0;
         const report = () => progress(completed + [...pending.values()].reduce((sum, n) => sum + n, 0),
             total, retrying > 0);
-        async function load({part, target}) {
+        async function load({part, store}) {
             if (cache) {
                 try {
                     const hit = await cache.match(part.url);
                     if (hit) {
-                        await unpack(part, new Uint8Array(await hit.arrayBuffer()), target);
+                        store(await unpack(part, new Uint8Array(await hit.arrayBuffer())));
                         completed += part.bytes;
                         report();
                         return;
@@ -105,7 +205,7 @@
                         pending.set(part.url, loaded);
                         report();
                     }, attempt);
-                    await unpack(part, bytes, target);
+                    store(await unpack(part, bytes));
                     completed += part.bytes;
                     pending.delete(part.url);
                     report();
@@ -147,10 +247,16 @@
         panel.append(text, bar, retry);
         window.aiproStagedWorld = true;
         window.aiproWorldReady = false;
+        let waitingForWorld = false;
         window.aiproRequireWorld = () => {
-            if (!window.aiproWorldReady) document.body.appendChild(panel);
+            waitingForWorld = true;
+            if (window.aiproWorldReady) markLaunch(true);
+            else document.body.appendChild(panel);
         };
-        window.aiproWorldMounted = () => panel.remove();
+        window.aiproWorldMounted = () => {
+            panel.remove();
+            markLaunch(false, 20000);
+        };
         let active = false;
         async function loadWorld() {
             if (active || window.aiproWorldReady) return;
@@ -164,9 +270,12 @@
                     bar.value = loaded;
                 });
                 text.textContent = message('正在打开地图…', 'Opening the world…');
+                markLaunch(true);
                 engine.copyToFS('index-world.pck', world.buffer.buffer);
                 window.aiproWorldReady = true;
+                if (!waitingForWorld) markLaunch(false);
             } catch (error) {
+                markLaunch(false);
                 console.error('[AIPRO world download]', error);
                 text.textContent = message('地图下载中断，重试可继续。', 'World download interrupted. Retry to resume.');
                 retry.hidden = false;
@@ -190,19 +299,26 @@
             panel.appendChild(full);
             document.body.appendChild(panel);
         };
-        const launchAction = window.aiproLaunchAction;
         return loadWorld;
     }
 
     window.aiproStartGame = async function (engine, config, originalOptions) {
         const progress = document.getElementById('status-progress');
         progress.after(output);
+        if (hasInterruptedLaunch()) {
+            throw new Error(message('手机上次中断了游戏启动。请点下方重试。', 'The previous mobile launch was interrupted. Select Retry loading to try again.'));
+        }
+        launchAction = window.aiproLaunchAction;
         try {
             if (!window.DecompressionStream || new URLSearchParams(location.search).has('full')) {
-                return await engine.startGame(originalOptions);
+                markLaunch(true);
+                await engine.startGame(originalOptions);
+                markLaunch(false, 15000);
+                return;
             }
             const build = window.aiproBuildPayload;
             if (!Array.isArray(build) || ![2, 3].includes(build.length)) throw new Error('Missing game payload');
+            build[0].stream = appleMobile;
             await download(build.slice(0, 2), (loaded, total, retrying) => {
                 progress.max = total;
                 progress.value = loaded;
@@ -211,16 +327,38 @@
             });
             output.textContent = message('正在启动游戏…', 'Starting the game…');
             progress.removeAttribute('value');
-            engineResponse = new Response(build[0].buffer, {headers: {'Content-Type': 'application/wasm'}});
-            delete build[0].buffer;
+            markLaunch(true);
+            const wasm = build[0];
+            if (wasm.stream) {
+                const blocks = wasm.blocks;
+                delete wasm.blocks;
+                let offset = 0;
+                engineResponse = new Response(new ReadableStream({
+                    pull(controller) {
+                        const next = blocks[offset];
+                        if (next) {
+                            delete blocks[offset++];
+                            controller.enqueue(next);
+                        } else controller.close();
+                    },
+                }), {headers: {'Content-Type': 'application/wasm'}});
+            } else {
+                engineResponse = new Response(wasm.buffer, {headers: {'Content-Type': 'application/wasm'}});
+                delete wasm.buffer;
+            }
             await engine.init(config.executable);
             // The patched web export transfers this ArrayBuffer straight into MEMFS.
             engine.copyToFS('index.pck', build[1].buffer.buffer);
             delete build[1].buffer;
             const loadWorld = build[2] && setupWorldDownload(engine, build[2]);
             await engine.start({args: ['--main-pack', 'index.pck', ...config.args]});
-            if (loadWorld) void loadWorld();
+            markLaunch(false, 15000);
+            if (loadWorld) {
+                if (appleMobile) requestAnimationFrame(() => requestAnimationFrame(loadWorld));
+                else void loadWorld();
+            }
         } catch (error) {
+            markLaunch(false);
             console.error('[AIPRO loader]', error);
             throw new Error(message('游戏加载失败，请点击下方重试。已下载的资源会尽量保留。', 'Game loading failed. Retry below to reuse files already downloaded.'));
         }
@@ -237,6 +375,7 @@
                 url.hash = new URLSearchParams({play: window.aiproLaunchAction}).toString();
                 history.replaceState(null, '', url);
             }
+            markLaunch(false);
             location.reload();
         });
         notice.appendChild(retry);
