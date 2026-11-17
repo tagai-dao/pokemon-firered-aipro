@@ -7,7 +7,7 @@ export const builds = {
       ]
     },
     "index.js": {
-      "size": 279931,
+      "size": 280008,
       "parts": [
         "v0.1.0-web-staged/index.js"
       ]
