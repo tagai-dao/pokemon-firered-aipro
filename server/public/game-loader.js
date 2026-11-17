@@ -12,11 +12,59 @@
     const appleMobile = /iP(hone|od|ad)/.test(navigator.userAgent) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     if (appleMobile) {
+        window.aiproIosGraphics = true;
         window.aiproDisplayScale = () => {
             const cssPixels = innerWidth * innerHeight;
             // Limit the physical backing buffer, not the size of the game or touch targets.
             return Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(1000000 / Math.max(1, cssPixels)));
         };
+    }
+
+    function setupRecovery() {
+        if (!appleMobile || !/^[a-f0-9]{64}$/.test(window.aiproPlayer || '')) return;
+        const key = 'aipro-ios-checkpoint-v1:' + window.aiproPlayer;
+        const recent = () => {
+            try {
+                const checkpoint = JSON.parse(localStorage.getItem(key));
+                if (checkpoint && Date.now() - checkpoint.time < 30 * 60 * 1000 &&
+                    typeof checkpoint.save === 'string') return checkpoint.save;
+            } catch { /* Storage may be unavailable. The game's normal save still applies. */ }
+            return '';
+        };
+        window.aiproRecoveryEnabled = true;
+        window.aiproReadCheckpoint = recent;
+        window.aiproRecordCheckpoint = save => {
+            try { localStorage.setItem(key, JSON.stringify({time: Date.now(), save})); }
+            catch { /* The normal save remains available. */ }
+        };
+        window.aiproClearCheckpoint = () => {
+            try { localStorage.removeItem(key); } catch { /* optional recovery storage */ }
+        };
+        if (!new URLSearchParams(location.search).has('title') && !window.aiproLaunchAction && recent()) {
+            window.aiproLaunchAction = 'continue';
+        }
+        const canvas = document.getElementById('canvas');
+        canvas.addEventListener('webglcontextlost', event => {
+            event.preventDefault();
+            if (document.getElementById('aipro-context-recovery')) return;
+            markLaunch(false);
+            const panel = document.createElement('div');
+            panel.id = 'aipro-context-recovery';
+            panel.setAttribute('role', 'alert');
+            panel.style.cssText = 'position:fixed;z-index:20;inset:0;display:grid;place-content:center;gap:16px;text-align:center;background:#19172f;color:white;font:16px system-ui;padding:24px';
+            panel.append(message('游戏画面已中断。可以从最近的存档继续。', 'The game display was interrupted. Continue from your latest save.'));
+            const retry = document.createElement('button');
+            retry.type = 'button';
+            retry.textContent = message('恢复游戏', 'Resume game');
+            retry.addEventListener('click', () => {
+                const url = new URL(location.href);
+                url.hash = '';
+                history.replaceState(null, '', url);
+                location.reload();
+            });
+            panel.append(retry);
+            document.body.append(panel);
+        });
     }
 
     function installAudioUnlock(ctx) {
@@ -80,8 +128,9 @@
         try {
             const previous = JSON.parse(sessionStorage.getItem(launchKey));
             if (!previous || Date.now() - previous.time >= 120000) return false;
-            if (!window.aiproLaunchAction && ['new_game', 'continue'].includes(previous.action)) {
-                window.aiproLaunchAction = previous.action;
+            if (!new URLSearchParams(location.search).has('title') && !window.aiproLaunchAction &&
+                previous.action === 'continue') {
+                window.aiproLaunchAction = 'continue';
             }
             return true;
         } catch { return false; }
@@ -110,6 +159,7 @@
             engineResponse = undefined;
             return Promise.resolve(response);
         }
+        if (path === 'index.pck') return fetch('index.pck?revision=5');
         return fetch(path);
     };
 
@@ -305,6 +355,7 @@
     window.aiproStartGame = async function (engine, config, originalOptions) {
         const progress = document.getElementById('status-progress');
         progress.after(output);
+        setupRecovery();
         if (hasInterruptedLaunch()) {
             throw new Error(message('手机上次中断了游戏启动。请点下方重试。', 'The previous mobile launch was interrupted. Select Retry loading to try again.'));
         }
@@ -379,5 +430,16 @@
             location.reload();
         });
         notice.appendChild(retry);
+        if (appleMobile) {
+            const title = document.createElement('a');
+            const url = new URL(location.href);
+            url.hash = '';
+            url.searchParams.set('title', '1');
+            title.href = url.href;
+            title.textContent = message('返回标题', 'Return to title');
+            title.style.cssText = 'display:block;color:inherit;margin-top:.75em';
+            title.addEventListener('click', () => markLaunch(false));
+            notice.appendChild(title);
+        }
     };
 })();
