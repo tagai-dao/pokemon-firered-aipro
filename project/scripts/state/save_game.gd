@@ -104,9 +104,34 @@ static func snapshot() -> Dictionary:
 	return d
 
 
-static func write(d: Dictionary) -> bool:
+static func _stamp(d: Dictionary) -> void:
+	var now := Time.get_unix_time_from_system()
+	d["saved_at"] = int(now)
+	d["saved_at_ms"] = int(now * 1000.0)
 	d["game_version"] = Compat.game_version()
 	d["save_schema"] = Compat.SCHEMA_VERSION
+
+
+static func _record_web_checkpoint(serialized: String) -> void:
+	JavaScriptBridge.get_interface("window").aiproRecordCheckpoint(serialized)
+
+
+static func checkpoint_web(arrived := false) -> bool:
+	if not web_recovery or not can_autosave(arrived):
+		return false
+	var player := Game.get_player()
+	# Position is already set by the transition, even before the next physics tick.
+	if not arrived and not (player.controls_enabled and player.is_on_floor()):
+		return false
+	var d := snapshot()
+	_stamp(d)
+	_record_web_checkpoint(JSON.stringify(d))
+	return true
+
+
+static func write(d: Dictionary, recovering := false) -> bool:
+	if not recovering:
+		_stamp(d)
 	if too_old():
 		DirAccess.copy_absolute(ProjectSettings.globalize_path(path), ProjectSettings.globalize_path(path + OLD_SUFFIX))
 	var tmp: = path + ".tmp"
@@ -120,8 +145,8 @@ static func write(d: Dictionary) -> bool:
 	var err: = DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(path))
 	if err != OK:
 		push_warning("[save] rename failed: %s" % error_string(err))
-	elif web_recovery:
-		JavaScriptBridge.get_interface("window").aiproRecordCheckpoint(serialized)
+	elif web_recovery and not recovering:
+		_record_web_checkpoint(serialized)
 	return err == OK
 
 
@@ -136,8 +161,12 @@ static func recover_web_checkpoint() -> void:
 		return
 	if not compatible(recovered) or not ResourceLoader.exists(str(recovered.get("scene", ""))):
 		return
-	if int(recovered.get("saved_at", 0)) > int(peek().get("saved_at", 0)):
-		write(recovered)
+	if _saved_at_ms(recovered) > _saved_at_ms(peek()):
+		write(recovered, true)
+
+
+static func _saved_at_ms(d: Dictionary) -> int:
+	return int(d.get("saved_at_ms", int(d.get("saved_at", 0)) * 1000))
 
 
 static func save_now() -> bool:
@@ -146,9 +175,9 @@ static func save_now() -> bool:
 	return ok
 
 
-static func can_autosave() -> bool:
+static func can_autosave(arrived := false) -> bool:
 	return enabled and Game.get_player() != null and not Battle.in_battle and not Battle._ambush\
-	and not Game.cutscene and not Game.talking and not Transitions.busy()
+	and not Game.cutscene and not Game.talking and (arrived or not Transitions.busy())
 
 
 

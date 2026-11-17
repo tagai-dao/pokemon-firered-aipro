@@ -56,7 +56,8 @@ func _ready() -> void :
 		if _has_game_session:
 			SaveGame.path = "user://pokemon-" + account + ".json"
 			SaveGame.web_recovery = bool(JavaScriptBridge.eval("!!window.aiproRecoveryEnabled"))
-			if str(JavaScriptBridge.eval("window.aiproLaunchAction || ''")) != "new_game":
+			if SaveGame.web_recovery:
+				Game.bind_web_checkpoint()
 				SaveGame.recover_web_checkpoint()
 	var preview := "" if _hosted else AiproPreview.requested()
 	if not preview.is_empty():

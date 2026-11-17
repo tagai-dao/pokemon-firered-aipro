@@ -119,7 +119,7 @@ func prepare(spawn: String) -> String:
 		P1Prof.step("zone", "%s await built+decorated" % zid, _p1_build, _p1_f)
 
 	var pw: Node = loaded[zid].get_node_or_null("World")
-	if pw != null and pw.has_method("prewarm_programs"):
+	if not Settings.ios_web and pw != null and pw.has_method("prewarm_programs"):
 		var _p1_pw: = Time.get_ticks_usec()
 		await pw.prewarm_programs()
 		P1Prof.span("zone prepare %s prewarm" % zid, Time.get_ticks_usec() - _p1_pw)
@@ -158,7 +158,8 @@ func _process(_d: float) -> void :
 	var here: = _zone_at(p.global_position)
 	if here != "" and here != active:
 		_set_active(here, announce)
-	_request_nearby(p.global_position)
+	if not Settings.ios_web or not Transitions.busy():
+		_request_nearby(p.global_position)
 	_unload_far(p.global_position)
 
 

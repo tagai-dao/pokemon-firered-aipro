@@ -62,6 +62,7 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 	var _p1_tag: String = scene_path.get_file().get_basename()
 	var _p1_all: = Time.get_ticks_usec()
 	P1Prof.note("go_to %s spawn=%s BEGIN" % [_p1_tag, spawn])
+	SaveGame.checkpoint_web()
 	_transitioning = true
 	var p: = Game.get_player()
 	if p:
@@ -93,6 +94,10 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 			if is_instance_valid(c):
 				c.queue_free()
 	else:
+		if Settings.ios_web and not _same_scene(scene_path):
+			# Free the outgoing map before loading and prewarming the next one.
+			get_tree().unload_current_scene()
+			await get_tree().process_frame
 		var _p1_load: = Time.get_ticks_usec()
 		await _change_scene(scene_path)
 		P1Prof.span("go_to %s change_scene" % _p1_tag, Time.get_ticks_usec() - _p1_load)
@@ -137,6 +142,8 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 	P1Prof.span("go_to %s place_player+companions" % _p1_tag, Time.get_ticks_usec() - _p1_place)
 
 
+	if p and _same_scene(scene_path):
+		SaveGame.checkpoint_web(true)
 	await _warm_black(fade_time > 0.0)
 	await _loading_hold()
 	if fade_time > 0.0:
