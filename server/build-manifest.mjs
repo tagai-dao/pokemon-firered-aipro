@@ -102,7 +102,7 @@ export const builds = {
       ]
     },
     "index.pck": {
-      "size": 252892780,
+      "size": 252894156,
       "parts": [
         "v0.1.0-web-staged/index.pck.00",
         "v0.1.0-web-staged/index.pck.01",
@@ -148,16 +148,16 @@ export const builds = {
       ]
     },
     "index-boot.pck": {
-      "size": 117857335,
+      "size": 117858711,
       "parts": [],
       "payload": [
         {
-          "url": "/payload/v0.1.0-web-staged/index-boot.pck.14187da5f181146ec336cd3c6eece496feade308bf4e775f1cbe3d4a131ebceb.bin",
+          "url": "/payload/v0.1.0-web-staged/index-boot.pck.8c21fc710d7ed5a83a59e404ec7ccb0f39fa8cc5293f90fa5b4b104a5264c4a5.bin",
           "offset": 0,
           "length": 4194304,
-          "bytes": 1064764,
+          "bytes": 1064757,
           "gzip": true,
-          "sha256": "14187da5f181146ec336cd3c6eece496feade308bf4e775f1cbe3d4a131ebceb"
+          "sha256": "8c21fc710d7ed5a83a59e404ec7ccb0f39fa8cc5293f90fa5b4b104a5264c4a5"
         },
         {
           "url": "/payload/v0.1.0-web-staged/index-boot.pck.b290faa3cf9131ce6d6017634a786c86464bc1c95ffa0ad36bdf5030b9556de9.bin",
@@ -368,20 +368,20 @@ export const builds = {
           "sha256": "f3b8d1ab0ed2d014a7ab31bf41f364a0eb976ff904b87572d10efb1f18385a15"
         },
         {
-          "url": "/payload/v0.1.0-web-staged/index-boot.pck.32401d16760e19225b5568a93cbdd20f70ea3e580fc87521bdd806e07a040ed6.bin",
+          "url": "/payload/v0.1.0-web-staged/index-boot.pck.0709d92dadcbb4af11ff51d2c430c40462fff313fce6277449ebd6ec0f77df23.bin",
           "offset": 113246208,
           "length": 4194304,
-          "bytes": 3507685,
+          "bytes": 3508793,
           "gzip": true,
-          "sha256": "32401d16760e19225b5568a93cbdd20f70ea3e580fc87521bdd806e07a040ed6"
+          "sha256": "0709d92dadcbb4af11ff51d2c430c40462fff313fce6277449ebd6ec0f77df23"
         },
         {
-          "url": "/payload/v0.1.0-web-staged/index-boot.pck.5ab51fb3be0de9d51895194985651ea328c3674f2e2e1807a7bcd99dbb538328.bin",
+          "url": "/payload/v0.1.0-web-staged/index-boot.pck.e50122b7db025326b45e7b4fb2e821430d6e0177eb1364a7baed666037e0ffeb.bin",
           "offset": 117440512,
-          "length": 416823,
-          "bytes": 152748,
+          "length": 418199,
+          "bytes": 153228,
           "gzip": true,
-          "sha256": "5ab51fb3be0de9d51895194985651ea328c3674f2e2e1807a7bcd99dbb538328"
+          "sha256": "e50122b7db025326b45e7b4fb2e821430d6e0177eb1364a7baed666037e0ffeb"
         }
       ]
     },

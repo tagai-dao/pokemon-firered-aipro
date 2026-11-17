@@ -902,7 +902,17 @@ func _input(event: InputEvent) -> void :
 	ControlsScript.note_device(event)
 
 
+var _web_checkpoint_elapsed := 0.0
+
+
 func _process(delta: float) -> void :
+	if SaveGame.web_recovery:
+		_web_checkpoint_elapsed += delta
+		if _web_checkpoint_elapsed >= 20.0 and SaveGame.can_autosave():
+			var player := get_player()
+			if player.controls_enabled and player.is_on_floor():
+				_web_checkpoint_elapsed = 0.0
+				SaveGame.save_now()
 	if get_player() != null and not get_node("/root/BattleTower").running:
 		state.play_time += delta
 		_regen_pp(delta)

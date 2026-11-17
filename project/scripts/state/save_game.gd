@@ -10,6 +10,7 @@ const DEFAULT_PATH: = "user://save.json"
 static var path: = DEFAULT_PATH
 
 static var enabled: = false
+static var web_recovery := false
 
 
 
@@ -113,12 +114,30 @@ static func write(d: Dictionary) -> bool:
 	if f == null:
 		push_warning("[save] cannot write %s (%s)" % [tmp, error_string(FileAccess.get_open_error())])
 		return false
-	f.store_string(JSON.stringify(d, "\t"))
+	var serialized := JSON.stringify(d, "\t")
+	f.store_string(serialized)
 	f.close()
 	var err: = DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(path))
 	if err != OK:
 		push_warning("[save] rename failed: %s" % error_string(err))
+	elif web_recovery:
+		JavaScriptBridge.get_interface("window").aiproRecordCheckpoint(serialized)
 	return err == OK
+
+
+static func recover_web_checkpoint() -> void:
+	if not web_recovery:
+		return
+	var raw := str(JavaScriptBridge.eval("window.aiproReadCheckpoint()"))
+	if raw.is_empty():
+		return
+	var recovered: Variant = JSON.parse_string(raw)
+	if not recovered is Dictionary or not recovered.get("state") is Dictionary:
+		return
+	if not compatible(recovered) or not ResourceLoader.exists(str(recovered.get("scene", ""))):
+		return
+	if int(recovered.get("saved_at", 0)) > int(peek().get("saved_at", 0)):
+		write(recovered)
 
 
 static func save_now() -> bool:

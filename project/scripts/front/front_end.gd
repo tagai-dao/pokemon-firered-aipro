@@ -55,6 +55,9 @@ func _ready() -> void :
 		_has_game_session = RegEx.create_from_string("^[0-9a-f]{64}$").search(account) != null
 		if _has_game_session:
 			SaveGame.path = "user://pokemon-" + account + ".json"
+			SaveGame.web_recovery = bool(JavaScriptBridge.eval("!!window.aiproRecoveryEnabled"))
+			if str(JavaScriptBridge.eval("window.aiproLaunchAction || ''")) != "new_game":
+				SaveGame.recover_web_checkpoint()
 	var preview := "" if _hosted else AiproPreview.requested()
 	if not preview.is_empty():
 		await _wait_for_web_world()
@@ -227,6 +230,8 @@ func new_game() -> void :
 			_menu.list.active = true
 			_hints.visible = true
 			return
+	if SaveGame.web_recovery:
+		JavaScriptBridge.eval("window.aiproClearCheckpoint()")
 	Game.state.reset_new_game()
 	Game.start_night_prologue()
 	_menu.visible = false
