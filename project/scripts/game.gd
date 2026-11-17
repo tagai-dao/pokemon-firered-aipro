@@ -903,16 +903,23 @@ func _input(event: InputEvent) -> void :
 
 
 var _web_checkpoint_elapsed := 0.0
+var _web_checkpoint_callback: JavaScriptObject
+
+
+func bind_web_checkpoint() -> void:
+	_web_checkpoint_callback = JavaScriptBridge.create_callback(_on_web_checkpoint)
+	JavaScriptBridge.get_interface("window").aiproFlushCheckpoint = _web_checkpoint_callback
+
+
+func _on_web_checkpoint(_args: Array) -> void:
+	SaveGame.checkpoint_web()
 
 
 func _process(delta: float) -> void :
 	if SaveGame.web_recovery:
 		_web_checkpoint_elapsed += delta
-		if _web_checkpoint_elapsed >= 20.0 and SaveGame.can_autosave():
-			var player := get_player()
-			if player.controls_enabled and player.is_on_floor():
-				_web_checkpoint_elapsed = 0.0
-				SaveGame.save_now()
+		if _web_checkpoint_elapsed >= 3.0 and SaveGame.checkpoint_web():
+			_web_checkpoint_elapsed = 0.0
 	if get_player() != null and not get_node("/root/BattleTower").running:
 		state.play_time += delta
 		_regen_pp(delta)

@@ -16,23 +16,22 @@
         window.aiproDisplayScale = () => {
             const cssPixels = innerWidth * innerHeight;
             // Limit the physical backing buffer, not the size of the game or touch targets.
-            return Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(1000000 / Math.max(1, cssPixels)));
+            return Math.min(devicePixelRatio || 1, 1.25, Math.sqrt(650000 / Math.max(1, cssPixels)));
         };
     }
 
     function setupRecovery() {
         if (!appleMobile || !/^[a-f0-9]{64}$/.test(window.aiproPlayer || '')) return;
         const key = 'aipro-ios-checkpoint-v1:' + window.aiproPlayer;
-        const recent = () => {
+        const read = () => {
             try {
                 const checkpoint = JSON.parse(localStorage.getItem(key));
-                if (checkpoint && Date.now() - checkpoint.time < 30 * 60 * 1000 &&
-                    typeof checkpoint.save === 'string') return checkpoint.save;
+                if (typeof checkpoint?.save === 'string') return checkpoint;
             } catch { /* Storage may be unavailable. The game's normal save still applies. */ }
-            return '';
+            return null;
         };
         window.aiproRecoveryEnabled = true;
-        window.aiproReadCheckpoint = recent;
+        window.aiproReadCheckpoint = () => read()?.save ?? '';
         window.aiproRecordCheckpoint = save => {
             try { localStorage.setItem(key, JSON.stringify({time: Date.now(), save})); }
             catch { /* The normal save remains available. */ }
@@ -40,12 +39,18 @@
         window.aiproClearCheckpoint = () => {
             try { localStorage.removeItem(key); } catch { /* optional recovery storage */ }
         };
-        if (!new URLSearchParams(location.search).has('title') && !window.aiproLaunchAction && recent()) {
+        const last = read();
+        if (!new URLSearchParams(location.search).has('title') && !window.aiproLaunchAction &&
+            last && Date.now() - last.time < 30 * 60 * 1000) {
             window.aiproLaunchAction = 'continue';
         }
+        const flush = () => window.aiproFlushCheckpoint?.();
+        document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+        window.addEventListener('pagehide', flush);
         const canvas = document.getElementById('canvas');
         canvas.addEventListener('webglcontextlost', event => {
             event.preventDefault();
+            flush();
             if (document.getElementById('aipro-context-recovery')) return;
             markLaunch(false);
             const panel = document.createElement('div');
