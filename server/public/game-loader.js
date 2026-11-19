@@ -284,6 +284,7 @@
         let cursor = 0;
         let retrying = 0;
         let retries = 0;
+        let batchFailures = 0;
         const buckets = new Map();
         const report = (bytes = 0) => {
             const now = Math.floor(performance.now() / 1000);
@@ -378,12 +379,18 @@
                 }
             } catch {
                 if (offset > 0 && offset < buffer.length) missing[0].partial = {data:buffer, loaded:offset};
-                if (!abort.signal.aborted) retries++;
+                if (!abort.signal.aborted) {
+                    retries++;
+                    batchFailures++;
+                }
             } finally {
                 clearTimeout(timer);
                 pending.delete(bundle.url);
                 abort.signal.removeEventListener('abort', cancel);
-                if (reader) await reader.cancel().catch(() => {});
+                if (reader) {
+                    if (missing.length) await reader.cancel().catch(() => {});
+                    reader.releaseLock();
+                }
             }
         }
         async function lane() {
@@ -391,7 +398,7 @@
                 const {entries, bundle} = jobs[cursor++];
                 const missing = [];
                 for (const entry of entries) if (!await restore(entry)) missing.push(entry);
-                if (bundle && missing.length === entries.length) await loadBundle(bundle, missing);
+                if (bundle && batchFailures < 2 && missing.length === entries.length) await loadBundle(bundle, missing);
                 for (const entry of missing) await load(entry);
             }
         }
