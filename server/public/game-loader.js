@@ -241,10 +241,45 @@
     }
 
     const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+    let payloadCache;
+    async function openPayloadCache() {
+        const legacy = await Promise.resolve().then(() => caches.open('aipro-game-payload-v1')).catch(() => null);
+        if (!appleMobile || typeof indexedDB === 'undefined') return legacy;
+        const db = await new Promise(resolve => {
+            const request = indexedDB.open('aipro-game-payload-v1', 1);
+            request.onupgradeneeded = () => request.result.createObjectStore('chunks');
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = request.onblocked = () => resolve(null);
+        }).catch(() => null);
+        if (!db) return legacy;
+        db.onversionchange = () => { db.close(); payloadCache = null; };
+        const access = (mode, operation) => new Promise((resolve, reject) => {
+            const tx = db.transaction('chunks', mode);
+            const req = operation(tx.objectStore('chunks'));
+            tx.oncomplete = () => resolve(req.result);
+            tx.onabort = tx.onerror = () => reject(tx.error || Error('Payload storage failed'));
+        });
+        return {
+            async match(url) {
+                const bytes = await access('readonly', store => store.get(url)).catch(() => null);
+                return bytes ? new Response(bytes) : legacy?.match(url);
+            },
+            async put(url, response) {
+                const bytes = await response.arrayBuffer();
+                try { await access('readwrite', store => store.put(bytes, url)); }
+                catch { await legacy?.put(url, new Response(bytes)); }
+            },
+            async delete(url) {
+                await access('readwrite', store => store.delete(url)).catch(() => {});
+                await legacy?.delete(url);
+            },
+        };
+    }
+
     async function download(build, progress, lanes = 4) {
         const jobs = [];
         const abort = new AbortController();
-        const cache = await Promise.resolve().then(() => caches.open('aipro-game-payload-v1')).catch(() => null);
+        const cache = await (payloadCache ??= openPayloadCache());
         let cached = 0;
         const total = build.reduce((sum, file) => sum + file.parts.reduce((n, p) => n + p.bytes, 0), 0);
         for (const file of build) {
