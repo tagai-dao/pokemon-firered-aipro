@@ -174,6 +174,10 @@
         signal.addEventListener('abort', cancel, {once: true});
         if (signal.aborted) cancel();
         let timer;
+        const deadline = setTimeout(cancel, 90000 + 45000 * attempt);
+        const started = performance.now();
+        let sampleAt = started;
+        let sampleBytes = 0;
         const watchdog = () => {
             clearTimeout(timer);
             timer = setTimeout(cancel, 25000 + 10000 * attempt);
@@ -193,7 +197,21 @@
                     if (loaded + value.length > data.length) throw new Error('Unexpected download length');
                     data.set(value, loaded);
                     loaded += value.length;
-                    report(loaded);
+                    const now = performance.now();
+                    report(loaded, value.length);
+                    if (sampleBytes === 0 && loaded === value.length) {
+                        sampleAt = now;
+                        performance.measure('AIPRO first byte', {start: started, end: now});
+                    }
+                    if (now - sampleAt >= 15000 + 5000 * attempt) {
+                        const rate = (loaded - sampleBytes) * 1000 / (now - sampleAt);
+                        if (attempt < 2 && rate < 4096 / (attempt + 1) && loaded < data.length / 2) {
+                            controller.abort();
+                            throw Error('Slow download');
+                        }
+                        sampleAt = now;
+                        sampleBytes = loaded;
+                    }
                 }
                 if (loaded !== data.length) throw new Error('Incomplete download');
                 return data;
@@ -203,6 +221,7 @@
             }
         } finally {
             clearTimeout(timer);
+            clearTimeout(deadline);
             signal.removeEventListener('abort', cancel);
         }
     }
@@ -220,25 +239,52 @@
     }
 
     const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-    async function download(build, progress) {
-        const jobs = build.flatMap(file => {
+    async function download(build, progress, lanes = 4) {
+        const jobs = [];
+        const abort = new AbortController();
+        const cache = await Promise.resolve().then(() => caches.open('aipro-game-payload-v1')).catch(() => null);
+        let cached = 0;
+        const total = build.reduce((sum, file) => sum + file.parts.reduce((n, p) => n + p.bytes, 0), 0);
+        for (const file of build) {
             if (file.stream) file.blocks = [];
             else file.buffer = new Uint8Array(file.size);
-            return file.parts.map((part, index) => ({part, store: content => {
+            const store = (part, index, content) => {
                 if (file.stream) file.blocks[index] = content;
                 else file.buffer.set(content, part.offset);
-            }}));
-        });
-        const total = jobs.reduce((sum, job) => sum + job.part.bytes, 0);
+            };
+            const reused = new Set();
+            for (const old of cache ? file.legacy || [] : []) {
+                try {
+                    const hit = await cache.match(old.url);
+                    if (!hit) continue;
+                    const raw = await unpack(old, new Uint8Array(await hit.arrayBuffer()));
+                    file.parts.forEach((part, index) => {
+                        if (part.offset < old.offset || part.offset >= old.offset + old.length) return;
+                        const start = part.offset - old.offset;
+                        store(part, index, raw.subarray(start, start + part.length));
+                        reused.add(index);
+                        cached += part.bytes;
+                    });
+                    progress(cached,total,false,{cached, rate:0, retries:0});
+                } catch { /* Fall back to individually verified chunks. */ }
+            }
+            file.parts.forEach((part, index) => {
+                if (!reused.has(index)) jobs.push({part, store: content => store(part,index,content)});
+            });
+        }
         const pending = new Map();
-        const abort = new AbortController();
-        // Browsers can deny Cache Storage or evict data. The HTTP cache still works in that case.
-        const cache = await Promise.resolve().then(() => caches.open('aipro-game-payload-v1')).catch(() => null);
-        let completed = 0;
+        let completed = cached;
         let cursor = 0;
         let retrying = 0;
-        const report = () => progress(completed + [...pending.values()].reduce((sum, n) => sum + n, 0),
-            total, retrying > 0);
+        let retries = 0;
+        const buckets = new Map();
+        const report = (bytes = 0) => {
+            const now = Math.floor(performance.now() / 1000);
+            buckets.set(now, (buckets.get(now) || 0) + bytes);
+            for (const sec of buckets.keys()) if (sec <= now - 10) buckets.delete(sec);
+            const rate = [...buckets.values()].reduce((a,b) => a+b,0) / 10;
+            progress(completed + [...pending.values()].reduce((sum,n) => sum+n,0), total, retrying > 0, {cached,rate,retries});
+        };
         async function load({part, store}) {
             if (cache) {
                 try {
@@ -246,6 +292,7 @@
                     if (hit) {
                         store(await unpack(part, new Uint8Array(await hit.arrayBuffer())));
                         completed += part.bytes;
+                        cached += part.bytes;
                         report();
                         return;
                     }
@@ -256,9 +303,9 @@
             for (let attempt = 0; attempt < 5; attempt++) {
                 if (abort.signal.aborted) throw new Error('Cancelled');
                 try {
-                    const bytes = await timedDownload(part, abort.signal, loaded => {
+                    const bytes = await timedDownload(part, abort.signal, (loaded, delta) => {
                         pending.set(part.url, loaded);
-                        report();
+                        report(delta);
                     }, attempt);
                     store(await unpack(part, bytes));
                     completed += part.bytes;
@@ -269,6 +316,7 @@
                 } catch (error) {
                     pending.delete(part.url);
                     if (abort.signal.aborted || attempt === 4) throw error;
+                    retries++;
                     retrying++;
                     report();
                     await wait(600 * 2 ** attempt + Math.random() * 400);
@@ -279,13 +327,63 @@
         async function lane() {
             while (cursor < jobs.length && !abort.signal.aborted) await load(jobs[cursor++]);
         }
+        const ticker = setInterval(report, 1000);
         try {
             report();
-            await Promise.all(Array.from({length: 4}, lane));
+            await Promise.all(Array.from({length: lanes}, lane));
         } catch (error) {
             abort.abort();
             throw error;
+        } finally {
+            clearInterval(ticker);
         }
+    }
+
+    function details(stats) {
+        return ' · ' + message('已缓存 ', 'Cached ') + mib(stats.cached) + ' MiB · ' +
+            Math.round(stats.rate / 1024) + ' KiB/s' + (stats.retries ? ' · ' + message('重试 ', 'Retries ') + stats.retries : '');
+    }
+
+    function setupRegions(engine) {
+        const states = new Map();
+        const regions = window.aiproRegions || {};
+        const queue = [];
+        let active = 0;
+        function pump() {
+            while (active < 2 && queue.length) {
+                const key = queue.shift();
+                const pack = regions[key];
+                active++;
+                download([pack], () => {}, 2).then(() => {
+                    engine.copyToFS('index-' + key + '.pck', pack.buffer.buffer);
+                    states.set(key,'ready');
+                }).catch(() => failed(key)).finally(() => {
+                    delete pack.buffer;
+                    active--;
+                    pump();
+                });
+            }
+        }
+        const failed = key => {
+            states.set(key,'failed');
+            const button = document.createElement('button');
+            button.style.cssText = 'position:fixed;z-index:12;left:25%;top:45%;padding:12px';
+            button.textContent = message('区域资源加载中断，点击重试','Area download interrupted. Tap to retry.');
+            button.onclick = () => { button.remove(); states.delete(key); window.aiproRegionStatus(key); };
+            document.body.appendChild(button);
+        };
+        window.aiproRegionFailed = failed;
+        window.aiproRegionStatus = key => {
+            const pack = regions[key];
+            if (!pack) return 'bundled';
+            if (!states.has(key)) {
+                states.set(key,'loading');
+                if (/^(town|zone)-/.test(key)) queue.unshift(key);
+                else queue.push(key);
+                pump();
+            }
+            return states.get(key);
+        };
     }
 
     function setupWorldDownload(engine, world) {
@@ -318,9 +416,9 @@
             active = true;
             retry.hidden = true;
             try {
-                await download([world], (loaded, total, retrying) => {
+                await download([world], (loaded, total, retrying, stats) => {
                     text.textContent = (retrying ? message('正在重试 · ', 'Retrying · ') : '') +
-                        message('正在加载冒险地图 ', 'Downloading the world ') + mib(loaded) + ' / ' + mib(total) + ' MiB';
+                        message('正在加载冒险地图 ', 'Downloading the world ') + mib(loaded) + ' / ' + mib(total) + ' MiB' + details(stats);
                     bar.max = total;
                     bar.value = loaded;
                 });
@@ -375,11 +473,11 @@
             const build = window.aiproBuildPayload;
             if (!Array.isArray(build) || ![2, 3].includes(build.length)) throw new Error('Missing game payload');
             build[0].stream = appleMobile;
-            await download(build.slice(0, 2), (loaded, total, retrying) => {
+            await download(build.slice(0, 2), (loaded, total, retrying, stats) => {
                 progress.max = total;
                 progress.value = loaded;
                 output.textContent = (retrying ? message('正在重试网络连接 · ', 'Retrying connection · ') : '') +
-                    message('加载游戏资源 ', 'Downloading game files ') + mib(loaded) + ' / ' + mib(total) + ' MiB';
+                    message('加载游戏资源 ', 'Downloading game files ') + mib(loaded) + ' / ' + mib(total) + ' MiB' + details(stats);
             });
             output.textContent = message('正在启动游戏…', 'Starting the game…');
             progress.removeAttribute('value');
@@ -406,6 +504,7 @@
             // The patched web export transfers this ArrayBuffer straight into MEMFS.
             engine.copyToFS('index.pck', build[1].buffer.buffer);
             delete build[1].buffer;
+            setupRegions(engine);
             const loadWorld = build[2] && setupWorldDownload(engine, build[2]);
             await engine.start({args: ['--main-pack', 'index.pck', ...config.args]});
             markLaunch(false, 15000);

@@ -53,6 +53,7 @@ func show_model(species: String) -> bool:
 	if _model == null:
 		source.free()
 		return false
+	_model.model_loaded.connect(_refresh_loaded_model, CONNECT_ONE_SHOT)
 	_model.set_enabled(true)
 	var direction := Vector3(0.28, 0, 1)
 	if species == "Gyarados":
@@ -62,6 +63,11 @@ func show_model(species: String) -> bool:
 	_fit_camera()
 	_preview.show()
 	return true
+
+
+func _refresh_loaded_model() -> void:
+	_bounds = _portrait_bounds() if not full_body else AABB()
+	_fit_camera()
 
 
 func _fit_camera() -> void:

@@ -56,6 +56,8 @@ const WINGED := [
 	"Doduo", "Dodrio", "Aerodactyl", "Articuno", "Zapdos", "Moltres",
 ]
 
+signal model_loaded
+
 var _sprite: Sprite3D
 var _layers: int
 var _shadow: GeometryInstance3D.ShadowCastingSetting
@@ -81,6 +83,19 @@ static func pokemon_height(species: String, sprite_height: float) -> float:
 	return clampf(maxf(sprite_height * 1.22, readable), 0.50, 3.35)
 
 
+static func _pack_key(path: String) -> String:
+	var model := path.get_file().get_basename()
+	if model.begins_with("lets_go_"):
+		return "actor-" + model
+	if path.contains("/kanto/"):
+		return "dex-" + model
+	return ""
+
+
+static func _available(path: String) -> bool:
+	return ResourceLoader.exists(path) or WebRegion.available(_pack_key(path))
+
+
 static func attach(sprite: Sprite3D, species: String, height: float) -> Node3D:
 	var path := ""
 	var asset_height := 1.0
@@ -94,7 +109,7 @@ static func attach(sprite: Sprite3D, species: String, height: float) -> Node3D:
 		var pet := "pikachu" if species == "Pikachu" else "partner_eevee"
 		path = "res://assets/aipro_3d/lets_go_%s.glb" % pet
 		fit_bounds = true
-	elif LETS_GO_CAST.has(species) and ResourceLoader.exists("res://assets/aipro_3d/lets_go_%s.glb" % LETS_GO_CAST[species]):
+	elif LETS_GO_CAST.has(species) and _available("res://assets/aipro_3d/lets_go_%s.glb" % LETS_GO_CAST[species]):
 		path = "res://assets/aipro_3d/lets_go_%s.glb" % LETS_GO_CAST[species]
 		asset_height = 1.73
 	elif species.begins_with("field_"):
@@ -103,42 +118,47 @@ static func attach(sprite: Sprite3D, species: String, height: float) -> Node3D:
 	elif dex_number >= 1 and dex_number <= 151:
 		path = "res://assets/aipro_3d/kanto/%s.glb" % dex_number
 		fit_bounds = true
-	if (path.is_empty() or not ResourceLoader.exists(path)) and MODELS.has(species):
+	if (path.is_empty() or not _available(path)) and MODELS.has(species):
 		fit_bounds = false
 		var entry: Array = MODELS[species]
 		path = "res://assets/aipro_3d/%s.glb" % entry[0]
 		asset_height = float(entry[1])
-	if path.is_empty() or not ResourceLoader.exists(path):
+	if path.is_empty() or not _available(path):
 		return null
 	authored_rig = path.get_file().begins_with("lets_go_")
 	if authored_rig:
 		fit_bounds = false
 		asset_height = 1.73
-	var asset := load(path) as PackedScene
-	if asset == null:
-		return null
 	var rig: Node3D = new()
 	rig.name = "AIPROModel"
 	rig.display_height = height
-	rig._setup(sprite, asset, height / asset_height, species in WINGED, fit_bounds, authored_rig)
+	rig._setup(sprite, path, height / asset_height, species in WINGED, fit_bounds, authored_rig)
 	return rig
 
-
-func _setup(sprite: Sprite3D, asset: PackedScene, size: float, winged: bool, fit_bounds: bool, authored_rig: bool) -> void:
+func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bounds: bool, authored_rig: bool) -> void:
 	_sprite = sprite
 	_layers = sprite.layers
 	_shadow = sprite.cast_shadow
 	visible = false
 	sprite.add_child(self)
-	var model := asset.instantiate() as Node3D
 	_motion = RigMotion.new()
 	_motion.name = "Motion"
 	add_child(_motion)
+	_rest_scale = Vector3.ONE * size
+	scale = _rest_scale
+	var key := _pack_key(path)
+	if key != "" and WebRegion.available(key) and not WebRegion.mounted.has(key):
+		add_to_group("pending_web_model")
+		await WebRegion.ensure(key)
+		remove_from_group("pending_web_model")
+	var asset := load(path) as PackedScene
+	if not asset:
+		push_error("Unable to load model " + path)
+		return
+	var model := asset.instantiate() as Node3D
 	_motion.add_child(model)
 	if fit_bounds:
 		_fit_imported_model(model)
-	_rest_scale = Vector3.ONE * size
-	scale = _rest_scale
 	if authored_rig:
 		# Some imported skin bounds describe bind-space geometry only. Keep the
 		# animated character inside the culling bounds in mesh-local coordinates.
@@ -152,6 +172,7 @@ func _setup(sprite: Sprite3D, asset: PackedScene, size: float, winged: bool, fit
 		for clip in ["Idle", "Walk", "Run", "Fly", "Ride", "Swim"]:
 			if _animation.has_animation(clip):
 				_animation.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+	model_loaded.emit()
 
 
 func _fit_imported_model(model: Node3D) -> void:
@@ -230,6 +251,8 @@ func _face(direction: Vector3, delta: float) -> void:
 
 func pose_rider(direction: Vector3, flying: bool, delta: float) -> void:
 	_face(direction, delta)
+	if _motion.get_child_count() == 0:
+		return
 	if _rider == null:
 		_rider = preload("res://scripts/aipro_rider_pose.gd").new(self)
 	if _clip != &"Seated":

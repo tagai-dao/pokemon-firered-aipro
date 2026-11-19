@@ -87,6 +87,7 @@ static func _prepare_entries(entries: Array, spawn: String, point: Vector3) -> v
 		if selected.has(entry.node):
 			var path: = String(entry.scene)
 			if not _prepared.has(path):
+				await WebRegion.ensure("town-" + path.get_base_dir().get_file())
 				var packed: PackedScene = await AsyncAssets.resource(path)
 				if packed != null:
 					var tree: = Engine.get_main_loop() as SceneTree

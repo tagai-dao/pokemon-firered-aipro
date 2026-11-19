@@ -144,6 +144,9 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 
 	if p and _same_scene(scene_path):
 		SaveGame.checkpoint_web(true)
+	# Keep the arrival covered while models instantiated in the new scene load.
+	while get_tree().has_group("pending_web_model"):
+		await get_tree().process_frame
 	await _warm_black(fade_time > 0.0)
 	await _loading_hold()
 	if fade_time > 0.0:
