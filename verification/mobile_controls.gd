@@ -1,0 +1,72 @@
+extends SceneTree
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _run() -> void:
+	var game = root.get_node("Game")
+	var touch = root.get_node("Touch")
+	var debug = root.get_node("Debug")
+	debug.auto_dialog = true
+	debug.no_encounters = true
+	root.get_node("Settings").mobile_web = true
+	game.state.reset_new_game()
+	var mon = game.state.add_starter("Charmander", 20)
+	mon.moves = ["scratch", "ember", "growl", "leer"]
+	await root.get_node("Transitions").go_to("res://scenes/world/overworld.tscn", "start", true)
+	TranslationServer.set_locale("zh_CN")
+	var font = load("res://assets/fonts/AiproNotoSansSC.ttf")
+	for file in ["zh_CN.json", "zh_CN_dialogue.json", "zh_CN_draft.json"]:
+		var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/i18n/" + file))
+		for translation in catalog.values():
+			for letter in String(translation):
+				var code := String(letter).unicode_at(0)
+				if (code >= 0x3400 and code <= 0x9fff and not font.has_char(code)) or (code >= 0xe000 and code <= 0xf8ff) or code in [0xfffd, 0x25a1, 0x2047]:
+					printerr("Missing or damaged glyph in ", file, ": ", translation)
+					quit(1)
+					return
+	var event := InputEventScreenTouch.new()
+	event.pressed = true
+	touch._input(event)
+	touch._end(0)
+	var hud = game.get_hud()
+	var at: Vector3 = game.get_player().global_position + Vector3(1, 0, 0)
+	var ball = load("res://scripts/world/starter_ball.gd").new()
+	current_scene.add_child(ball)
+	ball.global_position = at
+	var wild = root.get_node("Encounters").spawn_creature({"species":"Pidgey", "level":2}, current_scene, at)
+	for pair in [[ball, "选择"], [wild, "战斗"]]:
+		hud.show_interact_prompt(pair[0])
+		var bar = hud._prompt
+		if not hud.interact_available() or bar.get_child_count() != 1 or not bar.get_child(0).text.begins_with(pair[1]):
+			printerr("Missing touch prompt: ", pair[1])
+			quit(1)
+			return
+		var rect: Rect2 = hud.interact_prompt_rect()
+		touch._begin(5, rect.get_center())
+		if not Input.is_action_pressed("interact"):
+			printerr("Tap missed the overhead prompt")
+			quit(1)
+			return
+		touch._end(5)
+	var battle = root.get_node("Battle")
+	await battle.start_battle(wild)
+	for window_size in [Vector2i(844, 390), Vector2i(667, 290)]:
+		root.size = window_size
+		await process_frame
+		await process_frame
+		var bounds := root.get_visible_rect()
+		if not bounds.encloses(touch.dpad_rect(1)) or touch.dpad_action_at(touch.dpad_rect(1).get_center()) != "pk_down":
+			printerr("Down button out of bounds at ", window_size)
+			quit(1)
+			return
+		for index in 4:
+			var rect: Rect2 = hud.battle_hud.move_rect(index)
+			if not rect.has_area() or not bounds.encloses(rect) or not touch._battle_hit(5, rect.get_center()) or not Input.is_action_pressed("move_%d" % (index + 1)):
+				printerr("Battle move hit test failed at ", window_size, " slot ", index, " rect ", rect)
+				quit(1)
+				return
+			touch._end(5)
+	await battle.end_battle("fled")
+	print("Chinese glyph coverage, touch prompts, down button and all four skill hit targets passed.")
+	quit()

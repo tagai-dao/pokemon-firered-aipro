@@ -806,6 +806,7 @@ func show_interact_prompt(target: Node3D) -> void :
 	_prompt_target = target
 	if _prompt == null:
 		_prompt = HintBar.new()
+		_prompt.world_interaction = true
 		_prompt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(_prompt)
 		_prompt.visible = false

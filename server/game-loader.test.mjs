@@ -98,3 +98,28 @@ test('an interrupted bundle keeps the verified prefix and fetches only the missi
     assert.deepEqual(requests,['/batch',next.url.replace('/payload/', '/_resume/') + '?from=73']);
     assert.deepEqual(saved,[part.url,next.url]);
 });
+
+test('mobile canvas follows browser chrome, safe insets and a stale viewport after rotation', () => {
+    const viewport = {width:844, height:340, scale:1, offsetLeft:0, offsetTop:0, addEventListener(){}};
+    const canvas = {style:{}};
+    const window = {visualViewport:viewport, addEventListener(){}};
+    const context = {
+        navigator:{userAgent:'iPhone',language:'zh-CN'}, location:{pathname:'/'},
+        window, innerWidth:844, innerHeight:390, performance:{getEntriesByType:()=>[]},
+        document:{
+            readyState:'complete', addEventListener(){}, body:{appendChild(){}},
+            createElement:()=>({style:{},setAttribute(){}}), getElementById:()=>canvas,
+        },
+        getComputedStyle:()=>({paddingTop:'3px',paddingLeft:'20px',paddingRight:'24px',paddingBottom:'12px'}),
+    };
+    vm.runInNewContext(loader,context);
+    assert.deepEqual({...window.aiproCanvasArea},{width:800,height:325});
+    assert.equal(canvas.style.left,'20px');
+    assert.equal(canvas.style.top,'3px');
+    context.innerWidth=390;
+    context.innerHeight=844;
+    assert.deepEqual({...window.aiproCanvasArea},{width:346,height:829});
+    viewport.width=390;
+    viewport.height=750;
+    assert.equal(window.aiproCanvasArea.height,735);
+});

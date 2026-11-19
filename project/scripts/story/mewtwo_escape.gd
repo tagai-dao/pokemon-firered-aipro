@@ -11,8 +11,6 @@ const PC: = preload("res://assets/models/gym_kit/pc.glb")
 const SERVER: = preload("res://assets/models/gym_kit/server1.glb")
 const GIOVANNI_SHEET: = preload("res://assets/sprites/npc_giovanni.png")
 const SCIENTIST_SHEET: = preload("res://assets/sprites/npc_scientist.png")
-const BODY_FONT: = "res://assets/fonts/ChakraPetch-Medium.ttf"
-const HEADER_FONT: = "res://assets/fonts/ChakraPetch-Bold.ttf"
 
 
 const PMD_DIR: = "res://assets/pokemon/mewtwo/pmd/"
@@ -372,11 +370,11 @@ func _build_ui() -> void :
 	var col: = VBoxContainer.new()
 	_box.add_child(col)
 	_speaker = Label.new()
-	_speaker.add_theme_font_override("font", load(HEADER_FONT))
+	_speaker.add_theme_font_override("font", UiKit.header_font())
 	_speaker.add_theme_font_size_override("font_size", 20)
 	col.add_child(_speaker)
 	_text = Label.new()
-	_text.add_theme_font_override("font", load(BODY_FONT))
+	_text.add_theme_font_override("font", UiKit.body_font())
 	_text.add_theme_font_size_override("font_size", 28)
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_text)
@@ -386,7 +384,7 @@ func _build_ui() -> void :
 	_card.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_card.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_card.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_card.add_theme_font_override("font", load(HEADER_FONT))
+	_card.add_theme_font_override("font", UiKit.header_font())
 	_card.add_theme_font_size_override("font_size", 44)
 	_card.modulate.a = 0.0
 	add_child(_card)

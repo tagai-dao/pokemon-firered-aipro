@@ -85,7 +85,7 @@ func _ready() -> void :
 	if _def.has("rematch"):
 		_rm_icon = _alert.duplicate() as Label3D
 		_rm_icon.name = "RematchIcon"
-		_rm_icon.text = "⚔"
+		_rm_icon.text = "VS"
 		_rm_icon.font_size = 72
 		_rm_icon.modulate = Color(0.55, 0.85, 1.0)
 		add_child(_rm_icon)

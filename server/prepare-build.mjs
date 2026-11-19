@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const [source, version = 'v0.1.1-web-paged'] = process.argv.slice(2);
+const [source, version = 'v0.1.1-web-touch'] = process.argv.slice(2);
 if (!source || !/^v[0-9]+\.[0-9]+\.[0-9]+(?:-[a-z0-9-]+)?$/.test(version)) throw Error('Usage: node server/prepare-build.mjs <Godot export directory> [version]');
 const here = new URL('.', import.meta.url);
 const target = fileURLToPath(new URL('./static/' + version, here));
@@ -35,13 +35,15 @@ for (const name of files) {
         const audioInit = 'GodotAudio.ctx=ctx;';
         const audioResume = 'GodotAudio.ctx.resume()';
         const screenScale = 'GodotDisplayScreen.hidpi?window.devicePixelRatio||1:1';
-        if (![fetchCall, fileWrite, audioInit, audioResume, screenScale].every(token => original.includes(token))) {
+        const viewportSize = 'width=Math.floor(window.innerWidth*scale);height=Math.floor(window.innerHeight*scale)';
+        if (![viewportSize, fetchCall, fileWrite, audioInit, audioResume, screenScale].every(token => original.includes(token))) {
             throw Error('Unsupported Godot web template: review the loader hooks');
         }
         const script = original
             .replace(fetchCall, 'return (window.aiproFetchEngine || fetch)(file).then(function (response)')
             .replace(audioInit, audioInit + 'window.aiproBindAudio?.(ctx);')
             .replace(audioResume, audioResume + '.catch(()=>{})')
+            .replace(viewportSize, 'const area=window.aiproCanvasArea;width=Math.floor((area?.width??window.innerWidth)*scale);height=Math.floor((area?.height??window.innerHeight)*scale)')
             .replace(screenScale, 'GodotDisplayScreen.hidpi?(window.aiproDisplayScale?.()??(window.devicePixelRatio||1)):1')
             .replace(fileWrite, 'if(buffer.pages){window.aiproMountPack(FS,path,buffer);return}FS.writeFile(path,new Uint8Array(buffer),{canOwn:(path==="index.pck"||path.startsWith("index-")&&path.endsWith(".pck"))&&buffer instanceof ArrayBuffer})');
         await writeFile(join(target, name), script);

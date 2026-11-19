@@ -245,14 +245,7 @@ class Pop extends Control:
 
 	static func heavy_font() -> Font:
 		if _heavy == null:
-			var base: = load("res://assets/fonts/Nunito.ttf") as FontFile
-			if base:
-				var fv: = FontVariation.new()
-				fv.base_font = base
-				fv.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 900}
-				_heavy = fv
-			else:
-				_heavy = UI.font()
+			_heavy = UiKit.styled_font("res://assets/fonts/Nunito.ttf", 900)
 		return _heavy
 
 

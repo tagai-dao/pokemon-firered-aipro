@@ -14,6 +14,47 @@
     const mobileWeb = appleMobile || /Android/i.test(navigator.userAgent);
     if (mobileWeb) {
         window.aiproMobileGraphics = true;
+        function fitMobileCanvas() {
+            const canvas = document.getElementById('canvas');
+            const probe = document.createElement('div');
+            probe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
+            document.body.appendChild(probe);
+            const viewport = window.visualViewport;
+            let bounds, layoutWidth, layoutHeight, visualWidth, visualHeight;
+            const update = () => {
+                layoutWidth = innerWidth;
+                layoutHeight = innerHeight;
+                visualWidth = viewport?.width;
+                visualHeight = viewport?.height;
+                const css = getComputedStyle(probe);
+                const top = parseFloat(css.paddingTop) || 0;
+                const left = parseFloat(css.paddingLeft) || 0;
+                const bottom = parseFloat(css.paddingBottom) || 0;
+                const right = parseFloat(css.paddingRight) || 0;
+                // WebKit can expose pre-rotation visualViewport metrics after window.resize.
+                const current = viewport && (viewport.scale !== 1 || Math.abs(viewport.width - innerWidth) <= 2);
+                const width = current ? Math.min(viewport.width, innerWidth) : innerWidth;
+                const height = current ? Math.min(viewport.height, innerHeight) : innerHeight;
+                bounds = {
+                    width:Math.max(1, Math.floor(width - left - right)),
+                    height:Math.max(1, Math.floor(height - top - bottom)),
+                };
+                canvas.style.position = 'fixed';
+                canvas.style.left = ((current ? viewport.offsetLeft : 0) + left) + 'px';
+                canvas.style.top = ((current ? viewport.offsetTop : 0) + top) + 'px';
+            };
+            update();
+            Object.defineProperty(window, 'aiproCanvasArea', {get() {
+                if (layoutWidth !== innerWidth || layoutHeight !== innerHeight ||
+                    visualWidth !== viewport?.width || visualHeight !== viewport?.height) update();
+                return bounds;
+            }});
+            window.addEventListener('resize', update);
+            viewport?.addEventListener('resize', update);
+            viewport?.addEventListener('scroll', update);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fitMobileCanvas, {once:true});
+        else fitMobileCanvas();
         window.aiproDisplayScale = () => {
             const cssPixels = innerWidth * innerHeight;
             // Limit the physical backing buffer, not the size of the game or touch targets.

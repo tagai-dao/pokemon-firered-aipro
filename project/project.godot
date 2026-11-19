@@ -55,6 +55,10 @@ BattleTower="*res://scripts/challenges/battle_tower.gd"
 
 DiscordPresence="*res://scripts/discord_presence.gd"
 
+[gui]
+
+theme/custom_font="res://assets/fonts/game_default.tres"
+
 [internationalization]
 
 rendering/root_node_layout_direction=1
