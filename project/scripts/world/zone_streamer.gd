@@ -32,6 +32,7 @@ var _loading: = {}
 var _last_instantiated_frame: = -1
 var _sprites_loading: = {}
 var _pending: = {}
+var _web_pending := {}
 var active: = ""
 var _booted: = false
 var _preparing: = ""
@@ -89,6 +90,7 @@ func prepare(spawn: String) -> String:
 		spawn = atlas.start.spawn
 	_preparing = zid
 	if not loaded.has(zid):
+		await WebRegion.ensure("zone-" + zid)
 		var _p1_load: = Time.get_ticks_usec()
 		var packed: PackedScene
 		if _threads:
@@ -330,6 +332,11 @@ func _apply_backdrops() -> void :
 
 
 func _start_load(id: String) -> void :
+	_web_pending[id] = true
+	await WebRegion.ensure("zone-" + id)
+	_web_pending.erase(id)
+	if not is_inside_tree() or loaded.has(id):
+		return
 	_loading[id] = zones[id].scene
 	if _threads:
 		ResourceLoader.load_threaded_request(zones[id].scene)
@@ -373,7 +380,7 @@ func _poll_loading() -> void :
 
 
 func _in_flight(id: String) -> bool:
-	return _loading.has(id) or _pending.has(id) or _sprites_loading.has(id)
+	return _web_pending.has(id) or _loading.has(id) or _pending.has(id) or _sprites_loading.has(id)
 
 
 func _in_range(id: String, pos: Vector3) -> bool:

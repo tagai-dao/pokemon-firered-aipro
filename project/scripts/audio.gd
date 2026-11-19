@@ -311,6 +311,12 @@ func _apply(fade: float) -> void :
 		return
 	var st: AudioStream = null
 	if target != "":
+		if OS.has_feature("web") and target.begins_with("music/"):
+			await WebRegion.ensure("music-" + target.get_file())
+			if target != _target() or _jingle_active or target == current_music:
+				return
+			if _streams.has(target) and _streams[target] == null:
+				_streams.erase(target)
 		st = stream(target)
 		if st == null:
 			return

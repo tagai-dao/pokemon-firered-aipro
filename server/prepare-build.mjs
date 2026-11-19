@@ -1,4 +1,4 @@
-import { access, cp, mkdir, open, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, readdir, cp, mkdir, open, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
@@ -15,13 +15,16 @@ const files = ['index.html','index.js','index.wasm','index.pck','index.png','ind
 const stageFiles = ['index-boot.pck', 'index-world.pck'];
 const staged = await Promise.all(stageFiles.map(name => access(join(source, name)).then(() => true, () => false)));
 if (staged.some(Boolean) && !staged.every(Boolean)) throw Error('Both staged PCK files are required');
-if (staged[0]) files.push(...stageFiles);
+if (staged[0]) {
+    stageFiles.push(...(await readdir(source)).filter(name => /^index-(zone|town|music|dex|actor)-[a-z0-9_]+\.pck$/.test(name)));
+    files.push(...stageFiles);
+}
 const chunkSize = 24 * 1024 * 1024;
 const manifest = {};
-const payloadSize = 4 * 1024 * 1024;
+const payloadSize = 1024 * 1024;
 const payloadRoot = fileURLToPath(new URL('./static/payload/', here));
-const payloadTarget = join(payloadRoot, version);
-await rm(payloadTarget, {recursive: true, force: true});
+const payloadTarget = join(payloadRoot, 'sha256');
+
 await mkdir(payloadTarget, {recursive: true});
 await writeFile(join(payloadRoot, '..', '_headers'), '/payload/*\n  Cache-Control: public, max-age=31536000, immutable, no-transform\n');
 for (const name of files) {
@@ -71,11 +74,27 @@ for (const name of files) {
                 const gzip = compressed.length < bytes.length * 0.90;
                 const data = gzip ? compressed : bytes;
                 const sha256 = createHash('sha256').update(data).digest('hex');
-                const part = name + '.' + sha256 + '.bin';
+                const part = sha256 + '.bin';
                 await writeFile(join(payloadTarget, part), data);
-                payload.push({url: '/payload/' + version + '/' + part, offset, length, bytes: data.length, gzip, sha256});
+                payload.push({url: '/payload/sha256/' + part, offset, length, bytes: data.length, gzip, sha256});
             }
             manifest[name].payload = payload;
+            // Read compatible four-MiB entries left by the previous release locally.
+            const legacy = [];
+            if (['index.wasm','index-boot.pck','index-world.pck'].includes(name)) {
+                for (let offset = 0; offset < size; offset += 4 * payloadSize) {
+                    const length = Math.min(size - offset, 4 * payloadSize);
+                    const raw = Buffer.alloc(length);
+                    if ((await file.read(raw, 0, length, offset)).bytesRead !== length) throw Error('Incomplete legacy group');
+                    const compressed = gzipSync(raw, {level: 3});
+                    const gzip = compressed.length < length * 0.9;
+                    const data = gzip ? compressed : raw;
+                    const sha256 = createHash('sha256').update(data).digest('hex');
+                    const url = '/payload/v0.1.0-web-recovery/' + name + '.' + sha256 + '.bin';
+                    legacy.push({url, offset, length, bytes:data.length, gzip, sha256});
+                }
+            }
+            manifest[name].legacy = legacy;
         }
     } finally { await file.close(); }
 }

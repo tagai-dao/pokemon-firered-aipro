@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Split a Godot 4.7 web PCK into opening assets and a world pack, without changing any resource."""
+from collections import defaultdict
 import argparse
 import re
 import struct
@@ -59,7 +60,32 @@ def split(source):
     count, = U32.unpack_from(raw, directory)
     pos = directory + U32.size
     rows = []
-    companions = set()
+    companions = {}
+    actors = sorted((p.stem for p in (Path(__file__).resolve().parents[1] / "project/assets/aipro_3d").glob("lets_go_*.glb")), key=len, reverse=True)
+    def pack_for(path):
+        path = path.removeprefix("res://")
+        source = Path(path.removesuffix(".import"))
+        if deferred(path) and path.startswith("assets/aipro_3d/kanto/"):
+            number = re.match(r"^(\d+)[_.]", source.name)
+            if number:
+                return "dex-" + number.group(1)
+        if deferred(path) and path.startswith("assets/aipro_3d/lets_go_"):
+            for actor in actors:
+                if source.stem == actor or source.stem.startswith(actor + "_"):
+                    return "actor-" + actor
+
+        if path.startswith("assets/audio/music/") and source.stem in {
+            "celadon", "cerulean", "cinnabar", "cave", "game_corner", "indoors", "lab", "lavender_town",
+            "pallet_town", "pelago", "pewter_gym", "rocket_hideout", "silph_co", "viridian", "viridian_forest",
+            "route_1", "route_3", "route_11", "route_24", "vermilion", "saffron"
+        }:
+            return "music-" + source.stem
+        scene = path.removesuffix(".remap")
+        if scene.startswith("scenes/world/zones/") and scene.endswith(".tscn"):
+            return "zone-" + Path(scene).stem
+        if scene.startswith("scenes/interiors/") and len(scene.split("/")) == 4 and scene.endswith(".tscn"):
+            return "town-" + scene.split("/")[2]
+        return "world" if deferred(path) else "boot"
     for _ in range(count):
         size, = U32.unpack_from(raw, pos)
         pos += U32.size
@@ -71,17 +97,20 @@ def split(source):
             raise ValueError("Unsupported or invalid pack entry")
         path = name.rstrip(b"\0").decode()
         rows.append((path, (name, offset, length, digest, file_flags)))
-        if path.endswith((".import", ".remap")) and deferred(path):
+        if path.endswith((".import", ".remap")):
             content = raw[base + offset:base + offset + length]
-            companions.update(value.decode() for value in re.findall(rb'"res://(\.godot/[^"]+)"', content))
+            for value in re.findall(rb'"res://(\.godot/[^"]+)"', content):
+                key = value.decode()
+                owner = pack_for(path)
+                companions[key] = owner if companions.get(key, owner) == owner else 'boot'
 
-    boot, world = [], []
+    groups = defaultdict(list)
     for path, row in rows:
         key = path.removeprefix("res://")
-        (world if key in companions or deferred(path) else boot).append(row)
-    if not world or not boot:
+        groups[companions.get(key, pack_for(path))].append(row)
+    if not groups["world"] or not groups["boot"]:
         raise ValueError("Expected two nonempty packs")
-    for suffix, entries in (("boot", boot), ("world", world)):
+    for suffix, entries in groups.items():
         target = source.with_name(f"index-{suffix}.pck")
         write_pack(target, raw, header, base, entries)
         print(f"{target}: {len(entries)} entries, {target.stat().st_size / 2**20:.1f} MiB")
