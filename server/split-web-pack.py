@@ -65,6 +65,8 @@ def split(source):
     def pack_for(path):
         path = path.removeprefix("res://")
         source = Path(path.removesuffix(".import"))
+        if path.startswith("assets/ui/portraits/trainers/") and source.suffix == ".png":
+            return "portrait-" + source.stem
         if deferred(path) and path.startswith("assets/aipro_3d/kanto/"):
             number = re.match(r"^(\d+)[_.]", source.name)
             if number:

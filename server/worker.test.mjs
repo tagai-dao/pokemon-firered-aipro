@@ -19,7 +19,7 @@ test('login binds the redirect to the originating browser, and two players excha
         },
     };
     const env = {GAME_STATE, GAME_ORIGIN:'https://pokemon.tagai.fun', TAGAI_ORIGIN:'https://tagai.fun',
-        TAGAI_API:'https://tagai-api.invalid', SESSION_SECRET:'local test secret only 123456789000', ASSET_PREFIX:'v0.1.0-web-regions',
+        TAGAI_API:'https://tagai-api.invalid', SESSION_SECRET:'local test secret only 123456789000', ASSET_PREFIX:'v0.1.0-web-lean',
         GAME_ASSETS: {fetch: async request => new URL(request.url).pathname.endsWith('.html')
             ? new Response('<html><head></head><body></body></html>') : new Response(new Uint8Array([1, 2, 3]))}};
     t.mock.method(globalThis, 'fetch', async (url, init) => {
@@ -80,14 +80,14 @@ test('login binds the redirect to the originating browser, and two players excha
 
     const bookmark = await call('/game/v0.1.0-title-login/index.html?source=bookmark');
     assert.equal(bookmark.status, 302);
-    assert.equal(bookmark.headers.get('Location'), '/game/v0.1.0-web-regions/index.html?source=bookmark');
+    assert.equal(bookmark.headers.get('Location'), '/game/v0.1.0-web-lean/index.html?source=bookmark');
     const compactURL = await call('/game/v0.1.0-web-compact/index.html');
     assert.equal(compactURL.status, 302);
-    assert.equal(compactURL.headers.get('Location'), '/game/v0.1.0-web-regions/index.html');
+    assert.equal(compactURL.headers.get('Location'), '/game/v0.1.0-web-lean/index.html');
     const installedURL = await call('/game/v0.1.0-web-staged/index.html?title=1');
     assert.equal(installedURL.status, 302);
-    assert.equal(installedURL.headers.get('Location'), '/game/v0.1.0-web-regions/index.html?title=1');
-    const title = await call('/game/v0.1.0-web-regions/index.html');
+    assert.equal(installedURL.headers.get('Location'), '/game/v0.1.0-web-lean/index.html?title=1');
+    const title = await call('/game/v0.1.0-web-lean/index.html');
     assert.equal(title.status, 200);
     assert.match(await title.text(), /window.aiproPlayer=""/);
     assert.equal((await call('/auth/start', 'POST', {action:'invalid'}, env.GAME_ORIGIN)).status, 400);
@@ -99,9 +99,9 @@ test('login binds the redirect to the originating browser, and two players excha
     assert.equal(existing.headers.has('Set-Cookie'), false);
     const {player} = await (await call('/api/session','GET',null,null,host)).json();
     assert.match(player, /^[0-9a-f]{64}$/);
-    const html = await (await call('/game/v0.1.0-web-regions/index.html','GET',null,null,host)).text();
+    const html = await (await call('/game/v0.1.0-web-lean/index.html','GET',null,null,host)).text();
     assert.ok(html.includes(player));
-    const part = await call('/game/v0.1.0-web-regions/index.wasm','GET',null,null,host);
+    const part = await call('/game/v0.1.0-web-lean/index.wasm','GET',null,null,host);
     assert.deepEqual(new Uint8Array(await part.arrayBuffer()), new Uint8Array([1,2,3,1,2,3]));
 
     for (const [kind,v] of [['trade',1],['battle',2]]) {
@@ -119,4 +119,23 @@ test('login binds the redirect to the originating browser, and two players excha
         assert.equal((await call(room + '?pin=1234','DELETE',null,env.GAME_ORIGIN,guest)).status,403);
         assert.equal((await call(room + '?pin=1234','DELETE',null,env.GAME_ORIGIN,host)).status,200);
     }
+});
+
+test('partial download only returns the requested suffix even when static assets ignore Range', async () => {
+    const name = 'b'.repeat(64) + '.bin';
+    const env = {GAME_ASSETS:{fetch:async req=>{
+        assert.equal(new URL(req.url).pathname,'/payload/sha256/' + name);
+        return new Response(new Uint8Array([1,2,3,4,5]));
+    }}};
+    const request = start => new Request('https://test.invalid/_resume/sha256/' + name,{headers:{Range:'bytes='+start+'-'}});
+    const response = await worker.fetch(request(2),env);
+    assert.equal(response.status,206);
+    assert.equal(response.headers.get('Content-Range'),'bytes 2-4/5');
+    assert.deepEqual([...new Uint8Array(await response.arrayBuffer())],[3,4,5]);
+    assert.equal((await worker.fetch(request(5),env)).status,416);
+    const resumed = await worker.fetch(new Request('https://test.invalid/_resume/sha256/' + name + '?from=4'),env);
+    assert.deepEqual([...new Uint8Array(await resumed.arrayBuffer())],[5]);
+    const slice = await worker.fetch(new Request('https://test.invalid/_resume/sha256/' + name + '?from=1&end=3'),env);
+    assert.equal(slice.headers.get('Content-Range'),'bytes 1-2/5');
+    assert.deepEqual([...new Uint8Array(await slice.arrayBuffer())],[2,3]);
 });

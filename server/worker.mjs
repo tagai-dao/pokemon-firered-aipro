@@ -75,15 +75,15 @@ async function gameAsset(req, env, pathname, player) {
         const files = builds[version];
         const staged = files['index-world.pck'] && files['index-boot.pck'];
         const payload = (staged ? ['index.wasm', 'index-boot.pck', 'index-world.pck'] : ['index.wasm', 'index.pck']).map(file => ({
-            size: builds[version][file].size, parts: files[file].payload, legacy: files[file].legacy,
+            size: builds[version][file].size, parts: files[file].payload, legacy: files[file].legacy, bundles: files[file].bundles,
         }));
-        const regions = Object.fromEntries(Object.entries(files).filter(([name]) => /^index-(zone|town|music|dex|actor)-/.test(name)).map(([name, info]) =>
+        const regions = Object.fromEntries(Object.entries(files).filter(([name]) => /^index-(zone|town|music|dex|actor|portrait)-/.test(name)).map(([name, info]) =>
             [name.slice(6, -4), {size: info.size, parts: info.payload}]));
         if (payload.every(file => file.parts)) {
             html = html.replace('src="index.js"', 'src="index.js?payload=2"')
                 .replace('engine.startGame({', 'window.aiproStartGame(engine, GODOT_CONFIG, {')
                 .replace("setStatusMode('notice');", "setStatusMode('notice'); window.aiproAddLoadRetry(statusNotice);")
-                .replace('</head>', '<style>.aipro-load-detail{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:white;text-shadow:0 1px 3px black;font:16px system-ui;pointer-events:none} #status-notice button{margin-top:1em;padding:0.5em 1em}</style><script>window.aiproBuildPayload=' + JSON.stringify(payload) + ';window.aiproRegions=' + JSON.stringify(regions) + ';</script><script src="/public/game-loader.js?v=7"></script></head>');
+                .replace('</head>', '<style>.aipro-load-detail{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:white;text-shadow:0 1px 3px black;font:16px system-ui;pointer-events:none} #status-notice button{margin-top:1em;padding:0.5em 1em}</style><script>window.aiproBuildPayload=' + JSON.stringify(payload) + ';window.aiproRegions=' + JSON.stringify(regions) + ';</script><script src="/public/game-loader.js?v=13"></script></head>');
         }
         return new Response(html.replace('</head>', installHead + '<script>window.aiproPlayer=' + JSON.stringify(player ?? '') + ';</script><script src="/game-login.js"></script></head>'), {headers});
     }
@@ -110,6 +110,27 @@ export default {
     async fetch(req, env) {
         const url = new URL(req.url);
         const path = url.pathname;
+        if (req.method === 'GET' && /^\/_resume\/sha256\/[a-f0-9]{64}\.bin$/.test(path)) {
+            const offset = url.searchParams.get('from') ?? /^bytes=(\d+)-$/.exec(req.headers.get('Range') || '')?.[1];
+            if (!/^\d{1,7}$/.test(offset || '')) return new Response(null, {status:416});
+            const source = new URL(path.replace('/_resume/', '/payload/'), url);
+            const response = await env.GAME_ASSETS.fetch(new Request(source, {headers:{'Accept-Encoding':'identity'}}));
+            if (!response.ok) return new Response(null, {status:response.status});
+            const start = Number(offset);
+            if (Number(response.headers.get('Content-Length')) > 1048576) {
+                await response.body?.cancel();
+                return new Response(null, {status:416});
+            }
+            const bytes = new Uint8Array(await response.arrayBuffer());
+            const size = bytes.length;
+            if (size <= start || size > 1048576) return new Response(null, {status:416});
+            const end = Number(url.searchParams.get('end') ?? size);
+            if (!Number.isSafeInteger(end) || end <= start || end > size) return new Response(null, {status:416});
+            return new Response(bytes.subarray(start, end), {status:206, headers:{
+                'Content-Type':'application/octet-stream', 'Cache-Control':'no-store, no-transform',
+                'Content-Range': 'bytes ' + start + '-' + (end - 1) + '/' + size,
+            }});
+        }
         const origin = req.headers.get('Origin');
         const cors = {'Access-Control-Allow-Origin': env.TAGAI_ORIGIN, Vary: 'Origin'};
         const session = await readSession(req, env);
@@ -146,7 +167,7 @@ export default {
             headers: { ...confidential, 'Content-Type': 'text/javascript; charset=utf-8' },
         });
         if (['GET', 'HEAD'].includes(req.method) &&
-            /^\/game\/v0\.1\.0-(?:title-login|web-compact|web-staged|web-recovery)(?:\/index\.html|\/)?$/.test(path) &&
+            /^\/game\/v0\.1\.0-(?:title-login|web-compact|web-staged|web-recovery|web-regions)(?:\/index\.html|\/)?$/.test(path) &&
             path.split('/')[2] !== env.ASSET_PREFIX) {
             const target = '/game/' + env.ASSET_PREFIX + '/index.html' + url.search;
             return new Response(null, {status: 302, headers: {...confidential, Location: target}});

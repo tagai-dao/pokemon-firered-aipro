@@ -449,7 +449,7 @@ class Notice extends Control:
 		_rect = ClubUi.SAVE_DIALOG
 		_title = "BEFORE YOU CONNECT"
 		_code = "S"
-		_body = question
+		_body = Dialogue.fill_text(question)
 		_asking = true
 		_yes = false
 		_hint = "SAVING NOW KEEPS YOUR PARTY AND PROGRESS SAFE."
@@ -467,7 +467,7 @@ class Notice extends Control:
 		_rect = Rect2(400, 240, 480, 190)
 		_title = "TRADE"
 		_code = "!"
-		_body = "\n".join(PackedStringArray(lines))
+		_body = "\n".join(Dialogue.fill_lines(lines))
 		_asking = false
 		_hint = ""
 		_open()
@@ -483,7 +483,7 @@ class Notice extends Control:
 		_rect = ClubUi.ERROR_DIALOG
 		_title = "CONNECTION ENDED"
 		_code = reason_code(reason)
-		_body = text
+		_body = Dialogue.fill_text(text)
 		_asking = false
 		_hint = "NOTHING CHANGED. YOUR PARTY AND SAVE ARE UNTOUCHED."
 		_open()

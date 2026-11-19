@@ -18,7 +18,7 @@ func _ready() -> void:
 		if messages is Dictionary:
 			for key in messages:
 				chinese.add_message(key, messages[key])
-				if " " in key or "\n" in key:
+				if not String(key).is_empty():
 					_dialogue_keys[_compact(key).to_lower()] = messages[key]
 	chinese.add_message("Pokémon", "宝可梦")
 	chinese.add_message("POKéMON", "宝可梦")
@@ -41,13 +41,19 @@ func text(source: String) -> String:
 	if source.is_empty() or TranslationServer.get_locale() != "zh_CN":
 		return source
 	var normalized := source.replace("\\n", "\n").replace("\\l", "\n").strip_edges()
-	var exact := String(TranslationServer.translate(normalized))
+	var exact := String(TranslationServer.translate(source))
+	if exact != source:
+		return exact
+	exact = String(TranslationServer.translate(normalized))
 	if exact != normalized:
 		return exact
 	if _formatted.has(source):
 		return _formatted[source]
 	var result := source
 	var compact := _compact(normalized)
+	var canonical := compact.to_lower()
+	if _dialogue_keys.has(canonical):
+		return _dialogue_keys[canonical]
 	for format in _formats:
 		if not compact.begins_with(format.prefix) or not compact.ends_with(format.suffix):
 			continue
@@ -57,7 +63,7 @@ func text(source: String) -> String:
 		var parts: Array = format.parts
 		result = parts[0]
 		for i in range(1, parts.size()):
-			result += String(TranslationServer.translate(matched.get_string(i))) + parts[i]
+			result += String(_dialogue_keys.get(_compact(matched.get_string(i)).to_lower(), TranslationServer.translate(matched.get_string(i)))) + parts[i]
 		break
 	if _formatted.size() >= CACHE_LIMIT:
 		_formatted.clear()
@@ -66,12 +72,15 @@ func text(source: String) -> String:
 
 
 func _compact(source: String) -> String:
-	return _whitespace.sub(source.replace("’", "'").replace("‘", "'"), " ", true).strip_edges()
+	return _whitespace.sub(source.replace("\\n", " ").replace("\\l", " ").replace("\\p", " ").replace("’", "'").replace("‘", "'"), " ", true).strip_edges()
 
 
 func dialogue(source: String) -> String:
 	if TranslationServer.get_locale() != "zh_CN":
 		return source
+	var whole := text(source)
+	if whole != source:
+		return whole.replace("\\p", "\n").replace("\\n", "\n").replace("\\l", "\n")
 	var pages := source.split("\\p")
 	for i in pages.size():
 		var page := pages[i].replace("\\n", "\n").replace("\\l", "\n").strip_edges()
