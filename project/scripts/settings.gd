@@ -67,12 +67,12 @@ const MOBILE_MAX_PHYSICS_STEPS: = 2
 const MOBILE_PHYSICS_HZ: = 30
 
 
-var ios_web := false
+var mobile_web := false
 
 
 func _ready() -> void :
-	ios_web = OS.has_feature("web_ios") or (OS.has_feature("web") and bool(JavaScriptBridge.eval("!!window.aiproIosGraphics")))
-	if ios_web:
+	mobile_web = OS.has_feature("web_ios") or (OS.has_feature("web") and bool(JavaScriptBridge.eval("!!window.aiproMobileGraphics")))
+	if mobile_web:
 		Engine.max_fps = 30
 	if OS.has_feature("mobile") or "--mobile-physics-cap" in OS.get_cmdline_user_args():
 		Engine.max_physics_steps_per_frame = MOBILE_MAX_PHYSICS_STEPS
@@ -111,7 +111,7 @@ func apply_render_scale() -> void :
 		return
 	vp.scaling_3d_scale = render_scale(float(mini(get_window().size.x, get_window().size.y)))
 
-	var fsr: = not ios_web and vp.scaling_3d_scale < 1.0 and RenderingServer.get_current_rendering_method() == "forward_plus"
+	var fsr: = not mobile_web and vp.scaling_3d_scale < 1.0 and RenderingServer.get_current_rendering_method() == "forward_plus"
 	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if fsr else Viewport.SCALING_3D_MODE_BILINEAR
 
 
@@ -297,7 +297,7 @@ func apply_window_mode() -> void :
 
 
 func is_high() -> bool:
-	return quality >= 1 and not ios_web
+	return quality >= 1 and not mobile_web
 
 
 

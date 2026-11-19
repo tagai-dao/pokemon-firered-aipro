@@ -57,7 +57,7 @@ func _exit_tree() -> void :
 
 func _ready() -> void :
 	add_to_group("zone_streamer")
-	if Settings.ios_web:
+	if Settings.mobile_web:
 		neighbor_range = minf(neighbor_range, 24.0)
 		unload_margin = minf(unload_margin, 8.0)
 	var title_layer: = CanvasLayer.new()
@@ -142,7 +142,7 @@ func prepare(spawn: String) -> String:
 	preload("res://scripts/world/spawn_queue.gd").flush()
 
 	var pw: Node = loaded[zid].get_node_or_null("World")
-	if not Settings.ios_web and pw != null and pw.has_method("prewarm_programs"):
+	if not Settings.mobile_web and pw != null and pw.has_method("prewarm_programs"):
 		var _p1_pw: = Time.get_ticks_usec()
 		await pw.prewarm_programs()
 		P1Prof.span("zone prepare %s prewarm" % zid, Time.get_ticks_usec() - _p1_pw)
@@ -222,7 +222,7 @@ func _process(_d: float) -> void :
 	var here: = _zone_at(p.global_position)
 	if here != "" and here != active:
 		_set_active(here, announce)
-	if not Settings.ios_web or not Transitions.busy():
+	if not Settings.mobile_web or not Transitions.busy():
 		_request_nearby(p.global_position)
 	_unload_far(p.global_position)
 
@@ -505,7 +505,7 @@ func _unload_far(pos: Vector3) -> void :
 	if active == "":
 		return
 	var keep: = [active]
-	if not Settings.ios_web:
+	if not Settings.mobile_web:
 		keep.append_array(zones[active].neighbors)
 	if _preparing != "":
 		keep.append(_preparing)

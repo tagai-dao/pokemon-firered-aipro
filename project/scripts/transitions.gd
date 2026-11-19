@@ -90,13 +90,13 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 
 
 
-	if _same_scene(scene_path) and (not pending_point.is_finite() or (Settings.ios_web and get_tree().current_scene.has_method("prepare_arrival_async"))):
+	if _same_scene(scene_path) and (not pending_point.is_finite() or (Settings.mobile_web and get_tree().current_scene.has_method("prepare_arrival_async"))):
 		P1Prof.note("go_to %s same scene: keep instance" % _p1_tag)
 		for c in out_nodes:
 			if is_instance_valid(c):
 				c.queue_free()
 	else:
-		if Settings.ios_web and get_tree().current_scene != null:
+		if Settings.mobile_web and get_tree().current_scene != null:
 			# Free the outgoing map before loading and prewarming the next one.
 			get_tree().unload_current_scene()
 			await get_tree().process_frame

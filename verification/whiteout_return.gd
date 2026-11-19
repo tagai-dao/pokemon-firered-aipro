@@ -10,7 +10,7 @@ func _run() -> void:
 	debug.auto_dialog = true
 	debug.auto_test_party = false
 	debug.no_encounters = true
-	root.get_node("Settings").ios_web = true
+	root.get_node("Settings").mobile_web = true
 	game.state.reset_new_game()
 	var mon = game.state.add_starter("Charmander", 5)
 	var home: Dictionary = game.state.heal_point()

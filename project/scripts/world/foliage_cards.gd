@@ -58,6 +58,7 @@ static func _sort(data: Dictionary) -> Dictionary:
 		if plant.get("wall_cover", false): stats.bushes += 1
 	for key in groups:
 		groups[key]["buffer"] = PackedFloat32Array(groups[key].rows)
+		groups[key].erase("rows")
 	return {"groups": groups, "stats": stats}
 
 

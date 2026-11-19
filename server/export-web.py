@@ -26,7 +26,12 @@ def configure_web_copy(project):
         if "foliage_cards" in data:
             sidecar = project / "data/zone_foliage" / path.name
             sidecar.parent.mkdir(exist_ok=True)
-            sidecar.write_text(json.dumps(data.pop("foliage_cards"), separators=(",", ":")))
+            cards = data.pop("foliage_cards")
+            sidecar.write_text(json.dumps(cards, separators=(",", ":")))
+            mobile = project / "data/mobile_foliage" / path.name
+            mobile.parent.mkdir(exist_ok=True)
+            mobile.write_text(json.dumps(cards[::5], separators=(",", ":")))
+            data["mobile_foliage_file"] = "res://data/mobile_foliage/" + path.name
             data["foliage_file"] = "res://data/zone_foliage/" + path.name
         path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
 

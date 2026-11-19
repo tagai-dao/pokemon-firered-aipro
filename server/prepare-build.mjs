@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const [source, version = 'v0.1.1-web'] = process.argv.slice(2);
+const [source, version = 'v0.1.1-web-mobile'] = process.argv.slice(2);
 if (!source || !/^v[0-9]+\.[0-9]+\.[0-9]+(?:-[a-z0-9-]+)?$/.test(version)) throw Error('Usage: node server/prepare-build.mjs <Godot export directory> [version]');
 const here = new URL('.', import.meta.url);
 const target = fileURLToPath(new URL('./static/' + version, here));
@@ -16,7 +16,7 @@ const stageFiles = ['index-boot.pck', 'index-world.pck'];
 const staged = await Promise.all(stageFiles.map(name => access(join(source, name)).then(() => true, () => false)));
 if (staged.some(Boolean) && !staged.every(Boolean)) throw Error('Both staged PCK files are required');
 if (staged[0]) {
-    stageFiles.push(...(await readdir(source)).filter(name => /^index-(zone|town|music|dex|actor|portrait)-[a-z0-9_]+\.pck$/.test(name)));
+    stageFiles.push(...(await readdir(source)).filter(name => /^index-(mobile-zone|zone|town|music|dex|actor|portrait)-[a-z0-9_]+\.pck$/.test(name)));
     files.push(...stageFiles);
 }
 const chunkSize = 24 * 1024 * 1024;

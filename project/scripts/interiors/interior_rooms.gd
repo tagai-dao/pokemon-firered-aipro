@@ -63,7 +63,7 @@ static func release_scene_cache() -> void:
 
 # A return point may come from an older save and contain only a scene and coordinates.
 static func prefetch_return(scene: String, point: Vector3) -> void:
-	if not Settings.ios_web or not scene.begins_with("res://scenes/interiors/"):
+	if not Settings.mobile_web or not scene.begins_with("res://scenes/interiors/"):
 		return
 	var window := JavaScriptBridge.get_interface("window") if OS.has_feature("web") else null
 	if window == null or window.aiproPrefetchRegion == null:

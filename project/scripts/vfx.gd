@@ -653,6 +653,8 @@ static var _warmed_fx: = {}
 
 
 func warm_combatants(combatants: Array) -> void :
+	if Settings.mobile_web:
+		return
 	if DisplayServer.get_name() == "headless":
 		warm_impact()
 		warm_dash()

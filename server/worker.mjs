@@ -77,13 +77,13 @@ async function gameAsset(req, env, pathname, player) {
         const payload = (staged ? ['index.wasm', 'index-boot.pck', 'index-world.pck'] : ['index.wasm', 'index.pck']).map(file => ({
             size: builds[version][file].size, parts: files[file].payload, legacy: files[file].legacy, bundles: files[file].bundles,
         }));
-        const regions = Object.fromEntries(Object.entries(files).filter(([name]) => /^index-(zone|town|music|dex|actor|portrait)-/.test(name)).map(([name, info]) =>
+        const regions = Object.fromEntries(Object.entries(files).filter(([name]) => /^index-(mobile-zone|zone|town|music|dex|actor|portrait)-/.test(name)).map(([name, info]) =>
             [name.slice(6, -4), {size: info.size, parts: info.payload}]));
         if (payload.every(file => file.parts)) {
             html = html.replace('src="index.js"', 'src="index.js?payload=2"')
                 .replace('engine.startGame({', 'window.aiproStartGame(engine, GODOT_CONFIG, {')
                 .replace("setStatusMode('notice');", "setStatusMode('notice'); window.aiproAddLoadRetry(statusNotice);")
-                .replace('</head>', '<style>.aipro-load-detail{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:white;text-shadow:0 1px 3px black;font:16px system-ui;pointer-events:none} #status-notice button{margin-top:1em;padding:0.5em 1em}</style><script>window.aiproBuildPayload=' + JSON.stringify(payload) + ';window.aiproRegions=' + JSON.stringify(regions) + ';</script><script src="/public/game-loader.js?v=14"></script></head>');
+                .replace('</head>', '<style>.aipro-load-detail{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:white;text-shadow:0 1px 3px black;font:16px system-ui;pointer-events:none} #status-notice button{margin-top:1em;padding:0.5em 1em}</style><script>window.aiproBuildPayload=' + JSON.stringify(payload) + ';window.aiproRegions=' + JSON.stringify(regions) + ';</script><script src="/public/game-loader.js?v=15"></script></head>');
         }
         return new Response(html.replace('</head>', installHead + '<script>window.aiproPlayer=' + JSON.stringify(player ?? '') + ';</script><script src="/game-login.js"></script></head>'), {headers});
     }
@@ -167,7 +167,7 @@ export default {
             headers: { ...confidential, 'Content-Type': 'text/javascript; charset=utf-8' },
         });
         if (['GET', 'HEAD'].includes(req.method) &&
-            /^\/game\/v0\.1\.0-(?:title-login|web-compact|web-staged|web-recovery|web-regions|web-lean|web-return)(?:\/index\.html|\/)?$/.test(path) &&
+            /^\/game\/(?:v0\.1\.1-web|v0\.1\.0-(?:title-login|web-compact|web-staged|web-recovery|web-regions|web-lean|web-return))(?:\/index\.html|\/)?$/.test(path) &&
             path.split('/')[2] !== env.ASSET_PREFIX) {
             const target = '/game/' + env.ASSET_PREFIX + '/index.html' + url.search;
             return new Response(null, {status: 302, headers: {...confidential, Location: target}});

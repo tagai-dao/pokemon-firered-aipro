@@ -105,7 +105,8 @@ const PREFETCH_IN_FLIGHT: = 2
 static func _read_build_map(path: String) -> Variant:
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if parsed is Dictionary and parsed.has("foliage_file"):
-		var cards = JSON.parse_string(FileAccess.get_file_as_string(parsed.foliage_file))
+		var file: String = parsed.get("mobile_foliage_file", parsed.foliage_file) if Settings.mobile_web else parsed.foliage_file
+		var cards = JSON.parse_string(FileAccess.get_file_as_string(file))
 		if not cards is Array:
 			push_error("Missing foliage data for " + path)
 			return null

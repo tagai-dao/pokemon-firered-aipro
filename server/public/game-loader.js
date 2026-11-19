@@ -11,8 +11,9 @@
     // iPad can report a desktop user agent even in a Home Screen web app.
     const appleMobile = /iP(hone|od|ad)/.test(navigator.userAgent) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    if (appleMobile) {
-        window.aiproIosGraphics = true;
+    const mobileWeb = appleMobile || /Android/i.test(navigator.userAgent);
+    if (mobileWeb) {
+        window.aiproMobileGraphics = true;
         window.aiproDisplayScale = () => {
             const cssPixels = innerWidth * innerHeight;
             // Limit the physical backing buffer, not the size of the game or touch targets.
@@ -21,7 +22,7 @@
     }
 
     function setupRecovery() {
-        if (!appleMobile || !/^[a-f0-9]{64}$/.test(window.aiproPlayer || '')) return;
+        if (!mobileWeb || !/^[a-f0-9]{64}$/.test(window.aiproPlayer || '')) return;
         const key = 'aipro-ios-checkpoint-v1:' + window.aiproPlayer;
         const read = () => {
             try {
@@ -130,7 +131,7 @@
     let launchAction;
     let launchMarker;
     function hasInterruptedLaunch() {
-        if (!appleMobile) return false;
+        if (!mobileWeb) return false;
         try {
             const previous = JSON.parse(sessionStorage.getItem(launchKey));
             if (!previous || Date.now() - previous.time >= 120000) return false;
@@ -143,7 +144,7 @@
     }
 
     function markLaunch(running, graceMs = 0) {
-        if (!appleMobile) return;
+        if (!mobileWeb) return;
         try {
             if (running) {
                 launchMarker = JSON.stringify({time: Date.now(), action: launchAction});
@@ -474,9 +475,9 @@
         const speculative = new Set();
         let active = 0;
         function pump() {
-            while (active < (appleMobile ? 1 : 2) && queue.length) {
+            while (active < (mobileWeb ? 1 : 2) && queue.length) {
                 const key = queue.shift();
-                const pack = regions[key];
+                const pack = (mobileWeb && regions['mobile-' + key]) || regions[key];
                 active++;
                 download([pack], () => {}, 2).then(() => {
                     engine.copyToFS('index-' + key + '.pck', pack.buffer.buffer);
@@ -501,7 +502,7 @@
         };
         window.aiproRegionFailed = failed;
         window.aiproPrefetchRegion = key => {
-            if (!regions[key] || states.has(key)) return;
+            if (mobileWeb || !regions[key] || states.has(key)) return;
             speculative.add(key);
             states.set(key,'loading');
             queue.push(key);
@@ -610,7 +611,7 @@
             }
             const build = window.aiproBuildPayload;
             if (!Array.isArray(build) || ![2, 3].includes(build.length)) throw new Error('Missing game payload');
-            build[0].stream = appleMobile;
+            build[0].stream = mobileWeb;
             await download(build.slice(0, 2), (loaded, total, retrying, stats) => {
                 progress.max = total;
                 progress.value = loaded;
@@ -647,7 +648,7 @@
             await engine.start({args: ['--main-pack', 'index.pck', ...config.args]});
             markLaunch(false, 15000);
             if (loadWorld) {
-                if (appleMobile) requestAnimationFrame(() => requestAnimationFrame(loadWorld));
+                if (mobileWeb) requestAnimationFrame(() => requestAnimationFrame(loadWorld));
                 else void loadWorld();
             }
         } catch (error) {
@@ -672,7 +673,8 @@
             location.reload();
         });
         notice.appendChild(retry);
-        if (appleMobile) {
+        const mobileWeb = appleMobile || /Android/i.test(navigator.userAgent);
+    if (mobileWeb) {
             const title = document.createElement('a');
             const url = new URL(location.href);
             url.hash = '';
