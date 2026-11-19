@@ -83,7 +83,7 @@ async function gameAsset(req, env, pathname, player) {
             html = html.replace('src="index.js"', 'src="index.js?payload=2"')
                 .replace('engine.startGame({', 'window.aiproStartGame(engine, GODOT_CONFIG, {')
                 .replace("setStatusMode('notice');", "setStatusMode('notice'); window.aiproAddLoadRetry(statusNotice);")
-                .replace('</head>', '<style>.aipro-load-detail{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:white;text-shadow:0 1px 3px black;font:16px system-ui;pointer-events:none} #status-notice button{margin-top:1em;padding:0.5em 1em}</style><script>window.aiproBuildPayload=' + JSON.stringify(payload) + ';window.aiproRegions=' + JSON.stringify(regions) + ';</script><script src="/public/game-loader.js?v=11"></script></head>');
+                .replace('</head>', '<style>.aipro-load-detail{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:white;text-shadow:0 1px 3px black;font:16px system-ui;pointer-events:none} #status-notice button{margin-top:1em;padding:0.5em 1em}</style><script>window.aiproBuildPayload=' + JSON.stringify(payload) + ';window.aiproRegions=' + JSON.stringify(regions) + ';</script><script src="/public/game-loader.js?v=12"></script></head>');
         }
         return new Response(html.replace('</head>', installHead + '<script>window.aiproPlayer=' + JSON.stringify(player ?? '') + ';</script><script src="/game-login.js"></script></head>'), {headers});
     }
@@ -124,9 +124,11 @@ export default {
             const bytes = new Uint8Array(await response.arrayBuffer());
             const size = bytes.length;
             if (size <= start || size > 1048576) return new Response(null, {status:416});
-            return new Response(bytes.subarray(start), {status:206, headers:{
+            const end = Number(url.searchParams.get('end') ?? size);
+            if (!Number.isSafeInteger(end) || end <= start || end > size) return new Response(null, {status:416});
+            return new Response(bytes.subarray(start, end), {status:206, headers:{
                 'Content-Type':'application/octet-stream', 'Cache-Control':'no-store, no-transform',
-                'Content-Range': 'bytes ' + start + '-' + (size - 1) + '/' + size,
+                'Content-Range': 'bytes ' + start + '-' + (end - 1) + '/' + size,
             }});
         }
         const origin = req.headers.get('Origin');

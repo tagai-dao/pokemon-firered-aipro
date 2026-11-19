@@ -135,4 +135,7 @@ test('partial download only returns the requested suffix even when static assets
     assert.equal((await worker.fetch(request(5),env)).status,416);
     const resumed = await worker.fetch(new Request('https://test.invalid/_resume/sha256/' + name + '?from=4'),env);
     assert.deepEqual([...new Uint8Array(await resumed.arrayBuffer())],[5]);
+    const slice = await worker.fetch(new Request('https://test.invalid/_resume/sha256/' + name + '?from=1&end=3'),env);
+    assert.equal(slice.headers.get('Content-Range'),'bytes 1-2/5');
+    assert.deepEqual([...new Uint8Array(await slice.arrayBuffer())],[2,3]);
 });

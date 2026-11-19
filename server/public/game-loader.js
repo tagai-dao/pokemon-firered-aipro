@@ -168,7 +168,7 @@
         return fetch(path);
     };
 
-    async function timedDownload(part, signal, report, attempt, partial) {
+    async function timedDownload(part, signal, report, attempt, partial, smallResponses) {
         const controller = new AbortController();
         const cancel = () => controller.abort();
         signal.addEventListener('abort', cancel, {once: true});
@@ -181,15 +181,19 @@
         try {
             watchdog(true);
             const start = partial.loaded;
-            const headers = start ? {Range: 'bytes=' + start + '-'} : {};
-            const url = start ? part.url.replace('/payload/sha256/', '/_resume/sha256/') + '?from=' + start : part.url;
+            const end = smallResponses ? Math.min(part.bytes, start + 192 * 1024) : part.bytes;
+            const bounded = end < part.bytes;
+            const ranged = start > 0 || bounded;
+            const headers = ranged ? {Range: 'bytes=' + start + '-' + (bounded ? end - 1 : '')} : {};
+            const url = ranged ? part.url.replace('/payload/sha256/', '/_resume/sha256/') +
+                '?from=' + start + (bounded ? '&end=' + end : '') : part.url;
             const response = await fetch(url, {signal: controller.signal, credentials: 'omit', headers, cache: attempt ? 'reload' : 'default'});
             if (!response.ok || !response.body) {
                 if (start && response.status === 416) partial.loaded = 0;
                 throw new Error('HTTP ' + response.status);
             }
             if (response.status === 206) {
-                const expected = 'bytes ' + start + '-' + (part.bytes - 1) + '/' + part.bytes;
+                const expected = 'bytes ' + start + '-' + (end - 1) + '/' + part.bytes;
                 if (response.headers.get('Content-Range') !== expected) {
                     partial.loaded = 0;
                     await response.body.cancel();
@@ -200,22 +204,22 @@
             }
             const data = partial.data;
             const reader = response.body.getReader();
+            const limit = response.status === 206 ? end : part.bytes;
             let loaded = partial.loaded;
             try {
                 while (true) {
                     const {value, done} = await reader.read();
                     if (done) break;
                     watchdog();
-                    if (loaded + value.length > data.length) throw new Error('Unexpected download length');
+                    if (loaded + value.length > limit) throw new Error('Unexpected download length');
                     data.set(value, loaded);
                     loaded += value.length;
                     partial.loaded = loaded;
                     report(loaded, value.length);
                 }
-                if (loaded !== data.length) throw new Error('Incomplete download');
-                return data;
+                if (loaded !== limit) throw new Error('Incomplete download');
             } finally {
-                if (loaded !== data.length) void reader.cancel().catch(() => {});
+                if (loaded !== limit) void reader.cancel().catch(() => {});
                 reader.releaseLock();
             }
         } finally {
@@ -311,14 +315,21 @@
             return false;
         }
         async function load({part, store, partial = {data: new Uint8Array(part.bytes), loaded: 0}}) {
-            for (let attempt = 0; attempt < 5; attempt++) {
+            let attempt = 0;
+            while (true) {
                 if (abort.signal.aborted) throw new Error('Cancelled');
+                const before = partial.loaded;
                 try {
-                    const bytes = await timedDownload(part, abort.signal, (loaded, delta) => {
+                    await timedDownload(part, abort.signal, (loaded, delta) => {
                         pending.set(part.url, loaded);
                         report(delta);
-                    }, attempt, partial);
+                    }, attempt, partial, batchFailures >= 2 || attempt >= 2);
+                    if (partial.loaded < part.bytes) {
+                        attempt = 0;
+                        continue;
+                    }
                     partial.loaded = 0;
+                    const bytes = partial.data;
                     store(await unpack(part, bytes));
                     completed += part.bytes;
                     pending.delete(part.url);
@@ -328,7 +339,8 @@
                 } catch (error) {
                     if (partial.loaded >= part.bytes) partial.loaded = 0;
                     pending.set(part.url, partial.loaded);
-                    if (abort.signal.aborted || attempt === 4) throw error;
+                    attempt = partial.loaded > before ? 0 : attempt + 1;
+                    if (abort.signal.aborted || attempt >= 5) throw error;
                     retries++;
                     retrying++;
                     report();
