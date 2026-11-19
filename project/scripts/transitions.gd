@@ -88,16 +88,19 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 
 
 
-	if not pending_point.is_finite() and _same_scene(scene_path):
+	if _same_scene(scene_path) and (not pending_point.is_finite() or (Settings.ios_web and get_tree().current_scene.has_method("prepare_arrival_async"))):
 		P1Prof.note("go_to %s same scene: keep instance" % _p1_tag)
 		for c in out_nodes:
 			if is_instance_valid(c):
 				c.queue_free()
 	else:
-		if Settings.ios_web and not _same_scene(scene_path):
+		if Settings.ios_web and get_tree().current_scene != null:
 			# Free the outgoing map before loading and prewarming the next one.
 			get_tree().unload_current_scene()
 			await get_tree().process_frame
+			preload("res://scripts/world/props.gd").release_scene_cache()
+			preload("res://scripts/pokemon_sprites.gd").release_scene_cache()
+			preload("res://scripts/interiors/interior_rooms.gd").release_scene_cache()
 		var _p1_load: = Time.get_ticks_usec()
 		await _change_scene(scene_path)
 		P1Prof.span("go_to %s change_scene" % _p1_tag, Time.get_ticks_usec() - _p1_load)

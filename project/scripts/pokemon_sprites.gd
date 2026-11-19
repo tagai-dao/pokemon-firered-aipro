@@ -42,6 +42,11 @@ static var _cache: = {}
 static var _preparing: = {}
 
 
+static func release_scene_cache() -> void:
+	_cache.clear()
+	_ui_cache.clear()
+
+
 static func slug(species: String) -> String:
 	return species.to_lower().replace(" ", "_").replace(".", "").replace("'", "")
 

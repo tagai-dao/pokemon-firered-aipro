@@ -18,6 +18,10 @@ var _rates: = {}
 
 
 func prepare_scene(scene: PackedScene) -> void :
+	# On iPhone, prepare the chosen species when it spawns instead of retaining
+	# every potential trainer and encounter animation sheet on map arrival.
+	if Settings.ios_web:
+		return
 	var species: = {}
 	_collect_scene_species(scene.get_state(), species, {})
 	for mon in Game.party:
@@ -60,6 +64,8 @@ func _collect_scene_species(state: SceneState, species: Dictionary, visited: Dic
 
 
 func prepare_table(path: String) -> void :
+	if Settings.ios_web:
+		return
 	for entry in load_table(path):
 		await PokemonSprites.prepare_species(String(entry.species))
 

@@ -43,7 +43,7 @@ for (const name of files) {
             .replace(audioInit, audioInit + 'window.aiproBindAudio?.(ctx);')
             .replace(audioResume, audioResume + '.catch(()=>{})')
             .replace(screenScale, 'GodotDisplayScreen.hidpi?(window.aiproDisplayScale?.()??(window.devicePixelRatio||1)):1')
-            .replace(fileWrite, 'FS.writeFile(path,new Uint8Array(buffer),{canOwn:(path==="index.pck"||path==="index-world.pck")&&buffer instanceof ArrayBuffer})');
+            .replace(fileWrite, 'FS.writeFile(path,new Uint8Array(buffer),{canOwn:(path==="index.pck"||path.startsWith("index-")&&path.endsWith(".pck"))&&buffer instanceof ArrayBuffer})');
         await writeFile(join(target, name), script);
         manifest[name] = {size: Buffer.byteLength(script), parts: [version + '/' + name]};
         continue;

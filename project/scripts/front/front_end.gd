@@ -59,6 +59,12 @@ func _ready() -> void :
 			if SaveGame.web_recovery:
 				Game.bind_web_checkpoint()
 				SaveGame.recover_web_checkpoint()
+				if bool(JavaScriptBridge.eval("!!window.aiproAutoResume")) and SaveGame.exists():
+					JavaScriptBridge.eval("delete window.aiproLaunchAction")
+					state = S.BUSY
+					await _wait_for_web_world()
+					if await SaveGame.restore():
+						return
 	var preview := "" if _hosted else AiproPreview.requested()
 	if not preview.is_empty():
 		await _wait_for_web_world()

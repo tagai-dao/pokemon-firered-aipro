@@ -1,22 +1,22 @@
 export const builds = {
-  "v0.1.0-web-lean": {
+  "v0.1.0-web-return": {
     "index.html": {
       "size": 5456,
       "parts": [
-        "v0.1.0-web-lean/index.html"
+        "v0.1.0-web-return/index.html"
       ]
     },
     "index.js": {
-      "size": 280008,
+      "size": 280032,
       "parts": [
-        "v0.1.0-web-lean/index.js"
+        "v0.1.0-web-return/index.js"
       ]
     },
     "index.wasm": {
       "size": 39513091,
       "parts": [
-        "v0.1.0-web-lean/index.wasm.00",
-        "v0.1.0-web-lean/index.wasm.01"
+        "v0.1.0-web-return/index.wasm.00",
+        "v0.1.0-web-return/index.wasm.01"
       ],
       "payload": [
         {
@@ -445,61 +445,61 @@ export const builds = {
       ]
     },
     "index.pck": {
-      "size": 242887184,
+      "size": 242889504,
       "parts": [
-        "v0.1.0-web-lean/index.pck.00",
-        "v0.1.0-web-lean/index.pck.01",
-        "v0.1.0-web-lean/index.pck.02",
-        "v0.1.0-web-lean/index.pck.03",
-        "v0.1.0-web-lean/index.pck.04",
-        "v0.1.0-web-lean/index.pck.05",
-        "v0.1.0-web-lean/index.pck.06",
-        "v0.1.0-web-lean/index.pck.07",
-        "v0.1.0-web-lean/index.pck.08",
-        "v0.1.0-web-lean/index.pck.09"
+        "v0.1.0-web-return/index.pck.00",
+        "v0.1.0-web-return/index.pck.01",
+        "v0.1.0-web-return/index.pck.02",
+        "v0.1.0-web-return/index.pck.03",
+        "v0.1.0-web-return/index.pck.04",
+        "v0.1.0-web-return/index.pck.05",
+        "v0.1.0-web-return/index.pck.06",
+        "v0.1.0-web-return/index.pck.07",
+        "v0.1.0-web-return/index.pck.08",
+        "v0.1.0-web-return/index.pck.09"
       ]
     },
     "index.png": {
       "size": 174135,
       "parts": [
-        "v0.1.0-web-lean/index.png"
+        "v0.1.0-web-return/index.png"
       ]
     },
     "index.icon.png": {
       "size": 174135,
       "parts": [
-        "v0.1.0-web-lean/index.icon.png"
+        "v0.1.0-web-return/index.icon.png"
       ]
     },
     "index.apple-touch-icon.png": {
       "size": 25238,
       "parts": [
-        "v0.1.0-web-lean/index.apple-touch-icon.png"
+        "v0.1.0-web-return/index.apple-touch-icon.png"
       ]
     },
     "index.audio.worklet.js": {
       "size": 7298,
       "parts": [
-        "v0.1.0-web-lean/index.audio.worklet.js"
+        "v0.1.0-web-return/index.audio.worklet.js"
       ]
     },
     "index.audio.position.worklet.js": {
       "size": 2973,
       "parts": [
-        "v0.1.0-web-lean/index.audio.position.worklet.js"
+        "v0.1.0-web-return/index.audio.position.worklet.js"
       ]
     },
     "index-boot.pck": {
-      "size": 77247671,
+      "size": 77249911,
       "parts": [],
       "payload": [
         {
-          "url": "/payload/sha256/ad21bbc6229fd5ab822d629e6562f5e230320d3a846aa45467b2e14bd7e3cae1.bin",
+          "url": "/payload/sha256/7e4b9586455f8a1cc75961d75b65569aad4c85bd80be33899e7c5155cf8112c5.bin",
           "offset": 0,
           "length": 1048576,
-          "bytes": 875994,
+          "bytes": 875992,
           "gzip": true,
-          "sha256": "ad21bbc6229fd5ab822d629e6562f5e230320d3a846aa45467b2e14bd7e3cae1"
+          "sha256": "7e4b9586455f8a1cc75961d75b65569aad4c85bd80be33899e7c5155cf8112c5"
         },
         {
           "url": "/payload/sha256/460868d49a0d432d2bc2e5dca60fe0d713558606500ea22a65ad47c07bb18cb2.bin",
@@ -1046,49 +1046,49 @@ export const builds = {
           "sha256": "28c262bb57e32a7ade8c716b4b3d4f5882dd1f0d242b19652fa709f19e15f536"
         },
         {
-          "url": "/payload/sha256/02b2e9b9c6f8bf8f530bd08bb2d14197a603692355c1f77d00984c912a2ab0e1.bin",
+          "url": "/payload/sha256/03006944982430a7e403f1550659015c6d27c97ce989b14047dc6f4e546da331.bin",
           "offset": 72351744,
           "length": 1048576,
           "bytes": 1048576,
           "gzip": false,
-          "sha256": "02b2e9b9c6f8bf8f530bd08bb2d14197a603692355c1f77d00984c912a2ab0e1"
+          "sha256": "03006944982430a7e403f1550659015c6d27c97ce989b14047dc6f4e546da331"
         },
         {
-          "url": "/payload/sha256/f1d0716c21eb8b8e9a654b0630c53fad3301800f032bbe8d1edff2001eeb5777.bin",
+          "url": "/payload/sha256/f786970eaef1bd49f86c50291a3bb9f92a39e222dad239f21b9a128e0595aefd.bin",
           "offset": 73400320,
           "length": 1048576,
           "bytes": 1048576,
           "gzip": false,
-          "sha256": "f1d0716c21eb8b8e9a654b0630c53fad3301800f032bbe8d1edff2001eeb5777"
+          "sha256": "f786970eaef1bd49f86c50291a3bb9f92a39e222dad239f21b9a128e0595aefd"
         },
         {
-          "url": "/payload/sha256/84e461802920adf764f2580c8af0043d1e5e5c2f8f70b78c57c8cc1d2462efc0.bin",
+          "url": "/payload/sha256/930e28c5a78e9513fa7ef6beaea72c839fe2af6b1bf46b4d2d3c45d35dbea393.bin",
           "offset": 74448896,
           "length": 1048576,
           "bytes": 1048576,
           "gzip": false,
-          "sha256": "84e461802920adf764f2580c8af0043d1e5e5c2f8f70b78c57c8cc1d2462efc0"
+          "sha256": "930e28c5a78e9513fa7ef6beaea72c839fe2af6b1bf46b4d2d3c45d35dbea393"
         },
         {
-          "url": "/payload/sha256/7d9ead4316e86e4935faf1939a8baf965f0a2f4eadbccf9547c18f749008d255.bin",
+          "url": "/payload/sha256/032e995d931feced35c37b9648a68121963c0b6a80041d8a4322639426fa82ac.bin",
           "offset": 75497472,
           "length": 1048576,
-          "bytes": 614319,
+          "bytes": 616436,
           "gzip": true,
-          "sha256": "7d9ead4316e86e4935faf1939a8baf965f0a2f4eadbccf9547c18f749008d255"
+          "sha256": "032e995d931feced35c37b9648a68121963c0b6a80041d8a4322639426fa82ac"
         },
         {
-          "url": "/payload/sha256/9bc4ba7d42677647e4229cf8a6c43ddebb18b071dc9ca005a2cc859664c0c1aa.bin",
+          "url": "/payload/sha256/1c62480bc9262be3fb47b975eb972f62773e3444852b0d06a815c6f9fee491c3.bin",
           "offset": 76546048,
-          "length": 701623,
-          "bytes": 251833,
+          "length": 703863,
+          "bytes": 252587,
           "gzip": true,
-          "sha256": "9bc4ba7d42677647e4229cf8a6c43ddebb18b071dc9ca005a2cc859664c0c1aa"
+          "sha256": "1c62480bc9262be3fb47b975eb972f62773e3444852b0d06a815c6f9fee491c3"
         }
       ],
       "bundles": [
         {
-          "url": "/payload/sha256/814241f2a9402b34b1bfd877e25420cd80ec98418cb9c6efe5557cac390cbf4e.bin",
+          "url": "/payload/sha256/ce377cea45a42ffb0160197de844e579372bda35854dc03b70504175a3fb6951.bin",
           "first": 0,
           "count": 6
         },
@@ -1143,24 +1143,24 @@ export const builds = {
           "count": 6
         },
         {
-          "url": "/payload/sha256/a624ada86109c2c32d504faf3a7d8be39b3b1d0a1778098edc7a8a72a1c79ef9.bin",
+          "url": "/payload/sha256/ad521f706a3830efe1b830a8165bbb295972d9de0a190256fb60d9b356323f4e.bin",
           "first": 66,
           "count": 6
         },
         {
-          "url": "/payload/sha256/e29d6c03ae3274851a881564b3982c336f84580a8215cdaf8feb47fbb47a85e1.bin",
+          "url": "/payload/sha256/dbdd0a898f240f68f337eb2cd0453df2d9a9b34d6d5b2427d9c15489138d71ac.bin",
           "first": 72,
           "count": 2
         }
       ],
       "legacy": [
         {
-          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.a071895e948ac3bd8cf8080156525c63908a297bd84e3b3efc983cf036ccdf99.bin",
+          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.af44d6beb7b246e528b6249d2bcb297dc8716a0bdbd6182c20b1351ed40d7620.bin",
           "offset": 0,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "a071895e948ac3bd8cf8080156525c63908a297bd84e3b3efc983cf036ccdf99"
+          "sha256": "af44d6beb7b246e528b6249d2bcb297dc8716a0bdbd6182c20b1351ed40d7620"
         },
         {
           "url": "/payload/v0.1.0-web-recovery/index-boot.pck.3265bdf2e444f815fbc4b48905641ddea892acbe1dfe07ae67ec942144230e7d.bin",
@@ -1291,20 +1291,20 @@ export const builds = {
           "sha256": "fc170d2da96d6cf645875252bc8a2ef8418f23aaefdb6168c19be93f218de85e"
         },
         {
-          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.dc1fed7818a7ebde8573a28c91407447f7340b05a91de1ad58ef30cd81ae9b8b.bin",
+          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.0f2e92e6132802c2bf75021ddc698f74b63a0db138b2a9e65957060b897b16a0.bin",
           "offset": 71303168,
           "length": 4194304,
-          "bytes": 3270245,
+          "bytes": 3270792,
           "gzip": true,
-          "sha256": "dc1fed7818a7ebde8573a28c91407447f7340b05a91de1ad58ef30cd81ae9b8b"
+          "sha256": "0f2e92e6132802c2bf75021ddc698f74b63a0db138b2a9e65957060b897b16a0"
         },
         {
-          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.a0b7d08b571cfdeb3049086e2310b6ad7bb2e5d6d32e625c8e994dc8d559f107.bin",
+          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.82dc63a6b69e23ad656bbcbd23a94eb309ef867d6763aa2720180b476ef19e7f.bin",
           "offset": 75497472,
-          "length": 1750199,
-          "bytes": 865632,
+          "length": 1752439,
+          "bytes": 868814,
           "gzip": true,
-          "sha256": "a0b7d08b571cfdeb3049086e2310b6ad7bb2e5d6d32e625c8e994dc8d559f107"
+          "sha256": "82dc63a6b69e23ad656bbcbd23a94eb309ef867d6763aa2720180b476ef19e7f"
         }
       ]
     },

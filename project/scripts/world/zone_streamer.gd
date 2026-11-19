@@ -49,6 +49,9 @@ func _exit_tree() -> void :
 
 func _ready() -> void :
 	add_to_group("zone_streamer")
+	if Settings.ios_web:
+		neighbor_range = minf(neighbor_range, 24.0)
+		unload_margin = minf(unload_margin, 8.0)
 	atlas = JSON.parse_string(FileAccess.get_file_as_string(world_file))
 	for z in atlas.zones:
 		zones[z.id] = z
@@ -430,7 +433,9 @@ func _add_zone(id: String, scene: PackedScene) -> void :
 func _unload_far(pos: Vector3) -> void :
 	if active == "":
 		return
-	var keep: = [active] + Array(zones[active].neighbors)
+	var keep: = [active]
+	if not Settings.ios_web:
+		keep.append_array(zones[active].neighbors)
 	if _preparing != "":
 		keep.append(_preparing)
 	var free_at: = neighbor_range + unload_margin

@@ -129,6 +129,26 @@ static func checkpoint_web(arrived := false) -> bool:
 	return true
 
 
+# Defeat has already been settled. A WebKit restart during dialogue or scene loading
+# must resume at the heal point without charging the player a second time.
+static func checkpoint_whiteout(point: Dictionary) -> void:
+	if not web_recovery or not enabled:
+		return
+	var scene := str(point.get("scene", ""))
+	var pos: Variant = point.get("pos")
+	if not ResourceLoader.exists(scene) or not pos is Array or pos.size() != 3:
+		return
+	var d := snapshot()
+	# Battle Tower snapshots deliberately restore the state from before the challenge.
+	if Game.get_tree().root.get_node("BattleTower").story_state != null:
+		return
+	d.merge({"scene": scene, "spawn": "", "pos": pos, "row": int(point.get("facing", 0)),
+		"location": scene.get_file().get_basename().trim_suffix("_interiors").capitalize(),
+		"heal_return": true}, true)
+	_stamp(d)
+	_record_web_checkpoint(JSON.stringify(d))
+
+
 static func write(d: Dictionary, recovering := false) -> bool:
 	if not recovering:
 		_stamp(d)
@@ -196,8 +216,12 @@ static func restore() -> bool:
 	if d.is_empty():
 		return false
 	Game.state.from_dict(d.state)
-	await Transitions.go_to(String(d.scene), String(d.get("spawn", "")), true)
-	await _place_saved(d)
+	var pos: Variant = d.get("pos")
+	if d.get("heal_return", false) and pos is Array and pos.size() == 3:
+		await Transitions.go_to_at(String(d.scene), Vector3(pos[0], pos[1], pos[2]), int(d.get("row", 0)))
+	else:
+		await Transitions.go_to(String(d.scene), String(d.get("spawn", "")), true)
+		await _place_saved(d)
 	enabled = true
 	return true
 

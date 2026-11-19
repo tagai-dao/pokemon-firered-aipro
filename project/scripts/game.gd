@@ -2358,7 +2358,10 @@ func whiteout() -> void :
 	if p:
 		p.controls_enabled = false
 	var nm: = hero_name()
-	var loss: = state.whiteout_loss()
+	var loss: = state.whiteout()
+	var point: = state.heal_point()
+	SaveGame.checkpoint_whiteout(point)
+	preload("res://scripts/interiors/interior_rooms.gd").prefetch_return(String(point.scene), _heal_pos(point))
 	var lines: = PackedStringArray(["%s is out of usable Pokémon!" % nm])
 	if loss > 0:
 		lines.append("%s panicked and lost %s..." % [nm, GameStateScript.format_money(loss)])
@@ -2372,9 +2375,7 @@ func whiteout() -> void :
 	Audio.clear_jingles()
 	Audio.jingle("music/blackout")
 	await Transitions.fade(1.0, 0.6)
-	state.whiteout()
 	Audio.jingle("music/heal")
-	var point: = state.heal_point()
 	await Transitions.go_to_at(String(point.get("scene", "")), _heal_pos(point), int(point.get("facing", 0)))
 	await get_tree().create_timer(1.0).timeout
 	await Transitions.fade(0.0, 0.6)

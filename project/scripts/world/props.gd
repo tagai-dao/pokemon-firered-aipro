@@ -62,6 +62,13 @@ const CELL: = 8.0
 static var _cells: = {}
 
 
+static func release_scene_cache() -> void:
+	_scenes.clear()
+	_mats.clear()
+	_masks.clear()
+	_cells.clear()
+
+
 static func register_fader(n: Node3D, rect: Rect2) -> void :
 	var a: = Vector2i(floori(rect.position.x / CELL), floori(rect.position.y / CELL))
 	var b: = Vector2i(floori(rect.end.x / CELL), floori(rect.end.y / CELL))

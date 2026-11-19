@@ -43,6 +43,7 @@
         if (!new URLSearchParams(location.search).has('title') && !window.aiproLaunchAction &&
             last && Date.now() - last.time < 30 * 60 * 1000) {
             window.aiproLaunchAction = 'continue';
+            window.aiproAutoResume = true;
         }
         const flush = () => window.aiproFlushCheckpoint?.();
         document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
@@ -470,16 +471,20 @@
         const states = new Map();
         const regions = window.aiproRegions || {};
         const queue = [];
+        const speculative = new Set();
         let active = 0;
         function pump() {
-            while (active < 2 && queue.length) {
+            while (active < (appleMobile ? 1 : 2) && queue.length) {
                 const key = queue.shift();
                 const pack = regions[key];
                 active++;
                 download([pack], () => {}, 2).then(() => {
                     engine.copyToFS('index-' + key + '.pck', pack.buffer.buffer);
                     states.set(key,'ready');
-                }).catch(() => failed(key)).finally(() => {
+                }).catch(() => {
+                    if (speculative.delete(key)) states.delete(key);
+                    else failed(key);
+                }).finally(() => {
                     delete pack.buffer;
                     active--;
                     pump();
@@ -495,7 +500,15 @@
             document.body.appendChild(button);
         };
         window.aiproRegionFailed = failed;
+        window.aiproPrefetchRegion = key => {
+            if (!regions[key] || states.has(key)) return;
+            speculative.add(key);
+            states.set(key,'loading');
+            queue.push(key);
+            pump();
+        };
         window.aiproRegionStatus = key => {
+            speculative.delete(key);
             const pack = regions[key];
             if (!pack) return 'bundled';
             if (!states.has(key)) {
@@ -526,9 +539,12 @@
         window.aiproRequireWorld = () => {
             waitingForWorld = true;
             if (window.aiproWorldReady) markLaunch(true);
-            else document.body.appendChild(panel);
+            else if (window.aiproAutoResume) {
+                setTimeout(() => { if (waitingForWorld && !window.aiproWorldReady) document.body.appendChild(panel); }, 2500);
+            } else document.body.appendChild(panel);
         };
         window.aiproWorldMounted = () => {
+            waitingForWorld = false;
             panel.remove();
             markLaunch(false, 20000);
         };
