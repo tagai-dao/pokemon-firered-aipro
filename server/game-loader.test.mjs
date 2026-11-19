@@ -10,7 +10,7 @@ const sha256 = createHash('sha256').update(bytes).digest('hex');
 const part = {url:'/payload/sha256/' + sha256 + '.bin', bytes:bytes.length, offset:0,
     length:bytes.length, sha256, gzip:false};
 
-for (const scenario of ['late first byte', 'slow trickle', 'broken connection', 'warm cache', 'previous release']) {
+for (const scenario of ['late first byte', 'slow trickle', 'broken connection', 'resume range', 'warm cache', 'previous release']) {
     test('startup with ' + scenario, async () => {
         const cached = new Map();
         const old = {...part, url:'/payload/previous/engine.bin'};
@@ -27,16 +27,21 @@ for (const scenario of ['late first byte', 'slow trickle', 'broken connection', 
             match:async url => cached.has(url) ? new Response(cached.get(url)) : undefined,
             put:async (url,response) => cached.set(url,await response.arrayBuffer()),
         };
-        const fetch = async () => {
+        const fetch = async (_url, options) => {
             requests++;
             if (scenario === 'late first byte') clock += 15000;
-            if (requests !== 1 || !['slow trickle','broken connection'].includes(scenario)) return new Response(bytes);
+            if (requests === 2 && ['resume range','broken connection'].includes(scenario)) {
+                assert.equal(options.headers.Range, 'bytes=128-');
+                if (scenario === 'resume range') return new Response(bytes.subarray(128), {status:206,
+                    headers:{'Content-Range':'bytes 128-63999/64000'}});
+            }
+            if (requests !== 1 || !['slow trickle','broken connection','resume range'].includes(scenario)) return new Response(bytes);
             let reads = 0;
             const reader = {
                 async read() {
-                    if (++reads === 2 && scenario === 'broken connection') throw Error('offline');
+                    if (++reads === 2 && scenario !== 'slow trickle') throw Error('offline');
                     clock += 16000;
-                    return {value:bytes.subarray(0,128), done:false};
+                    return reads <= bytes.length / 128 ? {value:bytes.subarray(0,128), done:false} : {done:true};
                 },
                 async cancel(){}, releaseLock(){},
             };
@@ -55,7 +60,38 @@ for (const scenario of ['late first byte', 'slow trickle', 'broken connection', 
             copyToFS(){}, async start(){started=true;},
         }, {args:[]}, {});
         assert.equal(started,true);
-        assert.equal(requests, {'late first byte':1, 'slow trickle':2,'broken connection':2,
+        assert.equal(requests, {'late first byte':1, 'slow trickle':1,'broken connection':2,'resume range':2,
             'warm cache':0,'previous release':0}[scenario]);
     });
 }
+
+test('an interrupted bundle keeps the verified prefix and fetches only the missing part', async () => {
+    const second = new Uint8Array(1200).fill(7);
+    const digest = createHash('sha256').update(second).digest('hex');
+    const next = {...part, url:'/payload/sha256/' + digest + '.bin', offset:bytes.length,
+        bytes:second.length, length:second.length, sha256:digest};
+    const file = {size:bytes.length + second.length, parts:[part,next], bundles:[{first:0,count:2,url:'/batch'}]};
+    const window = {addEventListener(){},DecompressionStream,aiproBuildPayload:[file,{size:0,parts:[]}]};
+    const element = {after(){}, setAttribute(){}, removeAttribute(){}};
+    const requests = [], saved = [];
+    const fetch = async url => {
+        requests.push(url);
+        if (url === '/batch') return new Response(bytes);
+        if (url === next.url) return new Response(second);
+        throw Error('Unexpected request');
+    };
+    vm.runInNewContext(loader, {window,document:{createElement:()=>element,getElementById:()=>element},
+        navigator:{language:'en',userAgent:'Chrome'},location:new URL('https://test.invalid/'),
+        caches:{open:async()=>({match:async()=>undefined,put:async url=>saved.push(url)})},
+        performance,crypto,fetch,URLSearchParams,AbortController,Response,Uint8Array,console,
+        setTimeout,clearTimeout,setInterval,clearInterval});
+    let started = false;
+    await window.aiproStartGame({async init(){
+        const data = new Uint8Array(await (await window.aiproFetchEngine('index.wasm')).arrayBuffer());
+        assert.deepEqual(data.subarray(0,bytes.length),bytes);
+        assert.deepEqual(data.subarray(bytes.length),second);
+    },copyToFS(){}, async start(){started=true;}}, {args:[]}, {});
+    assert.equal(started,true);
+    assert.deepEqual(requests,['/batch',next.url]);
+    assert.deepEqual(saved,[part.url,next.url]);
+});

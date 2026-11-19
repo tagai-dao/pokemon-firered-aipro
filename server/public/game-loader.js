@@ -168,27 +168,35 @@
         return fetch(path);
     };
 
-    async function timedDownload(part, signal, report, attempt) {
+    async function timedDownload(part, signal, report, attempt, partial) {
         const controller = new AbortController();
         const cancel = () => controller.abort();
         signal.addEventListener('abort', cancel, {once: true});
         if (signal.aborted) cancel();
         let timer;
-        const deadline = setTimeout(cancel, 90000 + 45000 * attempt);
-        const started = performance.now();
-        let sampleAt = started;
-        let sampleBytes = 0;
         const watchdog = () => {
             clearTimeout(timer);
-            timer = setTimeout(cancel, 25000 + 10000 * attempt);
+            timer = setTimeout(cancel, 60000 + 10000 * attempt);
         };
         try {
             watchdog();
-            const response = await fetch(part.url, {signal: controller.signal, credentials: 'omit', cache: attempt ? 'reload' : 'default'});
+            const start = partial.loaded;
+            const headers = start ? {Range: 'bytes=' + start + '-'} : {};
+            const response = await fetch(part.url, {signal: controller.signal, credentials: 'omit', headers, cache: attempt ? 'reload' : 'default'});
             if (!response.ok || !response.body) throw new Error('HTTP ' + response.status);
-            const data = new Uint8Array(part.bytes);
+            if (response.status === 206) {
+                const expected = 'bytes ' + start + '-' + (part.bytes - 1) + '/' + part.bytes;
+                if (response.headers.get('Content-Range') !== expected) {
+                    partial.loaded = 0;
+                    await response.body.cancel();
+                    throw new Error('Invalid download range');
+                }
+            } else {
+                partial.loaded = 0;
+            }
+            const data = partial.data;
             const reader = response.body.getReader();
-            let loaded = 0;
+            let loaded = partial.loaded;
             try {
                 while (true) {
                     const {value, done} = await reader.read();
@@ -197,21 +205,8 @@
                     if (loaded + value.length > data.length) throw new Error('Unexpected download length');
                     data.set(value, loaded);
                     loaded += value.length;
-                    const now = performance.now();
+                    partial.loaded = loaded;
                     report(loaded, value.length);
-                    if (sampleBytes === 0 && loaded === value.length) {
-                        sampleAt = now;
-                        performance.measure('AIPRO first byte', {start: started, end: now});
-                    }
-                    if (now - sampleAt >= 15000 + 5000 * attempt) {
-                        const rate = (loaded - sampleBytes) * 1000 / (now - sampleAt);
-                        if (attempt < 2 && rate < 4096 / (attempt + 1) && loaded < data.length / 2) {
-                            controller.abort();
-                            throw Error('Slow download');
-                        }
-                        sampleAt = now;
-                        sampleBytes = loaded;
-                    }
                 }
                 if (loaded !== data.length) throw new Error('Incomplete download');
                 return data;
@@ -221,7 +216,6 @@
             }
         } finally {
             clearTimeout(timer);
-            clearTimeout(deadline);
             signal.removeEventListener('abort', cancel);
         }
     }
@@ -268,9 +262,18 @@
                     progress(cached,total,false,{cached, rate:0, retries:0});
                 } catch { /* Fall back to individually verified chunks. */ }
             }
-            file.parts.forEach((part, index) => {
-                if (!reused.has(index)) jobs.push({part, store: content => store(part,index,content)});
-            });
+            const batches = new Map((file.bundles || []).map(bundle => [bundle.first, bundle]));
+            for (let i = 0; i < file.parts.length;) {
+                const bundle = batches.get(i);
+                const end = i + (bundle?.count || 1);
+                const entries = [];
+                for (let index = i; index < end; index++) {
+                    const part = file.parts[index];
+                    if (!reused.has(index)) entries.push({part, store: content => store(part,index,content)});
+                }
+                if (entries.length) jobs.push({entries, bundle: entries.length === bundle?.count ? bundle : null});
+                i = end;
+            }
         }
         const pending = new Map();
         let completed = cached;
@@ -285,7 +288,7 @@
             const rate = [...buckets.values()].reduce((a,b) => a+b,0) / 10;
             progress(completed + [...pending.values()].reduce((sum,n) => sum+n,0), total, retrying > 0, {cached,rate,retries});
         };
-        async function load({part, store}) {
+        async function restore({part, store}) {
             if (cache) {
                 try {
                     const hit = await cache.match(part.url);
@@ -294,19 +297,24 @@
                         completed += part.bytes;
                         cached += part.bytes;
                         report();
-                        return;
+                        return true;
                     }
                 } catch {
                     await cache.delete(part.url).catch(() => {});
                 }
             }
+            return false;
+        }
+        async function load({part, store}) {
+            const partial = {data: new Uint8Array(part.bytes), loaded: 0};
             for (let attempt = 0; attempt < 5; attempt++) {
                 if (abort.signal.aborted) throw new Error('Cancelled');
                 try {
                     const bytes = await timedDownload(part, abort.signal, (loaded, delta) => {
                         pending.set(part.url, loaded);
                         report(delta);
-                    }, attempt);
+                    }, attempt, partial);
+                    partial.loaded = 0;
                     store(await unpack(part, bytes));
                     completed += part.bytes;
                     pending.delete(part.url);
@@ -314,7 +322,8 @@
                     if (cache) await cache.put(part.url, new Response(bytes)).catch(() => {});
                     return;
                 } catch (error) {
-                    pending.delete(part.url);
+                    if (partial.loaded >= part.bytes) partial.loaded = 0;
+                    pending.set(part.url, partial.loaded);
                     if (abort.signal.aborted || attempt === 4) throw error;
                     retries++;
                     retrying++;
@@ -324,8 +333,62 @@
                 }
             }
         }
+        // Commit each verified part immediately so an interrupted batch only retries its unfinished tail.
+        async function loadBundle(bundle, missing) {
+            const controller = new AbortController();
+            const cancel = () => controller.abort();
+            abort.signal.addEventListener('abort', cancel, {once:true});
+            let timer, reader;
+            const touch = () => { clearTimeout(timer); timer = setTimeout(cancel, 60000); };
+            try {
+                if (abort.signal.aborted) return;
+                touch();
+                const response = await fetch(bundle.url, {credentials:'omit', signal:controller.signal});
+                if (!response.ok || !response.body) throw Error('Bundle unavailable');
+                reader = response.body.getReader();
+                let buffer, offset = 0;
+                while (missing.length) {
+                    const {value, done} = await reader.read();
+                    if (done) throw Error('Incomplete bundle');
+                    touch();
+                    let consumed = 0;
+                    while (consumed < value.length && missing.length) {
+                        const {part, store} = missing[0];
+                        buffer ??= new Uint8Array(part.bytes);
+                        const length = Math.min(value.length - consumed, buffer.length - offset);
+                        buffer.set(value.subarray(consumed, consumed + length), offset);
+                        consumed += length;
+                        offset += length;
+                        pending.set(bundle.url, offset);
+                        report(length);
+                        if (offset === buffer.length) {
+                            store(await unpack(part, buffer));
+                            completed += part.bytes;
+                            pending.delete(bundle.url);
+                            missing.shift();
+                            if (cache) await cache.put(part.url, new Response(buffer)).catch(() => {});
+                            offset = 0;
+                            buffer = null;
+                        }
+                    }
+                }
+            } catch {
+                if (!abort.signal.aborted) retries++;
+            } finally {
+                clearTimeout(timer);
+                pending.delete(bundle.url);
+                abort.signal.removeEventListener('abort', cancel);
+                if (reader) await reader.cancel().catch(() => {});
+            }
+        }
         async function lane() {
-            while (cursor < jobs.length && !abort.signal.aborted) await load(jobs[cursor++]);
+            while (cursor < jobs.length && !abort.signal.aborted) {
+                const {entries, bundle} = jobs[cursor++];
+                const missing = [];
+                for (const entry of entries) if (!await restore(entry)) missing.push(entry);
+                if (bundle && missing.length === entries.length) await loadBundle(bundle, missing);
+                for (const entry of missing) await load(entry);
+            }
         }
         const ticker = setInterval(report, 1000);
         try {

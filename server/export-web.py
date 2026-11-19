@@ -18,8 +18,9 @@ def configure_web_copy(project):
     )
     presets.write_text(first + separator + rest)
 
-    for sidecar in (project / "assets/aipro_3d").glob("lets_go_*.png.import"):
-        if not re.search(r"_(col|albedo|diffuse)(?:[_.]|$)", sidecar.name, re.I):
+    portraits = project / "assets/ui/portraits"
+    for sidecar in [*portraits.glob("*.png.import"), *(project / "assets/aipro_3d").glob("lets_go_*.png.import")]:
+        if sidecar.parent != portraits and not re.search(r"_(col|albedo|diffuse)(?:[_.]|$)", sidecar.name, re.I):
             continue
         text = sidecar.read_text()
         if "compress/mode=0\n" not in text:
@@ -28,6 +29,8 @@ def configure_web_copy(project):
         text = text.replace("compress/mode=0\n", "compress/mode=1\n")
         text = re.sub(r"(?m)^compress/lossy_quality=.*$", "compress/lossy_quality=0.86", text)
         text = re.sub(r"(?m)^detect_3d/compress_to=.*$", "detect_3d/compress_to=0", text)
+        if sidecar.parent == portraits:
+            text = text.replace("process/size_limit=0", "process/size_limit=512")
         sidecar.write_text(text)
         for relative in re.findall(r'path="res://(\.godot/imported/[^"]+\.ctex)"', text):
             texture = project / relative

@@ -16,7 +16,7 @@ const stageFiles = ['index-boot.pck', 'index-world.pck'];
 const staged = await Promise.all(stageFiles.map(name => access(join(source, name)).then(() => true, () => false)));
 if (staged.some(Boolean) && !staged.every(Boolean)) throw Error('Both staged PCK files are required');
 if (staged[0]) {
-    stageFiles.push(...(await readdir(source)).filter(name => /^index-(zone|town|music|dex|actor)-[a-z0-9_]+\.pck$/.test(name)));
+    stageFiles.push(...(await readdir(source)).filter(name => /^index-(zone|town|music|dex|actor|portrait)-[a-z0-9_]+\.pck$/.test(name)));
     files.push(...stageFiles);
 }
 const chunkSize = 24 * 1024 * 1024;
@@ -79,6 +79,18 @@ for (const name of files) {
                 payload.push({url: '/payload/sha256/' + part, offset, length, bytes: data.length, gzip, sha256});
             }
             manifest[name].payload = payload;
+            if (['index.wasm','index-boot.pck','index-world.pck'].includes(name)) {
+                const bundles = [];
+                for (let first = 0; first < payload.length; first += 6) {
+                    const parts = payload.slice(first, first + 6);
+                    if (parts.length < 2) continue;
+                    const data = Buffer.concat(await Promise.all(parts.map(p => readFile(join(payloadTarget, p.sha256 + '.bin')))));
+                    const hash = createHash('sha256').update(data).digest('hex');
+                    await writeFile(join(payloadTarget, hash + '.bin'), data);
+                    bundles.push({url:'/payload/sha256/' + hash + '.bin', first, count:parts.length});
+                }
+                manifest[name].bundles = bundles;
+            }
             // Read compatible four-MiB entries left by the previous release locally.
             const legacy = [];
             if (['index.wasm','index-boot.pck','index-world.pck'].includes(name)) {

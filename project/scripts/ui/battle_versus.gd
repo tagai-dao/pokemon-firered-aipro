@@ -86,6 +86,8 @@ func _init() -> void :
 func play(vs: Dictionary, hero_n: int, foe_n: int) -> void :
 	for path in [String(vs.hero), String(vs.foe), VS_LOGO]:
 		if not path.is_empty():
+			if String(path).begins_with("res://assets/ui/portraits/trainers/"):
+				await WebRegion.ensure("portrait-" + String(path).get_file().get_basename())
 			_prepared[path] = await AsyncAssets.resource(path)
 	var theme: Dictionary = THEMES.get(String(vs.get("hero_theme", "red")), THEMES["red"])
 	_root = Control.new()
