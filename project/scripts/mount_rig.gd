@@ -115,7 +115,7 @@ func setup(sp: String, shiny_look: = false) -> bool:
 	_sprite.pixel_size = _px
 	_sprite.hframes = int(_anim.get("frames", 1))
 	_sprite.vframes = int(_anim.get("dirs", 8))
-	_sprite.texture = _anim.texture
+	_sprite.texture = PokemonSprites.animation_texture(_anim)
 	add_child(_sprite)
 	SpriteLook.setup(_sprite)
 	_foreground = _sprite.duplicate() as Sprite3D
@@ -221,7 +221,7 @@ func tick(delta: float, dir: Vector3, moving: bool) -> void :
 		want = _air
 	if want.get("texture") != _anim.get("texture"):
 		_anim = want
-		_sprite.texture = _anim.texture
+		_sprite.texture = PokemonSprites.animation_texture(_anim)
 		_sprite.hframes = int(_anim.get("frames", 1))
 		_sprite.vframes = int(_anim.get("dirs", 8))
 		_build_bob()

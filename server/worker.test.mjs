@@ -19,7 +19,7 @@ test('login binds the redirect to the originating browser, and two players excha
         },
     };
     const env = {GAME_STATE, GAME_ORIGIN:'https://pokemon.tagai.fun', TAGAI_ORIGIN:'https://tagai.fun',
-        TAGAI_API:'https://tagai-api.invalid', SESSION_SECRET:'local test secret only 123456789000', ASSET_PREFIX:'v0.1.1-web-mobile',
+        TAGAI_API:'https://tagai-api.invalid', SESSION_SECRET:'local test secret only 123456789000', ASSET_PREFIX:'v0.1.1-web-paged',
         GAME_ASSETS: {fetch: async request => new URL(request.url).pathname.endsWith('.html')
             ? new Response('<html><head></head><body></body></html>') : new Response(new Uint8Array([1, 2, 3]))}};
     t.mock.method(globalThis, 'fetch', async (url, init) => {
@@ -80,20 +80,27 @@ test('login binds the redirect to the originating browser, and two players excha
 
     const bookmark = await call('/game/v0.1.0-title-login/index.html?source=bookmark');
     assert.equal(bookmark.status, 302);
-    assert.equal(bookmark.headers.get('Location'), '/game/v0.1.1-web-mobile/index.html?source=bookmark');
+    assert.equal(bookmark.headers.get('Location'), '/game/v0.1.1-web-paged/index.html?source=bookmark');
     const compactURL = await call('/game/v0.1.0-web-compact/index.html');
     assert.equal(compactURL.status, 302);
-    assert.equal(compactURL.headers.get('Location'), '/game/v0.1.1-web-mobile/index.html');
+    assert.equal(compactURL.headers.get('Location'), '/game/v0.1.1-web-paged/index.html');
     const installedURL = await call('/game/v0.1.0-web-staged/index.html?title=1');
     assert.equal(installedURL.status, 302);
-    assert.equal(installedURL.headers.get('Location'), '/game/v0.1.1-web-mobile/index.html?title=1');
-    const previous = await call('/game/v0.1.1-web/index.html?title=1');
-    assert.equal(previous.headers.get('Location'), '/game/v0.1.1-web-mobile/index.html?title=1');
-    const title = await call('/game/v0.1.1-web-mobile/index.html');
+    assert.equal(installedURL.headers.get('Location'), '/game/v0.1.1-web-paged/index.html?title=1');
+    const previous = await call('/game/v0.1.1-web-mobile/index.html?title=1');
+    assert.equal(previous.headers.get('Location'), '/game/v0.1.1-web-paged/index.html?title=1');
+    const title = await call('/game/v0.1.1-web-paged/index.html');
     assert.equal(title.status, 200);
     const titlePage = await title.text();
     assert.match(titlePage, /window.aiproPlayer=""/);
     assert.match(titlePage, /"mobile-zone-pallet_town":/);
+    const mobile = JSON.parse(titlePage.match(/window\.aiproMobileCore=(\[.*?\]);window\.aiproRegions=/)[1]);
+    const desktop = JSON.parse(titlePage.match(/window\.aiproBuildPayload=(\[.*?\]);window\.aiproMobileCore=/)[1]);
+    assert.equal(mobile.length, 2);
+    mobile.forEach((pack, index) => {
+        assert.ok(pack.size > 0 && pack.size < desktop[index + 1].size);
+        assert.equal(pack.parts.reduce((n, p) => n + p.length, 0), pack.size);
+    });
     assert.equal((await call('/auth/start', 'POST', {action:'invalid'}, env.GAME_ORIGIN)).status, 400);
     assert.equal((await call('/api/room', 'POST', {pin:'1234'})).status, 401);
     const host = await login('1', 'new_game');
@@ -103,9 +110,9 @@ test('login binds the redirect to the originating browser, and two players excha
     assert.equal(existing.headers.has('Set-Cookie'), false);
     const {player} = await (await call('/api/session','GET',null,null,host)).json();
     assert.match(player, /^[0-9a-f]{64}$/);
-    const html = await (await call('/game/v0.1.1-web-mobile/index.html','GET',null,null,host)).text();
+    const html = await (await call('/game/v0.1.1-web-paged/index.html','GET',null,null,host)).text();
     assert.ok(html.includes(player));
-    const part = await call('/game/v0.1.1-web-mobile/index.wasm','GET',null,null,host);
+    const part = await call('/game/v0.1.1-web-paged/index.wasm','GET',null,null,host);
     assert.deepEqual(new Uint8Array(await part.arrayBuffer()), new Uint8Array([1,2,3,1,2,3]));
 
     for (const [kind,v] of [['trade',1],['battle',2]]) {

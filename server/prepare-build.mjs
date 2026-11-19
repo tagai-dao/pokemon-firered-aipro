@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const [source, version = 'v0.1.1-web-mobile'] = process.argv.slice(2);
+const [source, version = 'v0.1.1-web-paged'] = process.argv.slice(2);
 if (!source || !/^v[0-9]+\.[0-9]+\.[0-9]+(?:-[a-z0-9-]+)?$/.test(version)) throw Error('Usage: node server/prepare-build.mjs <Godot export directory> [version]');
 const here = new URL('.', import.meta.url);
 const target = fileURLToPath(new URL('./static/' + version, here));
@@ -16,7 +16,7 @@ const stageFiles = ['index-boot.pck', 'index-world.pck'];
 const staged = await Promise.all(stageFiles.map(name => access(join(source, name)).then(() => true, () => false)));
 if (staged.some(Boolean) && !staged.every(Boolean)) throw Error('Both staged PCK files are required');
 if (staged[0]) {
-    stageFiles.push(...(await readdir(source)).filter(name => /^index-(mobile-zone|zone|town|music|dex|actor|portrait)-[a-z0-9_]+\.pck$/.test(name)));
+    stageFiles.push(...(await readdir(source)).filter(name => /^index-(?:mobile-(?:boot|world)|(?:mobile-)?(?:zone|town|music|dex|actor|portrait)-[a-z0-9_]+)\.pck$/.test(name)));
     files.push(...stageFiles);
 }
 const chunkSize = 24 * 1024 * 1024;
@@ -43,7 +43,7 @@ for (const name of files) {
             .replace(audioInit, audioInit + 'window.aiproBindAudio?.(ctx);')
             .replace(audioResume, audioResume + '.catch(()=>{})')
             .replace(screenScale, 'GodotDisplayScreen.hidpi?(window.aiproDisplayScale?.()??(window.devicePixelRatio||1)):1')
-            .replace(fileWrite, 'FS.writeFile(path,new Uint8Array(buffer),{canOwn:(path==="index.pck"||path.startsWith("index-")&&path.endsWith(".pck"))&&buffer instanceof ArrayBuffer})');
+            .replace(fileWrite, 'if(buffer.pages){window.aiproMountPack(FS,path,buffer);return}FS.writeFile(path,new Uint8Array(buffer),{canOwn:(path==="index.pck"||path.startsWith("index-")&&path.endsWith(".pck"))&&buffer instanceof ArrayBuffer})');
         await writeFile(join(target, name), script);
         manifest[name] = {size: Buffer.byteLength(script), parts: [version + '/' + name]};
         continue;
@@ -79,7 +79,7 @@ for (const name of files) {
                 payload.push({url: '/payload/sha256/' + part, offset, length, bytes: data.length, gzip, sha256});
             }
             manifest[name].payload = payload;
-            if (['index.wasm','index-boot.pck','index-world.pck'].includes(name)) {
+            if (['index.wasm','index-boot.pck','index-world.pck','index-mobile-boot.pck','index-mobile-world.pck'].includes(name)) {
                 const bundles = [];
                 for (let first = 0; first < payload.length; first += 6) {
                     const parts = payload.slice(first, first + 6);

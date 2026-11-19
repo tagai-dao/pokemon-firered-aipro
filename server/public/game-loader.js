@@ -21,6 +21,24 @@
         };
     }
 
+    // Keep a short device-local lifecycle history across abrupt WebContent exits.
+    function noteMobileEvent(event) {
+        if (!mobileWeb) return;
+        try {
+            const key = 'aipro-mobile-lifecycle-v1';
+            const entries = JSON.parse(localStorage.getItem(key) || '[]').slice(-19);
+            entries.push({time:new Date().toISOString(), event});
+            localStorage.setItem(key, JSON.stringify(entries));
+        } catch { /* Private browsing can disable storage. */ }
+    }
+    if (mobileWeb) {
+        noteMobileEvent('open/' + (performance.getEntriesByType('navigation')[0]?.type || 'unknown') +
+            (document.wasDiscarded ? '/discarded' : ''));
+        window.addEventListener('pagehide', () => noteMobileEvent('pagehide'));
+        document.addEventListener('visibilitychange', () => noteMobileEvent(document.visibilityState));
+        document.addEventListener('webglcontextlost', () => noteMobileEvent('webglcontextlost'), true);
+    }
+
     function setupRecovery() {
         if (!mobileWeb || !/^[a-f0-9]{64}$/.test(window.aiproPlayer || '')) return;
         const key = 'aipro-ios-checkpoint-v1:' + window.aiproPlayer;
@@ -285,14 +303,19 @@
         let cached = 0;
         const total = build.reduce((sum, file) => sum + file.parts.reduce((n, p) => n + p.bytes, 0), 0);
         for (const file of build) {
-            if (file.stream) file.blocks = [];
+            if (file.paged) file.pages = [];
+            else if (file.stream) file.blocks = [];
             else file.buffer = new Uint8Array(file.size);
-            const store = (part, index, content) => {
+            const store = (part, index, content, wire) => {
+                if (file.paged) {
+                    file.pages[index] = {length:part.length, gzip:part.gzip && !!wire, bytes:wire || content};
+                    return;
+                }
                 if (file.stream) file.blocks[index] = content;
                 else file.buffer.set(content, part.offset);
             };
             const reused = new Set();
-            for (const old of cache ? file.legacy || [] : []) {
+            for (const old of cache && !file.paged ? file.legacy || [] : []) {
                 try {
                     const hit = await cache.match(old.url);
                     if (!hit) continue;
@@ -314,7 +337,7 @@
                 const entries = [];
                 for (let index = i; index < end; index++) {
                     const part = file.parts[index];
-                    if (!reused.has(index)) entries.push({part, store: content => store(part,index,content)});
+                    if (!reused.has(index)) entries.push({part, store: (content, wire) => store(part,index,content,wire)});
                 }
                 if (entries.length) jobs.push({entries, bundle: entries.length === bundle?.count ? bundle : null});
                 i = end;
@@ -339,7 +362,8 @@
                 try {
                     const hit = await cache.match(part.url);
                     if (hit) {
-                        store(await unpack(part, new Uint8Array(await hit.arrayBuffer())));
+                        const wire = new Uint8Array(await hit.arrayBuffer());
+                        store(await unpack(part, wire), wire);
                         completed += part.bytes;
                         cached += part.bytes;
                         report();
@@ -367,7 +391,7 @@
                     }
                     partial.loaded = 0;
                     const bytes = partial.data;
-                    store(await unpack(part, bytes));
+                    store(await unpack(part, bytes), bytes);
                     completed += part.bytes;
                     pending.delete(part.url);
                     report();
@@ -416,7 +440,7 @@
                         report(length);
                         if (offset === buffer.length) {
                             const content = await unpack(part, buffer);
-                            store(content);
+                            store(content, buffer);
                             completed += part.bytes;
                             pending.delete(bundle.url);
                             missing.shift();
@@ -457,6 +481,11 @@
             await Promise.all(Array.from({length: lanes}, lane));
         } catch (error) {
             abort.abort();
+            for (const file of build) {
+                delete file.pages;
+                delete file.buffer;
+                delete file.blocks;
+            }
             throw error;
         } finally {
             clearInterval(ticker);
@@ -466,6 +495,14 @@
     function details(stats) {
         return ' · ' + message('已缓存 ', 'Cached ') + mib(stats.cached) + ' MiB · ' +
             Math.round(stats.rate / 1024) + ' KiB/s' + (stats.retries ? ' · ' + message('重试 ', 'Retries ') + stats.retries : '');
+    }
+
+    const pagePacks = mobileWeb && typeof window.aiproMountPack === 'function' && !!window.pako;
+    function mount(engine, path, file) {
+        engine.copyToFS(path, file.paged ? file : file.buffer.buffer);
+        if (path === 'index-world.pck') noteMobileEvent('world-ready');
+        delete file.buffer;
+        delete file.pages;
     }
 
     function setupRegions(engine) {
@@ -478,9 +515,10 @@
             while (active < (mobileWeb ? 1 : 2) && queue.length) {
                 const key = queue.shift();
                 const pack = (mobileWeb && regions['mobile-' + key]) || regions[key];
+                pack.paged = pagePacks;
                 active++;
                 download([pack], () => {}, 2).then(() => {
-                    engine.copyToFS('index-' + key + '.pck', pack.buffer.buffer);
+                    mount(engine, 'index-' + key + '.pck', pack);
                     states.set(key,'ready');
                 }).catch(() => {
                     if (speculative.delete(key)) states.delete(key);
@@ -523,6 +561,7 @@
     }
 
     function setupWorldDownload(engine, world) {
+        world.paged = pagePacks;
         const panel = document.createElement('div');
         panel.setAttribute('role', 'status');
         panel.style.cssText = 'position:fixed;z-index:10;inset:auto 0 9%;width:min(90%,26rem);margin:auto;text-align:center;background:#19172f;color:#fff;border:1px solid #8174aa;border-radius:12px;padding:14px;font:16px system-ui;box-sizing:border-box';
@@ -563,7 +602,7 @@
                 });
                 text.textContent = message('正在打开地图…', 'Opening the world…');
                 markLaunch(true);
-                engine.copyToFS('index-world.pck', world.buffer.buffer);
+                mount(engine, 'index-world.pck', world);
                 window.aiproWorldReady = true;
                 if (!waitingForWorld) markLaunch(false);
             } catch (error) {
@@ -611,7 +650,13 @@
             }
             const build = window.aiproBuildPayload;
             if (!Array.isArray(build) || ![2, 3].includes(build.length)) throw new Error('Missing game payload');
+            if (mobileWeb && build.length === 3) {
+                (window.aiproMobileCore || []).forEach((pack, index) => {
+                    if (pack) build[index + 1] = pack;
+                });
+            }
             build[0].stream = mobileWeb;
+            build[1].paged = pagePacks;
             await download(build.slice(0, 2), (loaded, total, retrying, stats) => {
                 progress.max = total;
                 progress.value = loaded;
@@ -641,8 +686,7 @@
             }
             await engine.init(config.executable);
             // The patched web export transfers this ArrayBuffer straight into MEMFS.
-            engine.copyToFS('index.pck', build[1].buffer.buffer);
-            delete build[1].buffer;
+            mount(engine, 'index.pck', build[1]);
             setupRegions(engine);
             const loadWorld = build[2] && setupWorldDownload(engine, build[2]);
             await engine.start({args: ['--main-pack', 'index.pck', ...config.args]});

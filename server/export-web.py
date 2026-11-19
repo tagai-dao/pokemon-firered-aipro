@@ -63,10 +63,27 @@ def configure_web_copy(project):
             texture.with_suffix(".md5").unlink(missing_ok=True)
 
 
+def mobile_textures(project):
+    # These textures use normalized UVs on meshes. Pixel-indexed UI and battle
+    # animation sheets keep their authored dimensions.
+    for folder in ["sprites/foliage", "models", "textures", "aipro_3d"]:
+        limit = 256 if folder == "models" else 512
+        for sidecar in (project / "assets" / folder).rglob("*.import"):
+            text = sidecar.read_text()
+            if 'importer="texture"' not in text:
+                continue
+            updated = text.replace("process/size_limit=0", f"process/size_limit={limit}")
+            if updated != text:
+                sidecar.write_text(updated)
+                for relative in re.findall(r'path="res://(\.godot/imported/[^"]+\.ctex)"', updated):
+                    (project / relative).with_suffix(".md5").unlink(missing_ok=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="directory that will receive index.html et al.")
     parser.add_argument("--godot", default="godot", help="Godot 4.7.1 executable")
+    parser.add_argument("--mobile-only", action="store_true", help="add mobile packs to an existing desktop export")
     args = parser.parse_args()
     source = Path(__file__).resolve().parents[1] / "project"
     output = args.output.resolve()
@@ -78,12 +95,30 @@ def main():
         configure_web_copy(copy)
         output.mkdir(parents=True, exist_ok=True)
         cmd = [args.godot, "--headless", "--path", str(copy)]
-        subprocess.run(cmd + ["--import"], check=True)
-        subprocess.run(cmd + ["--export-release", "Web Local", str(output / "index.html")], check=True)
-    subprocess.run(
-        [sys.executable, str(Path(__file__).with_name("split-web-pack.py")), str(output / "index.pck")],
-        check=True,
-    )
+        def export(target):
+            target.mkdir(exist_ok=True)
+            subprocess.run(cmd + ["--import"], check=True)
+            subprocess.run(cmd + ["--export-release", "Web Local", str(target / "index.html")], check=True)
+            subprocess.run([sys.executable, str(Path(__file__).with_name("split-web-pack.py")),
+                            str(target / "index.pck")], check=True)
+
+        if not args.mobile_only:
+            export(output)
+        mobile_textures(copy)
+        target = Path(folder) / "mobile"
+        export(target)
+        for pack in target.glob("index-*.pck"):
+            if pack.name.startswith("index-mobile-"):
+                continue
+            desktop = output / pack.name
+            if desktop.read_bytes() != pack.read_bytes():
+                # Existing mobile-zone files already contain the reduced foliage data.
+                alternate = output / pack.name.replace("index-", "index-mobile-", 1)
+                if pack.name.startswith("index-zone-") and (target / alternate.name).exists():
+                    shutil.copyfile(target / alternate.name, alternate)
+                else:
+                    shutil.copyfile(pack, alternate)
+
 
 
 if __name__ == "__main__":

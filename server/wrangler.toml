@@ -11,13 +11,13 @@ custom_domain = true
 GAME_ORIGIN = "https://pokemon.tagai.fun"
 TAGAI_ORIGIN = "https://tagai.fun"
 TAGAI_API = "https://bsc-api.tagai.fun"
-ASSET_PREFIX = "v0.1.1-web-mobile"
+ASSET_PREFIX = "v0.1.1-web-paged"
 
 [assets]
 directory = "./static"
 binding = "GAME_ASSETS"
 html_handling = "none"
-run_worker_first = ["/*", "!/payload/*", "!/public/game-loader.js"]
+run_worker_first = ["/*", "!/payload/*", "!/public/game-loader.js", "!/public/mobile-pack.js", "!/public/mobile-diagnostics.html", "!/public/vendor/*"]
 
 [[durable_objects.bindings]]
 name = "GAME_STATE"

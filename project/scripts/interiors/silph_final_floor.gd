@@ -672,7 +672,7 @@ func _animate_birds() -> void :
 			time -= float(durations[frame_index])
 			frame_index += 1
 		var sprite: = birds[i]
-		sprite.texture = anim.texture
+		sprite.texture = PokemonSprites.animation_texture(anim)
 		sprite.hframes = int(anim.frames)
 		sprite.vframes = int(anim.dirs)
 		var direction: Vector3 = sprite.get_meta("flight_direction", Vector3.BACK)

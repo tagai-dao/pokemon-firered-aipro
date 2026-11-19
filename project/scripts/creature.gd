@@ -4002,7 +4002,7 @@ func _pmd_tick(delta: float) -> void :
 	if not pmd.has(_pmd_anim):
 		return
 	var a: Dictionary = pmd[_pmd_anim]
-	if sprite.texture != a.texture:
+	if sprite.texture != PokemonSprites.animation_texture(a):
 		_pmd_bind(_pmd_anim)
 	if _pmd_oneshot:
 		if _pmd_hold >= 0:
@@ -4194,7 +4194,7 @@ func _pmd_play(name: String, oneshot: bool, hold: = -1, hold_dash: = false, hold
 
 func _pmd_bind(name: String) -> void :
 	var a: Dictionary = _pmd()[name]
-	sprite.texture = a.texture
+	sprite.texture = PokemonSprites.animation_texture(a)
 	sprite.hframes = int(a.frames)
 	sprite.vframes = int(a.dirs)
 

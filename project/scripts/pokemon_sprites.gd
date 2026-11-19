@@ -111,7 +111,7 @@ static func prepare_species(species: String, shiny: = false) -> Dictionary:
 	if _cache.has(_key(species, shiny)):
 		return _cache[_key(species, shiny)]
 	var tree: = Engine.get_main_loop() as SceneTree
-	if tree == null or not OS.has_feature("threads"):
+	if Settings.mobile_web or tree == null or not OS.has_feature("threads"):
 		return spec(species, shiny)
 	while _preparing.has(_key(species, shiny)):
 		await tree.process_frame
@@ -221,19 +221,20 @@ static func _pack_pmd(s: Dictionary, pmd_dir: String) -> void :
 	var pmd: = {}
 	for name in raw:
 		var a: Dictionary = raw[name]
-		var tex: Texture2D = load(pmd_dir + String(a.file))
-		if tex == null:
+		var path := pmd_dir + String(a.file)
+		if not ResourceLoader.exists(path):
 			continue
 		var secs: Array = []
 		for t in a.durations:
 			secs.append(float(t) / 60.0)
-		pmd[name] = {"texture": tex, "w": int(a.w), "h": int(a.h), "dirs": int(a.dirs), 
+		pmd[name] = {"texture": null if Settings.mobile_web else load(path), "path": path, "w": int(a.w), "h": int(a.h), "dirs": int(a.dirs),
 			"frames": secs.size(), "durations": secs, "anchor": a.get("anchor", []), 
 			"rush": int(a.get("rush", -1)), "hit": int(a.get("hit", -1)), "return": int(a.get("return", -1))}
 	if not pmd.has("Idle"):
 		return
 	s["pmd"] = pmd
 	var idle: Dictionary = pmd["Idle"]
+	animation_texture(idle)
 	var fh: = int(idle.h)
 	var used: = _metric_rect(pmd_dir.trim_prefix(ROOT).get_slice("/", 0), "idle_used")
 	if used.size.x <= 0:
@@ -245,6 +246,12 @@ static func _pack_pmd(s: Dictionary, pmd_dir: String) -> void :
 	s["static"] = false
 	s["pixel_size"] = float(s.get("visible_m", 1.0)) / maxf(float(used.size.y), 1.0)
 	s["offset_y"] = float(used.position.y + used.size.y) - fh / 2.0
+
+
+static func animation_texture(animation: Dictionary) -> Texture2D:
+	if animation.texture == null:
+		animation.texture = load(animation.path)
+	return animation.texture
 
 
 static var _pmd_data: = {}
@@ -559,6 +566,7 @@ static func pmd_ui(species: String, shiny: = false) -> Dictionary:
 	var d: = {}
 	if name != "":
 		var a: Dictionary = pmd[name]
+		animation_texture(a)
 		var row: = 7 if int(a.dirs) > 7 else 0
 
 
