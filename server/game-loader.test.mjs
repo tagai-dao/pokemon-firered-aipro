@@ -77,7 +77,7 @@ test('an interrupted bundle keeps the verified prefix and fetches only the missi
     const fetch = async (url, options) => {
         requests.push(url);
         if (url === '/batch') return new Response(Buffer.concat([bytes, second.subarray(0,73)]));
-        if (url === next.url.replace('/payload/', '/_resume/')) {
+        if (url === next.url.replace('/payload/', '/_resume/') + '?from=73') {
             assert.equal(options.headers.Range, 'bytes=73-');
             return new Response(second.subarray(73), {status:206, headers:{'Content-Range':'bytes 73-1199/1200'}});
         }
@@ -95,6 +95,6 @@ test('an interrupted bundle keeps the verified prefix and fetches only the missi
         assert.deepEqual(data.subarray(bytes.length),second);
     },copyToFS(){}, async start(){started=true;}}, {args:[]}, {});
     assert.equal(started,true);
-    assert.deepEqual(requests,['/batch',next.url.replace('/payload/', '/_resume/')]);
+    assert.deepEqual(requests,['/batch',next.url.replace('/payload/', '/_resume/') + '?from=73']);
     assert.deepEqual(saved,[part.url,next.url]);
 });

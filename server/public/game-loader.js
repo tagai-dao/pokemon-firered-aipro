@@ -182,7 +182,7 @@
             watchdog(true);
             const start = partial.loaded;
             const headers = start ? {Range: 'bytes=' + start + '-'} : {};
-            const url = start ? part.url.replace('/payload/sha256/', '/_resume/sha256/') : part.url;
+            const url = start ? part.url.replace('/payload/sha256/', '/_resume/sha256/') + '?from=' + start : part.url;
             const response = await fetch(url, {signal: controller.signal, credentials: 'omit', headers, cache: attempt ? 'reload' : 'default'});
             if (!response.ok || !response.body) {
                 if (start && response.status === 416) partial.loaded = 0;

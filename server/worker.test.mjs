@@ -125,7 +125,7 @@ test('partial download only returns the requested suffix even when static assets
     const name = 'b'.repeat(64) + '.bin';
     const env = {GAME_ASSETS:{fetch:async req=>{
         assert.equal(new URL(req.url).pathname,'/payload/sha256/' + name);
-        return new Response(new Uint8Array([1,2,3,4,5]),{headers:{'Content-Length':'5'}});
+        return new Response(new Uint8Array([1,2,3,4,5]));
     }}};
     const request = start => new Request('https://test.invalid/_resume/sha256/' + name,{headers:{Range:'bytes='+start+'-'}});
     const response = await worker.fetch(request(2),env);
@@ -133,4 +133,6 @@ test('partial download only returns the requested suffix even when static assets
     assert.equal(response.headers.get('Content-Range'),'bytes 2-4/5');
     assert.deepEqual([...new Uint8Array(await response.arrayBuffer())],[3,4,5]);
     assert.equal((await worker.fetch(request(5),env)).status,416);
+    const resumed = await worker.fetch(new Request('https://test.invalid/_resume/sha256/' + name + '?from=4'),env);
+    assert.deepEqual([...new Uint8Array(await resumed.arrayBuffer())],[5]);
 });
