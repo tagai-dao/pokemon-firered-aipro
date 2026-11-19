@@ -48,6 +48,8 @@ var abort_grace: = 2.0
 var step: = ""
 var size: = 0
 var my_team: Array = []
+
+var my_slots: Array = []
 var their_team: Array = []
 var role: = ""
 
@@ -131,12 +133,15 @@ func choose_team(slots: Array) -> void :
 	if step != "team":
 		return
 	my_team.clear()
+	my_slots.clear()
 	for i in slots:
 		var k: = int(i)
 		if k >= 0 and k < Game.party.size():
 			my_team.append(Game.party[k].to_dict())
+			my_slots.append(k)
 	if my_team.is_empty() or my_team.size() > size:
 		my_team.clear()
+		my_slots.clear()
 		return
 	_send({"t": "bt_team", "mons": my_team})
 	_set_step("wait_team")
@@ -305,6 +310,7 @@ func _run_engine() -> void :
 	if role == "host":
 		r = await _engine.run(_net, my_team, their_team, _battle_spot(), _peer)
 	else:
+		_engine.set("my_slots", my_slots)
 		r = await _engine.run(_net, my_team, their_team, _peer)
 	if is_instance_valid(_engine):
 		_engine.queue_free()

@@ -94,6 +94,9 @@ var _repeat_started: = false
 
 var _alt_verb: = ""
 
+var _stats_verb: = ""
+var _start_verb: = ""
+
 
 func _init() -> void :
 	layer = 70
@@ -155,6 +158,8 @@ func _process(delta: float) -> void :
 	if visible and _surface:
 		_surface.queue_redraw()
 	_alt_verb = alt_verb() if visible else ""
+	_stats_verb = bar_verb("pk_stats") if visible else ""
+	_start_verb = bar_verb("pk_pause") if visible else ""
 
 	if _repeat_action != "":
 		_repeat_t += delta
@@ -247,6 +252,12 @@ func _begin(idx: int, p: Vector2) -> void :
 			return
 		if alt_verb() != "" and alt_rect().has_point(p):
 			_press_role(idx, "pk_alt")
+			return
+		if bar_verb("pk_stats") != "" and stats_rect().has_point(p):
+			_press_role(idx, "pk_stats")
+			return
+		if not _text_entry_open() and bar_verb("pk_pause") != "" and start_rect().has_point(p):
+			_press_role(idx, "pk_pause")
 			return
 		if a_rect().has_point(p):
 			_press_role(idx, "pk_ok")
@@ -465,7 +476,7 @@ func _menu_mode() -> bool:
 		return true
 
 	var picnic: = get_tree().get_first_node_in_group("picnic") if get_tree() != null else null
-	if picnic != null and is_instance_valid(picnic.get("cooking")) and picnic.cooking.toolbar_open():
+	if picnic != null and picnic.has_method("toolbar_open") and picnic.toolbar_open():
 		return true
 	if Battle._awaiting_confirm:
 		return true
@@ -572,7 +583,9 @@ func blocks_menu_pointer(p: Vector2) -> bool:
 	return a_rect().has_point(p) or b_rect().has_point(p)\
 	or (_alt_verb != "" and alt_rect().has_point(p))\
 	or (_dpad_needed() and dpad_action_at(p) != "")\
-	or (_text_entry_open() and start_rect().has_point(p))
+	or (_text_entry_open() and start_rect().has_point(p))\
+	or (_stats_verb != "" and stats_rect().has_point(p))\
+	or (_start_verb != "" and start_rect().has_point(p))
 
 
 func _vp() -> Vector2:
@@ -615,6 +628,19 @@ func alt_rect() -> Rect2:
 
 
 func alt_verb() -> String:
+	return bar_verb("pk_alt")
+
+
+
+func stats_rect() -> Rect2:
+	var k: = ui_scale()
+	var s: = SMALL_R * 2.0 * k
+	var b: = b_rect()
+	return Rect2(Vector2(b.position.x - 12.0 * k - s, b.end.y - s), Vector2(s, s))
+
+
+
+func bar_verb(action: String) -> String:
 	if not _menu_mode() or _confirm_mode() or _title_mode():
 		return ""
 	var t: = get_tree()
@@ -622,7 +648,7 @@ func alt_verb() -> String:
 		return ""
 	for bar in t.get_nodes_in_group("hint_bar"):
 		if is_instance_valid(bar) and bar.is_visible_in_tree():
-			var v: String = bar.action_label("pk_alt")
+			var v: String = bar.action_label(action)
 			if v != "":
 				return v
 	return ""
@@ -777,7 +803,9 @@ func draw_pad(s: Control) -> void :
 		_draw_b(s, "Back", "pk_back")
 		if _alt_verb != "":
 			_draw_alt(s, _alt_verb)
-		if _text_entry_open():
+		if _stats_verb != "":
+			_draw_stats(s, _stats_verb)
+		if _text_entry_open() or _start_verb != "":
 			_draw_start(s)
 		return
 	if _ring_open():
@@ -936,6 +964,18 @@ func _draw_alt(s: Control, verb: String) -> void :
 	UI.rounded(s, Rect2(r.position + Vector2(0, 3.0 * k), r.size), Color(0, 0, 0, 0.5), int(7.0 * k))
 	UI.rounded(s, r, Color(UiKit.SLATE_800, 0.94 * a.x), int(7.0 * k), 2.5, Color(UiKit.accent_border(), a.y))
 	UI.text_center(s, r.get_center() + Vector2(0, 1.0 * k), "ALT", int(17.0 * k), Color(UiKit.accent_border(), a.z), 3, 
+		UiKit.title_font())
+	UI.text_center(s, Vector2(r.get_center().x, r.end.y - 8.0 * k), verb.to_upper(), maxi(6, int(7.0 * k)), 
+		Color(UiKit.SLATE_300, a.z), 2, UiKit.pixel_font())
+
+
+func _draw_stats(s: Control, verb: String) -> void :
+	var k: = ui_scale()
+	var r: = stats_rect()
+	var a: = btn_alphas("pk_stats")
+	UI.rounded(s, Rect2(r.position + Vector2(0, 3.0 * k), r.size), Color(0, 0, 0, 0.5), int(7.0 * k))
+	UI.rounded(s, r, Color(UiKit.SLATE_800, 0.94 * a.x), int(7.0 * k), 2.5, Color(UiKit.accent_border(), a.y))
+	UI.text_center(s, r.get_center() + Vector2(0, 1.0 * k), "IV/EV", int(14.0 * k), Color(UiKit.accent_border(), a.z), 3, 
 		UiKit.title_font())
 	UI.text_center(s, Vector2(r.get_center().x, r.end.y - 8.0 * k), verb.to_upper(), maxi(6, int(7.0 * k)), 
 		Color(UiKit.SLATE_300, a.z), 2, UiKit.pixel_font())

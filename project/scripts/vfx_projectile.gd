@@ -14,8 +14,10 @@ const CUE_LIFE: = 0.2
 
 const ART_BOOST: = 1.25
 const ART_MIN_PX: = 52.0
+const BUBBLE_K: = 3.6
 
 
+const AIR_CUTTER: = preload("res://assets/vfx/status/air_cutter.svg")
 const SEED_TEX: = preload("res://assets/vfx/pmd/seed_rse.png")
 const TRI_TEX: = preload("res://assets/vfx/pmd/tri_attack.png")
 const CHEVRON_TEX: = preload("res://assets/vfx/pmd/sonic_boom_chevron.png")
@@ -23,6 +25,8 @@ const TRI_COLS: = [Color("ff5a30"), Color("ffe04a"), Color("5ac8ff")]
 const MUD_TEX: = preload("res://assets/vfx/pmd/mud_shot_ball.png")
 const ACID_TEX: = preload("res://assets/vfx/pmd/acid_purple.png")
 const GLOB_TEX: = preload("res://assets/vfx/pmd/poison_ball_ranger.png")
+const GUST_TEX: = preload("res://assets/vfx/pmd/gust_wind.png")
+const SILVER: = [Color("ffffff"), Color("dfe6f4"), Color("b9c2dc"), Color("e8d8ff")]
 const FIRE: = Color8(255, 138, 42)
 const FIRE_LIGHT: = Color8(255, 217, 168)
 const WATER: = Color8(74, 168, 255)
@@ -40,6 +44,7 @@ var body_h: = 1.0
 var caster_h: = 1.0
 var dir: = Vector3.LEFT
 var leaf_i: = 0
+var head_scale: = 1.0
 var k: = 1.0
 var start_world: = Vector3.ZERO
 var shot_range: = 1.0
@@ -94,7 +99,7 @@ func _process(delta: float) -> void :
 		var ahead: = cam.unproject_position(_world - dir * 0.5)
 		if ahead.distance_to(_screen) > 0.5:
 			_angle = (ahead - _screen).angle()
-		var unlaunched: bool = art == "swift" and is_instance_valid(anchor) and not bool(anchor.get("launched"))
+		var unlaunched: bool = art in ["swift", "magical_leaf"] and is_instance_valid(anchor) and not bool(anchor.get("launched"))
 		if cue == "" and _live and not unlaunched and (_last_sample < 0.0 or _t - _last_sample >= TRAIL_STEP):
 			_last_sample = _t
 			_samples.append({"pos": _world, "t": _t, "p": _p_at(_world), "i": _samples.size()})
@@ -123,6 +128,8 @@ func _draw() -> void :
 	var a_lo: = cam.unproject_position(_world - Vector3(0, body_h * 0.5, 0))
 	var a_hi: = cam.unproject_position(_world + Vector3(0, body_h * 0.5, 0))
 	var hpx: = maxf(absf(a_lo.y - a_hi.y) * ART_BOOST, ART_MIN_PX)
+	if art == "air_cutter":
+		hpx = maxf(absf(a_lo.y - a_hi.y), 24.0)
 	_hpx = hpx
 	if hpx <= 0.0:
 		return
@@ -139,7 +146,7 @@ func _draw() -> void :
 		var age: float = _t - float(s.t)
 		if art == "water_gun" or art == "ember":
 			continue
-		var life: = 0.12 if art == "swift" else TRAIL_LIFE
+		var life: = 0.12 if art in ["swift", "magical_leaf"] else TRAIL_LIFE
 		if age > life:
 			continue
 		var a: = 0.9 * (1.0 - age / life)
@@ -148,7 +155,7 @@ func _draw() -> void :
 		var p: Vector2 = cam.unproject_position(s.pos)
 		_draw_trail(p, hpx, a, float(s.p), age / life)
 	var banded: = art == "water_gun" or art == "ember"
-	if _live and not banded and not (art == "swift" and is_instance_valid(anchor) and not bool(anchor.get("launched"))):
+	if _live and not banded and not (art in ["swift", "magical_leaf"] and is_instance_valid(anchor) and not bool(anchor.get("launched"))):
 		_draw_head(_screen, hpx, 1.0)
 	elif art == "rock_throw" and (target != null or ground_hit):
 		_rock_contact(hpx, _t - _end_t)
@@ -159,11 +166,18 @@ func _draw() -> void :
 
 func _draw_head(p: Vector2, hpx: float, a: float) -> void :
 	match art:
+		"air_cutter":
+			texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			var size: = Vector2(64, 96) * hpx / 73.0
+			draw_set_transform(p, _travel_angle(), Vector2.ONE)
+			draw_texture_rect(AIR_CUTTER, Rect2( - size * 0.5, size), false, Color(1, 1, 1, a))
+			draw_set_transform(Vector2.ZERO)
 		"bubble":
 			var w: = sin(_t * 20.0)
-			_bubble(p + Vector2(-0.02, -0.083) * hpx, 0.052 * hpx, a * 0.9, w)
-			_bubble(p + Vector2(0.094, 0.052) * hpx, 0.06 * hpx, a, - w)
-			_bubble(p + Vector2(-0.083, 0.094) * hpx, 0.044 * hpx, a, w)
+			var bk: = BUBBLE_K * hpx
+			_bubble(p + Vector2(-0.02, -0.083) * bk, 0.052 * bk, a * 0.9, w)
+			_bubble(p + Vector2(0.094, 0.052) * bk, 0.06 * bk, a, - w)
+			_bubble(p + Vector2(-0.083, 0.094) * bk, 0.044 * bk, a, w)
 		"razor_leaf":
 			_glow(p, 0.15 * hpx, GRASS, a * 0.7)
 			_leaf(p, 0.15 * hpx, _t * 20.0 + leaf_i * 2.1, a)
@@ -176,19 +190,31 @@ func _draw_head(p: Vector2, hpx: float, a: float) -> void :
 			_water_pulse(p, hpx)
 		"swift":
 			_swift_star(p, hpx, 0.4, a, _t * 6.0)
+		"magical_leaf":
+			_magic_leaf(p, 0.085 * hpx, _t * 9.0 + leaf_i * 1.7, a, leaf_i)
 		"rock_throw":
 			_rock_flight(p, hpx)
 		"rock_lift":
 			_rock_lift(p, hpx)
 		"seed_bomb":
 			_seed_bomb(p, hpx * 0.7, _p_at(_world) * 6.0, 1.0)
+		"silver_wind":
+			_silver_wind(p, hpx)
+		"gust":
+			_gust_swirl(p, hpx)
+		"sand_attack":
+			_sand_cloud(p, hpx)
+		"pay_day":
+			_coin_px(p, hpx, _t * 14.0, 1.0)
+		"egg_bomb":
+			_egg_bomb_px(p, hpx, _t, 1.0)
 		"acid":
 			var af: = int(_t * 10.0) % 4
 			var asz: = hpx * 0.7
 			draw_texture_rect_region(ACID_TEX, Rect2(p - Vector2(asz, asz) * 0.5, Vector2(asz, asz)), Rect2(Vector2(af * 24, 0), Vector2(24, 24)), Color.WHITE)
 		"sludge":
 			var wob: = 1.0 + 0.12 * sin(_t * 30.0)
-			var gsz: = hpx * 0.85
+			var gsz: = hpx * 0.85 * head_scale
 			draw_set_transform(p, 0.0, Vector2(wob, 1.0 / wob))
 			draw_texture_rect_region(GLOB_TEX, Rect2(Vector2( - gsz, - gsz) * 0.5, Vector2(gsz, gsz)), Rect2(Vector2((int(_t * 10.0) % 8) * 32, 0), Vector2(32, 32)), Color.WHITE)
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
@@ -359,19 +385,27 @@ func _glow(p: Vector2, r: float, col: Color, a: float) -> void :
 func _draw_trail(p: Vector2, hpx: float, a: float, pf: float, af: = 0.0) -> void :
 	match art:
 		"bubble":
-			_bubble(p, 0.042 * hpx, a * 0.5, 0.0)
-			_bubble(p + Vector2(5, 4) * (hpx / 96.0), 0.028 * hpx, a * 0.45, 0.0)
+			_bubble(p, 0.042 * BUBBLE_K * hpx, a * 0.5, 0.0)
+			_bubble(p + Vector2(5, 4) * (BUBBLE_K * hpx / 96.0), 0.028 * BUBBLE_K * hpx, a * 0.45, 0.0)
 		"razor_leaf":
 			_leaf(p, 0.065 * hpx, pf * 22.0 + leaf_i * 2.1, a * 0.85)
 		"swift":
 			_swift_star(p, hpx, 0.34, a * 0.65, pf * 18.0)
+		"magical_leaf":
+			_magic_leaf(p, 0.06 * hpx, pf * 18.0 + leaf_i * 1.7, a * 0.6, leaf_i)
 		"seed_bomb":
 			_seed_bomb(p, hpx * 0.45 * (1.0 - af * 0.7), pf * 6.0, a * 0.5)
 		"acid":
 			draw_circle(p + Vector2(0, af * hpx * 0.08), maxf(1.5, hpx * 0.06 * (1.0 - af * 0.5)), 
 				Color("b060e0") if int(pf * 20.0) % 2 == 1 else Color("7a2ab8"))
 		"sludge":
-			draw_circle(p, maxf(1.5, hpx * 0.12 * (1.0 - af * 0.7)), Color(Color("7a2ab8"), a * 0.45))
+			draw_circle(p, maxf(1.5, hpx * 0.12 * head_scale * (1.0 - af * 0.7)), Color(Color("7a2ab8"), a * 0.45))
+		"silver_wind":
+			_scale_px(p + Vector2(sin(pf * 37.0), cos(pf * 23.0)) * hpx * 0.18, hpx, int(pf * 40.0), a)
+		"pay_day":
+			_coin_px(p, hpx * 0.7, pf * 40.0, a * 0.35)
+		"egg_bomb":
+			preload("res://scripts/vfx_egg_shot.gd").draw_egg(self, p, maxf(2.0, roundf(hpx * 0.4 / 32.0)), pf * 40.0, a * 0.3)
 		"mud_shot", "mud_slap":
 			draw_circle(p + Vector2(0, af * hpx * 0.08), maxf(1.5, hpx * (0.11 if art == "mud_shot" else 0.1) * (1.0 - af * 0.6)), 
 				Color("7a5a36", a * 0.6))
@@ -422,8 +456,8 @@ func _draw_pop(p: Vector2, hpx: float, t: float) -> void :
 	var q: = t / 0.26
 	var e: = 1.0 - pow(1.0 - q, 3.0)
 	for i in 3:
-		var rr: = (6.0 + 18.0 * e) * (0.7 + i * 0.25) * (hpx / 96.0)
-		draw_arc(p + Vector2(i - 1, i - 1) * Vector2(8, 5) * (hpx / 96.0), rr, 0.0, TAU, 24, 
+		var rr: = (6.0 + 18.0 * e) * (0.7 + i * 0.25) * (BUBBLE_K * hpx / 96.0)
+		draw_arc(p + Vector2(i - 1, i - 1) * Vector2(8, 5) * (BUBBLE_K * hpx / 96.0), rr, 0.0, TAU, 24, 
 			Color(0.59, 0.84, 1.0, 0.9 * (1.0 - q)), maxf(2.0 * hpx / 96.0, 1.0), true)
 
 
@@ -621,6 +655,21 @@ func _needle(p: Vector2, r: float, ang: float, a: float) -> void :
 		Color(0.94, 0.85, 1.0, a), Color(POISON.r * 0.6, POISON.g * 0.6, POISON.b * 0.6, a), 
 		Color(POISON.r * 0.6, POISON.g * 0.6, POISON.b * 0.6, a)]))
 	draw_circle(p - Vector2(cos(ang), sin(ang)) * 1.15 * r, maxf(r * 0.16, 1.0), Color(1, 1, 1, 0.95 * a))
+
+
+
+func _magic_leaf(p: Vector2, r: float, ang: float, a: float, i: int) -> void :
+	var hue: = fposmod(float(i) * 0.19 + _t * 0.6, 1.0)
+	var edge: = Color.from_hsv(hue, 0.75, 0.75, a)
+	var mid: = Color.from_hsv(hue, 0.35, 1.0, a)
+	var local: = [Vector2( - r, 0.0)]
+	local += _quad(Vector2( - r, 0.0), Vector2(0.0, -0.85 * r), Vector2(r, 0.0))
+	local += _quad(Vector2(r, 0.0), Vector2(0.0, 0.85 * r), Vector2( - r, 0.0))
+	var outline: = _closed(_place(PackedVector2Array(local), ang, p))
+	draw_colored_polygon(outline, edge)
+	_fan(_shrink(outline, p, 0.86), p, Color(1, 1, 1, a), mid)
+	draw_line(p + Vector2(-0.75 * r, 0.0).rotated(ang), p + Vector2(0.75 * r, 0.0).rotated(ang), Color(1, 1, 1, a * 0.8), maxf(r * 0.1, 1.0), true)
+	draw_rect(Rect2(p + Vector2(r * 0.9, - r * 0.9).rotated(ang) - Vector2(1.5, 1.5), Vector2(3, 3)), Color(1, 1, 1, a))
 
 
 func _leaf(p: Vector2, r: float, ang: float, a: float) -> void :
@@ -846,3 +895,73 @@ func _water_pulse(at: Vector2, h: float) -> void :
 			var an: = TAU * k / 32.0
 			pts.append(at + Vector2(dx + cos(an) * rx, sin(an) * ry))
 		draw_polyline(pts, Color("e4fbff") if i == 1 else Color("73d0ed"), maxf(1.0, h * 0.025), true)
+
+
+
+
+func _silver_wind(p: Vector2, hpx: float) -> void :
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var f: = int(_t * 24.0) % 12
+	var sz: = hpx * 1.15
+	draw_texture_rect_region(GUST_TEX, Rect2((p - Vector2(sz, sz) * 0.5).round(), Vector2(sz, sz)), 
+		Rect2(f * 48, 0, 48, 48), Color(0.88, 0.91, 1.0, 0.95))
+	for i in 14:
+		var ang: = float(i) * 2.399 + _t * (3.0 + float(i % 3))
+		var r: = hpx * (0.18 + 0.32 * fposmod(float(i) * 0.37, 1.0))
+		var tw: = 0.6 + 0.4 * sin(_t * 30.0 + float(i))
+		_scale_px(p + Vector2(cos(ang) * r, sin(ang) * r * 0.7), hpx, i, tw)
+
+
+
+
+func _sand_cloud(p: Vector2, hpx: float) -> void :
+	var cols: = [Color("e8d49a"), Color("d2b878"), Color("f4e7be"), Color("b89a5c")]
+	var u: = maxf(2.0, roundf(hpx / 28.0))
+	for i in 16:
+		var an: = float(i) * 2.399 + _t * (5.0 + float(i % 3))
+		var r: = hpx * (0.1 + 0.34 * fposmod(float(i) * 0.37 + _t * 0.8, 1.0))
+		var q: = p + Vector2(cos(an), sin(an) * 0.8) * r
+		draw_rect(Rect2(q.round(), Vector2(u, u) * (1.0 + float(i % 2))), cols[i % 4])
+
+
+func _gust_swirl(p: Vector2, hpx: float) -> void :
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var f: = int(_t * 24.0) % 12
+	var sz: = hpx * 1.25 * head_scale
+	draw_texture_rect_region(GUST_TEX, Rect2((p - Vector2(sz, sz) * 0.5).round(), Vector2(sz, sz)), 
+		Rect2(f * 48, 0, 48, 48), Color(0.8, 0.97, 0.88, 0.95))
+
+
+
+func _scale_px(p: Vector2, hpx: float, i: int, a: float) -> void :
+	var u: = maxf(2.0, roundf(hpx / 32.0))
+	var w: = u * (2.0 if i % 3 == 0 else 1.0)
+	var col: Color = SILVER[i % 4]
+	col.a = clampf(a, 0.0, 1.0)
+	var q: = p.round()
+	draw_rect(Rect2(q, Vector2(w, u)), col)
+	if i % 5 == 0:
+		draw_rect(Rect2(q + Vector2(w * 0.5 - u * 0.5, - u), Vector2(u, u * 3.0)), col)
+
+
+
+
+
+func _egg_bomb_px(p: Vector2, hpx: float, t: float, a: float) -> void :
+	var u: = maxf(2.0, roundf(hpx * 0.5 / 32.0))
+	var rot: = t * 9.0
+	preload("res://scripts/vfx_egg_shot.gd").draw_egg(self, p, u, rot, a)
+	var top: = p + Vector2(0, - u * 5.0).rotated(rot)
+	var hot: = int(t * 20.0) % 2 == 0
+	draw_rect(Rect2((top - Vector2(u, u)).round(), Vector2(u * 2.0, u * 2.0)), Color("ffd84a" if hot else "ff7a3a", a))
+	draw_rect(Rect2((top - Vector2(u * 0.5, u * 0.5)).round(), Vector2(u, u)), Color(1, 1, 1, a))
+
+
+func _coin_px(p: Vector2, hpx: float, phase: float, a: float) -> void :
+	var u: = maxf(2.0, roundf(hpx / 32.0))
+	var hh: = roundf(0.28 * hpx / u) * u
+	var w: = maxf(u * 2.0, roundf(absf(cos(phase)) * hh / u) * u)
+	var q: = (p - Vector2(w, hh) * 0.5).round()
+	draw_rect(Rect2(q - Vector2(u, u), Vector2(w + u * 2.0, hh + u * 2.0)), Color(Color("8a5a10"), a))
+	draw_rect(Rect2(q, Vector2(w, hh)), Color(Color("ffd23a"), a))
+	draw_rect(Rect2(q, Vector2(maxf(u, w * 0.4), hh)), Color(Color("fff3a0"), a))

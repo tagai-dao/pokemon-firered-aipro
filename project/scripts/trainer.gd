@@ -8,6 +8,7 @@ const MonScript: = preload("res://scripts/stats/mon.gd")
 const Items: = preload("res://scripts/items.gd")
 const CapeFx: = preload("res://scripts/world/cape_fx.gd")
 const BattleArena: = preload("res://scripts/battle_arena.gd")
+const Rematch: = preload("res://scripts/rematch.gd")
 
 
 const SIGHT_BLOCK_LAYERS: = 1 | 2
@@ -37,6 +38,11 @@ var _spot_home: = Vector3.ZERO
 var _spot_facing: = 0
 var _spotting: = false
 var _sight_cd: = 0.0
+
+
+var _rm_icon: Label3D
+var _rm_tier: = 0
+var _rm_cd: = 0.0
 
 
 func _ready() -> void :
@@ -76,6 +82,14 @@ func _ready() -> void :
 	_alert.position = Vector3(0, frame_h + 0.4, 0)
 	_alert.visible = false
 	add_child(_alert)
+	if _def.has("rematch"):
+		_rm_icon = _alert.duplicate() as Label3D
+		_rm_icon.name = "RematchIcon"
+		_rm_icon.text = "⚔"
+		_rm_icon.font_size = 72
+		_rm_icon.modulate = Color(0.55, 0.85, 1.0)
+		add_child(_rm_icon)
+		_refresh_rematch_icon()
 
 
 
@@ -83,6 +97,10 @@ func _advance(delta: float) -> void :
 	super._advance(delta)
 	if _sight_cd > 0.0:
 		_sight_cd -= delta
+	if _rm_icon != null:
+		_rm_cd -= delta
+		if _rm_cd <= 0.0:
+			_refresh_rematch_icon()
 	if _walk_target != null:
 		return
 	var p: = Dialogue.player()
@@ -191,8 +209,15 @@ func _spot_sequence() -> void :
 
 func talk_to(p: Node3D) -> PackedStringArray:
 	talking = true
+	_rm_tier = 0
 	face(p.global_position - global_position)
 	if _beaten():
+		_rm_tier = _rematch_open()
+		var rm: Dictionary = _def.get("rematch", {})
+		if _rm_tier > 0:
+			return PackedStringArray(rm.get("offer", ["..."]))
+		if _rematches_won() > 0:
+			return PackedStringArray(rm.get("after", _def.get("after", ["..."])))
 		return PackedStringArray(_def.get("after", ["..."]))
 	if not _gate_open():
 		return PackedStringArray(_def.get("gate_line", lines))
@@ -202,6 +227,9 @@ func talk_to(p: Node3D) -> PackedStringArray:
 
 func finish_talk() -> void :
 	talking = false
+	if _rm_tier > 0 and not _spotting:
+		await _offer_rematch()
+		return
 	if _beaten() or _spotting or not _gate_open():
 		return
 	await _battle_sequence(false)
@@ -209,11 +237,13 @@ func finish_talk() -> void :
 
 func _battle_sequence(show_intro: bool) -> String:
 	var p: = Dialogue.player()
-	if p == null or _beaten():
+	if p == null or (_beaten() and _rm_tier == 0):
 		return "aborted"
 	Game.cutscene = true
 	p.controls_enabled = false
 	var hud: = Game.get_hud()
+	if _rm_tier > 0:
+		return await _rematch_battle(p, hud)
 
 
 
@@ -257,6 +287,12 @@ func _battle_sequence(show_intro: bool) -> String:
 	if show_intro and hud:
 		hud.open_dialog(npc_name, lines)
 		await hud.dialog_closed
+	var roster: = int(_def.get("roster", 0))
+	if roster > 0 and hud and not Battle.autopilot:
+		hud.open_dialog("", PackedStringArray([
+			"GYM RULE: only %d of your POKéMON may fight here." % roster, 
+			"Pick them as you go. If both are knocked out,\nyou lose and forfeit the prize money."]))
+		await hud.dialog_closed
 	var scripted: = bool(_def.get("scripted", false))
 	if _def.has("reward"):
 		Game.state.reward_override = int(_def["reward"])
@@ -269,7 +305,8 @@ func _battle_sequence(show_intro: bool) -> String:
 
 
 		await seq.post_battle(result)
-	if result == "lost" and not scripted:
+	if result == "lost" and not scripted and not Battle.roster_lost:
+
 
 		return result
 	if result == "won":
@@ -299,6 +336,11 @@ func _battle_sequence(show_intro: bool) -> String:
 			Story.trigger(String(_def["after_event"]), null)
 	elif not _def.get("lose", []).is_empty():
 		await _say(hud, _def.get("lose", []))
+	if result == "lost" and Battle.roster_lost and hud:
+		hud.open_dialog("", PackedStringArray([
+			"Both of your POKéMON were knocked out!", 
+			"The prize money is forfeit. Heal up, pick\nyour %d fighters wisely and try again." % int(_def.get("roster", 0))]))
+		await hud.dialog_closed
 	if in_challenge:
 		Game.flags[cflag] = true
 	if _def.has("done_flag"):
@@ -366,10 +408,14 @@ func _battle_opts(_p: Node3D) -> Dictionary:
 		opts["axis"] = Vector3(float(ax[0]), 0.0, float(ax[1]))
 	if _def.has("ai_think_scale"):
 		opts["ai_think_scale"] = float(_def["ai_think_scale"])
+	if _def.has("roster"):
+		opts["roster"] = int(_def["roster"])
 	if _def.has("ai_tier"):
 
 
 		opts["ai_tier"] = String(_def["ai_tier"])
+		if _rm_tier > 0:
+			opts["ai_tier"] = Rematch.ai_tier(opts["ai_tier"], _rm_tier)
 		opts["trainer_id"] = trainer_id
 	if _def.has("item"):
 		opts["item"] = String(_def["item"])
@@ -401,6 +447,88 @@ func _battle_opts(_p: Node3D) -> Dictionary:
 	if _def.has("intro_text"):
 		opts["intro_text"] = String(_def["intro_text"])
 	return opts
+
+
+
+
+func _rematches_won() -> int:
+	return int(Game.flags.get("rematch_%s" % trainer_id, 0))
+
+
+
+func _team_avg() -> int:
+	var lv: Array = []
+	for m in Game.state.party:
+		if not m.egg:
+			lv.append(m.level)
+	return Rematch.team_avg(lv)
+
+
+
+func _rematch_open() -> int:
+	if not _def.has("rematch") or not _beaten():
+		return 0
+	return Rematch.open_tier(_def, _rematches_won(), _team_avg())
+
+
+
+
+func current_party() -> Array:
+	var t: = _rematch_open()
+	if t > 0:
+		return Rematch.party(_def, t, _team_avg())
+	if _rematches_won() > 0:
+		return Rematch.party(_def, _rematches_won(), 999)
+	return _def.get("party", [])
+
+
+func _refresh_rematch_icon() -> void :
+	_rm_cd = 1.0
+	if _rm_icon != null:
+		_rm_icon.visible = _rematch_open() > 0 and not Battle.in_battle
+
+
+
+func _offer_rematch() -> void :
+	var hud: = Game.get_hud()
+	var rm: Dictionary = _def.get("rematch", {})
+	if hud == null or not await hud.ask_yes_no(npc_name, String(rm.get("ask", "Rematch?"))):
+		_rm_tier = 0
+		return
+	await _battle_sequence(false)
+
+
+
+func _rematch_battle(p: Node3D, hud) -> String:
+	var rm: Dictionary = _def.get("rematch", {})
+	var tier: = _rm_tier
+	_rm_icon.visible = false
+	var intro: Array = rm.get("intro_final", []) if tier >= Rematch.max_tiers(_def) else []
+	if intro.is_empty():
+		intro = rm.get("intro", [])
+	if not intro.is_empty():
+		await _say(hud, intro)
+	var roster: = int(_def.get("roster", 0))
+	if roster > 0 and hud and not Battle.autopilot:
+		await _say(hud, ["GYM RULE: only %d of your POKéMON may fight here." % roster])
+	var result: String = await Battle.start_trainer_battle(self, npc_name, _mons(), _battle_opts(p))
+	_rm_tier = 0
+	if result == "lost" and not bool(_def.get("scripted", false)) and not Battle.roster_lost:
+		return result
+	if result == "won":
+		Game.flags["rematch_%s" % trainer_id] = tier
+		await _say(hud, rm.get("defeat", _def.get("defeat", [])))
+	elif result == "lost" and Battle.roster_lost and hud:
+		await _say(hud, ["Both of your POKéMON were knocked out!", 
+			"The prize money is forfeit. Heal up, pick\nyour %d fighters wisely and try again." % int(_def.get("roster", 0))])
+	_spotting = false
+	Game.cutscene = false
+	var np: = Dialogue.player()
+	if np:
+		np.controls_enabled = true
+	_refresh_rematch_icon()
+	_return_home()
+	return result
 
 
 
@@ -603,10 +731,20 @@ func _vanish_in_flare() -> void :
 
 func _leave_and_free() -> void :
 	_spotting = false
-	Game.cutscene = false
-	var np: = Dialogue.player()
-	if np:
-		np.controls_enabled = true
+
+
+	if not bool(_def.get("leave_locked", false)):
+		Game.cutscene = false
+		var np: = Dialogue.player()
+		if np:
+			np.controls_enabled = true
+	var path = _def.get("leave_path")
+	if path is Array and not path.is_empty():
+		for point in path:
+			await walk_to(Vector3(float(point[0]), global_position.y, float(point[1])), 10.0)
+			if not is_inside_tree(): return
+		queue_free()
+		return
 	var local = _def.get("leave_local")
 	if local is Array and not local.is_empty():
 		await _leave_by_hidden_door(local)
@@ -672,6 +810,19 @@ func _return_home() -> void :
 		sprite.frame = display_row() * 3
 
 
+static func apply_specimen(m, spec: Dictionary) -> void :
+	if spec.has("nature"):
+		m.nature = String(spec.nature)
+	for key in ["ivs", "evs"]:
+		var d = spec.get(key)
+		if d is Dictionary:
+			var out: Dictionary = m.get(key)
+			for s in d:
+				out[String(s)] = int(d[s])
+	m.recalc()
+	m.heal_full()
+
+
 
 
 
@@ -679,7 +830,9 @@ func _mons() -> Array:
 	var out: Array = []
 	var party: Array = _def.get("party", [])
 	var by_flag: Dictionary = _def.get("parties", {})
-	if not by_flag.is_empty():
+	if _rm_tier > 0:
+		party = Rematch.party(_def, _rm_tier, _team_avg())
+	elif not by_flag.is_empty():
 		party = by_flag.get(String(Game.flags.get(String(_def.get("party_flag", "")), "")), party)
 	for e in party:
 		if e is Array and e.size() >= 2:
@@ -693,6 +846,10 @@ func _mons() -> Array:
 
 			if e.size() >= 3 and e[2] is Array and not (e[2] as Array).is_empty():
 				m.moves = (e[2] as Array).duplicate()
+
+
+			if e.size() >= 4 and e[3] is Dictionary:
+				apply_specimen(m, e[3])
 			m.owner = npc_name
 			out.append(m)
 	return out

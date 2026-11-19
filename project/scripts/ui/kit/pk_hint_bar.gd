@@ -109,6 +109,8 @@ func set_hints(list: Array) -> void :
 
 
 static func _cap(v) -> String:
+	if Controls.is_touch():
+		return _touch_cap(v)
 	if v is Array:
 		var parts: = PackedStringArray()
 		for a in v:
@@ -118,11 +120,23 @@ static func _cap(v) -> String:
 	return Controls.key_label(s) if Controls.ACTIONS.has(s) else s
 
 
+
+const TOUCH_CAPS: = {"pk_ok": "A", "pk_back": "B", "pk_alt": "ALT", "pk_start": "START", "pk_pause": "START", "pk_stats": "IV/EV"}
+
+
+static func _touch_cap(v) -> String:
+	if v is Array:
+		return ""
+	return String(TOUCH_CAPS.get(String(v), ""))
+
+
 func _rebuild() -> void :
 	for c in get_children():
 		remove_child(c)
 		c.queue_free()
 	for h in _spec:
+		if Controls.is_touch() and _touch_cap(h[0]) == "":
+			continue
 		if h[0] is String and String(h[0]) == "":
 
 			var dash: = Label.new()

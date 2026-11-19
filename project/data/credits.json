@@ -9,91 +9,99 @@
       "entries": [
         {
           "name": "Spike Chunsoft",
-          "detail": "Abra, Alakazam, Articuno, Beedrill, Caterpie, Chansey, Cubone, Dewgong, Diglett, Doduo, Dugtrio, Eevee, Electabuzz, Exeggcute, Fearow, Flareon, Gastly, Gengar, Growlithe, Haunter, Hitmonchan, Hypno, Jolteon, Jynx, Kabuto, Kadabra, Kakuna, Lapras, Machamp, Machop, Magikarp, Magmar, Meowth, Metapod, Mew, Mewtwo, Moltres, Nidoqueen, Nidoran F, Omanyte, Omastar, Persian, Pidgeot, Pidgeotto, Pidgey, Pikachu, Poliwag, Poliwhirl, Poliwrath, Ponyta, Psyduck, Raichu, Rapidash, Rhyhorn, Sandshrew, Sandslash, Seel, Slowbro, Spearow, Squirtle, Venusaur"
+          "detail": "Abra, Alakazam, Arbok, Articuno, Beedrill, Caterpie, Chansey, Clefairy, Cubone, Dewgong, Diglett, Doduo, Dugtrio, Eevee, Ekans, Electabuzz, Electrode, Exeggcute, Fearow, Flareon, Gastly, Gengar, Grimer, Growlithe, Haunter, Hitmonchan, Hypno, Jigglypuff, Jolteon, Jynx, Kabuto, Kadabra, Kakuna, Kingdra, Koffing, Lapras, Machamp, Machop, Magikarp, Magmar, Magnemite, Meowth, Metapod, Mew, Mewtwo, Moltres, Muk, Nidoqueen, Nidoran F, Oddish, Omanyte, Omastar, Persian, Pidgeot, Pidgeotto, Pidgey, Pikachu, Poliwag, Poliwhirl, Poliwrath, Ponyta, Psyduck, Raichu, Rapidash, Rhyhorn, Sandshrew, Sandslash, Seadra, Seel, Slowbro, Spearow, Squirtle, Starmie, Staryu, Venusaur, Vileplume, Voltorb"
         },
         {
-          "name": "3P1C",
-          "detail": "Sandshrew"
-        },
-        {
-          "name": "Deeshura",
-          "detail": "Dragonite, Dratini, Nidorina"
-        },
-        {
-          "name": "Emboarger",
-          "detail": "Gengar, Machop, Sandshrew"
-        },
-        {
-          "name": "Emmuffin",
-          "detail": "Abra, Blastoise, Butterfree, Charmander, Charmeleon, Cubone, Dodrio, Dragonair, Geodude, Goldeen, Golem, Graveler, Growlithe, Gyarados, Hitmonlee, Kabutops, Lickitung, Mankey, Pinsir, Raticate, Rhydon, Sandslash, Seaking, Slowpoke, Snorlax, Vaporeon, Venonat, Vulpix, Wartortle, Weedle"
-        },
-        {
-          "name": "Ginnie",
-          "detail": "Flareon"
-        },
-        {
-          "name": "Grimlin",
-          "detail": "Raichu"
-        },
-        {
-          "name": "Gust",
-          "detail": "Bulbasaur, Exeggutor, Golduck, Ivysaur, Kangaskhan, Marowak, Mr Mime, Scyther, Tangela, Tauros"
-        },
-        {
-          "name": "G〜",
-          "detail": "Aerodactyl, Charizard, Ditto, Drowzee, Nidoking, Onix, Porygon, Venomoth"
-        },
-        {
-          "name": "JFain",
-          "detail": "Flareon, Mew, Mewtwo, Pidgey, Ponyta"
-        },
-        {
-          "name": "JustAGunk",
-          "detail": "Growlithe"
-        },
-        {
-          "name": "Lovi",
-          "detail": "Ninetales"
-        },
-        {
-          "name": "Morei",
-          "detail": "Farfetchd, Golem"
-        },
-        {
-          "name": "NeonCityRain",
-          "detail": "Primeape"
-        },
-        {
-          "name": "Prismatic",
-          "detail": "Nidoran M, Nidorino"
-        },
-        {
-          "name": "Sceptile",
-          "detail": "Cubone"
-        },
-        {
-          "name": "ShyStarryRain",
-          "detail": "Rattata"
-        },
-        {
-          "name": "SpectrumStars",
+          "name": "Unknown contributor (<@!1038631037284126741>)",
           "detail": "Zapdos"
         },
         {
-          "name": "Top_Kec",
+          "name": "Unknown contributor (<@!1377429093997477928>)",
+          "detail": "Growlithe"
+        },
+        {
+          "name": "Unknown contributor (<@!157796074457661440>)",
+          "detail": "Dragonite, Dratini, Nidorina"
+        },
+        {
+          "name": "Unknown contributor (<@!169247379453640706>)",
+          "detail": "Sandshrew"
+        },
+        {
+          "name": "Unknown contributor (<@!215699178553212929>)",
+          "detail": "Nidoran M, Nidorino"
+        },
+        {
+          "name": "Unknown contributor (<@!217653022094786560>)",
           "detail": "Raichu"
         },
         {
-          "name": "anomalocaris",
+          "name": "Unknown contributor (<@!237286997645983744>)",
+          "detail": "Gengar, Machop, Sandshrew, Voltorb"
+        },
+        {
+          "name": "Unknown contributor (<@!270755102178934785>)",
+          "detail": "Paras"
+        },
+        {
+          "name": "Unknown contributor (<@!275075929905168384>)",
           "detail": "Kabuto"
         },
         {
-          "name": "baronessfaron",
+          "name": "Unknown contributor (<@!276369635304275968>)",
+          "detail": "Raichu"
+        },
+        {
+          "name": "Unknown contributor (<@!331183966508023808>)",
+          "detail": "Primeape"
+        },
+        {
+          "name": "Unknown contributor (<@!350050109741858829>)",
+          "detail": "Aerodactyl, Charizard, Ditto, Drowzee, Nidoking, Onix, Parasect, Porygon, Venomoth, Weezing, Wigglytuff"
+        },
+        {
+          "name": "Unknown contributor (<@!356635814668664832>)",
+          "detail": "Abra, Blastoise, Butterfree, Charmander, Charmeleon, Cloyster, Cubone, Dodrio, Dragonair, Ekans, Geodude, Goldeen, Golem, Graveler, Growlithe, Gyarados, Hitmonlee, Horsea, Kabutops, Kingler, Krabby, Lickitung, Mankey, Pinsir, Raticate, Rhydon, Sandslash, Seaking, Shellder, Slowpoke, Snorlax, Vaporeon, Venonat, Victreebel, Vulpix, Wartortle, Weedle"
+        },
+        {
+          "name": "Unknown contributor (<@!474262233442942995>)",
+          "detail": "Jolteon"
+        },
+        {
+          "name": "Unknown contributor (<@!544245909639397378>)",
           "detail": "Arcanine"
         },
         {
-          "name": "dmDash",
-          "detail": "Jolteon"
+          "name": "Unknown contributor (<@!576876006636519434>)",
+          "detail": "Rattata"
+        },
+        {
+          "name": "Unknown contributor (<@!593113130213572610>)",
+          "detail": "Farfetchd, Golem, Machoke, Magneton"
+        },
+        {
+          "name": "Unknown contributor (<@!702275233125630042>)",
+          "detail": "Flareon, Jigglypuff, Mew, Mewtwo, Pidgey, Ponyta"
+        },
+        {
+          "name": "Unknown contributor (<@!722542425196724289>)",
+          "detail": "Flareon"
+        },
+        {
+          "name": "Unknown contributor (<@!770438729575563284>)",
+          "detail": "Clefable"
+        },
+        {
+          "name": "Unknown contributor (<@!861005464682889266>)",
+          "detail": "Bellsprout, Bulbasaur, Exeggutor, Gloom, Golbat, Golduck, Ivysaur, Kangaskhan, Marowak, Mr Mime, Scyther, Tangela, Tauros, Tentacool, Tentacruel, Victreebel, Weepinbell, Zubat"
+        },
+        {
+          "name": "Unknown contributor (<@!95650095034273792>)",
+          "detail": "Ninetales"
+        },
+        {
+          "name": "Unknown contributor (<@!965734014604410990>)",
+          "detail": "Cubone"
         }
       ]
     },
@@ -102,8 +110,7 @@
       "lines": [
         "Pokémon Mystery Dungeon Origins asset collection (PMDCollab)",
         "Effects from Pokémon Mystery Dungeon, Pokémon Ruby & Sapphire & Emerald and Pokémon Ranger",
-        "Bind / Wrap body sprites: G〜 (Onix), Spike Chunsoft (Ekans, Arbok) — PMD SpriteCollab",
-        "Petting hearts: original 8-frame spritesheet generated with OpenAI ImageGen"
+        "Bind / Wrap body sprites: G〜 (Onix), Spike Chunsoft (Ekans, Arbok) — PMD SpriteCollab"
       ],
       "entries": []
     },
@@ -164,7 +171,23 @@
       ],
       "entries": [
         {
+          "name": "A plant",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "AbbaddonsFirstKiss",
+          "detail": "Ace Trainer"
+        },
+        {
           "name": "alex cooper",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Alex K",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "ArcherRem",
           "detail": "Ace Trainer"
         },
         {
@@ -172,11 +195,75 @@
           "detail": "Ace Trainer"
         },
         {
+          "name": "Blauergoth",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Brandon",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Chris G. / Toxiiq",
+          "detail": "Ace Trainer"
+        },
+        {
           "name": "Christian W",
           "detail": "Ace Trainer"
         },
         {
+          "name": "dain gray",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "David de Vernon",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "David Jones",
+          "detail": "Ace Trainer"
+        },
+        {
           "name": "David Quinley",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Don Thanh",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "DoritoDust",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Dragon Ball: Street FighterZ",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Eland Rashad",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Eric Headley",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Gabriel Gabiruh",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "ghjkwerf621",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Golden_ _Knight",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Gray",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "GreenXIV",
           "detail": "Ace Trainer"
         },
         {
@@ -192,7 +279,27 @@
           "detail": "Ace Trainer"
         },
         {
+          "name": "Jay",
+          "detail": "Ace Trainer"
+        },
+        {
           "name": "Jorge Alberto Valeriano Guerrero",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Joshua Costello",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Julio Rodriguez",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Julius",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Justin Yee",
           "detail": "Ace Trainer"
         },
         {
@@ -200,7 +307,79 @@
           "detail": "Ace Trainer"
         },
         {
+          "name": "kenken1144",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Kurosaki MV",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Kyle Eck",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Leo",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "main beast",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Marcel Lau",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "MCSHWIFTY",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Najee",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "nameyoulove",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Oricon",
+          "detail": "Ace Trainer"
+        },
+        {
           "name": "Phillip Smallwood",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Prince",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "qiemyy shimee",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Reuther",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Rinnesean",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Ryan Dilworth",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Samuel De la cruz",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Seh",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Shephard Bell",
           "detail": "Ace Trainer"
         },
         {
@@ -212,11 +391,83 @@
           "detail": "Ace Trainer"
         },
         {
+          "name": "Timor Brownstein",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Trevon Vernon",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Tupsu94",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Xavier Faria",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "yoshimori asahi",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Zan Bhullar",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Zelda",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "Ítalo",
+          "detail": "Ace Trainer"
+        },
+        {
           "name": "بدر الجافور",
           "detail": "Ace Trainer"
         },
         {
-          "name": "DoritoDust",
+          "name": "培廷 鄭",
+          "detail": "Ace Trainer"
+        },
+        {
+          "name": "A. Glorioso",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Aaron Bryan",
+          "detail": "Youngster"
+        },
+        {
+          "name": "alamin miah",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Andre River",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Andrea felice",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Angelo Consagra",
+          "detail": "Youngster"
+        },
+        {
+          "name": "AntD",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Blues",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Caleb Logan",
+          "detail": "Youngster"
+        },
+        {
+          "name": "DENNIS MARLOWE",
           "detail": "Youngster"
         },
         {
@@ -224,7 +475,31 @@
           "detail": "Youngster"
         },
         {
+          "name": "Gustavo Salazar",
+          "detail": "Youngster"
+        },
+        {
+          "name": "HUNTER ST CLAIR",
+          "detail": "Youngster"
+        },
+        {
+          "name": "J Corral",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Jaan Dervishali",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Jacob Johnson",
+          "detail": "Youngster"
+        },
+        {
           "name": "Jed Potts",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Johnathan Blankenship",
           "detail": "Youngster"
         },
         {
@@ -232,7 +507,23 @@
           "detail": "Youngster"
         },
         {
+          "name": "Jordan Schmalfeldt",
+          "detail": "Youngster"
+        },
+        {
           "name": "João Guilherme Siqueira Monteiro",
+          "detail": "Youngster"
+        },
+        {
+          "name": "kiko",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Kirt Loop",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Lloyd L",
           "detail": "Youngster"
         },
         {
@@ -244,7 +535,95 @@
           "detail": "Youngster"
         },
         {
+          "name": "matthew miller",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Mazer",
+          "detail": "Youngster"
+        },
+        {
+          "name": "MCcartney",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Michael Ray",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Mirko Diciano",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Mitchell Darlshner",
+          "detail": "Youngster"
+        },
+        {
+          "name": "NeedADab",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Niklas Alexander Vogel",
+          "detail": "Youngster"
+        },
+        {
+          "name": "OverLord Draegos",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Parker Davenport",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Pedro Emanuel",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Pietro Carta",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Prathmesh puranik",
+          "detail": "Youngster"
+        },
+        {
+          "name": "prod. BRNTBRDGS",
+          "detail": "Youngster"
+        },
+        {
+          "name": "QBOY TV",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Shimann",
+          "detail": "Youngster"
+        },
+        {
           "name": "siah",
+          "detail": "Youngster"
+        },
+        {
+          "name": "ST4RK",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Thaominator",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Tom STruong",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Tyler E",
+          "detail": "Youngster"
+        },
+        {
+          "name": "Youtube Musicas",
+          "detail": "Youngster"
+        },
+        {
+          "name": "βικέντιος Γώμης",
           "detail": "Youngster"
         }
       ]

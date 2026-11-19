@@ -23,13 +23,14 @@ const ACTION_LABELS: = {
 	"evo_cancel": "Stop evolution", 
 	"move_1": "Move 1", "move_2": "Move 2", "move_3": "Move 3", "move_4": "Move 4", 
 	"items_page": "Quick items (hold)", 
+	"loadout_prev": "Previous move loadout", "loadout_next": "Next move loadout", 
 	"party_1": "Pokémon 1", "party_2": "Pokémon 2", "party_3": "Pokémon 3", 
 	"party_4": "Pokémon 4", "party_5": "Pokémon 5", "party_6": "Pokémon 6", 
 	"pause": "Battle pause", "confirm": "Confirm", "control_other": "Control other fighter", 
 	"pk_pause": "Start menu", 
 	"pk_up": "Menu up", "pk_down": "Menu down", "pk_left": "Menu left", "pk_right": "Menu right", 
 	"pk_ok": "Confirm", "pk_back": "Back", "pk_start": "Name entry: jump to END", 
-	"pk_prev": "Previous Pokémon", "pk_next": "Next Pokémon", "pk_alt": "Toggle IV/EV", 
+	"pk_prev": "Previous Pokémon", "pk_next": "Next Pokémon", "pk_alt": "Context action", "pk_stats": "Summary: stats / IV / EV", 
 }
 
 const DIR_LETTERS: = {KEY_W: "W", KEY_A: "A", KEY_S: "S", KEY_D: "D"}
@@ -61,6 +62,7 @@ const LEFT_LAYOUT: = [
 	{"actions": ["pk_back"]}, 
 	{"actions": ["pk_prev", "pk_next"]}, 
 	{"actions": ["pk_alt"]}, 
+	{"actions": ["pk_stats"]}, 
 	{"actions": ["pk_start"]}, 
 ]
 
@@ -72,6 +74,7 @@ const RIGHT_LAYOUT: = [
 	{"actions": ["jump"], "note": "flyers only"}, 
 	{"label": "Moves", "actions": ["move_1", "move_2", "move_3", "move_4"], "note": "hold Z: quick items"}, 
 	{"actions": ["items_page"]}, 
+	{"label": "Move loadout", "actions": ["loadout_prev", "loadout_next"], "note": "swap kits (2 s)"}, 
 	{"label": "Switch Pokémon", "actions": ["party_1", "party_2", "party_3", "party_4", "party_5", "party_6"], 
 		"note": "hold = 2nd fighter"}, 
 	{"actions": ["party_ring"]}, 

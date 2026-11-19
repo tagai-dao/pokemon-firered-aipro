@@ -354,8 +354,7 @@ func rebase() -> void :
 
 func _stripes(count: float) -> ShaderMaterial:
 	SpikeLog.mark("shader_new:buoy")
-	var sh: = Shader.new()
-	sh.code = STRIPES
+	var sh: Shader = preload("res://scripts/perf/shader_cache.gd").of(STRIPES)
 	var m: = ShaderMaterial.new()
 	m.shader = sh
 	m.set_shader_parameter("c1", ORANGE)

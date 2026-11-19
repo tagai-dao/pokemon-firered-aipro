@@ -133,6 +133,6 @@ func _run() -> void:
 	var gate := current_scene.find_child("LeagueGate", true, false)
 	var signpost := current_scene.find_child("Door_league_gate", true, false)
 	_expect(gate != null and gate.has_node("RemasterGeometry"), "League gate custom exterior")
-	_expect(signpost != null and signpost.talk_to(game.get_player()).has("The gate is closed… for now!"), "League gate retains original closure")
+	_expect(signpost != null and signpost.target_spawn == "r22_gate_in" and ResourceLoader.exists(signpost.target_scene), "League gate opens into the Route 22 checkpoint")
 	print("REMASTER ASSETS ", "passed" if _passed else "failed")
 	quit(0 if _passed else 1)

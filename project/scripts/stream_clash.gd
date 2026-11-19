@@ -11,7 +11,7 @@ extends Node
 
 const ProjectileClash: = preload("res://scripts/projectile_clash.gd")
 const Dex: = preload("res://scripts/dex.gd")
-const KINDS: = ["jet", "mega", "tube", "cyclone", "flame"]
+const KINDS: = ["jet", "mega", "tube", "cyclone", "flame", "vortex"]
 const WINNER_KEEPS: = 0.5
 
 
@@ -230,7 +230,7 @@ func _deliver(winner: Dictionary, loser: Dictionary, count: = -1, scale: = WINNE
 		moves.hit(winner.user, loser.user, mv_split, dir.normalized(), scale, knock_last and i == n - 1, 
 			moves._split_for(splits, loser.user, i) if total > 1 else {})
 		if i < n - 1:
-			await battle.fight_timer(tick).timeout
+			await battle.fight_wait(tick)
 
 
 

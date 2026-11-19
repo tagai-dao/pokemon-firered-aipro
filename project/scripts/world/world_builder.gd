@@ -19,6 +19,7 @@ signal decorated
 
 const Remaster := preload("res://scripts/world/remaster_scenery.gd")
 const Props: = preload("res://scripts/world/props.gd")
+const AsyncAssets: = preload("res://scripts/async_assets.gd")
 const LEDGE_SCRIPT: = "res://scripts/world/ledge.gd"
 const TEX_GRASS: = preload("res://assets/textures/ground_grass.png")
 const GROUND_SHADER: = preload("res://shaders/ground.gdshader")
@@ -72,6 +73,9 @@ const GL_BUDGET: = 30
 var data: = {}
 var is_built: = false
 var is_decorated: = false
+var boosted: = false
+var _held: Array = []
+var _paced: = false
 var canopy: Node3D
 var backdrop: MeshInstance3D
 var _root: Node3D
@@ -95,6 +99,18 @@ func _ready() -> void :
 
 
 static var _prefetch: = {}
+const PREFETCH_IN_FLIGHT: = 2
+
+
+static func _read_build_map(path: String) -> Variant:
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if parsed is Dictionary and parsed.has("foliage_file"):
+		var cards = JSON.parse_string(FileAccess.get_file_as_string(parsed.foliage_file))
+		if not cards is Array:
+			push_error("Missing foliage data for " + path)
+			return null
+		parsed["foliage_cards"] = cards
+	return parsed
 
 
 static func prefetch(path: String) -> void :
@@ -102,16 +118,137 @@ static func prefetch(path: String) -> void :
 		return
 	var out: Array = []
 	var task: = WorkerThreadPool.add_task( func() -> void :
-		out.append(JSON.parse_string(FileAccess.get_file_as_string(path))))
-	_prefetch[path] = {"task": task, "out": out}
+		var d = _read_build_map(path)
+		out.append(d)
+
+
+		var extra: = _warm_extra(d, path) if d is Dictionary else {"res": [], "images": {}}
+		out.append((_model_paths(d) if d is Dictionary else []) + (extra.res as Array))
+		out.append(extra.images))
+	_prefetch[path] = {"task": task, "out": out, "models": []}
+
+
+
+
+
+
+
+
+static func prefetch_done(path: String) -> bool:
+	var e = _prefetch.get(path)
+	if e == null:
+		return true
+	if not WorkerThreadPool.is_task_completed(int(e.task)):
+		return false
+
+
+	var todo: Array = e.out[1] if (e.out as Array).size() > 1 else []
+	var flying: = 0
+	for mp: String in e.models:
+		if ResourceLoader.load_threaded_get_status(mp) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			flying += 1
+	var next: = int(e.get("next", 0))
+	while flying < PREFETCH_IN_FLIGHT and next < todo.size():
+		var mp: = String(todo[next])
+		next += 1
+		if ResourceLoader.exists(mp) and ResourceLoader.load_threaded_request(mp) == OK:
+			(e.models as Array).append(mp)
+			flying += 1
+	e["next"] = next
+	return flying == 0 and next >= todo.size()
+
+
+
+
+
+
+
+static func _warm_extra(d: Dictionary, map_path: String) -> Dictionary:
+	var res: = {}
+	var cards: = {}
+	var stack: Array = [d]
+	while not stack.is_empty():
+		var o = stack.pop_back()
+		if o is Array:
+			for v in o:
+				if v is Dictionary or v is Array:
+					stack.append(v)
+		elif o is Dictionary:
+			for k in o:
+				var v = o[k]
+				if v is Dictionary or v is Array:
+					stack.append(v)
+				elif v is String and v != "":
+					if v.begins_with("res://") and (v.ends_with(".png") or v.ends_with(".tres")) and not v.contains("/data/masks/"):
+						res[v] = true
+					elif k == "tex":
+						res["res://assets/textures/paving/%s.png" % v] = true
+						res["res://assets/textures/%s.png" % v] = true
+					elif k == "tree_card":
+						cards[v] = true
+	if not cards.is_empty():
+		for manifest in ["res://assets/sprites/foliage/trees/v3/manifest.json", "res://assets/sprites/foliage/trees/viridian/manifest.json"]:
+			var m = JSON.parse_string(FileAccess.get_file_as_string(manifest))
+			if m is Dictionary:
+				for tree in m.get("trees", []):
+					if cards.has(tree.get("id", "")) and tree.has("texture"):
+						res[String(tree.texture)] = true
+	if d.has("foliage_cards"):
+		res["res://assets/sprites/foliage/pallet_roadside_atlas_v1.png"] = true
+		res["res://assets/sprites/foliage/pallet_bushes_atlas_v1.png"] = true
+	var images: = {}
+	var zid: = map_path.get_file().get_basename()
+	for i in 8:
+		var mp: = PathMask.mask_file(zid, i)
+		if not FileAccess.file_exists(mp):
+			break
+		var img: = PathMask.decode(mp)
+		if img != null:
+			images[mp] = img
+	var sdf: Variant = d.get("water_sdf", null)
+	if sdf is Dictionary and sdf.has("path"):
+		var simg: = PathMask.decode(String(sdf.path))
+		if simg != null:
+			images[String(sdf.path)] = simg
+	return {"res": res.keys(), "images": images}
+
+
+
+
+static func _model_paths(d: Dictionary) -> Array:
+	var seen: = {}
+	var stack: Array = [d]
+	while not stack.is_empty():
+		var o = stack.pop_back()
+		if o is Array:
+			for v in o:
+				if v is Dictionary or v is Array:
+					stack.append(v)
+		elif o is Dictionary:
+			var root: = String(o.get("root", ""))
+			for k in o:
+				var v = o[k]
+				if k == "model" and v is String and v != "":
+					seen[Props.model_path(v, root)] = true
+				elif k == "models" and v is Array:
+					for m in v:
+						if m is String:
+							seen[Props.model_path(m, root)] = true
+				elif v is Dictionary or v is Array:
+					stack.append(v)
+	return seen.keys()
+
 
 
 
 
 static func drain_prefetch() -> void :
 	for path in _prefetch:
-		WorkerThreadPool.wait_for_task_completion(int(_prefetch[path].task))
+		AsyncAssets.abandon(_prefetch[path].models, [int(_prefetch[path].task)])
 	_prefetch.clear()
+
+
+static var _held_last: Array = []
 
 
 static func _take_prefetched(path: String) -> Variant:
@@ -120,6 +257,14 @@ static func _take_prefetched(path: String) -> Variant:
 		return null
 	_prefetch.erase(path)
 	WorkerThreadPool.wait_for_task_completion(int(e.task))
+	var warm: = {}
+	for mp: String in e.models:
+		if ResourceLoader.load_threaded_get_status(mp) == ResourceLoader.THREAD_LOAD_LOADED:
+			warm[mp] = ResourceLoader.load_threaded_get(mp)
+	Props.adopt(warm)
+	_held_last = warm.values()
+	if (e.out as Array).size() > 2 and e.out[2] is Dictionary:
+		PathMask.warm(e.out[2])
 	return e.out[0] if not (e.out as Array).is_empty() else null
 
 
@@ -135,8 +280,10 @@ func build() -> void :
 	add_child(_root)
 	_col_sinks.clear()
 	var parsed = _take_prefetched(map_file)
+	_held = _held_last
+	_held_last = []
 	if not parsed is Dictionary:
-		parsed = JSON.parse_string(FileAccess.get_file_as_string(map_file))
+		parsed = _read_build_map(map_file)
 	if not parsed is Dictionary:
 		push_error("world_builder: cannot read %s" % map_file)
 		return
@@ -144,7 +291,8 @@ func build() -> void :
 	_rng.seed = hash(map_file)
 	var gl: = _on_gl() and frame_budget > 0
 	_per_frame = GL_BUDGET if gl else frame_budget
-	var slice_ms: = MOBILE_FRAME_MS if (OS.has_feature("mobile") or "--mobile-build" in OS.get_cmdline_user_args()) else frame_ms
+	_paced = OS.has_feature("mobile") or "--mobile-build" in OS.get_cmdline_user_args() + OS.get_cmdline_args()
+	var slice_ms: = MOBILE_FRAME_MS if _paced else frame_ms
 	_limit_usec = int(minf(frame_ms, slice_ms) * 1000.0 * (0.5 if gl else 1.0))
 	_new_frame()
 
@@ -194,6 +342,18 @@ func build() -> void :
 	P1Prof.step(_p1_tag, "walls", _p1_t, _p1_f)
 	P1Prof.step(_p1_tag, "BUILD playable", _p1_all, _p1_f0)
 	P1Prof.span("%s longest playable frame" % _p1_tag, _max_work)
+	for spot in data.get("firefly_spots", []):
+		var swarm: = preload("res://scripts/world/lamp_fireflies.gd").new()
+		swarm.require_lamp = false
+		swarm.radius = float(spot.get("radius", 1.8))
+		swarm.count = int(spot.get("count", 12))
+		swarm.zone_id = String(data.id)
+		swarm.position = Vector3(spot.pos[0], float(spot.get("y", 0.7)), spot.pos[1])
+		_root.add_child(swarm)
+	for secret in data.get("secret_clearings", []):
+		var room = load("res://scripts/world/secret_clearing.gd").new()
+		room.config = secret
+		_root.add_child(room)
 	is_built = true
 	built.emit()
 
@@ -222,6 +382,7 @@ func build() -> void :
 	_volcanoes()
 	P1Prof.step(_p1_tag, "BUILD decorated", _p1_all, _p1_f0)
 	P1Prof.span("%s longest visual frame" % _p1_tag, _max_work)
+	_held = []
 	is_decorated = true
 	decorated.emit()
 
@@ -234,6 +395,45 @@ func _on_gl() -> bool:
 func _new_frame() -> void :
 	_budget = _per_frame
 	_work_usec = Time.get_ticks_usec()
+	_pace()
+
+
+
+
+
+
+
+
+const FRAME_OK_USEC: = 17500
+const SLICE_MIN: = 600
+const SLICE_UP: = 120
+static var _slice_usec: = 1500
+static var _pace_frame: = -1
+static var _pace_usec: = 0
+
+
+var urgent: = false
+
+
+func _pace() -> void :
+	var f: = Engine.get_process_frames()
+	if f == _pace_frame:
+		return
+	var now: = Time.get_ticks_usec()
+	if f == _pace_frame + 1:
+		if now - _pace_usec > FRAME_OK_USEC:
+			_slice_usec = maxi(SLICE_MIN, int(_slice_usec * 0.6))
+		else:
+			_slice_usec = mini(_limit_usec, _slice_usec + SLICE_UP)
+	_pace_frame = f
+	_pace_usec = now
+
+
+
+func _slice() -> int:
+	if boosted or urgent or not _paced:
+		return _limit_usec
+	return mini(_limit_usec, _slice_usec)
 
 
 
@@ -242,6 +442,7 @@ func _new_frame() -> void :
 func boost_build() -> void :
 	if Engine.is_editor_hint() or frame_budget <= 0:
 		return
+	boosted = true
 	_per_frame = maxi(_per_frame, 900)
 	_limit_usec = maxi(_limit_usec, 40000)
 
@@ -295,9 +496,12 @@ func _tick() -> bool:
 		return false
 	_budget -= 1
 	var work: = Time.get_ticks_usec() - _work_usec
-	if work < _limit_usec and (_budget > 0 or work * 2 < _limit_usec):
+	var limit: = _slice()
+	if work < limit and (_budget > 0 or work * 2 < limit):
 		return true
 	_max_work = maxi(_max_work, work)
+	if work > limit * 2 and work > 8000:
+		P1Prof.span("%s slice overrun (tick)" % map_file.get_file().get_basename(), work)
 	await get_tree().process_frame
 	_new_frame()
 	return is_inside_tree()
@@ -326,7 +530,14 @@ func _ground_mat() -> ShaderMaterial:
 	var gm: = ShaderMaterial.new()
 	gm.shader = GROUND_SHADER
 	gm.set_shader_parameter("albedo_tex", TEX_GRASS)
+	_terrain_transition(gm)
 	return gm
+
+
+func _terrain_transition(mat: ShaderMaterial) -> void :
+	var transition: Dictionary = data.get("look", {}).get("terrain_transition", {})
+	mat.set_shader_parameter("biome_strength", float(transition.get("strength", 0.0)))
+	mat.set_shader_parameter("biome_z", Vector2(float(transition.get("start_z", -350.0)), float(transition.get("end_z", -383.0))))
 
 
 
@@ -379,6 +590,24 @@ func _plateaus() -> void :
 		var block: = Node3D.new()
 		block.name = String(p.id).to_pascal_case()
 		g.add_child(block)
+		if p.has("round_rim"):
+			preload("res://scripts/world/terrain/round_rim.gd").place(block, p, top)
+			continue
+
+		if float(p.get("bevel", 0.0)) > 0.0:
+			var built: Dictionary = Raised.build([r], h, float(p.bevel))
+			var surface: = MeshInstance3D.new()
+			surface.name = "GrassSlope"
+			surface.mesh = built.mesh
+			surface.material_override = top
+			block.add_child(surface)
+			var body: = StaticBody3D.new()
+			body.collision_layer = GROUND_LAYERS
+			var shape: = CollisionShape3D.new()
+			shape.shape = built.shape
+			body.add_child(shape)
+			block.add_child(body)
+			continue
 
 
 		if _inset_ramps(p).is_empty():
@@ -393,13 +622,14 @@ func _plateaus() -> void :
 			for tr: Rect2 in _top_rects(p):
 				Props.wall(block, Vector3(tr.get_center().x, h / 2.0, tr.get_center().y), 
 					Vector3(tr.size.x, h, tr.size.y)).collision_layer = GROUND_LAYERS
+		if not bool(p.get("low_rim", false)):
 
-		block.set_meta("geoms", block.find_children("*", "GeometryInstance3D", true, false))
-		block.set_meta("rect", Rect2(r[0], r[1], r[2], r[3]))
-		block.set_meta("height", h + 1.5)
-		block.set_meta("back_z", float(r[1]))
-		block.add_to_group("fade_building")
-		Props.register_fader(block, Rect2(r[0], r[1], r[2], r[3]))
+			block.set_meta("geoms", block.find_children("*", "GeometryInstance3D", true, false))
+			block.set_meta("rect", Rect2(r[0], r[1], r[2], r[3]))
+			block.set_meta("height", h + 1.5)
+			block.set_meta("back_z", float(r[1]))
+			block.add_to_group("fade_building")
+			Props.register_fader(block, Rect2(r[0], r[1], r[2], r[3]))
 
 
 		if not bool(p.get("no_edge_walls", false)):
@@ -487,11 +717,32 @@ func _cuts(p: Dictionary) -> Dictionary:
 
 
 
+
+var _cliff_mat_cache: ShaderMaterial
+
+
+func _cliff_mat() -> ShaderMaterial:
+	var pal: Dictionary = data.get("look", {}).get("cliff_palette", {})
+	if pal.is_empty():
+		return CliffWall.material()
+	if _cliff_mat_cache == null:
+		_cliff_mat_cache = CliffWall.material().duplicate() as ShaderMaterial
+		for k in pal:
+			_cliff_mat_cache.set_shader_parameter(String(k), Color(String(pal[k])))
+	return _cliff_mat_cache
+
+
+
 func _earth_walls(block: Node3D, p: Dictionary, h: float) -> void :
+	if p.has("masonry"):
+		preload("res://scripts/world/garden_wall.gd").build(block, {
+			"id": String(p.id) + "_retaining", "segments": p.masonry, "height": h + 0.56, 
+			"width": 0.3, "stone_length": 0.75, "courses": 10, "color": "#c6c7c7"}, 0.0)
+		return
 	var r: Array = p.rect
 	var top_at: = func(_x: float, _z: float) -> float: return h
 	var base_at: = func(x: float, z: float) -> float: return _height_excluding(x, z, p)
-	var lines: Array = CliffWall.outline(Rect2(r[0], r[1], r[2], r[3]), _cuts(p))
+	var lines: Array = CliffWall.outline(Rect2(r[0], r[1], r[2], r[3]), _cuts(p), 0.25 if p.get("low_rim", false) else 0.8)
 
 
 
@@ -509,9 +760,10 @@ func _earth_walls(block: Node3D, p: Dictionary, h: float) -> void :
 		var mi: = MeshInstance3D.new()
 		mi.name = "Wall%d" % i
 		mi.mesh = meshes[i] if i < meshes.size() else CliffWall.build(line.points, line.normals, line.closed, top_at, base_at, wall_seed)
-		mi.material_override = CliffWall.material()
+		mi.material_override = _cliff_mat()
 		block.add_child(mi)
-		block.add_child(GrassLip.build(line.points, line.normals, top_at, wall_seed + 100))
+		if data.get("look", {}).get("cliff_lip", true):
+			block.add_child(GrassLip.build(line.points, line.normals, top_at, wall_seed + 100, 4.0 if p.get("low_rim", false) else 10.0))
 		i += 1
 		if not await _tick():
 			return
@@ -571,8 +823,17 @@ func _ramp(parent: Node3D, p: Dictionary, s: Dictionary) -> void :
 	var under_b: = top_b + Vector3(0, - rise, 0)
 	var surf: = MeshInstance3D.new()
 	surf.name = "RampSurface"
-	surf.mesh = Steps.build(top_a, top_b, foot_a, foot_b)
-	surf.material_override = Steps.material()
+	var grassy: = String(s.get("surface", "")) == "grass"
+	if grassy:
+		var terrain: = SurfaceTool.new()
+		terrain.begin(Mesh.PRIMITIVE_TRIANGLES)
+		Raised._tri(terrain, top_a, top_b, foot_b, Vector3.UP)
+		Raised._tri(terrain, top_a, foot_b, foot_a, Vector3.UP)
+		surf.mesh = terrain.commit()
+		surf.material_override = _ground_mat()
+	else:
+		surf.mesh = Steps.build(top_a, top_b, foot_a, foot_b)
+		surf.material_override = Steps.material()
 	parent.add_child(surf)
 
 	for cheek_side in [[top_a, foot_a, lateral], [top_b, foot_b, - lateral]]:
@@ -587,11 +848,17 @@ func _ramp(parent: Node3D, p: Dictionary, s: Dictionary) -> void :
 			pts.append(Vector2(q.x, q.z))
 			nrms.append(nrm)
 		var cheek_top: = func(x: float, z: float) -> float:
-			return Steps.height_at(rise, run, base, Vector2(x - t0.x, z - t0.z).length())
+			var along: = Vector2(x - t0.x, z - t0.z).length()
+			return h - rise * clampf(along / run, 0.0, 1.0) if grassy else Steps.height_at(rise, run, base, along)
 		var cheek: = MeshInstance3D.new()
 		cheek.name = "RampCheek"
 		cheek.mesh = CliffWall.build(pts, nrms, false, cheek_top, func(_x: float, _z: float) -> float: return base, hash(String(p.id)) + 7)
-		cheek.material_override = CliffWall.material()
+		cheek.material_override = _cliff_mat()
+		if p.has("masonry"):
+			var stone: = StandardMaterial3D.new()
+			stone.albedo_color = Color("#c6c7c7")
+			stone.roughness = 1.0
+			cheek.material_override = stone
 		parent.add_child(cheek)
 
 	var sb: = StaticBody3D.new()
@@ -608,7 +875,7 @@ func _ramp(parent: Node3D, p: Dictionary, s: Dictionary) -> void :
 
 
 
-	var wall_len: = run * clampf(1.0 - RAMP_WALL_MIN_DROP / maxf(rise, 0.001), 0.0, 1.0)
+	var wall_len: = 0.0 if grassy else run * clampf(1.0 - RAMP_WALL_MIN_DROP / maxf(rise, 0.001), 0.0, 1.0)
 	if wall_len > 0.01:
 		var wall_h: = rise + EDGE_WALL
 		for cheek_off: Vector3 in [lateral * (w / 2.0), lateral * ( - w / 2.0)]:
@@ -693,17 +960,18 @@ func _inset_ramp(parent: Node3D, p: Dictionary, s: Dictionary) -> void :
 	outer_wall.name = "InsetRampOuter"
 	outer_wall.mesh = CliffWall.build(outer_pts, outer_nrms, false, stair_at, 
 		func(_x: float, _z: float) -> float: return base, hash(String(p.id)) + 21)
-	outer_wall.material_override = CliffWall.material()
+	outer_wall.material_override = _cliff_mat()
 	parent.add_child(outer_wall)
 	var inner_wall: = MeshInstance3D.new()
 	inner_wall.name = "InsetRampInner"
 	var inner_base: = func(x: float, z: float) -> float: return stair_at.call(x, z)
 	inner_wall.mesh = CliffWall.build(inner_pts, inner_nrms, false, 
 		func(_x: float, _z: float) -> float: return h, inner_base, hash(String(p.id)) + 22)
-	inner_wall.material_override = CliffWall.material()
+	inner_wall.material_override = _cliff_mat()
 	parent.add_child(inner_wall)
-	parent.add_child(GrassLip.build(inner_pts, inner_nrms, 
-		func(_x: float, _z: float) -> float: return h, hash(String(p.id)) + 122))
+	if data.get("look", {}).get("cliff_lip", true):
+		parent.add_child(GrassLip.build(inner_pts, inner_nrms, 
+			func(_x: float, _z: float) -> float: return h, hash(String(p.id)) + 122))
 
 	var sb: = StaticBody3D.new()
 	sb.collision_layer = GROUND_LAYERS
@@ -797,6 +1065,7 @@ func _ledge_lines() -> void :
 		var n: = Node3D.new()
 		n.set_script(load(LEDGE_SCRIPT))
 		n.set("flat", true)
+		n.set("art", bool(l.get("art", true)))
 		n.set("length", a.distance_to(b))
 		n.position = (a + b) / 2.0
 		n.position.y = height_at(n.position.x, n.position.z)
@@ -813,6 +1082,9 @@ func _height_excluding(x: float, z: float, skip: Dictionary) -> float:
 	for p in data.get("plateaus", []):
 		if p == skip:
 			continue
+		if float(p.get("bevel", 0.0)) > 0.0:
+			h = maxf(h, PathMask.beveled_height(p, x, z))
+			continue
 		var r: Array = p.rect
 		if x >= r[0] and x <= r[0] + r[2] and z >= r[1] and z <= r[1] + r[3]:
 			h = maxf(h, float(p.h))
@@ -824,6 +1096,7 @@ func _height_excluding(x: float, z: float, skip: Dictionary) -> float:
 
 
 func _paths() -> void :
+	_lawn()
 	var dirt: Array = PathMask.dirt_paths(data)
 	if dirt.is_empty():
 		return
@@ -842,10 +1115,76 @@ func _paths() -> void :
 		if img == null:
 			push_error("world_builder: missing path mask %s — run tools/gen_masks.gd" % path)
 		else:
-			g.add_child(PathMask.overlay(lv[level], float(level), img, tint, mix))
+			var r: Array = data.rect
+			var clip: = Rect2(r[0], r[1], r[2], r[3]) if data.has("roadside") or data.get("look", {}).get("path_clip_to_zone", false) else Rect2()
+			var overlay: = PathMask.overlay(lv[level], float(level), img, tint, mix, clip)
+			var material: = overlay.material_override as ShaderMaterial
+			_terrain_transition(material)
+			material.set_shader_parameter("baked_contour", data.has("roadside"))
+			material.set_shader_parameter("edge_depth", float(look.get("path_edge_depth", 0.0)))
+			material.set_shader_parameter("edge_warp", float(look.get("path_edge_warp", 0.0)))
+			var ends: Array = data.get("path_ends", [])
+			var positions: = PackedVector4Array()
+			var sizes: = PackedVector2Array()
+			for end in ends.slice(0, 8):
+				positions.append(Vector4(end.pos[0], end.pos[1], end.dir[0], end.dir[1]))
+				sizes.append(Vector2(end.half_width, end.fade))
+			material.set_shader_parameter("end_count", positions.size())
+			positions.resize(8)
+			sizes.resize(8)
+			material.set_shader_parameter("path_ends", positions)
+			material.set_shader_parameter("path_end_sizes", sizes)
+			var joins: = PackedVector4Array()
+			for join in data.get("path_joins", []).slice(0, 8):
+				joins.append(Vector4(join[0], join[1], join[2], join[3]))
+			material.set_shader_parameter("join_count", joins.size())
+			joins.resize(8)
+			material.set_shader_parameter("path_joins", joins)
+			g.add_child(overlay)
 		i += 1
 		if not await _tick():
 			return
+
+
+
+func _lawn() -> void :
+	var texture_path: = String(data.get("look", {}).get("ground_texture", ""))
+	if texture_path.is_empty():
+		return
+	var mat: = _ground_mat()
+	mat.set_shader_parameter("albedo_tex", load(texture_path))
+	mat.set_shader_parameter("tiles_per_meter", float(data.get("look", {}).get("ground_tile_scale", 0.5)))
+	mat.set_shader_parameter("patch_strength", float(data.get("look", {}).get("ground_patch_strength", 0.0)))
+	var ground: Dictionary = data.get("look", {}).get("ground", {})
+	for key in ["tint_a", "tint_b", "tint_c"]:
+		if ground.has(key):
+			mat.set_shader_parameter(key, Color.html(String(ground[key])))
+	if ground.has("desaturate"):
+		mat.set_shader_parameter("desaturate", float(ground.desaturate))
+
+	var holes: Array = []
+	for body in Water.bodies(data.water, str(data.get("id", ""))):
+		holes.append_array(Water.body_holes(body))
+	var lawn: = _group("Lawn")
+	for r: Array in data.get("regions", [data.rect]):
+		var parts: Array = [Rect2(r[0], r[1], r[2], r[3])]
+		for h: Rect2 in holes:
+			parts = preload("res://scripts/world/water_shore.gd").minus(parts, h)
+		for p: Rect2 in parts:
+			if p.size.x > 0.01 and p.size.y > 0.01:
+				_plane(lawn, Vector3(p.get_center().x, 0.003, p.get_center().y), p.size, mat)
+
+
+	var world_ground: Node = get_tree().get_first_node_in_group("ground_holes") if is_inside_tree() and not Engine.is_editor_hint() else null
+	if world_ground != null:
+		var cover: Array = []
+		for r: Array in data.get("regions", [data.rect]):
+			cover.append(Rect2(r[0], r[1], r[2], r[3]))
+		var cover_id: = str(get_instance_id())
+		world_ground.set_cover(cover_id, cover)
+		lawn.tree_exiting.connect( func() -> void :
+			if is_instance_valid(world_ground):
+				world_ground.set_cover(cover_id, []))
 
 
 
@@ -854,11 +1193,12 @@ func _paths() -> void :
 const PAVE_LIFT: = 0.016
 const PAVE_SHADER: = preload("res://shaders/paving.gdshader")
 
-const PAVE_SCALE: = {"slabs": 1.25, "herringbone": 0.3125, "flagstone": 0.625, "asphalt": 0.625, "sand": 0.625}
+const PAVE_SCALE: = {"slabs": 1.25, "herringbone": 0.3125, "flagstone": 0.625, "asphalt": 0.625, "sand": 0.625, "pallet_brick": 0.625}
 const SAND_SHADER: = preload("res://shaders/sand_floor.gdshader")
 
 
 func _paving() -> void :
+	_garden_beds()
 	var entries: Array = PathMask.paving_surfaces(data)
 
 
@@ -891,7 +1231,7 @@ func _paving() -> void :
 
 			mat.shader = SAND_SHADER
 			mat.set_shader_parameter("albedo_tex", tex)
-			mat.set_shader_parameter("tex_scale", float(PAVE_SCALE.get(id, 0.625)))
+			mat.set_shader_parameter("tex_scale", float(PAVE_SCALE.get(id, 0.625)) * float(data.get("look", {}).get("paving_scale", 1.0)))
 			mat.set_shader_parameter("rect_size", r.size)
 			mat.set_shader_parameter("soft", float(e.soft))
 			var fd: Array = e.get("fade", [1, 1, 1, 1])
@@ -902,8 +1242,13 @@ func _paving() -> void :
 				return
 			continue
 		mat.shader = PAVE_SHADER
+		mat.set_shader_parameter("paving_contrast", float(data.get("look", {}).get("paving_contrast", 1.0)))
+		mat.set_shader_parameter("paving_brightness", float(data.get("look", {}).get("paving_brightness", 1.0)))
+		mat.set_shader_parameter("round_radius", float(e.get("round_radius", 0.0)))
+		var shape: Array = e.get("shape_rect", [r.position.x, r.position.y, r.size.x, r.size.y])
+		mat.set_shader_parameter("shape_rect", Vector4(shape[0], shape[1], shape[2], shape[3]))
 		mat.set_shader_parameter("albedo_tex", tex)
-		mat.set_shader_parameter("tex_scale", float(PAVE_SCALE.get(id, 1.25)))
+		mat.set_shader_parameter("tex_scale", float(PAVE_SCALE.get(id, 1.25)) * float(data.get("look", {}).get("paving_scale", 1.0)))
 
 		mat.set_shader_parameter("use_paving_tint", has_tint and id != "asphalt")
 		mat.set_shader_parameter("paving_tint", tint_color)
@@ -911,6 +1256,98 @@ func _paving() -> void :
 		_plane(g, centre, r.size, mat)
 		if not await _tick():
 			return
+
+
+
+func _garden_beds() -> void :
+	var beds: Array = data.get("garden_beds", [])
+	if beds.is_empty() and data.get("garden_walls", []).is_empty() and data.get("garden_curbs", []).is_empty():
+		return
+	var g: = _group("GardenBeds")
+	for bed in beds:
+		var polygon: = PackedVector2Array()
+		for point in bed.polygon:
+			polygon.append(Vector2(point[0], point[1]))
+		var indices: = Geometry2D.triangulate_polygon(polygon)
+		var st: = SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i in range(0, indices.size(), 3):
+			for j in [0, 1, 2]:
+				var p: = polygon[indices[i + j]]
+				st.add_vertex(Vector3(p.x, height_at(p.x, p.y) + float(bed.get("height", 0.095)), p.y))
+		st.generate_normals()
+		var surface: = MeshInstance3D.new()
+		surface.mesh = st.commit()
+		var mat: = StandardMaterial3D.new()
+		mat.albedo_color = Color("537f30")
+		mat.roughness = 1.0
+		surface.material_override = mat
+		g.add_child(surface)
+		Props.pallet_decor(surface)
+		if bed.get("rim", true):
+			_garden_rim(g, polygon, true)
+	for wall in data.get("garden_walls", []):
+		var first: Array = wall.segments[0][0]
+		preload("res://scripts/world/garden_wall.gd").build(g, wall, height_at(float(first[0]), float(first[1])))
+		for bed in wall.get("beds", []):
+			_plane(g, Vector3(float(bed[0]) + float(bed[2]) * 0.5, 0.13, float(bed[1]) + float(bed[3]) * 0.5), 
+				Vector2(float(bed[2]), float(bed[3])), _ground_mat())
+	for curb in data.get("garden_curbs", []):
+		var points: = PackedVector2Array()
+		for point in curb.points:
+			points.append(Vector2(point[0], point[1]))
+		_garden_rim(g, points, false)
+
+
+
+
+func _garden_rim(parent: Node3D, points: PackedVector2Array, closed: bool) -> MeshInstance3D:
+	var rings: Array[PackedVector3Array] = []
+	var profile: = [Vector2(-0.08, 0), Vector2(-0.08, 0.11), Vector2(-0.055, 0.14), 
+		Vector2(0.055, 0.14), Vector2(0.08, 0.11), Vector2(0.08, 0)]
+	for i in points.size():
+		var before: = (points[i] - points[(i - 1 + points.size()) % points.size()]).normalized()
+		var after: = (points[(i + 1) % points.size()] - points[i]).normalized()
+		if not closed:
+			if i == 0:
+				before = after
+			elif i == points.size() - 1:
+				after = before
+		var normal: = Vector2( - after.y, after.x)
+		var miter: = (Vector2( - before.y, before.x) + normal).normalized()
+		miter /= maxf(miter.dot(normal), 0.35)
+		var ring: = PackedVector3Array()
+		for section in profile:
+			var p: Vector2 = points[i] + miter * section.x
+			ring.append(Vector3(p.x, height_at(p.x, p.y) + section.y, p.y))
+		rings.append(ring)
+	var st: = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in points.size() if closed else points.size() - 1:
+		var a: = rings[i]
+		var b: = rings[(i + 1) % rings.size()]
+		for j in profile.size():
+			var k: = (j + 1) % profile.size()
+			for v in [a[j], b[k], a[k], a[j], b[j], b[k]]:
+				st.add_vertex(v)
+	if not closed:
+		for end in [0, rings.size() - 1]:
+			var ring: = rings[end]
+			for j in range(1, profile.size() - 1):
+				var vertices: = [ring[0], ring[j], ring[j + 1]] if end == 0 else [ring[0], ring[j + 1], ring[j]]
+				for v in vertices:
+					st.add_vertex(v)
+	st.generate_normals()
+	var rim: = MeshInstance3D.new()
+	rim.name = "StoneRim"
+	rim.mesh = st.commit()
+	var mat: = StandardMaterial3D.new()
+	mat.albedo_color = Color("cabc99")
+	mat.roughness = 1.0
+	rim.material_override = mat
+	parent.add_child(rim)
+	Props.pallet_decor(rim)
+	return rim
 
 
 
@@ -929,23 +1366,38 @@ func _raised() -> void :
 		var tex: Texture2D = load("res://assets/textures/paving/%s.png" % tex_id)
 		var mat: = ShaderMaterial.new()
 		mat.shader = PAVE_SHADER
+		mat.set_shader_parameter("paving_contrast", float(data.get("look", {}).get("paving_contrast", 1.0)))
+		mat.set_shader_parameter("paving_brightness", float(data.get("look", {}).get("paving_brightness", 1.0)))
 		mat.set_shader_parameter("albedo_tex", tex)
-		mat.set_shader_parameter("tex_scale", float(PAVE_SCALE.get(tex_id, 1.25)))
+		mat.set_shader_parameter("tex_scale", float(PAVE_SCALE.get(tex_id, 1.25)) * float(data.get("look", {}).get("paving_scale", 1.0)))
 		var look: Dictionary = data.get("look", {})
 		var tint: = String(look.get("paving_tint", ""))
 		mat.set_shader_parameter("use_paving_tint", tint != "" and Color.html_is_valid(tint) and tex_id != "asphalt")
 		if tint != "" and Color.html_is_valid(tint):
 			mat.set_shader_parameter("paving_tint", Color.html(tint))
 		var edge: = StandardMaterial3D.new()
-		edge.albedo_color = Color.html(String(e.get("edge", "#9b978d")))
+		edge.albedo_color = Color.html(String(e.get("stone_color", e.get("edge", "#9b978d"))))
 		edge.roughness = 1.0
 		var r0: Array = rects[0]
 		var y0: = height_at(float(r0[0]) + float(r0[2]) / 2.0, float(r0[1]) + float(r0[3]) / 2.0)
-		var built: Dictionary = Raised.build(rects, float(e.get("h", 0.15)), float(e.get("bevel", 0.25)), y0)
+
+		var geo: = {}
+		var col_geo: = {}
+		var make: = func() -> void :
+			geo.merge(Raised.arrays(rects, float(e.get("h", 0.15)), float(e.get("bevel", 0.25)), y0))
+			if e.has("collision_bevel"):
+				col_geo.merge(Raised.arrays(rects, float(e.get("h", 0.15)), float(e.collision_bevel), y0))
+		if _off_thread_ok():
+			if not await _run_off_thread(make):
+				return
+		else:
+			make.call()
+		var built: Dictionary = Raised.finish(geo)
 		var mi: = MeshInstance3D.new()
 		mi.name = "Raised_" + String(e.get("id", tex_id))
 		mi.mesh = built.mesh
-		mi.set_surface_override_material(0, mat)
+
+		mi.set_surface_override_material(0, edge if e.has("stone_color") else mat)
 		if mi.mesh.get_surface_count() > 1:
 			mi.set_surface_override_material(1, edge)
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -953,7 +1405,9 @@ func _raised() -> void :
 		var sb: = StaticBody3D.new()
 		sb.collision_layer = GROUND_LAYERS
 		var cs: = CollisionShape3D.new()
-		cs.shape = built.shape
+
+
+		cs.shape = Raised.finish(col_geo).shape if e.has("collision_bevel") else built.shape
 		sb.add_child(cs)
 		g.add_child(sb)
 		if not await _tick():
@@ -1030,6 +1484,14 @@ func _water() -> void :
 	mat.set_shader_parameter("shallow_width", Water.SHALLOW_WIDTH)
 	var margin: = float(mat.get_shader_parameter("margin"))
 	var bridges: = _bridge_rects()
+	var water_sdf: Texture2D = null
+	var sdf_bounds: = Vector4.ZERO
+	if data.has("water_sdf"):
+		var image: Image = PathMask.load_mask(String(data.water_sdf.path))
+		if image != null:
+			water_sdf = ImageTexture.create_from_image(image)
+			var bounds: Array = data.water_sdf.bounds
+			sdf_bounds = Vector4(bounds[0], bounds[1], bounds[2], bounds[3])
 
 
 
@@ -1052,10 +1514,23 @@ func _water() -> void :
 		if rects.size() == 1:
 			WaterShore.build(g, rects[0], level, shores[0], 0.0, Vector2.ZERO, false, bridges)
 		else:
-			WaterShore.build_body(g, rects, shores, level, 0.0, Vector2.ZERO, false, bridges)
+			WaterShore.build_body(g, rects, shores, level, 0.0, Vector2.ZERO, false, bridges, float(body.get("corner_radius", 0.8)), water_sdf, sdf_bounds)
+
+		if data.get("roadside", {}).get("foliage_style", "") == "pallet_2d":
+			for n in g.find_children("GrassLip*", "", true, false):
+				n.free()
+
+		var lily_budget: = int(data.get("look", {}).get("water_lily_count", -1))
+		var area: = 0.0
+		for rect: Rect2 in rects: area += rect.get_area()
+		var covered: = 0.0
+		var emitted: = 0
 		for rect: Rect2 in rects:
-			if not await _lilies(g, rect, level):
+			covered += rect.get_area()
+			var target: = roundi(covered / area * lily_budget) if lily_budget >= 0 else emitted + 10
+			if not await _lilies(g, rect, level, target - emitted):
 				return
+			emitted = target
 
 	for w in data.water:
 		if w is Dictionary and (w as Dictionary).has("level"):
@@ -1077,9 +1552,9 @@ func _plain_water(g: Node3D, rect: Rect2, mat: ShaderMaterial, margin: float) ->
 
 
 
-func _lilies(g: Node3D, rect: Rect2, level: float) -> bool:
+func _lilies(g: Node3D, rect: Rect2, level: float, count: = 10) -> bool:
 	var c: = rect.get_center()
-	for k in 10:
+	for k in count:
 		var p: = c + Vector2(_rng.randf_range( - rect.size.x, rect.size.x) * 0.5, 
 			_rng.randf_range( - rect.size.y, rect.size.y) * 0.5)
 		Props.place(g, "nature/lily_large" if k % 2 == 0 else "nature/lily_small", 
@@ -1183,11 +1658,14 @@ func _deck_art(g: Node3D, rect: Rect2, ns: bool) -> void :
 
 
 
-func _deck_tiles(g: Node3D, id: String, xf: Array, name: String, lateral: = "") -> void :
+func _deck_tiles(g: Node3D, id: String, xf: Array, name: String, lateral: = "", petal_color: = "", origin: = Vector3.ZERO) -> void :
 	if xf.is_empty():
 		return
 	var tmp: Node3D = Props.place(g, id, Vector3(0, -999.0, 0), {"shadow": false})
-	var mi: MeshInstance3D = (Props.meshes(tmp) as Array)[0]
+
+
+	var mi: MeshInstance3D = (tmp.get_meta("geoms") as Array)[0]
+	var mesh_transform: = tmp.global_transform.affine_inverse() * mi.global_transform
 	var centre: = Vector3.ZERO
 	if lateral != "":
 		centre = Props.bounds(tmp).get_center() - Vector3(0, -999.0, 0)
@@ -1200,12 +1678,44 @@ func _deck_tiles(g: Node3D, id: String, xf: Array, name: String, lateral: = "") 
 		if lateral != "":
 			var off: float = (t.basis * centre)[0] if lateral == "x" else (t.basis * centre)[2]
 			t.origin[0 if lateral == "x" else 2] -= off
-		mm.set_instance_transform(i, t)
+		t.origin -= origin
+		mm.set_instance_transform(i, t * mesh_transform)
 	var node: = MultiMeshInstance3D.new()
 	node.name = name
+	node.position = origin
 	node.multimesh = mm
 	node.material_override = mi.get_active_material(0)
+	if not petal_color.is_empty():
+		var mat: ShaderMaterial = mi.get_active_material(0).duplicate()
+		mat.set_shader_parameter("petal_color", Color(petal_color))
+		mat.set_shader_parameter("recolor_petals", true)
+		node.material_override = mat
 	g.add_child(node)
+	if id.begins_with("pallet_kit/"):
+		Props.pallet_decor(node, id.begins_with("pallet_kit/grass_") or id.begins_with("pallet_kit/flowers_"))
+	if id.begins_with("pallet_kit/grass_") or id.begins_with("pallet_kit/flowers_"):
+		node.extra_cull_margin = 0.15
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var shadows: = MultiMesh.new()
+		shadows.transform_format = MultiMesh.TRANSFORM_3D
+		var plane: = PlaneMesh.new()
+		plane.size = Vector2(1.15, 1.15)
+		shadows.mesh = plane
+		shadows.instance_count = xf.size()
+		for i in xf.size():
+			var at: Transform3D = xf[i]
+			at.origin -= origin
+			at.origin.y += 0.025
+			shadows.set_instance_transform(i, at)
+		var contact: = MultiMeshInstance3D.new()
+		contact.name = name + "ContactShadows"
+		contact.position = origin
+		contact.multimesh = shadows
+		contact.material_override = Props.contact_shadow_material()
+		contact.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		g.add_child(contact)
+		Props.pallet_decor(contact, true)
+		contact.add_to_group("pallet_contacts")
 	tmp.queue_free()
 
 
@@ -1363,7 +1873,7 @@ func _buildings() -> void :
 			tex = load(String(b["tex"]))
 		elif b.has("roof") and ROOFS.has(b.roof):
 			tex = load(ROOFS[b.roof])
-		var inst: = Props.place(g, b.model, _v(b.pos), {"scale": b.get("scale", 5.0), "texture": tex, 
+		var inst: = Props.place(g, b.model, _v(b.pos) + Vector3(0, float(b.get("dy", 0.0)), 0), {"scale": b.get("scale", 5.0), "texture": tex, 
 			"rot": b.get("rot", 0.0), "collide": "box", "fade": "building", "windows": true})
 		inst.name = String(b.id).to_pascal_case()
 		if b.has("board"):
@@ -1373,7 +1883,7 @@ func _buildings() -> void :
 
 		if Remaster.has_building_model(map_file, b):
 			Remaster.replace_building(inst, b, map_file)
-		elif String(b.model).get_file().begins_with("house"):
+		elif String(b.model).begins_with("hgss/") and String(b.model).get_file().begins_with("house"):
 			_close_back(inst)
 		if not await _tick():
 			return
@@ -1611,7 +2121,7 @@ func _col_sink(g: Node3D, pos: Vector3, layer: = 1) -> StaticBody3D:
 	return sb
 
 
-func _tree(parent: Node3D, p: Vector3, models: Array, scale: = 0.0, collide: = true) -> void :
+func _tree(parent: Node3D, p: Vector3, models: Array, scale: = 0.0, collide: = true, ordered: = false) -> void :
 	var id: String = models[_rng.randi() % models.size()]
 
 
@@ -1621,6 +2131,9 @@ func _tree(parent: Node3D, p: Vector3, models: Array, scale: = 0.0, collide: = t
 		scale = HGSS_SCALE if hgss else KENNEY_TREE_SCALE
 	var opts: = {"scale": scale * _rng.randf_range(0.9, 1.15), "rot": _rng.randi_range(0, 359), 
 		"collide": "trunk" if collide else "", "fade": "occluder", "vis_range": tree_view_range}
+	if ordered:
+		opts["scale"] = scale
+		opts["rot"] = 0.0
 	if collide:
 		opts["collide_into"] = _col_sink(parent, p)
 	if hgss:
@@ -1672,9 +2185,10 @@ func _tree_lines() -> void :
 			var off: = out * (row * row_off) + (Vector3.ZERO if row % 2 == 0 else (b - a).normalized() * stagger)
 			for i in n + 1:
 				var p: = a.lerp(b, float(i) / n) + off
-				p += Vector3(_rng.randf_range(-0.4, 0.4), 0, _rng.randf_range(-0.4, 0.4))
+				var jitter: = Vector3(_rng.randf_range(-0.4, 0.4), 0, _rng.randf_range(-0.4, 0.4))
+				p += Vector3.ZERO if bool(t.get("ordered", false)) else jitter
 				p.y = height_at(p.x, p.z)
-				_tree(g, p, t.models)
+				_tree(g, p, t.models, 0.0, true, bool(t.get("ordered", false)))
 				if not await _tick():
 					return
 
@@ -1682,7 +2196,10 @@ func _tree_lines() -> void :
 func _trees() -> void :
 	var g: = _group("Trees")
 	for t in data.trees:
-		_tree(g, _v(t.pos), [t.model], 0.0, not bool(t.get("cover", false)))
+		if t.has("tree_card"):
+			preload("res://scripts/world/tree_cards.gd").place(g, _v(t.pos), t, _col_sink(g, _v(t.pos)))
+		else:
+			_tree(g, _v(t.pos), [t.model], 0.0, not bool(t.get("cover", false)), bool(t.get("ordered", false)))
 		if not await _tick():
 			return
 
@@ -1726,10 +2243,21 @@ func _canopy_mesh(parent: Node3D, id: String, xs: Array, base_scale: float) -> v
 		return
 	var rng: = RandomNumberGenerator.new()
 	rng.seed = hash(map_file + ":canopy:" + id)
-	var src: Node3D = load(Props.HGSS_ROOT + id + ".glb").instantiate()
-	var mi: MeshInstance3D = Props.meshes(src)[0]
-	var source_bounds := mi.get_aabb().size
-	var mesh := Remaster.canopy_mesh(posmod(hash(id), 3))
+	var source_bounds := Vector3.ONE
+	var src: Node3D
+	var mesh: Mesh
+	if id.begins_with("vf_"):
+		src = Node3D.new()
+		parent.add_child(src)
+		var card: = preload("res://scripts/world/tree_cards.gd").place(src, Vector3.ZERO, {"tree_card": id, "height_m": 1.0, "cover": true})
+		var mi: = card.get_node("TreeCard") as MeshInstance3D
+		mesh = mi.mesh.duplicate()
+		mesh.material = mi.material_override
+	else:
+		src = load(Props.HGSS_ROOT + id + ".glb").instantiate()
+		var mi: MeshInstance3D = Props.meshes(src)[0]
+		source_bounds = mi.get_aabb().size
+		mesh = Remaster.canopy_mesh(posmod(hash(id), 3))
 	var mm: = MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = mesh
@@ -1929,7 +2457,7 @@ func _rock_block(parent: Node3D, rect: Rect2, base: float, top: float, seed: int
 	for line in CliffWall.outline(rect, {}, 0.3):
 		var mi: = MeshInstance3D.new()
 		mi.mesh = CliffWall.build(line.points, line.normals, line.closed, top_at, base_at, seed)
-		mi.material_override = CliffWall.material()
+		mi.material_override = _cliff_mat()
 		parent.add_child(mi)
 	_cap(parent, rect, top, false)
 	_cap(parent, rect, base, true)
@@ -1942,7 +2470,7 @@ func _cap(parent: Node3D, rect: Rect2, y: float, down: bool) -> void :
 	var pm: = PlaneMesh.new()
 	pm.size = rect.size
 	mi.mesh = pm
-	mi.material_override = CliffWall.material()
+	mi.material_override = _cliff_mat()
 	mi.position = Vector3(c.x, y, c.y)
 	if down:
 		mi.rotation_degrees.x = 180.0
@@ -1951,6 +2479,8 @@ func _cap(parent: Node3D, rect: Rect2, y: float, down: bool) -> void :
 
 func _props() -> void :
 	var g: = _group("Props")
+	var batches: = {}
+	var sprite_foliage: bool = data.get("roadside", {}).get("foliage_style", "") == "pallet_2d" or data.has("foliage_atlas")
 	var rock_pal: = _palette(data.get("look", {}).get("rock_palette", {}))
 	var tree_pal: = _palette(data.get("look", {}).get("tree_palette", {}))
 
@@ -1958,6 +2488,26 @@ func _props() -> void :
 
 	var game: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Game")
 	for p in data.props:
+		if sprite_foliage and (p.get("roadside", false) or p.has("flower_patch") or p.get("rim_foliage", false) or p.get("wall_cover", false)):
+			continue
+
+
+		if bool(p.get("batch", false)):
+			var id: = String(p.model)
+			var color: = String(p.get("petal_color", ""))
+			var key: = id + color
+			var origin: = Vector3.ZERO
+			if p.get("roadside", false) or p.has("flower_patch"):
+				var size: = float(data.get("roadside", {}).get("chunk_size", 8.0))
+				var cx: = floori(float(p.pos[0]) / size)
+				var cz: = floori(float(p.pos[1]) / size)
+				key += "_%d_%d" % [cx, cz]
+				origin = Vector3((cx + 0.5) * size, 0, (cz + 0.5) * size)
+			if not batches.has(key):
+				batches[key] = {"model": id, "color": color, "origin": origin, "transforms": []}
+			var basis: = Basis(Vector3.UP, deg_to_rad(float(p.get("rot", 0.0)))).scaled(Vector3.ONE * float(p.get("scale", 1.0)))
+			batches[key].transforms.append(Transform3D(basis, _v(p.pos) + Vector3(0, float(p.get("dy", 0.0)), 0)))
+			continue
 
 
 		var retire: String = String(p.get("hidden_by_flag", ""))
@@ -1973,8 +2523,9 @@ func _props() -> void :
 				return
 			continue
 		var opts: = {"scale": p.get("scale", 2.0), "rot": p.get("rot", 0), "collide": p.get("collide", ""), 
-			"light": p.get("light", false)}
-		for k in ["collide_layer", "collide_radius", "root"]:
+			"light": p.get("light", false), 
+			"lamp_fireflies": preload("res://scripts/world/fireflies.gd").at_lamps(data)}
+		for k in ["collide_layer", "collide_radius", "collide_height", "root", "stock"]:
 			if p.has(k):
 				opts[k] = p[k]
 
@@ -1991,7 +2542,7 @@ func _props() -> void :
 			opts["collide"] = "box"
 
 
-		if not ResourceLoader.exists((String(p.get("root", "res://assets/models/")) if p.has("root") or mid.begins_with("hgss/") else "res://assets/models/kenney/") + mid + ".glb"):
+		if not ResourceLoader.exists((String(p.get("root", "res://assets/models/")) if p.has("root") or mid.begins_with("hgss/") or mid.begins_with("pallet_kit/") or mid.begins_with("viridian_kit/") or mid.begins_with("pewter_kit/") or mid.begins_with("rock_kit/") or mid.begins_with("forest_kit/") else "res://assets/models/kenney/") + mid + ".glb"):
 			push_warning("[world_builder] missing prop model %s (skipped)" % mid)
 			continue
 		if mid == HGSS_TREE or mid == HGSS_BUSH:
@@ -2020,6 +2571,12 @@ func _props() -> void :
 		if mid in [HGSS_TREE, HGSS_BUSH, HGSS_BOULDER]:
 			var kind := "tree" if mid == HGSS_TREE else ("shrub" if mid == HGSS_BUSH else "rock")
 			Remaster.replace_nature(node, kind, node.global_position)
+		if node != null and p.get("rest", false):
+
+			var seat: Node3D = load("res://scripts/world/bench_seat.gd").new()
+			seat.rot = float(p.get("rot", 0.0))
+			g.add_child(seat)
+			seat.global_position = node.global_position
 		if p.has("foam_y"):
 			_foam_ring(g, Vector3(p.pos[0], float(p["foam_y"]), p.pos[1]), float(p.get("foam_r", 1.4)))
 
@@ -2028,6 +2585,14 @@ func _props() -> void :
 			node.add_to_group(String(p["group"]))
 		if not await _tick():
 			return
+	for key in batches:
+		var batch: Dictionary = batches[key]
+		_deck_tiles(g, batch.model, batch.transforms, String(key).get_file(), "", batch.color, batch.origin)
+	if sprite_foliage:
+		var cards: Node3D = load("res://scripts/world/foliage_cards.gd").new()
+		cards.name = "_FoliageCards"
+		g.add_child(cards)
+		await cards.build(g, data, _tick, _run_off_thread if _off_thread_ok() else Callable())
 
 
 
@@ -2118,6 +2683,10 @@ var _tasks: Array[int] = []
 
 
 func _run_off_thread(fn: Callable) -> bool:
+	var work: = Time.get_ticks_usec() - _work_usec
+	_max_work = maxi(_max_work, work)
+	if work > _limit_usec * 2 and work > 8000:
+		P1Prof.span("%s slice overrun (before off-thread)" % map_file.get_file().get_basename(), work)
 	var task: = WorkerThreadPool.add_task(fn)
 	_tasks.append(task)
 	var tree: = Engine.get_main_loop() as SceneTree

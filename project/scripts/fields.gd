@@ -38,6 +38,13 @@ static func wet_mult(wet: bool, side: String, move_type: String) -> float:
 
 
 
+static func mud_in(body: Node, move_type: String) -> float:
+	if body == null or body.get_meta("mud_until", 0.0) <= Time.get_unix_time_from_system():
+		return 1.0
+	return float(field("mud_body").get("in", {}).get(move_type, 1.0))
+
+
+
 static func is_wet(body: Node) -> bool:
 	return body != null and body.get_meta("wet_until", 0.0) > Time.get_unix_time_from_system()
 

@@ -5,9 +5,9 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_d"]
 size = Vector3(1.1, 2, 0.6)
 
-[node name="Door" type="Area3D" unique_id=1789313003]
+[node name="Door" type="Area3D" unique_id=629478700]
 script = ExtResource("1")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1276582736]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1585045438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_d")

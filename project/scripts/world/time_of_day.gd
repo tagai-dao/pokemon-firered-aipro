@@ -66,6 +66,7 @@ var _zone_fog_scale: = 1.0
 var _shaft_mult: = 1.0
 var _lamps_mult: = 0.0
 var _windows_mult: = 0.0
+var _foliage_mult: = Color.WHITE
 var _fireflies_mult: = 0.0
 var _budget_t: = 0.0
 
@@ -210,15 +211,19 @@ func _resolve(name: String) -> Dictionary:
 	var soft: = clampf(float(extra.get("shadow_soft", 0.0)), 0.0, 1.0)
 	var el: = float(p["sun_elevation"])
 	var base_sun: Color = _sun.sun_color(el)
+
+	var oc: = float(p.get("overcast_mult", 1.0))
+	var x_sun: = lerpf(1.0, float(extra["sun"]), oc)
+	var x_amb: = lerpf(1.0, float(extra["ambient"]), oc)
 	var d: = {
 		"sun_elevation": el, 
 		"sun_azimuth": float(p["sun_azimuth"]), 
 		"sun_color": base_sun.lerp(Color(String(p["sun_color"])), float(p["sun_color_weight"])), 
-		"sun_energy": float(b["sun_energy"]) * float(p["sun_energy_mult"]) * float(extra["sun"]) * (1.0 + FLASH_SUN * flash), 
+		"sun_energy": float(b["sun_energy"]) * float(p["sun_energy_mult"]) * x_sun * (1.0 + FLASH_SUN * flash), 
 		"sky_top": (b["sky_top"] as Color).lerp(Color(String(p["sky_top"])), float(p["sky_top_weight"])), 
 		"sky_horizon": (b["sky_horizon"] as Color).lerp(Color(String(p["sky_horizon"])), float(p["sky_horizon_weight"])), 
 		"ambient": (b["ambient"] as Color).lerp(Color(String(p["ambient_color"])), float(p["ambient_weight"])), 
-		"ambient_energy": float(b["ambient_energy"]) * float(p["ambient_energy_mult"]) * float(extra["ambient"]) * (1.0 + FLASH_AMBIENT * flash), 
+		"ambient_energy": float(b["ambient_energy"]) * float(p["ambient_energy_mult"]) * x_amb * (1.0 + FLASH_AMBIENT * flash), 
 		"fog_color": (b["fog_color"] as Color).lerp(Color(String(p["fog_color"])), float(p["fog_weight"])), 
 		"fog_density": float(b["fog_density"]) * float(p["fog_density_mult"]) * float(extra.get("fog", 1.0)), 
 		"shadow_tint": (b["shadow_tint"] as Color).lerp(Color(String(p["shadow_tint"])), float(p["post_weight"])), 
@@ -242,6 +247,9 @@ func _resolve(name: String) -> Dictionary:
 		d["sky_top"] = (d["sky_top"] as Color).lerp(Color(1.0, 1.0, 1.0), minf(0.7 * flash, 0.9))
 		d["sky_horizon"] = (d["sky_horizon"] as Color).lerp(Color(1.0, 1.0, 1.0), minf(0.8 * flash, 0.95))
 	var gm: = Color(String(p["ground_mult"]))
+
+
+	d["foliage_mult"] = Color(gm.r * gm.r, gm.g * gm.g, gm.b * gm.b)
 	var gb: Dictionary = b.get("ground", {})
 	for key in ["tint_a", "tint_b", "tint_c"]:
 		if gb.has(key):
@@ -264,6 +272,7 @@ func _current() -> Dictionary:
 		"lamps": _lamps_mult, 
 		"windows": _windows_mult, 
 		"fireflies": _fireflies_mult, 
+		"foliage_mult": _foliage_mult, 
 	}
 	if _env:
 		d["sky_top"] = _sky_color(_env, "sky_top_color")
@@ -324,6 +333,8 @@ func _write(d: Dictionary) -> void :
 		var bm: = mi.material_override as StandardMaterial3D if mi != null else null
 		if bm != null:
 			bm.albedo_color = Color(bt.r, bt.g, bt.b, bm.albedo_color.a)
+	_foliage_mult = d.get("foliage_mult", _foliage_mult)
+	RenderingServer.global_shader_parameter_set(&"foliage_mult", Vector3(_foliage_mult.r, _foliage_mult.g, _foliage_mult.b))
 	_shaft_mult = float(d.get("shafts", _shaft_mult))
 	_apply_shafts()
 	_lamps_mult = float(d.get("lamps", _lamps_mult))

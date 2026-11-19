@@ -80,7 +80,7 @@ func _process(delta: float) -> void :
 		return
 
 	if body == null or not is_instance_valid(body) or body.is_queued_for_deletion()\
-	or not body.is_inside_tree() or bool(body.get("leaving")):
+	or not body.is_inside_tree() or (bool(body.get("leaving")) and not body.is_in_group("wild")):
 		queue_free()
 		return
 	_t += delta

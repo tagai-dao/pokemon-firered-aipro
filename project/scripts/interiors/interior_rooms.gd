@@ -189,6 +189,9 @@ func _own(room_name: String) -> void :
 	if room_name == _holding and built.has(room_name):
 		return
 	_holding = room_name
+	var visit_flag: = String(rooms[room_name].get("visit_flag", ""))
+	if visit_flag != "":
+		Game.flags[visit_flag] = true
 	if room_name == "PewterGym":
 		AnalyticsBeats.beat_once("gym_entered")
 	var keep: = {room_name: true}

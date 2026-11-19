@@ -65,6 +65,12 @@ def split(source):
     def pack_for(path):
         path = path.removeprefix("res://")
         source = Path(path.removesuffix(".import"))
+        if path.startswith("data/zone_foliage/"):
+            return "zone-" + source.stem
+        if path.startswith(("assets/sprites/foliage/", "assets/models/pewter_kit/", "assets/models/viridian_kit/", "assets/models/rock_kit/", "assets/models/pallet_kit/")):
+            return "world"
+        if path.startswith("new 3d assets/") or path.startswith("assets/pokemon/") and ("pmd_shiny/" in path or "_shiny.png" in path):
+            return "world"
         if path.startswith("assets/ui/portraits/trainers/") and source.suffix == ".png":
             return "portrait-" + source.stem
         if deferred(path) and path.startswith("assets/aipro_3d/kanto/"):

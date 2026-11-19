@@ -1,5 +1,5 @@
 {
- "_doc": "Real species. base = base stats; learnset = [[level, move], ...] limited to moves in moves.json (Gen 3 order); evo_moves = moves taught the moment the species evolves (the Gen 7+ \"Evo.\" rule): always learned, whatever the level, on top of any learnset entry at the current level; filled from Bulbapedia/PokeAPI Gen VII plus FRLG's evolution-level repeats, limited to moves in moves.json (see docs/bugs/B41); moves = default kit for test labs. Sprites: drop files in assets/pokemon/<slug>/ (see assets/pokemon/README.md); 'sprite' + 'placeholder_tint' are the fallback until then. base_exp = experience yield; growth = experience curve (medium_fast / medium_slow / fast / slow / erratic / fluctuating); evolution = {level, into} for level-up; {method: item|trade, item?, into} for stone/trade evolutions (data only, never fire on level-up). gender_ratio = female chance 0..1 (-1 = genderless), from pret/pokefirered species_info.h. placeholder_scale enlarges the placeholder sprite. jump_height = hop height in metres computed from weight_kg/height_m by tools/gen_jump_heights.py (small and light = springy); 0 = cannot jump. jump_height_override wins for outliers. locomotion = ground|hover|fly: ground walks and jumps; hover floats a little (no jump, ground aoe misses, dashes hit); fly is always airborne (no jump, ground aoe and dashes miss). Set by tools/gen_locomotion.py, pending approval. swimmer = moves in water (all Water types, D63); fish = flops slowly on land and never leaves the water (the rod fish); pad = may take a floating battle platform (the gym buoys; Staryu yes, Goldeen no). abilities = Gen 3 ability slots in order from pret/pokefirered species_info.h (one entry = one ability, two = a 50/50 slot; ids in data/abilities.json, display only).",
+ "_doc": "Real species. base = base stats; learnset = [[level, move], ...] limited to moves in moves.json (Gen 3 order); evo_moves = moves taught the moment the species evolves (the Gen 7+ \"Evo.\" rule): always learned, whatever the level, on top of any learnset entry at the current level; filled from Bulbapedia/PokeAPI Gen VII plus FRLG's evolution-level repeats, limited to moves in moves.json (see docs/bugs/B41); moves = default kit for test labs. Sprites: drop files in assets/pokemon/<slug>/ (see assets/pokemon/README.md); 'sprite' + 'placeholder_tint' are the fallback until then. base_exp = experience yield; growth = experience curve (medium_fast / medium_slow / fast / slow / erratic / fluctuating); evolution = {level, into} for level-up; {method: item|trade, item?, into} for stone/trade evolutions (data only, never fire on level-up). gender_ratio = female chance 0..1 (-1 = genderless), from pret/pokefirered species_info.h. placeholder_scale enlarges the placeholder sprite. jump_height = hop height in metres computed from weight_kg/height_m by tools/gen_jump_heights.py (small and light = springy); 0 = cannot jump. jump_height_override wins for outliers. locomotion = ground|hover|fly: ground walks and jumps; hover floats a little (no jump, ground aoe misses, dashes hit); fly is always airborne (no jump, ground aoe and dashes miss). Set by tools/gen_locomotion.py, pending approval. swimmer = moves in water (all Water types, D63); fish = flops slowly on land and never leaves the water (the rod fish); pad = may take a floating battle platform (the gym buoys; Staryu yes, Goldeen no). abilities = Gen 3 ability slots in order from pret/pokefirered species_info.h (one entry = one ability, two = a 50/50 slot; ids in data/abilities.json, display only). wild_held = the wild hold table from pret/pokefirered species_info.h (N108): {\"item\": id, \"chance\": percent of all wild spawns}, rolled top-down, the rest spawns empty-handed. FRLG's own rates are itemCommon 50% and itemRare 5% (100% when both are the same, e.g. Snorlax's Chesto Berry); species whose FRLG item does not exist in data/items.json yet are simply left out.",
  "Bulbasaur": {
   "abilities": [
    "overgrow"
@@ -66,6 +66,10 @@
     "growth"
    ],
    [
+    39,
+    "synthesis"
+   ],
+   [
     46,
     "solar_beam"
    ]
@@ -90,10 +94,25 @@
    "tips": 2
   },
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
+   "sludge_bomb",
+   "hidden_power",
+   "toxic",
    "bullet_seed",
    "giga_drain",
    "secret_power",
-   "attract"
+   "attract",
+   "solar_beam"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Ivysaur": {
@@ -145,10 +164,6 @@
     "vine_whip"
    ],
    [
-    13,
-    "wrap"
-   ],
-   [
     15,
     "poison_powder"
    ],
@@ -167,6 +182,10 @@
    [
     38,
     "growth"
+   ],
+   [
+    47,
+    "synthesis"
    ],
    [
     56,
@@ -191,13 +210,28 @@
   "locomotion": "ground",
   "whip": {
    "reach": 4.8,
-   "tips": 3
+   "tips": 4
   },
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
+   "sludge_bomb",
+   "hidden_power",
+   "toxic",
    "bullet_seed",
    "giga_drain",
    "secret_power",
-   "attract"
+   "attract",
+   "solar_beam"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Venusaur": {
@@ -249,10 +283,6 @@
     "vine_whip"
    ],
    [
-    1,
-    "wrap"
-   ],
-   [
     15,
     "poison_powder"
    ],
@@ -273,6 +303,10 @@
     "growth"
    ],
    [
+    53,
+    "synthesis"
+   ],
+   [
     65,
     "solar_beam"
    ]
@@ -282,6 +316,7 @@
   "placeholder_tint": "#6fbf8a",
   "placeholder_scale": 1.55,
   "dex_no": 3,
+  "mouth_px": [10, 10],
   "category": "Seed Pok\u00e9mon",
   "height_m": 2.0,
   "weight_kg": 100.0,
@@ -291,15 +326,31 @@
   "locomotion": "ground",
   "whip": {
    "reach": 5.6,
-   "tips": 4
+   "tips": 6
   },
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
+   "sludge_bomb",
+   "hidden_power",
+   "toxic",
    "roar",
    "bullet_seed",
    "hyper_beam",
+   "earthquake",
    "giga_drain",
    "secret_power",
-   "attract"
+   "attract",
+   "solar_beam"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Charmander": {
@@ -388,13 +439,29 @@
   "shape": "upright",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "dig",
    "brick_break",
    "aerial_ace",
    "secret_power",
    "attract",
-   "rock_slide",
-   "fire_blast"
+   "fire_blast",
+   "toxic",
+   "hidden_power",
+   "dragon_claw",
+   "iron_tail",
+   "flamethrower",
+   "focus_punch",
+   "overheat",
+   "rock_slide"
+  ],
+  "tm_todo": [
   ]
  },
  "Charmeleon": {
@@ -486,13 +553,29 @@
   "shape": "upright",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "dig",
    "brick_break",
    "aerial_ace",
    "secret_power",
    "attract",
-   "rock_slide",
-   "fire_blast"
+   "fire_blast",
+   "toxic",
+   "hidden_power",
+   "dragon_claw",
+   "iron_tail",
+   "flamethrower",
+   "focus_punch",
+   "overheat",
+   "rock_slide"
+  ],
+  "tm_todo": [
   ]
  },
  "Charizard": {
@@ -591,6 +674,13 @@
   "locomotion": "fly",
   "fly_height": 1.6,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "roar",
    "hyper_beam",
    "dig",
@@ -598,8 +688,19 @@
    "aerial_ace",
    "secret_power",
    "attract",
-   "rock_slide",
-   "fire_blast"
+   "fire_blast",
+   "toxic",
+   "hidden_power",
+   "dragon_claw",
+   "iron_tail",
+   "flamethrower",
+   "earthquake",
+   "focus_punch",
+   "overheat",
+   "steel_wing",
+   "rock_slide"
+  ],
+  "tm_todo": [
   ]
  },
  "Squirtle": {
@@ -661,6 +762,10 @@
     "rapid_spin"
    ],
    [
+    28,
+    "protect"
+   ],
+   [
     33,
     "rain_dance"
    ],
@@ -690,12 +795,27 @@
   "shape": "upright",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "rain_dance",
    "dig",
    "brick_break",
    "secret_power",
-   "attract"
+   "attract",
+   "ice_beam",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "hail",
+   "blizzard"
+  ],
+  "tm_todo": [
   ]
  },
  "Wartortle": {
@@ -760,6 +880,10 @@
     "rapid_spin"
    ],
    [
+    31,
+    "protect"
+   ],
+   [
     37,
     "rain_dance"
    ],
@@ -789,12 +913,27 @@
   "shape": "upright",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "rain_dance",
    "dig",
    "brick_break",
    "secret_power",
-   "attract"
+   "attract",
+   "ice_beam",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "hail",
+   "blizzard"
+  ],
+  "tm_todo": [
   ]
  },
  "Blastoise": {
@@ -858,6 +997,10 @@
     "rapid_spin"
    ],
    [
+    31,
+    "protect"
+   ],
+   [
     42,
     "rain_dance"
    ],
@@ -883,6 +1026,12 @@
   "shape": "upright",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "roar",
    "hyper_beam",
@@ -890,7 +1039,17 @@
    "dig",
    "brick_break",
    "secret_power",
-   "attract"
+   "attract",
+   "ice_beam",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "earthquake",
+   "hail",
+   "blizzard"
+  ],
+  "tm_todo": [
   ]
  },
  "Pidgey": {
@@ -947,8 +1106,16 @@
     "wing_attack"
    ],
    [
+    31,
+    "feather_dance"
+   ],
+   [
     39,
     "agility"
+   ],
+   [
+    47,
+    "mirror_move"
    ]
   ],
   "sprite": "res://assets/sprites/critter_bird.png",
@@ -968,11 +1135,23 @@
   "locomotion": "fly",
   "fly_height": 0.67,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "rain_dance",
    "aerial_ace",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "steel_wing",
+   "toxic",
+   "hidden_power"
+  ],
+  "tm_todo": [
   ]
  },
  "Pidgeotto": {
@@ -1031,8 +1210,16 @@
     "wing_attack"
    ],
    [
+    34,
+    "feather_dance"
+   ],
+   [
     43,
     "agility"
+   ],
+   [
+    52,
+    "mirror_move"
    ]
   ],
   "evo_moves": [],
@@ -1053,12 +1240,23 @@
   "locomotion": "fly",
   "fly_height": 1.21,
   "tm": [
-   "thunder",
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "rain_dance",
    "aerial_ace",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "steel_wing",
+   "toxic",
+   "hidden_power"
+  ],
+  "tm_todo": [
   ]
  },
  "Pidgeot": {
@@ -1117,8 +1315,16 @@
     "wing_attack"
    ],
    [
+    34,
+    "feather_dance"
+   ],
+   [
     48,
     "agility"
+   ],
+   [
+    62,
+    "mirror_move"
    ]
   ],
   "evo_moves": [],
@@ -1135,13 +1341,24 @@
   "locomotion": "fly",
   "fly_height": 1.6,
   "tm": [
-   "thunder",
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "hyper_beam",
    "rain_dance",
    "aerial_ace",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "steel_wing",
+   "toxic",
+   "hidden_power"
+  ],
+  "tm_todo": [
   ]
  },
  "Rattata": {
@@ -1200,6 +1417,10 @@
    [
     34,
     "super_fang"
+   ],
+   [
+    41,
+    "endeavor"
    ]
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -1219,12 +1440,30 @@
   "shape": "quadruped",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "rain_dance",
    "dig",
    "shock_wave",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "ice_beam",
+   "thunderbolt",
+   "shadow_ball",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "thunder",
+   "taunt"
+  ],
+  "tm_todo": [
   ]
  },
  "Raticate": {
@@ -1247,6 +1486,16 @@
    "spe": 2
   },
   "catch_rate": 127,
+  "wild_held": [
+   {
+    "item": "oran_berry",
+    "chance": 50
+   },
+   {
+    "item": "sitrus_berry",
+    "chance": 5
+   }
+  ],
   "gender_ratio": 0.5,
   "pp": 110,
   "base_exp": 145,
@@ -1285,6 +1534,10 @@
    [
     40,
     "super_fang"
+   ],
+   [
+    50,
+    "endeavor"
    ]
   ],
   "evo_moves": [
@@ -1302,6 +1555,13 @@
   "shape": "quadruped",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "roar",
    "hyper_beam",
    "rain_dance",
@@ -1309,7 +1569,18 @@
    "shock_wave",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "ice_beam",
+   "thunderbolt",
+   "shadow_ball",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "thunder",
+   "taunt"
+  ],
+  "tm_todo": [
   ]
  },
  "Caterpie": {
@@ -1363,7 +1634,9 @@
   "jump_height": 0.0,
   "shape": "armor",
   "locomotion": "ground",
-  "tm": []
+  "tm": [
+
+  ]
  },
  "Metapod": {
   "abilities": [
@@ -1416,7 +1689,9 @@
   "jump_height": 0.0,
   "shape": "squiggle",
   "locomotion": "ground",
-  "tm": []
+  "tm": [
+
+  ]
  },
  "Butterfree": {
   "abilities": [
@@ -1439,6 +1714,12 @@
    "spd": 1
   },
   "catch_rate": 45,
+  "wild_held": [
+   {
+    "item": "silver_powder",
+    "chance": 5
+   }
+  ],
   "gender_ratio": 0.5,
   "pp": 120,
   "moves": [
@@ -1479,6 +1760,14 @@
    [
     34,
     "psybeam"
+   ],
+   [
+    40,
+    "safeguard"
+   ],
+   [
+    47,
+    "silver_wind"
    ]
   ],
   "evo_moves": [
@@ -1500,6 +1789,13 @@
   "locomotion": "fly",
   "fly_height": 1.31,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "hyper_beam",
    "rain_dance",
    "giga_drain",
@@ -1508,7 +1804,14 @@
    "aerial_ace",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "solar_beam",
+   "shadow_ball",
+   "toxic",
+   "hidden_power"
+  ],
+  "tm_todo": [
+   "skill_swap"
   ]
  },
  "Weedle": {
@@ -1563,7 +1866,9 @@
   "jump_height": 0.0,
   "shape": "armor",
   "locomotion": "ground",
-  "tm": []
+  "tm": [
+
+  ]
  },
  "Kakuna": {
   "abilities": [
@@ -1617,7 +1922,9 @@
   "jump_height": 0.0,
   "shape": "squiggle",
   "locomotion": "ground",
-  "tm": []
+  "tm": [
+
+  ]
  },
  "Beedrill": {
   "abilities": [
@@ -1640,6 +1947,12 @@
    "spd": 1
   },
   "catch_rate": 45,
+  "wild_held": [
+   {
+    "item": "poison_barb",
+    "chance": 5
+   }
+  ],
   "gender_ratio": 0.5,
   "pp": 115,
   "moves": [
@@ -1676,6 +1989,10 @@
    [
     40,
     "agility"
+   ],
+   [
+    45,
+    "endeavor"
    ]
   ],
   "evo_moves": [
@@ -1696,13 +2013,26 @@
   "shape": "bug-wings",
   "locomotion": "hover",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "hyper_beam",
    "giga_drain",
    "brick_break",
    "aerial_ace",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "solar_beam",
+   "toxic",
+   "hidden_power",
+   "sludge_bomb"
+  ],
+  "tm_todo": [
   ]
  },
  "Pikachu": {
@@ -1772,6 +2102,10 @@
    [
     41,
     "thunder"
+   ],
+   [
+    50,
+    "light_screen"
    ]
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -1792,6 +2126,12 @@
   "shape": "quadruped",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "thunder",
    "light_screen",
    "rain_dance",
@@ -1799,7 +2139,14 @@
    "brick_break",
    "shock_wave",
    "secret_power",
-   "attract"
+   "attract",
+   "thunderbolt",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail"
+  ],
+  "tm_todo": [
   ]
  },
  "Raichu": {
@@ -1861,6 +2208,12 @@
   "shape": "upright",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "thunder",
    "hyper_beam",
    "light_screen",
@@ -1870,7 +2223,14 @@
    "shock_wave",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "thunderbolt",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail"
+  ],
+  "tm_todo": [
   ]
  },
  "Spearow": {
@@ -1927,6 +2287,10 @@
     "aerial_ace"
    ],
    [
+    31,
+    "mirror_move"
+   ],
+   [
     37,
     "drill_peck"
    ],
@@ -1953,11 +2317,23 @@
   "locomotion": "fly",
   "fly_height": 0.69,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "rain_dance",
    "aerial_ace",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "steel_wing",
+   "toxic",
+   "hidden_power"
+  ],
+  "tm_todo": [
   ]
  },
  "Fearow": {
@@ -1980,6 +2356,12 @@
    "spe": 2
   },
   "catch_rate": 90,
+  "wild_held": [
+   {
+    "item": "sharp_beak",
+    "chance": 5
+   }
+  ],
   "gender_ratio": 0.5,
   "pp": 120,
   "moves": [
@@ -2010,6 +2392,10 @@
     "pursuit"
    ],
    [
+    32,
+    "mirror_move"
+   ],
+   [
     40,
     "drill_peck"
    ],
@@ -2034,12 +2420,24 @@
   "locomotion": "fly",
   "fly_height": 1.5,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "hyper_beam",
    "rain_dance",
    "aerial_ace",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "steel_wing",
+   "toxic",
+   "hidden_power"
+  ],
+  "tm_todo": [
   ]
  },
  "Mankey": {
@@ -2103,6 +2501,10 @@
     "cross_chop"
    ],
    [
+    36,
+    "swagger"
+   ],
+   [
     41,
     "screech"
    ],
@@ -2128,7 +2530,13 @@
   "shape": "upright",
   "locomotion": "ground",
   "tm": [
-   "submission",
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "rain_dance",
    "dig",
    "brick_break",
@@ -2137,7 +2545,20 @@
    "secret_power",
    "attract",
    "thief",
-   "rock_slide"
+   "thunderbolt",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "iron_tail",
+   "thunder",
+   "earthquake",
+   "overheat",
+   "rock_slide",
+   "submission",
+   "bulk_up"
+  ],
+  "tm_todo": [
   ]
  },
  "Primeape": {
@@ -2205,6 +2626,10 @@
     "cross_chop"
    ],
    [
+    44,
+    "swagger"
+   ],
+   [
     53,
     "screech"
    ],
@@ -2230,7 +2655,13 @@
   "shape": "upright",
   "locomotion": "ground",
   "tm": [
-   "submission",
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "hyper_beam",
    "rain_dance",
    "dig",
@@ -2240,7 +2671,20 @@
    "secret_power",
    "attract",
    "thief",
-   "rock_slide"
+   "thunderbolt",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "iron_tail",
+   "thunder",
+   "earthquake",
+   "overheat",
+   "rock_slide",
+   "submission",
+   "bulk_up"
+  ],
+  "tm_todo": [
   ]
  },
  "Psyduck": {
@@ -2299,6 +2743,10 @@
     "screech"
    ],
    [
+    31,
+    "psych_up"
+   ],
+   [
     40,
     "fury_swipes"
    ],
@@ -2324,6 +2772,12 @@
   "shape": "upright",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "calm_mind",
    "rain_dance",
@@ -2331,7 +2785,18 @@
    "brick_break",
    "aerial_ace",
    "secret_power",
-   "attract"
+   "attract",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Golduck": {
@@ -2389,6 +2854,10 @@
     "screech"
    ],
    [
+    31,
+    "psych_up"
+   ],
+   [
     44,
     "fury_swipes"
    ],
@@ -2412,6 +2881,12 @@
   "shape": "upright",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "calm_mind",
    "hyper_beam",
@@ -2420,7 +2895,18 @@
    "brick_break",
    "aerial_ace",
    "secret_power",
-   "attract"
+   "attract",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Slowpoke": {
@@ -2486,6 +2972,18 @@
    [
     29,
     "headbutt"
+   ],
+   [
+    36,
+    "amnesia"
+   ],
+   [
+    40,
+    "psychic"
+   ],
+   [
+    47,
+    "psych_up"
    ]
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -2505,8 +3003,14 @@
   "shape": "quadruped",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
-   "thunder",
    "calm_mind",
    "rain_dance",
    "safeguard",
@@ -2514,7 +3018,21 @@
    "psychic",
    "secret_power",
    "attract",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "shadow_ball",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "earthquake",
+   "flamethrower"
+  ],
+  "tm_todo": [
+   "skill_swap"
+  ],
+  "learnset_todo": [
   ]
  },
  "Slowbro": {
@@ -2582,8 +3100,20 @@
     "headbutt"
    ],
    [
+    36,
+    "amnesia"
+   ],
+   [
     37,
     "withdraw"
+   ],
+   [
+    44,
+    "psychic"
+   ],
+   [
+    55,
+    "psych_up"
    ]
   ],
   "evo_moves": [
@@ -2603,8 +3133,14 @@
   "shape": "upright",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
-   "thunder",
    "calm_mind",
    "hyper_beam",
    "rain_dance",
@@ -2614,7 +3150,22 @@
    "brick_break",
    "secret_power",
    "attract",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "shadow_ball",
+   "hail",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "earthquake",
+   "flamethrower"
+  ],
+  "tm_todo": [
+   "skill_swap"
+  ],
+  "learnset_todo": [
   ]
  },
  "Poliwag": {
@@ -2672,6 +3223,10 @@
     "body_slam"
    ],
    [
+    37,
+    "belly_drum"
+   ],
+   [
     43,
     "hydro_pump"
    ]
@@ -2693,13 +3248,28 @@
   "shape": "legs",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "rain_dance",
    "dig",
    "psychic",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Poliwhirl": {
@@ -2758,6 +3328,10 @@
     "body_slam"
    ],
    [
+    43,
+    "belly_drum"
+   ],
+   [
     51,
     "hydro_pump"
    ]
@@ -2782,6 +3356,12 @@
   "shape": "humanoid",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "rain_dance",
    "dig",
@@ -2789,7 +3369,18 @@
    "brick_break",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "earthquake"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Poliwrath": {
@@ -2838,6 +3429,10 @@
    [
     1,
     "submission"
+   ],
+   [
+    51,
+    "mind_reader"
    ]
   ],
   "evo_moves": [
@@ -2857,8 +3452,13 @@
   "shape": "humanoid",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
-   "submission",
    "hyper_beam",
    "rain_dance",
    "dig",
@@ -2867,7 +3467,20 @@
    "rock_tomb",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "earthquake",
+   "submission",
+   "bulk_up"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Goldeen": {
@@ -2931,6 +3544,14 @@
     "fury_attack"
    ],
    [
+    38,
+    "waterfall"
+   ],
+   [
+    43,
+    "horn_drill"
+   ],
+   [
     52,
     "agility"
    ],
@@ -2956,10 +3577,25 @@
   "shape": "fish",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "rain_dance",
    "secret_power",
-   "attract"
+   "attract",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Seaking": {
@@ -3023,6 +3659,14 @@
     "fury_attack"
    ],
    [
+    41,
+    "waterfall"
+   ],
+   [
+    49,
+    "horn_drill"
+   ],
+   [
     61,
     "agility"
    ],
@@ -3046,11 +3690,26 @@
   "shape": "fish",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "hyper_beam",
    "rain_dance",
    "secret_power",
-   "attract"
+   "attract",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Magikarp": {
@@ -3110,7 +3769,9 @@
   "jump_height": 0.0,
   "shape": "fish",
   "locomotion": "ground",
-  "tm": []
+  "tm": [
+
+  ]
  },
  "Gyarados": {
   "abilities": [
@@ -3172,6 +3833,10 @@
     "rain_dance"
    ],
    [
+    50,
+    "dragon_dance"
+   ],
+   [
     55,
     "hyper_beam"
    ]
@@ -3193,13 +3858,35 @@
   "shape": "squiggle",
   "locomotion": "hover",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "roar",
    "hyper_beam",
    "rain_dance",
    "secret_power",
    "attract",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "thunderbolt",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "thunder",
+   "earthquake",
+   "flamethrower",
+   "sandstorm",
+   "torment"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Diglett": {
@@ -3265,6 +3952,10 @@
    [
     41,
     "earthquake"
+   ],
+   [
+    49,
+    "fissure"
    ]
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -3284,14 +3975,27 @@
   "shape": "blob",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "dig",
    "rock_tomb",
    "aerial_ace",
    "secret_power",
    "attract",
    "thief",
-   "rock_slide"
-  ]
+   "toxic",
+   "hidden_power",
+   "earthquake",
+   "sludge_bomb"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_note": "FRLG pret tables, cross-checked with PokemonDB. Repeated level-up moves kept at earliest level. Rock Slide is an FRLG tutor move, not a TM. Pending moves are recorded in tm_todo."
  },
  "Dugtrio": {
   "abilities": [
@@ -3365,6 +4069,10 @@
    [
     51,
     "earthquake"
+   ],
+   [
+    64,
+    "fissure"
    ]
   ],
   "evo_moves": [],
@@ -3382,6 +4090,13 @@
   "shape": "heads",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "hyper_beam",
    "dig",
    "rock_tomb",
@@ -3390,8 +4105,13 @@
    "secret_power",
    "attract",
    "thief",
-   "rock_slide"
-  ]
+   "toxic",
+   "hidden_power",
+   "sludge_bomb"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_note": "FRLG pret tables, cross-checked with PokemonDB. Repeated level-up moves kept at earliest level. Rock Slide is an FRLG tutor move, not a TM. Pending moves are recorded in tm_todo."
  },
  "Nidoran F": {
   "abilities": [
@@ -3456,6 +4176,10 @@
     "fury_swipes"
    ],
    [
+    38,
+    "flatter"
+   ],
+   [
     47,
     "crunch"
    ]
@@ -3475,6 +4199,13 @@
   "shape": "quadruped",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
    "rain_dance",
    "dig",
@@ -3482,7 +4213,17 @@
    "aerial_ace",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "ice_beam",
+   "thunderbolt",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "thunder",
+   "sludge_bomb"
+  ],
+  "tm_todo": [
   ]
  },
  "Nidorina": {
@@ -3552,6 +4293,10 @@
     "fury_swipes"
    ],
    [
+    43,
+    "flatter"
+   ],
+   [
     53,
     "crunch"
    ]
@@ -3569,6 +4314,13 @@
   "shape": "quadruped",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
    "rain_dance",
    "dig",
@@ -3576,7 +4328,17 @@
    "aerial_ace",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "ice_beam",
+   "thunderbolt",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "thunder",
+   "sludge_bomb"
+  ],
+  "tm_todo": [
   ]
  },
  "Nidoqueen": {
@@ -3629,6 +4391,10 @@
    [
     22,
     "body_slam"
+   ],
+   [
+    43,
+    "superpower"
    ]
   ],
   "evo_moves": [],
@@ -3644,8 +4410,14 @@
   "shape": "upright",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
-   "submission",
    "roar",
    "hyper_beam",
    "rain_dance",
@@ -3658,8 +4430,23 @@
    "secret_power",
    "attract",
    "thief",
-   "rock_slide",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "thunderbolt",
+   "shadow_ball",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "iron_tail",
+   "thunder",
+   "sandstorm",
+   "torment",
+   "flamethrower",
+   "sludge_bomb"
+  ],
+  "tm_todo": [
   ]
  },
  "Nidoran M": {
@@ -3723,6 +4510,14 @@
    [
     30,
     "fury_attack"
+   ],
+   [
+    38,
+    "flatter"
+   ],
+   [
+    47,
+    "horn_drill"
    ]
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -3740,13 +4535,30 @@
   "shape": "quadruped",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
    "rain_dance",
    "dig",
    "shock_wave",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "ice_beam",
+   "thunderbolt",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "thunder",
+   "sludge_bomb"
+  ],
+  "tm_todo": [
   ]
  },
  "Nidorino": {
@@ -3814,6 +4626,14 @@
    [
     34,
     "fury_attack"
+   ],
+   [
+    43,
+    "flatter"
+   ],
+   [
+    53,
+    "horn_drill"
    ]
   ],
   "evo_moves": [],
@@ -3829,13 +4649,30 @@
   "shape": "quadruped",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
    "rain_dance",
    "dig",
    "shock_wave",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "ice_beam",
+   "thunderbolt",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "thunder",
+   "sludge_bomb"
+  ],
+  "tm_todo": [
   ]
  },
  "Nidoking": {
@@ -3908,8 +4745,14 @@
   "shape": "upright",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
-   "submission",
    "roar",
    "hyper_beam",
    "rain_dance",
@@ -3921,8 +4764,23 @@
    "secret_power",
    "attract",
    "thief",
-   "rock_slide",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "thunderbolt",
+   "shadow_ball",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "iron_tail",
+   "thunder",
+   "flamethrower",
+   "sludge_bomb",
+   "sandstorm",
+   "torment"
+  ],
+  "tm_todo": [
   ]
  },
  "Geodude": {
@@ -3966,6 +4824,10 @@
     "defense_curl"
    ],
    [
+    6,
+    "mud_sport"
+   ],
+   [
     11,
     "rock_throw"
    ],
@@ -3982,8 +4844,20 @@
     "rollout"
    ],
    [
+    31,
+    "rock_blast"
+   ],
+   [
     36,
     "earthquake"
+   ],
+   [
+    41,
+    "explosion"
+   ],
+   [
+    46,
+    "double_edge"
    ]
   ],
   "sprite": "res://assets/sprites/critter_green.png",
@@ -4001,13 +4875,30 @@
   "shape": "arms",
   "locomotion": "hover",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "dig",
    "brick_break",
    "rock_tomb",
    "secret_power",
    "attract",
-   "rock_slide",
-   "fire_blast"
+   "fire_blast",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "earthquake",
+   "flamethrower",
+   "sandstorm",
+   "rock_slide"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Graveler": {
@@ -4031,6 +4922,12 @@
    "def": 2
   },
   "catch_rate": 120,
+  "wild_held": [
+   {
+    "item": "hard_stone",
+    "chance": 5
+   }
+  ],
   "gender_ratio": 0.5,
   "pp": 110,
   "base_exp": 134,
@@ -4056,6 +4953,10 @@
    ],
    [
     1,
+    "mud_sport"
+   ],
+   [
+    1,
     "rock_throw"
    ],
    [
@@ -4071,8 +4972,20 @@
     "rollout"
    ],
    [
+    37,
+    "rock_blast"
+   ],
+   [
     45,
     "earthquake"
+   ],
+   [
+    53,
+    "explosion"
+   ],
+   [
+    62,
+    "double_edge"
    ]
   ],
   "evo_moves": [],
@@ -4088,14 +5001,30 @@
   "shape": "humanoid",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "dig",
    "brick_break",
    "rock_tomb",
    "earthquake",
    "secret_power",
    "attract",
-   "rock_slide",
-   "fire_blast"
+   "fire_blast",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "flamethrower",
+   "sandstorm",
+   "rock_slide"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Golem": {
@@ -4119,6 +5048,12 @@
    "def": 3
   },
   "catch_rate": 45,
+  "wild_held": [
+   {
+    "item": "hard_stone",
+    "chance": 5
+   }
+  ],
   "gender_ratio": 0.5,
   "pp": 130,
   "base_exp": 177,
@@ -4140,6 +5075,10 @@
    ],
    [
     1,
+    "mud_sport"
+   ],
+   [
+    1,
     "rock_throw"
    ],
    [
@@ -4155,8 +5094,20 @@
     "rollout"
    ],
    [
+    37,
+    "rock_blast"
+   ],
+   [
     45,
     "earthquake"
+   ],
+   [
+    53,
+    "explosion"
+   ],
+   [
+    62,
+    "double_edge"
    ]
   ],
   "evo_moves": [],
@@ -4172,7 +5123,13 @@
   "shape": "humanoid",
   "locomotion": "ground",
   "tm": [
-   "submission",
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "roar",
    "hyper_beam",
    "dig",
@@ -4181,8 +5138,18 @@
    "earthquake",
    "secret_power",
    "attract",
+   "fire_blast",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "flamethrower",
+   "sandstorm",
    "rock_slide",
-   "fire_blast"
+   "submission"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Onix": {
@@ -4206,6 +5173,12 @@
    "def": 1
   },
   "catch_rate": 45,
+  "wild_held": [
+   {
+    "item": "hard_stone",
+    "chance": 5
+   }
+  ],
   "gender_ratio": 0.5,
   "pp": 120,
   "base_exp": 108,
@@ -4246,6 +5219,10 @@
     "dragon_breath"
    ],
    [
+    34,
+    "sandstorm"
+   ],
+   [
     41,
     "slam"
    ],
@@ -4256,6 +5233,10 @@
    [
     52,
     "sand_tomb"
+   ],
+   [
+    56,
+    "double_edge"
    ]
   ],
   "sprite": "res://assets/sprites/critter_green.png",
@@ -4270,13 +5251,30 @@
   "shape": "squiggle",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "roar",
    "dig",
    "rock_tomb",
    "earthquake",
    "secret_power",
    "attract",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "iron_tail",
+   "sandstorm",
+   "torment",
    "rock_slide"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Sandshrew": {
@@ -4340,6 +5338,10 @@
    [
     45,
     "sand_tomb"
+   ],
+   [
+    53,
+    "sandstorm"
    ]
   ],
   "sprite": "res://assets/sprites/critter_green.png",
@@ -4357,6 +5359,13 @@
   "shape": "upright",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "dig",
    "brick_break",
    "rock_tomb",
@@ -4364,7 +5373,14 @@
    "secret_power",
    "attract",
    "thief",
-   "rock_slide"
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "earthquake",
+   "sandstorm"
+  ],
+  "tm_todo": [
   ]
  },
  "Sandslash": {
@@ -4386,6 +5402,12 @@
    "def": 2
   },
   "catch_rate": 90,
+  "wild_held": [
+   {
+    "item": "soft_sand",
+    "chance": 5
+   }
+  ],
   "gender_ratio": 0.5,
   "pp": 115,
   "base_exp": 163,
@@ -4428,6 +5450,10 @@
    [
     52,
     "sand_tomb"
+   ],
+   [
+    62,
+    "sandstorm"
    ]
   ],
   "evo_moves": [],
@@ -4443,6 +5469,13 @@
   "shape": "upright",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "hyper_beam",
    "dig",
    "brick_break",
@@ -4452,7 +5485,13 @@
    "secret_power",
    "attract",
    "thief",
-   "rock_slide"
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "sandstorm"
+  ],
+  "tm_todo": [
   ]
  },
  "Zubat": {
@@ -4506,6 +5545,22 @@
    [
     26,
     "confuse_ray"
+   ],
+   [
+    31,
+    "air_cutter"
+   ],
+   [
+    36,
+    "mean_look"
+   ],
+   [
+    41,
+    "poison_fang"
+   ],
+   [
+    46,
+    "haze"
    ]
   ],
   "sprite": "res://assets/sprites/critter_bird.png",
@@ -4527,13 +5582,29 @@
   "jump_height": 0.39,
   "fly_height": 0.85,
   "tm": [
+   "toxic",
+   "hidden_power",
+   "sunny_day",
+   "taunt",
+   "protect",
    "rain_dance",
    "giga_drain",
+   "frustration",
+   "return",
+   "shadow_ball",
+   "double_team",
+   "sludge_bomb",
    "aerial_ace",
+   "torment",
+   "facade",
    "secret_power",
+   "rest",
    "attract",
-   "thief"
-  ]
+   "thief",
+   "steel_wing",
+   "snatch"
+  ],
+  "learnset_note": "Complete FRLG distinct level-up moves and TM compatibility; repeated moves kept at their earliest level."
  },
  "Golbat": {
   "types": [
@@ -4590,6 +5661,22 @@
    [
     28,
     "confuse_ray"
+   ],
+   [
+    35,
+    "air_cutter"
+   ],
+   [
+    42,
+    "mean_look"
+   ],
+   [
+    49,
+    "poison_fang"
+   ],
+   [
+    56,
+    "haze"
    ]
   ],
   "sprite": "res://assets/sprites/critter_bird.png",
@@ -4611,14 +5698,30 @@
   "jump_height": 0.83,
   "fly_height": 1.6,
   "tm": [
+   "toxic",
+   "hidden_power",
+   "sunny_day",
+   "taunt",
    "hyper_beam",
+   "protect",
    "rain_dance",
    "giga_drain",
+   "frustration",
+   "return",
+   "shadow_ball",
+   "double_team",
+   "sludge_bomb",
    "aerial_ace",
+   "torment",
+   "facade",
    "secret_power",
+   "rest",
    "attract",
-   "thief"
-  ]
+   "thief",
+   "steel_wing",
+   "snatch"
+  ],
+  "learnset_note": "Complete FRLG distinct level-up moves and TM compatibility; repeated moves kept at their earliest level."
  },
  "Paras": {
   "types": [
@@ -4637,6 +5740,16 @@
    "atk": 1
   },
   "catch_rate": 190,
+  "wild_held": [
+   {
+    "item": "tiny_mushroom",
+    "chance": 20
+   },
+   {
+    "item": "big_mushroom",
+    "chance": 5
+   }
+  ],
   "shape": "armor",
   "pp": 95,
   "base_exp": 70,
@@ -4675,6 +5788,14 @@
    [
     37,
     "growth"
+   ],
+   [
+    43,
+    "giga_drain"
+   ],
+   [
+    49,
+    "aromatherapy"
    ]
   ],
   "sprite": "res://assets/sprites/critter_green.png",
@@ -4688,21 +5809,35 @@
   ],
   "gender_ratio": 0.5,
   "dex_no": 46,
-  "category": "Mushroom Pok\u00e9mon",
+  "category": "Mushroom Pokémon",
   "height_m": 0.3,
   "weight_kg": 5.4,
-  "flavor": "Growing out of the bug\u2019s back are mushrooms called tochukaso. The mushrooms grow with the bug host.",
+  "flavor": "Growing out of the bug’s back are mushrooms called tochukaso. The mushrooms grow with the bug host.",
   "locomotion": "ground",
   "jump_height": 0.0,
   "tm": [
+   "toxic",
    "bullet_seed",
+   "hidden_power",
+   "sunny_day",
+   "protect",
    "giga_drain",
+   "frustration",
+   "solar_beam",
+   "return",
    "dig",
+   "double_team",
+   "sludge_bomb",
    "aerial_ace",
+   "facade",
    "secret_power",
+   "rest",
    "attract",
    "thief"
-  ]
+  ],
+  "tm_todo": [
+  ],
+  "learnset_note": "FRLG pret tables, cross-checked with PokemonDB. Repeated level-up moves kept at earliest level. Pending HM01 Cut/HM05 Flash/HM06 Rock Smash are recorded in tm_todo."
  },
  "Parasect": {
   "types": [
@@ -4722,6 +5857,16 @@
    "def": 1
   },
   "catch_rate": 75,
+  "wild_held": [
+   {
+    "item": "big_mushroom",
+    "chance": 20
+   },
+   {
+    "item": "tiny_mushroom",
+    "chance": 5
+   }
+  ],
   "shape": "armor",
   "pp": 120,
   "base_exp": 128,
@@ -4760,6 +5905,14 @@
    [
     43,
     "growth"
+   ],
+   [
+    51,
+    "giga_drain"
+   ],
+   [
+    59,
+    "aromatherapy"
    ]
   ],
   "sprite": "res://assets/sprites/critter_green.png",
@@ -4770,7 +5923,7 @@
   ],
   "gender_ratio": 0.5,
   "dex_no": 47,
-  "category": "Mushroom Pok\u00e9mon",
+  "category": "Mushroom Pokémon",
   "height_m": 1.0,
   "weight_kg": 29.5,
   "flavor": "It scatters toxic spores from the mushroom cap. In China, the spores are used as herbal medicine.",
@@ -4778,15 +5931,29 @@
   "locomotion": "ground",
   "jump_height": 0.0,
   "tm": [
+   "toxic",
    "bullet_seed",
+   "hidden_power",
+   "sunny_day",
    "hyper_beam",
+   "protect",
    "giga_drain",
+   "frustration",
+   "solar_beam",
+   "return",
    "dig",
+   "double_team",
+   "sludge_bomb",
    "aerial_ace",
+   "facade",
    "secret_power",
+   "rest",
    "attract",
    "thief"
-  ]
+  ],
+  "tm_todo": [
+  ],
+  "learnset_note": "FRLG pret tables, cross-checked with PokemonDB. Repeated level-up moves kept at earliest level. Pending HM01 Cut/HM05 Flash/HM06 Rock Smash are recorded in tm_todo."
  },
  "Clefairy": {
   "types": [
@@ -4836,12 +6003,36 @@
     "double_slap"
    ],
    [
+    17,
+    "follow_me"
+   ],
+   [
     21,
     "minimize"
    ],
    [
     25,
     "defense_curl"
+   ],
+   [
+    29,
+    "metronome"
+   ],
+   [
+    33,
+    "cosmic_power"
+   ],
+   [
+    37,
+    "moonlight"
+   ],
+   [
+    41,
+    "light_screen"
+   ],
+   [
+    45,
+    "meteor_mash"
    ]
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -4862,6 +6053,13 @@
   "locomotion": "ground",
   "jump_height": 0.3,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
    "thunder",
    "calm_mind",
@@ -4875,7 +6073,20 @@
    "shock_wave",
    "secret_power",
    "attract",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "solar_beam",
+   "thunderbolt",
+   "shadow_ball",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "flamethrower",
+   "snatch"
+  ],
+  "tm_todo": [
   ]
  },
  "Clefable": {
@@ -4916,6 +6127,10 @@
    [
     1,
     "minimize"
+   ],
+   [
+    1,
+    "metronome"
    ]
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -4936,6 +6151,13 @@
   "locomotion": "ground",
   "jump_height": 0.42,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
    "thunder",
    "calm_mind",
@@ -4950,7 +6172,20 @@
    "shock_wave",
    "secret_power",
    "attract",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "solar_beam",
+   "thunderbolt",
+   "shadow_ball",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "flamethrower",
+   "snatch"
+  ],
+  "tm_todo": [
   ]
  },
  "Jigglypuff": {
@@ -4969,6 +6204,12 @@
    "hp": 2
   },
   "catch_rate": 170,
+  "wild_held": [
+   {
+    "item": "oran_berry",
+    "chance": 50
+   }
+  ],
   "shape": "humanoid",
   "pp": 105,
   "base_exp": 76,
@@ -5005,8 +6246,24 @@
     "double_slap"
    ],
    [
+    29,
+    "rest"
+   ],
+   [
     34,
     "body_slam"
+   ],
+   [
+    39,
+    "mimic"
+   ],
+   [
+    44,
+    "hyper_voice"
+   ],
+   [
+    49,
+    "double_edge"
    ]
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -5027,6 +6284,13 @@
   "locomotion": "ground",
   "jump_height": 0.0,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
    "light_screen",
    "rain_dance",
@@ -5038,7 +6302,22 @@
    "shock_wave",
    "secret_power",
    "attract",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "solar_beam",
+   "thunderbolt",
+   "shadow_ball",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "thunder",
+   "flamethrower",
+   "snatch"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Wigglytuff": {
@@ -5057,6 +6336,12 @@
    "hp": 3
   },
   "catch_rate": 50,
+  "wild_held": [
+   {
+    "item": "oran_berry",
+    "chance": 50
+   }
+  ],
   "shape": "humanoid",
   "pp": 130,
   "base_exp": 109,
@@ -5103,6 +6388,13 @@
   "locomotion": "ground",
   "jump_height": 0.3,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
    "hyper_beam",
    "light_screen",
@@ -5115,7 +6407,20 @@
    "shock_wave",
    "secret_power",
    "attract",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "solar_beam",
+   "thunderbolt",
+   "shadow_ball",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "thunder",
+   "flamethrower",
+   "snatch"
+  ],
+  "tm_todo": [
   ]
  },
  "Magnemite": {
@@ -5175,12 +6480,20 @@
     "spark"
    ],
    [
+    32,
+    "lock_on"
+   ],
+   [
     38,
     "swift"
    ],
    [
     44,
     "screech"
+   ],
+   [
+    50,
+    "zap_cannon"
    ]
   ],
   "sprite": "res://assets/sprites/critter_green.png",
@@ -5202,11 +6515,25 @@
   "locomotion": "hover",
   "jump_height": 0.3,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "thunder",
    "rain_dance",
    "reflect",
    "shock_wave",
-   "secret_power"
+   "secret_power",
+   "thunderbolt",
+   "toxic",
+   "hidden_power"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Magneton": {
@@ -5226,6 +6553,12 @@
    "spa": 2
   },
   "catch_rate": 60,
+  "wild_held": [
+   {
+    "item": "magnet",
+    "chance": 5
+   }
+  ],
   "shape": "heads",
   "pp": 125,
   "base_exp": 161,
@@ -5266,12 +6599,20 @@
     "spark"
    ],
    [
+    35,
+    "lock_on"
+   ],
+   [
     44,
     "tri_attack"
    ],
    [
     53,
     "screech"
+   ],
+   [
+    62,
+    "zap_cannon"
    ]
   ],
   "sprite": "res://assets/sprites/critter_green.png",
@@ -5291,12 +6632,26 @@
   "locomotion": "hover",
   "jump_height": 0.0,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "thunder",
    "hyper_beam",
    "rain_dance",
    "reflect",
    "shock_wave",
-   "secret_power"
+   "secret_power",
+   "thunderbolt",
+   "toxic",
+   "hidden_power"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Voltorb": {
@@ -5355,8 +6710,20 @@
     "rollout"
    ],
    [
+    37,
+    "light_screen"
+   ],
+   [
     42,
     "swift"
+   ],
+   [
+    46,
+    "explosion"
+   ],
+   [
+    49,
+    "mirror_coat"
    ]
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -5378,12 +6745,27 @@
   "locomotion": "ground",
   "jump_height": 1.16,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "thunder",
    "light_screen",
    "rain_dance",
    "shock_wave",
    "secret_power",
-   "thief"
+   "thief",
+   "thunderbolt",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "torment"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Electrode": {
@@ -5442,8 +6824,20 @@
     "rollout"
    ],
    [
+    41,
+    "light_screen"
+   ],
+   [
     48,
     "swift"
+   ],
+   [
+    54,
+    "explosion"
+   ],
+   [
+    59,
+    "mirror_coat"
    ]
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -5463,13 +6857,28 @@
   "locomotion": "ground",
   "jump_height": 1.4,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "thunder",
    "hyper_beam",
    "light_screen",
    "rain_dance",
    "shock_wave",
    "secret_power",
-   "thief"
+   "thief",
+   "thunderbolt",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "torment"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Oddish": {
@@ -5525,6 +6934,10 @@
     "acid"
    ],
    [
+    32,
+    "moonlight"
+   ],
+   [
     39,
     "petal_dance"
    ]
@@ -5547,11 +6960,25 @@
   "locomotion": "ground",
   "jump_height": 0.0,
   "tm": [
+   "toxic",
    "bullet_seed",
+   "hidden_power",
+   "sunny_day",
+   "protect",
    "giga_drain",
+   "frustration",
+   "solar_beam",
+   "return",
+   "double_team",
+   "sludge_bomb",
+   "facade",
    "secret_power",
+   "rest",
    "attract"
-  ]
+  ],
+  "tm_todo": [
+  ],
+  "learnset_note": "FRLG pret tables, cross-checked with PokemonDB. Repeated level-up moves kept at earliest level. Pending HM01 Cut/HM05 Flash are recorded in tm_todo."
  },
  "Gloom": {
   "types": [
@@ -5606,6 +7033,10 @@
     "acid"
    ],
    [
+    35,
+    "moonlight"
+   ],
+   [
     44,
     "petal_dance"
    ]
@@ -5631,11 +7062,25 @@
   "locomotion": "ground",
   "jump_height": 0.3,
   "tm": [
+   "toxic",
    "bullet_seed",
+   "hidden_power",
+   "sunny_day",
+   "protect",
    "giga_drain",
+   "frustration",
+   "solar_beam",
+   "return",
+   "double_team",
+   "sludge_bomb",
+   "facade",
    "secret_power",
+   "rest",
    "attract"
-  ]
+  ],
+  "tm_todo": [
+  ],
+  "learnset_note": "FRLG pret tables, cross-checked with PokemonDB. Repeated level-up moves kept at earliest level. Pending HM01 Cut/HM05 Flash are recorded in tm_todo."
  },
  "Vileplume": {
   "types": [
@@ -5671,6 +7116,10 @@
    ],
    [
     1,
+    "aromatherapy"
+   ],
+   [
+    1,
     "stun_spore"
    ],
    [
@@ -5700,12 +7149,26 @@
   "locomotion": "ground",
   "jump_height": 0.35,
   "tm": [
+   "toxic",
    "bullet_seed",
+   "hidden_power",
+   "sunny_day",
    "hyper_beam",
+   "protect",
    "giga_drain",
+   "frustration",
+   "solar_beam",
+   "return",
+   "double_team",
+   "sludge_bomb",
+   "facade",
    "secret_power",
+   "rest",
    "attract"
-  ]
+  ],
+  "tm_todo": [
+  ],
+  "learnset_note": "FRLG pret tables, cross-checked with PokemonDB. Repeated level-up moves kept at earliest level. Pending HM01 Cut/HM05 Flash are recorded in tm_todo."
  },
  "Bellsprout": {
   "types": [
@@ -5794,11 +7257,24 @@
   "locomotion": "ground",
   "jump_height": 0.3,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "bullet_seed",
    "giga_drain",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "solar_beam",
+   "toxic",
+   "hidden_power",
+   "sludge_bomb"
+  ],
+  "tm_todo": [
   ]
  },
  "Weepinbell": {
@@ -5891,11 +7367,24 @@
   "locomotion": "ground",
   "jump_height": 0.0,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "bullet_seed",
    "giga_drain",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "solar_beam",
+   "toxic",
+   "hidden_power",
+   "sludge_bomb"
+  ],
+  "tm_todo": [
   ]
  },
  "Victreebel": {
@@ -5928,6 +7417,18 @@
   "learnset": [
    [
     1,
+    "stockpile"
+   ],
+   [
+    1,
+    "spit_up"
+   ],
+   [
+    1,
+    "swallow"
+   ],
+   [
+    1,
     "vine_whip"
    ],
    [
@@ -5941,10 +7442,6 @@
    [
     1,
     "razor_leaf"
-   ],
-   [
-    1,
-    "wrap"
    ]
   ],
   "sprite": "res://assets/sprites/critter_green.png",
@@ -5965,12 +7462,25 @@
   "locomotion": "ground",
   "jump_height": 0.0,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "bullet_seed",
    "hyper_beam",
    "giga_drain",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "solar_beam",
+   "toxic",
+   "hidden_power",
+   "sludge_bomb"
+  ],
+  "tm_todo": [
   ]
  },
  "Grimer": {
@@ -6027,6 +7537,18 @@
    [
     26,
     "screech"
+   ],
+   [
+    34,
+    "acid_armor"
+   ],
+   [
+    43,
+    "sludge_bomb"
+   ],
+   [
+    53,
+    "memento"
    ]
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -6048,6 +7570,13 @@
   "locomotion": "ground",
   "jump_height": 0.0,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "rain_dance",
    "giga_drain",
    "dig",
@@ -6056,7 +7585,17 @@
    "secret_power",
    "attract",
    "thief",
-   "fire_blast"
+   "fire_blast",
+   "thunderbolt",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "thunder",
+   "flamethrower",
+   "sludge_bomb",
+   "torment"
+  ],
+  "learnset_todo": [
   ]
  },
  "Muk": {
@@ -6114,6 +7653,18 @@
    [
     26,
     "screech"
+   ],
+   [
+    34,
+    "acid_armor"
+   ],
+   [
+    47,
+    "sludge_bomb"
+   ],
+   [
+    61,
+    "memento"
    ]
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -6133,6 +7684,13 @@
   "locomotion": "ground",
   "jump_height": 0.32,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "hyper_beam",
    "rain_dance",
    "giga_drain",
@@ -6143,7 +7701,20 @@
    "secret_power",
    "attract",
    "thief",
-   "fire_blast"
+   "fire_blast",
+   "thunderbolt",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "thunder",
+   "flamethrower",
+   "sludge_bomb",
+   "torment"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Koffing": {
@@ -6196,6 +7767,22 @@
    [
     25,
     "smokescreen"
+   ],
+   [
+    33,
+    "haze"
+   ],
+   [
+    41,
+    "explosion"
+   ],
+   [
+    45,
+    "destiny_bond"
+   ],
+   [
+    49,
+    "memento"
    ]
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -6216,12 +7803,32 @@
   "locomotion": "hover",
   "jump_height": 0.3,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "rain_dance",
    "shock_wave",
    "secret_power",
    "attract",
    "thief",
-   "fire_blast"
+   "fire_blast",
+   "thunderbolt",
+   "shadow_ball",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "thunder",
+   "flamethrower",
+   "sludge_bomb",
+   "torment"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Weezing": {
@@ -6274,6 +7881,22 @@
    [
     25,
     "smokescreen"
+   ],
+   [
+    33,
+    "haze"
+   ],
+   [
+    44,
+    "explosion"
+   ],
+   [
+    51,
+    "destiny_bond"
+   ],
+   [
+    58,
+    "memento"
    ]
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -6292,13 +7915,33 @@
   "locomotion": "hover",
   "jump_height": 0.0,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "hyper_beam",
    "rain_dance",
    "shock_wave",
    "secret_power",
    "attract",
    "thief",
-   "fire_blast"
+   "fire_blast",
+   "thunderbolt",
+   "shadow_ball",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "thunder",
+   "flamethrower",
+   "sludge_bomb",
+   "torment"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Ekans": {
@@ -6330,11 +7973,11 @@
   "learnset": [
    [
     1,
-    "wrap"
+    "leer"
    ],
    [
     1,
-    "leer"
+    "wrap"
    ],
    [
     8,
@@ -6355,6 +7998,22 @@
    [
     32,
     "acid"
+   ],
+   [
+    37,
+    "stockpile"
+   ],
+   [
+    37,
+    "swallow"
+   ],
+   [
+    37,
+    "spit_up"
+   ],
+   [
+    44,
+    "haze"
    ]
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -6376,13 +8035,28 @@
   "locomotion": "ground",
   "jump_height": 0.0,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "rain_dance",
    "giga_drain",
    "dig",
    "secret_power",
    "attract",
    "thief",
-   "rock_slide"
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "earthquake",
+   "sludge_bomb",
+   "torment",
+   "snatch"
+  ],
+  "tm_todo": [
   ]
  },
  "Arbok": {
@@ -6401,6 +8075,12 @@
    "atk": 2
   },
   "catch_rate": 90,
+  "wild_held": [
+   {
+    "item": "poison_barb",
+    "chance": 5
+   }
+  ],
   "shape": "squiggle",
   "pp": 120,
   "base_exp": 147,
@@ -6414,10 +8094,6 @@
   "learnset": [
    [
     1,
-    "wrap"
-   ],
-   [
-    1,
     "leer"
    ],
    [
@@ -6427,6 +8103,10 @@
    [
     1,
     "bite"
+   ],
+   [
+    1,
+    "wrap"
    ],
    [
     20,
@@ -6439,6 +8119,22 @@
    [
     38,
     "acid"
+   ],
+   [
+    46,
+    "stockpile"
+   ],
+   [
+    46,
+    "swallow"
+   ],
+   [
+    46,
+    "spit_up"
+   ],
+   [
+    56,
+    "haze"
    ]
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -6458,6 +8154,13 @@
   "locomotion": "ground",
   "jump_height": 0.0,
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "hyper_beam",
    "rain_dance",
    "giga_drain",
@@ -6465,7 +8168,15 @@
    "secret_power",
    "attract",
    "thief",
-   "rock_slide"
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "earthquake",
+   "sludge_bomb",
+   "torment",
+   "snatch"
+  ],
+  "tm_todo": [
   ]
  },
  "Staryu": {
@@ -6484,6 +8195,16 @@
    "spe": 1
   },
   "catch_rate": 225,
+  "wild_held": [
+   {
+    "item": "stardust",
+    "chance": 50
+   },
+   {
+    "item": "star_piece",
+    "chance": 5
+   }
+  ],
   "shape": "blob",
   "pp": 100,
   "base_exp": 106,
@@ -6512,6 +8233,14 @@
     "rapid_spin"
    ],
    [
+    15,
+    "recover"
+   ],
+   [
+    19,
+    "camouflage"
+   ],
+   [
     24,
     "swift"
    ],
@@ -6522,6 +8251,14 @@
    [
     33,
     "minimize"
+   ],
+   [
+    37,
+    "light_screen"
+   ],
+   [
+    42,
+    "cosmic_power"
    ],
    [
     46,
@@ -6552,12 +8289,29 @@
    "into": "Starmie"
   },
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "light_screen",
    "rain_dance",
    "psychic",
    "reflect",
-   "secret_power"
+   "secret_power",
+   "ice_beam",
+   "thunderbolt",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "thunder"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Starmie": {
@@ -6577,6 +8331,16 @@
    "spe": 2
   },
   "catch_rate": 60,
+  "wild_held": [
+   {
+    "item": "stardust",
+    "chance": 50
+   },
+   {
+    "item": "star_piece",
+    "chance": 5
+   }
+  ],
   "shape": "blob",
   "pp": 115,
   "base_exp": 207,
@@ -6595,6 +8359,10 @@
    [
     1,
     "rapid_spin"
+   ],
+   [
+    1,
+    "recover"
    ],
    [
     1,
@@ -6626,6 +8394,12 @@
   "jump_height_override": 0.55,
   "evo_moves": [],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "thunder",
    "hyper_beam",
@@ -6633,7 +8407,18 @@
    "rain_dance",
    "psychic",
    "reflect",
-   "secret_power"
+   "secret_power",
+   "ice_beam",
+   "thunderbolt",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power"
+  ],
+  "tm_todo": [
+   "skill_swap"
+  ],
+  "learnset_todo": [
   ]
  },
  "Horsea": {
@@ -6690,6 +8475,10 @@
    [
     43,
     "hydro_pump"
+   ],
+   [
+    50,
+    "dragon_dance"
    ]
   ],
   "sprite": "res://assets/sprites/critter_bird.png",
@@ -6712,10 +8501,25 @@
    "into": "Seadra"
   },
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "rain_dance",
    "secret_power",
-   "attract"
+   "attract",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Shellder": {
@@ -6734,6 +8538,16 @@
    "def": 1
   },
   "catch_rate": 190,
+  "wild_held": [
+   {
+    "item": "pearl",
+    "chance": 50
+   },
+   {
+    "item": "big_pearl",
+    "chance": 5
+   }
+  ],
   "shape": "ball",
   "pp": 100,
   "base_exp": 97,
@@ -6766,8 +8580,20 @@
     "aurora_beam"
    ],
    [
+    29,
+    "protect"
+   ],
+   [
     36,
     "leer"
+   ],
+   [
+    43,
+    "clamp"
+   ],
+   [
+    50,
+    "ice_beam"
    ]
   ],
   "sprite": "res://assets/sprites/critter_bird.png",
@@ -6791,10 +8617,25 @@
    "into": "Cloyster"
   },
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "rain_dance",
    "secret_power",
-   "attract"
+   "attract",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Seadra": {
@@ -6852,6 +8693,10 @@
    [
     51,
     "hydro_pump"
+   ],
+   [
+    62,
+    "dragon_dance"
    ]
   ],
   "sprite": "res://assets/sprites/critter_bird.png",
@@ -6877,11 +8722,26 @@
    "into": "Kingdra"
   },
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "hyper_beam",
    "rain_dance",
    "secret_power",
-   "attract"
+   "attract",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Kingdra": {
@@ -6903,6 +8763,12 @@
    "spd": 1
   },
   "catch_rate": 45,
+  "wild_held": [
+   {
+    "item": "dragon_scale",
+    "chance": 5
+   }
+  ],
   "shape": "blob",
   "pp": 125,
   "base_exp": 207,
@@ -6961,11 +8827,20 @@
   "jump_height": 0.0,
   "evo_moves": [],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "hyper_beam",
    "rain_dance",
    "secret_power",
-   "attract"
+   "attract",
+   "ice_beam",
+   "hail",
+   "blizzard"
   ]
  },
  "Cloyster": {
@@ -6985,6 +8860,16 @@
    "def": 2
   },
   "catch_rate": 60,
+  "wild_held": [
+   {
+    "item": "pearl",
+    "chance": 50
+   },
+   {
+    "item": "big_pearl",
+    "chance": 5
+   }
+  ],
   "shape": "ball",
   "pp": 115,
   "base_exp": 203,
@@ -7007,6 +8892,18 @@
    [
     1,
     "aurora_beam"
+   ],
+   [
+    1,
+    "protect"
+   ],
+   [
+    36,
+    "spikes"
+   ],
+   [
+    43,
+    "spike_cannon"
    ]
   ],
   "sprite": "res://assets/sprites/critter_bird.png",
@@ -7027,11 +8924,27 @@
   "jump_height": 0.0,
   "evo_moves": [],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "hyper_beam",
    "rain_dance",
    "secret_power",
-   "attract"
+   "attract",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "torment"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Abra": {
@@ -7050,6 +8963,12 @@
    "spa": 1
   },
   "catch_rate": 200,
+  "wild_held": [
+   {
+    "item": "twisted_spoon",
+    "chance": 5
+   }
+  ],
   "shape": "upright",
   "pp": 100,
   "base_exp": 73,
@@ -7066,6 +8985,13 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "calm_mind",
    "light_screen",
    "rain_dance",
@@ -7075,7 +9001,15 @@
    "shock_wave",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "shadow_ball",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "iron_tail",
+   "torment",
+   "snatch"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#f5c86a",
@@ -7095,7 +9029,10 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+   "skill_swap"
+  ]
  },
  "Kadabra": {
   "types": [
@@ -7113,6 +9050,12 @@
    "spa": 2
   },
   "catch_rate": 100,
+  "wild_held": [
+   {
+    "item": "twisted_spoon",
+    "chance": 5
+   }
+  ],
   "shape": "upright",
   "pp": 115,
   "base_exp": 145,
@@ -7147,9 +9090,36 @@
    [
     23,
     "reflect"
+   ],
+   [
+    25,
+    "recover"
+   ],
+   [
+    30,
+    "future_sight"
+   ],
+   [
+    33,
+    "role_play"
+   ],
+   [
+    36,
+    "psychic"
+   ],
+   [
+    43,
+    "trick"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "calm_mind",
    "light_screen",
    "rain_dance",
@@ -7159,7 +9129,15 @@
    "shock_wave",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "shadow_ball",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "iron_tail",
+   "torment",
+   "snatch"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#e8b050",
@@ -7180,7 +9158,12 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+   "skill_swap"
+  ],
+  "learnset_todo": [
+  ]
  },
  "Alakazam": {
   "types": [
@@ -7198,6 +9181,12 @@
    "spa": 3
   },
   "catch_rate": 50,
+  "wild_held": [
+   {
+    "item": "twisted_spoon",
+    "chance": 5
+   }
+  ],
   "shape": "humanoid",
   "pp": 125,
   "base_exp": 186,
@@ -7232,10 +9221,36 @@
    [
     23,
     "reflect"
+   ],
+   [
+    25,
+    "recover"
+   ],
+   [
+    30,
+    "future_sight"
+   ],
+   [
+    33,
+    "calm_mind"
+   ],
+   [
+    36,
+    "psychic"
+   ],
+   [
+    43,
+    "trick"
    ]
   ],
   "tm": [
-   "thunder",
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "calm_mind",
    "hyper_beam",
    "light_screen",
@@ -7246,7 +9261,15 @@
    "shock_wave",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "shadow_ball",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "iron_tail",
+   "torment",
+   "snatch"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#c8903a",
@@ -7263,7 +9286,12 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+   "skill_swap"
+  ],
+  "learnset_todo": [
+  ]
  },
  "Machop": {
   "types": [
@@ -7321,6 +9349,10 @@
     "revenge"
    ],
    [
+    31,
+    "vital_throw"
+   ],
+   [
     37,
     "submission"
    ],
@@ -7331,10 +9363,20 @@
    [
     43,
     "scary_face"
+   ],
+   [
+    49,
+    "dynamic_punch"
    ]
   ],
   "tm": [
-   "submission",
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "rain_dance",
    "dig",
    "brick_break",
@@ -7342,8 +9384,15 @@
    "secret_power",
    "attract",
    "thief",
+   "fire_blast",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "earthquake",
+   "flamethrower",
    "rock_slide",
-   "fire_blast"
+   "submission",
+   "bulk_up"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#c8a0a0",
@@ -7362,7 +9411,11 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Machoke": {
   "types": [
@@ -7380,6 +9433,12 @@
    "atk": 2
   },
   "catch_rate": 90,
+  "wild_held": [
+   {
+    "item": "focus_band",
+    "chance": 5
+   }
+  ],
   "shape": "humanoid",
   "pp": 115,
   "base_exp": 146,
@@ -7420,6 +9479,10 @@
     "revenge"
    ],
    [
+    33,
+    "vital_throw"
+   ],
+   [
     41,
     "submission"
    ],
@@ -7430,10 +9493,20 @@
    [
     51,
     "scary_face"
+   ],
+   [
+    59,
+    "dynamic_punch"
    ]
   ],
   "tm": [
-   "submission",
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "rain_dance",
    "dig",
    "brick_break",
@@ -7442,8 +9515,14 @@
    "secret_power",
    "attract",
    "thief",
+   "fire_blast",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "flamethrower",
    "rock_slide",
-   "fire_blast"
+   "submission",
+   "bulk_up"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#b89090",
@@ -7463,7 +9542,11 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Machamp": {
   "types": [
@@ -7481,6 +9564,12 @@
    "atk": 3
   },
   "catch_rate": 45,
+  "wild_held": [
+   {
+    "item": "focus_band",
+    "chance": 5
+   }
+  ],
   "shape": "humanoid",
   "pp": 125,
   "base_exp": 193,
@@ -7521,6 +9610,10 @@
     "revenge"
    ],
    [
+    33,
+    "vital_throw"
+   ],
+   [
     41,
     "submission"
    ],
@@ -7531,10 +9624,20 @@
    [
     51,
     "scary_face"
+   ],
+   [
+    59,
+    "dynamic_punch"
    ]
   ],
   "tm": [
-   "submission",
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "hyper_beam",
    "rain_dance",
    "dig",
@@ -7544,8 +9647,14 @@
    "secret_power",
    "attract",
    "thief",
+   "fire_blast",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "flamethrower",
    "rock_slide",
-   "fire_blast"
+   "submission",
+   "bulk_up"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#a88080",
@@ -7561,7 +9670,11 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Krabby": {
   "types": [
@@ -7611,18 +9724,45 @@
     "mud_shot"
    ],
    [
+    27,
+    "stomp"
+   ],
+   [
+    34,
+    "guillotine"
+   ],
+   [
+    38,
+    "protect"
+   ],
+   [
+    45,
+    "crabhammer"
+   ],
+   [
     49,
     "flail"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "rain_dance",
    "dig",
    "rock_tomb",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power"
   ],
   "sprite": "res://assets/sprites/critter_bird.png",
   "placeholder_tint": "#e8836a",
@@ -7644,7 +9784,11 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Kingler": {
   "types": [
@@ -7698,11 +9842,33 @@
     "mud_shot"
    ],
    [
+    27,
+    "stomp"
+   ],
+   [
+    38,
+    "guillotine"
+   ],
+   [
+    42,
+    "protect"
+   ],
+   [
+    57,
+    "crabhammer"
+   ],
+   [
     65,
     "flail"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "hyper_beam",
    "rain_dance",
@@ -7710,7 +9876,12 @@
    "rock_tomb",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power"
   ],
   "sprite": "res://assets/sprites/critter_bird.png",
   "placeholder_tint": "#d86a52",
@@ -7729,7 +9900,11 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Tentacool": {
   "types": [
@@ -7780,6 +9955,10 @@
     "bubble_beam"
    ],
    [
+    36,
+    "barrier"
+   ],
+   [
     43,
     "screech"
    ],
@@ -7789,12 +9968,24 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "rain_dance",
    "giga_drain",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "sludge_bomb"
   ],
   "sprite": "res://assets/sprites/critter_bird.png",
   "placeholder_tint": "#6ab0d8",
@@ -7816,7 +10007,9 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+  ]
  },
  "Tentacruel": {
   "types": [
@@ -7867,6 +10060,10 @@
     "bubble_beam"
    ],
    [
+    38,
+    "barrier"
+   ],
+   [
     47,
     "screech"
    ],
@@ -7876,13 +10073,25 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "hyper_beam",
    "rain_dance",
    "giga_drain",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "sludge_bomb"
   ],
   "sprite": "res://assets/sprites/critter_bird.png",
   "placeholder_tint": "#4a90c0",
@@ -7901,7 +10110,9 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+  ]
  },
  "Hitmonlee": {
   "types": [
@@ -7932,15 +10143,15 @@
   "learnset": [
    [
     1,
-    "mega_kick"
-   ],
-   [
-    1,
     "revenge"
    ],
    [
     1,
     "double_kick"
+   ],
+   [
+    1,
+    "mega_kick"
    ],
    [
     6,
@@ -7963,19 +10174,47 @@
     "focus_energy"
    ],
    [
+    26,
+    "hi_jump_kick"
+   ],
+   [
+    31,
+    "mind_reader"
+   ],
+   [
     36,
     "foresight"
+   ],
+   [
+    41,
+    "endure"
+   ],
+   [
+    51,
+    "reversal"
    ]
   ],
   "tm": [
-   "submission",
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "rain_dance",
    "brick_break",
    "rock_tomb",
    "secret_power",
    "attract",
    "thief",
-   "rock_slide"
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "earthquake",
+   "rock_slide",
+   "submission",
+   "bulk_up"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#c89070",
@@ -7990,7 +10229,11 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Hitmonchan": {
   "types": [
@@ -8021,15 +10264,15 @@
   "learnset": [
    [
     1,
-    "mega_punch"
-   ],
-   [
-    1,
     "revenge"
    ],
    [
     1,
     "comet_punch"
+   ],
+   [
+    1,
+    "mega_punch"
    ],
    [
     7,
@@ -8042,17 +10285,53 @@
    [
     20,
     "mach_punch"
+   ],
+   [
+    26,
+    "thunder_punch"
+   ],
+   [
+    26,
+    "ice_punch"
+   ],
+   [
+    26,
+    "fire_punch"
+   ],
+   [
+    32,
+    "sky_uppercut"
+   ],
+   [
+    44,
+    "detect"
+   ],
+   [
+    50,
+    "counter"
    ]
   ],
   "tm": [
-   "submission",
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "rain_dance",
    "brick_break",
    "rock_tomb",
    "secret_power",
    "attract",
    "thief",
-   "rock_slide"
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "earthquake",
+   "rock_slide",
+   "submission",
+   "bulk_up"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#c8a8d8",
@@ -8067,7 +10346,11 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Meowth": {
   "types": [
@@ -8085,6 +10368,12 @@
    "spe": 1
   },
   "catch_rate": 255,
+  "wild_held": [
+   {
+    "item": "nugget",
+    "chance": 5
+   }
+  ],
   "shape": "quadruped",
   "pp": 95,
   "base_exp": 69,
@@ -8127,9 +10416,24 @@
    [
     40,
     "slash"
+   ],
+   [
+    43,
+    "fake_out"
+   ],
+   [
+    45,
+    "swagger"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
    "rain_dance",
    "dig",
@@ -8137,8 +10441,20 @@
    "aerial_ace",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "thunderbolt",
+   "shadow_ball",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "snatch",
+   "taunt",
+   "thunder",
+   "torment"
   ],
+  "tm_todo": [
+  ],
+  "learnset_note": "FRLG pret tables, cross-checked with PokemonDB. Repeated level-up moves kept at earliest level. Pending moves are recorded in tm_todo.",
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#f0e3a8",
   "evolution": {
@@ -8216,9 +10532,24 @@
    [
     49,
     "slash"
+   ],
+   [
+    55,
+    "fake_out"
+   ],
+   [
+    61,
+    "swagger"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
    "roar",
    "hyper_beam",
@@ -8228,8 +10559,20 @@
    "aerial_ace",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "thunderbolt",
+   "shadow_ball",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "snatch",
+   "taunt",
+   "thunder",
+   "torment"
   ],
+  "tm_todo": [
+  ],
+  "learnset_note": "FRLG pret tables, cross-checked with PokemonDB. Repeated level-up moves kept at earliest level. Pending moves are recorded in tm_todo.",
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#e0c878",
   "placeholder_scale": 1.2,
@@ -8285,12 +10628,24 @@
     "tail_whip"
    ],
    [
+    10,
+    "stomp"
+   ],
+   [
     15,
     "fury_attack"
    ],
    [
     24,
     "scary_face"
+   ],
+   [
+    29,
+    "rock_blast"
+   ],
+   [
+    38,
+    "horn_drill"
    ],
    [
     43,
@@ -8306,6 +10661,13 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "roar",
    "rain_dance",
    "dig",
@@ -8315,9 +10677,20 @@
    "secret_power",
    "attract",
    "thief",
-   "rock_slide",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "thunderbolt",
+   "blizzard",
+   "flamethrower",
+   "hidden_power",
+   "iron_tail",
+   "sandstorm",
+   "thunder",
+   "toxic"
   ],
+  "tm_todo": [
+  ],
+  "learnset_note": "FRLG pret tables, cross-checked with PokemonDB. Repeated level-up moves kept at earliest level. Rock Slide is an FRLG tutor move, not a TM. Pending moves are recorded in tm_todo.",
   "sprite": "res://assets/sprites/critter_green.png",
   "placeholder_tint": "#b8b0a0",
   "placeholder_scale": 1.25,
@@ -8377,11 +10750,23 @@
    ],
    [
     1,
+    "stomp"
+   ],
+   [
+    1,
     "fury_attack"
    ],
    [
     24,
     "scary_face"
+   ],
+   [
+    29,
+    "rock_blast"
+   ],
+   [
+    38,
+    "horn_drill"
    ],
    [
     46,
@@ -8397,7 +10782,13 @@
    ]
   ],
   "tm": [
-   "submission",
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "roar",
    "hyper_beam",
    "rain_dance",
@@ -8409,9 +10800,21 @@
    "secret_power",
    "attract",
    "thief",
-   "rock_slide",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "thunderbolt",
+   "blizzard",
+   "flamethrower",
+   "focus_punch",
+   "hidden_power",
+   "iron_tail",
+   "sandstorm",
+   "thunder",
+   "toxic"
   ],
+  "tm_todo": [
+  ],
+  "learnset_note": "FRLG pret tables, cross-checked with PokemonDB. Repeated level-up moves kept at earliest level. Rock Slide is an FRLG tutor move, not a TM. Pending moves are recorded in tm_todo.",
   "sprite": "res://assets/sprites/critter_green.png",
   "placeholder_tint": "#8c8478",
   "placeholder_scale": 1.45,
@@ -8496,12 +10899,27 @@
    [
     36,
     "sleep_powder"
+   ],
+   [
+    41,
+    "psychic"
    ]
   ],
   "tm": [
+   "toxic",
+   "hidden_power",
+   "sunny_day",
+   "protect",
    "giga_drain",
+   "frustration",
+   "solar_beam",
+   "return",
    "psychic",
+   "double_team",
+   "sludge_bomb",
+   "facade",
    "secret_power",
+   "rest",
    "attract",
    "thief"
   ],
@@ -8513,7 +10931,7 @@
    "into": "Venomoth"
   },
   "dex_no": 48,
-  "category": "Insect Pok\u00e9mon",
+  "category": "Insect Pokémon",
   "flavor": "Its eyes act as radar, enabling it to be active in darkness. The eyes can also shoot powerful beams.",
   "gender_ratio": 0.5,
   "height_m": 1.0,
@@ -8523,7 +10941,11 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+   "skill_swap"
+  ],
+  "learnset_note": "FRLG pret tables, cross-checked with PokemonDB. Repeated level-up moves kept at earliest level. Pending moves are recorded in tm_todo."
  },
  "Venomoth": {
   "types": [
@@ -8543,6 +10965,12 @@
    "spe": 1
   },
   "catch_rate": 75,
+  "wild_held": [
+   {
+    "item": "silver_powder",
+    "chance": 5
+   }
+  ],
   "shape": "bug-wings",
   "pp": 120,
   "base_exp": 138,
@@ -8554,6 +10982,10 @@
    "foresight"
   ],
   "learnset": [
+   [
+    1,
+    "silver_wind"
+   ],
    [
     1,
     "tackle"
@@ -8597,14 +11029,29 @@
    [
     42,
     "sleep_powder"
+   ],
+   [
+    52,
+    "psychic"
    ]
   ],
   "tm": [
+   "toxic",
+   "hidden_power",
+   "sunny_day",
    "hyper_beam",
+   "protect",
    "giga_drain",
+   "frustration",
+   "solar_beam",
+   "return",
    "psychic",
+   "double_team",
+   "sludge_bomb",
    "aerial_ace",
+   "facade",
    "secret_power",
+   "rest",
    "attract",
    "thief"
   ],
@@ -8612,7 +11059,7 @@
   "placeholder_tint": "#c86ad8",
   "placeholder_scale": 1.35,
   "dex_no": 49,
-  "category": "Poison Moth Pok\u00e9mon",
+  "category": "Poison Moth Pokémon",
   "flavor": "The wings are covered with dustlike scales. Every time it flaps its wings, it looses highly toxic dust.",
   "gender_ratio": 0.5,
   "height_m": 1.5,
@@ -8624,7 +11071,11 @@
   "jump_height": 0.63,
   "evo_moves": [
    "gust"
-  ]
+  ],
+  "tm_todo": [
+   "skill_swap"
+  ],
+  "learnset_note": "FRLG pret tables, cross-checked with PokemonDB. Repeated level-up moves kept at earliest level. Pending moves are recorded in tm_todo."
  },
  "Tangela": {
   "types": [
@@ -8655,7 +11106,11 @@
   "learnset": [
    [
     1,
-    "bind"
+    "ingrain"
+   ],
+   [
+    1,
+    "wrap"
    ],
    [
     4,
@@ -8688,15 +11143,30 @@
    [
     40,
     "slam"
+   ],
+   [
+    46,
+    "tickle"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "bullet_seed",
    "hyper_beam",
    "giga_drain",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "solar_beam",
+   "toxic",
+   "hidden_power",
+   "sludge_bomb"
   ],
   "sprite": "res://assets/sprites/critter_green.png",
   "placeholder_tint": "#4f9ad8",
@@ -8712,7 +11182,9 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+  ]
  },
  "Doduo": {
   "types": [
@@ -8763,6 +11235,14 @@
     "tri_attack"
    ],
    [
+    25,
+    "rage"
+   ],
+   [
+    33,
+    "uproar"
+   ],
+   [
     37,
     "drill_peck"
    ],
@@ -8772,10 +11252,20 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "aerial_ace",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "steel_wing",
+   "toxic",
+   "hidden_power"
   ],
   "sprite": "res://assets/sprites/critter_bird.png",
   "placeholder_tint": "#c8a070",
@@ -8795,7 +11285,9 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+  ]
  },
  "Dodrio": {
   "types": [
@@ -8814,6 +11306,12 @@
    "atk": 2
   },
   "catch_rate": 45,
+  "wild_held": [
+   {
+    "item": "sharp_beak",
+    "chance": 5
+   }
+  ],
   "shape": "legs",
   "pp": 120,
   "base_exp": 158,
@@ -8846,6 +11344,14 @@
     "tri_attack"
    ],
    [
+    25,
+    "rage"
+   ],
+   [
+    38,
+    "uproar"
+   ],
+   [
     47,
     "drill_peck"
    ],
@@ -8855,11 +11361,23 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "hyper_beam",
    "aerial_ace",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "steel_wing",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "torment"
   ],
   "sprite": "res://assets/sprites/critter_bird.png",
   "placeholder_tint": "#b88850",
@@ -8878,6 +11396,8 @@
   "jump_height": 0.0,
   "evo_moves": [
    "tri_attack"
+  ],
+  "tm_todo": [
   ]
  },
  "Lickitung": {
@@ -8924,6 +11444,10 @@
     "knock_off"
    ],
    [
+    23,
+    "stomp"
+   ],
+   [
     29,
     "wrap"
    ],
@@ -8938,9 +11462,20 @@
    [
     45,
     "screech"
+   ],
+   [
+    51,
+    "refresh"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
    "hyper_beam",
    "rain_dance",
@@ -8951,8 +11486,21 @@
    "secret_power",
    "attract",
    "thief",
-   "rock_slide",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "solar_beam",
+   "thunderbolt",
+   "shadow_ball",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "thunder",
+   "earthquake",
+   "flamethrower",
+   "sandstorm",
+   "rock_slide"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#f0a8c0",
@@ -8969,7 +11517,11 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Drowzee": {
   "types": [
@@ -9025,9 +11577,32 @@
    [
     27,
     "meditate"
+   ],
+   [
+    31,
+    "psychic"
+   ],
+   [
+    37,
+    "psych_up"
+   ],
+   [
+    41,
+    "swagger"
+   ],
+   [
+    47,
+    "future_sight"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "calm_mind",
    "light_screen",
    "rain_dance",
@@ -9037,7 +11612,14 @@
    "reflect",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "shadow_ball",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "torment",
+   "snatch"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#e8c878",
@@ -9056,7 +11638,12 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+   "skill_swap"
+  ],
+  "learnset_todo": [
+  ]
  },
  "Hypno": {
   "types": [
@@ -9087,6 +11674,10 @@
   "learnset": [
    [
     1,
+    "nightmare"
+   ],
+   [
+    1,
     "pound"
    ],
    [
@@ -9112,9 +11703,32 @@
    [
     29,
     "meditate"
+   ],
+   [
+    35,
+    "psychic"
+   ],
+   [
+    43,
+    "psych_up"
+   ],
+   [
+    49,
+    "swagger"
+   ],
+   [
+    57,
+    "future_sight"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "calm_mind",
    "hyper_beam",
    "light_screen",
@@ -9125,7 +11739,14 @@
    "reflect",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "shadow_ball",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "torment",
+   "snatch"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#d8a868",
@@ -9141,7 +11762,12 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+   "skill_swap"
+  ],
+  "learnset_todo": [
+  ]
  },
  "Growlithe": {
   "types": [
@@ -9159,6 +11785,12 @@
    "atk": 1
   },
   "catch_rate": 190,
+  "wild_held": [
+   {
+    "item": "rawst_berry",
+    "chance": 50
+   }
+  ],
   "shape": "quadruped",
   "pp": 105,
   "base_exp": 91,
@@ -9175,6 +11807,10 @@
     "bite"
    ],
    [
+    1,
+    "roar"
+   ],
+   [
     7,
     "ember"
    ],
@@ -9183,8 +11819,16 @@
     "leer"
    ],
    [
+    19,
+    "odor_sleuth"
+   ],
+   [
     25,
     "take_down"
+   ],
+   [
+    31,
+    "flame_wheel"
    ],
    [
     37,
@@ -9200,13 +11844,25 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "roar",
    "dig",
    "aerial_ace",
    "secret_power",
    "attract",
    "thief",
-   "fire_blast"
+   "fire_blast",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "flamethrower",
+   "overheat"
   ],
   "sprite": "res://assets/sprites/critter_green.png",
   "placeholder_tint": "#e89040",
@@ -9227,7 +11883,11 @@
    "method": "item",
    "item": "fire_stone",
    "into": "Arcanine"
-  }
+  },
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Vulpix": {
   "types": [
@@ -9245,6 +11905,12 @@
    "spe": 1
   },
   "catch_rate": 190,
+  "wild_held": [
+   {
+    "item": "rawst_berry",
+    "chance": 50
+   }
+  ],
   "shape": "quadruped",
   "pp": 100,
   "base_exp": 63,
@@ -9265,6 +11931,10 @@
     "tail_whip"
    ],
    [
+    9,
+    "roar"
+   ],
+   [
     13,
     "quick_attack"
    ],
@@ -9277,8 +11947,20 @@
     "confuse_ray"
    ],
    [
+    25,
+    "imprison"
+   ],
+   [
     29,
     "flamethrower"
+   ],
+   [
+    33,
+    "safeguard"
+   ],
+   [
+    37,
+    "grudge"
    ],
    [
     41,
@@ -9286,12 +11968,24 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "roar",
    "safeguard",
    "dig",
    "secret_power",
    "attract",
-   "fire_blast"
+   "fire_blast",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "flamethrower",
+   "overheat"
   ],
   "sprite": "res://assets/sprites/critter_green.png",
   "placeholder_tint": "#d87840",
@@ -9329,6 +12023,12 @@
    "def": 1
   },
   "catch_rate": 190,
+  "wild_held": [
+   {
+    "item": "thick_club",
+    "chance": 5
+   }
+  ],
   "shape": "upright",
   "pp": 95,
   "base_exp": 87,
@@ -9373,11 +12073,30 @@
     "rage"
    ],
    [
+    33,
+    "false_swipe"
+   ],
+   [
     37,
     "thrash"
+   ],
+   [
+    41,
+    "bone_rush"
+   ],
+   [
+    45,
+    "double_edge"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "dig",
    "brick_break",
    "rock_tomb",
@@ -9385,8 +12104,17 @@
    "secret_power",
    "attract",
    "thief",
-   "rock_slide",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "earthquake",
+   "flamethrower",
+   "sandstorm",
+   "rock_slide"
   ],
   "sprite": "res://assets/sprites/critter_green.png",
   "placeholder_tint": "#c8a878",
@@ -9407,7 +12135,11 @@
   "evolution": {
    "level": 28,
    "into": "Marowak"
-  }
+  },
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Eevee": {
   "types": [
@@ -9465,16 +12197,30 @@
     "bite"
    ],
    [
+    36,
+    "baton_pass"
+   ],
+   [
     42,
     "take_down"
    ]
   ],
   "tm": [
-   "thunder",
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "rain_dance",
    "dig",
    "secret_power",
-   "attract"
+   "attract",
+   "shadow_ball",
+   "toxic",
+   "hidden_power",
+   "iron_tail"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#c9a26b",
@@ -9500,6 +12246,8 @@
     "item": "thunder_stone",
     "into": "Jolteon"
    }
+  ],
+  "learnset_todo": [
   ]
  },
  "Vaporeon": {
@@ -9562,19 +12310,40 @@
     "aurora_beam"
    ],
    [
+    42,
+    "haze"
+   ],
+   [
+    47,
+    "acid_armor"
+   ],
+   [
     52,
     "hydro_pump"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
-   "thunder",
    "roar",
    "hyper_beam",
    "rain_dance",
    "dig",
    "secret_power",
-   "attract"
+   "attract",
+   "ice_beam",
+   "shadow_ball",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "iron_tail"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#5a9ce8",
@@ -9592,7 +12361,11 @@
   "jump_height": 0.0,
   "evo_moves": [],
   "swimmer": true,
-  "swim_sink": 0.4
+  "swim_sink": 0.4,
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Jolteon": {
   "types": [
@@ -9667,6 +12440,13 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "thunder",
    "roar",
    "hyper_beam",
@@ -9674,7 +12454,12 @@
    "dig",
    "shock_wave",
    "secret_power",
-   "attract"
+   "attract",
+   "thunderbolt",
+   "shadow_ball",
+   "toxic",
+   "hidden_power",
+   "iron_tail"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#f0c020",
@@ -9690,7 +12475,9 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+  ]
  },
  "Flareon": {
   "types": [
@@ -9765,14 +12552,26 @@
    ]
   ],
   "tm": [
-   "thunder",
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "roar",
    "hyper_beam",
    "rain_dance",
    "dig",
    "secret_power",
    "attract",
-   "fire_blast"
+   "fire_blast",
+   "shadow_ball",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "flamethrower",
+   "overheat"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#e8682a",
@@ -9819,11 +12618,11 @@
   "learnset": [
    [
     1,
-    "wrap"
+    "leer"
    ],
    [
     1,
-    "leer"
+    "wrap"
    ],
    [
     8,
@@ -9846,11 +12645,26 @@
     "agility"
    ],
    [
+    43,
+    "safeguard"
+   ],
+   [
+    50,
+    "outrage"
+   ],
+   [
     57,
     "hyper_beam"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
    "hyper_beam",
    "rain_dance",
@@ -9858,7 +12672,16 @@
    "shock_wave",
    "secret_power",
    "attract",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "thunderbolt",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "thunder",
+   "flamethrower"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#5a8fd8",
@@ -9879,7 +12702,9 @@
   "locomotion": "ground",
   "jump_height": 0.0,
   "evo_moves": [],
-  "swimmer": true
+  "swimmer": true,
+  "tm_todo": [
+  ]
  },
  "Dragonair": {
   "types": [
@@ -9898,6 +12723,12 @@
    "atk": 2
   },
   "catch_rate": 45,
+  "wild_held": [
+   {
+    "item": "dragon_fang",
+    "chance": 5
+   }
+  ],
   "shape": "squiggle",
   "pp": 115,
   "base_exp": 144,
@@ -9911,10 +12742,6 @@
   "learnset": [
    [
     1,
-    "wrap"
-   ],
-   [
-    1,
     "leer"
    ],
    [
@@ -9924,6 +12751,10 @@
    [
     1,
     "twister"
+   ],
+   [
+    1,
+    "wrap"
    ],
    [
     22,
@@ -9938,11 +12769,26 @@
     "agility"
    ],
    [
+    47,
+    "safeguard"
+   ],
+   [
+    56,
+    "outrage"
+   ],
+   [
     65,
     "hyper_beam"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
    "thunder",
    "hyper_beam",
@@ -9951,7 +12797,15 @@
    "shock_wave",
    "secret_power",
    "attract",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "thunderbolt",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "flamethrower"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#6aa0e0",
@@ -9971,7 +12825,9 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+  ]
  },
  "Dragonite": {
   "types": [
@@ -9990,6 +12846,12 @@
    "atk": 3
   },
   "catch_rate": 45,
+  "wild_held": [
+   {
+    "item": "dragon_fang",
+    "chance": 5
+   }
+  ],
   "shape": "upright",
   "pp": 160,
   "base_exp": 218,
@@ -10003,10 +12865,6 @@
   "learnset": [
    [
     1,
-    "wrap"
-   ],
-   [
-    1,
     "leer"
    ],
    [
@@ -10016,6 +12874,10 @@
    [
     1,
     "twister"
+   ],
+   [
+    1,
+    "wrap"
    ],
    [
     22,
@@ -10030,8 +12892,16 @@
     "agility"
    ],
    [
+    47,
+    "safeguard"
+   ],
+   [
     55,
     "wing_attack"
+   ],
+   [
+    61,
+    "outrage"
    ],
    [
     75,
@@ -10039,6 +12909,13 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
    "thunder",
    "roar",
@@ -10051,7 +12928,20 @@
    "aerial_ace",
    "secret_power",
    "attract",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "thunderbolt",
+   "steel_wing",
+   "hail",
+   "blizzard",
+   "focus_punch",
+   "dragon_claw",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "earthquake",
+   "flamethrower",
+   "sandstorm"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#e8a850",
@@ -10068,7 +12958,9 @@
   "locomotion": "fly",
   "fly_height": 1.6,
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+  ]
  },
  "Gastly": {
   "types": [
@@ -10107,25 +12999,64 @@
     "lick"
    ],
    [
+    8,
+    "spite"
+   ],
+   [
     13,
     "curse"
+   ],
+   [
+    16,
+    "night_shade"
    ],
    [
     21,
     "confuse_ray"
    ],
    [
+    28,
+    "dream_eater"
+   ],
+   [
+    33,
+    "destiny_bond"
+   ],
+   [
     36,
     "shadow_ball"
+   ],
+   [
+    41,
+    "nightmare"
+   ],
+   [
+    48,
+    "mean_look"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "rain_dance",
    "giga_drain",
    "psychic",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "thunderbolt",
+   "shadow_ball",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "sludge_bomb",
+   "torment",
+   "snatch"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#a878d0",
@@ -10144,7 +13075,12 @@
   ],
   "locomotion": "hover",
   "jump_height": 0.96,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+   "skill_swap"
+  ],
+  "learnset_todo": [
+  ]
  },
  "Haunter": {
   "types": [
@@ -10163,6 +13099,12 @@
    "spa": 2
   },
   "catch_rate": 90,
+  "wild_held": [
+   {
+    "item": "spell_tag",
+    "chance": 5
+   }
+  ],
   "shape": "arms",
   "pp": 115,
   "base_exp": 142,
@@ -10183,8 +13125,16 @@
     "lick"
    ],
    [
+    1,
+    "spite"
+   ],
+   [
     13,
     "curse"
+   ],
+   [
+    16,
+    "night_shade"
    ],
    [
     21,
@@ -10195,17 +13145,48 @@
     "shadow_punch"
    ],
    [
+    31,
+    "dream_eater"
+   ],
+   [
+    39,
+    "destiny_bond"
+   ],
+   [
     45,
     "shadow_ball"
+   ],
+   [
+    53,
+    "nightmare"
+   ],
+   [
+    64,
+    "mean_look"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "rain_dance",
    "giga_drain",
    "psychic",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "thunderbolt",
+   "shadow_ball",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "sludge_bomb",
+   "torment",
+   "snatch"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#9860c8",
@@ -10225,7 +13206,12 @@
   ],
   "locomotion": "hover",
   "jump_height": 1.2,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+   "skill_swap"
+  ],
+  "learnset_todo": [
+  ]
  },
  "Gengar": {
   "types": [
@@ -10244,6 +13230,12 @@
    "spa": 3
   },
   "catch_rate": 45,
+  "wild_held": [
+   {
+    "item": "spell_tag",
+    "chance": 5
+   }
+  ],
   "shape": "upright",
   "pp": 130,
   "base_exp": 225,
@@ -10264,8 +13256,16 @@
     "lick"
    ],
    [
+    1,
+    "spite"
+   ],
+   [
     13,
     "curse"
+   ],
+   [
+    16,
+    "night_shade"
    ],
    [
     21,
@@ -10276,11 +13276,34 @@
     "shadow_punch"
    ],
    [
+    31,
+    "dream_eater"
+   ],
+   [
+    39,
+    "destiny_bond"
+   ],
+   [
     45,
     "shadow_ball"
+   ],
+   [
+    53,
+    "nightmare"
+   ],
+   [
+    64,
+    "mean_look"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "thunder",
    "hyper_beam",
    "rain_dance",
@@ -10289,7 +13312,16 @@
    "brick_break",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "thunderbolt",
+   "shadow_ball",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "sludge_bomb",
+   "torment",
+   "snatch"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "placeholder_tint": "#7850b0",
@@ -10305,7 +13337,12 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+   "skill_swap"
+  ],
+  "learnset_todo": [
+  ]
  },
  "Exeggcute": {
   "types": [
@@ -10341,6 +13378,10 @@
    ],
    [
     1,
+    "uproar"
+   ],
+   [
+    1,
     "hypnosis"
    ],
    [
@@ -10373,6 +13414,13 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "bullet_seed",
    "light_screen",
    "giga_drain",
@@ -10380,7 +13428,11 @@
    "reflect",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "solar_beam",
+   "toxic",
+   "hidden_power",
+   "sludge_bomb"
   ],
   "sprite": "res://assets/sprites/critter_green.png",
   "placeholder_tint": "#f0d0a0",
@@ -10398,7 +13450,10 @@
   "abilities": [
    "chlorophyll"
   ],
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+   "skill_swap"
+  ]
  },
  "Exeggutor": {
   "types": [
@@ -10441,11 +13496,22 @@
     "confusion"
    ],
    [
+    19,
+    "stomp"
+   ],
+   [
     31,
     "egg_bomb"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "bullet_seed",
    "hyper_beam",
    "light_screen",
@@ -10454,7 +13520,11 @@
    "reflect",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "solar_beam",
+   "toxic",
+   "hidden_power",
+   "sludge_bomb"
   ],
   "sprite": "res://assets/sprites/critter_green.png",
   "placeholder_tint": "#d8c080",
@@ -10467,7 +13537,10 @@
   "abilities": [
    "chlorophyll"
   ],
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+   "skill_swap"
+  ]
  },
  "Marowak": {
   "types": [
@@ -10501,15 +13574,15 @@
     "growl"
    ],
    [
-    5,
+    1,
     "tail_whip"
    ],
    [
-    9,
+    1,
     "bone_club"
    ],
    [
-    13,
+    1,
     "headbutt"
    ],
    [
@@ -10525,16 +13598,34 @@
     "bonemerang"
    ],
    [
-    29,
+    32,
     "rage"
    ],
    [
-    37,
+    39,
+    "false_swipe"
+   ],
+   [
+    46,
     "thrash"
+   ],
+   [
+    53,
+    "bone_rush"
+   ],
+   [
+    61,
+    "double_edge"
    ]
   ],
   "tm": [
-   "submission",
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "hyper_beam",
    "dig",
    "brick_break",
@@ -10544,8 +13635,17 @@
    "secret_power",
    "attract",
    "thief",
+   "fire_blast",
+   "ice_beam",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "flamethrower",
+   "sandstorm",
    "rock_slide",
-   "fire_blast"
+   "submission"
   ],
   "sprite": "res://assets/sprites/critter_green.png",
   "placeholder_tint": "#c8a878",
@@ -10562,7 +13662,11 @@
   ],
   "locomotion": "ground",
   "jump_height": 0.0,
-  "evo_moves": []
+  "evo_moves": [],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Snorlax": {
   "abilities": [
@@ -10583,6 +13687,12 @@
    "hp": 2
   },
   "catch_rate": 25,
+  "wild_held": [
+   {
+    "item": "chesto_berry",
+    "chance": 100
+   }
+  ],
   "gender_ratio": 0.125,
   "pp": 130,
   "base_exp": 189,
@@ -10599,32 +13709,56 @@
     "tackle"
    ],
    [
-    1,
+    5,
+    "amnesia"
+   ],
+   [
+    9,
     "defense_curl"
    ],
    [
-    1,
-    "headbutt"
-   ],
-   [
-    1,
-    "yawn"
+    13,
+    "belly_drum"
    ],
    [
     17,
-    "body_slam"
+    "headbutt"
+   ],
+   [
+    21,
+    "yawn"
    ],
    [
     25,
-    "rollout"
+    "rest"
+   ],
+   [
+    29,
+    "snore"
    ],
    [
     33,
-    "hyper_beam"
+    "body_slam"
    ],
    [
-    40,
-    "earthquake"
+    37,
+    "sleep_talk"
+   ],
+   [
+    41,
+    "block"
+   ],
+   [
+    45,
+    "covet"
+   ],
+   [
+    49,
+    "rollout"
+   ],
+   [
+    53,
+    "hyper_beam"
    ]
   ],
   "evo_moves": [],
@@ -10640,8 +13774,14 @@
   "shape": "upright",
   "locomotion": "ground",
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
-   "submission",
    "thunder",
    "hyper_beam",
    "rain_dance",
@@ -10652,7 +13792,22 @@
    "earthquake",
    "secret_power",
    "attract",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "solar_beam",
+   "thunderbolt",
+   "shadow_ball",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "flamethrower",
+   "sandstorm",
+   "submission"
+  ],
+  "tm_todo": [
+  ],
+  "learnset_todo": [
   ]
  },
  "Ninetales": {
@@ -10672,6 +13827,12 @@
    "spe": 1
   },
   "catch_rate": 75,
+  "wild_held": [
+   {
+    "item": "rawst_berry",
+    "chance": 50
+   }
+  ],
   "shape": "quadruped",
   "pp": 120,
   "base_exp": 178,
@@ -10696,18 +13857,34 @@
     "confuse_ray"
    ],
    [
+    1,
+    "safeguard"
+   ],
+   [
     45,
     "fire_spin"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "roar",
    "hyper_beam",
    "safeguard",
    "dig",
    "secret_power",
    "attract",
-   "fire_blast"
+   "fire_blast",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "flamethrower",
+   "overheat"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 38,
@@ -10721,7 +13898,6 @@
   ],
   "evo_moves": [],
   "locomotion": "ground",
-  "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
   "jump_height": 1.4
  },
  "Arcanine": {
@@ -10740,6 +13916,12 @@
    "atk": 2
   },
   "catch_rate": 75,
+  "wild_held": [
+   {
+    "item": "rawst_berry",
+    "chance": 50
+   }
+  ],
   "shape": "quadruped",
   "pp": 140,
   "base_exp": 213,
@@ -10756,7 +13938,15 @@
    ],
    [
     1,
+    "roar"
+   ],
+   [
+    1,
     "ember"
+   ],
+   [
+    1,
+    "odor_sleuth"
    ],
    [
     49,
@@ -10764,6 +13954,13 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "roar",
    "hyper_beam",
    "dig",
@@ -10771,7 +13968,12 @@
    "secret_power",
    "attract",
    "thief",
-   "fire_blast"
+   "fire_blast",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "flamethrower",
+   "overheat"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 59,
@@ -10787,7 +13989,11 @@
   "evo_moves": [],
   "locomotion": "ground",
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
-  "jump_height": 0.3
+  "jump_height": 0.3,
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Ponyta": {
   "types": [
@@ -10833,6 +14039,10 @@
     "ember"
    ],
    [
+    19,
+    "stomp"
+   ],
+   [
     25,
     "fire_spin"
    ],
@@ -10845,14 +14055,31 @@
     "agility"
    ],
    [
+    45,
+    "bounce"
+   ],
+   [
     53,
     "fire_blast"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "secret_power",
    "attract",
-   "fire_blast"
+   "fire_blast",
+   "solar_beam",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "flamethrower",
+   "overheat"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 77,
@@ -10872,7 +14099,11 @@
    "level": 40,
    "into": "Rapidash"
   },
-  "jump_height": 1.04
+  "jump_height": 1.04,
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Rapidash": {
   "types": [
@@ -10918,6 +14149,10 @@
     "ember"
    ],
    [
+    19,
+    "stomp"
+   ],
+   [
     25,
     "fire_spin"
    ],
@@ -10934,15 +14169,32 @@
     "fury_attack"
    ],
    [
+    50,
+    "bounce"
+   ],
+   [
     63,
     "fire_blast"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "hyper_beam",
    "secret_power",
    "attract",
-   "fire_blast"
+   "fire_blast",
+   "solar_beam",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "flamethrower",
+   "overheat"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 78,
@@ -10960,7 +14212,11 @@
   ],
   "locomotion": "ground",
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
-  "jump_height": 0.72
+  "jump_height": 0.72,
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Farfetch'd": {
   "types": [
@@ -11011,6 +14267,10 @@
     "knock_off"
    ],
    [
+    26,
+    "fury_cutter"
+   ],
+   [
     31,
     "swords_dance"
    ],
@@ -11021,13 +14281,28 @@
    [
     41,
     "slash"
+   ],
+   [
+    46,
+    "false_swipe"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "aerial_ace",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "steel_wing",
+   "toxic",
+   "hidden_power",
+   "iron_tail"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 83,
@@ -11044,7 +14319,11 @@
   "locomotion": "fly",
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
   "jump_height": 0.0,
-  "fly_height": 1.12
+  "fly_height": 1.12,
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Seel": {
   "types": [
@@ -11062,6 +14341,12 @@
    "spd": 1
   },
   "catch_rate": 190,
+  "wild_held": [
+   {
+    "item": "aspear_berry",
+    "chance": 50
+   }
+  ],
   "shape": "fish",
   "pp": 105,
   "base_exp": 100,
@@ -11082,8 +14367,16 @@
     "growl"
    ],
    [
+    17,
+    "icy_wind"
+   ],
+   [
     21,
     "aurora_beam"
+   ],
+   [
+    29,
+    "rest"
    ],
    [
     37,
@@ -11092,15 +14385,30 @@
    [
     41,
     "ice_beam"
+   ],
+   [
+    49,
+    "safeguard"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "rain_dance",
    "safeguard",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 86,
@@ -11120,7 +14428,11 @@
    "level": 34,
    "into": "Dewgong"
   },
-  "jump_height": 0.0
+  "jump_height": 0.0,
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Dewgong": {
   "types": [
@@ -11139,6 +14451,16 @@
    "spd": 2
   },
   "catch_rate": 75,
+  "wild_held": [
+   {
+    "item": "aspear_berry",
+    "chance": 50
+   },
+   {
+    "item": "never_melt_ice",
+    "chance": 5
+   }
+  ],
   "shape": "fish",
   "pp": 125,
   "base_exp": 176,
@@ -11152,6 +14474,10 @@
   "learnset": [
    [
     1,
+    "signal_beam"
+   ],
+   [
+    1,
     "headbutt"
    ],
    [
@@ -11160,7 +14486,19 @@
    ],
    [
     1,
+    "icy_wind"
+   ],
+   [
+    1,
     "aurora_beam"
+   ],
+   [
+    29,
+    "rest"
+   ],
+   [
+    34,
+    "sheer_cold"
    ],
    [
     42,
@@ -11169,16 +14507,31 @@
    [
     51,
     "ice_beam"
+   ],
+   [
+    64,
+    "safeguard"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "hyper_beam",
    "rain_dance",
    "safeguard",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 87,
@@ -11194,7 +14547,11 @@
   "locomotion": "ground",
   "swimmer": true,
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
-  "jump_height": 0.0
+  "jump_height": 0.0,
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Chansey": {
   "types": [
@@ -11212,6 +14569,12 @@
    "hp": 2
   },
   "catch_rate": 30,
+  "wild_held": [
+   {
+    "item": "lucky_egg",
+    "chance": 5
+   }
+  ],
   "shape": "upright",
   "pp": 130,
   "base_exp": 255,
@@ -11236,6 +14599,14 @@
     "tail_whip"
    ],
    [
+    9,
+    "refresh"
+   ],
+   [
+    13,
+    "soft_boiled"
+   ],
+   [
     17,
     "double_slap"
    ],
@@ -11258,9 +14629,20 @@
    [
     49,
     "light_screen"
+   ],
+   [
+    57,
+    "double_edge"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
    "calm_mind",
    "hyper_beam",
@@ -11273,7 +14655,22 @@
    "rock_tomb",
    "secret_power",
    "attract",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "solar_beam",
+   "thunderbolt",
+   "shadow_ball",
+   "hail",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "thunder",
+   "earthquake",
+   "flamethrower",
+   "sandstorm",
+   "snatch"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 113,
@@ -11289,7 +14686,12 @@
   "evo_moves": [],
   "locomotion": "ground",
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
-  "jump_height": 0.3
+  "jump_height": 0.3,
+  "tm_todo": [
+   "skill_swap"
+  ],
+  "learnset_todo": [
+  ]
  },
  "Kangaskhan": {
   "types": [
@@ -11335,17 +14737,39 @@
     "tail_whip"
    ],
    [
+    19,
+    "fake_out"
+   ],
+   [
     25,
     "mega_punch"
    ],
    [
     31,
     "rage"
+   ],
+   [
+    37,
+    "endure"
+   ],
+   [
+    43,
+    "dizzy_punch"
+   ],
+   [
+    49,
+    "reversal"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
-   "submission",
    "roar",
    "hyper_beam",
    "rain_dance",
@@ -11358,8 +14782,22 @@
    "secret_power",
    "attract",
    "thief",
+   "fire_blast",
+   "ice_beam",
+   "solar_beam",
+   "thunderbolt",
+   "shadow_ball",
+   "hail",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "thunder",
+   "flamethrower",
+   "sandstorm",
    "rock_slide",
-   "fire_blast"
+   "submission"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 115,
@@ -11374,7 +14812,11 @@
   "evo_moves": [],
   "locomotion": "ground",
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
-  "jump_height": 0.66
+  "jump_height": 0.66,
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Mr. Mime": {
   "types": [
@@ -11412,6 +14854,10 @@
     "confusion"
    ],
    [
+    8,
+    "substitute"
+   ],
+   [
     12,
     "meditate"
    ],
@@ -11428,6 +14874,10 @@
     "reflect"
    ],
    [
+    22,
+    "magical_leaf"
+   ],
+   [
     26,
     "encore"
    ],
@@ -11436,11 +14886,38 @@
     "psybeam"
    ],
    [
+    33,
+    "recycle"
+   ],
+   [
+    36,
+    "trick"
+   ],
+   [
+    40,
+    "role_play"
+   ],
+   [
     43,
     "psychic"
+   ],
+   [
+    47,
+    "baton_pass"
+   ],
+   [
+    50,
+    "safeguard"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "calm_mind",
    "hyper_beam",
    "light_screen",
@@ -11452,7 +14929,17 @@
    "shock_wave",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "solar_beam",
+   "thunderbolt",
+   "shadow_ball",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "thunder",
+   "torment",
+   "snatch"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 122,
@@ -11467,7 +14954,12 @@
   "evo_moves": [],
   "locomotion": "ground",
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
-  "jump_height": 0.8
+  "jump_height": 0.8,
+  "tm_todo": [
+   "skill_swap"
+  ],
+  "learnset_todo": [
+  ]
  },
  "Scyther": {
   "types": [
@@ -11514,6 +15006,10 @@
     "pursuit"
    ],
    [
+    16,
+    "false_swipe"
+   ],
+   [
     21,
     "agility"
    ],
@@ -11532,15 +15028,29 @@
    [
     41,
     "double_team"
+   ],
+   [
+    46,
+    "fury_cutter"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "hyper_beam",
    "rain_dance",
    "aerial_ace",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "steel_wing",
+   "toxic",
+   "hidden_power"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 123,
@@ -11555,7 +15065,11 @@
   "evo_moves": [],
   "locomotion": "ground",
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
-  "jump_height": 1.09
+  "jump_height": 1.09,
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Jynx": {
   "types": [
@@ -11610,13 +15124,34 @@
     "ice_punch"
    ],
    [
+    35,
+    "mean_look"
+   ],
+   [
+    41,
+    "fake_tears"
+   ],
+   [
     51,
     "body_slam"
+   ],
+   [
+    57,
+    "perish_song"
+   ],
+   [
+    67,
+    "blizzard"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
-   "thunder",
    "calm_mind",
    "hyper_beam",
    "light_screen",
@@ -11626,7 +15161,16 @@
    "reflect",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "ice_beam",
+   "shadow_ball",
+   "hail",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "torment"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 124,
@@ -11641,7 +15185,12 @@
   "evo_moves": [],
   "locomotion": "ground",
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
-  "jump_height": 1.07
+  "jump_height": 1.07,
+  "tm_todo": [
+   "skill_swap"
+  ],
+  "learnset_todo": [
+  ]
  },
  "Electabuzz": {
   "types": [
@@ -11704,6 +15253,12 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "thunder",
    "hyper_beam",
    "light_screen",
@@ -11713,7 +15268,12 @@
    "shock_wave",
    "secret_power",
    "attract",
-   "thief"
+   "thief",
+   "thunderbolt",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 125,
@@ -11727,7 +15287,9 @@
   ],
   "evo_moves": [],
   "locomotion": "ground",
-  "jump_height": 1.4
+  "jump_height": 1.4,
+  "tm_todo": [
+  ]
  },
  "Magmar": {
   "types": [
@@ -11777,6 +15339,10 @@
     "smokescreen"
    ],
    [
+    33,
+    "sunny_day"
+   ],
+   [
     41,
     "flamethrower"
    ],
@@ -11790,13 +15356,25 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "hyper_beam",
    "psychic",
    "brick_break",
    "secret_power",
    "attract",
    "thief",
-   "fire_blast"
+   "fire_blast",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "flamethrower"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 126,
@@ -11811,7 +15389,9 @@
   "evo_moves": [],
   "locomotion": "ground",
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
-  "jump_height": 0.96
+  "jump_height": 0.96,
+  "tm_todo": [
+  ]
  },
  "Pinsir": {
   "types": [
@@ -11869,6 +15449,10 @@
     "brick_break"
    ],
    [
+    37,
+    "guillotine"
+   ],
+   [
     43,
     "submission"
    ],
@@ -11878,7 +15462,13 @@
    ]
   ],
   "tm": [
-   "submission",
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "hyper_beam",
    "rain_dance",
    "dig",
@@ -11888,7 +15478,12 @@
    "secret_power",
    "attract",
    "thief",
-   "rock_slide"
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "rock_slide",
+   "submission",
+   "bulk_up"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 127,
@@ -11903,7 +15498,11 @@
   "evo_moves": [],
   "locomotion": "ground",
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
-  "jump_height": 0.73
+  "jump_height": 0.73,
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Tauros": {
   "types": [
@@ -11958,6 +15557,14 @@
     "pursuit"
    ],
    [
+    26,
+    "swagger"
+   ],
+   [
+    34,
+    "rest"
+   ],
+   [
     43,
     "thrash"
    ],
@@ -11967,8 +15574,14 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
-   "submission",
    "hyper_beam",
    "rain_dance",
    "shock_wave",
@@ -11976,7 +15589,18 @@
    "earthquake",
    "secret_power",
    "attract",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "solar_beam",
+   "thunderbolt",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "thunder",
+   "flamethrower",
+   "sandstorm",
+   "submission"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 128,
@@ -11991,7 +15615,9 @@
   "evo_moves": [],
   "locomotion": "ground",
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
-  "jump_height": 0.81
+  "jump_height": 0.81,
+  "tm_todo": [
+  ]
  },
  "Lapras": {
   "types": [
@@ -12034,12 +15660,20 @@
     "sing"
    ],
    [
+    7,
+    "mist"
+   ],
+   [
     13,
     "body_slam"
    ],
    [
     19,
     "confuse_ray"
+   ],
+   [
+    25,
+    "perish_song"
    ],
    [
     31,
@@ -12050,11 +15684,25 @@
     "rain_dance"
    ],
    [
+    43,
+    "safeguard"
+   ],
+   [
     49,
     "hydro_pump"
+   ],
+   [
+    55,
+    "sheer_cold"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "thunder",
    "roar",
@@ -12064,7 +15712,14 @@
    "psychic",
    "shock_wave",
    "secret_power",
-   "attract"
+   "attract",
+   "ice_beam",
+   "thunderbolt",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "iron_tail"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 131,
@@ -12081,7 +15736,11 @@
   "locomotion": "ground",
   "swimmer": true,
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
-  "jump_height": 0.0
+  "jump_height": 0.0,
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Ditto": {
   "types": [
@@ -12099,6 +15758,12 @@
    "hp": 1
   },
   "catch_rate": 35,
+  "wild_held": [
+   {
+    "item": "metal_powder",
+    "chance": 5
+   }
+  ],
   "shape": "ball",
   "pp": 100,
   "base_exp": 61,
@@ -12112,7 +15777,9 @@
     "transform"
    ]
   ],
-  "tm": [],
+  "tm": [
+
+  ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 132,
   "category": "Transform Pok\u00e9mon",
@@ -12156,7 +15823,15 @@
   "learnset": [
    [
     1,
+    "conversion_2"
+   ],
+   [
+    1,
     "tackle"
+   ],
+   [
+    1,
+    "conversion"
    ],
    [
     9,
@@ -12167,18 +15842,54 @@
     "psybeam"
    ],
    [
+    20,
+    "recover"
+   ],
+   [
+    24,
+    "sharpen"
+   ],
+   [
+    32,
+    "lock_on"
+   ],
+   [
     36,
     "tri_attack"
+   ],
+   [
+    44,
+    "recycle"
+   ],
+   [
+    48,
+    "zap_cannon"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "hyper_beam",
    "rain_dance",
    "psychic",
    "shock_wave",
    "aerial_ace",
    "secret_power",
-   "thief"
+   "thief",
+   "ice_beam",
+   "solar_beam",
+   "thunderbolt",
+   "shadow_ball",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "iron_tail",
+   "thunder"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 137,
@@ -12193,7 +15904,11 @@
   "evo_moves": [],
   "locomotion": "hover",
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
-  "jump_height": 0.0
+  "jump_height": 0.0,
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Omanyte": {
   "types": [
@@ -12228,6 +15943,10 @@
     "withdraw"
    ],
    [
+    1,
+    "wrap"
+   ],
+   [
     13,
     "bite"
    ],
@@ -12244,6 +15963,14 @@
     "leer"
    ],
    [
+    37,
+    "protect"
+   ],
+   [
+    43,
+    "tickle"
+   ],
+   [
     49,
     "ancient_power"
    ],
@@ -12253,12 +15980,24 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "rain_dance",
    "rock_tomb",
    "secret_power",
    "attract",
    "thief",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "sandstorm",
    "rock_slide"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -12280,7 +16019,9 @@
    "level": 40,
    "into": "Omastar"
   },
-  "jump_height": 0.3
+  "jump_height": 0.3,
+  "tm_todo": [
+  ]
  },
  "Omastar": {
   "types": [
@@ -12323,12 +16064,28 @@
     "water_gun"
    ],
    [
+    1,
+    "wrap"
+   ],
+   [
     25,
     "mud_shot"
    ],
    [
     31,
     "leer"
+   ],
+   [
+    37,
+    "protect"
+   ],
+   [
+    40,
+    "spike_cannon"
+   ],
+   [
+    46,
+    "tickle"
    ],
    [
     55,
@@ -12340,6 +16097,12 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "hyper_beam",
    "rain_dance",
@@ -12347,6 +16110,12 @@
    "secret_power",
    "attract",
    "thief",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "sandstorm",
    "rock_slide"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -12364,7 +16133,11 @@
   "locomotion": "ground",
   "swimmer": true,
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
-  "jump_height": 0.35
+  "jump_height": 0.35,
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Kabuto": {
   "types": [
@@ -12419,6 +16192,10 @@
     "sand_attack"
    ],
    [
+    37,
+    "endure"
+   ],
+   [
     43,
     "metal_sound"
    ],
@@ -12432,6 +16209,12 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "rain_dance",
    "giga_drain",
@@ -12441,6 +16224,12 @@
    "secret_power",
    "attract",
    "thief",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "sandstorm",
    "rock_slide"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -12462,7 +16251,11 @@
    "level": 40,
    "into": "Kabutops"
   },
-  "jump_height": 0.0
+  "jump_height": 0.0,
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Kabutops": {
   "types": [
@@ -12494,6 +16287,10 @@
   "learnset": [
    [
     1,
+    "fury_cutter"
+   ],
+   [
+    1,
     "scratch"
    ],
    [
@@ -12517,6 +16314,10 @@
     "sand_attack"
    ],
    [
+    37,
+    "endure"
+   ],
+   [
     40,
     "slash"
    ],
@@ -12534,6 +16335,12 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "protect",
+   "double_team",
    "water_pulse",
    "hyper_beam",
    "rain_dance",
@@ -12545,6 +16352,12 @@
    "secret_power",
    "attract",
    "thief",
+   "ice_beam",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "sandstorm",
    "rock_slide"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
@@ -12564,7 +16377,11 @@
   "locomotion": "ground",
   "swimmer": true,
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
-  "jump_height": 0.76
+  "jump_height": 0.76,
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Aerodactyl": {
   "types": [
@@ -12628,6 +16445,13 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "roar",
    "hyper_beam",
    "rain_dance",
@@ -12636,8 +16460,18 @@
    "secret_power",
    "attract",
    "thief",
-   "rock_slide",
-   "fire_blast"
+   "fire_blast",
+   "steel_wing",
+   "dragon_claw",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "iron_tail",
+   "earthquake",
+   "flamethrower",
+   "sandstorm",
+   "torment",
+   "rock_slide"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 142,
@@ -12653,7 +16487,9 @@
   "evo_moves": [],
   "locomotion": "fly",
   "jump_height": 0.0,
-  "fly_height": 1.6
+  "fly_height": 1.6,
+  "tm_todo": [
+  ]
  },
  "Articuno": {
   "types": [
@@ -12692,8 +16528,16 @@
     "powder_snow"
    ],
    [
+    13,
+    "mist"
+   ],
+   [
     25,
     "agility"
+   ],
+   [
+    37,
+    "mind_reader"
    ],
    [
     49,
@@ -12702,16 +16546,38 @@
    [
     61,
     "reflect"
+   ],
+   [
+    73,
+    "blizzard"
+   ],
+   [
+    85,
+    "sheer_cold"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
    "roar",
    "hyper_beam",
    "rain_dance",
    "reflect",
    "aerial_ace",
-   "secret_power"
+   "secret_power",
+   "ice_beam",
+   "steel_wing",
+   "hail",
+   "blizzard",
+   "toxic",
+   "hidden_power",
+   "sandstorm"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 144,
@@ -12727,7 +16593,11 @@
   "locomotion": "fly",
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
   "jump_height": 0.0,
-  "fly_height": 1.6
+  "fly_height": 1.6,
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Zapdos": {
   "types": [
@@ -12774,6 +16644,10 @@
     "agility"
    ],
    [
+    37,
+    "detect"
+   ],
+   [
     49,
     "drill_peck"
    ],
@@ -12791,6 +16665,13 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "thunder",
    "roar",
    "hyper_beam",
@@ -12798,7 +16679,12 @@
    "rain_dance",
    "shock_wave",
    "aerial_ace",
-   "secret_power"
+   "secret_power",
+   "thunderbolt",
+   "steel_wing",
+   "toxic",
+   "hidden_power",
+   "sandstorm"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 145,
@@ -12814,7 +16700,11 @@
   "locomotion": "fly",
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
   "jump_height": 0.0,
-  "fly_height": 1.6
+  "fly_height": 1.6,
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Moltres": {
   "types": [
@@ -12861,22 +16751,47 @@
     "agility"
    ],
    [
+    37,
+    "endure"
+   ],
+   [
     49,
     "flamethrower"
    ],
    [
+    61,
+    "safeguard"
+   ],
+   [
     73,
     "heat_wave"
+   ],
+   [
+    85,
+    "sky_attack"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "roar",
    "hyper_beam",
    "rain_dance",
    "safeguard",
    "aerial_ace",
    "secret_power",
-   "fire_blast"
+   "fire_blast",
+   "steel_wing",
+   "toxic",
+   "hidden_power",
+   "flamethrower",
+   "sandstorm",
+   "overheat"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 146,
@@ -12892,7 +16807,11 @@
   "locomotion": "fly",
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
   "jump_height": 0.0,
-  "fly_height": 1.6
+  "fly_height": 1.6,
+  "tm_todo": [
+  ],
+  "learnset_todo": [
+  ]
  },
  "Mewtwo": {
   "types": [
@@ -12934,15 +16853,46 @@
     "barrier"
    ],
    [
+    22,
+    "mist"
+   ],
+   [
     33,
     "swift"
    ],
    [
+    44,
+    "recover"
+   ],
+   [
+    55,
+    "safeguard"
+   ],
+   [
     66,
     "psychic"
+   ],
+   [
+    77,
+    "psych_up"
+   ],
+   [
+    88,
+    "future_sight"
+   ],
+   [
+    99,
+    "amnesia"
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
    "thunder",
    "calm_mind",
@@ -12957,7 +16907,24 @@
    "rock_tomb",
    "aerial_ace",
    "secret_power",
-   "fire_blast"
+   "fire_blast",
+   "ice_beam",
+   "solar_beam",
+   "thunderbolt",
+   "shadow_ball",
+   "hail",
+   "blizzard",
+   "focus_punch",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "iron_tail",
+   "earthquake",
+   "flamethrower",
+   "sandstorm",
+   "torment",
+   "snatch",
+   "bulk_up"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 150,
@@ -12972,7 +16939,12 @@
   "evo_moves": [],
   "locomotion": "ground",
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
-  "jump_height": 0.83
+  "jump_height": 0.83,
+  "tm_todo": [
+   "skill_swap"
+  ],
+  "learnset_todo": [
+  ]
  },
  "Mew": {
   "types": [
@@ -13014,6 +16986,10 @@
     "mega_punch"
    ],
    [
+    30,
+    "metronome"
+   ],
+   [
     40,
     "psychic"
    ],
@@ -13023,6 +16999,13 @@
    ]
   ],
   "tm": [
+   "rest",
+   "facade",
+   "frustration",
+   "return",
+   "sunny_day",
+   "protect",
+   "double_team",
    "water_pulse",
    "calm_mind",
    "roar",
@@ -13042,8 +17025,30 @@
    "secret_power",
    "attract",
    "thief",
+   "fire_blast",
+   "ice_beam",
+   "solar_beam",
+   "thunderbolt",
+   "shadow_ball",
+   "steel_wing",
+   "hail",
+   "blizzard",
+   "focus_punch",
+   "dragon_claw",
+   "toxic",
+   "hidden_power",
+   "taunt",
+   "iron_tail",
+   "thunder",
+   "earthquake",
+   "flamethrower",
+   "sludge_bomb",
+   "sandstorm",
+   "torment",
+   "snatch",
+   "overheat",
    "rock_slide",
-   "fire_blast"
+   "bulk_up"
   ],
   "sprite": "res://assets/sprites/critter_purple.png",
   "dex_no": 151,
@@ -13058,6 +17063,9 @@
   "evo_moves": [],
   "locomotion": "hover",
   "learnset_note": "FRLG moves awaiting mechanics/animation are omitted; see docs/0.3.0/N43-new-species-moves-to-design.md (Kanto completion).",
-  "jump_height": 0.0
+  "jump_height": 0.0,
+  "tm_todo": [
+   "skill_swap"
+  ]
  }
 }

@@ -8,11 +8,12 @@ extends MeshInstance3D
 
 
 
+
 const WaterShore: = preload("res://scripts/world/water_shore.gd")
 const Water: = preload("res://scripts/world/water.gd")
 const PathMask: = preload("res://scripts/world/terrain/path_mask.gd")
 const PLANE_SIZE: = 1200.0
-const HOLE_MAX: = 384
+const HOLE_MAX: = 512
 const GROUND_LAYER: = 1 | 4
 const LAND_THICKNESS: = 1.0
 const SAFETY_Y: = -3.0
@@ -20,10 +21,15 @@ const SAFETY_Y: = -3.0
 var _land: Node3D
 var _floor: Node3D
 var _hole_count: = 0
+var holes: Array = []
+var _plane: PlaneMesh
+var _base_parts: Array = []
+var _covers: = {}
 
 
 func _ready() -> void :
 	_floor = get_parent().get_node_or_null("Floor")
+	add_to_group("ground_holes")
 	set_holes(_scan_maps())
 
 
@@ -55,34 +61,92 @@ func _scan_maps() -> Array:
 
 func set_holes(rects: Array) -> void :
 	_hole_count = mini(rects.size(), HOLE_MAX)
-	var holes: = PackedVector4Array()
-	holes.resize(HOLE_MAX)
+	holes = rects.slice(0, _hole_count)
 
 
-	var side: float = PLANE_SIZE
-	if mesh is PlaneMesh:
-		side = (mesh as PlaneMesh).size.x
+	if _plane == null and mesh is PlaneMesh:
+		_plane = mesh
+	var side: float = _plane.size.x if _plane != null else PLANE_SIZE
 	var parts: Array = [Rect2( - side * 0.5, - side * 0.5, side, side)]
 	for i in _hole_count:
-		var r: Rect2 = rects[i]
-		holes[i] = Vector4(r.position.x, r.position.y, r.end.x, r.end.y)
-		parts = WaterShore.minus(parts, r)
-	var mat: = _ground_mat()
-	if mat != null:
-		mat.set_shader_parameter("holes", holes)
-		mat.set_shader_parameter("hole_count", _hole_count)
+		parts = WaterShore.minus(parts, rects[i])
+
+
+
+
+	_base_parts = parts
+	_remesh()
 	_rebuild_land(parts)
 	if _floor != null:
 		_floor.position.y = SAFETY_Y if _hole_count > 0 else 0.0
 
 
 
+
+
+
+func set_cover(id: String, rects: Array) -> void :
+	if rects.is_empty():
+		_covers.erase(id)
+	else:
+		_covers[id] = rects
+	_remesh()
+
+
+func _remesh() -> void :
+	if _plane == null:
+		return
+	if _hole_count == 0 and _covers.is_empty():
+		mesh = _plane
+		return
+	var parts: Array = _base_parts
+	for id in _covers:
+		for r: Rect2 in _covers[id]:
+			parts = WaterShore.minus(parts, r)
+	mesh = _cut_mesh(parts, _ground_mat())
+
+
+
 func _ground_mat() -> ShaderMaterial:
 	if material_override is ShaderMaterial:
 		return material_override
-	if mesh != null and mesh.material is ShaderMaterial:
-		return mesh.material
+	if _plane != null and _plane.material is ShaderMaterial:
+		return _plane.material
+	if mesh is PrimitiveMesh and (mesh as PrimitiveMesh).material is ShaderMaterial:
+		return (mesh as PrimitiveMesh).material
 	return null
+
+
+
+
+
+
+func _cut_mesh(parts: Array, mat: Material) -> ArrayMesh:
+	var v: = PackedVector3Array()
+	var n: = PackedVector3Array()
+	var uv: = PackedVector2Array()
+	for p: Rect2 in parts:
+		if p.size.x <= 0.01 or p.size.y <= 0.01:
+			continue
+		var r: = p.grow(0.01)
+		var a: = Vector3(r.position.x, 0, r.position.y)
+		var b: = Vector3(r.end.x, 0, r.position.y)
+		var c: = Vector3(r.end.x, 0, r.end.y)
+		var d: = Vector3(r.position.x, 0, r.end.y)
+		for q: Vector3 in [a, b, c, a, c, d]:
+			v.append(q)
+			n.append(Vector3.UP)
+			uv.append(Vector2(q.x, q.z))
+	var arr: = []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = v
+	arr[Mesh.ARRAY_NORMAL] = n
+	arr[Mesh.ARRAY_TEX_UV] = uv
+	var m: = ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	if mat != null:
+		m.surface_set_material(0, mat)
+	return m
 
 
 

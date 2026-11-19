@@ -14,12 +14,20 @@ extends Node
 
 
 
+
+
+
+
+
 signal tracked(event: String, props: Dictionary)
 
 const DATA_PATH: = "res://data/analytics.json"
 const DEFAULT_HOST: = "https://api-eu.mixpanel.com"
 
 const BLOCKED_KEYS: = ["name", "player_name", "rival_name", "user_name", "user", "path", "file_path"]
+
+
+const MIXPANEL_ONLY: = ["token", "$insert_id", "time", "distinct_id"]
 
 const STORY_FLAGS: = ["oak_stopped", "starter_chosen", "rival_battle_done", "has_parcel", 
 	"parcel_delivered", "has_pokedex", "old_man_lesson", "demo_end_seen"]
@@ -47,6 +55,9 @@ var flush_secs: = 30.0
 var queue_cap: = 500
 
 var distinct_id: = ""
+
+
+var duckpanel: Node = null
 var session_id: = ""
 var session_start: = 0.0
 var _consent: = 0
@@ -75,6 +86,11 @@ var _perf_wait: = -1.0
 var _perf_left: = 0.0
 var _perf_zone: = ""
 var _perf_samples: Array = []
+
+
+const BATTLE_COUNTERS: = ["battles_total", "battles_wild", "battles_trainer", "battles_won", 
+	"battles_lost", "battles_abandoned", "faints_total"]
+var _battles: = {}
 
 
 class _ErrLogger extends Logger:
@@ -117,6 +133,8 @@ func _ready() -> void :
 	set_process(enabled)
 	if enabled:
 		get_tree().auto_accept_quit = false
+	if enabled and _consent == 1:
+		_init_duckpanel()
 	_http = HTTPRequest.new()
 	_http.use_threads = OS.has_feature("threads")
 	_http.timeout = 20.0
@@ -147,9 +165,37 @@ func track(event: String, props: = {}) -> void :
 	if not enabled or _consent != 1 or _shut:
 		return
 	queue.append(build_event(event, props))
+	_forward_event(queue[-1])
 	_trim()
 	if queue.size() >= max_batch:
 		flush.call_deferred()
+
+
+
+
+func count_battle(kind: String, result: String) -> void :
+	if OS.has_feature("no_analytics") or not enabled or _consent != 1 or _shut:
+		return
+	_bump("battles_total", 1)
+	_bump("battles_wild" if kind == "wild" else "battles_trainer", 1)
+	match result:
+		"won": _bump("battles_won", 1)
+		"lost": _bump("battles_lost", 1)
+		"aborted": _bump("battles_abandoned", 1)
+	_save_id()
+
+
+func _bump(key: String, n: int) -> void :
+	_battles[key] = int(_battles.get(key, 0)) + n
+
+
+
+
+func count_faint() -> void :
+	if OS.has_feature("no_analytics") or not enabled or _consent != 1 or _shut:
+		return
+	_bump("faints_total", 1)
+	_save_id()
 
 
 
@@ -177,6 +223,8 @@ func set_consent(yes: bool, source: String) -> void :
 	_consent = 1 if yes else 2
 	if not yes:
 		queue.clear()
+		for k in _battles:
+			_battles[k] = 0
 		_send_generation += 1
 		if _http != null:
 			_http.cancel_request()
@@ -184,6 +232,15 @@ func set_consent(yes: bool, source: String) -> void :
 			_profile_http.cancel_request()
 		_inflight = false
 		_sent = 0
+
+		if duckpanel != null and duckpanel.has_method("opt_out"):
+			duckpanel.call("opt_out")
+	else:
+
+		if duckpanel == null:
+			_init_duckpanel()
+		elif duckpanel.has_method("opt_in") and bool(duckpanel.call("is_opted_out")):
+			duckpanel.call("opt_in")
 	var settings: = _autoload("Settings")
 	if settings != null:
 		settings.set_value("analytics", _consent)
@@ -222,6 +279,7 @@ func send_profile() -> void :
 	if not enabled or _consent != 1 or _profile_http == null or not is_inside_tree():
 		return
 	var records: = profile_records()
+	_forward_profile(records)
 	var generation: = _send_generation
 	var body: String = await AsyncAssets.cpu(body_for.bind(records))
 	if generation != _send_generation or not enabled or _consent != 1 or not is_inside_tree():
@@ -252,9 +310,14 @@ func profile_records() -> Array:
 		})
 	props.merge(device)
 
+
+	var add: = {"launch_count": 1}
+	for k in _battles:
+		if int(_battles[k]) > 0:
+			add[k] = int(_battles[k])
 	return [identity.merged({"$set": props}), 
 		identity.merged({"$set_once": {"first_seen": now}}), 
-		identity.merged({"$add": {"launch_count": 1}})]
+		identity.merged({"$add": add})]
 
 
 func _on_profile_completed(result: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void :
@@ -264,8 +327,13 @@ func _on_profile_completed(result: int, code: int, _headers: PackedStringArray, 
 	if result != HTTPRequest.RESULT_SUCCESS or code != 200 or not (reply is Dictionary) or int(reply.get("status", 0)) != 1:
 		push_warning("[analytics] Profile update failed (HTTP %d): %s" % [code, 
 			String(reply.get("error", "no valid response")) if reply is Dictionary else "no valid response"])
-	elif debug_force:
-		print("[analytics] Profile accepted")
+	else:
+
+		for k in _battles:
+			_battles[k] = 0
+		_save_id()
+		if debug_force:
+			print("[analytics] Profile accepted")
 
 
 func device_properties() -> Dictionary:
@@ -561,6 +629,10 @@ func _on_setting_changed(key: String) -> void :
 
 
 func _on_error(function: String, file: String, line: int, msg: String) -> void :
+
+
+	if String(msg).begins_with("duckpanel:"):
+		return
 	if not enabled or _consent != 1 or _errors >= MAX_ERRORS or _in_error:
 		return
 	_in_error = true
@@ -585,6 +657,48 @@ func _track_perf() -> void :
 		"fps_p5": sorted[clampi(int(sorted.size() * 0.05), 0, sorted.size() - 1)], 
 		"zone": _perf_zone, "quality": _quality(), "weather": _weather_name(), "period": _period(), 
 	})
+
+
+
+
+
+
+func _init_duckpanel() -> void :
+	if duckpanel == null:
+		duckpanel = _autoload("Duckpanel")
+	if duckpanel == null:
+		return
+	duckpanel.call("init", String(data.get("duckpanel_key", "")), String(data.get("duckpanel_endpoint", "")))
+
+
+	duckpanel.call("identify", distinct_id)
+
+
+
+
+func _forward_event(ev: Dictionary) -> void :
+	if duckpanel == null:
+		return
+	var props: Dictionary = (ev["properties"] as Dictionary).duplicate()
+	for k in MIXPANEL_ONLY:
+		props.erase(k)
+	duckpanel.call("track", String(ev["event"]), props)
+
+
+
+
+func _forward_profile(records: Array) -> void :
+	if duckpanel == null:
+		return
+	for rec in records:
+		var r: Dictionary = rec
+		if r.has("$set"):
+			duckpanel.call("set_user_properties", r["$set"])
+		elif r.has("$set_once"):
+			duckpanel.call("set_user_properties_once", r["$set_once"])
+		elif r.has("$add"):
+			for k in r["$add"]:
+				duckpanel.call("increment_user_property", String(k), float(r["$add"][k]))
 
 
 
@@ -619,6 +733,8 @@ func _load_id() -> void :
 	distinct_id = String(cfg.get_value("analytics", "distinct_id", ""))
 	_consent_sent = bool(cfg.get_value("analytics", "consent_sent", false))
 	_notice_shown = bool(cfg.get_value("analytics", "notice_shown", false))
+	for k in BATTLE_COUNTERS:
+		_battles[k] = int(cfg.get_value("analytics", k, 0))
 
 
 func _save_id() -> void :
@@ -626,6 +742,8 @@ func _save_id() -> void :
 	cfg.set_value("analytics", "distinct_id", distinct_id)
 	cfg.set_value("analytics", "consent_sent", _consent_sent)
 	cfg.set_value("analytics", "notice_shown", _notice_shown)
+	for k in BATTLE_COUNTERS:
+		cfg.set_value("analytics", k, int(_battles.get(k, 0)))
 	cfg.save(id_path)
 
 

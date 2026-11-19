@@ -8,11 +8,11 @@
 [ext_resource type="Script" uid="uid://cs7rydoagmshp" path="res://scripts/world/dept_lift.gd" id="6"]
 [ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="7"]
 
-[node name="CeladonDeptElevator" type="Node3D" unique_id=284437426]
+[node name="CeladonDeptElevator" type="Node3D" unique_id=1133416189]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 336, 0, 0)
 metadata/music = "music/indoors"
 
-[node name="Room" type="Node3D" parent="." unique_id=1781414427]
+[node name="Room" type="Node3D" parent="." unique_id=320603645]
 script = ExtResource("1")
 size = Vector2(5, 3)
 wall_height = 2.5
@@ -21,16 +21,16 @@ wall_texture = ExtResource("3")
 exit_width = 1.4
 wainscot_color = Color(0.5, 0.5, 0.5, 1)
 
-[node name="Props" type="Node3D" parent="." unique_id=2077613909]
+[node name="Props" type="Node3D" parent="." unique_id=2095247564]
 
-[node name="PanelPlate" type="Node3D" parent="Props" unique_id=1268536534]
+[node name="PanelPlate" type="Node3D" parent="Props" unique_id=1370061198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.7, -1.44)
 script = ExtResource("4")
 size = Vector3(0.5, 1, 0.06)
 color = Color(0.3, 0.32, 0.36, 1)
 collide = false
 
-[node name="Button0" type="Node3D" parent="Props" unique_id=596589803]
+[node name="Button0" type="Node3D" parent="Props" unique_id=526550551]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.84, -1.4)
 script = ExtResource("4")
 size = Vector3(0.14, 0.09, 0.03)
@@ -38,7 +38,7 @@ color = Color(0.95, 0.78, 0.2, 1)
 emission = 0.7
 collide = false
 
-[node name="Button1" type="Node3D" parent="Props" unique_id=1410430046]
+[node name="Button1" type="Node3D" parent="Props" unique_id=322741219]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1, -1.4)
 script = ExtResource("4")
 size = Vector3(0.14, 0.09, 0.03)
@@ -46,7 +46,7 @@ color = Color(0.95, 0.78, 0.2, 1)
 emission = 0.7
 collide = false
 
-[node name="Button2" type="Node3D" parent="Props" unique_id=478254453]
+[node name="Button2" type="Node3D" parent="Props" unique_id=973315986]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.16, -1.4)
 script = ExtResource("4")
 size = Vector3(0.14, 0.09, 0.03)
@@ -54,7 +54,7 @@ color = Color(0.95, 0.78, 0.2, 1)
 emission = 0.7
 collide = false
 
-[node name="Button3" type="Node3D" parent="Props" unique_id=1317371723]
+[node name="Button3" type="Node3D" parent="Props" unique_id=741476472]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.32, -1.4)
 script = ExtResource("4")
 size = Vector3(0.14, 0.09, 0.03)
@@ -62,7 +62,7 @@ color = Color(0.95, 0.78, 0.2, 1)
 emission = 0.7
 collide = false
 
-[node name="Button4" type="Node3D" parent="Props" unique_id=1590562904]
+[node name="Button4" type="Node3D" parent="Props" unique_id=175553032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.48, -1.4)
 script = ExtResource("4")
 size = Vector3(0.14, 0.09, 0.03)
@@ -70,34 +70,34 @@ color = Color(0.95, 0.78, 0.2, 1)
 emission = 0.7
 collide = false
 
-[node name="DoorPlate" type="Node3D" parent="Props" unique_id=990049544]
+[node name="DoorPlate" type="Node3D" parent="Props" unique_id=893754668]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.7, -1.44)
 script = ExtResource("4")
 size = Vector3(0.5, 1, 0.06)
 color = Color(0.3, 0.32, 0.36, 1)
 collide = false
 
-[node name="Lamp0" type="OmniLight3D" parent="." unique_id=1817504504]
+[node name="Lamp0" type="OmniLight3D" parent="." unique_id=196412042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 light_color = Color(1, 0.86, 0.68, 1)
 light_energy = 0.9
 omni_range = 8.0
 
-[node name="LiftPanel" type="Node3D" parent="." unique_id=1066055275]
+[node name="LiftPanel" type="Node3D" parent="." unique_id=921610725]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -1.2)
 script = ExtResource("5")
 
-[node name="LiftPanelW" type="Node3D" parent="." unique_id=385087895]
+[node name="LiftPanelW" type="Node3D" parent="." unique_id=732619453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -1.2)
 script = ExtResource("5")
 
-[node name="LiftExit" type="Area3D" parent="." unique_id=358688441]
+[node name="LiftExit" type="Area3D" parent="." unique_id=110853638]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.45)
 script = ExtResource("6")
 kind = "exit"
 floor_id = ""
 
-[node name="cd_elev_in" type="Marker3D" parent="." unique_id=1303025349]
+[node name="cd_elev_in" type="Marker3D" parent="." unique_id=1780402]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
 script = ExtResource("7")
 facing = 3

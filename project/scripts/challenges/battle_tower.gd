@@ -4,7 +4,6 @@ signal prepared
 const Mon: = preload("res://scripts/stats/mon.gd")
 const DailyReplay: = preload("res://scripts/challenges/daily_replay.gd")
 const DailyUpload: = preload("res://scripts/challenges/daily_upload.gd")
-const DailyBalance: = preload("res://scripts/challenges/daily_balance.gd")
 const DIFFICULTIES: = {
 	"easy": {"iv": 0, "main_ev": 0, "speed_ev": 0, "hp_ev": 0, "brain": "low"}, 
 	"medium": {"iv": 23, "main_ev": 128, "speed_ev": 128, "hp_ev": 128, "brain": "mid"}, 
@@ -221,12 +220,6 @@ func run(def: Dictionary, trainer: Node3D, center: Vector3, ranked: bool, source
 		replay = DailyReplay.new()
 		add_child(replay)
 		replay.begin(Game, Battle, Moves, difficulty)
-	var balance: Node = null
-	if source == "daily" and not OS.has_feature("no_analytics"):
-		balance = DailyBalance.new()
-		add_child(balance)
-		balance.begin(props().merged({"day": String(def.id).trim_prefix("daily_tower_"), "level": int(def.level)}), 
-			_rentals, enemy_team, rental_pool)
 	var outcome: String = await Battle.start_trainer_battle(trainer, String(def.name), enemy_team, 
 		{"challenge": true, "scripted": true, "center": center, "arena": Vector2(14, 10), "music": "music/tower_pulse", 
 		"ai_tier": DIFFICULTIES[difficulty].brain, "trainer_class": klass, 
@@ -246,17 +239,11 @@ func run(def: Dictionary, trainer: Node3D, center: Vector3, ranked: bool, source
 	if replay != null:
 		daily_replay_record = replay.finish(outcome, ms)
 		replay.queue_free()
-	if balance != null:
-		balance.finish(outcome, ms)
-		balance.queue_free()
 	result = {"result": "abandoned" if outcome == "aborted" else outcome, "time_ms": ms, 
 		"attempt_id": String(attempt.attempt_id), 
 		"duration_s": ms / 1000.0, "first_clear": won and int(r.get("wins", 0)) == 0, 
 		"new_best": not is_rental(def) and won and (best == 0 or ms < best), "player_hp_pct_end": 100.0 * _rental.hp / _rental.max_hp, 
 		"ranking_status": ranked_status}
-	if balance != null:
-		result.merge({"balance_schema": DailyBalance.SCHEMA, "balance_rules_revision": DailyBalance.RULES_REVISION, 
-			"balance_data_hash": DailyBalance.data_hash()})
 	if won:
 		r["wins"] = int(r.get("wins", 0)) + 1
 		if result.new_best:

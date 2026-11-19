@@ -2,6 +2,8 @@
 	"token": "b61bbcbd2fa9364141e904f469ffe34e",
 	"daily_web_token": "9018fc2df64dad9883ded76d33860401",
 	"api_host": "https://api-eu.mixpanel.com",
+	"duckpanel_key": "dpk_pjei7BORcUL7JGQfGzP340CmVgjDrAXZ",
+	"duckpanel_endpoint": "https://jetson-xavier.taile630d6.ts.net:10000",
 	"flush_secs": 30,
 	"max_batch": 50
 }

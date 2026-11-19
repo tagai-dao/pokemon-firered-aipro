@@ -90,7 +90,7 @@ func _feather(p: Vector2, frame: int, side: float, rot: float, alpha: float, fli
 		return
 	draw_set_transform(p, rot, Vector2(-1.0 if flip else 1.0, 1.0))
 	draw_texture_rect_region(_tex, Rect2( - side * 0.5, - side * 0.5, side, side), 
-		Rect2(float(frame % 6) * FRAME, 0.0, FRAME, FRAME), Color(1, 1, 1, alpha))
+		Rect2(float(frame % 6) * FRAME, 0.0, FRAME, FRAME), Color(String(fp.get("tint", "#ffffff"))) * Color(1, 1, 1, alpha))
 
 
 func _draw() -> void :

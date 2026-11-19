@@ -9,6 +9,8 @@ const WET_FADE: = 0.8
 var wet_until: = 0.0
 
 var wet_only: = false
+
+var mud: = false
 var up: = false
 var body: Node3D
 var age: = 0.0
@@ -47,9 +49,9 @@ func _process(delta: float) -> void :
 
 func _sync() -> void :
 	var wet_left: = wet_until - Time.get_unix_time_from_system()
-	material.set_shader_parameter("wet_strength", 0.18 * clampf(wet_left / WET_FADE, 0.0, 1.0))
-	material.set_shader_parameter("wet_color", Color("6bc4ed"))
-	material.set_shader_parameter("wet_highlight", Color("e0f9ff"))
+	material.set_shader_parameter("wet_strength", (0.34 if mud else 0.18) * clampf(wet_left / WET_FADE, 0.0, 1.0))
+	material.set_shader_parameter("wet_color", Color("6b4a2a") if mud else Color("6bc4ed"))
+	material.set_shader_parameter("wet_highlight", Color("b98a52") if mud else Color("e0f9ff"))
 	material.set_shader_parameter("direction", -1.0 if up else 1.0)
 	material.set_shader_parameter("base_color", Color("cf3849") if up else Color("3263d9"))
 	material.set_shader_parameter("arrow_color", Color("ffc2ad") if up else Color("9bdcff"))

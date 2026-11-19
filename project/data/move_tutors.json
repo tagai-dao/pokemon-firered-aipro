@@ -3,7 +3,7 @@
  "mega_punch_tutor": {
   "move": "mega_punch",
   "partner": "Hitmonchan",
-  "eligible": [
+  "eligible": ["Mr. Mime", 
    "Charmander",
    "Charmeleon",
    "Charizard",
@@ -56,7 +56,7 @@
  "mega_kick_tutor": {
   "move": "mega_kick",
   "partner": "Hitmonlee",
-  "eligible": [
+  "eligible": ["Mr. Mime", 
    "Charmander",
    "Charmeleon",
    "Charizard",
@@ -125,7 +125,7 @@
    "already": "All your compatible POKéMON already know SUBSTITUTE.",
    "none": "None of your POKéMON can learn SUBSTITUTE."
   },
-  "eligible": [
+  "eligible": ["Farfetch'd", "Nidoran M", "Nidoran F", 
    "Abra",
    "Aerodactyl",
    "Alakazam",
@@ -479,7 +479,7 @@
    "already": "All your compatible POKéMON already know COUNTER.",
    "none": "None of your POKéMON can learn COUNTER."
   },
-  "eligible": [
+  "eligible": ["Nidoran M", "Nidoran F", 
    "Abra",
    "Alakazam",
    "Blastoise",
@@ -566,7 +566,7 @@
    "none": "None of your POKéMON can learn MIMIC.",
    "nocost": "You don't have a POKé DOLL for me? I collect dolls, you know."
   },
-  "eligible": [
+  "eligible": ["Farfetch'd", "Nidoran M", "Nidoran F", 
    "Abra",
    "Aerodactyl",
    "Alakazam",
@@ -762,5 +762,94 @@
    "already": "All your compatible POKéMON already know METRONOME.",
    "none": "None of your POKéMON can learn METRONOME."
   }
+ },
+ "soft_boiled_tutor": {
+  "move": "soft_boiled",
+  "npc": "Old Man",
+  "lines": {
+   "intro": [
+    "Hello, there!",
+    "I've seen you about, but I never had a chance to chat.",
+    "It must be good luck that brought us together finally."
+   ],
+   "ask": "I'd like to celebrate by teaching you the move SOFTBOILED.",
+   "which": "So, who's the POKéMON that gets the chance to learn SOFTBOILED?",
+   "declined": [
+    "I'll always be keeping an eye out for you.",
+    "I hope we can chat again."
+   ],
+   "taught": [
+    "I wish you the best of luck!"
+   ],
+   "already": "All your compatible POKéMON already know SOFTBOILED.",
+   "none": "None of your POKéMON can learn SOFTBOILED."
+  },
+  "eligible": [
+   "Chansey",
+   "Clefable",
+   "Clefairy",
+   "Mew"
+  ]
+ },
+ "thunder_wave_tutor": {
+  "move": "thunder_wave",
+  "npc": "Woman",
+  "lines": {
+   "intro": [
+    "Eeek!",
+    "No! Stop! Help!",
+    "Oh, you're not with TEAM ROCKET.",
+    "I'm sorry, I thought…"
+   ],
+   "ask": "Will you forgive me if I teach you the THUNDER WAVE technique?",
+   "which": "Which POKéMON should I teach THUNDER WAVE?",
+   "declined": [
+    "Oh…",
+    "But THUNDER WAVE is convenient…"
+   ],
+   "taught": [
+    "THUNDER WAVE causes paralysis in the target POKéMON.",
+    "A paralyzed POKéMON may be unable to move in battle.",
+    "It's an ELECTRIC-type move, so it won't work on some POKéMON."
+   ],
+   "already": "All your compatible POKéMON already know THUNDER WAVE.",
+   "none": "None of your POKéMON can learn THUNDER WAVE."
+  },
+  "eligible": [
+   "Rattata",
+   "Raticate",
+   "Pikachu",
+   "Raichu",
+   "Clefairy",
+   "Clefable",
+   "Jigglypuff",
+   "Wigglytuff",
+   "Abra",
+   "Kadabra",
+   "Alakazam",
+   "Slowpoke",
+   "Slowbro",
+   "Magnemite",
+   "Magneton",
+   "Drowzee",
+   "Hypno",
+   "Voltorb",
+   "Electrode",
+   "Chansey",
+   "Staryu",
+   "Starmie",
+   "Electabuzz",
+   "Gyarados",
+   "Jolteon",
+   "Mr. Mime",
+   "Porygon",
+   "Zapdos",
+   "Dratini",
+   "Dragonair",
+   "Dragonite",
+   "Mewtwo",
+   "Mew"
+  ]
  }
 }
+

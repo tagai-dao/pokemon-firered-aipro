@@ -20,13 +20,13 @@
 [ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="18"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="19"]
 
-[node name="VermilionGym" type="Node3D" unique_id=2005468944]
+[node name="VermilionGym" type="Node3D" unique_id=1645493949]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 0, 0)
 metadata/music = "music/indoors"
 metadata/env = "res://resources/look/vermilion_gym_env.tres"
 metadata/sun_scale = 0.0
 
-[node name="Room" type="Node3D" parent="." unique_id=765633711]
+[node name="Room" type="Node3D" parent="." unique_id=1845258258]
 script = ExtResource("1")
 size = Vector2(28, 24)
 wall_height = 5.0
@@ -36,22 +36,22 @@ exit_width = 2.5
 wainscot_height = 1.1
 wainscot_color = Color(0.13, 0.16, 0.22, 1)
 
-[node name="Props" type="Node3D" parent="." unique_id=985431366]
+[node name="Props" type="Node3D" parent="." unique_id=1544985603]
 
-[node name="Dais" type="Node3D" parent="Props" unique_id=1469037926]
+[node name="Dais" type="Node3D" parent="Props" unique_id=1433947219]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.8)
 script = ExtResource("4")
 size = Vector3(6.5, 0.55, 3)
 color = Color(0.12, 0.145, 0.2, 1)
 
-[node name="DaisTop" type="Node3D" parent="Props" unique_id=1868380328]
+[node name="DaisTop" type="Node3D" parent="Props" unique_id=1482281986]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -9.8)
 script = ExtResource("4")
 size = Vector3(6.3, 0.03, 2.8)
 color = Color(0.18, 0.21, 0.28, 1)
 collide = false
 
-[node name="DaisTrim" type="Node3D" parent="Props" unique_id=1482183602]
+[node name="DaisTrim" type="Node3D" parent="Props" unique_id=2038334975]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -8.36)
 script = ExtResource("4")
 size = Vector3(6.5, 0.05, 0.1)
@@ -59,59 +59,59 @@ color = Color(1, 0.831, 0, 1)
 emission = 1.2
 collide = false
 
-[node name="GenW" type="Node3D" parent="Props" unique_id=875092430]
+[node name="GenW" type="Node3D" parent="Props" unique_id=2124051899]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -10.8)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "dp_tank"
 
-[node name="GenNW" type="Node3D" parent="Props" unique_id=950286521]
+[node name="GenNW" type="Node3D" parent="Props" unique_id=1567159863]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -10.8)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "bw2_machine01"
 
-[node name="GenNE" type="Node3D" parent="Props" unique_id=319072484]
+[node name="GenNE" type="Node3D" parent="Props" unique_id=1802475289]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -10.8)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "dp_machine4"
 
-[node name="GenE" type="Node3D" parent="Props" unique_id=1566275946]
+[node name="GenE" type="Node3D" parent="Props" unique_id=239492781]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -10.8)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "dp_lake_machine"
 
-[node name="ServeW" type="Node3D" parent="Props" unique_id=1997467491]
+[node name="ServeW" type="Node3D" parent="Props" unique_id=221907982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.55, 0, -4)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "server1"
 rot = 90.0
 
-[node name="ServeE" type="Node3D" parent="Props" unique_id=1940403316]
+[node name="ServeE" type="Node3D" parent="Props" unique_id=93223024]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.55, 0, -4)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "server2"
 rot = -90.0
 
-[node name="ReadoutW" type="Node3D" parent="Props" unique_id=1725636455]
+[node name="ReadoutW" type="Node3D" parent="Props" unique_id=1409501405]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.68, 0, 9.6)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "dp_machine1"
 rot = 90.0
 
-[node name="ReadoutE" type="Node3D" parent="Props" unique_id=1698056341]
+[node name="ReadoutE" type="Node3D" parent="Props" unique_id=1126242541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.68, 0, 9.6)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "dp_machine1"
 rot = -90.0
 
-[node name="GearNW" type="Node3D" parent="Props" unique_id=372786740]
+[node name="GearNW" type="Node3D" parent="Props" unique_id=545321831]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2, 0, -10.4)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
@@ -120,7 +120,7 @@ rot = 90.0
 model_scale = 0.32
 collide = false
 
-[node name="GearNE" type="Node3D" parent="Props" unique_id=1427340959]
+[node name="GearNE" type="Node3D" parent="Props" unique_id=1910999944]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0, -10.4)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
@@ -129,19 +129,19 @@ rot = -90.0
 model_scale = 0.32
 collide = false
 
-[node name="UnitNW" type="Node3D" parent="Props" unique_id=948993797]
+[node name="UnitNW" type="Node3D" parent="Props" unique_id=1158675447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.4, 0, -11.3)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "dp_machine2"
 
-[node name="UnitNE" type="Node3D" parent="Props" unique_id=1638047496]
+[node name="UnitNE" type="Node3D" parent="Props" unique_id=252139193]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, -11.3)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "dp_machine3"
 
-[node name="HazardStrip" type="Node3D" parent="Props" unique_id=1117547376]
+[node name="HazardStrip" type="Node3D" parent="Props" unique_id=450681331]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.4)
 script = ExtResource("4")
 size = Vector3(7, 0.02, 1.4)
@@ -149,37 +149,37 @@ color = Color(1, 1, 1, 1)
 texture = ExtResource("6")
 collide = false
 
-[node name="Pylon1" type="Node3D" parent="Props" unique_id=613790430]
+[node name="Pylon1" type="Node3D" parent="Props" unique_id=1411688404]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 0, -7.2)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "tesla_pylon"
 
-[node name="Pylon2" type="Node3D" parent="Props" unique_id=1054578332]
+[node name="Pylon2" type="Node3D" parent="Props" unique_id=554204430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0, -7.2)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "tesla_pylon"
 
-[node name="Pylon3" type="Node3D" parent="Props" unique_id=71620036]
+[node name="Pylon3" type="Node3D" parent="Props" unique_id=54891550]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 0, 5.2)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "tesla_pylon"
 
-[node name="Pylon4" type="Node3D" parent="Props" unique_id=1096470768]
+[node name="Pylon4" type="Node3D" parent="Props" unique_id=1375732734]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0, 5.2)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "tesla_pylon"
 
-[node name="NPC_GymGuide" parent="." unique_id=548629008 instance=ExtResource("7")]
+[node name="NPC_GymGuide" parent="." unique_id=970686989 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 9.7)
 npc_name = "Gym Guide"
 sprite_sheet = ExtResource("8")
 lines = PackedStringArray("Yo! Champ in the making!", "See the glowing line around the ring? Touch it and you get shocked - it hurts and paralyses.", "ELECTRIC POKéMON don\'t feel a thing. GROUND types still take the damage, but never the paralysis.", "Only LT. SURGE\'s ring has it. His gym trainers fight on the plain floor.", "Beat LT. SURGE and he hands over TM34 SHOCK WAVE - it never misses.")
 
-[node name="Trainer_Dwayne" parent="." unique_id=79660184 instance=ExtResource("7")]
+[node name="Trainer_Dwayne" parent="." unique_id=1509265534 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3, 0, 2)
 script = ExtResource("9")
 trainer_id = "vm_gym_dwayne"
@@ -187,7 +187,7 @@ sight = 6.0
 sprite_sheet = ExtResource("10")
 start_facing = 2
 
-[node name="Trainer_Baily" parent="." unique_id=1299901399 instance=ExtResource("7")]
+[node name="Trainer_Baily" parent="." unique_id=1120399816 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.3, 0, 2)
 script = ExtResource("9")
 trainer_id = "vm_gym_baily"
@@ -195,37 +195,37 @@ sight = 6.0
 sprite_sheet = ExtResource("11")
 start_facing = 1
 
-[node name="Trainer_Tucker" parent="." unique_id=679771195 instance=ExtResource("7")]
+[node name="Trainer_Tucker" parent="." unique_id=1413584177 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -7.6)
 script = ExtResource("9")
 trainer_id = "vm_gym_tucker"
 sight = 6.0
 sprite_sheet = ExtResource("12")
 
-[node name="Trainer_Surge" parent="." unique_id=1746619771 instance=ExtResource("7")]
+[node name="Trainer_Surge" parent="." unique_id=1050743867 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, -9.8)
 script = ExtResource("9")
 trainer_id = "surge"
 sight = 0.0
 sprite_sheet = ExtResource("13")
 
-[node name="CatwalkW" type="Node3D" parent="." unique_id=1222982403]
+[node name="CatwalkW" type="Node3D" parent="." unique_id=1029033494]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, -1)
 script = ExtResource("14")
 
-[node name="CatwalkE" type="Node3D" parent="." unique_id=2144323672]
+[node name="CatwalkE" type="Node3D" parent="." unique_id=1553474810]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -1)
 script = ExtResource("14")
 outer = 1.0
 
-[node name="RingConduit" type="Node3D" parent="." unique_id=140527482]
+[node name="RingConduit" type="Node3D" parent="." unique_id=111557930]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 script = ExtResource("15")
 
-[node name="GymSequence" type="Node3D" parent="." unique_id=1997288555]
+[node name="GymSequence" type="Node3D" parent="." unique_id=237181868]
 script = ExtResource("16")
 
-[node name="GymLight1" type="Node3D" parent="." unique_id=172379585]
+[node name="GymLight1" type="Node3D" parent="." unique_id=905562766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 4.8, -5)
 script = ExtResource("17")
 model = "ceiling_light"
@@ -234,7 +234,7 @@ light_energy = 2.2
 light_color = Color(1, 0.9, 0.72, 1)
 light_range = 9.5
 
-[node name="GymLight2" type="Node3D" parent="." unique_id=549118475]
+[node name="GymLight2" type="Node3D" parent="." unique_id=18798847]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 4.8, -5)
 script = ExtResource("17")
 model = "ceiling_light"
@@ -243,7 +243,7 @@ light_energy = 2.2
 light_color = Color(1, 0.9, 0.72, 1)
 light_range = 9.5
 
-[node name="GymLight3" type="Node3D" parent="." unique_id=304884350]
+[node name="GymLight3" type="Node3D" parent="." unique_id=1212838027]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 4.8, 1)
 script = ExtResource("17")
 model = "ceiling_light"
@@ -252,7 +252,7 @@ light_energy = 2.2
 light_color = Color(1, 0.9, 0.72, 1)
 light_range = 9.5
 
-[node name="GymLight4" type="Node3D" parent="." unique_id=1870672178]
+[node name="GymLight4" type="Node3D" parent="." unique_id=346668019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 4.8, 1)
 script = ExtResource("17")
 model = "ceiling_light"
@@ -261,7 +261,7 @@ light_energy = 2.2
 light_color = Color(1, 0.9, 0.72, 1)
 light_range = 9.5
 
-[node name="GymLight5" type="Node3D" parent="." unique_id=2133388195]
+[node name="GymLight5" type="Node3D" parent="." unique_id=1396123162]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 4.8, 7)
 script = ExtResource("17")
 model = "ceiling_light"
@@ -270,7 +270,7 @@ light_energy = 2.2
 light_color = Color(1, 0.9, 0.72, 1)
 light_range = 9.5
 
-[node name="GymLight6" type="Node3D" parent="." unique_id=1339203386]
+[node name="GymLight6" type="Node3D" parent="." unique_id=894204727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 4.8, 7)
 script = ExtResource("17")
 model = "ceiling_light"
@@ -279,93 +279,93 @@ light_energy = 2.2
 light_color = Color(1, 0.9, 0.72, 1)
 light_range = 9.5
 
-[node name="WallPanel1" type="Node3D" parent="." unique_id=1837700998]
+[node name="WallPanel1" type="Node3D" parent="." unique_id=331892031]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.88, 1.7, -8)
 script = ExtResource("17")
 model_scale = 1.6
 rot = 90.0
 dim_part = "Core"
 
-[node name="WallPanel2" type="Node3D" parent="." unique_id=1175592064]
+[node name="WallPanel2" type="Node3D" parent="." unique_id=1963910580]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.88, 1.7, -1)
 script = ExtResource("17")
 model_scale = 1.6
 rot = 90.0
 dim_part = "Core"
 
-[node name="WallPanel3" type="Node3D" parent="." unique_id=1410552511]
+[node name="WallPanel3" type="Node3D" parent="." unique_id=247727395]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.88, 1.7, 6)
 script = ExtResource("17")
 model_scale = 1.6
 rot = 90.0
 dim_part = "Core"
 
-[node name="WallPanel4" type="Node3D" parent="." unique_id=353444228]
+[node name="WallPanel4" type="Node3D" parent="." unique_id=542532055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.88, 1.7, -8)
 script = ExtResource("17")
 model_scale = 1.6
 rot = -90.0
 dim_part = "Core"
 
-[node name="WallPanel5" type="Node3D" parent="." unique_id=1747687932]
+[node name="WallPanel5" type="Node3D" parent="." unique_id=282557934]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.88, 1.7, -1)
 script = ExtResource("17")
 model_scale = 1.6
 rot = -90.0
 dim_part = "Core"
 
-[node name="WallPanel6" type="Node3D" parent="." unique_id=1852735094]
+[node name="WallPanel6" type="Node3D" parent="." unique_id=1657455908]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.88, 1.7, 6)
 script = ExtResource("17")
 model_scale = 1.6
 rot = -90.0
 dim_part = "Core"
 
-[node name="vm_gym_in" type="Marker3D" parent="." unique_id=780300713]
+[node name="vm_gym_in" type="Marker3D" parent="." unique_id=1796754721]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.3)
 script = ExtResource("18")
 facing = 3
 
-[node name="GymArenaCenter" type="Marker3D" parent="." unique_id=1442223586]
+[node name="GymArenaCenter" type="Marker3D" parent="." unique_id=363791824]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 
-[node name="SurgeSpot" type="Marker3D" parent="." unique_id=1868328778]
+[node name="SurgeSpot" type="Marker3D" parent="." unique_id=998015560]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, -9.8)
 
-[node name="SurgeCatwalkSpot" type="Marker3D" parent="." unique_id=71232435]
+[node name="SurgeCatwalkSpot" type="Marker3D" parent="." unique_id=317089775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0.02, -1)
 
-[node name="PlayerCatwalkSpot" type="Marker3D" parent="." unique_id=1083384154]
+[node name="PlayerCatwalkSpot" type="Marker3D" parent="." unique_id=456454404]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0.02, -1)
 
-[node name="DwayneSpot" type="Marker3D" parent="." unique_id=1010299903]
+[node name="DwayneSpot" type="Marker3D" parent="." unique_id=1987096881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3, 0, 2)
 
-[node name="BailySpot" type="Marker3D" parent="." unique_id=1093976750]
+[node name="BailySpot" type="Marker3D" parent="." unique_id=1103184400]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.3, 0, 2)
 
-[node name="TuckerSpot" type="Marker3D" parent="." unique_id=1795711959]
+[node name="TuckerSpot" type="Marker3D" parent="." unique_id=1873374583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -7.6)
 
-[node name="WallArc1" type="Marker3D" parent="." unique_id=1007604704]
+[node name="WallArc1" type="Marker3D" parent="." unique_id=565077921]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.55, 1.7, -8)
 
-[node name="WallArc2" type="Marker3D" parent="." unique_id=985481240]
+[node name="WallArc2" type="Marker3D" parent="." unique_id=1301986137]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.55, 1.7, -1)
 
-[node name="WallArc3" type="Marker3D" parent="." unique_id=1774160740]
+[node name="WallArc3" type="Marker3D" parent="." unique_id=261422741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.55, 1.7, 6)
 
-[node name="WallArc4" type="Marker3D" parent="." unique_id=1595825001]
+[node name="WallArc4" type="Marker3D" parent="." unique_id=426468095]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.55, 1.7, -8)
 
-[node name="WallArc5" type="Marker3D" parent="." unique_id=440218233]
+[node name="WallArc5" type="Marker3D" parent="." unique_id=2073102618]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.55, 1.7, -1)
 
-[node name="WallArc6" type="Marker3D" parent="." unique_id=1299651100]
+[node name="WallArc6" type="Marker3D" parent="." unique_id=1203684161]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.55, 1.7, 6)
 
-[node name="ExitDoor" parent="." unique_id=640690329 instance=ExtResource("19")]
+[node name="ExitDoor" parent="." unique_id=501512772 instance=ExtResource("19")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.9)
 target_scene = "res://scenes/world/overworld.tscn"
 target_spawn = "gym_door"

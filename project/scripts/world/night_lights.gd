@@ -26,6 +26,7 @@ const WINDOW_DARK: = Color(0.16, 0.08, 0.02)
 
 var light: OmniLight3D
 var window_mats: Array = []
+var lamp_mats: Array[ShaderMaterial] = []
 
 var _light_base: = 0.0
 var _lamps: = 0.0
@@ -63,6 +64,9 @@ func _apply() -> void :
 	if light:
 		light.light_energy = _light_base * _lamps * (1.0 if _budget else 0.0)
 		light.visible = lit
+
+	for m in lamp_mats:
+		m.set_shader_parameter("lamp_energy", _lamps)
 	for m in window_mats:
 		m.emission_energy_multiplier = WINDOW_ENERGY * _windows
 		var base: Color = m.get_meta("window_base", Color.WHITE)

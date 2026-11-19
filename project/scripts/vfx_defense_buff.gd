@@ -10,9 +10,9 @@ const CONFIG: = {
 	"meditate": {"fx": "psych_up", "size": 0.68, "ahead": 0.0}, 
 	"curse": {"fx": "curse", "size": 1.2, "ahead": 0.0}, 
 	"helping_hand": {"fx": "helping_hand", "size": 1.5, "ahead": 0.0}, 
-	"foresight": {"fx": "foresight_glass", "size": 1.2, "ahead": 0.0}, 
 	"splash": {"fx": "water_spout_splash", "size": 1.0, "ahead": 0.0}, 
 	"water_sport": {"fx": "water_sport", "size": 1.5, "ahead": 0.0}, 
+	"mud_sport": {"fx": "mud_shot_ball_small", "size": 1.5, "ahead": 0.0}, 
 	"harden": {"fx": "harden_rse", "size": 1.2, "ahead": 0.0}, 
 	"defense_curl": {"fx": "defense_curl", "size": 1.2, "ahead": 0.0}, 
 	"withdraw": {"fx": "withdraw", "size": 1.2, "ahead": 0.22}, 
@@ -40,7 +40,7 @@ func _ready() -> void :
 	_entry = PmdFx.entry(CONFIG[move_id].fx)
 	_texture = load("res://assets/vfx/pmd/%s.png" % CONFIG[move_id].fx)
 	_duration = 0.42 if move_id == "withdraw" else float(_entry.frames) / float(_entry.fps)
-	if move_id == "water_sport":
+	if move_id in ["water_sport", "mud_sport"]:
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		_duration = 1.1
 		_water_origin = body.global_position
@@ -58,7 +58,7 @@ func _process(delta: float) -> void :
 	if not is_instance_valid(body) or not body.alive():
 		queue_free()
 		return
-	age += delta * (1.0 if move_id == "water_sport" else body.combat.battle_speed())
+	age += delta * (1.0 if move_id in ["water_sport", "mud_sport"] else body.combat.battle_speed())
 	if move_id == "charge" and not _popped and age >= _duration * 0.82:
 		_popped = true
 		Vfx.cast_light(body, {"energy": 2.6, "range": 5.0, "attack": 0.0, 
@@ -77,15 +77,12 @@ func _draw() -> void :
 	var at: = cam.unproject_position(Vfx._status_move_anchor(body, 0.53, float(cfg.ahead)))
 	var feet: Vector3 = body.sprite.global_position
 	var hp: = absf(cam.unproject_position(feet + Vector3.UP * body.look_height()).y - cam.unproject_position(feet).y)
-	if move_id == "water_sport":
+	if move_id in ["water_sport", "mud_sport"]:
 		_draw_water(cam, hp)
 		return
-	if move_id in ["agility", "meditate", "growth", "foresight"]:
+	if move_id in ["agility", "meditate", "growth"]:
 		at.y -= hp * (0.42 if move_id != "growth" else 0.3)
-	if move_id == "foresight":
-		at.x += hp * 0.35
-		at.y += hp * 0.42
-	elif move_id == "splash":
+	if move_id == "splash":
 		at.y += hp * 0.48
 	var frame: = mini(int(_entry.frames) - 1, int(age * (5.0 if move_id == "focus_energy" else float(_entry.fps))))
 	var alpha: = clampf((_duration - age) / 0.065, 0.0, 1.0)

@@ -23,7 +23,9 @@ var _quality: PkOptionRow
 var _resolution_info: Label
 var _resolution: PkOptionRow
 var _tips: PkOptionRow
+var _discord: PkOptionRow
 var _first_mon: PkOptionRow
+var _zoom_battle: PkOptionRow
 var _analytics: PkOptionRow
 var _perf_log: PkOptionRow
 var _controls_row: PkOptionRow
@@ -74,8 +76,12 @@ func _init() -> void :
 	_resolution.changed.connect( func(v): Settings.set_value("resolution", v))
 	_tips = PkOptionRow.make("BATTLE TIPS", PkOptionRow.Kind.TOGGLE, Settings.battle_tips)
 	_tips.changed.connect( func(v): Settings.set_value("battle_tips", v))
+	_discord = PkOptionRow.make("DISCORD STATUS", PkOptionRow.Kind.TOGGLE, Settings.discord)
+	_discord.changed.connect( func(v): Settings.set_value("discord", v))
 	_first_mon = PkOptionRow.make("SEND FIRST POKÉMON", PkOptionRow.Kind.TOGGLE, Settings.first_mon)
 	_first_mon.changed.connect( func(v): Settings.set_value("first_mon", v))
+	_zoom_battle = PkOptionRow.make("CINEMATIC BATTLES", PkOptionRow.Kind.TOGGLE, Settings.zoom_battle)
+	_zoom_battle.changed.connect( func(v): Settings.set_value("zoom_battle", v))
 
 	_analytics = PkOptionRow.make("SEND PLAY DATA", PkOptionRow.Kind.TOGGLE, Settings.analytics == 1)
 	_analytics.changed.connect( func(v): Analytics.set_consent(v, "options"))
@@ -83,7 +89,9 @@ func _init() -> void :
 	_bindings_row.activated.connect(_open_bindings)
 	_controls_row = PkOptionRow.make("CONTROLS", PkOptionRow.Kind.ACTION, 0)
 	_controls_row.activated.connect(_open_controls)
-	var rows: = [_speed, _battle_speed, _ai_diff, _music, _sound, _window, _quality, _resolution, _tips, _first_mon, _analytics, _bindings_row, _controls_row]
+	var rows: = [_speed, _battle_speed, _ai_diff, _music, _sound, _window, _quality, _resolution, _tips, _first_mon, _zoom_battle, _analytics, _bindings_row, _controls_row]
+	if DiscordPresence.available:
+		rows.insert(rows.find(_analytics) + 1, _discord)
 
 
 	if Debug.enabled or SpikeLog.on():
@@ -161,6 +169,7 @@ func open() -> void :
 		_resolution.set_value_silent(Settings.resolution)
 	_tips.set_value_silent(Settings.battle_tips)
 	_first_mon.set_value_silent(Settings.first_mon)
+	_zoom_battle.set_value_silent(Settings.zoom_battle)
 	if is_instance_valid(_analytics):
 		_analytics.set_value_silent(Settings.analytics == 1)
 	if is_instance_valid(_perf_log):

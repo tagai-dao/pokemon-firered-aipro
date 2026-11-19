@@ -8,10 +8,10 @@
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="6"]
 [ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="7"]
 
-[node name="Route11EastGate" type="Node3D" unique_id=151805368]
+[node name="Route11EastGate" type="Node3D" unique_id=396611945]
 metadata/music = "None"
 
-[node name="Room" type="Node3D" parent="." unique_id=572621162]
+[node name="Room" type="Node3D" parent="." unique_id=699139992]
 script = ExtResource("1")
 size = Vector2(12, 9)
 layout_quarter_turns = 3
@@ -23,58 +23,58 @@ exit_north_width = 4.0
 wainscot_height = 0.7
 wainscot_color = Color(0.55, 0.58, 0.62, 1)
 
-[node name="Props" type="Node3D" parent="." unique_id=1955313278]
+[node name="Props" type="Node3D" parent="." unique_id=1896959944]
 
-[node name="RunnerEdge" type="Node3D" parent="Props" unique_id=176236853]
+[node name="RunnerEdge" type="Node3D" parent="Props" unique_id=1747080695]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.011, 0)
 script = ExtResource("4")
 size = Vector3(10.2, 0.02, 4.3)
 color = Color(0.62, 0.52, 0.34, 1)
 collide = false
 
-[node name="Runner" type="Node3D" parent="Props" unique_id=1169221639]
+[node name="Runner" type="Node3D" parent="Props" unique_id=1454419815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.017, 0)
 script = ExtResource("4")
 size = Vector3(10, 0.02, 4)
 color = Color(0.64, 0.48, 0.3, 1)
 collide = false
 
-[node name="PlantNW" type="Node3D" parent="Props" unique_id=301413257]
+[node name="PlantNW" type="Node3D" parent="Props" unique_id=2056078997]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, -3.7)
 script = ExtResource("5")
 model = "furniture/pottedPlant"
 rot = 270.0
 model_scale = 2.4
 
-[node name="PlantSE" type="Node3D" parent="Props" unique_id=890042531]
+[node name="PlantSE" type="Node3D" parent="Props" unique_id=302702234]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, 3.7)
 script = ExtResource("5")
 model = "furniture/pottedPlant"
 rot = 270.0
 model_scale = 2.4
 
-[node name="Lamp0" type="OmniLight3D" parent="." unique_id=1668637932]
+[node name="Lamp0" type="OmniLight3D" parent="." unique_id=88398088]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 light_color = Color(1, 0.86, 0.68, 1)
 light_energy = 0.8
 omni_range = 14.0
 
-[node name="NorthDoor" parent="." unique_id=1687163515 instance=ExtResource("6")]
+[node name="NorthDoor" parent="." unique_id=1096192068 instance=ExtResource("6")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.65, 0, 0)
 target_scene = "res://scenes/world/overworld.tscn"
 target_spawn = "r11_gate_e_out"
 
-[node name="r11_gate_in" type="Marker3D" parent="." unique_id=1834166191]
+[node name="r11_gate_in" type="Marker3D" parent="." unique_id=866771438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, 0)
 script = ExtResource("7")
 facing = 2
 
-[node name="r11_gate_e_in" type="Marker3D" parent="." unique_id=199341021]
+[node name="r11_gate_e_in" type="Marker3D" parent="." unique_id=1832552124]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 0)
 script = ExtResource("7")
 facing = 1
 
-[node name="ExitDoor" parent="." unique_id=579612043 instance=ExtResource("6")]
+[node name="ExitDoor" parent="." unique_id=1389530921 instance=ExtResource("6")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.65, 0, 0)
 target_scene = "res://scenes/world/overworld.tscn"
 target_spawn = "r11_gate"

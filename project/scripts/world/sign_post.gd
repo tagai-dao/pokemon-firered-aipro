@@ -4,8 +4,12 @@ extends Node3D
 const Props: = preload("res://scripts/world/props.gd")
 
 @export var title: = "Sign"
+
+@export var inscription: = "WELCOME TO\nPALLET TOWN"
 @export var lines: PackedStringArray = PackedStringArray(["..."])
 @export var model: = "nature/sign"
+
+@export var board_texts: PackedStringArray = PackedStringArray()
 @export var model_scale: = 2.2
 
 
@@ -41,7 +45,28 @@ func _ready() -> void :
 		var opts: = {"scale": model_scale, "collide": "box", "rot": model_rot, "tint": model_tint}
 		if model_billboard:
 			opts["billboard"] = true
-		Props.place(self, model, global_position, opts)
+		var inst: = Props.place(self, model, global_position, opts)
+		if model == "pewter_kit/signpost" and board_texts.size() == 2:
+			for i in 2:
+				var board: = Label3D.new()
+				board.text = board_texts[i]
+				board.font_size = 32
+				board.pixel_size = 0.0013
+				board.modulate = Color("593a20")
+				board.outline_size = 0
+				board.position = Vector3(-0.075 if i == 0 else 0.08, 0.665 if i == 0 else 0.42, 0.09)
+				inst.add_child(board)
+				Props.pallet_decor(board)
+		if model == "pallet_kit/town_sign":
+			var label: = Label3D.new()
+			label.text = inscription
+			label.font_size = 40
+			label.pixel_size = 0.002
+			label.modulate = Color("593a20")
+			label.outline_size = 0
+			label.position = Vector3(0, 0.59, 0.1)
+			inst.add_child(label)
+			Props.pallet_decor(label)
 
 
 func prompt_verb() -> String:

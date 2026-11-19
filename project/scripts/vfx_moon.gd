@@ -96,7 +96,7 @@ func _draw() -> void :
 			draw_texture_rect_region(_sheet, Rect2(pos - size * 0.5, size), Rect2(int(age * 24.0) % 12 * 32, 0, 32, 32))
 		for i in shares.size():
 			var t: = age - arrival_time(i)
-			if gains[i] <= 0 or t < 0.0 or t >= 0.3:
+			if not arrived[i] or t < 0.0 or t >= 0.3:
 				continue
 			_draw_heal(cam, hh, t)
 	elif move == "heal" and is_instance_valid(body):

@@ -164,7 +164,7 @@ func _walk_to_mart(story: Node, game: Node) -> void:
 		if is_instance_valid(door):
 			var x := door.global_position.x
 			var z := door.global_position.z
-			await story._walk_chain([Vector2(0.0, z + 1.05), Vector2(x, z + 1.05), Vector2(x, z)])
+			await story._walk_chain([Vector2(0.0, z + 2.8), Vector2(x, z + 2.8), Vector2(x, z)])
 		else:
 			printerr("Could not find Viridian Poké Mart door")
 	await story._await_transition()
@@ -176,13 +176,14 @@ func _walk_to_lab(story: Node, game: Node) -> void:
 	await story._leave_room("PokeMart")
 	await story._await_transition()
 	if is_instance_valid(game.get_player()):
-		var chain: Array = [Vector2(16.197, -145.3), Vector2(0.0, -145.3)]
+		var door := current_scene.find_child("Door_pokemart", true, false) as Area3D
+		var chain: Array = [Vector2(door.global_position.x, door.global_position.z + 2.8), Vector2(0.0, door.global_position.z + 2.8)]
 		chain.append_array(story._reversed(story.W_SPINE_TO_VIRIDIAN))
 		await story._walk_chain(chain)
-		var door := current_scene.find_child("Door_lab", true, false) as Area3D
-		if is_instance_valid(door):
-			var x := door.global_position.x
-			var z := door.global_position.z
+		var lab_door := current_scene.find_child("Door_lab", true, false) as Area3D
+		if is_instance_valid(lab_door):
+			var x := lab_door.global_position.x
+			var z := lab_door.global_position.z
 			await story._walk_chain([Vector2(0, z + 3.1), Vector2(x, z + 3.1), Vector2(x, z)])
 	await story._await_transition()
 	await story._wait_flag("parcel_delivered", 20.0)

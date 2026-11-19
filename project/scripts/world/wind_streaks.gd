@@ -419,7 +419,7 @@ func _build_leaf_meshes(theme_id: String) -> void :
 			n.queue_free()
 	_leaf_mm.clear()
 	_theme_id = theme_id
-	_leaf_scale = PETAL_SIZE if theme_id == "petal_pink" else LEAF_SIZE
+	_leaf_scale = 0.18 if theme_id == "leaf_pallet" else (PETAL_SIZE if theme_id == "petal_pink" else LEAF_SIZE)
 	var quad: = QuadMesh.new()
 	quad.size = Vector2.ONE
 	for v in 3:
@@ -432,7 +432,9 @@ func _build_leaf_meshes(theme_id: String) -> void :
 			at.atlas = strip
 			at.region = Rect2(f * frame, 0, frame, frame)
 			var m: = StandardMaterial3D.new()
-			m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			m.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+			m.roughness = 1.0
+			m.metallic_specular = 0.0
 			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 			m.alpha_scissor_threshold = 0.5
 			m.albedo_texture = at
@@ -498,6 +500,9 @@ func _update_piles(delta: float, g: float, high: bool, w: Node) -> void :
 		if lifting and not pile.lifted:
 			pile.lifted = true
 			for leaf in pile.leaves:
+
+				if _theme_id == "leaf_pallet" and _rng.randf() > 0.35:
+					continue
 				leaf.pending_lift = true
 				leaf.delay = _rng.randf_range(0.0, 0.5)
 			_spawn_at(pile.anchor + Vector3.UP * 0.15, w)
@@ -538,7 +543,9 @@ func _try_seed(key: Vector2i, center: Vector3, focus: Vector3) -> Pile:
 		leaf.home.y = _ground(leaf.home, gy) + 0.02
 		leaf.pos = leaf.home
 		leaf.ground = leaf.home.y
-		leaf.variant = rng.randi() % 3
+
+		var variant: = rng.randi_range(0, 4) if _theme_id == "leaf_pallet" else rng.randi() % 3
+		leaf.variant = (2 if variant == 4 else variant % 2) if _theme_id == "leaf_pallet" else variant
 		leaf.yaw = rng.randf() * TAU
 		leaf.tilt = deg_to_rad(rng.randf_range(-82.0, -58.0))
 		leaf.phase = rng.randf() * TAU
@@ -588,7 +595,7 @@ func _lift(leaf: Leaf, dir: Vector2, g: float) -> void :
 		land_xz = Vector2(leaf.pos.x, leaf.pos.z) + dir * (dist * (1.0 - 0.25 * (i + 1)))
 	var land: = Vector3(land_xz.x, _ground(Vector3(land_xz.x, 0.0, land_xz.y), leaf.ground), land_xz.y)
 	leaf.begin_air(leaf.pos, land, _rng.randf_range(AIR_TIME_MIN, AIR_TIME_MAX), 
-		AIR_HEIGHT * _rng.randf_range(0.7, 1.2), AIR_SWIRL * _rng.randf_range(0.6, 1.3), 
+		(0.45 if _theme_id == "leaf_pallet" else AIR_HEIGHT) * _rng.randf_range(0.7, 1.2), AIR_SWIRL * _rng.randf_range(0.6, 1.3), 
 		Vector3(lateral.x, 0.0, lateral.y), _rng.randf() * TAU)
 
 
@@ -598,7 +605,7 @@ func _skitter(leaf: Leaf, dir: Vector2) -> void :
 	var land: = leaf.pos + Vector3(dir.x, 0.0, dir.y) * dist\
 	+ Vector3(_rng.randf_range(-0.2, 0.2), 0.0, _rng.randf_range(-0.2, 0.2))
 	land.y = _ground(land, leaf.ground)
-	leaf.begin_air(leaf.pos, land, SKITTER_TIME * _rng.randf_range(0.8, 1.2), 0.12, 0.08, 
+	leaf.begin_air(leaf.pos, land, SKITTER_TIME * _rng.randf_range(0.8, 1.2), 0.06 if _theme_id == "leaf_pallet" else 0.12, 0.08, 
 		Vector3( - dir.y, 0.0, dir.x), _rng.randf() * TAU)
 
 
@@ -714,9 +721,13 @@ func _theme() -> String:
 	var zid: = ""
 	if _streamer != null:
 		zid = _streamer.active
+	return theme_for_zone(zid)
+
+
+static func theme_for_zone(zid: String) -> String:
 	match zid:
-		"pallet_town":
-			return "petal_pink"
+		"pallet_town", "pallet_woods":
+			return "leaf_pallet"
 		"viridian_forest":
 			return "leaf_green"
 		_:

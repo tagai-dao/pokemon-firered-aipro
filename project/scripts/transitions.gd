@@ -4,6 +4,8 @@ extends Node
 
 const CreatureDef: = preload("res://scripts/creature.gd")
 const PkLoadingScript: = preload("res://scripts/ui/kit/pk_loading.gd")
+const AsyncAssets: = preload("res://scripts/async_assets.gd")
+const PokemonSprites: = preload("res://scripts/pokemon_sprites.gd")
 
 
 const GROUND_LAYER: = 4
@@ -102,6 +104,8 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 			preload("res://scripts/pokemon_sprites.gd").release_scene_cache()
 			preload("res://scripts/interiors/interior_rooms.gd").release_scene_cache()
 		var _p1_load: = Time.get_ticks_usec()
+		if _fader.modulate.a >= 0.99:
+			await _unload_current()
 		await _change_scene(scene_path)
 		P1Prof.span("go_to %s change_scene" % _p1_tag, Time.get_ticks_usec() - _p1_load)
 		var _p1_prev: = Time.get_ticks_usec()
@@ -173,6 +177,23 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 func _same_scene(scene_path: String) -> bool:
 	var cs: = get_tree().current_scene
 	return cs != null and cs.scene_file_path == scene_path
+
+
+
+
+
+
+func _unload_current() -> void :
+	var old: = get_tree().current_scene
+	if old != null:
+		old.queue_free()
+		while is_instance_valid(old):
+			await get_tree().process_frame
+	await AsyncAssets.release_abandoned()
+	for _i in 2:
+		await get_tree().process_frame
+	var sprites: = PokemonSprites.trim(PokemonSprites.party_keys(Game.party))
+	print("[transitions] freed %d cached models/materials, %d species sprites" % [preload("res://scripts/world/props.gd").trim_unused(), sprites])
 
 
 
@@ -325,6 +346,9 @@ func water_rects() -> Array:
 var _bank_cache: Array = []
 var _bank_frame: = -1
 
+
+var _zone_banks: = {}
+
 func water_banks() -> Array:
 	var frame: = Engine.get_physics_frames()
 	if frame == _bank_frame:
@@ -336,6 +360,7 @@ func water_banks() -> Array:
 			for b in src.water_banks():
 				out.append(b)
 
+	var live: = {}
 	var streamer: = get_tree().get_first_node_in_group("zone_streamer")
 	if streamer != null:
 		for id in streamer.loaded:
@@ -343,8 +368,15 @@ func water_banks() -> Array:
 			var w: Node = zn.get_node_or_null("World") if is_instance_valid(zn) else null
 			if w == null or not w.data:
 				continue
-			for body in Water.bodies(w.data.get("water", []), str(w.data.get("id", ""))):
-				out.append_array(Water.body_strips(body))
+			var key: = w.get_instance_id()
+			if not _zone_banks.has(key):
+				var strips: Array = []
+				for body in Water.bodies(w.data.get("water", []), str(w.data.get("id", ""))):
+					strips.append_array(Water.body_strips(body))
+				_zone_banks[key] = strips
+			live[key] = _zone_banks[key]
+			out.append_array(_zone_banks[key])
+	_zone_banks = live
 	_bank_cache = out
 	return out
 
@@ -417,7 +449,37 @@ func has_levelled_water() -> bool:
 
 
 
+
+
+
+const WATER_CELL: = 4.0
+var _water_cells: = {}
+var _cells_src: Array = []
+var _cells_hash: = 0
+var _cells_ready: = false
+
+
+func _in_water_cell(rects: Array, x: float, z: float) -> bool:
+
+
+	if not _cells_ready or not is_same(rects, _cells_src):
+		_cells_src = rects
+		var h: = hash(rects)
+		if not _cells_ready or h != _cells_hash:
+			_cells_ready = true
+			_cells_hash = h
+			_water_cells = {}
+			for item in rects:
+				var r: Rect2 = item
+				for cx in range(floori(r.position.x / WATER_CELL), floori(r.end.x / WATER_CELL) + 1):
+					for cz in range(floori(r.position.y / WATER_CELL), floori(r.end.y / WATER_CELL) + 1):
+						_water_cells[Vector2i(cx, cz)] = true
+	return _water_cells.has(Vector2i(floori(x / WATER_CELL), floori(z / WATER_CELL)))
+
+
 func surface_at(x: float, z: float) -> int:
+	if not _in_water_cell(water_rects(), x, z):
+		return Water.Surface.GROUND
 
 	for b in bridge_rects():
 		if (b as Rect2).has_point(Vector2(x, z)):

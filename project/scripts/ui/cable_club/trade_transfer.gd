@@ -259,7 +259,7 @@ func _mon_sprite(mon) -> TextureRect:
 	tr.position = Vector2(520, 210)
 	tr.size = Vector2(240, 240)
 	tr.pivot_offset = Vector2(120, 120)
-	tr.set_species(String(mon.species))
+	tr.set_species(String(mon.species), mon.shiny)
 	tr.modulate.a = 0.0
 	return tr
 
@@ -349,7 +349,7 @@ class _ResultCard extends Control:
 		_portrait.position = Vector2(ClubUi.RESULT.get_center().x - 110.0, ClubUi.RESULT.position.y + 78.0)
 		_portrait.size = Vector2(220, 220)
 		add_child(_portrait)
-		_portrait.visible = _portrait.show_model(String(_mon.species))
+		_portrait.visible = _portrait.show_model(String(_mon.species), _mon.shiny)
 
 	var _mon
 	var _peer: = "your friend"

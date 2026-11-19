@@ -6,475 +6,676 @@
 [ext_resource type="Script" uid="uid://clw8juc1sypgx" path="res://scripts/tall_grass.gd" id="4"]
 [ext_resource type="Script" uid="uid://b3thag1pwxb7w" path="res://scripts/spawn_zone.gd" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="6"]
-[ext_resource type="Texture2D" uid="uid://dup4crndo4a0y" path="res://assets/sprites/npc_youngster.png" id="7"]
-[ext_resource type="Texture2D" uid="uid://cnqf781ybynr0" path="res://assets/sprites/npc_kid.png" id="8"]
-[ext_resource type="Texture2D" uid="uid://b7n6omo444yle" path="res://assets/sprites/npc_lass.png" id="9"]
-[ext_resource type="Texture2D" uid="uid://bc254ht080h63" path="res://assets/sprites/npc_camper.png" id="10"]
-[ext_resource type="Script" uid="uid://cg51640j4full" path="res://scripts/trainer.gd" id="11"]
-[ext_resource type="Texture2D" uid="uid://duddxie5oglw7" path="res://assets/sprites/npc_bug_catcher.png" id="12"]
-[ext_resource type="Script" uid="uid://cfra8s1cw4euk" path="res://scripts/world/sign_post.gd" id="13"]
-[ext_resource type="Script" uid="uid://duiuago7coixe" path="res://scripts/world/item_pickup.gd" id="14"]
-[ext_resource type="Script" uid="uid://cq5o0taun2ekv" path="res://scripts/world/static_mon.gd" id="15"]
-[ext_resource type="Script" uid="uid://c2emrqjhvd58b" path="res://scripts/world/story_trigger.gd" id="16"]
+[ext_resource type="Script" uid="uid://dxmrumj5sjjha" path="res://scripts/world/town_visitor.gd" id="7"]
+[ext_resource type="Texture2D" uid="uid://dup4crndo4a0y" path="res://assets/sprites/npc_youngster.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://cnqf781ybynr0" path="res://assets/sprites/npc_kid.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://b7n6omo444yle" path="res://assets/sprites/npc_lass.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://bc254ht080h63" path="res://assets/sprites/npc_camper.png" id="11"]
+[ext_resource type="Script" uid="uid://bftcksngdkuvt" path="res://scripts/world/route_trainer.gd" id="12"]
+[ext_resource type="Texture2D" uid="uid://duddxie5oglw7" path="res://assets/sprites/npc_bug_catcher.png" id="13"]
+[ext_resource type="Script" uid="uid://cfra8s1cw4euk" path="res://scripts/world/sign_post.gd" id="14"]
+[ext_resource type="Script" uid="uid://duiuago7coixe" path="res://scripts/world/item_pickup.gd" id="15"]
+[ext_resource type="Script" uid="uid://cq5o0taun2ekv" path="res://scripts/world/static_mon.gd" id="16"]
+[ext_resource type="Script" uid="uid://c2emrqjhvd58b" path="res://scripts/world/story_trigger.gd" id="17"]
 
-[node name="Zone_viridian_forest" type="Node3D" unique_id=306346447]
+[node name="Zone_viridian_forest" type="Node3D" unique_id=804275818]
 script = ExtResource("1")
 zone_id = "viridian_forest"
 display_name = "VIRIDIAN FOREST"
 
-[node name="World" type="Node3D" parent="." unique_id=1927770509]
+[node name="World" type="Node3D" parent="." unique_id=1128044413]
 script = ExtResource("2")
 map_file = "res://data/maps/viridian_forest.json"
 
-[node name="Doors" type="Node3D" parent="." unique_id=622979867]
+[node name="Doors" type="Node3D" parent="." unique_id=1580068611]
 
-[node name="vf_south" type="Marker3D" parent="Doors" unique_id=1035664656]
+[node name="vf_south" type="Marker3D" parent="Doors" unique_id=273462055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -258)
 script = ExtResource("3")
 
-[node name="vf_north" type="Marker3D" parent="Doors" unique_id=410669394]
+[node name="vf_north" type="Marker3D" parent="Doors" unique_id=2050831829]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -350.5)
 script = ExtResource("3")
 
-[node name="vf_mid" type="Marker3D" parent="Doors" unique_id=1133973844]
+[node name="vf_mid" type="Marker3D" parent="Doors" unique_id=2021624510]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -313)
 script = ExtResource("3")
 
-[node name="TallGrass" type="Node3D" parent="." unique_id=645330309]
+[node name="vf_ferns" type="Marker3D" parent="Doors" unique_id=1980373405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -266)
+script = ExtResource("3")
 
-[node name="Grass1" type="Area3D" parent="TallGrass" unique_id=1029592947]
+[node name="vf_hornbeams" type="Marker3D" parent="Doors" unique_id=695168104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -296)
+script = ExtResource("3")
+
+[node name="vf_birches" type="Marker3D" parent="Doors" unique_id=477438947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.5, 0, -267)
+script = ExtResource("3")
+
+[node name="vf_logs" type="Marker3D" parent="Doors" unique_id=371584103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0, -296)
+script = ExtResource("3")
+
+[node name="vf_ancients" type="Marker3D" parent="Doors" unique_id=5479496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0, -329)
+script = ExtResource("3")
+
+[node name="vf_light" type="Marker3D" parent="Doors" unique_id=1837247816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -344)
+script = ExtResource("3")
+
+[node name="vf_butterfree_entry" type="Marker3D" parent="Doors" unique_id=1737637682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, 0, -270)
+script = ExtResource("3")
+
+[node name="vf_beedrill_entry" type="Marker3D" parent="Doors" unique_id=31627348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 0, -302)
+script = ExtResource("3")
+
+[node name="TallGrass" type="Node3D" parent="." unique_id=888660088]
+
+[node name="Grass1" type="Area3D" parent="TallGrass" unique_id=1366402548]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -266)
 script = ExtResource("4")
-size = Vector2(13.2, 11.2)
+size = Vector2(13.2, 6.8)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass2" type="Area3D" parent="TallGrass" unique_id=252258478]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -261.9)
+[node name="Grass2" type="Area3D" parent="TallGrass" unique_id=1335690050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -260.5)
 script = ExtResource("4")
-size = Vector2(13.2, 5)
+size = Vector2(11.2, 1.4)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass3" type="Area3D" parent="TallGrass" unique_id=953793279]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, -281)
+[node name="Grass3" type="Area3D" parent="TallGrass" unique_id=631404578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 0, -262.7)
 script = ExtResource("4")
-size = Vector2(8.2, 13.2)
+size = Vector2(1.3, 3)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass4" type="Area3D" parent="TallGrass" unique_id=61521392]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -279)
+[node name="Grass4" type="Area3D" parent="TallGrass" unique_id=677059451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.95, 0, -262.7)
 script = ExtResource("4")
-size = Vector2(6.2, 9.2)
+size = Vector2(1.3, 3)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass5" type="Area3D" parent="TallGrass" unique_id=2093791243]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.85, 0, -280.5)
+[node name="Grass5" type="Area3D" parent="TallGrass" unique_id=1072074869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, -280)
 script = ExtResource("4")
-size = Vector2(5.5, 12.2)
+size = Vector2(7.2, 8.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass6" type="Area3D" parent="TallGrass" unique_id=1424387703]
+[node name="Grass6" type="Area3D" parent="TallGrass" unique_id=737993269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 0, -280.5)
+script = ExtResource("4")
+size = Vector2(4.8, 8.2)
+encounter_table = "res://data/encounters/viridian_forest.json"
+
+[node name="Grass7" type="Area3D" parent="TallGrass" unique_id=1553347959]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -296.5)
 script = ExtResource("4")
-size = Vector2(12.2, 12.2)
+size = Vector2(11.2, 8.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass7" type="Area3D" parent="TallGrass" unique_id=1138128395]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, -296.5)
+[node name="Grass8" type="Area3D" parent="TallGrass" unique_id=1677156255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.55, 0, -296.5)
 script = ExtResource("4")
-size = Vector2(12.2, 12.2)
+size = Vector2(1.3, 8.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass8" type="Area3D" parent="TallGrass" unique_id=536477998]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -301)
+[node name="Grass9" type="Area3D" parent="TallGrass" unique_id=1298759228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.45, 0, -296.5)
 script = ExtResource("4")
-size = Vector2(7.2, 3.2)
+size = Vector2(1.3, 8.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass9" type="Area3D" parent="TallGrass" unique_id=1904186527]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -293)
+[node name="Grass10" type="Area3D" parent="TallGrass" unique_id=589314438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -318.8)
 script = ExtResource("4")
-size = Vector2(7.2, 5.2)
+size = Vector2(11.2, 2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass10" type="Area3D" parent="TallGrass" unique_id=1855938246]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -317.6)
+[node name="Grass11" type="Area3D" parent="TallGrass" unique_id=1150283042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 0, -316.6)
 script = ExtResource("4")
-size = Vector2(13.2, 6)
+size = Vector2(1.3, 2.4)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass11" type="Area3D" parent="TallGrass" unique_id=755517791]
+[node name="Grass12" type="Area3D" parent="TallGrass" unique_id=1642053599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.95, 0, -316.6)
+script = ExtResource("4")
+size = Vector2(1.3, 2.4)
+encounter_table = "res://data/encounters/viridian_forest.json"
+
+[node name="Grass13" type="Area3D" parent="TallGrass" unique_id=2129398394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -317.1)
 script = ExtResource("4")
-size = Vector2(13.2, 5)
+size = Vector2(11.2, 4.4)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass12" type="Area3D" parent="TallGrass" unique_id=502455850]
+[node name="Grass14" type="Area3D" parent="TallGrass" unique_id=1724648903]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0, -317.1)
 script = ExtResource("4")
-size = Vector2(8.2, 5)
+size = Vector2(6.2, 4.4)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass13" type="Area3D" parent="TallGrass" unique_id=270476381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.5, 0, -314.5)
+[node name="Grass15" type="Area3D" parent="TallGrass" unique_id=616851340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.5, 0, -315)
 script = ExtResource("4")
-size = Vector2(12.2, 11.2)
+size = Vector2(10.2, 8.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass14" type="Area3D" parent="TallGrass" unique_id=38366027]
+[node name="Grass16" type="Area3D" parent="TallGrass" unique_id=1162151991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.5, 0, -313.5)
 script = ExtResource("4")
-size = Vector2(12.2, 14.2)
+size = Vector2(10.2, 8.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass15" type="Area3D" parent="TallGrass" unique_id=1860318086]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.5, 0, -318)
+[node name="Grass17" type="Area3D" parent="TallGrass" unique_id=226000214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54, 0, -330)
 script = ExtResource("4")
-size = Vector2(8.2, 5.2)
+size = Vector2(4.4, 7.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass16" type="Area3D" parent="TallGrass" unique_id=1096717027]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.5, 0, -308.5)
+[node name="Grass18" type="Area3D" parent="TallGrass" unique_id=242507524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.5, 0, -323.8)
 script = ExtResource("4")
-size = Vector2(8.2, 4.2)
+size = Vector2(10.2, 0.8)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass17" type="Area3D" parent="TallGrass" unique_id=426842770]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.1, 0, -329.5)
+[node name="Grass19" type="Area3D" parent="TallGrass" unique_id=423229229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.95, 0, -325.9)
 script = ExtResource("4")
-size = Vector2(5, 12.2)
+size = Vector2(1.3, 3.4)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass18" type="Area3D" parent="TallGrass" unique_id=822741786]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.5, 0, -324.9)
+[node name="Grass20" type="Area3D" parent="TallGrass" unique_id=1634728181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.5, 0, -345)
 script = ExtResource("4")
-size = Vector2(12.2, 5)
+size = Vector2(10.2, 8.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass19" type="Area3D" parent="TallGrass" unique_id=1867623860]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.5, 0, -344)
+[node name="Grass21" type="Area3D" parent="TallGrass" unique_id=898297327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -347.5)
 script = ExtResource("4")
-size = Vector2(12.2, 11.2)
+size = Vector2(11.2, 4.4)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass20" type="Area3D" parent="TallGrass" unique_id=1558001781]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -347.6)
+[node name="Grass22" type="Area3D" parent="TallGrass" unique_id=1308791487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -333.95)
 script = ExtResource("4")
-size = Vector2(13.2, 6)
+size = Vector2(11.2, 0.3)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass21" type="Area3D" parent="TallGrass" unique_id=807548007]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -329)
+[node name="Grass23" type="Area3D" parent="TallGrass" unique_id=228003620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.95, 0, -329.85)
 script = ExtResource("4")
-size = Vector2(13.2, 13.2)
+size = Vector2(1.3, 7.9)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass22" type="Area3D" parent="TallGrass" unique_id=4503220]
+[node name="Grass24" type="Area3D" parent="TallGrass" unique_id=190481933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.05, 0, -329.85)
+script = ExtResource("4")
+size = Vector2(1.3, 7.9)
+encounter_table = "res://data/encounters/viridian_forest.json"
+
+[node name="Grass25" type="Area3D" parent="TallGrass" unique_id=509113302]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -330)
 script = ExtResource("4")
-size = Vector2(13.2, 13.2)
+size = Vector2(11.2, 8.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass23" type="Area3D" parent="TallGrass" unique_id=1591634121]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 0, -344.5)
+[node name="Grass26" type="Area3D" parent="TallGrass" unique_id=1663146330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -344.5)
 script = ExtResource("4")
-size = Vector2(5, 12.2)
+size = Vector2(4.4, 8.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass24" type="Area3D" parent="TallGrass" unique_id=22646724]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -273.5)
+[node name="Grass27" type="Area3D" parent="TallGrass" unique_id=1560487166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -267)
 script = ExtResource("4")
-size = Vector2(3.2, 26.2)
+size = Vector2(3.2, 7.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass25" type="Area3D" parent="TallGrass" unique_id=1961600263]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -273.5)
+[node name="Grass28" type="Area3D" parent="TallGrass" unique_id=1034948119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -281)
 script = ExtResource("4")
-size = Vector2(5.2, 26.2)
+size = Vector2(3.2, 7.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass26" type="Area3D" parent="TallGrass" unique_id=1843211404]
+[node name="Grass29" type="Area3D" parent="TallGrass" unique_id=1019608582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -267)
+script = ExtResource("4")
+size = Vector2(4.2, 7.2)
+encounter_table = "res://data/encounters/viridian_forest.json"
+
+[node name="Grass30" type="Area3D" parent="TallGrass" unique_id=880201579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -282)
+script = ExtResource("4")
+size = Vector2(4.2, 7.2)
+encounter_table = "res://data/encounters/viridian_forest.json"
+
+[node name="Grass31" type="Area3D" parent="TallGrass" unique_id=1885214165]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -282)
 script = ExtResource("4")
-size = Vector2(7.2, 9.2)
+size = Vector2(7.2, 7.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass27" type="Area3D" parent="TallGrass" unique_id=466821400]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -266)
+[node name="Grass32" type="Area3D" parent="TallGrass" unique_id=1352631254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -267)
 script = ExtResource("4")
-size = Vector2(7.2, 11.2)
+size = Vector2(7.2, 7.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass28" type="Area3D" parent="TallGrass" unique_id=978432044]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51, 0, -269)
+[node name="Grass33" type="Area3D" parent="TallGrass" unique_id=971709803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51, 0, -271)
 script = ExtResource("4")
-size = Vector2(11.2, 9.2)
+size = Vector2(13.2, 4.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass29" type="Area3D" parent="TallGrass" unique_id=652981695]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.5, 0, -296.5)
+[node name="Grass34" type="Area3D" parent="TallGrass" unique_id=1665816480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.5, 0, -294)
 script = ExtResource("4")
-size = Vector2(6.2, 12.2)
+size = Vector2(4.2, 6.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass30" type="Area3D" parent="TallGrass" unique_id=1695558404]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 0, -294)
+[node name="Grass35" type="Area3D" parent="TallGrass" unique_id=1993973251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51, 0, -290)
 script = ExtResource("4")
-size = Vector2(7.2, 6.2)
+size = Vector2(6.2, 4.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass31" type="Area3D" parent="TallGrass" unique_id=340354496]
+[node name="Grass36" type="Area3D" parent="TallGrass" unique_id=1851269080]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.5, 0, -267)
 script = ExtResource("4")
-size = Vector2(10.2, 9.2)
+size = Vector2(9.2, 7.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass32" type="Area3D" parent="TallGrass" unique_id=415903614]
+[node name="Grass37" type="Area3D" parent="TallGrass" unique_id=1139579159]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -344)
 script = ExtResource("4")
-size = Vector2(13.2, 11.2)
+size = Vector2(11.2, 8.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="Grass33" type="Area3D" parent="TallGrass" unique_id=420596456]
+[node name="Grass38" type="Area3D" parent="TallGrass" unique_id=1090753446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 0, -345.5)
 script = ExtResource("4")
-size = Vector2(9.2, 8.2)
+size = Vector2(8.2, 7.2)
 encounter_table = "res://data/encounters/viridian_forest.json"
 
-[node name="SpawnZones" type="Node3D" parent="." unique_id=1790822119]
+[node name="SpawnZones" type="Node3D" parent="." unique_id=1608342947]
 
-[node name="VFSpawnNW" type="Node3D" parent="SpawnZones" unique_id=959712389]
+[node name="VFSpawnNW" type="Node3D" parent="SpawnZones" unique_id=98361905]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 0, -313)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/viridian_forest.json"
 size = Vector2(7, 7)
 max_alive = 2
 
-[node name="VFSpawnW" type="Node3D" parent="SpawnZones" unique_id=2067394875]
+[node name="VFSpawnW" type="Node3D" parent="SpawnZones" unique_id=934780851]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0, -296)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/viridian_forest.json"
 size = Vector2(7, 7)
 max_alive = 2
 
-[node name="VFSpawnC" type="Node3D" parent="SpawnZones" unique_id=603848875]
+[node name="VFSpawnC" type="Node3D" parent="SpawnZones" unique_id=596747510]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -296)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/viridian_forest.json"
 size = Vector2(7, 7)
 max_alive = 2
 
-[node name="VFSpawnSW" type="Node3D" parent="SpawnZones" unique_id=772269849]
+[node name="VFSpawnSW" type="Node3D" parent="SpawnZones" unique_id=1056640542]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -282)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/viridian_forest.json"
 size = Vector2(7, 7)
 max_alive = 2
 
-[node name="VFSpawnS" type="Node3D" parent="SpawnZones" unique_id=637791731]
+[node name="VFSpawnS" type="Node3D" parent="SpawnZones" unique_id=2026891905]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -266)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/viridian_forest.json"
 size = Vector2(7, 7)
 max_alive = 2
 
-[node name="VFSpawnNE" type="Node3D" parent="SpawnZones" unique_id=1923075284]
+[node name="VFSpawnNE" type="Node3D" parent="SpawnZones" unique_id=1563315640]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -344)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/viridian_forest.json"
 size = Vector2(7, 7)
 max_alive = 2
 
-[node name="NPCs" type="Node3D" parent="." unique_id=1186713168]
+[node name="VFButterfreeHint" type="Node3D" parent="SpawnZones" unique_id=48791582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -282)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/vf_butterfree_outer.json"
+size = Vector2(4, 4)
+max_alive = 2
 
-[node name="NPC_Youngster" parent="NPCs" unique_id=1672805156 instance=ExtResource("6")]
+[node name="VFButterfreeEdge" type="Node3D" parent="SpawnZones" unique_id=1821329372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.5, 0, -267)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/vf_butterfree_inner.json"
+size = Vector2(4.5, 4.5)
+
+[node name="VFBeedrillHint" type="Node3D" parent="SpawnZones" unique_id=998446543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -296)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/vf_beedrill_outer.json"
+size = Vector2(4, 4)
+max_alive = 2
+
+[node name="VFBeedrillEdge" type="Node3D" parent="SpawnZones" unique_id=204000420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0, -296)
+script = ExtResource("5")
+encounter_table = "res://data/encounters/vf_beedrill_inner.json"
+size = Vector2(4.5, 4.5)
+
+[node name="NPCs" type="Node3D" parent="." unique_id=2056158612]
+
+[node name="NPC_Youngster" parent="NPCs" unique_id=663270505 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -269)
+script = ExtResource("7")
+routine_stops = [{
+"facing": 1,
+"pos": [-6, -269],
+"wait": 4
+}, {
+"facing": 3,
+"pos": [-7, -268],
+"wait": 6
+}, {
+"facing": 2,
+"pos": [-6, -268],
+"wait": 3
+}]
+start_delay = 0.0
+follower_species = "Caterpie"
+follower_level = 4
 npc_name = "Youngster"
-sprite_sheet = ExtResource("7")
+sprite_sheet = ExtResource("8")
 lines = PackedStringArray("I came here with some friends to\ncatch us some BUG POKéMON!", "They\'re all itching to get into\nsome POKéMON battles!")
 start_facing = 3
 
-[node name="NPC_Boy" parent="NPCs" unique_id=1359251301 instance=ExtResource("6")]
+[node name="NPC_Boy" parent="NPCs" unique_id=1542096837 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -269)
+script = ExtResource("7")
+routine_stops = [{
+"facing": 0,
+"pos": [10, -269],
+"wait": 5
+}, {
+"facing": 1,
+"pos": [11, -269.5],
+"wait": 6
+}]
+start_delay = 0.0
+follower_species = ""
+follower_level = 4
 npc_name = "Boy"
-sprite_sheet = ExtResource("8")
+sprite_sheet = ExtResource("9")
 lines = PackedStringArray("I was throwing POKé BALLS to\ncatch POKéMON, and I ran out.", "That\'s why you can never have too\nmany POKé BALLS.")
 start_facing = 1
 
-[node name="NPC_LassIvy" parent="NPCs" unique_id=1510922475 instance=ExtResource("6")]
+[node name="NPC_LassIvy" parent="NPCs" unique_id=895490042 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -288)
+script = ExtResource("7")
+routine_stops = [{
+"facing": 1,
+"pos": [-6, -288],
+"wait": 6
+}, {
+"facing": 3,
+"pos": [-6.5, -287],
+"wait": 7
+}]
+start_delay = 0.0
+follower_species = ""
+follower_level = 4
 npc_name = "Lass Ivy"
-sprite_sheet = ExtResource("9")
-lines = PackedStringArray("A Butterfree drifted past me by the old dead-end…", "It was huge! Bigger than the ones in the grass. Where does a thing that size hide?")
-
-[node name="NPC_CamperNed" parent="NPCs" unique_id=1994912766 instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -314)
-npc_name = "Camper Ned"
 sprite_sheet = ExtResource("10")
-lines = PackedStringArray("I keep hearing a buzzing deep in the trees west of here.", "Bug Catchers say something with big stingers lives back there. Nobody\'s ever caught it.")
+lines = PackedStringArray("The CATERPIE gather by the pale trees to the west.", "Past the METAPOD, the trees open into a quiet glade.")
 
-[node name="NPC_CamperRescue" parent="NPCs" unique_id=414448816 instance=ExtResource("6")]
+[node name="NPC_CamperNed" parent="NPCs" unique_id=1025538965 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0, -297)
+script = ExtResource("7")
+routine_stops = [{
+"facing": 1,
+"pos": [-33, -297],
+"wait": 5
+}, {
+"facing": 3,
+"pos": [-33.8, -298],
+"wait": 7
+}]
+start_delay = 0.0
+follower_species = ""
+follower_level = 4
+npc_name = "Camper Ned"
+sprite_sheet = ExtResource("11")
+lines = PackedStringArray("There are more WEEDLE near the old hollow tree.", "Watch for KAKUNA by the roots. The buzzing gets louder that way.")
+
+[node name="NPC_CamperRescue" parent="NPCs" unique_id=443962076 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -279)
 npc_name = "Camper Clay"
-sprite_sheet = ExtResource("10")
+sprite_sheet = ExtResource("11")
+look_mode = 2
 lines = PackedStringArray("Hey! Listen, do you hear that?", "A POKéMON is crying over that way! Something has it cornered in that clearing.")
 start_facing = 1
 
-[node name="Trainer_Rick" parent="NPCs" unique_id=712157056 instance=ExtResource("6")]
+[node name="Trainer_Rick" parent="NPCs" unique_id=1756821199 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -265)
-script = ExtResource("11")
+script = ExtResource("12")
+encounter_radius = 5.0
+field_center = Vector3(11, 0, -265.5)
+practice_species = "Weedle"
+field_axis = Vector3(1, 0, 0)
 trainer_id = "bug_catcher_rick"
 sight = 5.0
-sprite_sheet = ExtResource("12")
+sprite_sheet = ExtResource("13")
+look_mode = 1
+wander_radius = 0.55
 start_facing = 1
 
-[node name="Trainer_Doug" parent="NPCs" unique_id=190040797 instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, -292)
-script = ExtResource("11")
+[node name="Trainer_Doug" parent="NPCs" unique_id=205968642 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -297)
+script = ExtResource("12")
+encounter_radius = 5.0
+field_center = Vector3(11.5, 0, -296.5)
+practice_species = "Kakuna"
+field_axis = Vector3(1, 0, 0)
 trainer_id = "bug_catcher_doug"
 sight = 5.0
-sprite_sheet = ExtResource("12")
+sprite_sheet = ExtResource("13")
+look_mode = 1
+wander_radius = 0.55
 start_facing = 1
 
-[node name="Trainer_Anthony" parent="NPCs" unique_id=922096689 instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -308)
-script = ExtResource("11")
+[node name="Trainer_Anthony" parent="NPCs" unique_id=1515300067 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -314)
+script = ExtResource("12")
+encounter_radius = 5.0
+field_center = Vector3(11, 0, -313.5)
+practice_species = "Caterpie"
+field_axis = Vector3(1, 0, 0)
 trainer_id = "bug_catcher_anthony"
 sight = 5.0
-sprite_sheet = ExtResource("12")
+sprite_sheet = ExtResource("13")
+look_mode = 1
+wander_radius = 0.55
 
-[node name="Trainer_Charlie" parent="NPCs" unique_id=306758014 instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, -334)
-script = ExtResource("11")
+[node name="Trainer_Charlie" parent="NPCs" unique_id=1611893645 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, -331)
+script = ExtResource("12")
+encounter_radius = 5.0
+field_center = Vector3(-21, 0, -329.5)
+practice_species = "Metapod"
+field_axis = Vector3(1, 0, 0)
 trainer_id = "bug_catcher_charlie"
 sight = 5.0
-sprite_sheet = ExtResource("12")
+sprite_sheet = ExtResource("13")
+look_mode = 1
+wander_radius = 0.55
 start_facing = 3
 
-[node name="Trainer_Sammy" parent="NPCs" unique_id=1210573637 instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, -328)
-script = ExtResource("11")
+[node name="Trainer_Sammy" parent="NPCs" unique_id=69798773 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 0, -329)
+script = ExtResource("12")
+encounter_radius = 5.0
+field_center = Vector3(-36, 0, -328.5)
+practice_species = "Weedle"
+field_axis = Vector3(1, 0, 0)
 trainer_id = "bug_catcher_sammy"
 sight = 5.0
-sprite_sheet = ExtResource("12")
+sprite_sheet = ExtResource("13")
+look_mode = 1
+wander_radius = 0.55
 start_facing = 1
 
-[node name="Signs" type="Node3D" parent="." unique_id=1783584778]
+[node name="Signs" type="Node3D" parent="." unique_id=753986026]
 
-[node name="TipsSouth" type="Node3D" parent="Signs" unique_id=747717603]
+[node name="TipsSouth" type="Node3D" parent="Signs" unique_id=542337931]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -266)
-script = ExtResource("13")
+script = ExtResource("14")
 title = "Trainer Tips"
 lines = PackedStringArray("TRAINER TIPS", "If your POKéMON are weak and you want to avoid battles, stay away from grassy areas!")
-model = "hgss/viridian_forest/tips_sign"
-model_scale = 0.8
+model = "forest_kit/tips_sign_1"
+model_scale = 1.4
+model_rot = 0
 
-[node name="TipsSouth5" type="Node3D" parent="Signs" unique_id=1666312759]
+[node name="TipsSouth5" type="Node3D" parent="Signs" unique_id=1060331909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -266)
-script = ExtResource("13")
+script = ExtResource("14")
 title = "Trainer Tips"
 lines = PackedStringArray("TRAINER TIPS", "Weaken POKéMON before attempting capture! When healthy, they may escape!")
-model = "hgss/viridian_forest/tips_sign"
-model_scale = 0.8
+model = "forest_kit/tips_sign_2"
+model_scale = 1.4
+model_rot = 0
 
-[node name="TipsMid" type="Node3D" parent="Signs" unique_id=1373223160]
+[node name="TipsMid" type="Node3D" parent="Signs" unique_id=265410424]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -313)
-script = ExtResource("13")
+script = ExtResource("14")
 title = "Trainer Tips"
 lines = PackedStringArray("TRAINER TIPS", "For poison, use ANTIDOTE! Get it at POKéMON MARTS!")
-model = "hgss/viridian_forest/tips_sign"
-model_scale = 0.8
+model = "forest_kit/tips_sign_3"
+model_scale = 1.4
+model_rot = 0
 
-[node name="TipsEast" type="Node3D" parent="Signs" unique_id=292984881]
+[node name="TipsEast" type="Node3D" parent="Signs" unique_id=53431693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -296)
-script = ExtResource("13")
+script = ExtResource("14")
 title = "Trainer Tips"
 lines = PackedStringArray("TRAINER TIPS", "Contact PROF. OAK via a PC to get your POKéDEX evaluated!")
-model = "hgss/viridian_forest/tips_sign"
-model_scale = 0.8
+model = "forest_kit/tips_sign_1"
+model_scale = 1.4
+model_rot = 0
 
-[node name="TipsWest" type="Node3D" parent="Signs" unique_id=1443555467]
+[node name="TipsWest" type="Node3D" parent="Signs" unique_id=564883482]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 0, -313)
-script = ExtResource("13")
+script = ExtResource("14")
 title = "Trainer Tips"
 lines = PackedStringArray("TRAINER TIPS", "You can\'t catch a POKéMON that belongs to someone else. Throw POKé BALLS only at wild POKéMON to catch them!")
-model = "hgss/viridian_forest/tips_sign"
-model_scale = 0.8
+model = "forest_kit/tips_sign_2"
+model_scale = 1.4
+model_rot = 0
 
-[node name="ExitSign" type="Node3D" parent="Signs" unique_id=855996925]
+[node name="ExitSign" type="Node3D" parent="Signs" unique_id=1281160929]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -345)
-script = ExtResource("13")
+script = ExtResource("14")
 lines = PackedStringArray("LEAVING VIRIDIAN FOREST", "PEWTER CITY AHEAD")
 model = "hgss/route_2/sign"
 model_scale = 0.8
 
-[node name="Items" type="Node3D" parent="." unique_id=1853305254]
+[node name="Items" type="Node3D" parent="." unique_id=1302595285]
 
-[node name="Item_vf_pokeball" type="Node3D" parent="Items" unique_id=112038648]
+[node name="Item_vf_pokeball" type="Node3D" parent="Items" unique_id=136613484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.5, 0, -267)
-script = ExtResource("14")
+script = ExtResource("15")
 uid = "vf_pokeball"
 item_id = "poke_ball"
 
-[node name="Item_vf_potion_east" type="Node3D" parent="Items" unique_id=146248612]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51, 0, -267)
-script = ExtResource("14")
+[node name="Item_vf_potion_east" type="Node3D" parent="Items" unique_id=1954740177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55, 0, -271)
+script = ExtResource("15")
 uid = "vf_potion_east"
 
-[node name="Item_vf_potion_se" type="Node3D" parent="Items" unique_id=893462636]
+[node name="Item_vf_potion_se" type="Node3D" parent="Items" unique_id=145354650]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -267)
-script = ExtResource("14")
+script = ExtResource("15")
 uid = "vf_potion_se"
 
-[node name="Item_vf_antidote_ne" type="Node3D" parent="Items" unique_id=2131412969]
+[node name="Item_vf_antidote_ne" type="Node3D" parent="Items" unique_id=1764500075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -344)
-script = ExtResource("14")
+script = ExtResource("15")
 uid = "vf_antidote_ne"
 item_id = "antidote"
 
-[node name="Item_vf_potion_hidden" type="Node3D" parent="Items" unique_id=1840663395]
+[node name="Item_vf_potion_hidden" type="Node3D" parent="Items" unique_id=1374504790]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 0, -345.5)
-script = ExtResource("14")
+script = ExtResource("15")
 uid = "vf_potion_hidden"
 hidden = true
 
-[node name="Item_vf_antidote_hidden" type="Node3D" parent="Items" unique_id=829214944]
+[node name="Item_vf_antidote_hidden" type="Node3D" parent="Items" unique_id=594826669]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, -311.5)
-script = ExtResource("14")
+script = ExtResource("15")
 uid = "vf_antidote_hidden"
 item_id = "antidote"
 hidden = true
 
-[node name="CutTrees" type="Node3D" parent="." unique_id=732089620]
+[node name="CutTrees" type="Node3D" parent="." unique_id=1263588977]
 
-[node name="Statics" type="Node3D" parent="." unique_id=834626505]
+[node name="Statics" type="Node3D" parent="." unique_id=480940896]
 
-[node name="Static_vf_butterfree" type="Node3D" parent="Statics" unique_id=315546958]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, 0, -258.5)
-script = ExtResource("15")
+[node name="Static_vf_butterfree" type="Node3D" parent="Statics" unique_id=634335686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, 0, -260)
+script = ExtResource("16")
 uid = "vf_butterfree"
 species = "Butterfree"
 level = 15
-hidden = true
-arena_center = Vector3(-52, 0, -258.5)
-arena_size = Vector2(8, 8)
+arena_center = Vector3(-52, 0, -260)
+arena_size = Vector2(12, 12)
+specimen = {
+"ivs": {
+"atk": 17,
+"def": 20,
+"hp": 22,
+"spa": 25,
+"spd": 21,
+"spe": 23
+},
+"nature": "modest"
+}
 
-[node name="Static_vf_beedrill" type="Node3D" parent="Statics" unique_id=993836125]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.5, 0, -303)
-script = ExtResource("15")
+[node name="Static_vf_beedrill" type="Node3D" parent="Statics" unique_id=564869080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.5, 0, -303)
+script = ExtResource("16")
 uid = "vf_beedrill"
 species = "Beedrill"
 level = 15
-hidden = true
-arena_center = Vector3(-53.5, 0, -303)
-arena_size = Vector2(8, 8)
+arena_center = Vector3(-52.5, 0, -303)
+arena_size = Vector2(12, 12)
+specimen = {
+"ivs": {
+"atk": 25,
+"def": 20,
+"hp": 22,
+"spa": 17,
+"spd": 21,
+"spe": 23
+},
+"nature": "adamant"
+}
 
-[node name="FlagWalls" type="Node3D" parent="." unique_id=1942635427]
+[node name="FlagWalls" type="Node3D" parent="." unique_id=409289581]
 
-[node name="Triggers" type="Node3D" parent="." unique_id=1701748948]
+[node name="Triggers" type="Node3D" parent="." unique_id=1911657907]
 
-[node name="RescueTutorialTrigger" type="Area3D" parent="Triggers" unique_id=384005936]
+[node name="RescueTutorialTrigger" type="Area3D" parent="Triggers" unique_id=359429759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -278.5)
-script = ExtResource("16")
+script = ExtResource("17")
 event = "rescue_tutorial"
 requires_flags = PackedStringArray()
 blocks_flags = PackedStringArray("rescue_tutorial_done")

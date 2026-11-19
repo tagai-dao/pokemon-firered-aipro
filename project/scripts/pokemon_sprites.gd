@@ -47,24 +47,78 @@ static func release_scene_cache() -> void:
 	_ui_cache.clear()
 
 
+
+
+
+
+static func trim(keep: Dictionary) -> int:
+	_owners.clear()
+	var dropped: = 0
+	for k in _cache.keys():
+		if not keep.has(k) and not _preparing.has(k):
+			_cache.erase(k)
+			dropped += 1
+	return dropped
+
+
+
+
+
+static var _owners: = {}
+
+
+static func claim(owner: String, species: Array) -> void :
+	for name in species:
+		var k: = _key(String(name), false)
+		if not _owners.has(k):
+			_owners[k] = {}
+		_owners[k][owner] = true
+
+
+static func release(owner: String, keep: Dictionary) -> int:
+	var dropped: = 0
+	for k in _owners.keys():
+		var by: Dictionary = _owners[k]
+		if not by.erase(owner):
+			continue
+		if by.is_empty():
+			_owners.erase(k)
+			if not keep.has(k) and not _preparing.has(k) and _cache.erase(k):
+				dropped += 1
+	return dropped
+
+
+
+static func party_keys(party: Array) -> Dictionary:
+	var keep: = {}
+	for mon in party:
+		keep[_key(String(mon.species), bool(mon.shiny))] = true
+	return keep
+
+
+
+static func _key(species: String, shiny: bool) -> String:
+	return species + ("|shiny" if shiny else "")
+
+
 static func slug(species: String) -> String:
 	return species.to_lower().replace(" ", "_").replace(".", "").replace("'", "")
 
 
 
 
-static func prepare_species(species: String) -> Dictionary:
-	if _cache.has(species):
-		return _cache[species]
+static func prepare_species(species: String, shiny: = false) -> Dictionary:
+	if _cache.has(_key(species, shiny)):
+		return _cache[_key(species, shiny)]
 	var tree: = Engine.get_main_loop() as SceneTree
 	if tree == null or not OS.has_feature("threads"):
-		return spec(species)
-	while _preparing.has(species):
+		return spec(species, shiny)
+	while _preparing.has(_key(species, shiny)):
 		await tree.process_frame
-	if _cache.has(species):
-		return _cache[species]
-	_preparing[species] = true
-	var paths: = _texture_paths(species)
+	if _cache.has(_key(species, shiny)):
+		return _cache[_key(species, shiny)]
+	_preparing[_key(species, shiny)] = true
+	var paths: = _texture_paths(species, shiny)
 	var requested: Array[String] = []
 	for path: String in paths:
 		if ResourceLoader.load_threaded_request(path) == OK:
@@ -79,34 +133,44 @@ static func prepare_species(species: String) -> Dictionary:
 		if Time.get_ticks_usec() - budget > 4000:
 			await tree.process_frame
 			budget = Time.get_ticks_usec()
-	var result: = spec(species)
-	_preparing.erase(species)
+	var result: = spec(species, shiny)
+	_preparing.erase(_key(species, shiny))
 	return result
 
 
-static func _texture_paths(species: String) -> Array[String]:
+static func _texture_paths(species: String, shiny: = false) -> Array[String]:
 	var dir: = ROOT + slug(species) + "/"
 	var paths: Array[String] = []
 	for file in ["overworld.png", "icon.png", "front.png", "back.png", "party_icon.png"]:
 		if ResourceLoader.exists(dir + file):
 			paths.append(dir + file)
+	if shiny:
+		for file in ["icon_shiny.png", "front_shiny.png", "back_shiny.png", "party_icon_shiny.png"]:
+			if ResourceLoader.exists(dir + file):
+				paths.append(dir + file)
 	if not ResourceLoader.exists(dir + "overworld.png"):
 		paths.append(String(Dex.species(species).get("sprite", "res://assets/sprites/critter_green.png")))
-	var manifest: = dir + "pmd/anims.json"
-	if FileAccess.file_exists(manifest):
+	var folders: Array[String] = ["pmd"]
+	if shiny:
+		folders = ["pmd_shiny", "pmd"]
+	for folder: String in folders:
+		var manifest: String = dir + folder + "/anims.json"
+		if not FileAccess.file_exists(manifest):
+			continue
 		var raw = JSON.parse_string(FileAccess.get_file_as_string(manifest))
 		if raw is Dictionary:
 			for a in raw.values():
-				var path: = dir + "pmd/" + String(a.file)
+				var path: String = dir + folder + "/" + String(a.file)
 				if not paths.has(path) and ResourceLoader.exists(path):
 					paths.append(path)
+		break
 	return paths
 
 
 
-static func spec(species: String) -> Dictionary:
-	if _cache.has(species):
-		return _cache[species]
+static func spec(species: String, shiny: = false) -> Dictionary:
+	if _cache.has(_key(species, shiny)):
+		return _cache[_key(species, shiny)]
 	var sp: = Dex.species(species)
 	var dir: = ROOT + slug(species) + "/"
 	var s: = {}
@@ -139,9 +203,9 @@ static func spec(species: String) -> Dictionary:
 		s = {"texture": tex2, "hframes": 2, "vframes": 4, "rows": DEFAULT_ROWS, "frames_per_row": 2, 
 			"pixel_size": PLACEHOLDER_PIXEL * float(sp.get("placeholder_scale", 1.0)), "offset_y": 16.0, "static": false, "faces": "left", "real": false, 
 			"visible_m": 1.0, "tint": Color(sp.get("placeholder_tint", "#ffffff"))}
-	_pack_sprites(s, dir)
-	_pack_pmd(s, dir + "pmd/")
-	_cache[species] = s
+	_pack_sprites(s, dir, shiny)
+	_pack_pmd(s, (dir + "pmd_shiny/") if shiny and ResourceLoader.exists(dir + "pmd_shiny/anims.json") else (dir + "pmd/"))
+	_cache[_key(species, shiny)] = s
 	return s
 
 
@@ -195,8 +259,8 @@ static func pmd_anims() -> Dictionary:
 
 
 
-static func resolve_chain(species: String, chain: Array) -> String:
-	var pmd: Dictionary = spec(species).get("pmd", {})
+static func resolve_chain(species: String, chain: Array, shiny: = false) -> String:
+	var pmd: Dictionary = spec(species, shiny).get("pmd", {})
 	for name in chain:
 		if pmd.has(name):
 			return String(name)
@@ -254,11 +318,11 @@ static func footprint_m(species: String) -> float:
 
 
 
-static func _pack_sprites(s: Dictionary, dir: String) -> void :
-	var icon: Texture2D = load(dir + "icon.png") if ResourceLoader.exists(dir + "icon.png") else _frame0(s)
-	var front: = _strip(dir + "front.png")
-	var back: = _strip(dir + "back.png")
-	var party: = _strip(dir + "party_icon.png")
+static func _pack_sprites(s: Dictionary, dir: String, shiny: = false) -> void :
+	var icon: Texture2D = load(_picked(dir, "icon.png", shiny)) if ResourceLoader.exists(_picked(dir, "icon.png", shiny)) else _frame0(s)
+	var front: = _strip(_picked(dir, "front.png", shiny))
+	var back: = _strip(_picked(dir, "back.png", shiny))
+	var party: = _strip(_picked(dir, "party_icon.png", shiny))
 	s["icon"] = icon
 	s["front"] = front.get("frame", icon)
 	s["back"] = back.get("frame", s["front"])
@@ -266,6 +330,15 @@ static func _pack_sprites(s: Dictionary, dir: String) -> void :
 	s["front_frames"] = {"texture": front.get("texture", s["front"]), "frames": front.get("frames", 1)}
 	s["back_frames"] = {"texture": back.get("texture", s["back"]), "frames": back.get("frames", 1)}
 	s["party_icon_frames"] = {"texture": party.get("texture", s["party_icon"]), "frames": party.get("frames", 1)}
+
+
+
+static func _picked(dir: String, file: String, shiny: bool) -> String:
+	if shiny:
+		var alt: = dir + file.get_basename() + "_shiny.png"
+		if ResourceLoader.exists(alt):
+			return alt
+	return dir + file
 
 
 static func _strip(path: String) -> Dictionary:
@@ -296,21 +369,21 @@ static func _frame0(s: Dictionary) -> Texture2D:
 
 
 
-static func icon(species: String) -> Texture2D:
-	return spec(species).icon
+static func icon(species: String, shiny: = false) -> Texture2D:
+	return spec(species, shiny).icon
 
 
 
-static func front(species: String) -> Texture2D:
-	return spec(species).front
+static func front(species: String, shiny: = false) -> Texture2D:
+	return spec(species, shiny).front
 
 
-static func back(species: String) -> Texture2D:
-	return spec(species).back
+static func back(species: String, shiny: = false) -> Texture2D:
+	return spec(species, shiny).back
 
 
-static func party_icon(species: String) -> Texture2D:
-	return spec(species).party_icon
+static func party_icon(species: String, shiny: = false) -> Texture2D:
+	return spec(species, shiny).party_icon
 
 
 static var _disc_cache: = {}
@@ -319,19 +392,19 @@ static var _icons_preparing: = {}
 
 
 
-static func icon_fitted(species: String, size_px: int, fill: = 0.95) -> Texture2D:
-	return _fit_icon(species, size_px, fill, false)
+static func icon_fitted(species: String, size_px: int, fill: = 0.95, shiny: = false) -> Texture2D:
+	return _fit_icon(species, size_px, fill, false, shiny)
 
 
 
 
 
-static func disc_icon(species: String, size_px: int, fill: = 0.85) -> Texture2D:
-	return _fit_icon(species, size_px, fill, true)
+static func disc_icon(species: String, size_px: int, fill: = 0.85, shiny: = false) -> Texture2D:
+	return _fit_icon(species, size_px, fill, true, shiny)
 
 
-static func _fit_icon(species: String, size_px: int, fill: float, circle: bool) -> Texture2D:
-	var key: = "%s|%d|%.2f|%s" % [species, size_px, fill, circle]
+static func _fit_icon(species: String, size_px: int, fill: float, circle: bool, shiny: = false) -> Texture2D:
+	var key: = "%s|%d|%.2f|%s|%s" % [species, size_px, fill, circle, shiny]
 	if _disc_cache.has(key):
 		return _disc_cache[key]
 
@@ -339,9 +412,9 @@ static func _fit_icon(species: String, size_px: int, fill: float, circle: bool) 
 	if DisplayServer.get_name() != "headless" and OS.has_feature("threads"):
 		var texture: = ImageTexture.create_from_image(Image.create_empty(size_px, size_px, false, Image.FORMAT_RGBA8))
 		_disc_cache[key] = texture
-		_populate_icon(species, size_px, fill, circle, key, texture)
+		_populate_icon(species, size_px, fill, circle, key, texture, shiny)
 		return texture
-	var img: = _icon_image(species)
+	var img: = _icon_image(species, shiny)
 	if img == null:
 		return null
 	var out: = ImageTexture.create_from_image(_fit_icon_image(img, size_px, fill, circle))
@@ -350,8 +423,8 @@ static func _fit_icon(species: String, size_px: int, fill: float, circle: bool) 
 
 
 
-static func prepare_icon(species: String, size_px: int, fill: = 0.95, circle: = false) -> Texture2D:
-	var key: = "%s|%d|%.2f|%s" % [species, size_px, fill, circle]
+static func prepare_icon(species: String, size_px: int, fill: = 0.95, circle: = false, shiny: = false) -> Texture2D:
+	var key: = "%s|%d|%.2f|%s|%s" % [species, size_px, fill, circle, shiny]
 	var tree: = Engine.get_main_loop() as SceneTree
 	while _icons_preparing.has(key):
 		await tree.process_frame
@@ -359,14 +432,14 @@ static func prepare_icon(species: String, size_px: int, fill: = 0.95, circle: = 
 		return _disc_cache[key]
 	var texture: = ImageTexture.create_from_image(Image.create_empty(size_px, size_px, false, Image.FORMAT_RGBA8))
 	_disc_cache[key] = texture
-	await _populate_icon(species, size_px, fill, circle, key, texture)
+	await _populate_icon(species, size_px, fill, circle, key, texture, shiny)
 	return _disc_cache[key]
 
 
-static func _populate_icon(species: String, size_px: int, fill: float, circle: bool, key: String, texture: ImageTexture) -> void :
+static func _populate_icon(species: String, size_px: int, fill: float, circle: bool, key: String, texture: ImageTexture, shiny: = false) -> void :
 	_icons_preparing[key] = true
-	await prepare_species(species)
-	var img: = _icon_image(species)
+	await prepare_species(species, shiny)
+	var img: = _icon_image(species, shiny)
 	if img != null:
 		var canvas: Image = await AsyncAssets.cpu(_fit_icon_image.bind(img, size_px, fill, circle))
 		if DisplayServer.get_name() == "headless":
@@ -377,8 +450,8 @@ static func _populate_icon(species: String, size_px: int, fill: float, circle: b
 	_icons_preparing.erase(key)
 
 
-static func _icon_image(species: String) -> Image:
-	var tex: Texture2D = icon(species)
+static func _icon_image(species: String, shiny: = false) -> Image:
+	var tex: Texture2D = icon(species, shiny)
 	if tex is AtlasTexture:
 		return tex.atlas.get_image().get_region(Rect2i(tex.region))
 	return tex.get_image() if tex != null else null
@@ -406,20 +479,20 @@ static func _fit_icon_image(img: Image, size_px: int, fill: float, circle: bool)
 
 
 
-static func front_frames(species: String) -> Dictionary:
-	return spec(species).front_frames
+static func front_frames(species: String, shiny: = false) -> Dictionary:
+	return spec(species, shiny).front_frames
 
 
-static func back_frames(species: String) -> Dictionary:
-	return spec(species).back_frames
+static func back_frames(species: String, shiny: = false) -> Dictionary:
+	return spec(species, shiny).back_frames
 
 
-static func party_icon_frames(species: String) -> Dictionary:
-	return spec(species).party_icon_frames
+static func party_icon_frames(species: String, shiny: = false) -> Dictionary:
+	return spec(species, shiny).party_icon_frames
 
 
-static func tint(species: String) -> Color:
-	return spec(species).tint
+static func tint(species: String, shiny: = false) -> Color:
+	return spec(species, shiny).tint
 
 
 
@@ -447,8 +520,8 @@ static func apply_look(sprite: Sprite3D, s: Dictionary) -> Dictionary:
 
 
 
-static func apply(sprite: Sprite3D, species: String) -> Dictionary:
-	return apply_look(sprite, spec(species))
+static func apply(sprite: Sprite3D, species: String, shiny: = false) -> Dictionary:
+	return apply_look(sprite, spec(species, shiny))
 
 
 
@@ -477,10 +550,11 @@ static var _ui_cache: = {}
 
 
 
-static func pmd_ui(species: String) -> Dictionary:
-	if _ui_cache.has(species):
-		return _ui_cache[species]
-	var pmd: Dictionary = spec(species).get("pmd", {})
+static func pmd_ui(species: String, shiny: = false) -> Dictionary:
+	var ck: = _key(species, shiny)
+	if _ui_cache.has(ck):
+		return _ui_cache[ck]
+	var pmd: Dictionary = spec(species, shiny).get("pmd", {})
 	var name: = "Walk" if pmd.has("Walk") else ("Idle" if pmd.has("Idle") else "")
 	var d: = {}
 	if name != "":
@@ -490,7 +564,7 @@ static func pmd_ui(species: String) -> Dictionary:
 
 
 		var used: = Rect2i()
-		var m: Dictionary = (_metrics.get(slug(species), {}) as Dictionary).get("ui", {}) if _metric_rect(slug(species), "ui").size.x > 0 else {}
+		var m: Dictionary = (_metrics.get(slug(species), {}) as Dictionary).get("ui", {}) if not shiny and _metric_rect(slug(species), "ui").size.x > 0 else {}
 		if String(m.get("anim", "")) == name and int(m.get("row", -1)) == row:
 			used = _metric_rect(slug(species), "ui")
 		else:
@@ -501,7 +575,7 @@ static func pmd_ui(species: String) -> Dictionary:
 					used = box if used.size.x <= 0 else used.merge(box)
 		d = {"texture": a.texture, "w": int(a.w), "h": int(a.h), "frames": int(a.frames), 
 			"durations": a.durations, "row": row, "used": used}
-	_ui_cache[species] = d
+	_ui_cache[ck] = d
 	return d
 
 
@@ -524,8 +598,8 @@ static func pmd_frame(d: Dictionary, t: float) -> int:
 
 
 static func draw_pmd(canvas: CanvasItem, species: String, dst: Rect2, t: float, 
-		tint: = Color.WHITE, frozen: = false, centered := false) -> bool:
-	var d: = pmd_ui(species)
+		tint: = Color.WHITE, frozen: = false, shiny: = false, centered := false) -> bool:
+	var d: = pmd_ui(species, shiny)
 	if d.is_empty() or dst.size.x < 1.0 or dst.size.y < 1.0:
 		return false
 	var used: = Rect2i(d.used)

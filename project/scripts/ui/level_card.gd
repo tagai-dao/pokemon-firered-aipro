@@ -22,8 +22,9 @@ func _ready() -> void :
 
 
 
-func show_card(title: String, line: String, sub: String, accent: = Color("e11d48")) -> void :
-	_queue.append({"title": title, "line": line, "sub": sub, "accent": accent})
+
+func show_card(title: String, line: String, sub: String, accent: = Color("e11d48"), icon: = "book") -> void :
+	_queue.append({"title": title, "line": line, "sub": sub, "accent": accent, "icon": icon})
 	if _cur.is_empty():
 		_next()
 
@@ -65,14 +66,20 @@ func _draw() -> void :
 	var accent: Color = _cur.accent
 	draw_style_box(UiKit.pill(Color(0.07, 0.09, 0.16, 0.96 * a), Color(0.2, 0.25, 0.37, a), 12), r)
 	draw_rect(Rect2(r.position, Vector2(5, H)), Color(accent, a))
-
 	var ic: = Vector2(r.position.x + 40, r.position.y + H * 0.5)
 	var ink: = Color(0.95, 0.96, 0.98, a)
-	for s in [-1.0, 1.0]:
-		var pts: = PackedVector2Array([ic + Vector2(0, -16), ic + Vector2(s * 22, -12), 
-			ic + Vector2(s * 22, 16), ic + Vector2(0, 20)])
-		draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2], pts[3], pts[0]]), ink, 2.0, true)
-	draw_line(ic + Vector2(0, -16), ic + Vector2(0, 20), ink, 2.0, true)
+	if String(_cur.get("icon", "book")) == "clock":
+
+		draw_arc(ic, 19.0, 0.0, TAU, 40, ink, 2.0, true)
+		draw_line(ic, ic + Vector2(0, -13), ink, 2.0, true)
+		draw_line(ic, ic + Vector2(9, 4), ink, 2.0, true)
+	else:
+
+		for s in [-1.0, 1.0]:
+			var pts: = PackedVector2Array([ic + Vector2(0, -16), ic + Vector2(s * 22, -12), 
+				ic + Vector2(s * 22, 16), ic + Vector2(0, 20)])
+			draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2], pts[3], pts[0]]), ink, 2.0, true)
+		draw_line(ic + Vector2(0, -16), ic + Vector2(0, 20), ink, 2.0, true)
 	var x: = r.position.x + 82.0
 	draw_string(f, Vector2(x, r.position.y + 28), LocalLanguage.text(String(_cur.title)), HORIZONTAL_ALIGNMENT_LEFT, W - 100, 14, 
 		Color(UiKit.AMBER, a))

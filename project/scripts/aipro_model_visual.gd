@@ -96,7 +96,7 @@ static func _available(path: String) -> bool:
 	return ResourceLoader.exists(path) or WebRegion.available(_pack_key(path))
 
 
-static func attach(sprite: Sprite3D, species: String, height: float) -> Node3D:
+static func attach(sprite: Sprite3D, species: String, height: float, shiny := false) -> Node3D:
 	var path := ""
 	var asset_height := 1.0
 	var dex_number := int(DexData.species(species).get("dex_no", 0))
@@ -126,16 +126,15 @@ static func attach(sprite: Sprite3D, species: String, height: float) -> Node3D:
 	if path.is_empty() or not _available(path):
 		return null
 	authored_rig = path.get_file().begins_with("lets_go_")
-	if authored_rig:
-		fit_bounds = false
+	if authored_rig and not fit_bounds:
 		asset_height = 1.73
 	var rig: Node3D = new()
 	rig.name = "AIPROModel"
 	rig.display_height = height
-	rig._setup(sprite, path, height / asset_height, species in WINGED, fit_bounds, authored_rig)
+	rig._setup(sprite, path, height / asset_height, species in WINGED, fit_bounds, authored_rig, dex_number if shiny else 0)
 	return rig
 
-func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bounds: bool, authored_rig: bool) -> void:
+func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bounds: bool, authored_rig: bool, shiny_dex: int) -> void:
 	_sprite = sprite
 	_layers = sprite.layers
 	_shadow = sprite.cast_shadow
@@ -159,7 +158,9 @@ func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bound
 	_motion.add_child(model)
 	if fit_bounds:
 		_fit_imported_model(model)
-	if authored_rig:
+	if shiny_dex > 0 and shiny_dex <= 151:
+		_apply_shiny(model, shiny_dex)
+	if authored_rig and not fit_bounds:
 		# Some imported skin bounds describe bind-space geometry only. Keep the
 		# animated character inside the culling bounds in mesh-local coordinates.
 		var extent := AABB(Vector3(-1.5, -0.5, -1.5), Vector3(3, 3, 3))
@@ -173,6 +174,21 @@ func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bound
 			if _animation.has_animation(clip):
 				_animation.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	model_loaded.emit()
+
+
+func _apply_shiny(model: Node3D, dex: int) -> void:
+	for mesh: MeshInstance3D in Props.meshes(model):
+		for surface in mesh.mesh.get_surface_count():
+			var original := mesh.get_active_material(surface) as BaseMaterial3D
+			if not original:
+				continue
+			var material := ShaderMaterial.new()
+			material.shader = preload("res://shaders/aipro_shiny.gdshader")
+			material.set_shader_parameter("palette", load("res://assets/aipro_3d/shiny_palette.png"))
+			material.set_shader_parameter("dex", dex)
+			material.set_shader_parameter("body", original.albedo_texture)
+			material.set_shader_parameter("base", original.albedo_color)
+			mesh.set_surface_override_material(surface, material)
 
 
 func _fit_imported_model(model: Node3D) -> void:

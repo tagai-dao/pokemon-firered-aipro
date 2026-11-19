@@ -35,10 +35,10 @@
    "node": "TrainerSchool",
    "scene": "res://scenes/interiors/viridian/TrainerSchool.tscn",
    "rect": [
-    107.0,
-    -3.0,
-    10,
-    6
+    104.0,
+    -5.0,
+    16,
+    10
    ],
    "spawns": [
     "vc_school_in"
@@ -70,6 +70,90 @@
    ],
    "spawns": [
     "vc_gym_in"
+   ],
+   "next": []
+  },
+  {
+   "node": "ViridianGardenerHouse",
+   "scene": "res://scenes/interiors/viridian/ViridianGardenerHouse.tscn",
+   "rect": [
+    275.0,
+    -4.0,
+    10,
+    8
+   ],
+   "spawns": [
+    "vc_garden_house_0_0_in"
+   ],
+   "next": []
+  },
+  {
+   "node": "ViridianRangerHouse",
+   "scene": "res://scenes/interiors/viridian/ViridianRangerHouse.tscn",
+   "rect": [
+    331.0,
+    -4.0,
+    10,
+    8
+   ],
+   "spawns": [
+    "vc_garden_house_0_1_in"
+   ],
+   "next": []
+  },
+  {
+   "node": "ViridianFisherHouse",
+   "scene": "res://scenes/interiors/viridian/ViridianFisherHouse.tscn",
+   "rect": [
+    386.0,
+    -4.0,
+    12,
+    8
+   ],
+   "spawns": [
+    "vc_garden_house_1_0_in"
+   ],
+   "next": []
+  },
+  {
+   "node": "ViridianArtisanHouse",
+   "scene": "res://scenes/interiors/viridian/ViridianArtisanHouse.tscn",
+   "rect": [
+    443.0,
+    -4.0,
+    10,
+    8
+   ],
+   "spawns": [
+    "vc_garden_house_1_1_in"
+   ],
+   "next": []
+  },
+  {
+   "node": "ViridianFamilyHouse",
+   "scene": "res://scenes/interiors/viridian/ViridianFamilyHouse.tscn",
+   "rect": [
+    498.0,
+    -4.0,
+    12,
+    8
+   ],
+   "spawns": [
+    "vc_garden_house_2_0_in"
+   ],
+   "next": []
+  },
+  {
+   "node": "ViridianVeteranHouse",
+   "scene": "res://scenes/interiors/viridian/ViridianVeteranHouse.tscn",
+   "rect": [
+    555.0,
+    -4.0,
+    10,
+    8
+   ],
+   "spawns": [
+    "vc_garden_house_2_1_in"
    ],
    "next": []
   }

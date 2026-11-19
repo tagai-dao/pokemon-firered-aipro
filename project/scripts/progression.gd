@@ -2,6 +2,7 @@ extends Node
 
 
 
+const TrainerLevel: = preload("res://scripts/stats/trainer_level.gd")
 const CreatureDef: = preload("res://scripts/creature.gd")
 const Controls: = preload("res://scripts/controls.gd")
 const MonScript: = preload("res://scripts/stats/mon.gd")
@@ -96,11 +97,16 @@ func throw_capture(ball_id: = "") -> void :
 	w.velocity = Vector3.ZERO
 	Game._msg("You threw a %s!" % Game.state.ball_name(ball_id), 1.5, "item")
 	var spr_pos: Vector3 = w.get_node("Sprite3D").position
+	var foe_mon = w.mon
 	var ball = await CaptureFX.throw_and_wobble(Game, p.get_parent(), p.global_position + Vector3(0, 1.2, 0), w, ball_id, res.shakes)
 	if ball == null or not Battle.in_battle:
 		if is_instance_valid(ball):
 			ball.queue_free()
 		_capturing = false
+
+
+		if Battle.in_battle and not Battle._ending and ( not is_instance_valid(w) or w.mode == CreatureDef.Mode.FAINTED):
+			_resolve_foe_gone(foe_mon)
 		return
 	if res.caught:
 		var m = w.mon
@@ -142,6 +148,25 @@ func throw_capture(ball_id: = "") -> void :
 
 
 
+func _resolve_foe_gone(foe_mon: RefCounted) -> void :
+	var live: Array = Battle.foes()
+	if not Battle.online and not Battle.challenge and not Battle.is_spar():
+		Battle._exp_results.append_array(award_exp(foe_mon, false, live.is_empty()))
+		Battle._foe_levels.append(int(foe_mon.level))
+	if live.is_empty():
+		Audio.clear_jingles()
+		Audio.jingle("music/victory")
+		Game.party_changed.emit()
+		Battle.end_battle("won")
+		return
+	Battle.wild = live[0]
+	Battle.extra_foes.erase(Battle.wild)
+	Battle._retarget_allies()
+	Game.party_changed.emit()
+
+
+
+
 
 
 
@@ -152,6 +177,9 @@ func award_exp(defeated: RefCounted, trainer: = false, quiet: = false) -> Array:
 	var results: Array = []
 	for m in got:
 		var gain: int = maxi(1, int(defeated.exp_yield(m.level, trainer) / float(got.size())))
+		m.ensure_ot_id(Game.state.trainer_id, Game.state.player_name)
+		if m.ot_id != Game.state.trainer_id:
+			gain = maxi(1, int(gain * 1.5))
 		var events: Array = m.add_exp(gain)
 		if quiet:
 			_apply_exp(m, events, gain)
@@ -233,10 +261,11 @@ func _maybe_teach() -> void :
 	var entry: Dictionary = pending_moves.pop_front()
 	var m = entry.mon
 	var id: String = entry.move
-	if not Game.state.party.has(m) or m.moves.has(id):
+	if not Game.state.party.has(m) or m.knows(id):
 		return
-	if m.moves.size() < 4:
-		m.moves.append(id)
+	var free: Dictionary = m.free_slot(TrainerLevel.second_loadout_unlocked(Game.state.trainer_level()))
+	if not free.is_empty():
+		m.loadout(int(free.loadout)).append(id)
 		_sync_body(m)
 		Analytics.track("move_learned", {"species": m.species, "move": id, "replaced": ""})
 		Game._msg("%s learned %s!" % [m.display_name, _move_name(id)], 2.0, "level")
@@ -272,8 +301,8 @@ func _teach(m: RefCounted, id: String) -> void :
 				slot = -1
 				break
 	if slot >= 0:
-		var replaced: String = m.moves[slot]
-		var old: String = _move_name(m.moves[slot]).to_upper()
+		var replaced: String = m.all_moves()[slot]
+		var old: String = _move_name(replaced).to_upper()
 		m.replace_move(slot, id)
 		Analytics.track("move_learned", {"species": m.species, "move": id, "replaced": replaced})
 		_sync_body(m)

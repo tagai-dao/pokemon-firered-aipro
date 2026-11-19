@@ -22,6 +22,8 @@ var _capture_frame: = -1
 var _status: Label
 var _reset: Button
 var _cancel: Button
+
+var _clear: Button
 var _hints: PkHintBar
 
 static func binding_rows(mode: String) -> Array:
@@ -101,8 +103,15 @@ func _init() -> void :
 	_cancel.pressed.connect(_cancel_capture)
 	actions.add_child(_cancel)
 	_cancel.visible = false
+	_clear = Button.new()
+	_clear.text = "CLEAR"
+	_clear.focus_mode = Control.FOCUS_NONE
+	_clear.pressed.connect(_clear_current)
+	actions.add_child(_clear)
+	_clear.visible = false
 	_hints = PkHintBar.new()
-	_hints.set_hints([[["pk_prev", "pk_next"], "Mode"], [["pk_up", "pk_down"], "Choose"], [["pk_left", "pk_right"], "Device"], ["pk_ok", "Change"], ["pk_back", "Back"]])
+	_hints.set_hints([[["pk_prev", "pk_next"], "Mode"], [["pk_up", "pk_down"], "Choose"], [["pk_left", "pk_right"], "Device"], 
+		["pk_ok", "Change"], ["pk_alt", "Clear Binding"], ["pk_back", "Back"]])
 	body.add_child(_hints)
 
 func _row(action: String, kb: String, pad: String, header: = false, action_id: = "") -> Control:
@@ -186,8 +195,9 @@ func _begin_capture(action: String, device: int) -> void :
 	_capture_action = action
 	_capture_device = device
 	_capture_frame = Engine.get_process_frames()
-	_status.text = ("Press a key or mouse button" if device == 0 else "Press a controller button or move a stick") + " · Back to cancel"
+	_status.text = ("Press a key or mouse button" if device == 0 else "Press a controller button or move a stick") + " · Del clears this one · Back to cancel"
 	_cancel.visible = true
+	_clear.visible = true
 	for buttons in _binding_buttons:
 		for button in buttons:
 			button.disabled = true
@@ -199,6 +209,7 @@ func _begin_capture(action: String, device: int) -> void :
 func _cancel_capture() -> void :
 	_capture_action = ""
 	_cancel.visible = false
+	_clear.visible = false
 	for buttons in _binding_buttons:
 		for button in buttons:
 			button.disabled = false
@@ -212,6 +223,36 @@ func _readable_error(error: String) -> String:
 	for action in Help.ACTION_LABELS:
 		error = error.replace(action, String(Help.ACTION_LABELS.get(action, action)))
 	return error
+
+
+
+func _clear_selected() -> String:
+	if _capture_action != "" or _selected_row >= _actions.size():
+		return ""
+	var error: = Controls.clear_binding(MODES[_mode], _actions[_selected_row], 
+		"keyboard" if _selected_device == 0 else "pad")
+	if error == "":
+		_show_mode(_mode)
+		_status.text = "Binding cleared."
+	else:
+		_status.text = _readable_error(error)
+	return error
+
+
+
+func _clear_current() -> String:
+	if _capture_action == "":
+		return ""
+	var error: = Controls.clear_binding(MODES[_mode], _capture_action, 
+		"keyboard" if _capture_device == 0 else "pad")
+	if error == "":
+		_cancel_capture()
+		_show_mode(_mode)
+		_status.text = "Binding cleared."
+	else:
+		_status.text = _readable_error(error)
+	return error
+
 
 func _reset_defaults() -> void :
 	if _capture_action != "":
@@ -228,8 +269,25 @@ func _input(event: InputEvent) -> void :
 		_cancel_capture()
 		get_viewport().set_input_as_handled()
 		return
+	if event is InputEventMouseButton and event.pressed and _clear.get_global_rect().has_point(event.position):
+		_clear_current()
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("pk_back"):
 		_cancel_capture()
+		get_viewport().set_input_as_handled()
+		return
+	if event is InputEventKey and event.pressed and not event.echo\
+	and event.physical_keycode in [KEY_DELETE, KEY_BACKSPACE]:
+
+
+		var cleared: = _clear_current()
+		if cleared == "":
+			_cancel_capture()
+			_show_mode(_mode)
+			_status.text = "Binding cleared."
+		else:
+			_status.text = _readable_error(cleared)
 		get_viewport().set_input_as_handled()
 		return
 	var pressed: bool = ((event is InputEventKey and event.pressed and not event.echo) or (event is InputEventMouseButton and event.pressed)) if _capture_device == 0 else\
@@ -254,6 +312,8 @@ func _unhandled_input(event: InputEvent) -> void :
 		_show_mode(_mode - 1)
 	elif event.is_action_pressed("pk_next"):
 		_show_mode(_mode + 1)
+	elif event.is_action_pressed("pk_alt"):
+		_clear_selected()
 	elif event.is_action_pressed("pk_ok"):
 		if _selected_row == _actions.size():
 			_reset_defaults()

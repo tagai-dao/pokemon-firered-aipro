@@ -19,153 +19,153 @@
 [ext_resource type="Script" uid="uid://cq5o0taun2ekv" path="res://scripts/world/static_mon.gd" id="17"]
 [ext_resource type="Script" uid="uid://c2emrqjhvd58b" path="res://scripts/world/story_trigger.gd" id="18"]
 
-[node name="Zone_fuchsia_city" type="Node3D" unique_id=1165102544]
+[node name="Zone_fuchsia_city" type="Node3D" unique_id=2614828]
 script = ExtResource("1")
 zone_id = "fuchsia_city"
 display_name = "FUCHSIA CITY"
 
-[node name="World" type="Node3D" parent="." unique_id=1392370628]
+[node name="World" type="Node3D" parent="." unique_id=1099645420]
 script = ExtResource("2")
 map_file = "res://data/maps/fuchsia_city.json"
 
-[node name="Doors" type="Node3D" parent="." unique_id=1851273351]
+[node name="Doors" type="Node3D" parent="." unique_id=532130007]
 
-[node name="Door_fc_gym" parent="Doors" unique_id=379249685 instance=ExtResource("3")]
+[node name="Door_fc_gym" parent="Doors" unique_id=1025059560 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 326.8, 0, 104)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_gym_in"
 requires_flag = "tower_koga_done"
 locked_lines = PackedStringArray("FUCHSIA CITY POKéMON GYM", "The door is locked. LEADER KOGA is away on urgent business.")
 
-[node name="fc_gym_door" type="Marker3D" parent="Doors" unique_id=1041844040]
+[node name="fc_gym_door" type="Marker3D" parent="Doors" unique_id=469301528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 326.8, 0, 105.45)
 script = ExtResource("4")
 
-[node name="Door_fc_house1" parent="Doors" unique_id=1922194815 instance=ExtResource("3")]
+[node name="Door_fc_house1" parent="Doors" unique_id=1195640568 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 335, 0, 104)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_house1_in"
 
-[node name="fc_house1_door" type="Marker3D" parent="Doors" unique_id=869355498]
+[node name="fc_house1_door" type="Marker3D" parent="Doors" unique_id=1330869725]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 335, 0, 105.45)
 script = ExtResource("4")
 
-[node name="Door_fc_house3" parent="Doors" unique_id=1505524146 instance=ExtResource("3")]
+[node name="Door_fc_house3" parent="Doors" unique_id=820283462 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.8, 0, 104)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_house3_in"
 
-[node name="fc_house3_door" type="Marker3D" parent="Doors" unique_id=1008296601]
+[node name="fc_house3_door" type="Marker3D" parent="Doors" unique_id=1911083320]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.8, 0, 105.45)
 script = ExtResource("4")
 
-[node name="Door_fc_center" parent="Doors" unique_id=1526157153 instance=ExtResource("3")]
+[node name="Door_fc_center" parent="Doors" unique_id=1027492854 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 349.5, 0, 104)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_center_in"
 
-[node name="fc_center_door" type="Marker3D" parent="Doors" unique_id=1540415705]
+[node name="fc_center_door" type="Marker3D" parent="Doors" unique_id=877703853]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 349.5, 0, 105.45)
 script = ExtResource("4")
 
-[node name="Door_fc_warden" parent="Doors" unique_id=2075579930 instance=ExtResource("3")]
+[node name="Door_fc_warden" parent="Doors" unique_id=2032944047 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 360, 0, 104)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_warden_in"
 
-[node name="fc_warden_door" type="Marker3D" parent="Doors" unique_id=1608367189]
+[node name="fc_warden_door" type="Marker3D" parent="Doors" unique_id=1872827054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 360, 0, 105.45)
 script = ExtResource("4")
 
-[node name="Door_fc_house2" parent="Doors" unique_id=1554669448 instance=ExtResource("3")]
+[node name="Door_fc_house2" parent="Doors" unique_id=1177558961 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 368, 0, 104)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_house2_in"
 
-[node name="fc_house2_door" type="Marker3D" parent="Doors" unique_id=2080053981]
+[node name="fc_house2_door" type="Marker3D" parent="Doors" unique_id=1491446699]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 368, 0, 105.45)
 script = ExtResource("4")
 
-[node name="Door_fc_house2_back" parent="Doors" unique_id=126592201 instance=ExtResource("3")]
+[node name="Door_fc_house2_back" parent="Doors" unique_id=1380259199 instance=ExtResource("3")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 368, 0, 100.948)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_house2_back_in"
 
-[node name="fc_house2_back_door" type="Marker3D" parent="Doors" unique_id=1738495582]
+[node name="fc_house2_back_door" type="Marker3D" parent="Doors" unique_id=889875125]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 368, 0, 99.498)
 script = ExtResource("4")
 
-[node name="Door_fc_mart" parent="Doors" unique_id=935614673 instance=ExtResource("3")]
+[node name="Door_fc_mart" parent="Doors" unique_id=1586565510 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 337, 0, 88)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_mart_in"
 
-[node name="fc_mart_door" type="Marker3D" parent="Doors" unique_id=2085416565]
+[node name="fc_mart_door" type="Marker3D" parent="Doors" unique_id=2052999660]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 337, 0, 89.45)
 script = ExtResource("4")
 
-[node name="Door_fc_office" parent="Doors" unique_id=1296383312 instance=ExtResource("3")]
+[node name="Door_fc_office" parent="Doors" unique_id=408933654 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352, 0, 88)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_safari_office_in"
 
-[node name="fc_safari_office_door" type="Marker3D" parent="Doors" unique_id=1938789379]
+[node name="fc_safari_office_door" type="Marker3D" parent="Doors" unique_id=92652472]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352, 0, 89.45)
 script = ExtResource("4")
 
-[node name="Door_fc_safari_gate" parent="Doors" unique_id=141184435 instance=ExtResource("3")]
+[node name="Door_fc_safari_gate" parent="Doors" unique_id=1470169303 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 359.5, 0, 61.1)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_safari_in"
 
-[node name="fc_safari_door" type="Marker3D" parent="Doors" unique_id=1663384403]
+[node name="fc_safari_door" type="Marker3D" parent="Doors" unique_id=877488481]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 359.5, 0, 62.55)
 script = ExtResource("4")
 
-[node name="Door_fc_safari_gate_back" parent="Doors" unique_id=409252250 instance=ExtResource("3")]
+[node name="Door_fc_safari_gate_back" parent="Doors" unique_id=290571575 instance=ExtResource("3")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 359.5, 0, 55.3)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_safari_back_in"
 
-[node name="sz_gate" type="Marker3D" parent="Doors" unique_id=607997451]
+[node name="sz_gate" type="Marker3D" parent="Doors" unique_id=464098273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 359.5, 0, 53.85)
 script = ExtResource("4")
 
-[node name="fc_shore" type="Marker3D" parent="Doors" unique_id=461470283]
+[node name="fc_shore" type="Marker3D" parent="Doors" unique_id=1596016473]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340.5, 0, 117)
 script = ExtResource("4")
 
-[node name="fc_west" type="Marker3D" parent="Doors" unique_id=816429405]
+[node name="fc_west" type="Marker3D" parent="Doors" unique_id=394339089]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 296, 0, 92)
 script = ExtResource("4")
 
-[node name="fc_center" type="Marker3D" parent="Doors" unique_id=1709920716]
+[node name="fc_center" type="Marker3D" parent="Doors" unique_id=797254521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352, 0, 92)
 script = ExtResource("4")
 
-[node name="fc_pens" type="Marker3D" parent="Doors" unique_id=907672081]
+[node name="fc_pens" type="Marker3D" parent="Doors" unique_id=1282933620]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 0, 76)
 script = ExtResource("4")
 
-[node name="fc_south" type="Marker3D" parent="Doors" unique_id=1733238022]
+[node name="fc_south" type="Marker3D" parent="Doors" unique_id=1311402777]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340, 0, 107.5)
 script = ExtResource("4")
 
-[node name="fc_east" type="Marker3D" parent="Doors" unique_id=441528711]
+[node name="fc_east" type="Marker3D" parent="Doors" unique_id=386061667]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 430, 0, 128.5)
 script = ExtResource("4")
 
-[node name="TallGrass" type="Node3D" parent="." unique_id=1101788758]
+[node name="TallGrass" type="Node3D" parent="." unique_id=517952535]
 
-[node name="Grass1" type="Area3D" parent="TallGrass" unique_id=286123169]
+[node name="Grass1" type="Area3D" parent="TallGrass" unique_id=1323053956]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 412, 0, 101)
 script = ExtResource("5")
 size = Vector2(8, 6)
 encounter_table = "res://data/encounters/fuchsia_ring.json"
 
-[node name="SpawnZones" type="Node3D" parent="." unique_id=1641529033]
+[node name="SpawnZones" type="Node3D" parent="." unique_id=874967271]
 
-[node name="FcLake" type="Node3D" parent="SpawnZones" unique_id=1790043952]
+[node name="FcLake" type="Node3D" parent="SpawnZones" unique_id=1159280616]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 304.5, 0, 73)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/fuchsia_water.json"
@@ -173,20 +173,20 @@ size = Vector2(16, 18)
 max_alive = 2
 mode = "swim"
 
-[node name="FcGrove" type="Node3D" parent="SpawnZones" unique_id=1767582858]
+[node name="FcGrove" type="Node3D" parent="SpawnZones" unique_id=999220721]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 301, 0, 106)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/fuchsia_ring.json"
 size = Vector2(18, 14)
 max_alive = 2
 
-[node name="FcMeadow" type="Node3D" parent="SpawnZones" unique_id=404932404]
+[node name="FcMeadow" type="Node3D" parent="SpawnZones" unique_id=1914844821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 412, 0, 100)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/fuchsia_ring.json"
 size = Vector2(24, 10)
 
-[node name="FcBayW" type="Node3D" parent="SpawnZones" unique_id=214955035]
+[node name="FcBayW" type="Node3D" parent="SpawnZones" unique_id=1496106042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340, 0, 131.8)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/fuchsia_water.json"
@@ -194,7 +194,7 @@ size = Vector2(20, 2.5)
 max_alive = 1
 mode = "swim"
 
-[node name="FcBayE" type="Node3D" parent="SpawnZones" unique_id=757734895]
+[node name="FcBayE" type="Node3D" parent="SpawnZones" unique_id=1948314276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 399, 0, 131.8)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/fuchsia_water.json"
@@ -202,81 +202,81 @@ size = Vector2(34, 2.5)
 max_alive = 2
 mode = "swim"
 
-[node name="FcMainStreet" type="Node3D" parent="SpawnZones" unique_id=1427440435]
+[node name="FcMainStreet" type="Node3D" parent="SpawnZones" unique_id=870001736]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340, 0, 92)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/fuchsia_ring.json"
 size = Vector2(90, 3)
 max_alive = 2
 
-[node name="FcPromenade" type="Node3D" parent="SpawnZones" unique_id=142494856]
+[node name="FcPromenade" type="Node3D" parent="SpawnZones" unique_id=808678052]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 358, 0, 76)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/fuchsia_ring.json"
 size = Vector2(78, 2.5)
 max_alive = 2
 
-[node name="FcSouthStreet" type="Node3D" parent="SpawnZones" unique_id=2130072175]
+[node name="FcSouthStreet" type="Node3D" parent="SpawnZones" unique_id=65259920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 366, 0, 107.5)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/fuchsia_ring.json"
 size = Vector2(96, 2.5)
 max_alive = 2
 
-[node name="FcGarden" type="Node3D" parent="SpawnZones" unique_id=1107850949]
+[node name="FcGarden" type="Node3D" parent="SpawnZones" unique_id=382148355]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 366, 0, 115)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/fuchsia_ring.json"
 size = Vector2(60, 3)
 max_alive = 2
 
-[node name="FcBeach" type="Node3D" parent="SpawnZones" unique_id=544517486]
+[node name="FcBeach" type="Node3D" parent="SpawnZones" unique_id=1197854664]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 362, 0, 123)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/fuchsia_beach.json"
 size = Vector2(60, 3.5)
 
-[node name="NPCs" type="Node3D" parent="." unique_id=336203112]
+[node name="NPCs" type="Node3D" parent="." unique_id=1534230328]
 
-[node name="NPC_FcErik" parent="NPCs" unique_id=1042135110 instance=ExtResource("7")]
+[node name="NPC_FcErik" parent="NPCs" unique_id=926929085 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 384, 0, 95.2)
 npc_name = "Fat Man"
 sprite_sheet = ExtResource("8")
 lines = PackedStringArray("ERIK: Where\'s SARA?", "I said I\'d meet her here.")
 
-[node name="NPC_FcYoungster" parent="NPCs" unique_id=2098840297 instance=ExtResource("7")]
+[node name="NPC_FcYoungster" parent="NPCs" unique_id=1336045441 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 370.5, 0, 78.8)
 npc_name = "Youngster"
 sprite_sheet = ExtResource("9")
 lines = PackedStringArray("That item ball in there…", "Were you wanting that?", "Me, too!", "…Huh? That\'s a POKéMON?")
 start_facing = 3
 
-[node name="NPC_FcLittleBoy" parent="NPCs" unique_id=2014090601 instance=ExtResource("7")]
+[node name="NPC_FcLittleBoy" parent="NPCs" unique_id=1472991864 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 334.5, 0, 95.2)
 npc_name = "Little Boy"
 sprite_sheet = ExtResource("10")
 lines = PackedStringArray("Did you try the SAFARI GAME?", "There are some rare POKéMON that can only be caught there.")
 
-[node name="NPC_FcOldMan" parent="NPCs" unique_id=1857084139 instance=ExtResource("7")]
+[node name="NPC_FcOldMan" parent="NPCs" unique_id=557370481 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 388, 0, 94.8)
 npc_name = "Old Man"
 sprite_sheet = ExtResource("11")
 lines = PackedStringArray("The SAFARI ZONE has a zoo in front of the entrance.", "Out back is the SAFARI GAME for catching POKéMON.")
 
-[node name="NPC_FcLass" parent="NPCs" unique_id=1027960747 instance=ExtResource("7")]
+[node name="NPC_FcLass" parent="NPCs" unique_id=1130700964 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 395, 0, 78.8)
 npc_name = "Lass"
 sprite_sheet = ExtResource("12")
 lines = PackedStringArray("My father is the GYM LEADER of this town.", "I\'m training to use POISON POKéMON as well as my father.")
 
-[node name="NPC_FcMoveTutor" parent="NPCs" unique_id=1695991224 instance=ExtResource("7")]
+[node name="NPC_FcMoveTutor" parent="NPCs" unique_id=1114440445 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 343, 0, 76.2)
 npc_name = "Bug Catcher"
 sprite_sheet = ExtResource("13")
 lines = PackedStringArray("Aww, I wish I was a KANGASKHAN baby.")
 story_event = "substitute_tutor"
 
-[node name="NPC_MarketBerries" parent="NPCs" unique_id=2026602363 instance=ExtResource("7")]
+[node name="NPC_MarketBerries" parent="NPCs" unique_id=1949950929 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 345, 0, 117.6)
 npc_name = "Berry Merchant"
 sprite_sheet = ExtResource("14")
@@ -284,7 +284,7 @@ lines = PackedStringArray("Hi there! May I help you?")
 action = 2
 shop_id = "fuchsia_berries"
 
-[node name="NPC_MarketIngredients" parent="NPCs" unique_id=512481145 instance=ExtResource("7")]
+[node name="NPC_MarketIngredients" parent="NPCs" unique_id=1414595754 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 355, 0, 117.6)
 npc_name = "Ingredient Merchant"
 sprite_sheet = ExtResource("8")
@@ -292,106 +292,106 @@ lines = PackedStringArray("Hi there! May I help you?")
 action = 2
 shop_id = "fuchsia_ingredients"
 
-[node name="Signs" type="Node3D" parent="." unique_id=1354236237]
+[node name="Signs" type="Node3D" parent="." unique_id=2038620639]
 
-[node name="SignKabuto" type="Node3D" parent="Signs" unique_id=1127464167]
+[node name="SignKabuto" type="Node3D" parent="Signs" unique_id=1791972647]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 325.6, 0, 73)
 script = ExtResource("15")
 lines = PackedStringArray("Name: KABUTO", "An extremely rare POKéMON that was regenerated from a fossil.")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SignKangaskhan" type="Node3D" parent="Signs" unique_id=560658363]
+[node name="SignKangaskhan" type="Node3D" parent="Signs" unique_id=520921382]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.6, 0, 73)
 script = ExtResource("15")
 lines = PackedStringArray("Name: KANGASKHAN", "A maternal POKéMON that raises its young in a pouch on its belly.")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SignVoltorb" type="Node3D" parent="Signs" unique_id=1308241173]
+[node name="SignVoltorb" type="Node3D" parent="Signs" unique_id=935636610]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 377.6, 0, 73)
 script = ExtResource("15")
 lines = PackedStringArray("Name: VOLTORB", "The very image of a POKé BALL.")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SignChansey" type="Node3D" parent="Signs" unique_id=1764330665]
+[node name="SignChansey" type="Node3D" parent="Signs" unique_id=564543552]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 393.6, 0, 73)
 script = ExtResource("15")
 lines = PackedStringArray("Name: CHANSEY", "Catching one is all up to chance.")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SignLapras" type="Node3D" parent="Signs" unique_id=178034653]
+[node name="SignLapras" type="Node3D" parent="Signs" unique_id=607815522]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 331.6, 0, 89.2)
 script = ExtResource("15")
 lines = PackedStringArray("Name: LAPRAS", "AKA the king of the seas.")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SignSlowpoke" type="Node3D" parent="Signs" unique_id=1481532974]
+[node name="SignSlowpoke" type="Node3D" parent="Signs" unique_id=2097002515]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 383.6, 0, 89.2)
 script = ExtResource("15")
 lines = PackedStringArray("Name: SLOWPOKE", "Friendly and very slow moving.")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="FuchsiaCitySign" type="Node3D" parent="Signs" unique_id=2067274229]
+[node name="FuchsiaCitySign" type="Node3D" parent="Signs" unique_id=674817852]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 363.5, 0, 89)
 script = ExtResource("15")
 lines = PackedStringArray("FUCHSIA CITY", "Behold! It\'s Passion Pink!")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SafariParadiseSign" type="Node3D" parent="Signs" unique_id=783922119]
+[node name="SafariParadiseSign" type="Node3D" parent="Signs" unique_id=1669270206]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 356, 0, 89)
 script = ExtResource("15")
 lines = PackedStringArray("POKéMON PARADISE", "SAFARI ZONE")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SafariGameSign" type="Node3D" parent="Signs" unique_id=635443163]
+[node name="SafariGameSign" type="Node3D" parent="Signs" unique_id=2099462254]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 356.4, 0, 66)
 script = ExtResource("15")
 lines = PackedStringArray("SAFARI GAME", "POKéMON-U-CATCH!")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="FuchsiaGymSign" type="Node3D" parent="Signs" unique_id=606033876]
+[node name="FuchsiaGymSign" type="Node3D" parent="Signs" unique_id=678552416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 321, 0, 104.4)
 script = ExtResource("15")
 lines = PackedStringArray("FUCHSIA CITY POKéMON GYM", "LEADER: KOGA The Poisonous Ninja Master")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="WardenHomeSign" type="Node3D" parent="Signs" unique_id=409202128]
+[node name="WardenHomeSign" type="Node3D" parent="Signs" unique_id=102831587]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 363.5, 0, 104.4)
 script = ExtResource("15")
 lines = PackedStringArray("SAFARI ZONE", "WARDEN\'S HOME")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="Items" type="Node3D" parent="." unique_id=1529776144]
+[node name="Items" type="Node3D" parent="." unique_id=1249577805]
 
-[node name="Item_fc_max_revive" type="Node3D" parent="Items" unique_id=1067030087]
+[node name="Item_fc_max_revive" type="Node3D" parent="Items" unique_id=1254475304]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 359, 0, 99.5)
 script = ExtResource("16")
 uid = "fc_max_revive"
 item_id = "max_revive"
 hidden = true
 
-[node name="Item_fc_pecha" type="Node3D" parent="Items" unique_id=1225706837]
+[node name="Item_fc_pecha" type="Node3D" parent="Items" unique_id=2038386932]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 294.2, 0, 76)
 script = ExtResource("16")
 uid = "fc_pecha"
 item_id = "pecha_berry"
 hidden = true
 
-[node name="CutTrees" type="Node3D" parent="." unique_id=1251388048]
+[node name="CutTrees" type="Node3D" parent="." unique_id=566950247]
 
-[node name="Statics" type="Node3D" parent="." unique_id=51345747]
+[node name="Statics" type="Node3D" parent="." unique_id=1402750343]
 
-[node name="Static_fc_zoo_kabuto" type="Node3D" parent="Statics" unique_id=1081423457]
+[node name="Static_fc_zoo_kabuto" type="Node3D" parent="Statics" unique_id=1745382702]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 327, 0, 67.5)
 script = ExtResource("17")
 uid = "fc_zoo_kabuto"
@@ -399,7 +399,7 @@ species = "Kabuto"
 battle = false
 talk_message = "An extremely rare POKéMON that was regenerated from a fossil."
 
-[node name="Static_fc_zoo_kangaskhan" type="Node3D" parent="Statics" unique_id=1649662103]
+[node name="Static_fc_zoo_kangaskhan" type="Node3D" parent="Statics" unique_id=1235642410]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 339, 0, 66.5)
 script = ExtResource("17")
 uid = "fc_zoo_kangaskhan"
@@ -407,7 +407,7 @@ species = "Kangaskhan"
 battle = false
 talk_message = "A maternal POKéMON that raises its young in a pouch on its belly."
 
-[node name="Static_fc_zoo_voltorb" type="Node3D" parent="Statics" unique_id=191969754]
+[node name="Static_fc_zoo_voltorb" type="Node3D" parent="Statics" unique_id=1957128629]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 375, 0, 66.5)
 script = ExtResource("17")
 uid = "fc_zoo_voltorb"
@@ -415,7 +415,7 @@ species = "Voltorb"
 battle = false
 talk_message = "The very image of a POKé BALL."
 
-[node name="Static_fc_zoo_chansey" type="Node3D" parent="Statics" unique_id=2140167471]
+[node name="Static_fc_zoo_chansey" type="Node3D" parent="Statics" unique_id=732791696]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 391, 0, 66.5)
 script = ExtResource("17")
 uid = "fc_zoo_chansey"
@@ -423,7 +423,7 @@ species = "Chansey"
 battle = false
 talk_message = "Catching one is all up to chance."
 
-[node name="Static_fc_zoo_lapras" type="Node3D" parent="Statics" unique_id=138149080]
+[node name="Static_fc_zoo_lapras" type="Node3D" parent="Statics" unique_id=1748746192]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 323, 0, 84.5)
 script = ExtResource("17")
 uid = "fc_zoo_lapras"
@@ -431,7 +431,7 @@ species = "Lapras"
 battle = false
 talk_message = "AKA the king of the seas."
 
-[node name="Static_fc_zoo_slowpoke" type="Node3D" parent="Statics" unique_id=1306543466]
+[node name="Static_fc_zoo_slowpoke" type="Node3D" parent="Statics" unique_id=1387072521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 374, 0, 84)
 script = ExtResource("17")
 uid = "fc_zoo_slowpoke"
@@ -439,11 +439,11 @@ species = "Slowpoke"
 battle = false
 talk_message = "Friendly and very slow moving."
 
-[node name="FlagWalls" type="Node3D" parent="." unique_id=1608485185]
+[node name="FlagWalls" type="Node3D" parent="." unique_id=1523619406]
 
-[node name="Triggers" type="Node3D" parent="." unique_id=1859202285]
+[node name="Triggers" type="Node3D" parent="." unique_id=1878319235]
 
-[node name="FuchsiaGreenWest" type="Area3D" parent="Triggers" unique_id=850886996]
+[node name="FuchsiaGreenWest" type="Area3D" parent="Triggers" unique_id=911695754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 298, 0, 92)
 script = ExtResource("18")
 event = "fuchsia_green"
@@ -451,7 +451,7 @@ requires_flags = PackedStringArray("vermilion_green_done")
 blocks_flags = PackedStringArray("fuchsia_green_met")
 size = Vector3(1.2, 3, 7)
 
-[node name="FuchsiaGreenEast" type="Area3D" parent="Triggers" unique_id=729068867]
+[node name="FuchsiaGreenEast" type="Area3D" parent="Triggers" unique_id=752286737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 432.5, 0, 128.5)
 script = ExtResource("18")
 event = "fuchsia_green"

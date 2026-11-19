@@ -12,6 +12,7 @@ extends Node
 
 const AsyncAssets: = preload("res://scripts/async_assets.gd")
 const WorldBuilderScript: = preload("res://scripts/world/world_builder.gd")
+const PokemonSprites: = preload("res://scripts/pokemon_sprites.gd")
 
 signal zone_changed(zone_id: String, zone_name: String)
 
@@ -23,7 +24,11 @@ signal zone_changed(zone_id: String, zone_name: String)
 
 @export var unload_margin: = 14.0
 
+const URGENT_RANGE: = 14.0
+
 @export var announce: = true
+
+var _place_card: Control
 
 var atlas: = {}
 var zones: = {}
@@ -36,6 +41,7 @@ var _web_pending := {}
 var active: = ""
 var _booted: = false
 var _preparing: = ""
+var _prep_keep: Array = []
 
 var debug_goto: = ""
 
@@ -44,6 +50,8 @@ var _threads: = OS.has_feature("threads")
 
 
 func _exit_tree() -> void :
+	AsyncAssets.abandon(_loading.values())
+	_loading.clear()
 	WorldBuilderScript.drain_prefetch()
 
 
@@ -52,6 +60,11 @@ func _ready() -> void :
 	if Settings.ios_web:
 		neighbor_range = minf(neighbor_range, 24.0)
 		unload_margin = minf(unload_margin, 8.0)
+	var title_layer: = CanvasLayer.new()
+	title_layer.layer = 5
+	add_child(title_layer)
+	_place_card = preload("res://scripts/ui/place_name_card.gd").new()
+	title_layer.add_child(_place_card)
 	atlas = JSON.parse_string(FileAccess.get_file_as_string(world_file))
 	for z in atlas.zones:
 		zones[z.id] = z
@@ -123,6 +136,11 @@ func prepare(spawn: String) -> String:
 			await loaded[zid].decorated
 		P1Prof.step("zone", "%s await built+decorated" % zid, _p1_build, _p1_f)
 
+
+
+	await _prepare_neighbours(zid, spawn)
+	preload("res://scripts/world/spawn_queue.gd").flush()
+
 	var pw: Node = loaded[zid].get_node_or_null("World")
 	if not Settings.ios_web and pw != null and pw.has_method("prewarm_programs"):
 		var _p1_pw: = Time.get_ticks_usec()
@@ -130,10 +148,51 @@ func prepare(spawn: String) -> String:
 		P1Prof.span("zone prepare %s prewarm" % zid, Time.get_ticks_usec() - _p1_pw)
 	_preparing = ""
 	_set_active(zid, false)
+	_prep_keep.clear()
 	_booted = true
 	P1Prof.span("zone prepare %s TOTAL" % zid, Time.get_ticks_usec() - _p1_t0)
 	P1Prof.snapshot("zone %s ready" % zid)
 	return spawn
+
+
+
+
+func _prepare_neighbours(zid: String, spawn: String) -> void :
+	var at: = Vector3.INF
+	if Transitions.pending_point.is_finite():
+		at = Transitions.pending_point
+	else:
+		for sp in get_tree().get_nodes_in_group("spawn_point"):
+			if sp.name == spawn and loaded.has(zid) and loaded[zid].is_ancestor_of(sp):
+				at = sp.global_position
+				break
+	if not at.is_finite():
+		return
+	for n: String in zones[zid].neighbors:
+		if not zones.has(n) or _rect_dist(n, at) > neighbor_range:
+			continue
+		_prep_keep.append(n)
+		if not loaded.has(n):
+			var waited: = 0
+			while _in_flight(n) and waited < 90:
+				await get_tree().process_frame
+				waited += 1
+				if loaded.has(n):
+					break
+			if not loaded.has(n):
+				await WebRegion.ensure("zone-" + n)
+				var packed: PackedScene = await AsyncAssets.resource(zones[n].scene) if _threads else load(zones[n].scene)
+				if packed == null:
+					continue
+				await _add_zone(n, packed)
+		if not loaded.has(n):
+			continue
+		var z: Node = loaded[n]
+		var w: Node = z.get_node_or_null("World")
+		if w != null and w.has_method("boost_build"):
+			w.boost_build()
+		while is_instance_valid(z) and not z.is_decorated:
+			await get_tree().process_frame
 
 
 
@@ -166,6 +225,14 @@ func _process(_d: float) -> void :
 	if not Settings.ios_web or not Transitions.busy():
 		_request_nearby(p.global_position)
 	_unload_far(p.global_position)
+
+
+	for id in loaded:
+		var z: Node = loaded[id]
+		if not z.is_built:
+			var w: Node = z.get_node_or_null("World")
+			if w != null and "urgent" in w:
+				w.urgent = _rect_dist(id, p.global_position) < URGENT_RANGE
 
 
 func _rect(id: String) -> Rect2:
@@ -281,7 +348,7 @@ func active_name() -> String:
 	return String(zones.get(active, {}).get("name", ""))
 
 
-func _set_active(id: String, show_name: bool) -> void :
+func _set_active(id: String, _show_name: bool) -> void :
 	SpikeLog.mark("zone_border:%s" % id)
 	var _p1_look: = Time.get_ticks_usec()
 	_apply_look(id)
@@ -293,8 +360,8 @@ func _set_active(id: String, show_name: bool) -> void :
 	elif id == "pewter_city":
 		AnalyticsBeats.beat_once("pewter_reached")
 	zone_changed.emit(id, zones[id].name)
-	if show_name:
-		Game._msg(zones[id].name, 2.0)
+	if announce:
+		_place_card.request(id, zones[id].name)
 	_apply_canopies()
 	_apply_backdrops()
 	print("[zones] active: %s (loaded: %s)" % [id, ", ".join(loaded.keys())])
@@ -370,6 +437,8 @@ func _poll_loading() -> void :
 		if st == ResourceLoader.THREAD_LOAD_LOADED:
 			if not _in_range(id, pos):
 				continue
+			if not WorldBuilderScript.prefetch_done("res://data/maps/%s.json" % id):
+				continue
 			_loading.erase(id)
 			if not loaded.has(id):
 				var _p1_get: = Time.get_ticks_usec()
@@ -396,7 +465,7 @@ func _add_zone(id: String, scene: PackedScene) -> void :
 	if loaded.has(id):
 		return
 	_sprites_loading[id] = true
-	await Encounters.prepare_scene(scene)
+	await Encounters.prepare_scene(scene, "zone:" + id)
 	if not is_inside_tree():
 		_sprites_loading.erase(id)
 		return
@@ -421,7 +490,9 @@ func _add_zone(id: String, scene: PackedScene) -> void :
 			if loaded.get(id) == z and z.has_method("set_backdrop_visible"):
 				z.set_backdrop_visible(id == active))
 	if get_parent().is_node_ready():
+		var _p1_a: = Time.get_ticks_usec()
 		get_parent().add_child(z)
+		P1Prof.span("streamer _add_zone %s add_child" % id, Time.get_ticks_usec() - _p1_a)
 	else:
 		get_parent().add_child.call_deferred(z)
 
@@ -438,6 +509,7 @@ func _unload_far(pos: Vector3) -> void :
 		keep.append_array(zones[active].neighbors)
 	if _preparing != "":
 		keep.append(_preparing)
+	keep.append_array(_prep_keep)
 	var free_at: = neighbor_range + unload_margin
 	for id in loaded.keys():
 		if keep.has(id) or not loaded[id].is_decorated:
@@ -463,6 +535,10 @@ var _doomed_ids: = {}
 func _doom(id: String, z: Node) -> void :
 	_doomed_ids[id] = z
 	_doomed.append([z, false])
+
+
+	var gone: = PokemonSprites.release("zone:" + id, PokemonSprites.party_keys(Game.party))
+	print("[zones] %s: released %d species sprites" % [id, gone])
 
 
 

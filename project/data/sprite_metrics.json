@@ -72,12 +72,28 @@
   }
  },
  "arbok": {
+  "idle_used": [
+   0,
+   6,
+   29,
+   30
+  ],
   "ow_used": [
    6,
    7,
    19,
    22
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    3,
+    2,
+    31,
+    36
+   ]
+  }
  },
  "arcanine": {
   "idle_used": [
@@ -152,12 +168,28 @@
   }
  },
  "bellsprout": {
+  "idle_used": [
+   3,
+   4,
+   17,
+   18
+  ],
   "ow_used": [
    9,
    10,
    13,
    19
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    5,
+    3,
+    15,
+    20
+   ]
+  }
  },
  "blastoise": {
   "idle_used": [
@@ -352,28 +384,76 @@
   }
  },
  "clefable": {
+  "idle_used": [
+   3,
+   9,
+   26,
+   21
+  ],
   "ow_used": [
    6,
    10,
    21,
    19
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    6,
+    3,
+    24,
+    28
+   ]
+  }
  },
  "clefairy": {
+  "idle_used": [
+   6,
+   7,
+   20,
+   19
+  ],
   "ow_used": [
    7,
    13,
    17,
    16
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    0,
+    0,
+    23,
+    27
+   ]
+  }
  },
  "cloyster": {
+  "idle_used": [
+   3,
+   6,
+   25,
+   25
+  ],
   "ow_used": [
    2,
    4,
    27,
    24
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    3,
+    2,
+    25,
+    30
+   ]
+  }
  },
  "cubone": {
   "idle_used": [
@@ -672,12 +752,28 @@
   ]
  },
  "ekans": {
+  "idle_used": [
+   8,
+   6,
+   17,
+   26
+  ],
   "ow_used": [
    8,
    11,
    17,
    18
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    4,
+    5,
+    29,
+    30
+   ]
+  }
  },
  "electabuzz": {
   "idle_used": [
@@ -704,12 +800,28 @@
   }
  },
  "electrode": {
+  "idle_used": [
+   3,
+   3,
+   19,
+   19
+  ],
   "ow_used": [
    5,
    8,
    22,
    21
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    3,
+    6,
+    24,
+    24
+   ]
+  }
  },
  "exeggcute": {
   "idle_used": [
@@ -904,20 +1016,52 @@
   }
  },
  "gloom": {
+  "idle_used": [
+   3,
+   0,
+   26,
+   22
+  ],
   "ow_used": [
    6,
    12,
    18,
    17
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    5,
+    0,
+    23,
+    23
+   ]
+  }
  },
  "golbat": {
+  "idle_used": [
+   6,
+   3,
+   29,
+   26
+  ],
   "ow_used": [
    2,
    7,
    29,
    19
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    4,
+    2,
+    33,
+    32
+   ]
+  }
  },
  "goldeen": {
   "idle_used": [
@@ -1016,12 +1160,28 @@
   }
  },
  "grimer": {
+  "idle_used": [
+   1,
+   2,
+   22,
+   21
+  ],
   "ow_used": [
    6,
    12,
    20,
    17
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    4,
+    2,
+    22,
+    24
+   ]
+  }
  },
  "growlithe": {
   "idle_used": [
@@ -1144,12 +1304,28 @@
   }
  },
  "horsea": {
+  "idle_used": [
+   3,
+   4,
+   19,
+   21
+  ],
   "ow_used": [
    8,
    11,
    15,
    16
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    4,
+    2,
+    19,
+    22
+   ]
+  }
  },
  "hypno": {
   "idle_used": [
@@ -1200,12 +1376,28 @@
   }
  },
  "jigglypuff": {
+  "idle_used": [
+   4,
+   4,
+   17,
+   18
+  ],
   "ow_used": [
    8,
    14,
    15,
    15
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    5,
+    2,
+    20,
+    26
+   ]
+  }
  },
  "jolteon": {
   "idle_used": [
@@ -1376,36 +1568,100 @@
   }
  },
  "kingdra": {
+  "idle_used": [
+   12,
+   10,
+   16,
+   25
+  ],
   "ow_used": [
    5,
    5,
    22,
    24
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    8,
+    4,
+    24,
+    31
+   ]
+  }
  },
  "kingler": {
+  "idle_used": [
+   4,
+   12,
+   28,
+   19
+  ],
   "ow_used": [
    8,
    7,
    19,
    22
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    1,
+    2,
+    29,
+    25
+   ]
+  }
  },
  "koffing": {
+  "idle_used": [
+   4,
+   8,
+   23,
+   21
+  ],
   "ow_used": [
    3,
    8,
    24,
    20
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    2,
+    0,
+    26,
+    33
+   ]
+  }
  },
  "krabby": {
+  "idle_used": [
+   3,
+   10,
+   18,
+   15
+  ],
   "ow_used": [
    10,
    15,
    13,
    14
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    3,
+    5,
+    24,
+    19
+   ]
+  }
  },
  "lapras": {
   "idle_used": [
@@ -1480,12 +1736,28 @@
   }
  },
  "machoke": {
+  "idle_used": [
+   3,
+   5,
+   25,
+   25
+  ],
   "ow_used": [
    4,
    8,
    23,
    21
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    3,
+    5,
+    25,
+    29
+   ]
+  }
  },
  "machop": {
   "idle_used": [
@@ -1560,20 +1832,52 @@
   }
  },
  "magnemite": {
+  "idle_used": [
+   2,
+   4,
+   19,
+   14
+  ],
   "ow_used": [
    7,
    15,
    17,
    12
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    5,
+    1,
+    15,
+    18
+   ]
+  }
  },
  "magneton": {
+  "idle_used": [
+   4,
+   2,
+   25,
+   23
+  ],
   "ow_used": [
    2,
    6,
    27,
    21
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    6,
+    1,
+    22,
+    29
+   ]
+  }
  },
  "mankey": {
   "idle_used": [
@@ -1768,12 +2072,28 @@
   }
  },
  "muk": {
+  "idle_used": [
+   9,
+   4,
+   23,
+   23
+  ],
   "ow_used": [
    4,
    10,
    25,
    19
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    11,
+    4,
+    24,
+    24
+   ]
+  }
  },
  "nidoking": {
   "idle_used": [
@@ -1944,12 +2264,28 @@
   }
  },
  "oddish": {
+  "idle_used": [
+   6,
+   6,
+   14,
+   20
+  ],
   "ow_used": [
    8,
    16,
    15,
    13
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    5,
+    3,
+    17,
+    24
+   ]
+  }
  },
  "omanyte": {
   "idle_used": [
@@ -2024,20 +2360,52 @@
   }
  },
  "paras": {
+  "idle_used": [
+   3,
+   4,
+   18,
+   15
+  ],
   "ow_used": [
    8,
    14,
    17,
    16
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    3,
+    3,
+    23,
+    19
+   ]
+  }
  },
  "parasect": {
+  "idle_used": [
+   4,
+   2,
+   24,
+   22
+  ],
   "ow_used": [
    4,
    7,
    23,
    23
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    2,
+    2,
+    26,
+    25
+   ]
+  }
  },
  "persian": {
   "idle_used": [
@@ -2568,12 +2936,28 @@
   }
  },
  "seadra": {
+  "idle_used": [
+   2,
+   6,
+   27,
+   28
+  ],
   "ow_used": [
    6,
    5,
    19,
    22
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    7,
+    2,
+    27,
+    29
+   ]
+  }
  },
  "seaking": {
   "idle_used": [
@@ -2624,12 +3008,28 @@
   }
  },
  "shellder": {
+  "idle_used": [
+   2,
+   4,
+   19,
+   20
+  ],
   "ow_used": [
    9,
    12,
    13,
    15
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    3,
+    1,
+    19,
+    21
+   ]
+  }
  },
  "slowbro": {
   "idle_used": [
@@ -2752,20 +3152,52 @@
   }
  },
  "starmie": {
+  "idle_used": [
+   2,
+   2,
+   21,
+   19
+  ],
   "ow_used": [
    4,
    7,
    24,
    22
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    2,
+    3,
+    21,
+    24
+   ]
+  }
  },
  "staryu": {
+  "idle_used": [
+   2,
+   2,
+   21,
+   19
+  ],
   "ow_used": [
    6,
    11,
    20,
    18
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    3,
+    2,
+    19,
+    23
+   ]
+  }
  },
  "tangela": {
   "idle_used": [
@@ -2816,20 +3248,52 @@
   }
  },
  "tentacool": {
+  "idle_used": [
+   3,
+   5,
+   19,
+   23
+  ],
   "ow_used": [
    7,
    10,
    17,
    17
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    4,
+    0,
+    18,
+    25
+   ]
+  }
  },
  "tentacruel": {
+  "idle_used": [
+   5,
+   6,
+   23,
+   23
+  ],
   "ow_used": [
    4,
    6,
    23,
    23
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    2,
+    1,
+    25,
+    24
+   ]
+  }
  },
  "vaporeon": {
   "idle_used": [
@@ -2928,28 +3392,76 @@
   }
  },
  "victreebel": {
+  "idle_used": [
+   3,
+   6,
+   28,
+   27
+  ],
   "ow_used": [
    2,
    5,
    27,
    24
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    7,
+    3,
+    25,
+    28
+   ]
+  }
  },
  "vileplume": {
+  "idle_used": [
+   2,
+   5,
+   27,
+   21
+  ],
   "ow_used": [
    6,
    11,
    21,
    18
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    3,
+    0,
+    25,
+    23
+   ]
+  }
  },
  "voltorb": {
+  "idle_used": [
+   4,
+   5,
+   16,
+   16
+  ],
   "ow_used": [
    8,
    14,
    15,
    15
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    4,
+    6,
+    23,
+    23
+   ]
+  }
  },
  "vulpix": {
   "idle_used": [
@@ -3024,28 +3536,76 @@
   }
  },
  "weepinbell": {
+  "idle_used": [
+   3,
+   3,
+   25,
+   21
+  ],
   "ow_used": [
    5,
    9,
    21,
    20
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    6,
+    2,
+    21,
+    24
+   ]
+  }
  },
  "weezing": {
+  "idle_used": [
+   0,
+   7,
+   32,
+   32
+  ],
   "ow_used": [
    2,
    1,
    27,
    29
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    0,
+    1,
+    32,
+    34
+   ]
+  }
  },
  "wigglytuff": {
+  "idle_used": [
+   5,
+   7,
+   22,
+   23
+  ],
   "ow_used": [
    6,
    9,
    19,
    20
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    6,
+    0,
+    22,
+    28
+   ]
+  }
  },
  "zapdos": {
   "idle_used": [
@@ -3072,11 +3632,27 @@
   }
  },
  "zubat": {
+  "idle_used": [
+   4,
+   8,
+   25,
+   19
+  ],
   "ow_used": [
    4,
    12,
    23,
    14
-  ]
+  ],
+  "ui": {
+   "anim": "Walk",
+   "row": 7,
+   "used": [
+    2,
+    4,
+    26,
+    25
+   ]
+  }
  }
 }

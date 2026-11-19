@@ -5,9 +5,66 @@ extends RefCounted
 
 
 
+
+
+
+
+
+
+
+
+
 const DEFAULT_PATH: = "user://save.json"
+const SAVE_NAME: = "save.json"
+
+
+const SLOTS: = 3
+
+static func slot_name(i: int) -> String:
+	if i <= 0:
+		return SAVE_NAME
+	return "save%d.json" % i
+
+
+static func slot_path(i: int) -> String:
+	if i <= 0:
+		return path
+	return path.get_basename() + str(i) + ".json"
+
 
 static var path: = DEFAULT_PATH
+
+static var slot: = 0
+
+static var legacy_path: = ""
+static var _platform_done: = false
+static func set_slot(i: int) -> void :
+	slot = clampi(i, 0, SLOTS - 1)
+
+
+
+static func read_path_for(i: int) -> String:
+	var p: = slot_path(i)
+	if not legacy_path.is_empty():
+		var local := legacy_path.get_base_dir().path_join(slot_name(i))
+		if FileAccess.file_exists(local) and (not FileAccess.file_exists(p) or FileAccess.get_modified_time(local) > FileAccess.get_modified_time(p)):
+			return local
+	return p
+
+
+
+static func peek_slot(i: int) -> Dictionary:
+	var p: = read_path_for(i)
+	if not FileAccess.file_exists(p):
+		return {}
+	return peek_file(p)
+
+
+
+static func has_file_slot(i: int) -> bool:
+	return FileAccess.file_exists(read_path_for(i))
+
+
 
 static var enabled: = false
 static var web_recovery := false
@@ -18,31 +75,83 @@ const Compat: = preload("res://scripts/state/save_compat.gd")
 const OLD_SUFFIX: = ".pre-0.4.0"
 
 
+
+
+static func resolve(platform: String, downloads: String) -> Dictionary:
+	var dir: = SharedPaths.folder(platform, downloads)
+	if dir == "":
+		return {"path": DEFAULT_PATH, "legacy": ""}
+	return {"path": dir.path_join(SAVE_NAME), "legacy": DEFAULT_PATH}
+
+
+
+
+static func _ensure_platform() -> void :
+	if _platform_done:
+		return
+	_platform_done = true
+	if path != DEFAULT_PATH:
+		return
+	var r: = resolve(OS.get_name(), OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS) if OS.has_feature("android") else "")
+	path = String(r.path)
+	legacy_path = String(r.legacy)
+	if legacy_path != "":
+		SharedPaths.ensure_access(path)
+
+	print("[save] path=%s exists=%s | legacy=%s exists=%s" % [path, FileAccess.file_exists(path), 
+		legacy_path, legacy_path != "" and FileAccess.file_exists(legacy_path)])
+
+
+
+static func shared() -> bool:
+	return legacy_path != ""
+
+
+
+
+static func read_path() -> String:
+	_ensure_platform()
+	return read_path_for(slot)
+
+
 static func compatible(d: Dictionary) -> bool:
 	return Compat.compatible(d)
 
 
 
 static func too_old() -> bool:
-	if not FileAccess.file_exists(path):
+	var p: = read_path()
+	if not FileAccess.file_exists(p):
 		return false
-	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var d = JSON.parse_string(FileAccess.get_file_as_string(p))
 	return d is Dictionary and d.get("state") is Dictionary and not compatible(d)
 
 
 
 static func peek() -> Dictionary:
-	if not FileAccess.file_exists(path):
+	return peek_file(read_path())
+
+
+static func peek_file(p: String) -> Dictionary:
+	if not FileAccess.file_exists(p):
 		return {}
-	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var f: = FileAccess.open(p, FileAccess.READ)
+	if f == null:
+		print("[save] peek %s OPEN FAILED %s" % [p, error_string(FileAccess.get_open_error())])
+		return {}
+	var n: = f.get_length()
+	var text: = f.get_as_text()
+	f.close()
+	print("[save] peek %s declared_len=%d text_len=%d head=%s" % [p, n, text.length(), text.substr(0, 24)])
+	var d = JSON.parse_string(text)
 	if not (d is Dictionary and d.get("state") is Dictionary):
-		push_warning("[save] %s is not a valid save" % path)
+		push_warning("[save] %s is not a valid save" % p)
 		return {}
 	if not compatible(d):
-		push_warning("[save] %s has an incompatible save format" % path)
+		push_warning("[save] %s has an incompatible save format" % p)
 		return {}
 	if not ResourceLoader.exists(String(d.get("scene", ""))):
-		push_warning("[save] %s points at a missing scene: %s" % [path, d.get("scene")])
+		push_warning("[save] %s points at a missing scene: %s" % [p, d.get("scene")])
 		return {}
 	return migrate_layout(d)
 
@@ -67,9 +176,18 @@ static func exists() -> bool:
 
 
 
+static func peek_all() -> Array:
+	_ensure_platform()
+	var out: Array = []
+	for i in SLOTS:
+		out.append(peek_slot(i))
+	return out
+
+
+
 
 static func has_file() -> bool:
-	return FileAccess.file_exists(path)
+	return FileAccess.file_exists(read_path())
 
 
 
@@ -109,6 +227,7 @@ static func _stamp(d: Dictionary) -> void:
 	d["saved_at"] = int(now)
 	d["saved_at_ms"] = int(now * 1000.0)
 	d["game_version"] = Compat.game_version()
+	d["aipro_slot"] = slot
 	d["save_schema"] = Compat.SCHEMA_VERSION
 
 
@@ -152,21 +271,27 @@ static func checkpoint_whiteout(point: Dictionary) -> void:
 static func write(d: Dictionary, recovering := false) -> bool:
 	if not recovering:
 		_stamp(d)
+	_ensure_platform()
+	var sp := slot_path(slot)
+	var text: = JSON.stringify(d, "\t")
+	if shared():
+
+		if _store(sp, text):
+			return true
+
+
+		push_warning("[save] shared write failed; falling back to %s" % DEFAULT_PATH)
+		return _store("user://".path_join(slot_name(slot)), text)
 	if too_old():
-		DirAccess.copy_absolute(ProjectSettings.globalize_path(path), ProjectSettings.globalize_path(path + OLD_SUFFIX))
-	var tmp: = path + ".tmp"
-	var f: = FileAccess.open(tmp, FileAccess.WRITE)
-	if f == null:
-		push_warning("[save] cannot write %s (%s)" % [tmp, error_string(FileAccess.get_open_error())])
+		DirAccess.copy_absolute(ProjectSettings.globalize_path(sp), ProjectSettings.globalize_path(sp + OLD_SUFFIX))
+	var tmp: = sp + ".tmp"
+	if not _store(tmp, text):
 		return false
-	var serialized := JSON.stringify(d, "\t")
-	f.store_string(serialized)
-	f.close()
-	var err: = DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(path))
+	var err: = DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(sp))
 	if err != OK:
 		push_warning("[save] rename failed: %s" % error_string(err))
 	elif web_recovery and not recovering:
-		_record_web_checkpoint(serialized)
+		_record_web_checkpoint(text)
 	return err == OK
 
 
@@ -181,6 +306,7 @@ static func recover_web_checkpoint() -> void:
 		return
 	if not compatible(recovered) or not ResourceLoader.exists(str(recovered.get("scene", ""))):
 		return
+	set_slot(int(recovered.get("aipro_slot", 0)))
 	if _saved_at_ms(recovered) > _saved_at_ms(peek()):
 		write(recovered, true)
 
@@ -189,9 +315,19 @@ static func _saved_at_ms(d: Dictionary) -> int:
 	return int(d.get("saved_at_ms", int(d.get("saved_at", 0)) * 1000))
 
 
+static func _store(p: String, text: String) -> bool:
+	var f: = FileAccess.open(p, FileAccess.WRITE)
+	if f == null:
+		push_warning("[save] cannot write %s (%s)" % [p, error_string(FileAccess.get_open_error())])
+		return false
+	f.store_string(text)
+	f.close()
+	return true
+
+
 static func save_now() -> bool:
 	var ok: = write(snapshot())
-	Debug.log("[save] %s -> %s" % [path, "ok" if ok else "FAILED"])
+	Debug.log("[save] slot %d %s -> %s" % [slot, slot_path(slot), "ok" if ok else "FAILED"])
 	return ok
 
 

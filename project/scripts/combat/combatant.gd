@@ -12,6 +12,7 @@ const CookingRules: = preload("res://scripts/world/cooking.gd")
 
 const Dex: = preload("res://scripts/dex.gd")
 const StatCalc: = preload("res://scripts/stats/stat_calc.gd")
+const DashRun: = preload("res://scripts/combat/dash_run.gd")
 const ItemsData: = preload("res://scripts/items.gd")
 const BattleArena: = preload("res://scripts/battle_arena.gd")
 const StatusRoll: = preload("res://scripts/status_roll.gd")
@@ -30,7 +31,7 @@ const ATTACK_CD: = 0.8
 
 const HIT_RANGE: = 1.2
 
-const PP_REGEN: = 0.2
+const PP_REGEN: = 0.1
 
 
 
@@ -112,6 +113,11 @@ const SPRINT_MULT: = 1.6
 
 
 const EVADE_TOTAL: = 0.46
+
+
+const ENTRY_COOLDOWN: = 2.0
+
+const LOADOUT_SWAP_CD: = 2.0
 const EVADE_COOLDOWN: = 0.5
 const EVADE_DISTANCE: = 1.6
 
@@ -223,7 +229,48 @@ func screen_mult(mv: Dictionary, crit: = false) -> float:
 
 var stages: = {"atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0, "acc": 0}
 var moves: Array = []
+
+var loadout: = 0
 var move_cd: = {}
+
+var taunt_by: Node = null
+var taunt_t: = 0.0
+
+var stockpile: = 0
+
+var torment_t: = 0.0
+var torment_fx: Node = null
+
+var snatch_t: = 0.0
+var snatch_fx: Node = null
+
+var follow_me_t: = 0.0
+var follow_me_stamp: int = 0
+var imprison_t: = 0.0
+var grudge: = false
+var grudge_t: = 0.0
+var grudge_fx: Node = null
+
+var grudge_empty: Dictionary = {}
+var foresight: = false
+var ingrained: = false
+var _ingrain_t: = 0.0
+var ingrain_fx: Node = null
+const INGRAIN_BREAK: = 8.0
+const INGRAIN_TICK: = 2.0
+const INGRAIN_FRAC: = 1.0 / 16.0
+var sleep_act_t: = 0.0
+var uproar_t: = 0.0
+var since_enter: = 0.0
+var mean_look_t: = 0.0
+var mean_look_source: Node3D = null
+var mean_look_fx: Node = null
+var disable_t: = 0.0
+var disable_move: = ""
+var disable_fx: Node = null
+var encore_t: = 0.0
+var encore_move: = ""
+var encore_fx: Node = null
 
 var gcd_t: = 0.0
 
@@ -287,6 +334,8 @@ var pad: = false
 
 var overboard: = false
 
+var _drown_t: = 0.0
+
 var swim_sink: = -1.0
 
 
@@ -306,6 +355,9 @@ var alt_override_t: = 0.0
 var land_t: = 0.0
 
 var selected_move: = ""
+
+var mimic_slot: = -1
+var mimic_move: = ""
 
 var ai_uses_moves: = false
 
@@ -364,6 +416,11 @@ const STATUS_TIME: = {"burn": 15.0, "poison": 15.0, "paralysis": 6.0, "sleep": 5
 
 const STATUS_TICK: = 2.5
 
+
+const TOXIC_CAP: = 4
+var toxic: = false
+var toxic_n: = 0
+
 const PARALYSIS_SPEED: = 0.25
 const PARALYSIS_SKIP: = 0.25
 
@@ -376,6 +433,10 @@ const SLEEP_WAKE_TICK: = 0.5
 const FREEZE_THAW_TICK: = 0.2
 
 var confusion_t: = 0.0
+
+const INFATUATION_SKIP: = 0.5
+var infatuation_source: Node = null
+var substitute: Node3D = null
 var leech_source: Creature
 var stun_t: = 0.0
 
@@ -390,6 +451,15 @@ var impact_shaking: = false
 var _off_base_x: = 0.0
 var _shake_sign: = 1.0
 var _impact_knock: = Vector3.ZERO
+var _launch_v: = 0.0
+var _launch_total: = 0.0
+
+var consumed_item: = ""
+
+var perish_n: = 0
+var perish_t: = 0.0
+const PERISH_TICK: = 4.0
+var _impact_launch: = 0.0
 
 var _border_lock: = 0.0
 const TeleportDiscs: = preload("res://scripts/teleport_discs.gd")
@@ -407,15 +477,44 @@ var revenge_bonus: = false
 var prepare_interrupted: = false
 var comet_fx: Control = null
 var _prepare_fx: Node
-const OTHER_SELF_BUFFS: = ["focus_energy", "charge", "growth", "agility", "meditate", "curse", "helping_hand", "rain_dance", "sweet_scent", "water_sport", "foresight", "splash"]
+const OTHER_SELF_BUFFS: = ["aromatherapy", "imprison", "grudge", "focus_energy", "charge", "growth", "agility", "meditate", "curse", "helping_hand", "rain_dance", "sweet_scent", "water_sport", "mud_sport", "foresight", "odor_sleuth", "bulk_up", "belly_drum", "amnesia", "dragon_dance", "psych_up", "ingrain", "splash", "substitute", "hail", "sandstorm"]
 const DEFENSE_BUFFS: = ["harden", "defense_curl", "withdraw", "reflect", "light_screen"]
-const WIND_MOVES: = ["gust", "sand_attack"]
+const WIND_MOVES: = ["gust", "sand_attack", "silver_wind"]
 
 const SWEEP_MOVES: = ["sand_attack"]
-const STATUS_GESTURES: = ["growl", "tail_whip", "leer", "scary_face", "screech", "metal_sound"]
+const STATUS_GESTURES: = ["attract", "growl", "tail_whip", "leer", "scary_face", "screech", "metal_sound", "feather_dance", "taunt"]
 
 var trap_t: = 0.0
 var evasion_t: = 0.0
+
+var lock_target: Node = null
+
+var fury_n: = 0
+var fury_t: = -100.0
+var lock_t: = 0.0
+
+var endure_t: = 0.0
+
+var destiny_bond: = false
+var bond_fx: Node = null
+
+var nightmare: = false
+var minimized: = false
+
+const REST_STEPS: = 6
+var rest_t: = 0.0
+var rest_total: = 0.0
+var rest_chunk: = 0
+var rest_steps_done: = 0
+
+var mist_t: = 0.0
+
+var last_hit_type: = ""
+var protect_t: = 0.0
+
+
+var decoys: Array = []
+var decoy_speed: = 0
 var evasion: = 0.0
 
 var dummy_style: = 0
@@ -425,6 +524,7 @@ var dash_t: = 0.0
 
 
 const SA_TRAVEL_EXP: = 2.2
+const DASH_GHOSTS: = 5
 var dash_total: = 0.0
 var dash_range: = 0.0
 
@@ -442,11 +542,19 @@ var _dash_style_a: = false
 var _sa: Dictionary = StyleA.params({})
 var _dash_hop: = false
 var _dash_hop_h: = 0.0
+
+var _dash_run: Dictionary = {}
 var _dash_from: = Vector3.ZERO
 var _ghost_n: = 0
 var _ghost_t: = 0.0
 var dash_dir: = Vector3.ZERO
 var dash_speed: = 0.0
+
+var _dash_running: = false
+
+var _dash_budget: = 0.0
+
+var _dash_lunge_u: = -1.0
 var dash_move: Dictionary = {}
 var dash_miss: Node
 var _dash_hit: = false
@@ -561,16 +669,29 @@ func _init(b: Creature) -> void :
 
 
 
-
-func speed_factor() -> float:
+func _in_duel() -> bool:
 	var fighting: = body.mode == Creature.Mode.BATTLE_AI or body.mode == Creature.Mode.PLAYER\
 	or body.mode == Creature.Mode.REMOTE or body.mode == Creature.Mode.DUMMY
-	if fighting and is_instance_valid(opponent) and opponent.alive():
+	return fighting and is_instance_valid(opponent) and opponent.alive()
+
+
+
+
+
+
+func speed_factor() -> float:
+	if _in_duel():
 		var f: = StatCalc.battle_speed_factor(stat("spe"), opponent.stat("spe"))
 		if status == "paralysis":
 			f *= PARALYSIS_SPEED
 		return f
 	return 1.0
+
+
+
+
+func recovery_factor() -> float:
+	return PARALYSIS_SPEED if _in_duel() and status == "paralysis" else 1.0
 
 
 
@@ -631,10 +752,12 @@ func show_ev_popup(got: Dictionary) -> void :
 func min_move_cost() -> float:
 	var best: = INF
 	for id in moves + ([selected_move] if selected_move != "" else []):
+		if grudge_empty.has(id):
+			continue
 		var mv: = Dex.move_for(id, body.species)
 		if not mv.is_empty():
 			best = minf(best, Dex.pp_cost(mv))
-	return best if best < INF else 1.0
+	return best if best < INF or not grudge_empty.is_empty() else 1.0
 
 
 func out_of_pp() -> bool:
@@ -683,10 +806,23 @@ func stat(k: String) -> float:
 
 var binding: Node = null
 
+var extra_bindings: Array = []
+
+
+func is_held_foe(src: Node) -> bool:
+	for h in extra_bindings:
+		if is_instance_valid(h) and h.foe == src:
+			return true
+	return false
+
 func cancel_binding() -> void :
 	if is_instance_valid(binding):
 		binding.cancel()
 	binding = null
+	for h in extra_bindings.duplicate():
+		if is_instance_valid(h):
+			h.cancel()
+	extra_bindings.clear()
 	if is_instance_valid(body) and body.is_inside_tree():
 		for fx in body.get_tree().get_nodes_in_group("bind_hold"):
 			if fx.released and (fx.user == body or fx.foe == body):
@@ -702,7 +838,7 @@ func cancel_seismic_throw() -> void :
 
 func can_act(allow_attacker_hitstop: = false) -> bool:
 	return not (is_instance_valid(binding) and binding.user == body) and not is_instance_valid(seismic_throw) and not body.evolving and body.mode != Creature.Mode.FAINTED and stun_t <= 0.0\
-	and stagger_t <= 0.0 and (impact_t <= 0.0 or (allow_attacker_hitstop and impact_role == "attacker")) and status != "sleep" and status != "freeze"
+	and stagger_t <= 0.0 and (impact_t <= 0.0 or (allow_attacker_hitstop and impact_role == "attacker")) and (status != "sleep" or sleep_act_t > 0.0) and status != "freeze"
 
 
 
@@ -715,19 +851,32 @@ func can_act(allow_attacker_hitstop: = false) -> bool:
 const KO_PAUSE: = 0.55
 
 
-static func impact_secs(hp_pct: float, crit: bool, eff: float, ko: bool, final_hit: bool, has_dir: bool) -> float:
+static func impact_secs(hp_pct: float, crit: bool, eff: float, ko: bool, final_hit: bool, has_dir: bool, base: = 0.07) -> float:
 	if not has_dir:
 		return 0.0
 	if not final_hit:
 		return 0.05
 	if ko:
 		return KO_PAUSE
-	if crit or eff > 1.0:
-		return 0.22
-	if hp_pct < 0.05:
+	if not (crit or eff > 1.0) and hp_pct < 0.05:
 		return 0.0
-	return lerpf(0.08, 0.15, clampf((hp_pct - 0.05) / 0.45, 0.0, 1.0))
 
+
+	return base * StyleA.impact_mult(crit, eff)
+
+
+
+
+
+const KNOCK_NEUTRAL: = 2.2
+const KNOCK_SUPER: = 3.1
+
+
+
+
+static func knock_distance(k: float, eff: float) -> float:
+	var v: = k * type_knockback_mult(eff) * KNOCKBACK_SCALE
+	return v * v / 60.0
 
 
 static func type_knockback_mult(eff: float) -> float:
@@ -735,7 +884,7 @@ static func type_knockback_mult(eff: float) -> float:
 		return 0.0
 	if eff < 1.0:
 		return 1.0
-	return 6.0 if eff > 1.0 else 3.0
+	return KNOCK_SUPER if eff > 1.0 else KNOCK_NEUTRAL
 
 
 func in_impact() -> bool:
@@ -758,6 +907,32 @@ func queue_knock(v: Vector3) -> void :
 
 
 
+func _perish_tick() -> void :
+	perish_n -= 1
+	perish_t = PERISH_TICK
+	body._vfx().popup(body.head_pos(0.9), "PERISH %d" % perish_n if perish_n > 0 else "PERISH 0", Color("d8b4fe"), 1.2, "status")
+	if perish_n > 0 or not body.alive():
+		return
+	endure_t = 0.0
+	body.take_damage(body.hp, Vector3.ZERO, 0.0, {"kind": "perish"})
+
+
+
+
+func launch_up(speed: float) -> void :
+	if in_impact():
+		_impact_launch = maxf(_impact_launch, speed)
+		return
+	if speed <= 0.0 or floats():
+		return
+	_launch_v = speed
+	_launch_total = 2.0 * speed / JUMP_G
+	air_t = _launch_total
+	air_h = 0.0
+	body.squash = JUMP_STRETCH
+
+
+
 func cancel_knock() -> void :
 	_impact_knock = Vector3.ZERO
 
@@ -768,6 +943,10 @@ func _end_impact() -> void :
 	if _impact_knock != Vector3.ZERO:
 		_knock += _impact_knock
 		_impact_knock = Vector3.ZERO
+	if _impact_launch > 0.0:
+		var sp: = _impact_launch
+		_impact_launch = 0.0
+		launch_up(sp)
 
 
 
@@ -798,6 +977,7 @@ func check_held_berry() -> void :
 	if trigger == "":
 		return
 	body.mon.held = ""
+	consumed_item = id
 	var e: Dictionary = ItemsData.item(id).get("effect", {})
 	match trigger:
 		"hp":
@@ -837,6 +1017,10 @@ func apply_status(s: String, source: Creature = null, restoring: = false) -> boo
 		return confuse()
 	if status != "":
 		return false
+	if s == "sleep" and not restoring:
+		for n in body.get_tree().get_nodes_in_group("combatant"):
+			if is_instance_valid(n) and n.combat.uproar_t > 0.0:
+				return false
 	if not restoring and _meal_blocks(s):
 		return false
 
@@ -873,15 +1057,119 @@ func confuse() -> bool:
 
 
 
-func entomb(secs: float) -> void :
+func entomb(secs: float, zone: = {}) -> void :
 	trap_t = maxf(secs, 0.0)
+	trap_zone = zone if trap_t > 0.0 else {}
+
+
+
+
+var trap_zone: Dictionary = {}
+
+
+
+
+var counter_state: Dictionary = {}
+
+
+func start_ingrain() -> void :
+	ingrained = true
+	_ingrain_t = INGRAIN_TICK
+	trap_t = maxf(trap_t, 0.25)
+	if not is_instance_valid(ingrain_fx):
+		ingrain_fx = body._vfx().style_a_ingrain(body, body.look_height())
+
+
+func unroot() -> void :
+	if not ingrained:
+		return
+	ingrained = false
+	trap_t = 0.0
+	if is_instance_valid(ingrain_fx):
+		ingrain_fx.queue_free()
+	ingrain_fx = null
+
+
+func _tick_ingrain(delta: float) -> void :
+	if not body.alive() or not Battle.in_battle or body.recalling:
+		unroot()
+		return
+	trap_t = maxf(trap_t, 0.25)
+	_ingrain_t -= delta
+	if _ingrain_t <= 0.0:
+		_ingrain_t = INGRAIN_TICK
+		if body.hp < body.max_hp:
+			body.heal(maxi(1, int(ceil(float(body.max_hp) * INGRAIN_FRAC))), {"move": "ingrain", "kind": "heal"})
+			if is_instance_valid(ingrain_fx):
+				ingrain_fx.pulse()
+
+
+func _break_trap() -> void :
+	var z: = trap_zone
+	trap_t = 0.0
+	trap_zone = {}
+	if z.is_empty() or bool(z.get("released", false)):
+		return
+	z["released"] = true
+	var cost: = maxi(1, int(ceil(float(body.max_hp) * float(z.frac) * float(z.mult) * float(maxi(int(z.left), 0)))))
+	cost = mini(cost, maxi(body.hp - 1, 0))
+	body._vfx().popup(body.head_pos(0.6), "BROKE FREE -%d" % cost if cost > 0 else "BROKE FREE", Color(1.0, 0.75, 0.35), 1.0, "status")
+	if cost > 0:
+		body.take_damage(cost, Vector3.ZERO, 0.0, {"kind": "trap"})
+
+
+
+func make_toxic(source: Creature = null) -> bool:
+	if status == "poison":
+		if toxic:
+			return false
+		toxic = true
+		toxic_n = 0
+		body.refresh_label()
+		return true
+	if apply_status("poison", source):
+		toxic = true
+		toxic_n = 0
+		return true
+	return false
+
+
+
+func live_decoys() -> Array:
+	var out: Array = []
+	for d in decoys:
+		if is_instance_valid(d) and not d.popped:
+			out.append(d)
+	return out
+
+
+
+func decoy_gone() -> void :
+	if not live_decoys().is_empty():
+		return
+	decoys.clear()
+	if decoy_speed != 0 and is_instance_valid(body):
+		body._moves()._change_stage(body, "spe", - decoy_speed, "double_team")
+	decoy_speed = 0
+
+
+
+func clear_decoys() -> void :
+	for d in decoys:
+		if is_instance_valid(d):
+			d.queue_free()
+	decoys.clear()
+	decoy_speed = 0
 
 
 func clear_status() -> void :
 	var had: = status != ""
 	var was: = status
 	status = ""
+	toxic = false
+	toxic_n = 0
 	status_t = 0.0
+	rest_t = 0.0
 	leech_source = null
 	if body.mon:
 		body.mon.status = ""
@@ -895,8 +1183,35 @@ func clear_status() -> void :
 
 
 
+func begin_rest(secs: float) -> bool:
+	if status == "sleep" or body.hp >= body.max_hp or body.mode == Creature.Mode.FAINTED:
+		return false
+	clear_status()
+	if not apply_status("sleep", null, true):
+		return false
+	status_t = secs
+	rest_t = secs
+	rest_total = secs
+	rest_chunk = int(ceil(float(body.max_hp - body.hp) / float(REST_STEPS)))
+	rest_steps_done = 0
+	return true
+
+
+
+func _rest_step(delta: float) -> void :
+	if rest_t <= 0.0:
+		return
+	rest_t = maxf(rest_t - delta, 0.0)
+	var due: = int((rest_total - rest_t) / (rest_total / float(REST_STEPS)) + 0.0001)
+	while rest_steps_done < due:
+		rest_steps_done += 1
+		body.heal(rest_chunk)
+
+
+
+
 func on_damaging_hit(type: String) -> void :
-	if status == "sleep" and StatusRoll.chance(SLEEP_WAKE_HIT):
+	if status == "sleep" and rest_t <= 0.0 and StatusRoll.chance(SLEEP_WAKE_HIT):
 		clear_status()
 	if status == "freeze" and type == "fire":
 		clear_status()
@@ -930,6 +1245,7 @@ func sync_status_from_mon() -> void :
 func _tick_status(delta: float) -> void :
 	if status == "":
 		return
+	_rest_step(delta)
 
 	if status != "freeze":
 		status_t -= delta
@@ -940,7 +1256,11 @@ func _tick_status(delta: float) -> void :
 			"burn":
 				_dot(maxi(1, int(body.max_hp / 16.0)), "burn")
 			"poison":
-				_dot(maxi(1, int(body.max_hp / 12.0)), "poison")
+				if toxic:
+					toxic_n = mini(toxic_n + 1, TOXIC_CAP)
+					_dot(maxi(1, int(body.max_hp * toxic_n / 16.0)), "poison")
+				else:
+					_dot(maxi(1, int(body.max_hp / 12.0)), "poison")
 			"leech":
 				var d: = maxi(1, int(body.max_hp / 16.0))
 				_dot(d, "leech")
@@ -948,7 +1268,10 @@ func _tick_status(delta: float) -> void :
 					body._moves()._drain_flow(leech_source, body, d, "leech_seed")
 			"sleep":
 
-				if StatusRoll.chance(SLEEP_WAKE_TICK):
+
+				if rest_t > 0.0:
+					pass
+				elif StatusRoll.chance(SLEEP_WAKE_TICK):
 					clear_status()
 				else:
 					body._vfx().status_cure_attempt(body, "sleep", false)
@@ -993,7 +1316,253 @@ func clear_rage() -> void :
 
 
 
+
+func can_be_infatuated_by(source: Node) -> bool:
+	if not is_instance_valid(source) or source == body or body.has_meta("substitute_decoy") or not source.alive() or not body.alive() or source.mon == null or body.mon == null:
+		return false
+	var a: = String(source.mon.gender)
+	var b: = String(body.mon.gender)
+	return source.side != side and ((a == "male" and b == "female") or (a == "female" and b == "male"))
+
+
+func infatuate(source: Node) -> bool:
+	if not can_be_infatuated_by(source) or is_infatuated():
+		return false
+	infatuation_source = source
+	body._vfx().status_fx(body)
+	return true
+
+
+func is_infatuated() -> bool:
+	if infatuation_source == null:
+		return false
+	var active_modes: = [Creature.Mode.BATTLE_AI, Creature.Mode.PLAYER, Creature.Mode.DUMMY, Creature.Mode.REMOTE, Creature.Mode.PUPPET]
+	if not is_instance_valid(infatuation_source) or not body.alive() or body.recalling\
+	or not infatuation_source.alive() or infatuation_source.recalling\
+	or body.mode not in active_modes or infatuation_source.mode not in active_modes\
+	or infatuation_source.side == side:
+		infatuation_source = null
+		return false
+	return true
+
+
+func clear_infatuation_links() -> void :
+	infatuation_source = null
+	for other in body.get_tree().get_nodes_in_group("combatant"):
+		if is_instance_valid(other) and other != body and other.combat.infatuation_source == body:
+			other.combat.infatuation_source = null
+
+
+func is_mimic_slot(index: int) -> bool:
+	return index == mimic_slot and index >= 0 and index < moves.size()\
+	and mimic_move != "" and String(moves[index]) == mimic_move
+
+
+
+const NO_COPY: = ["mimic", "mirror_move", "sketch", "struggle", "metronome"]
+
+
+
+static func copyable_move(target: Node, side: int) -> String:
+	if not is_instance_valid(target) or not target.alive() or target.recalling or target.side == side:
+		return ""
+	var copied: = String(target.combat.cast_move.get("id", ""))
+	if copied == "" or copied in NO_COPY or Dex.move(copied).get("kind", "") == "":
+		return ""
+	return copied
+
+
+
+func _tick_lingering(delta: float) -> void :
+	if Battle.in_battle and body.alive() and not body.recalling:
+		since_enter += delta
+	else:
+		since_enter = 0.0
+	if not body.alive() or body.recalling:
+		foresight = false
+	uproar_t = maxf(uproar_t - delta, 0.0)
+	sleep_act_t = maxf(sleep_act_t - delta, 0.0)
+	if ingrained:
+		_tick_ingrain(delta)
+	torment_t = maxf(torment_t - delta, 0.0)
+	snatch_t = maxf(snatch_t - delta, 0.0)
+	follow_me_t = maxf(follow_me_t - delta, 0.0)
+	imprison_t = maxf(imprison_t - delta, 0.0)
+	if imprison_t > 0.0 and body.alive() and not body.recalling:
+		body._vfx().imprison_seals(body)
+	grudge_t = maxf(grudge_t - delta, 0.0)
+	if grudge_t <= 0.0:
+		grudge = false
+	mean_look_t = maxf(mean_look_t - delta, 0.0)
+	if not mean_look_active():
+		mean_look_t = 0.0
+		mean_look_source = null
+	disable_t = maxf(disable_t - delta, 0.0)
+	if disable_t <= 0.0 or not body.alive() or body.recalling:
+		disable_t = 0.0
+		disable_move = ""
+	encore_t = maxf(encore_t - delta, 0.0)
+	if encore_t <= 0.0:
+		encore_move = ""
+	if encore_t <= 0.0 and is_instance_valid(encore_fx):
+		encore_fx.queue_free()
+		encore_fx = null
+	if torment_t <= 0.0 and is_instance_valid(torment_fx):
+		torment_fx.queue_free()
+		torment_fx = null
+	if snatch_t <= 0.0 and is_instance_valid(snatch_fx):
+		snatch_fx.queue_free()
+		snatch_fx = null
+
+
+
+func imprisoned(id: String) -> bool:
+	for n in body.get_tree().get_nodes_in_group("combatant"):
+		if n.side != side and n.alive() and not n.recalling and n.combat.imprison_t > 0.0 and id in n.combat.moves:
+			return true
+	return false
+
+
+
+
+func resolve_destiny_bond() -> void :
+	if not destiny_bond:
+		return
+	destiny_bond = false
+	if is_instance_valid(bond_fx):
+		bond_fx.trigger()
+	bond_fx = null
+	var foe = body.opponent
+	if not Battle.in_battle or not is_instance_valid(foe) or not foe.alive() or foe.recalling or foe == body:
+		return
+	body._vfx().popup(foe.head_pos(0.2), "DESTINY BOND!", Color("b68cde"))
+	foe.take_damage(foe.hp, Vector3.ZERO, 0.0, {"source": body, "move": "destiny_bond", "kind": "destiny_bond"})
+
+
+func resolve_grudge(opts: Dictionary) -> void :
+	if not grudge or grudge_t <= 0.0:
+		return
+	grudge = false
+	var source = opts.get("source")
+	var id: = String(opts.get("move", ""))
+	if not is_instance_valid(source) or source == body or source.side == side or id == "" or String(opts.get("kind", "")) != "move":
+		return
+	source.combat.grudge_empty[id] = true
+	if is_instance_valid(grudge_fx):
+		grudge_fx.trigger(source)
+	body._vfx().popup(source.head_pos(0.2), "GRUDGE! " + Dex.move(id).get("name", id) + ": 0 PP", Color("b68cde"))
+
+
+
+func mean_look_active() -> bool:
+	return mean_look_t > 0.0 and body.alive() and not body.recalling and is_instance_valid(mean_look_source) and mean_look_source.alive() and not mean_look_source.recalling
+
+
+
+func disabled_move(id: String) -> bool:
+	return disable_t > 0.0 and id != "" and id == disable_move and body.alive() and not body.recalling
+
+
+
+func encored(id: String) -> bool:
+	return encore_t > 0.0 and id != "" and id != encore_move
+
+
+
+func tormented(id: String) -> bool:
+	return torment_t > 0.0 and id != "" and id == String(cast_move.get("id", ""))
+
+
+
+func _tick_taunt(delta: float) -> void :
+	if taunt_t <= 0.0:
+		return
+	taunt_t = maxf(taunt_t - delta, 0.0)
+	if not is_instance_valid(taunt_by) or not taunt_by.alive() or taunt_by.recalling:
+		taunt_t = 0.0
+		taunt_by = null
+		return
+	var t: Node = taunt_by
+	if is_instance_valid(taunt_by.combat.substitute) and taunt_by.combat.substitute.alive():
+		t = taunt_by.combat.substitute
+	if opponent != t:
+		opponent = t
+
+
+
+static func follow_me_target(attacker: Node) -> Node:
+	var best: Node = null
+	if not is_instance_valid(attacker) or not attacker.is_inside_tree():
+		return null
+	for n in attacker.get_tree().get_nodes_in_group("combatant"):
+		if n.side == attacker.side or not n.alive() or n.recalling or n.combat.follow_me_t <= 0.0:
+			continue
+		if best == null or n.combat.follow_me_stamp > best.combat.follow_me_stamp:
+			best = n
+	return best
+
+
+
+func copy_mimic(target: Node) -> bool:
+	if mimic_slot >= 0 or not is_instance_valid(target) or not target.alive() or target.recalling or target.side == side:
+		return false
+	var slot: = moves.find("mimic")
+	var copied: = String(target.combat.cast_move.get("id", ""))
+	if slot < 0 or copied == "" or copied in NO_COPY or Dex.move(copied).get("kind", "") == "":
+		return false
+	mimic_slot = slot
+	mimic_move = copied
+	moves[slot] = copied
+	if selected_move == "mimic":
+		selected_move = copied
+	return true
+
+
+func restore_mimic() -> void :
+	if is_mimic_slot(mimic_slot):
+		moves[mimic_slot] = "mimic"
+		if selected_move == mimic_move:
+			selected_move = "mimic"
+	mimic_slot = -1
+	mimic_move = ""
+
+
 func reset_battle_mods() -> void :
+	foresight = false
+	consumed_item = ""
+	mist_t = 0.0
+	last_hit_type = ""
+	fury_n = 0
+	perish_n = 0
+	if body != null and body.get("mon") != null and body.mon != null and not Dex.species(body.species).is_empty():
+		types = Dex.species(body.species).get("types", ["normal"]).duplicate()
+	clear_decoys()
+	protect_t = 0.0
+	rest_t = 0.0
+	restore_mimic()
+	taunt_t = 0.0
+	taunt_by = null
+	if stockpile > 0:
+		stockpile = 0
+		body._vfx().stockpile_glow(body)
+	torment_t = 0.0
+	snatch_t = 0.0
+	imprison_t = 0.0
+	grudge = false
+	grudge_t = 0.0
+	grudge_fx = null
+	grudge_empty.clear()
+	mean_look_t = 0.0
+	mean_look_source = null
+	disable_t = 0.0
+	disable_move = ""
+	encore_t = 0.0
+	follow_me_t = 0.0
+	_tick_lingering(0.0)
+	cast_move = {}
+	if is_instance_valid(substitute):
+		substitute.dismiss()
+	clear_infatuation_links()
 	_meal_seed.clear()
 	_meal_seeded = false
 	body.clear_transform()
@@ -1016,10 +1585,13 @@ func reset_battle_mods() -> void :
 	for k in stages:
 		stages[k] = 0
 	evasion_t = 0.0
+	minimized = false
 	evasion = 0.0
 	crit_stage = 0
 	confusion_t = 0.0
 	trap_t = 0.0
+	trap_zone = {}
+	counter_state = {}
 	gcd_t = 0.0
 	evade_cd_t = 0.0
 	evade_t = 0.0
@@ -1266,14 +1838,16 @@ const TARGET_STICKY: = 0.5
 
 
 func _pick_target(delta: float) -> void :
+	if is_instance_valid(opponent) and is_instance_valid(opponent.combat.substitute):
+		opponent = opponent.combat.substitute
 	_retarget_t -= delta
-	var allowed: = ai_target_pool.is_empty() or ai_target_pool.has(opponent)
+	var allowed: = ai_target_pool.is_empty() or ai_target_pool.has(opponent) or (is_instance_valid(opponent) and opponent.has_meta("substitute_decoy") and ai_target_pool.has(opponent.caster))
 	if is_instance_valid(opponent) and allowed and opponent.alive() and _retarget_t > 0.0:
 		return
 	_retarget_t = randf_range(2.0, 4.0)
 	var targets: Array = body._moves().targets_of(body)
 	if not ai_target_pool.is_empty():
-		targets = targets.filter( func(target): return ai_target_pool.has(target))
+		targets = targets.filter( func(target): return ai_target_pool.has(target) or (target.has_meta("substitute_decoy") and ai_target_pool.has(target.caster)))
 	var best: Creature = null
 	var best_w: = - INF
 	for t in targets:
@@ -1314,6 +1888,19 @@ func _stat_move_maxed(id: String) -> bool:
 
 
 
+func stockpile_fails(id: String) -> bool:
+	match id:
+		"stockpile":
+			return stockpile >= 3
+		"spit_up":
+			return stockpile <= 0
+		"swallow":
+			return stockpile <= 0 or body.hp >= body.max_hp
+	return false
+
+
+
+
 
 const AI_SLOP_BASE: = 0.8
 const AI_SLOP_MAX: = 1.0
@@ -1335,6 +1922,9 @@ const TRAINER_ITEM_HP: = 0.35
 
 
 func _ai_pick(avail: Array) -> String:
+	var live: Array = avail.filter( func(id): return not stockpile_fails(String(id)) and not tormented(String(id)) and not disabled_move(String(id)) and not encored(String(id)) and not imprisoned(String(id)) and not grudge_empty.has(String(id)))
+	if not live.is_empty():
+		avail = live
 	if _is_ally():
 		var useful: Array = avail.filter( func(id): return not _stat_move_maxed(id))
 		if not useful.is_empty():
@@ -1539,7 +2129,7 @@ func _tactic_ctx(pool: Array) -> Dictionary:
 
 
 
-const RESTRAINT_MOVES: = ["bind", "wrap"]
+const RESTRAINT_MOVES: = ["bind", "wrap", "clamp"]
 
 
 
@@ -2050,7 +2640,7 @@ func _ai_use_best_move(d: float) -> bool:
 			struggle()
 			return true
 		return false
-	var avail: Array = moves.filter( func(id): return gcd_t <= 0.0 and move_cd.get(id, 0.0) <= 0.0 and _in_range(id, d) and body._moves().can_afford(body, id) and brain.cast_ok(self, id))
+	var avail: Array = moves.filter( func(id): return not disabled_move(String(id)) and not encored(String(id)) and not imprisoned(String(id)) and not grudge_empty.has(String(id)) and gcd_t <= 0.0 and move_cd.get(id, 0.0) <= 0.0 and _in_range(id, d) and body._moves().can_afford(body, id) and brain.cast_ok(self, id))
 
 
 
@@ -2525,8 +3115,30 @@ func aim_dir() -> Vector3:
 
 
 
+func can_substitute() -> bool:
+	return not is_instance_valid(substitute) and body.hp > maxi(1, body.max_hp / 4)\
+	and evade_t <= 0.0 and dash_t <= 0.0 and air_t <= 0.0 and land_t <= 0.0\
+	and not _leaping and not _pad_leaping and not is_instance_valid(binding)\
+	and _evade_clear( - aim_dir(), EVADE_DISTANCE)
+
+
+
+func substitute_backstep() -> void :
+	evade_dir = - aim_dir()
+	_evade_dist = EVADE_DISTANCE
+	evade_t = EVADE_TOTAL
+	_evade_motion_u = 0.0
+	evade_invuln_t = EVADE_INVULN
+	sprinting = true
+	_evade_exhausted = false
+	_evade_regen_t = EVADE_REGEN_HOLD
+	_play_evade_anim()
+	Audio.play_at("sfx/battle/dodge", body.global_position, -2.0, 1.0, true)
+
+
 func can_evade() -> bool:
-	return not is_instance_valid(binding) and can_act() and root_t <= 0.0 and trap_t <= 0.0 and evade_cd_t <= 0.0 and evade_t <= 0.0\
+	return not is_instance_valid(binding) and can_act() and root_t <= 0.0 and evade_cd_t <= 0.0 and evade_t <= 0.0\
+	and (trap_t <= 0.0 or ( not trap_zone.is_empty() and body.mode == Creature.Mode.PLAYER))\
 	and dash_t <= 0.0 and _lunge_t <= 0.0 and air_t <= 0.0 and land_t <= 0.0\
 	and not _leaping and not _pad_leaping
 
@@ -2549,6 +3161,8 @@ func evade(want_dir: Vector3) -> bool:
 		dir = _evade_auto_dir()
 	if dir == Vector3.ZERO:
 		return false
+	if trap_t > 0.0:
+		_break_trap()
 	evade_dir = dir
 	_evade_dist = EVADE_DISTANCE
 	evade_t = EVADE_TOTAL
@@ -2558,7 +3172,7 @@ func evade(want_dir: Vector3) -> bool:
 	stamina = minf(stamina - pp_max * EVADE_FATIGUE, pp_max)
 	_evade_exhausted = stamina < 0.0
 	_evade_regen_t = EVADE_REGEN_HOLD
-	evade_cd_t = EVADE_COOLDOWN / speed_factor()
+	evade_cd_t = EVADE_COOLDOWN / recovery_factor()
 	if gcd_t <= evade_cd_t:
 		gcd_duration = EVADE_COOLDOWN
 		gcd_t = evade_cd_t
@@ -2782,19 +3396,56 @@ func update_water_state() -> void :
 		take_flight()
 	if not walks() or can_fly() or swimmer or floats():
 		overboard = false
+		_set_wet(false)
 		return
 
 
 
 	if body.is_on_floor() and body.get_slide_collision_count() == 0:
 		return
-	if surface() != Water.Surface.DEEP:
+	var s: = surface()
+	_set_wet(s != Water.Surface.GROUND)
+	if s != Water.Surface.DEEP:
 		overboard = false
 		return
-	if drowns():
-		body.drown()
-	else:
-		overboard = true
+	overboard = true
+
+
+
+var wet: = false
+
+
+func _set_wet(w: bool) -> void :
+	if wet == w:
+		return
+	wet = w
+	body.refresh_label()
+
+
+
+
+
+func _tick_water(delta: float) -> void :
+	if not overboard:
+		_drown_t = 0.0
+		return
+	if not drowns():
+		return
+	_drown_t += delta
+	if _drown_t < Water.DROWN_TICK:
+		return
+	_drown_t -= Water.DROWN_TICK
+	_water_tick()
+
+
+
+
+func _water_tick() -> void :
+	var amount: = maxi(1, int(body.max_hp / Water.DROWN_FRACTION))
+	Audio.play_at("sfx/world/splash_in", body.global_position, -5.0)
+	body._water_splash(1.6)
+	body._vfx().popup(body.head_pos(0.9), "-%d drowning" % amount, Dex.type_color("water"))
+	body.take_damage(amount, Vector3.ZERO, 0.0, {"kind": "drowning"})
 
 
 
@@ -3058,6 +3709,8 @@ func passes_under(t: Node) -> bool:
 
 	if t.combat.is_hovering():
 		return false
+	if bool(cast_move.get("reach_air", false)):
+		return false
 	return t.is_airborne() and (t.combat.air_h - air_h) >= dash_reach()
 
 
@@ -3185,7 +3838,7 @@ func start_water_leap(mv: Dictionary, target: Node, dir: Vector3) -> void :
 	var look: = body.look_height()
 	_leap_mult = terrain_damage_mult()
 	_sa = StyleA.params(mv, body.species)
-	if String(mv.get("id", "")) == "flail":
+	if String(mv.get("id", "")) in ["flail", "reversal"]:
 		_sa["leap_spin"] = float(Flail.turns(Flail.power(int(body.hp), int(body.max_hp))))
 	_leap_mask = body.collision_mask
 	body.collision_mask = 0
@@ -3402,6 +4055,9 @@ func read_local_intent() -> Dictionary:
 
 
 
+
+	if not lock and (Input.is_action_just_pressed("loadout_prev") or Input.is_action_just_pressed("loadout_next")):
+		Battle.request_loadout_swap(body)
 	for k in 4:
 		if lock and k != Battle.tut_move:
 			continue
@@ -3441,7 +4097,9 @@ func apply_intent(it: Dictionary) -> Vector3:
 	var i: Vector2 = it.get("move", Vector2.ZERO)
 	if lock and not Battle.tut_walk:
 		i = Vector2.ZERO
-	var w: = _world_dir(i)
+
+
+	var w: = i if bool(it.get("world", false)) else _world_dir(i)
 	var step: = Vector3(w.x, 0.0, w.y)
 
 
@@ -3475,14 +4133,21 @@ func _world_dir(i: Vector2) -> Vector2:
 	if body == null or body.get_tree() == null:
 		return i
 	var rig: Node = body.get_tree().get_first_node_in_group("camera_rig")
-	var yaw: = float(rig._yaw_off) if rig != null else 0.0
-	return i.rotated( - deg_to_rad(yaw)) if yaw != 0.0 else i
+	return stick_to_world(i, float(rig._yaw_off) if rig != null else 0.0)
 
 
-func player_input() -> Vector3:
+
+
+
+
+static func stick_to_world(i: Vector2, yaw_deg: float) -> Vector2:
+	return i.rotated( - deg_to_rad(yaw_deg)) if yaw_deg != 0.0 else i
+
+
+func player_input(delta: = 1.0 / 60.0) -> Vector3:
 	var it: = read_local_intent()
 	if defiant_t > 0.0:
-		it = defiant_intent(it)
+		it = defiant_intent(it, delta)
 	return apply_intent(it)
 
 
@@ -3538,8 +4203,8 @@ func obedience_tick(delta: float) -> void :
 
 
 
-func defiant_intent(it: Dictionary) -> Dictionary:
-	_defy_turn_t -= 1.0 / Engine.physics_ticks_per_second
+func defiant_intent(it: Dictionary, delta: = 1.0 / 60.0) -> Dictionary:
+	_defy_turn_t -= delta
 	if _defy_turn_t <= 0.0:
 		_defy_turn_t = randf_range(0.8, 1.6)
 		_defy_dir = Vector2.from_angle(randf() * TAU)
@@ -3644,7 +4309,7 @@ func start_dash(mv: Dictionary, dir: Vector3, miss: Node = null) -> void :
 	_whiff_pending = false
 	_dash_saw_evade = false
 	_sa = StyleA.params(mv, body.species)
-	if String(mv.get("id", "")) == "flail":
+	if String(mv.get("id", "")) in ["flail", "reversal"]:
 		_sa["spin_turns"] = float(Flail.turns(Flail.power(int(body.hp), int(body.max_hp))))
 
 
@@ -3670,12 +4335,25 @@ func start_dash(mv: Dictionary, dir: Vector3, miss: Node = null) -> void :
 				dash_plan = maxf(stop - 0.25, 0.3)
 
 
-	dash_speed = float(mv.get("speed", 12.0)) * speed_factor()
-	var travel: = float(_sa.travel_ms) / 1000.0 / speed_factor()
-	dash_t = travel if travel > 0.0 else dash_plan / maxf(dash_speed, 0.001)
-	dash_speed = dash_plan / maxf(dash_t, 0.001)
+	_dash_run = DashRun.build(mv, dash_plan, speed_factor()) if DashRun.uses_run(mv) else {}
+	if not _dash_run.is_empty():
+
+		dash_t = float(_dash_run.total)
+		dash_speed = dash_plan / maxf(dash_t, 0.001)
+	else:
+		dash_speed = float(mv.get("speed", 12.0)) * speed_factor()
+		var travel: = float(_sa.travel_ms) / 1000.0 / speed_factor()
+		dash_t = travel if travel > 0.0 else dash_plan / maxf(dash_speed, 0.001)
+		dash_speed = dash_plan / maxf(dash_t, 0.001)
 	dash_total = dash_t
 	dash_contact_p = 0.0
+
+
+
+
+	_dash_running = _dash_style_a and not _dash_run.is_empty() and dash_miss == null
+	_dash_budget = maxf(dash_range - float(_dash_run.l), 0.0) if _dash_running else 0.0
+	_dash_lunge_u = -1.0
 	_dash_coasting = false
 	_dash_settle = false
 
@@ -3888,10 +4566,72 @@ func dash_roll(p: float) -> float:
 func dash_hop_m() -> float:
 	if not _dash_hop or dash_t <= 0.0:
 		return 0.0
+	if not _dash_run.is_empty():
+		return _dash_hop_h * sin(PI * DashRun.lunge_q(_dash_run, dash_progress()))
 	return _dash_hop_h * sin(PI * dash_progress())
 
 
+
+
+
+
+
+func _dash_pursue(d: float, delta: float, bsp: float) -> float:
+	var l: = float(_dash_run.l)
+	var t_l: = maxf(float(_dash_run.t_l), 0.001)
+	if _dash_running:
+		var rem: = -1.0
+		if is_instance_valid(opponent):
+			var to_t: = opponent.global_position - body.global_position
+			to_t.y = 0.0
+			rem = to_t.length() - reach_to(opponent)
+			if to_t.length() > 0.01:
+				dash_dir = to_t.normalized()
+				body.facing = dash_dir
+		if rem >= 0.0 and rem <= l:
+
+
+
+			_dash_running = false
+			_dash_lunge_u = 0.0
+			_dash_run = DashRun.build(dash_move, maxf(rem, 0.05), speed_factor())
+			l = float(_dash_run.l)
+			t_l = maxf(float(_dash_run.t_l), 0.001)
+			dash_t = t_l
+		else:
+			var step: = minf(float(_dash_run.v) * d * bsp, _dash_budget)
+			_dash_budget = maxf(_dash_budget - step, 0.0)
+
+
+
+			dash_t = maxf(dash_t, t_l + 0.01)
+			if _dash_budget <= 0.0001:
+				_dash_running = false
+				if rem < 0.0 or rem > l:
+					dash_t = 0.0
+					_dash_coast = 0.0
+			return step
+
+	var a: = float(_dash_run.a)
+	var u0: = clampf(_dash_lunge_u, 0.0, 1.0)
+	var u1: = clampf(u0 + d / t_l, 0.0, 1.0)
+	var step: = l * ((a * u1 + (1.0 - a) * u1 * u1) - (a * u0 + (1.0 - a) * u0 * u0))
+	_dash_lunge_u = u1
+	dash_t = t_l * (1.0 - u1)
+	if u1 >= 1.0:
+		_dash_lunge_u = -1.0
+		dash_t = 0.0
+
+
+		if not _dash_hit:
+			_dash_coast = maxf(_dash_budget, 0.3)
+			_dash_coasting = true
+	return step
+
+
 func _dash_travel(p: float) -> float:
+	if not _dash_run.is_empty():
+		return DashRun.travel(_dash_run, p)
 	return pow(clampf(p, 0.0, 1.0), SA_TRAVEL_EXP)
 
 
@@ -3907,24 +4647,38 @@ func _dash_trail(delta: float) -> void :
 
 	var step: = float(_sa.ghost_ms) / 1000.0
 	var ghosts: = int(_sa.ghosts)
+	if not _dash_run.is_empty():
+		ghosts = maxi(ghosts, DASH_GHOSTS)
 
 	if dash_t <= 0.0 or _dash_coasting:
 		return
 	var p0: = dash_progress() - step / maxf(dash_total, 0.001)
 
 
-	if p0 <= (0.0 if float(_sa.get("blink", 0.0)) > 0.0 else 0.12):
+
+	var run_mode: = not _dash_run.is_empty()
+	if run_mode and ghosts <= 0:
+		return
+	if p0 <= (0.0 if run_mode or float(_sa.get("blink", 0.0)) > 0.0 else 0.12):
 		return
 	_ghost_t -= delta
-	if _ghost_n >= ghosts or _ghost_t > 0.0:
+	if ( not run_mode and _ghost_n >= ghosts) or _ghost_t > 0.0:
 		return
 	_ghost_t = step
 	_ghost_n += 1
 	p0 = clampf(p0, 0.0, 1.0)
 	var at: = _dash_from + dash_dir * (dash_plan * _dash_travel(p0))
+
+
+	if _dash_running:
+		at = body.global_position
 	if _dash_hop:
-		at += Vector3(0, _dash_hop_h * sin(PI * p0), 0)
-	body._vfx().style_a_afterimage(body.sprite, at, ghosts - _ghost_n + 1, _sa, dash_roll(p0))
+		at += Vector3(0, _dash_hop_h * sin(PI * (DashRun.lunge_q(_dash_run, p0) if run_mode else p0)), 0)
+	if run_mode:
+
+		body._vfx().style_a_afterimage(body.sprite, at, 1, _sa, dash_roll(p0), maxf(ghosts * step, 0.05))
+	else:
+		body._vfx().style_a_afterimage(body.sprite, at, ghosts - _ghost_n + 1, _sa, dash_roll(p0))
 
 
 func _check_dash_hit() -> void :
@@ -4029,6 +4783,14 @@ func begin_prepare(id: String, mv: Dictionary, prepare: float) -> int:
 	else:
 		body.cancel_wind_move()
 	body.squash = JUMP_SQUASH
+	if id == "air_cutter":
+		body._vfx().endeavor_aura(body, prepare + float(mv.range) / maxf(float(mv.speed) * body.speed_factor(), 0.001), false, "flying")
+	if id == "focus_punch":
+		body._vfx().style_a_focus_charge(body)
+	if id == "confusion":
+		body._vfx().timed_aura(body, "_psychic_light", prepare + 0.9)
+	if id == "overheat":
+		body._vfx().fire_aura(body, prepare + float(mv.get("duration", 0.7)) + 2.0)
 
 	var prep_style: = StyleA.params(mv, body.species)
 	if StyleA.windup(mv) and walks() and not floats() and body.is_on_floor() and air_t <= 0.0\
@@ -4047,8 +4809,12 @@ func begin_prepare(id: String, mv: Dictionary, prepare: float) -> int:
 		_prepare_fx = body._vfx().heat_wave(body, null, body.aim_dir(), true)
 	elif id == "leer":
 		_prepare_fx = body._vfx().status_move_fx(body, "leer")
-	elif not StyleA.windup(mv) and id not in STATUS_GESTURES and id not in WIND_MOVES and id not in DEFENSE_BUFFS and id not in OTHER_SELF_BUFFS:
-		_prepare_fx = body._vfx().prepare_ring(body.global_position, Dex.type_color(String(mv.get("type", "normal"))), prepare)
+	elif id in ["kinesis", "role_play"]:
+
+		body._vfx().timed_aura(body, "_psychic_light", prepare + 1.9)
+		if is_instance_valid(opponent):
+			body._vfx().timed_aura(opponent, "_psychic_light", prepare + 1.9)
+
 
 
 	var feathers = StyleA.params(mv).get("feathers", {})
@@ -4071,8 +4837,22 @@ func begin_prepare(id: String, mv: Dictionary, prepare: float) -> int:
 		body._vfx().style_a_teleport_tell(body, prepare)
 	if bool(StyleA.params(mv).get("thrash", false)):
 		body._vfx().style_a_thrash(body, prepare)
+	if bool(StyleA.params(mv).get("rampage", false)):
+
+		body._vfx().timed_aura(body, "_dragon", prepare + float(mv.get("hits", 5)) * float(mv.get("interval", 0.3)) + 0.5)
 	if bool(StyleA.params(mv).get("sun_gather", false)):
 		body._vfx().style_a_sun_gather(body, prepare)
+	if bool(StyleA.params(mv).get("drill_cone", false)):
+		body._vfx().style_a_drill_cone(body, prepare)
+	var charge_aura = StyleA.params(mv).get("charge_aura", false)
+	if charge_aura is String:
+
+		if charge_aura == "type":
+			body._vfx().endeavor_aura(body, prepare + 0.35, false, String(mv.get("type", "normal")))
+		else:
+			body._vfx().timed_aura(body, String(charge_aura), prepare + 0.35)
+	elif bool(charge_aura):
+		body._vfx().timed_aura(body, "Zapdos", prepare + 0.15)
 	if bool(StyleA.params(mv).get("live_wire", false)):
 		body._vfx().style_a_live_wire(body, prepare, StyleA.params(mv).get("heavy_wire", {}))
 	var dash_wire: Dictionary = StyleA.params(mv).get("dash_wire", {})
@@ -4095,6 +4875,14 @@ func begin_prepare(id: String, mv: Dictionary, prepare: float) -> int:
 
 	if bool(StyleA.params(mv).get("flail", false)):
 		body._vfx().style_a_flail(self, body, body.look_height())
+		if String(mv.get("id", "")) == "reversal":
+
+			body._vfx().endeavor_aura(body, prepare + 0.9, true)
+
+			var aura: Node = body.sprite.get_node_or_null("LegendaryAura") if body.sprite != null else null
+			if aura != null:
+				var vk: float = Flail.visual_k(Flail.power(int(body.hp), int(body.max_hp)))
+				aura.power = 0.45 + 1.3 * clampf((vk - 0.55) / 1.25, 0.0, 1.0)
 
 
 	var hglint = StyleA.params(mv).get("head_glint", {})
@@ -4104,6 +4892,16 @@ func begin_prepare(id: String, mv: Dictionary, prepare: float) -> int:
 	var sart: Dictionary = StyleA.params(mv, body.species).get("stream_art", {})
 	if not sart.is_empty():
 		body._vfx().style_a_stream_art_tell(body, sart, prepare)
+	if String(mv.get("kind", "")) == "whip" and String(mv.get("id", "")) not in ["bind", "wrap"]:
+
+		var wv: Array = body._moves().whip_victims(body, mv, body.aim_dir(), Dex.whip_reach(body.species, mv), float(mv.get("tip_radius", 0.6)))
+		body._vfx().style_a_vine_whip_tell(body, StyleA.params(mv).get("vines", {}), prepare, 2 * maxi(wv.size(), 1))
+	if String(mv.get("kind", "")) == "orbs":
+		body._vfx().style_a_orbs_tell(body, prepare)
+	if String(mv.get("dynamic", "")) == "facade" and prepare > 0.0:
+		body._vfx().style_a_facade_tell(body, String(mv.get("_facade", "burn")))
+	if String(mv.get("dynamic", "")) == "frustration":
+		body._moves()._anger_marks(body, int(mv.get("_fr_tier", 0)))
 	var icicles: Dictionary = StyleA.params(mv).get("icicles", {})
 	if not icicles.is_empty():
 		var icd: = icicles.duplicate()
@@ -4126,7 +4924,7 @@ func wait_prepare(gen: int) -> bool:
 			await body.get_tree().physics_frame
 	var t: = prepare_t
 	if t > 0.0:
-		await Battle.fight_timer(t).timeout
+		await Battle.fight_wait(t)
 	if prepare_gen != gen:
 		return false
 	if not is_instance_valid(body) or not can_act():
@@ -4193,23 +4991,39 @@ func interrupt_prepare() -> void :
 	stun_t = maxf(stun_t, PREPARE_STUN)
 	if id != "":
 		move_cd[id] = minf(float(move_cd.get(id, 0.0)), gcd_t)
-	body._vfx().popup(body.head_pos(0.9), "Interrupted!", Color(0.7, 0.85, 1.0), 1.0, "interrupted")
+	body._vfx().popup(body.head_pos(0.9), "FOCUS LOST!" if id == "focus_punch" else "Interrupted!", Color(1.0, 0.8, 0.5) if id == "focus_punch" else Color(0.7, 0.85, 1.0), 1.0, "interrupted")
 	print("[prepare] %s interrupted" % body.species)
+
+
+
+func entry_cooldown() -> void :
+	gcd_duration = ENTRY_COOLDOWN
+	gcd_t = gcd_duration / recovery_factor()
 
 
 func begin_move_cooldown(id: String, mv: Dictionary) -> int:
 	cooldown_gen += 1
 	cooldown_move = id
-	move_cd[id] = Dex.cooldown(mv) / speed_factor()
+	move_cd[id] = Dex.cooldown(mv) / recovery_factor()
 	gcd_duration = Dex.GLOBAL_COOLDOWN
-	gcd_t = gcd_duration / speed_factor()
-	evade_cd_t = EVADE_COOLDOWN / speed_factor()
+	gcd_t = gcd_duration / recovery_factor()
+	evade_cd_t = EVADE_COOLDOWN / recovery_factor()
 	return cooldown_gen
 
 
 func finish_move_cooldown(gen: int) -> void :
 	if gen == cooldown_gen:
 		cooldown_move = ""
+
+
+
+
+func set_loadout(i: int) -> void :
+	if body == null or body.mon == null:
+		return
+	loadout = clampi(i, 0, 1)
+	moves = body.mon.loadout(loadout).duplicate()
+	selected_move = ""
 
 
 func reset_move_cooldown() -> void :
@@ -4239,12 +5053,13 @@ func struggle() -> void :
 
 
 func _start_lunge(dir: Vector3) -> void :
+	grudge = false
 	hop_to_reach(opponent)
 	_lunge_dir = dir
 	_cd = ATTACK_CD
 	gcd_duration = Dex.GLOBAL_COOLDOWN
-	gcd_t = gcd_duration / speed_factor()
-	evade_cd_t = EVADE_COOLDOWN / speed_factor()
+	gcd_t = gcd_duration / recovery_factor()
+	evade_cd_t = EVADE_COOLDOWN / recovery_factor()
 	var gen: = begin_prepare("", LUNGE, LUNGE_PREPARE)
 	_release_lunge(gen)
 
@@ -4308,8 +5123,8 @@ func _check_hit() -> void :
 		_hit_done = true
 		_lunge_t = 0.0
 		if not _struggling:
-			opponent.last_hit_by = body
-			opponent.take_damage(randi_range(3, 5) + int(body.level / 2.0), _lunge_dir, 8.0, {"source": body})
+
+			body._moves().hit(body, opponent, Dex.move("tackle"), _lunge_dir)
 			return
 		_struggling = false
 		body._moves().hit(body, opponent, STRUGGLE, _lunge_dir)
@@ -4323,6 +5138,7 @@ func _check_hit() -> void :
 
 
 func tick(delta: float) -> void :
+	is_infatuated()
 	_expire_meal()
 	check_held_berry()
 	_border_lock = maxf(_border_lock - delta, 0.0)
@@ -4337,6 +5153,11 @@ func tick(delta: float) -> void :
 
 	delta *= battle_speed()
 	_water_entry_t = maxf(_water_entry_t - delta, 0.0)
+	_tick_taunt(delta)
+	var attractor: = follow_me_target(body)
+	if attractor != null:
+		opponent = attractor
+	_tick_lingering(delta)
 	_cd = maxf(_cd - wall, 0.0)
 	body.peace_timer = maxf(body.peace_timer - delta, 0.0)
 	stun_t = maxf(stun_t - delta, 0.0)
@@ -4345,8 +5166,22 @@ func tick(delta: float) -> void :
 	if prepare_t > 0.0 and prepare_id not in STATUS_GESTURES and prepare_id not in WIND_MOVES and prepare_id not in DEFENSE_BUFFS and prepare_id not in OTHER_SELF_BUFFS:
 		body.squash = JUMP_SQUASH
 	trap_t = maxf(trap_t - delta, 0.0)
+	if trap_t <= 0.0 and not trap_zone.is_empty():
+		trap_zone = {}
 	land_t = maxf(land_t - delta, 0.0)
 	evasion_t = maxf(evasion_t - delta, 0.0)
+	lock_t = maxf(lock_t - delta, 0.0)
+	endure_t = maxf(endure_t - delta, 0.0)
+	if lock_t <= 0.0:
+		lock_target = null
+	if evasion_t <= 0.0:
+		minimized = false
+	protect_t = maxf(protect_t - delta, 0.0)
+	mist_t = maxf(mist_t - delta, 0.0)
+	if perish_n > 0 and Battle.in_battle and not Battle.online_guest:
+		perish_t -= delta
+		if perish_t <= 0.0:
+			_perish_tick()
 	if evade_t > 0.0:
 		evade_t = maxf(evade_t - delta, 0.0)
 		var was_protected: = evade_invuln_t > 0.0
@@ -4374,6 +5209,7 @@ func tick(delta: float) -> void :
 		gcd_t = maxf(gcd_t - wall, 0.0)
 		evade_cd_t = maxf(evade_cd_t - wall, 0.0)
 	_tick_status(delta)
+	_tick_water(delta)
 	if overboard:
 		_try_climb()
 	if flight != Flight.GROUNDED:
@@ -4391,7 +5227,7 @@ func tick(delta: float) -> void :
 			body.sprite.modulate = body.base_tint()
 			body.refresh_label()
 	elif stamina < pp_max and _evade_regen_t <= 0.0:
-		stamina = minf(pp_max, stamina + pp_max * PP_REGEN * speed_factor() * delta)
+		stamina = minf(pp_max, stamina + pp_max * PP_REGEN * recovery_factor() * delta)
 	elif stamina > pp_max:
 		stamina = pp_max
 
@@ -4472,6 +5308,8 @@ func drive_velocity(delta: float, want: Vector3, speed: float, fighting: bool) -
 
 	if status == "freeze" or (fighting and not can_act()) or root_t > 0.0:
 		want = Vector3.ZERO
+	if ingrained and _knock.length() >= INGRAIN_BREAK:
+		unroot()
 	if trap_t > 0.0:
 
 		want = Vector3.ZERO
@@ -4485,9 +5323,14 @@ func drive_velocity(delta: float, want: Vector3, speed: float, fighting: bool) -
 		var jv: = jump_vy() * jump_boost * jump_speed
 		var jg: = JUMP_G * jump_speed * jump_speed
 		var t: = jump_time * jump_boost / jump_speed - air_t
+		if _launch_v > 0.0:
+			jv = _launch_v
+			jg = JUMP_G
+			t = _launch_total - air_t
 		air_h = maxf(jv * t - 0.5 * jg * t * t, 0.0)
 		body.velocity.y = (jv - jg * t) * bsp
 		if air_t <= 0.0:
+			_launch_v = 0.0
 			air_h = 0.0
 			land_t = PAD_HOP_LAND if pad_hop else JUMP_LAND
 			if pad_hop:
@@ -4566,7 +5409,9 @@ func drive_velocity(delta: float, want: Vector3, speed: float, fighting: bool) -
 				body.velocity.z = 0.0
 				return
 			var step: = 0.0
-			if t_left > 0.0 and not settling:
+			if _dash_running or _dash_lunge_u >= 0.0:
+				step = _dash_pursue(d, delta, bsp)
+			elif t_left > 0.0 and not settling:
 
 
 
@@ -4580,7 +5425,8 @@ func drive_velocity(delta: float, want: Vector3, speed: float, fighting: bool) -
 			elif not _dash_hit and _dash_coast > 0.0:
 
 
-				step = minf(SA_TRAVEL_EXP * dash_speed * bsp * delta, _dash_coast)
+				var coast_v: float = float(_dash_run.peak) if not _dash_run.is_empty() else SA_TRAVEL_EXP * dash_speed
+				step = minf(coast_v * bsp * delta, _dash_coast)
 				_dash_coast = maxf(_dash_coast - step, 0.0)
 				if _dash_coast > 0.0:
 					_dash_coasting = true

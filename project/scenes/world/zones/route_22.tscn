@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cqrhwq541w4b0" path="res://scripts/world/zone.gd" id="1"]
 [ext_resource type="Script" uid="uid://dsrisntadms64" path="res://scripts/world/world_builder.gd" id="2"]
-[ext_resource type="Script" uid="uid://cfra8s1cw4euk" path="res://scripts/world/sign_post.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="3"]
 [ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="4"]
 [ext_resource type="Script" uid="uid://clw8juc1sypgx" path="res://scripts/tall_grass.gd" id="5"]
 [ext_resource type="Script" uid="uid://b3thag1pwxb7w" path="res://scripts/spawn_zone.gd" id="6"]
@@ -11,293 +11,326 @@
 [ext_resource type="Texture2D" uid="uid://b0yiibnxu7grd" path="res://assets/sprites/npc_cooltrainer_f.png" id="9"]
 [ext_resource type="Texture2D" uid="uid://cbovfrjs1oaqm" path="res://assets/sprites/npc_hiker.png" id="10"]
 [ext_resource type="Texture2D" uid="uid://dup4crndo4a0y" path="res://assets/sprites/npc_youngster.png" id="11"]
-[ext_resource type="Script" uid="uid://cg51640j4full" path="res://scripts/trainer.gd" id="12"]
-[ext_resource type="Texture2D" uid="uid://b12pn0y31g8xc" path="res://assets/sprites/npc_rival.png" id="13"]
-[ext_resource type="Script" uid="uid://duiuago7coixe" path="res://scripts/world/item_pickup.gd" id="14"]
-[ext_resource type="Script" uid="uid://cq5o0taun2ekv" path="res://scripts/world/static_mon.gd" id="15"]
+[ext_resource type="Script" uid="uid://cfra8s1cw4euk" path="res://scripts/world/sign_post.gd" id="12"]
+[ext_resource type="Script" uid="uid://duiuago7coixe" path="res://scripts/world/item_pickup.gd" id="13"]
+[ext_resource type="Script" uid="uid://cq5o0taun2ekv" path="res://scripts/world/static_mon.gd" id="14"]
+[ext_resource type="Script" uid="uid://c2emrqjhvd58b" path="res://scripts/world/story_trigger.gd" id="15"]
 
-[node name="Zone_route_22" type="Node3D" unique_id=1898370298]
+[node name="Zone_route_22" type="Node3D" unique_id=717057945]
 script = ExtResource("1")
 zone_id = "route_22"
 display_name = "ROUTE 22"
 
-[node name="World" type="Node3D" parent="." unique_id=1307573053]
+[node name="World" type="Node3D" parent="." unique_id=1849386553]
 script = ExtResource("2")
 map_file = "res://data/maps/route_22.json"
 
-[node name="Doors" type="Node3D" parent="." unique_id=212734862]
+[node name="Doors" type="Node3D" parent="." unique_id=64976872]
 
-[node name="Door_league_gate" type="Node3D" parent="Doors" unique_id=948322303]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130, 0, -132.152)
-script = ExtResource("3")
-title = "Indigo Plateau"
-lines = PackedStringArray("POKéMON LEAGUE", "Front Gate", "The gate is closed… for now!")
-model = ""
+[node name="Door_league_gate" parent="Doors" unique_id=350323420 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130, 0, -131.852)
+target_scene = "res://scenes/interiors/route_22_interiors.tscn"
+target_spawn = "r22_gate_in"
 
-[node name="r22_east" type="Marker3D" parent="Doors" unique_id=108639664]
+[node name="r22_gate_out" type="Marker3D" parent="Doors" unique_id=1098410692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130, 0, -130.402)
+script = ExtResource("4")
+
+[node name="r22_east" type="Marker3D" parent="Doors" unique_id=1391724394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 0, -128.5)
 script = ExtResource("4")
 
-[node name="r22_south_loop" type="Marker3D" parent="Doors" unique_id=1796233262]
+[node name="r22_south_loop" type="Marker3D" parent="Doors" unique_id=602672933]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 0, -122.5)
 script = ExtResource("4")
 
-[node name="r22_grove" type="Marker3D" parent="Doors" unique_id=626034780]
+[node name="r22_grove" type="Marker3D" parent="Doors" unique_id=534574596]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95, 0, -121)
 script = ExtResource("4")
 
-[node name="r22_grass" type="Marker3D" parent="Doors" unique_id=1204340698]
+[node name="r22_grass" type="Marker3D" parent="Doors" unique_id=956985764]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74, 0, -122)
 script = ExtResource("4")
 
-[node name="r22_hill" type="Marker3D" parent="Doors" unique_id=1491535451]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -92, 0.9, -135.5)
+[node name="r22_hill" type="Marker3D" parent="Doors" unique_id=1357372345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -92, 0, -135.5)
 script = ExtResource("4")
 
-[node name="r22_lake" type="Marker3D" parent="Doors" unique_id=171552892]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93, 0.9, -135.5)
+[node name="r22_lake" type="Marker3D" parent="Doors" unique_id=150894635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93, 0, -135.5)
 script = ExtResource("4")
 
-[node name="r22_ledge" type="Marker3D" parent="Doors" unique_id=61395906]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -94, 0.9, -128.5)
+[node name="r22_ledge" type="Marker3D" parent="Doors" unique_id=82539342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -94, 0, -128.5)
 script = ExtResource("4")
 
-[node name="r22_return" type="Marker3D" parent="Doors" unique_id=262169728]
+[node name="r22_return" type="Marker3D" parent="Doors" unique_id=695960000]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -98, 0, -121)
 script = ExtResource("4")
 
-[node name="r22_rest" type="Marker3D" parent="Doors" unique_id=182234457]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -106, 0.9, -133.5)
+[node name="r22_rest" type="Marker3D" parent="Doors" unique_id=1129292215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -106, 0, -133.5)
 script = ExtResource("4")
 
-[node name="r22_clearing" type="Marker3D" parent="Doors" unique_id=995214224]
+[node name="r22_clearing" type="Marker3D" parent="Doors" unique_id=1235103422]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130, 0, -128)
 script = ExtResource("4")
 
-[node name="r22_gate" type="Marker3D" parent="Doors" unique_id=515197375]
+[node name="r22_gate" type="Marker3D" parent="Doors" unique_id=620592761]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -122, 0, -129)
 script = ExtResource("4")
 
-[node name="r22_ridge" type="Marker3D" parent="Doors" unique_id=1332237871]
+[node name="r22_ridge" type="Marker3D" parent="Doors" unique_id=1631180856]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 0, -146)
 script = ExtResource("4")
 
-[node name="r22_knoll" type="Marker3D" parent="Doors" unique_id=1795055659]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57, 0.9, -136)
+[node name="r22_knoll" type="Marker3D" parent="Doors" unique_id=1478648568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.5, 0, -104.5)
 script = ExtResource("4")
 
-[node name="TallGrass" type="Node3D" parent="." unique_id=712955783]
+[node name="r22_boss_entry" type="Marker3D" parent="Doors" unique_id=616207139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.5, 0, -104.5)
+script = ExtResource("4")
 
-[node name="Grass1" type="Area3D" parent="TallGrass" unique_id=1006311028]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84, 0, -119.5)
-script = ExtResource("5")
-size = Vector2(10, 3)
-encounter_table = "res://data/encounters/route_22.json"
+[node name="Markers" type="Node3D" parent="." unique_id=770442810]
 
-[node name="Grass2" type="Area3D" parent="TallGrass" unique_id=1983638503]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86, 0.9, -129.5)
+[node name="Route22RivalEntry" type="Marker3D" parent="Markers" unique_id=1583545175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.5, 0, -123.2)
+
+[node name="TallGrass" type="Node3D" parent="." unique_id=733320677]
+
+[node name="Grass1" type="Area3D" parent="TallGrass" unique_id=1709799959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86, 0, -129.5)
 script = ExtResource("5")
 size = Vector2(12, 5)
 encounter_table = "res://data/encounters/route_22.json"
 
-[node name="Grass3" type="Area3D" parent="TallGrass" unique_id=162805391]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 0.9, -129)
+[node name="Grass2" type="Area3D" parent="TallGrass" unique_id=245977799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 0, -129)
 script = ExtResource("5")
 size = Vector2(8, 4)
 encounter_table = "res://data/encounters/route_22.json"
 
-[node name="Grass4" type="Area3D" parent="TallGrass" unique_id=1559079622]
+[node name="Grass3" type="Area3D" parent="TallGrass" unique_id=881184184]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -118, 0, -129.5)
 script = ExtResource("5")
 size = Vector2(4, 3)
 encounter_table = "res://data/encounters/route_22.json"
 
-[node name="Grass5" type="Area3D" parent="TallGrass" unique_id=2008716908]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63, 0, -130)
+[node name="Grass4" type="Area3D" parent="TallGrass" unique_id=1627354139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60.5, 0, -130)
 script = ExtResource("5")
-size = Vector2(8, 5)
+size = Vector2(7, 5)
 encounter_table = "res://data/encounters/route_22.json"
 
-[node name="Grass6" type="Area3D" parent="TallGrass" unique_id=1615000804]
+[node name="Grass5" type="Area3D" parent="TallGrass" unique_id=264677069]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.5, 0, -121.5)
 script = ExtResource("5")
 size = Vector2(7, 5)
 encounter_table = "res://data/encounters/route_22.json"
 
-[node name="Grass7" type="Area3D" parent="TallGrass" unique_id=804053788]
+[node name="Grass6" type="Area3D" parent="TallGrass" unique_id=380519817]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84, 0, -143)
 script = ExtResource("5")
 size = Vector2(11, 5)
 encounter_table = "res://data/encounters/route_22.json"
 
-[node name="SpawnZones" type="Node3D" parent="." unique_id=1166619730]
+[node name="Grass7" type="Area3D" parent="TallGrass" unique_id=133708445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.25, 0, -119.5)
+script = ExtResource("5")
+size = Vector2(3.5, 3)
+encounter_table = "res://data/encounters/route_22.json"
 
-[node name="R22SpawnLakeSwim" type="Node3D" parent="SpawnZones" unique_id=721528820]
+[node name="Grass8" type="Area3D" parent="TallGrass" unique_id=1063240575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.75, 0, -119.5)
+script = ExtResource("5")
+size = Vector2(3.5, 3)
+encounter_table = "res://data/encounters/route_22.json"
+
+[node name="SpawnZones" type="Node3D" parent="." unique_id=1652012800]
+
+[node name="R22SpawnLakeSwim" type="Node3D" parent="SpawnZones" unique_id=1991067015]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111, 0, -145)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/route_22_lake.json"
 size = Vector2(26, 10)
 mode = "swim"
 
-[node name="R22SpawnLoop" type="Node3D" parent="SpawnZones" unique_id=197979833]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84, 0, -123.5)
+[node name="R22SpawnLoop" type="Node3D" parent="SpawnZones" unique_id=64834203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89, 0, -122.6)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/route_22_grove.json"
 size = Vector2(6, 3)
 
-[node name="R22SpawnSouthMeadow" type="Node3D" parent="SpawnZones" unique_id=1700024387]
+[node name="R22SpawnSouthMeadow" type="Node3D" parent="SpawnZones" unique_id=1131639684]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -107, 0, -120.5)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/route_22.json"
 size = Vector2(14, 3)
-max_alive = 2
+max_alive = 1
 
-[node name="R22SpawnHillTop" type="Node3D" parent="SpawnZones" unique_id=687706772]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 0.9, -129.5)
+[node name="R22SpawnHillTop" type="Node3D" parent="SpawnZones" unique_id=1735837020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 0, -129.5)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/route_22.json"
 size = Vector2(8, 3)
+max_alive = 1
 
-[node name="R22SpawnLakeShore" type="Node3D" parent="SpawnZones" unique_id=1055426157]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -106, 0.9, -136.5)
+[node name="R22SpawnLakeShore" type="Node3D" parent="SpawnZones" unique_id=1478411680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -106, 0, -136.5)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/route_22.json"
 size = Vector2(16, 3)
+max_alive = 1
 
-[node name="R22SpawnRidge" type="Node3D" parent="SpawnZones" unique_id=1532673867]
+[node name="R22SpawnRidge" type="Node3D" parent="SpawnZones" unique_id=1872636484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86, 0, -144)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/route_22.json"
 size = Vector2(12, 8)
-max_alive = 2
+max_alive = 1
 
-[node name="R22SpawnEastSlope" type="Node3D" parent="SpawnZones" unique_id=921348096]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62, 0, -129)
+[node name="R22SpawnEastSlope" type="Node3D" parent="SpawnZones" unique_id=1383002936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60.5, 0, -130)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/route_22.json"
-size = Vector2(8, 6)
+size = Vector2(6, 5)
 max_alive = 2
 
-[node name="R22SpawnWestShore" type="Node3D" parent="SpawnZones" unique_id=235109035]
+[node name="R22SpawnWestShore" type="Node3D" parent="SpawnZones" unique_id=1701700357]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -129, 0, -144)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/route_22.json"
 size = Vector2(6, 8)
 max_alive = 2
 
-[node name="R22SpawnEastRim" type="Node3D" parent="SpawnZones" unique_id=1547763288]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 0.9, -144)
+[node name="R22SpawnEastRim" type="Node3D" parent="SpawnZones" unique_id=1490656548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54, 0, -143)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/route_22.json"
-size = Vector2(5, 8)
+size = Vector2(6, 6)
 max_alive = 2
 
-[node name="R22SpawnGrass1" type="Node3D" parent="SpawnZones" unique_id=380663046]
+[node name="R22SpawnGrass1" type="Node3D" parent="SpawnZones" unique_id=1367109332]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 0, -119)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/route_22.json"
 size = Vector2(6, 2)
 max_alive = 1
 
-[node name="NPCs" type="Node3D" parent="." unique_id=259029500]
+[node name="NPCs" type="Node3D" parent="." unique_id=860676704]
 
-[node name="NPC_Camper" parent="NPCs" unique_id=750099366 instance=ExtResource("7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, 0, -128.5)
+[node name="NPC_Camper" parent="NPCs" unique_id=1610155432 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, 0, -128.1)
 npc_name = "Camper (east)"
 sprite_sheet = ExtResource("8")
 lines = PackedStringArray("Route 22 climbs to the POKéMON LEAGUE.", "The gate\'s shut till you have all eight BADGES.")
 
-[node name="NPC_Ranger" parent="NPCs" unique_id=111073196 instance=ExtResource("7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 0, -121.5)
+[node name="NPC_Ranger" parent="NPCs" unique_id=1362633366 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78, 0, -121.5)
 npc_name = "Ranger (loop)"
 sprite_sheet = ExtResource("9")
-lines = PackedStringArray("The rock lips over the hill are one-way down.", "Take the south road back if you need to go east.")
+lines = PackedStringArray("A narrow trail branches south just west of here.", "It leads through the trees. Watch for the broken trunks.")
 
-[node name="NPC_Hiker" parent="NPCs" unique_id=1426000162 instance=ExtResource("7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 0.9, -128)
+[node name="NPC_Hiker" parent="NPCs" unique_id=1353111250 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 0, -132)
 npc_name = "Hiker (hill)"
 sprite_sheet = ExtResource("10")
-lines = PackedStringArray("Something big rustled the trees north of the ridge.", "Big prints. Bigger than mine, that\'s for sure.")
+lines = PackedStringArray("Something big rustled the trees south of the road.", "Big prints. Bigger than mine, that\'s for sure.")
 
-[node name="NPC_Worried" parent="NPCs" unique_id=798706278 instance=ExtResource("7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -122, 0, -124)
+[node name="NPC_Worried" parent="NPCs" unique_id=1812661165 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -122, 0, -129.9)
 npc_name = "Worried Hiker"
 sprite_sheet = ExtResource("11")
-lines = PackedStringArray("Something big and angry is holed up in the trees north of the ridge.", "I heard it punch a trunk clean in two. Nope. Not today.")
+lines = PackedStringArray("Something big and angry is holed up in the trees south of the road.", "I heard it punch a trunk clean in two. Nope. Not today.")
 
-[node name="Trainer_Blue" parent="NPCs" unique_id=453732132 instance=ExtResource("7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.4, 0, -123.6)
-script = ExtResource("12")
-trainer_id = "rival_blue_route22"
-sight = 5.0
-sprite_sheet = ExtResource("13")
-start_facing = 1
-hidden_by_flag = "rival2_done"
+[node name="Signs" type="Node3D" parent="." unique_id=263357833]
 
-[node name="Signs" type="Node3D" parent="." unique_id=1482815531]
-
-[node name="Route22Sign" type="Node3D" parent="Signs" unique_id=110700656]
+[node name="Route22Sign" type="Node3D" parent="Signs" unique_id=846670272]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.5, 0, -125)
-script = ExtResource("3")
+script = ExtResource("12")
 lines = PackedStringArray("ROUTE 22", "VIRIDIAN CITY - POKéMON LEAGUE")
 model = "hgss/route_22/sign"
 model_scale = 0.8
 
-[node name="RestAreaSign" type="Node3D" parent="Signs" unique_id=849062967]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -105, 0.9, -133.2)
-script = ExtResource("3")
-lines = PackedStringArray("LAKESIDE REST STOP", "The water is calm here.", "Wild Pokémon like the flowers.")
-model = "hgss/common/sign_a"
-model_scale = 0.8
+[node name="RestAreaSign" type="Node3D" parent="Signs" unique_id=1107753471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102.5, 0, -136.5)
+script = ExtResource("12")
+title = "Route 22 — Directions"
+lines = PackedStringArray("WEST — POKEMON LEAGUE", "EAST — VIRIDIAN CITY", "LAKESIDE REST STOP", "Rest in the shade before continuing.")
 
-[node name="LeagueGateSign" type="Node3D" parent="Signs" unique_id=547578045]
+[node name="LeagueGateSign" type="Node3D" parent="Signs" unique_id=1426722552]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -122.5, 0, -125.5)
-script = ExtResource("3")
-lines = PackedStringArray("POKéMON LEAGUE", "Front Gate", "The gate is closed… for now!")
+script = ExtResource("12")
+lines = PackedStringArray("POKéMON LEAGUE", "Front Gate", "Only TRAINERS with all eight BADGES may pass.")
 model = "hgss/common/sign_a"
 model_scale = 0.8
 
-[node name="Items" type="Node3D" parent="." unique_id=1841243182]
+[node name="WoodlandDirections" type="Node3D" parent="Signs" unique_id=1274934376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.8, 0, -124.7)
+script = ExtResource("12")
+title = "Route 22 — Directions"
+lines = PackedStringArray("WEST — POKEMON LEAGUE", "EAST — VIRIDIAN CITY", "SOUTH — WOODLAND TRAIL")
 
-[node name="Item_r22_lakeside_potion" type="Node3D" parent="Items" unique_id=530241728]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -101, 0.9, -127.5)
-script = ExtResource("14")
+[node name="Items" type="Node3D" parent="." unique_id=790854281]
+
+[node name="Item_r22_lakeside_potion" type="Node3D" parent="Items" unique_id=913524409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -101, 0, -127.5)
+script = ExtResource("13")
 uid = "r22_lakeside_potion"
 hidden = true
 
-[node name="Item_r22_hill_potion" type="Node3D" parent="Items" unique_id=1686960400]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -114.5, 0, -124)
-script = ExtResource("14")
+[node name="Item_r22_hill_potion" type="Node3D" parent="Items" unique_id=1563713027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -113.8, 0, -123)
+script = ExtResource("13")
 uid = "r22_hill_potion"
 hidden = true
 
-[node name="Item_r22_ridge_poke_ball" type="Node3D" parent="Items" unique_id=635989967]
+[node name="Item_r22_ridge_poke_ball" type="Node3D" parent="Items" unique_id=674985986]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 0, -148)
-script = ExtResource("14")
+script = ExtResource("13")
 uid = "r22_ridge_poke_ball"
 item_id = "poke_ball"
 hidden = true
 
-[node name="Item_r22_checkpoint_poke_ball" type="Node3D" parent="Items" unique_id=1398003532]
+[node name="Item_r22_checkpoint_poke_ball" type="Node3D" parent="Items" unique_id=94609550]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -124.5, 0, -124.5)
-script = ExtResource("14")
+script = ExtResource("13")
 uid = "r22_checkpoint_poke_ball"
 item_id = "poke_ball"
 
-[node name="CutTrees" type="Node3D" parent="." unique_id=391777241]
+[node name="CutTrees" type="Node3D" parent="." unique_id=1536351095]
 
-[node name="Statics" type="Node3D" parent="." unique_id=1920477809]
+[node name="Statics" type="Node3D" parent="." unique_id=1217812223]
 
-[node name="Static_r22_primeape" type="Node3D" parent="Statics" unique_id=74600268]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57, 0.9, -141)
-script = ExtResource("15")
+[node name="Static_r22_primeape" type="Node3D" parent="Statics" unique_id=1410132458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -98, 0, -104.5)
+script = ExtResource("14")
 uid = "r22_primeape"
 species = "Primeape"
 level = 15
-hidden = true
-arena_center = Vector3(-57, 0.9, -141)
+arena_center = Vector3(-98, 0, -104.5)
 arena_size = Vector2(12, 12)
+specimen = {
+"ivs": {
+"atk": 25,
+"def": 20,
+"hp": 22,
+"spa": 18,
+"spd": 20,
+"spe": 24
+},
+"nature": "adamant"
+}
 
-[node name="FlagWalls" type="Node3D" parent="." unique_id=879663798]
+[node name="FlagWalls" type="Node3D" parent="." unique_id=724870592]
 
-[node name="Triggers" type="Node3D" parent="." unique_id=506998960]
+[node name="Triggers" type="Node3D" parent="." unique_id=1381079854]
+
+[node name="Route22RivalTrigger" type="Area3D" parent="Triggers" unique_id=1816699583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.4, 0, -135)
+script = ExtResource("15")
+event = "route22_rival"
+requires_flags = PackedStringArray("has_pokedex")
+blocks_flags = PackedStringArray("rival2_done", "trainer_rival_blue_route22")
+size = Vector3(2.8, 3, 34)

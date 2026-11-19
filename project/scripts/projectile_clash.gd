@@ -16,7 +16,7 @@ const PUSH_SPEED: = 0.6
 const SURGE_SPEED: = 1.6
 const WINNER_KEEPS: = 0.5
 const RATIO: = 1.5
-const SKIP_ART: = ["swift", "razor_leaf", "air_slash", "fire_blast", "dragon_rage", "rock_throw"]
+const SKIP_ART: = ["swift", "magical_leaf", "razor_leaf", "air_slash", "fire_blast", "dragon_rage", "rock_throw"]
 
 enum {DRAW, A_WINS, B_WINS}
 
@@ -147,7 +147,7 @@ func _draw(a: Node, b: Node, fx: Control, vfx: Node, h: float) -> void :
 	fx.anchor = mid
 	fx.lock()
 	for i in 4:
-		await get_node("/root/Battle").fight_timer(LOCK / 4.0).timeout
+		await get_node("/root/Battle").fight_wait(LOCK / 4.0)
 		if not _alive(a) or not _alive(b) or _down(a) or _down(b):
 			return _abort(a, b, fx)
 		vfx.shake((0.008 + 0.01 * i) * h)

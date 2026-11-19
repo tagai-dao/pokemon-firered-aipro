@@ -73,6 +73,10 @@ const SpriteLook: = preload("res://scripts/sprite_look.gd")
 
 @export var gift_label: = ""
 
+@export_range(1, 99) var gift_count: = 1
+@export var gift_requires_flags: PackedStringArray = PackedStringArray()
+@export var gift_ready_lines: PackedStringArray = PackedStringArray()
+
 @export var aide_gift: = ""
 
 @export var trade_wants: = ""
@@ -109,6 +113,15 @@ const SCRIPT_SPEED: = 2.4
 
 
 @export var script_speed: = SCRIPT_SPEED
+
+
+
+
+const STALL_LIMIT: = 1.0
+var _stall_for: = 0.0
+var _stall_from = null
+var _passed_through: Array = []
+
 
 
 
@@ -292,6 +305,7 @@ func _advance(delta: float) -> void :
 
 	if v != Vector3.ZERO or swim_sink > 0.0 or not is_on_floor():
 		move_and_slide()
+		_watch_stall(delta, v)
 	var moving: = v.length() > 0.1
 	if moving:
 		row = row_for(v)
@@ -303,6 +317,43 @@ func _advance(delta: float) -> void :
 	_pose_field_visual(delta, moving)
 	if bob_height > 0.0:
 		sprite.position.y = _sprite_y + sin(Time.get_ticks_msec() * 0.001 * bob_speed) * bob_height
+
+
+
+
+func _watch_stall(delta: float, v: Vector3) -> void :
+	if _walk_target == null or v == Vector3.ZERO:
+		_forget_stall()
+		return
+	if _stall_from == null:
+		_stall_from = global_position
+	if global_position.distance_to(_stall_from) > 0.02:
+		_stall_from = global_position
+		_stall_for = 0.0
+		return
+	_stall_for += delta
+	if _stall_for < STALL_LIMIT:
+		return
+	_stall_for = 0.0
+	for i in get_slide_collision_count():
+		var hit: = get_slide_collision(i)
+		if hit.get_normal().y > 0.5:
+			continue
+		var body: = hit.get_collider() as PhysicsBody3D
+		if body == null or _passed_through.has(body):
+			continue
+		_passed_through.append(body)
+		add_collision_exception_with(body)
+
+
+
+func _forget_stall() -> void :
+	_stall_for = 0.0
+	_stall_from = null
+	for body in _passed_through:
+		if is_instance_valid(body) and is_inside_tree():
+			remove_collision_exception_with(body)
+	_passed_through.clear()
 
 
 func face(dir: Vector3) -> void :
@@ -374,12 +425,21 @@ func talk_to(player: Node3D) -> PackedStringArray:
 	face(player.global_position - global_position)
 	if done_flag != "" and Game.flags.get(done_flag, false) and not done_lines.is_empty():
 		return done_lines
+	if action == Action.GIFT and gift != "" and gift_ready() and not gift_ready_lines.is_empty():
+		return gift_ready_lines
 	var story: = get_node_or_null("/root/Story")
 	if story:
 		var l: PackedStringArray = story.lines_for(npc_name)
 		if not l.is_empty():
 			return l
 	return lines
+
+
+func gift_ready() -> bool:
+	for flag in gift_requires_flags:
+		if not Game.flags.get(flag, false):
+			return false
+	return true
 
 
 
@@ -390,7 +450,11 @@ func finish_talk() -> void :
 			if Game.party.is_empty():
 				return
 			Game.remember_heal_point(npc_name == "Mom")
-			await Game.heal_with_fade()
+			var machine = get_parent().get_node_or_null("HealingMachine")
+			if machine != null:
+				await machine.play()
+			else:
+				await Game.heal_with_fade()
 			if npc_name != "Mom":
 				Analytics.track("healed_at_center", {"zone": SaveGame.location_name()})
 			if not after_heal_lines.is_empty():
@@ -419,10 +483,12 @@ func finish_talk() -> void :
 			if gift != "":
 
 
-				var key: = "gift_" + npc_name.to_lower().replace(" ", "_")
-				if not Game.flags.get(key, false):
+				var key: = done_flag if done_flag != "" else "gift_" + npc_name.to_lower().replace(" ", "_")
+				if gift_ready() and not Game.flags.get(key, false):
 					Game.flags[key] = true
-					await gift_story.receive_item(gift, 1, gift_label if gift_label != "" else gift.capitalize())
+					await gift_story.receive_item(gift, gift_count, gift_label if gift_label != "" else gift.capitalize())
+			elif aide_gift == "town_map":
+				await gift_story.daisy_town_map()
 			elif aide_gift == "everstone":
 				await gift_story.aide_everstone(self)
 			else:
@@ -434,10 +500,18 @@ func finish_talk() -> void :
 			if hud3 and hud3.has_method("open_cable_club"):
 				await hud3.open_cable_club()
 		Action.TRADE:
+			if done_flag != "" and Game.flags.get(done_flag, false):
+				return
 
 			var trade_story: = get_node_or_null("/root/Story")
 			if trade_story:
 				await trade_story.trade_with_npc(self)
+		Action.DAYCARE:
+
+
+			var care_story: = get_node_or_null("/root/Story")
+			if care_story:
+				await care_story.daycare_lady(npc_name)
 		Action.SALESMAN:
 
 			var sale_story: = get_node_or_null("/root/Story")
@@ -447,7 +521,8 @@ func finish_talk() -> void :
 		var event_story: = get_node_or_null("/root/Story")
 		if event_story:
 			if story_event in ["mega_punch_tutor", "mega_kick_tutor", "substitute_tutor", "rock_slide_tutor", 
-					"dream_eater_tutor", "seismic_toss_tutor", "counter_tutor", "mimic_tutor", "metronome_tutor", "lab_fossil", "coin_case", "coin_clerk", "coin_gift_fisher", "coin_gift_scientist", "coin_gift_gentleman", "prize_mons", "prize_clerk_other"]:
+					"dream_eater_tutor", "seismic_toss_tutor", "counter_tutor", "mimic_tutor", "metronome_tutor", 
+					"soft_boiled_tutor", "thunder_wave_tutor", "lab_fossil", "coin_case", "coin_clerk", "coin_gift_fisher", "coin_gift_scientist", "coin_gift_gentleman", "prize_mons", "prize_clerk_other"]:
 
 				await event_story.trigger(story_event, self)
 			else:

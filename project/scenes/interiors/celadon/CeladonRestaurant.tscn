@@ -16,11 +16,11 @@
 [ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="14"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="15"]
 
-[node name="CeladonRestaurant" type="Node3D" unique_id=1653375984]
+[node name="CeladonRestaurant" type="Node3D" unique_id=1275452951]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 0, 0)
 metadata/music = "music/indoors"
 
-[node name="Room" type="Node3D" parent="." unique_id=50012520]
+[node name="Room" type="Node3D" parent="." unique_id=98313942]
 script = ExtResource("1")
 size = Vector2(15, 8)
 floor_texture = ExtResource("2")
@@ -37,23 +37,23 @@ window_curtain = Color(0.95, 0.85, 0.55, 1)
 wainscot_height = 0.8
 wainscot_color = Color(0.74, 0.3, 0.26, 1)
 
-[node name="Props" type="Node3D" parent="." unique_id=2097241723]
+[node name="Props" type="Node3D" parent="." unique_id=531131598]
 
-[node name="TableN" type="Node3D" parent="Props" unique_id=1031250865]
+[node name="TableN" type="Node3D" parent="Props" unique_id=1526988432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -2)
 script = ExtResource("6")
 model = "furniture/tableCloth"
 model_scale = 2.6
 carpet_color = Color(0.96, 0.92, 0.84, 1)
 
-[node name="TableS" type="Node3D" parent="Props" unique_id=316477820]
+[node name="TableS" type="Node3D" parent="Props" unique_id=1413716557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 2)
 script = ExtResource("6")
 model = "furniture/tableCloth"
 model_scale = 2.6
 carpet_color = Color(0.96, 0.92, 0.84, 1)
 
-[node name="RugDoor" type="Node3D" parent="Props" unique_id=704390793]
+[node name="RugDoor" type="Node3D" parent="Props" unique_id=599776259]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 3.4)
 script = ExtResource("6")
 model = "furniture/rugRectangle"
@@ -61,103 +61,103 @@ model_scale = 1.8
 collide = false
 carpet_color = Color(0.74, 0.3, 0.26, 1)
 
-[node name="Bar" type="Node3D" parent="Props" unique_id=1337048151]
+[node name="Bar" type="Node3D" parent="Props" unique_id=1876647538]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -0.5)
 script = ExtResource("7")
 size = Vector3(0.8, 1, 7)
 color = Color(0.55, 0.36, 0.24, 1)
 
-[node name="BarTop" type="Node3D" parent="Props" unique_id=522867498]
+[node name="BarTop" type="Node3D" parent="Props" unique_id=1622707790]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, -0.5)
 script = ExtResource("7")
 size = Vector3(0.95, 0.07, 7.06)
 color = Color(0.88, 0.8, 0.66, 1)
 collide = false
 
-[node name="Stool0" type="Node3D" parent="Props" unique_id=847822701]
+[node name="Stool0" type="Node3D" parent="Props" unique_id=407931911]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2.5)
 script = ExtResource("6")
 model = "furniture/stoolBar"
 model_scale = 2.0
 collide = false
 
-[node name="Stool1" type="Node3D" parent="Props" unique_id=840860214]
+[node name="Stool1" type="Node3D" parent="Props" unique_id=1298940241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -0.5)
 script = ExtResource("6")
 model = "furniture/stoolBar"
 model_scale = 2.0
 collide = false
 
-[node name="Stool2" type="Node3D" parent="Props" unique_id=119253124]
+[node name="Stool2" type="Node3D" parent="Props" unique_id=1537611734]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0.5)
 script = ExtResource("6")
 model = "furniture/stoolBar"
 model_scale = 2.0
 collide = false
 
-[node name="Stool3" type="Node3D" parent="Props" unique_id=355232525]
+[node name="Stool3" type="Node3D" parent="Props" unique_id=1685266515]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1.5)
 script = ExtResource("6")
 model = "furniture/stoolBar"
 model_scale = 2.0
 collide = false
 
-[node name="KitchenFloor" type="Node3D" parent="Props" unique_id=611944176]
+[node name="KitchenFloor" type="Node3D" parent="Props" unique_id=181947687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -0.5)
 script = ExtResource("7")
 size = Vector3(4, 0.5, 5)
 color = Color(0.84, 0.84, 0.82, 1)
 
-[node name="KSink" type="Node3D" parent="Props" unique_id=288636838]
+[node name="KSink" type="Node3D" parent="Props" unique_id=2091568391]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 0, -3.5)
 script = ExtResource("6")
 model = "furniture/kitchenSink"
 model_scale = 2.2
 
-[node name="KStove" type="Node3D" parent="Props" unique_id=1814937674]
+[node name="KStove" type="Node3D" parent="Props" unique_id=383819244]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, -3.5)
 script = ExtResource("6")
 model = "furniture/kitchenStove"
 model_scale = 2.2
 
-[node name="KStove2" type="Node3D" parent="Props" unique_id=2065298467]
+[node name="KStove2" type="Node3D" parent="Props" unique_id=1198421299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 0, -3.5)
 script = ExtResource("6")
 model = "furniture/kitchenStove"
 model_scale = 2.2
 
-[node name="KFridge" type="Node3D" parent="Props" unique_id=378669177]
+[node name="KFridge" type="Node3D" parent="Props" unique_id=1874952283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, 0, -3.45)
 script = ExtResource("6")
 model = "furniture/kitchenFridgeLarge"
 model_scale = 2.2
 
-[node name="KCounter" type="Node3D" parent="Props" unique_id=10780825]
+[node name="KCounter" type="Node3D" parent="Props" unique_id=358697478]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 2.7)
 script = ExtResource("7")
 size = Vector3(4, 0.7, 0.6)
 color = Color(0.86, 0.86, 0.84, 1)
 
-[node name="KCounterTop" type="Node3D" parent="Props" unique_id=1000173546]
+[node name="KCounterTop" type="Node3D" parent="Props" unique_id=82257923]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.7, 2.7)
 script = ExtResource("7")
 size = Vector3(4.06, 0.06, 0.66)
 color = Color(0.62, 0.64, 0.66, 1)
 collide = false
 
-[node name="PlantNW" type="Node3D" parent="Props" unique_id=1006850230]
+[node name="PlantNW" type="Node3D" parent="Props" unique_id=1907106678]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -3.5)
 script = ExtResource("6")
 model = "furniture/pottedPlant"
 model_scale = 2.4
 
-[node name="PlantDoor" type="Node3D" parent="Props" unique_id=1743589445]
+[node name="PlantDoor" type="Node3D" parent="Props" unique_id=925578278]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 0, 3.5)
 script = ExtResource("6")
 model = "furniture/pottedPlant"
 model_scale = 2.2
 
-[node name="WindowLight" type="Node3D" parent="." unique_id=1439254391]
+[node name="WindowLight" type="Node3D" parent="." unique_id=369056409]
 transform = Transform3D(-0.9486833, 0.1911759, -0.25189635, 0, 0.79656625, 0.60455126, 0.31622776, 0.5735277, -0.7556891, -3.8, 1.75, -3.75)
 script = ExtResource("8")
 cookie = ExtResource("4")
@@ -166,19 +166,19 @@ length = 12.0
 energy = 9.0
 spot_angle = 38.0
 
-[node name="Lamp0" type="OmniLight3D" parent="." unique_id=886078530]
+[node name="Lamp0" type="OmniLight3D" parent="." unique_id=893483315]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.6, 0)
 light_color = Color(1, 0.86, 0.68, 1)
 light_energy = 0.8
 omni_range = 12.0
 
-[node name="Lamp1" type="OmniLight3D" parent="." unique_id=1927245061]
+[node name="Lamp1" type="OmniLight3D" parent="." unique_id=166057739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.4, -1)
 light_color = Color(1, 0.86, 0.68, 1)
 light_energy = 0.5
 omni_range = 7.0
 
-[node name="NPC_CoinCaseMan" parent="." unique_id=1551406139 instance=ExtResource("9")]
+[node name="NPC_CoinCaseMan" parent="." unique_id=1075519137 instance=ExtResource("9")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -3.5)
 npc_name = "Gambler"
 sprite_sheet = ExtResource("10")
@@ -187,40 +187,40 @@ done_flag = "got_coin_case"
 done_lines = PackedStringArray("I always thought I was going to\nwin it back…")
 story_event = "coin_case"
 
-[node name="NPC_Worker" parent="." unique_id=738798909 instance=ExtResource("9")]
+[node name="NPC_Worker" parent="." unique_id=1113424290 instance=ExtResource("9")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 1.5)
 npc_name = "Worker"
 sprite_sheet = ExtResource("11")
 lines = PackedStringArray("Psst! There\'s a basement under the\nGAME CORNER, I hear.")
 start_facing = 1
 
-[node name="NPC_FatMan" parent="." unique_id=1518809191 instance=ExtResource("9")]
+[node name="NPC_FatMan" parent="." unique_id=489936394 instance=ExtResource("9")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -1.5)
 npc_name = "Fat Man"
 sprite_sheet = ExtResource("12")
 lines = PackedStringArray("Munch…", "The man at that table lost it all\nat the slots.")
 start_facing = 2
 
-[node name="NPC_Woman" parent="." unique_id=987361165 instance=ExtResource("9")]
+[node name="NPC_Woman" parent="." unique_id=1536374048 instance=ExtResource("9")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, -1.5)
 npc_name = "Woman"
 sprite_sheet = ExtResource("13")
 lines = PackedStringArray("My POKéMON are weak, so I often\nhave to go to the DRUGSTORE.")
 wander_radius = 0.8
 
-[node name="NPC_Chef" parent="." unique_id=75364386 instance=ExtResource("9")]
+[node name="NPC_Chef" parent="." unique_id=1967232209 instance=ExtResource("9")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 0.5, 1)
 npc_name = "Chef"
 sprite_sheet = ExtResource("11")
 lines = PackedStringArray("Hi!", "Sorry, but we\'re taking a break\nright now.")
 wander_radius = 1.0
 
-[node name="cl_restaurant_in" type="Marker3D" parent="." unique_id=826493899]
+[node name="cl_restaurant_in" type="Marker3D" parent="." unique_id=1427398113]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 3.2)
 script = ExtResource("14")
 facing = 3
 
-[node name="ExitDoor" parent="." unique_id=1973854920 instance=ExtResource("15")]
+[node name="ExitDoor" parent="." unique_id=442190691 instance=ExtResource("15")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 5.4)
 target_scene = "res://scenes/world/overworld.tscn"
 target_spawn = "cl_restaurant_door"

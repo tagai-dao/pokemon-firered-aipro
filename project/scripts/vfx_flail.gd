@@ -92,7 +92,7 @@ func _process(delta: float) -> void :
 
 
 func _on_move_released(user, move: Dictionary) -> void :
-	if user == body and String(move.get("id", "")) == "flail"\
+	if user == body and String(move.get("id", "")) in ["flail", "reversal"]\
 	and int(combat.prepare_gen) == _prep_gen + 1:
 		_started = true
 
@@ -103,7 +103,7 @@ func _on_hit_landed(user, target, info: Dictionary) -> void :
 		return
 	if user != body or target != body.opponent:
 		return
-	if String(info.get("move", "")) != "flail" or int(info.get("damage", 0)) <= 0:
+	if String(info.get("move", "")) not in ["flail", "reversal"] or int(info.get("damage", 0)) <= 0:
 		return
 	_post = 0.0
 	var face: Vector3 = body.facing

@@ -42,8 +42,6 @@ const NATURES: = {
 
 
 
-
-
 const BATTLE_SPEED_EDGE: = 0.1
 
 const BATTLE_SPEED_SCALE: = 5.0
@@ -114,6 +112,7 @@ static func stage_mult(stage: int) -> float:
 
 
 
+
 static func battle_speed_factor(mine: float, theirs: float) -> float:
-	var d: = (mine - theirs) / BATTLE_SPEED_SCALE
-	return 1.0 + BATTLE_SPEED_EDGE * signf(d) * (1.0 - exp( - d * d))
+	var d: = minf(mine - theirs, 0.0) / BATTLE_SPEED_SCALE
+	return 1.0 - BATTLE_SPEED_EDGE * (1.0 - exp( - d * d))

@@ -66,8 +66,7 @@ func _ready() -> void :
 		_glow.texture = _view.get_texture()
 		_glow_mat = ShaderMaterial.new()
 		SpikeLog.mark("shader_new:vfx_heat_wave")
-		var glow_shader: = Shader.new()
-		glow_shader.code = HEAT_SHADER.code.replace("render_mode unshaded;", "render_mode unshaded, blend_add;")
+		var glow_shader: Shader = preload("res://scripts/perf/shader_cache.gd").of(HEAT_SHADER.code.replace("render_mode unshaded;", "render_mode unshaded, blend_add;"))
 		_glow_mat.shader = glow_shader
 		_glow.material = _glow_mat
 		add_child(_glow)

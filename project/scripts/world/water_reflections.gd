@@ -127,21 +127,46 @@ static func _on_deck(decks: Array, x: float, z: float) -> bool:
 
 
 
+
+
+
+const CELL: = 4.0
+var _near: = {}
+var _near_key: = 0
+
+
+func _near_cells(rects: Array) -> Dictionary:
+	var key: = hash(rects)
+	if key != _near_key:
+		_near_key = key
+		_near = {}
+		for r: Rect2 in rects:
+			var g: = r.grow(REFLECT_DIST)
+			for cx in range(floori(g.position.x / CELL), floori(g.end.x / CELL) + 1):
+				for cz in range(floori(g.position.y / CELL), floori(g.end.y / CELL) + 1):
+					_near[Vector2i(cx, cz)] = true
+	return _near
+
+
+
 func _refresh(rects: Array, decks: Array) -> void :
 	var live: = {}
 	if not rects.is_empty():
+		var near: = _near_cells(rects)
 		for body in _bodies():
 			if not is_instance_valid(body) or not body.is_inside_tree():
+				continue
+			var pos: Vector3 = body.global_position
+			if not near.has(Vector2i(floori(pos.x / CELL), floori(pos.z / CELL))):
+				continue
+			if Water.distance_to_water(rects, pos.x, pos.z) > REFLECT_DIST:
+				continue
+			if _on_deck(decks, pos.x, pos.z):
 				continue
 
 
 			var sprites: = _sprites_of(body)
 			if sprites.is_empty():
-				continue
-			var pos: Vector3 = body.global_position
-			if Water.distance_to_water(rects, pos.x, pos.z) > REFLECT_DIST:
-				continue
-			if _on_deck(decks, pos.x, pos.z):
 				continue
 			var r: = _nearest_rect(rects, pos.x, pos.z)
 			for spr in sprites:

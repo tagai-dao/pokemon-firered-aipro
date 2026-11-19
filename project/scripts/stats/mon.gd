@@ -45,13 +45,25 @@ const PERSIST_STATUS: = ["burn", "poison", "paralysis", "sleep", "freeze"]
 var pp: = 0.0
 
 var owner: = ""
+
+var ot_id: = ""
 var ball: = "poke_ball"
 
 var gender: = ""
 
 
+var shiny: = false
+
+
 var ability_slot: = 0
+
+var ability_override: = ""
+
 var moves: Array = []
+
+
+var moves2: Array = []
+
 
 var xp: = 0
 
@@ -71,6 +83,8 @@ var default_assist: = false
 var battle_role: = "auto"
 
 var cd_save: = {}
+var active_loadout: = 0
+
 
 var friend: = FRIEND_START
 
@@ -106,6 +120,8 @@ var growth: String:
 
 var ability: String:
 	get:
+		if ability_override != "":
+			return ability_override
 		var abil: Array = _sp().get("abilities", [])
 		if abil.is_empty():
 			return ""
@@ -129,10 +145,11 @@ var exp_next_level: int:
 
 
 
-static func create(sp_name: String, lv: int, rng: RandomNumberGenerator = null) -> RefCounted:
+static func create(sp_name: String, lv: int, rng: RandomNumberGenerator = null, shiny: = false) -> RefCounted:
 	var m = load(SELF_PATH).new()
 	m.species = sp_name
 	m.level = lv
+	m.shiny = shiny
 	m.ivs = StatCalc.random_ivs(rng)
 	m.evs = StatCalc.zero_evs()
 	m.nature = StatCalc.random_nature(rng)
@@ -348,30 +365,78 @@ func evolve(into: String) -> Array:
 
 
 
+
 func forgotten_moves() -> Array:
 	var result: Array = []
 	var seen: Array = []
-	for entry in _sp().get("learnset", []):
-		if int(entry[0]) <= level and not moves.has(entry[1]) and not seen.has(entry[1]):
-			result.append(entry.duplicate())
-			seen.append(entry[1])
+	var chain: Array = [species]
+	chain.append_array(Dex.evolution_line_before(species))
+	for sp_name in chain:
+		for entry in Dex.species(String(sp_name)).get("learnset", []):
+			if int(entry[0]) <= level and not moves.has(entry[1]) and not seen.has(entry[1]):
+				result.append(entry.duplicate())
+				seen.append(entry[1])
 	return result
+
+
+
+
+
+func loadout(i: int) -> Array:
+	return moves2 if i == 1 else moves
+
+
+func active_moves() -> Array:
+	return loadout(active_loadout)
+
+
+func all_moves() -> Array:
+	return moves + moves2
+
+
+func knows(id: String) -> bool:
+	return all_moves().has(id)
+
+
+func free_slot(two: bool) -> Dictionary:
+	for i in (2 if two else 1):
+		var arr: = loadout(i)
+		if arr.size() < 4:
+			return {"loadout": i, "slot": arr.size()}
+	return {}
+
 
 
 
 func replace_move(k: int, id: String) -> void :
 	if k >= 0 and k < moves.size():
 		moves[k] = id
+	elif k >= 4 and k - 4 < moves2.size():
+		moves2[k - 4] = id
 
 
+
+
+
+
+func ensure_ot_id(trainer_id: String, trainer_name: String) -> void :
+	if ot_id != "":
+		return
+	if met_zone == "trade":
+		ot_id = "npc:legacy"
+	elif owner != "" and owner != "player" and owner != trainer_name:
+		ot_id = "legacy:" + owner
+	else:
+		ot_id = trainer_id
 
 
 func to_dict() -> Dictionary:
 	return {"species": species, "nickname": nickname, "level": level, "nature": nature, 
 		"ivs": ivs.duplicate(), "evs": evs.duplicate(), "ev_respec_used": ev_respec_used, "hp": hp, "pp": pp, "status": status, "held": held, "meal_buff": meal_buff.duplicate(true), "owner": owner, "ball": ball, "gender": gender, "ability_slot": ability_slot, "moves": moves.duplicate(), "xp": xp, "evo_cancelled_level": evo_cancelled_level, 
+		"moves2": moves2.duplicate(), "active_loadout": active_loadout, "ot_id": ot_id, 
 		"evo_pending": evo_pending, "met_level": met_level, "met_zone": met_zone, "friend": friend, 
 		"default_wild": default_wild, "default_assist": default_assist, "battle_role": battle_role, 
-		"egg": egg, "egg_steps": egg_steps}
+		"egg": egg, "egg_steps": egg_steps, "shiny": shiny}
 
 
 static func from_dict(d: Dictionary) -> RefCounted:
@@ -383,11 +448,13 @@ static func from_dict(d: Dictionary) -> RefCounted:
 	m.ivs = d.get("ivs", StatCalc.random_ivs())
 	m.evs = d.get("evs", StatCalc.zero_evs())
 	m.ev_respec_used = bool(d.get("ev_respec_used", false))
+	m.shiny = bool(d.get("shiny", false))
 	m.meal_buff = Cooking.clean_buff(d.get("meal_buff", {}))
 	m.held = String(d.get("held", ""))
 	if not Items.all_ids().has(m.held):
 		m.held = ""
 	m.owner = d.get("owner", "")
+	m.ot_id = String(d.get("ot_id", ""))
 	m.ball = d.get("ball", "poke_ball")
 
 
@@ -407,6 +474,11 @@ static func from_dict(d: Dictionary) -> RefCounted:
 		ar.seed = hash("%s|%s|%s|ability" % [m.species, m.nature, m.ivs])
 		m.ability_slot = _roll_ability_slot(m.species, ar)
 	m.moves = d.get("moves", Dex.moves_at(m.species, m.level))
+
+	m.moves2 = d.get("moves2", [])
+	m.active_loadout = clampi(int(d.get("active_loadout", 0)), 0, 1)
+	if m.loadout(m.active_loadout).is_empty():
+		m.active_loadout = 0
 	m.xp = int(d.get("xp", Growth.exp_for_level(m.growth, m.level)))
 	m.evo_cancelled_level = int(d.get("evo_cancelled_level", 0))
 	m.evo_pending = bool(d.get("evo_pending", false))

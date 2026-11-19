@@ -16,6 +16,7 @@ extends RefCounted
 
 
 const Capture: = preload("res://scripts/stats/capture.gd")
+const FAINTED: = 3
 const R: = 0.17
 const LID_OPEN: = -1.1
 
@@ -116,9 +117,13 @@ static func _part(ball: Node3D, path: String) -> Node3D:
 
 
 
+
+
 static func _tw(host: Node) -> Tween:
 	var b: = host.get_node_or_null("/root/Battle")
-	return host.create_tween().set_speed_scale(b.fight_speed() if b else 1.0)
+	if b != null:
+		return b.fight_tween(host)
+	return host.create_tween()
 
 
 static func _button_mat(ball: Node3D) -> StandardMaterial3D:
@@ -193,6 +198,8 @@ static func throw_and_wobble(host: Node, parent: Node3D, from: Vector3, w: Node3
 	if not _ok(ball, w):
 		return null
 	await set_lid(host, ball, true)
+	if not _ok(ball, w):
+		return null
 	var spr: Node3D = w.get_node("Sprite3D")
 	glow(ball, Color(1, 0.3, 0.3), 3.0)
 	var tw2: = _tw(host).set_parallel(true)
@@ -322,6 +329,7 @@ static func recall(host: Node, parent: Node3D, trainer: Node3D, w: Node3D, ball_
 	if is_instance_valid(w):
 		w.recalling = true
 	if is_instance_valid(w) and w.get("combat") != null:
+		w.combat.restore_mimic()
 		w.combat.cancel_binding()
 	if not is_instance_valid(w) or not is_instance_valid(trainer) or parent == null:
 		if is_instance_valid(w):
@@ -407,9 +415,14 @@ static func recall(host: Node, parent: Node3D, trainer: Node3D, w: Node3D, ball_
 		ft.tween_callback(ball.queue_free)
 
 
-static func _ok(ball: Node3D, w: Node3D) -> bool:
 
-	if is_instance_valid(ball) and is_instance_valid(w):
+
+
+
+
+static func _ok(ball, w) -> bool:
+
+	if is_instance_valid(ball) and is_instance_valid(w) and w.mode != FAINTED:
 		return true
 	if is_instance_valid(ball):
 		ball.queue_free()

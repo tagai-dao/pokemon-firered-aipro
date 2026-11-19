@@ -5,11 +5,14 @@ extends Control
 
 
 
+
 const Splash: = preload("res://scripts/front/splash.gd")
 const TitleScreen: = preload("res://scripts/front/title_screen.gd")
 const MainMenu: = preload("res://scripts/front/main_menu.gd")
+const SaveSlotsMenu: = preload("res://scripts/front/save_slots_menu.gd")
 const OakWelcome: = preload("res://scripts/front/oak_welcome.gd")
 const NameEntry: = preload("res://scripts/ui/kit/pk_name_entry.gd")
+const GiftFlow: = preload("res://scripts/gift/gift_flow.gd")
 const GenderPick: = preload("res://scripts/ui/kit/pk_gender_pick.gd")
 
 const PkLoadingScript: = preload("res://scripts/ui/kit/pk_loading.gd")
@@ -28,6 +31,7 @@ static var boot_to_menu: = false
 var state: = S.SPLASH
 var _splash: ColorRect
 var _title: Control
+var _gate: Control
 var _menu: Control
 var _options: OptionsScreen
 var _loading: Control
@@ -74,11 +78,16 @@ func _ready() -> void :
 		return
 	_title = TitleScreen.new()
 	add_child(_title)
-	_menu = MainMenu.new()
-	_menu.chosen.connect(_on_menu)
+	_menu = SaveSlotsMenu.new()
+	_menu.picked.connect(_on_menu)
 	add_child(_menu)
+	if _hosted and not _has_game_session:
+		_gate = MainMenu.new()
+		_gate.chosen.connect(_on_menu)
+		add_child(_gate)
 	_hints = PkHintBar.new()
-	_hints.position = Vector2(860, 660)
+	_hints.position = Vector2(80, 552)
+	_hints.set_hints([["pk_ok", "Continue"], ["pk_alt", "New Game"], [["pk_left", "pk_right"], "Panel"]])
 	_hints.visible = false
 	add_child(_hints)
 	_dialog = PkDialogBox.new()
@@ -98,7 +107,10 @@ func _ready() -> void :
 	_options = OptionsScreen.new()
 	_options.closed.connect( func():
 		state = S.MENU
-		_menu.list.active = true)
+		_menu.slots.active = _menu.pane == 0
+		_menu.side.active = _menu.pane == 1
+		if _gate != null:
+			_gate.list.active = true)
 	add_child(_options)
 
 	if Prewarm.wanted() and not _staged_web():
@@ -125,7 +137,7 @@ func _ready() -> void :
 			JavaScriptBridge.eval("delete window.aiproLaunchAction")
 			if action in ["new_game", "continue"]:
 				_open_menu()
-				_on_menu(action)
+				_on_menu(action, SaveGame.slot)
 		return
 	if boot_to_menu:
 		boot_to_menu = false
@@ -188,34 +200,65 @@ func _open_menu() -> void :
 	_title.show_menu_brand()
 	_hints.set_hints([["pk_ok", "Select"], [["pk_up", "pk_down"], "Move"]])
 	_hints.visible = true
-	_menu.open(SaveGame.peek() if not _hosted or _has_game_session else {}, _hosted and not _has_game_session)
+	if _gate != null:
+		_gate.open({}, true)
+	else:
+		_hints.set_hints([["pk_ok", "Continue"], ["pk_alt", "New Game"], [["pk_left", "pk_right"], "Panel"]])
+		_menu.open(SaveGame.peek_all())
 
 
 func _open_options() -> void :
+	if _gate != null:
+		_gate.list.active = false
 	state = S.BUSY
-	_menu.list.active = false
+	_menu.slots.active = false
+	_menu.side.active = false
 	_options.open()
 
 
-func _on_menu(id: String) -> void :
+
+func _open_gift() -> void :
+	state = S.BUSY
+	_menu.slots.active = false
+	_menu.side.active = false
+	_hints.visible = false
+	var flow: = GiftFlow.new()
+	flow.dialog = _dialog
+	add_child(flow)
+	await flow.run()
+	flow.queue_free()
+	_hints.visible = true
+	_open_menu()
+
+
+func _on_menu(id: String, slot: int = 0) -> void :
 	if _hosted and not _has_game_session and id in ["new_game", "continue"]:
 		state = S.BUSY
-		_menu.list.active = false
+		_gate.list.active = false
 		_login_failed = JavaScriptBridge.create_callback(_on_login_failed)
 		JavaScriptBridge.get_interface("window").aiproLogin(id, _login_failed)
 		return
-	Analytics.track("title_choice", {"choice": id, "has_save": SaveGame.exists()})
+	Analytics.track("title_choice", {"choice": id, "slot": slot, 
+		"has_save": slot >= 0 and not SaveGame.peek_slot(slot).is_empty()})
 	match id:
+		"close":
+			_menu.close()
+			_hints.hide()
+			_title.show_press_start(true)
+			state = S.TITLE
+			_idle = 0.0
 		"continue":
-			continue_game()
+			continue_game(slot)
 		"new_game":
-			new_game()
+			new_game(slot)
 		"language":
 			LocalLanguage.toggle_language()
 			_title._refresh_press()
 			_open_menu()
 		"options":
 			_open_options()
+		"gift":
+			_open_gift()
 		"quit":
 			Analytics.quit_game()
 
@@ -226,15 +269,17 @@ func _on_login_failed(_args: Array) -> void:
 	_login_failed = null
 
 
-func new_game() -> void :
+func new_game(slot: = 0) -> void :
 	state = S.BUSY
-	_menu.list.active = false
-	if SaveGame.has_file():
+	_menu.slots.active = false
+	_menu.side.active = false
+	SaveGame.set_slot(slot)
+	if SaveGame.has_file_slot(slot):
 		_hints.visible = false
-		var yes: = await _confirm_erase()
+		var yes: = await _confirm_erase(slot)
 		if not yes:
 			state = S.MENU
-			_menu.list.active = true
+			_menu.slots.active = true
 			_hints.visible = true
 			return
 	if SaveGame.web_recovery:
@@ -254,9 +299,9 @@ func new_game() -> void :
 
 
 
-func _confirm_erase() -> bool:
+func _confirm_erase(slot: = 0) -> bool:
 	var what: = "a saved game"
-	var d: = SaveGame.peek()
+	var d: = SaveGame.peek_slot(slot)
 	if not d.is_empty():
 		var rows: = SaveGame.summary_rows(d)
 		what = "%s's saved game (%s played)" % [rows[0][1], rows[1][1]]
@@ -330,9 +375,11 @@ func _skip_intro() -> void :
 		_oak.skip()
 
 
-func continue_game() -> void :
+func continue_game(slot: = 0) -> void :
 	state = S.BUSY
-	_menu.list.active = false
+	SaveGame.set_slot(slot)
+	_menu.slots.active = false
+	_menu.side.active = false
 	if SaveGame.peek().is_empty():
 		_hints.visible = false
 		await _dialog.say("", ["This save is from an older version and can't be loaded. Start a new game." if SaveGame.too_old() else LocalLanguage.text("No save found for this account.") if _hosted and not SaveGame.has_file() else "The save file could not be loaded."])

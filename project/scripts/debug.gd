@@ -12,7 +12,11 @@ const TEST_PARTY: = [["Bulbasaur", 6], ["Rattata", 5], ["Pidgey", 5]]
 
 
 
-static var enabled: = OS.is_debug_build() and not ("--no-debug" in OS.get_cmdline_user_args() + OS.get_cmdline_args())
+
+
+
+static var enabled: = (OS.has_feature("editor") or "--pb-debug" in OS.get_cmdline_user_args() + OS.get_cmdline_args())\
+and not ("--no-debug" in OS.get_cmdline_user_args() + OS.get_cmdline_args())
 
 var cycle: = 0.0
 var battle: = false
@@ -36,6 +40,9 @@ var trainer_level: = 0
 var breeder_level: = 0
 
 var mon_level: = 0
+
+
+var shiny: = false
 var bag: = false
 var auto_dialog: = false
 var bag_use: = ""
@@ -120,6 +127,9 @@ func _ready() -> void :
 	if not enabled:
 		set_process(false)
 		_make_version_label()
+
+		if "--perf-overlay" in OS.get_cmdline_user_args() + OS.get_cmdline_args():
+			add_child(load("res://scripts/perf/perf_overlay.gd").new())
 		return
 	_make_fps_label()
 	_s_first = _Sentinel.new()
@@ -253,6 +263,8 @@ func _parse_start_arg() -> void :
 			time_arg = a.substr("--time=".length())
 		elif a == "--no-encounters":
 			no_encounters = true
+		elif a == "--shiny":
+			shiny = true
 		elif a == "--no-trainers":
 			no_trainers = true
 

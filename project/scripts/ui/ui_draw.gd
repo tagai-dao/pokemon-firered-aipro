@@ -204,6 +204,20 @@ static func item_icon(ci: CanvasItem, id: String, r: Rect2, dim: = false) -> voi
 
 
 
+
+static func herd_pips(ci: CanvasItem, at: Vector2, pips: Array) -> void :
+	var col: = Color(1.0, 0.78, 0.3)
+	for i in pips.size():
+		var c: = at + Vector2(i * 8.0, 0.0)
+		if pips[i]:
+			ci.draw_circle(c, 2.6, col)
+		else:
+			ci.draw_arc(c, 2.2, 0.0, TAU, 12, Color(col.r, col.g, col.b, 0.55), 1.0)
+		if i > 0:
+			ci.draw_line(c - Vector2(5.4, 0.0), c - Vector2(2.8, 0.0), Color(col.r, col.g, col.b, 0.6), 1.0)
+
+
+
 static func ball_icon(ci: CanvasItem, r: Rect2, dim: = false) -> void :
 	var mod: = Color(1, 1, 1, 0.45) if dim else Color.WHITE
 	_ball(ci, r, Color(0.9, 0.2, 0.2) * mod, Color.TRANSPARENT, mod)
@@ -345,7 +359,7 @@ static func hp_color(ratio: float) -> Color:
 const STATUS_TAGS: = {"burn": ["BRN", Color(0.93, 0.45, 0.2)], "poison": ["PSN", Color(0.65, 0.3, 0.75)], 
 	"paralysis": ["PAR", Color(0.95, 0.8, 0.2)], "sleep": ["SLP", Color(0.55, 0.6, 0.7)], 
 	"freeze": ["FRZ", Color(0.55, 0.85, 0.9)], "faint": ["FNT", Color(0.45, 0.45, 0.5)], 
-	"leech": ["SEED", Color(0.4, 0.75, 0.3)]}
+	"leech": ["SEED", Color(0.4, 0.75, 0.3)], "wet": ["WET", Color(0.25, 0.55, 0.85)]}
 
 
 

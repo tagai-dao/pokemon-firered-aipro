@@ -7,14 +7,14 @@
 radius = 0.35
 height = 1.4
 
-[node name="Player" type="CharacterBody3D" unique_id=1483963644]
+[node name="Player" type="CharacterBody3D" unique_id=88850386]
 script = ExtResource("1")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1308432090]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=952452008]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("CapsuleShape3D_p")
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=307257573]
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=181175020]
 offset = Vector2(0, 16)
 pixel_size = 0.05
 billboard = 2
@@ -25,7 +25,7 @@ texture = ExtResource("2")
 hframes = 3
 vframes = 4
 
-[node name="Alert" type="Label3D" parent="." unique_id=821817315]
+[node name="Alert" type="Label3D" parent="." unique_id=1575179597]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
 billboard = 1
 no_depth_test = true

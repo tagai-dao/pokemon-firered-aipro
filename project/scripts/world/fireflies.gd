@@ -20,9 +20,19 @@ extends GPUParticles3D
 var _rig: Node3D
 var _pm: ParticleProcessMaterial
 var _weather_node: Node
+var _streamer: Node
 
 var _night: = 0.0
 var _cover: = 0.0
+
+
+
+static func at_lamps(data: Dictionary) -> bool:
+	var mode: = String(data.get("look", {}).get("fireflies", ""))
+	if not mode.is_empty():
+		return mode == "lamps"
+	var id: = String(data.get("id", ""))
+	return id.ends_with("_town") or id.ends_with("_city")
 
 
 func _ready() -> void :
@@ -83,6 +93,11 @@ func _apply() -> void :
 		var cover: Dictionary = c.camera_cover()
 		_cover = maxf(float(cover.get("wet", 0.0)), float(cover.get("snow", 0.0)))
 	var ratio: = _night * clampf(1.0 - _cover, 0.0, 1.0)
+
+	if not is_instance_valid(_streamer):
+		_streamer = get_tree().get_first_node_in_group("zone_streamer")
+	if _streamer != null and (at_lamps(_streamer.zones.get(_streamer.active, {})) or String(_streamer.zones.get(_streamer.active, {}).get("look", {}).get("fireflies", "")) == "natural"):
+		ratio = 0.0
 	if not _high():
 		ratio = 0.0
 	amount_ratio = clampf(ratio, 0.0, 1.0)

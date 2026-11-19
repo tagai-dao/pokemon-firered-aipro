@@ -11,14 +11,14 @@
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="9"]
 [ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="10"]
 
-[node name="SeafoamWest" type="Node3D" unique_id=229185527]
+[node name="SeafoamWest" type="Node3D" unique_id=547901262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 0, 0)
 metadata/music = "music/viridian_forest"
 metadata/env = "res://resources/look/seafoam_env.tres"
 metadata/sun_scale = 0.0
 metadata/field = "rock"
 
-[node name="Room" type="Node3D" parent="." unique_id=2114141391]
+[node name="Room" type="Node3D" parent="." unique_id=124354647]
 script = ExtResource("1")
 size = Vector2(12.6, 8.1)
 floor_texture = ExtResource("2")
@@ -27,9 +27,9 @@ wall_texture = ExtResource("4")
 wall_tint = Color(0, 0, 0, 1)
 exit_width = 0.0
 
-[node name="Props" type="Node3D" parent="." unique_id=651834249]
+[node name="Props" type="Node3D" parent="." unique_id=1902511830]
 
-[node name="StairDownShadow" type="Node3D" parent="Props" unique_id=1783272348]
+[node name="StairDownShadow" type="Node3D" parent="Props" unique_id=413704825]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0.01, -0.9)
 script = ExtResource("5")
 shape = 1
@@ -37,7 +37,7 @@ size = Vector3(1.3, 0.02, 1.3)
 color = Color(0.04, 0.04, 0.045, 1)
 collide = false
 
-[node name="StairDownHole" type="Node3D" parent="Props" unique_id=584617361]
+[node name="StairDownHole" type="Node3D" parent="Props" unique_id=1588542229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, -0.48, -0.9)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -46,7 +46,7 @@ model_scale = 0.9
 model_stretch = Vector3(1, 0.35, 1)
 collide = false
 
-[node name="StairDownDown" type="Node3D" parent="Props" unique_id=681535907]
+[node name="StairDownDown" type="Node3D" parent="Props" unique_id=1567691852]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, -0.4, -0.9)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -54,7 +54,7 @@ model = "hgss/seafoam/ladder_down"
 model_scale = 0.45
 collide = false
 
-[node name="Cornerwest_2_0" type="Node3D" parent="Props" unique_id=1220343821]
+[node name="Cornerwest_2_0" type="Node3D" parent="Props" unique_id=1807421258]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, -3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -63,7 +63,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_3_0" type="Node3D" parent="Props" unique_id=235178867]
+[node name="TierEnvwest_3_0" type="Node3D" parent="Props" unique_id=801566418]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, -3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -72,7 +72,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_4_0" type="Node3D" parent="Props" unique_id=1191636646]
+[node name="TierEnvwest_4_0" type="Node3D" parent="Props" unique_id=52301447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, -3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -81,7 +81,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_5_0" type="Node3D" parent="Props" unique_id=948817612]
+[node name="TierEnvwest_5_0" type="Node3D" parent="Props" unique_id=1185973229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, -3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -90,7 +90,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_6_0" type="Node3D" parent="Props" unique_id=512367461]
+[node name="TierEnvwest_6_0" type="Node3D" parent="Props" unique_id=1007817224]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, -3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -99,7 +99,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_7_0" type="Node3D" parent="Props" unique_id=144132970]
+[node name="TierEnvwest_7_0" type="Node3D" parent="Props" unique_id=364073431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -108,7 +108,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_8_0" type="Node3D" parent="Props" unique_id=447025871]
+[node name="TierEnvwest_8_0" type="Node3D" parent="Props" unique_id=25266873]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -117,7 +117,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_9_0" type="Node3D" parent="Props" unique_id=2408678]
+[node name="TierEnvwest_9_0" type="Node3D" parent="Props" unique_id=1789803311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, -3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -126,7 +126,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_10_0" type="Node3D" parent="Props" unique_id=135123318]
+[node name="TierEnvwest_10_0" type="Node3D" parent="Props" unique_id=1001945047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, -3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -135,7 +135,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="Cornerwest_11_0" type="Node3D" parent="Props" unique_id=880358317]
+[node name="Cornerwest_11_0" type="Node3D" parent="Props" unique_id=1559953053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, -3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -144,7 +144,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="Cornerwest_1_1" type="Node3D" parent="Props" unique_id=1177151051]
+[node name="Cornerwest_1_1" type="Node3D" parent="Props" unique_id=1669315567]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -153,7 +153,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_2_1" type="Node3D" parent="Props" unique_id=510834888]
+[node name="TierEnvwest_2_1" type="Node3D" parent="Props" unique_id=336443523]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, -2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -162,7 +162,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_3_1" type="Node3D" parent="Props" unique_id=85092401]
+[node name="TierEnvwest_3_1" type="Node3D" parent="Props" unique_id=1646066468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, -2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -171,7 +171,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_4_1" type="Node3D" parent="Props" unique_id=31519064]
+[node name="TierEnvwest_4_1" type="Node3D" parent="Props" unique_id=84806588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, -2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -180,7 +180,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_5_1" type="Node3D" parent="Props" unique_id=569805204]
+[node name="TierEnvwest_5_1" type="Node3D" parent="Props" unique_id=2032234320]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, -2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -189,7 +189,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_6_1" type="Node3D" parent="Props" unique_id=446788574]
+[node name="TierEnvwest_6_1" type="Node3D" parent="Props" unique_id=1405912529]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, -2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -198,7 +198,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_7_1" type="Node3D" parent="Props" unique_id=234816352]
+[node name="TierEnvwest_7_1" type="Node3D" parent="Props" unique_id=555135898]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -207,7 +207,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_8_1" type="Node3D" parent="Props" unique_id=1692197363]
+[node name="TierEnvwest_8_1" type="Node3D" parent="Props" unique_id=1802967732]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -216,7 +216,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_9_1" type="Node3D" parent="Props" unique_id=1977797846]
+[node name="TierEnvwest_9_1" type="Node3D" parent="Props" unique_id=195033380]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, -2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -225,7 +225,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_10_1" type="Node3D" parent="Props" unique_id=1030871508]
+[node name="TierEnvwest_10_1" type="Node3D" parent="Props" unique_id=1655164906]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, -2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -234,7 +234,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_11_1" type="Node3D" parent="Props" unique_id=1655110875]
+[node name="TierEnvwest_11_1" type="Node3D" parent="Props" unique_id=581968361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, -2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -243,7 +243,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="Cornerwest_12_1" type="Node3D" parent="Props" unique_id=527340498]
+[node name="Cornerwest_12_1" type="Node3D" parent="Props" unique_id=595731686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0, -2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -252,7 +252,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="Cornerwest_0_2" type="Node3D" parent="Props" unique_id=1003181008]
+[node name="Cornerwest_0_2" type="Node3D" parent="Props" unique_id=738704486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, -1.8)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -261,7 +261,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_1_2" type="Node3D" parent="Props" unique_id=690781955]
+[node name="TierEnvwest_1_2" type="Node3D" parent="Props" unique_id=1035357404]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -1.8)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -270,7 +270,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_2_2" type="Node3D" parent="Props" unique_id=879924832]
+[node name="TierEnvwest_2_2" type="Node3D" parent="Props" unique_id=1028375109]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, -1.8)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -279,7 +279,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_11_2" type="Node3D" parent="Props" unique_id=1551203019]
+[node name="TierEnvwest_11_2" type="Node3D" parent="Props" unique_id=782173494]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, -1.8)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -288,7 +288,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_12_2" type="Node3D" parent="Props" unique_id=1739302054]
+[node name="TierEnvwest_12_2" type="Node3D" parent="Props" unique_id=448299148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0, -1.8)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -297,7 +297,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="Cornerwest_13_2" type="Node3D" parent="Props" unique_id=1674405424]
+[node name="Cornerwest_13_2" type="Node3D" parent="Props" unique_id=584241106]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 0, -1.8)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -306,7 +306,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_0_3" type="Node3D" parent="Props" unique_id=1639390438]
+[node name="TierEnvwest_0_3" type="Node3D" parent="Props" unique_id=2142412467]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, -0.9)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -315,7 +315,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_1_3" type="Node3D" parent="Props" unique_id=1542169134]
+[node name="TierEnvwest_1_3" type="Node3D" parent="Props" unique_id=1599916914]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -0.9)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -324,7 +324,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_12_3" type="Node3D" parent="Props" unique_id=1867293031]
+[node name="TierEnvwest_12_3" type="Node3D" parent="Props" unique_id=1136670926]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0, -0.9)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -333,7 +333,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_13_3" type="Node3D" parent="Props" unique_id=631711750]
+[node name="TierEnvwest_13_3" type="Node3D" parent="Props" unique_id=739397605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 0, -0.9)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -342,7 +342,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_0_4" type="Node3D" parent="Props" unique_id=1400046492]
+[node name="TierEnvwest_0_4" type="Node3D" parent="Props" unique_id=1616765616]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, 0)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -351,7 +351,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_1_4" type="Node3D" parent="Props" unique_id=549437474]
+[node name="TierEnvwest_1_4" type="Node3D" parent="Props" unique_id=914516198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, 0)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -360,7 +360,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_12_4" type="Node3D" parent="Props" unique_id=1535562790]
+[node name="TierEnvwest_12_4" type="Node3D" parent="Props" unique_id=232643985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0, 0)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -369,7 +369,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_13_4" type="Node3D" parent="Props" unique_id=1389511302]
+[node name="TierEnvwest_13_4" type="Node3D" parent="Props" unique_id=1728206892]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 0, 0)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -378,7 +378,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_0_5" type="Node3D" parent="Props" unique_id=912101865]
+[node name="TierEnvwest_0_5" type="Node3D" parent="Props" unique_id=288876196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, 0.9)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -387,7 +387,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_1_5" type="Node3D" parent="Props" unique_id=1766315211]
+[node name="TierEnvwest_1_5" type="Node3D" parent="Props" unique_id=1351249688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, 0.9)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -396,7 +396,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_12_5" type="Node3D" parent="Props" unique_id=747093676]
+[node name="TierEnvwest_12_5" type="Node3D" parent="Props" unique_id=321634197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0, 0.9)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -405,7 +405,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_13_5" type="Node3D" parent="Props" unique_id=553204902]
+[node name="TierEnvwest_13_5" type="Node3D" parent="Props" unique_id=1199258634]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 0, 0.9)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -414,7 +414,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_0_6" type="Node3D" parent="Props" unique_id=1029587202]
+[node name="TierEnvwest_0_6" type="Node3D" parent="Props" unique_id=140976817]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, 1.8)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -423,7 +423,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_1_6" type="Node3D" parent="Props" unique_id=2037529603]
+[node name="TierEnvwest_1_6" type="Node3D" parent="Props" unique_id=1772884657]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, 1.8)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -432,7 +432,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_12_6" type="Node3D" parent="Props" unique_id=315361517]
+[node name="TierEnvwest_12_6" type="Node3D" parent="Props" unique_id=1744190272]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0, 1.8)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -441,7 +441,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_13_6" type="Node3D" parent="Props" unique_id=2050415146]
+[node name="TierEnvwest_13_6" type="Node3D" parent="Props" unique_id=1277655267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 0, 1.8)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -450,7 +450,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="Cornerwest_0_7" type="Node3D" parent="Props" unique_id=1971608940]
+[node name="Cornerwest_0_7" type="Node3D" parent="Props" unique_id=886669651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, 2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -459,7 +459,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_1_7" type="Node3D" parent="Props" unique_id=717537010]
+[node name="TierEnvwest_1_7" type="Node3D" parent="Props" unique_id=616578659]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, 2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -468,7 +468,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_2_7" type="Node3D" parent="Props" unique_id=2071869937]
+[node name="TierEnvwest_2_7" type="Node3D" parent="Props" unique_id=1626181448]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, 2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -477,7 +477,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_11_7" type="Node3D" parent="Props" unique_id=1072014665]
+[node name="TierEnvwest_11_7" type="Node3D" parent="Props" unique_id=1037101364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, 2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -486,7 +486,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_12_7" type="Node3D" parent="Props" unique_id=1121468036]
+[node name="TierEnvwest_12_7" type="Node3D" parent="Props" unique_id=398879951]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0, 2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -495,7 +495,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="Cornerwest_13_7" type="Node3D" parent="Props" unique_id=1881762972]
+[node name="Cornerwest_13_7" type="Node3D" parent="Props" unique_id=2112308882]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 0, 2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -504,7 +504,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_1_8" type="Node3D" parent="Props" unique_id=1488858923]
+[node name="TierEnvwest_1_8" type="Node3D" parent="Props" unique_id=620963842]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, 3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -513,7 +513,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="Cornerwest_2_8" type="Node3D" parent="Props" unique_id=148245917]
+[node name="Cornerwest_2_8" type="Node3D" parent="Props" unique_id=1882696816]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, 3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -522,7 +522,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_3_8" type="Node3D" parent="Props" unique_id=1337716320]
+[node name="TierEnvwest_3_8" type="Node3D" parent="Props" unique_id=1085715337]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, 3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -531,7 +531,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_4_8" type="Node3D" parent="Props" unique_id=267933865]
+[node name="TierEnvwest_4_8" type="Node3D" parent="Props" unique_id=1343526380]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -540,7 +540,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_5_8" type="Node3D" parent="Props" unique_id=303546314]
+[node name="TierEnvwest_5_8" type="Node3D" parent="Props" unique_id=943744866]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, 3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -549,7 +549,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_6_8" type="Node3D" parent="Props" unique_id=889621300]
+[node name="TierEnvwest_6_8" type="Node3D" parent="Props" unique_id=1495083737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, 3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -558,7 +558,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_7_8" type="Node3D" parent="Props" unique_id=1464965750]
+[node name="TierEnvwest_7_8" type="Node3D" parent="Props" unique_id=2065424451]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -567,7 +567,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_8_8" type="Node3D" parent="Props" unique_id=1583123622]
+[node name="TierEnvwest_8_8" type="Node3D" parent="Props" unique_id=207371959]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -576,7 +576,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_9_8" type="Node3D" parent="Props" unique_id=1228007619]
+[node name="TierEnvwest_9_8" type="Node3D" parent="Props" unique_id=1538664090]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, 3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -585,7 +585,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_10_8" type="Node3D" parent="Props" unique_id=472958149]
+[node name="TierEnvwest_10_8" type="Node3D" parent="Props" unique_id=1493564481]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, 3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -594,7 +594,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="Cornerwest_11_8" type="Node3D" parent="Props" unique_id=2110442160]
+[node name="Cornerwest_11_8" type="Node3D" parent="Props" unique_id=931349455]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, 3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -603,7 +603,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvwest_12_8" type="Node3D" parent="Props" unique_id=867500580]
+[node name="TierEnvwest_12_8" type="Node3D" parent="Props" unique_id=438459266]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0, 3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -612,7 +612,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="RockTopwest2_0" type="Node3D" parent="Props" unique_id=206090842]
+[node name="RockTopwest2_0" type="Node3D" parent="Props" unique_id=564753345]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 1.812, -3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -623,7 +623,7 @@ model_uv_scale = Vector2(2, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="RockTopwest2_1" type="Node3D" parent="Props" unique_id=227830633]
+[node name="RockTopwest2_1" type="Node3D" parent="Props" unique_id=1663462102]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 1.812, -2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -632,7 +632,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="RockTopwest2_2" type="Node3D" parent="Props" unique_id=582113322]
+[node name="RockTopwest2_2" type="Node3D" parent="Props" unique_id=2026380782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 1.812, 3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -641,7 +641,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="RockTopwest2_3" type="Node3D" parent="Props" unique_id=430613935]
+[node name="RockTopwest2_3" type="Node3D" parent="Props" unique_id=1474966013]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1.812, -3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -652,7 +652,7 @@ model_uv_scale = Vector2(2, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="RockTopwest2_4" type="Node3D" parent="Props" unique_id=1483201930]
+[node name="RockTopwest2_4" type="Node3D" parent="Props" unique_id=1210076562]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 1.812, -2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -661,7 +661,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="RockTopwest2_5" type="Node3D" parent="Props" unique_id=1982644110]
+[node name="RockTopwest2_5" type="Node3D" parent="Props" unique_id=1695509349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 1.812, 3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -670,92 +670,92 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="WallwestBlock0" type="Node3D" parent="Props" unique_id=333506743]
+[node name="WallwestBlock0" type="Node3D" parent="Props" unique_id=1777216233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.15)
 visible = false
 script = ExtResource("5")
 size = Vector3(12.4, 1.8, 1.6)
 color = Color(0, 0, 0, 1)
 
-[node name="WallwestBlock1" type="Node3D" parent="Props" unique_id=1107376455]
+[node name="WallwestBlock1" type="Node3D" parent="Props" unique_id=1315370655]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -1.8)
 visible = false
 script = ExtResource("5")
 size = Vector3(2.5, 1.8, 0.7)
 color = Color(0, 0, 0, 1)
 
-[node name="WallwestBlock2" type="Node3D" parent="Props" unique_id=627011172]
+[node name="WallwestBlock2" type="Node3D" parent="Props" unique_id=1780570700]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0, -1.8)
 visible = false
 script = ExtResource("5")
 size = Vector3(2.5, 1.8, 0.7)
 color = Color(0, 0, 0, 1)
 
-[node name="WallwestBlock3" type="Node3D" parent="Props" unique_id=1572055804]
+[node name="WallwestBlock3" type="Node3D" parent="Props" unique_id=972145798]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, 1.35)
 visible = false
 script = ExtResource("5")
 size = Vector3(1.6, 1.8, 5.2)
 color = Color(0, 0, 0, 1)
 
-[node name="WallwestBlock4" type="Node3D" parent="Props" unique_id=1914727892]
+[node name="WallwestBlock4" type="Node3D" parent="Props" unique_id=2040594131]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 1.35)
 visible = false
 script = ExtResource("5")
 size = Vector3(1.6, 1.8, 5.2)
 color = Color(0, 0, 0, 1)
 
-[node name="WallwestBlock5" type="Node3D" parent="Props" unique_id=633129299]
+[node name="WallwestBlock5" type="Node3D" parent="Props" unique_id=68091938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, 3.15)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.7, 1.8, 1.6)
 color = Color(0, 0, 0, 1)
 
-[node name="WallwestBlock6" type="Node3D" parent="Props" unique_id=1952549716]
+[node name="WallwestBlock6" type="Node3D" parent="Props" unique_id=1664428844]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, 3.15)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.7, 1.8, 1.6)
 color = Color(0, 0, 0, 1)
 
-[node name="WallwestBlock7" type="Node3D" parent="Props" unique_id=556483032]
+[node name="WallwestBlock7" type="Node3D" parent="Props" unique_id=1099187054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.6)
 visible = false
 script = ExtResource("5")
 size = Vector3(7, 1.8, 0.7)
 color = Color(0, 0, 0, 1)
 
-[node name="Lamp0" type="OmniLight3D" parent="." unique_id=2048065283]
+[node name="Lamp0" type="OmniLight3D" parent="." unique_id=1344301456]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 2.43)
 light_color = Color(0.82, 0.88, 1, 1)
 light_energy = 2.2
 shadow_enabled = true
 omni_range = 8.0
 
-[node name="NPC_Swimmer" parent="." unique_id=727663982 instance=ExtResource("7")]
+[node name="NPC_Swimmer" parent="." unique_id=1500626184 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, -0.45)
 npc_name = "Swimmer"
 sprite_sheet = ExtResource("8")
 lines = PackedStringArray("You made it across the lake!", "CINNABAR ISLAND is just out the door,\nwest across the sea.")
 start_facing = 2
 
-[node name="SfEastStair" parent="." unique_id=196474670 instance=ExtResource("9")]
+[node name="SfEastStair" parent="." unique_id=1254281106 instance=ExtResource("9")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, -0.9)
 target_scene = "res://scenes/interiors/seafoam_interiors.tscn"
 target_spawn = "sf_west_stair"
 
-[node name="sf_west_in" type="Marker3D" parent="." unique_id=1153786393]
+[node name="sf_west_in" type="Marker3D" parent="." unique_id=1653251786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.53)
 script = ExtResource("10")
 facing = 3
 
-[node name="sf_west_up" type="Marker3D" parent="." unique_id=962666428]
+[node name="sf_west_up" type="Marker3D" parent="." unique_id=1369024014]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, 0.18)
 script = ExtResource("10")
 facing = 3
 
-[node name="ExitDoor" parent="." unique_id=1910667060 instance=ExtResource("9")]
+[node name="ExitDoor" parent="." unique_id=1663396154 instance=ExtResource("9")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.61)
 target_scene = "res://scenes/world/overworld.tscn"
 target_spawn = "r20_exit"

@@ -38,6 +38,9 @@ extends Node3D
 		dust_amount = v
 		_rebuild()
 
+@export var track_period_energy: = false
+var _period_energy: = 1.0
+
 
 
 
@@ -70,19 +73,23 @@ func _apply_quality() -> void :
 
 
 func _shadow_on() -> bool:
-	var s: = get_node_or_null("/root/Settings")
-	return true if s == null else s.is_high()
+	return false
 
 
 func _follow_period() -> void :
 	var clock: = get_node_or_null("/root/Clock")
 	if clock == null or not clock.has_signal("period_changed"):
 		return
-	clock.period_changed.connect( func(p: String) -> void :
-		if PERIOD_COLOR.has(p):
-			light_color = PERIOD_COLOR[p])
-	if clock.has_method("period") and PERIOD_COLOR.has(String(clock.period())):
-		light_color = PERIOD_COLOR[String(clock.period())]
+	clock.period_changed.connect(_apply_period)
+	_apply_period(String(clock.period()))
+
+
+func _apply_period(period: String) -> void :
+	if not PERIOD_COLOR.has(period):
+		return
+	_period_energy = {"morning": 0.85, "midday": 1.0, "afternoon": 0.85, 
+		"sunset": 0.45, "night": 0.08}.get(period, 1.0) if track_period_energy else 1.0
+	light_color = PERIOD_COLOR[period]
 
 
 func _rebuild() -> void :
@@ -103,7 +110,7 @@ func _light() -> SpotLight3D:
 	var l: = SpotLight3D.new()
 	l.name = "_gen_light"
 	l.light_color = light_color
-	l.light_energy = energy
+	l.light_energy = energy * _period_energy
 	l.spot_range = length
 	l.spot_angle = spot_angle
 	l.spot_angle_attenuation = 1.0
@@ -120,6 +127,7 @@ func _dust() -> GPUParticles3D:
 	var h: = win_size.y
 	var p: = GPUParticles3D.new()
 	p.name = "_gen_dust"
+	p.visible = _period_energy >= 0.2
 	p.amount = dust_amount
 	p.lifetime = 9.0
 	p.preprocess = 9.0

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Export the web build from a temporary copy with compact trainer textures."""
 import argparse
+import json
 import re
 import shutil
 import subprocess
@@ -17,6 +18,17 @@ def configure_web_copy(project):
         'exclude_filter="addons/webrtc_native/*,marketing/*"',
     )
     presets.write_text(first + separator + rest)
+
+    # Terrain authoring JSON in 0.5.4 contains millions of whitespace bytes.
+    # Compact only the temporary copy so the editor data stays diffable.
+    for path in (project / "data/maps").glob("*.json"):
+        data = json.loads(path.read_text())
+        if "foliage_cards" in data:
+            sidecar = project / "data/zone_foliage" / path.name
+            sidecar.parent.mkdir(exist_ok=True)
+            sidecar.write_text(json.dumps(data.pop("foliage_cards"), separators=(",", ":")))
+            data["foliage_file"] = "res://data/zone_foliage/" + path.name
+        path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
 
     portraits = project / "assets/ui/portraits"
     texture_dir = project / "assets/textures"

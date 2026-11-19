@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const [source, version = 'v0.1.0'] = process.argv.slice(2);
+const [source, version = 'v0.1.1-web'] = process.argv.slice(2);
 if (!source || !/^v[0-9]+\.[0-9]+\.[0-9]+(?:-[a-z0-9-]+)?$/.test(version)) throw Error('Usage: node server/prepare-build.mjs <Godot export directory> [version]');
 const here = new URL('.', import.meta.url);
 const target = fileURLToPath(new URL('./static/' + version, here));

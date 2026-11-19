@@ -1840,7 +1840,7 @@
     -273.0
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -1850,7 +1850,7 @@
     -271.6
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -1860,7 +1860,7 @@
     -270.2
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -1870,7 +1870,7 @@
     -268.8
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -1880,7 +1880,7 @@
     -267.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -1890,7 +1890,7 @@
     -266.0
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -1900,7 +1900,7 @@
     -264.6
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -1910,7 +1910,7 @@
     -263.2
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -1920,7 +1920,7 @@
     -257.5
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -1930,7 +1930,7 @@
     -256.1
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -1940,7 +1940,7 @@
     -254.7
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -1950,7 +1950,7 @@
     -253.3
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -1960,7 +1960,7 @@
     -251.9
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -1970,7 +1970,7 @@
     -250.5
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -1980,7 +1980,7 @@
     -249.1
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -1990,7 +1990,7 @@
     -247.7
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2000,7 +2000,7 @@
     -246.3
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2010,7 +2010,7 @@
     -244.9
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2020,7 +2020,7 @@
     -243.5
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2030,7 +2030,7 @@
     -242.1
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2162,9 +2162,9 @@
    ],
    "scale": 0.8,
    "rot": 0,
-   "collide": "box",
    "dy": 0.15,
    "on_path": false,
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2175,9 +2175,9 @@
    ],
    "scale": 0.8,
    "rot": 0,
-   "collide": "box",
    "dy": 0.15,
    "on_path": false,
+   "cover": true,
    "y": 0.0
   },
   {
@@ -3475,6 +3475,21 @@
    "lines": [
     "Moan... I blew it all at the slots!",
     "I knew I should have cashed in my COINS\nfor prizes!"
+   ],
+   "y": 0.0
+  },
+  {
+   "name": "Old Man",
+   "node": "NPC_CcSoftboiledTutor",
+   "pos": [
+    316.0,
+    -276.0
+   ],
+   "sprite": "npc_oldman.png",
+   "facing": 0,
+   "story_event": "soft_boiled_tutor",
+   "lines": [
+    "Hello, there!"
    ],
    "y": 0.0
   },

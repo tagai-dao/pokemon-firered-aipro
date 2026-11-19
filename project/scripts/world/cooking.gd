@@ -176,6 +176,18 @@ static func description(buff: Dictionary) -> String:
 		parts.append("%s: %s" % ["Immunity" if int(im.charges) < 0 else "Shield ×%d" % int(im.charges), STATUS_NAMES.get(String(im.status), im.status)])
 	return " · ".join(parts)
 
+
+
+static func heal_of(id: String) -> float:
+	return clampf(float(recipe(id).get("heal", 0.0)), 0.0, 1.0)
+
+
+
+static func healed_hp(id: String, hp: int, max_hp: int) -> int:
+	if hp <= 0 or heal_of(id) <= 0.0:
+		return hp
+	return mini(max_hp, hp + maxi(1, ceili(float(max_hp) * heal_of(id))))
+
 static func clean_buff(value: Variant) -> Dictionary:
 	if not value is Dictionary or recipe(String(value.get("recipe", ""))).is_empty():
 		return {}

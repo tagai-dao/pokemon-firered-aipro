@@ -6,6 +6,8 @@ extends Control
 
 
 const BreederLevel: = preload("res://scripts/stats/breeder_level.gd")
+const UI: = preload("res://scripts/ui/ui_draw.gd")
+const Herd: = preload("res://scripts/world/herd.gd")
 
 const HEIGHT: = 34.0
 const MAX_DISTANCE: = 22.0
@@ -29,6 +31,8 @@ var _level: = 0
 var _gender: = ""
 var _show_sex: = false
 var _band: = ""
+var _caught: = false
+var _herd_pips: Array = []
 var _breeder_lv: = -1
 var _width: = 120.0
 var _plate: = StyleBoxFlat.new()
@@ -53,8 +57,10 @@ func update_mon(mon: RefCounted) -> void :
 	var sex: bool = BreederLevel.sex_visible(lv)
 	var gender: String = str(mon.gender) if sex else ""
 	var band: String = BreederLevel.icon_band(BreederLevel.total_ivs(mon.ivs), lv)
-	if title == _title and level == _level and gender == _gender and sex == _show_sex and band == _band:
+	var caught: bool = Game.state.dex_caught.has(mon.species)
+	if title == _title and level == _level and gender == _gender and sex == _show_sex and band == _band and caught == _caught:
 		return
+	_caught = caught
 	_title = title
 	_level = level
 	_gender = gender
@@ -70,6 +76,8 @@ func _relayout() -> void :
 	if _gender != "":
 		_width += UiKit.body_font().get_string_size("♀", HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + GENDER_PAD
 	if _band != "":
+		_width += ICON + ICON_PAD
+	if _caught:
 		_width += ICON + ICON_PAD
 	size = Vector2(_width, HEIGHT + 8.0)
 	queue_redraw()
@@ -87,6 +95,12 @@ func _process(_delta: float) -> void :
 	if lv != _breeder_lv and body.mon != null:
 		update_mon(body.mon)
 	_breeder_lv = lv
+	if body.mon != null and Game.state.dex_caught.has(body.mon.species) != _caught:
+		update_mon(body.mon)
+	var pips: = Herd.pips(body)
+	if pips != _herd_pips:
+		_herd_pips = pips
+		queue_redraw()
 	var camera: = get_viewport().get_camera_3d()
 	if camera == null:
 		return
@@ -99,8 +113,12 @@ func _process(_delta: float) -> void :
 
 func _draw() -> void :
 	draw_style_box(_plate, Rect2(0, 0, _width, HEIGHT))
+	UI.herd_pips(self, Vector2(_width * 0.5 - (_herd_pips.size() - 1) * 4.0, 0.0), _herd_pips)
 	var f: = UiKit.header_font()
 	var x: = 12.0
+	if _caught:
+		UI.ball_icon(self, Rect2(x - 1.0, (HEIGHT - ICON) * 0.5 - 1.0, ICON + 2.0, ICON + 2.0))
+		x += ICON + ICON_PAD
 
 	if _band != "" and POTENTIAL_ICONS.has(_band):
 		draw_texture_rect(POTENTIAL_ICONS[_band], Rect2(x, (HEIGHT - ICON) * 0.5, ICON, ICON), false)

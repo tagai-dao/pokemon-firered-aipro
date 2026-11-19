@@ -5,6 +5,7 @@ extends StaticBody3D
 
 
 
+
 @export var until_flag: = ""
 @export var size: = Vector3(6.0, 6.0, 1.0)
 
@@ -13,7 +14,7 @@ var _hit: = false
 
 
 func _ready() -> void :
-	if until_flag != "" and Game.flags.get(until_flag, false):
+	if _lifted():
 		queue_free()
 		return
 	var cs: = CollisionShape3D.new()
@@ -38,3 +39,14 @@ func _ready() -> void :
 	zone.body_entered.connect( func(body: Node):
 		if body.is_in_group("player"):
 			Analytics.track("blocked_exit_hit", {"wall": until_flag, "zone": SaveGame.location_name()}))
+
+
+
+
+func _process(_delta: float) -> void :
+	if _lifted():
+		queue_free()
+
+
+func _lifted() -> bool:
+	return until_flag != "" and bool(Game.flags.get(until_flag, false))

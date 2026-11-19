@@ -87,6 +87,13 @@ func _process(delta: float) -> void :
 		return
 	var d: = delta * _speed()
 	_t += d
+	if _spark_only():
+
+		if _t > windup + 0.15:
+			queue_free()
+			return
+		_add.queue_redraw()
+		return
 	if _dash() and (_state == "tell" or _state == "travel"):
 		_dash_step(d)
 	elif _state == "tell" or _state == "travel":
@@ -112,6 +119,10 @@ func _process(delta: float) -> void :
 	_update_lights()
 	queue_redraw()
 	_add.queue_redraw()
+
+
+func _spark_only() -> bool:
+	return bool(cfg.get("spark_only", false))
 
 
 func _heavy() -> bool:
@@ -264,7 +275,7 @@ func _texel_to_screen(body: Node3D, tx: Vector2) -> Vector2:
 
 
 
-func _jag(a: Vector2, b: Vector2, h: float, seed: float, amp: float, steps: int) -> PackedVector2Array:
+static func _jag(a: Vector2, b: Vector2, h: float, seed: float, amp: float, steps: int) -> PackedVector2Array:
 	var dv: = b - a
 	var dl: = maxf(dv.length(), 0.001)
 	var n: = Vector2( - dv.y, dv.x) / dl
@@ -364,7 +375,7 @@ func _contact_screen() -> Vector2:
 
 
 func _draw() -> void :
-	if _cam() == null or user.sprite == null:
+	if _cam() == null or user.sprite == null or _spark_only():
 		return
 	var uh: = _hpx(user)
 	var mouth: = _world_to_screen(_origin) if _state != "tell" else _mouth_tell()
@@ -500,7 +511,7 @@ func _draw_additive() -> void :
 		return
 	var pre: = clampf(_t / maxf(windup, 0.001), 0.0, 1.0)
 	var uh: = _hpx(user)
-	var size: = uh * (0.2 + 0.4 * pre)
+	var size: = uh * (0.2 + 0.4 * pre) * float(cfg.get("charge_scale", 1.0))
 	var f: = int(_t * 0.02 * 1000.0) % 4
 	_add.draw_texture_rect_region(_spark, Rect2(_mouth_tell() - Vector2(size, size) * 0.5, Vector2(size, size)), 
 		Rect2(Vector2(f * 72.0, 0), Vector2(72, 72)), Color(1, 1, 1, 0.5 + 0.5 * pre))

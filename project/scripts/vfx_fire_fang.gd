@@ -26,6 +26,9 @@ const OUTLINE_PAD: = 3
 const OUTLINE_R: = 1.35
 const OUTLINE_COL: = Color(23.0 / 255.0, 23.0 / 255.0, 29.0 / 255.0)
 
+static var _poison_tex: ImageTexture
+var _tooth_tex: Texture2D = TOOTH_TEX
+
 var anchor: = Vector3.ZERO
 var body_h: = 1.0
 var jaws: Dictionary = {}
@@ -41,6 +44,10 @@ func _ready() -> void :
 	add_to_group("style_a_fire_fang")
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	if String(jaws.get("palette", "")) == "poison":
+		if _poison_tex == null:
+			_poison_tex = ImageTexture.create_from_image(poison_image())
+		_tooth_tex = _poison_tex
 	await prepare()
 	_outline = _outline_textures()
 
@@ -77,7 +84,7 @@ func _draw() -> void :
 	draw_texture_rect(_outline[f], Rect2(p - Vector2(size, size) * 0.5 - Vector2(pad, pad), 
 		Vector2(size, size) + Vector2(pad, pad) * 2.0), false, Color(1, 1, 1, a))
 
-	draw_texture_rect_region(TOOTH_TEX, Rect2(p - Vector2(size, size) * 0.5, Vector2(size, size)), 
+	draw_texture_rect_region(_tooth_tex, Rect2(p - Vector2(size, size) * 0.5, Vector2(size, size)), 
 		region_for(f), Color(1, 1, 1, a))
 
 
@@ -161,3 +168,23 @@ static func _outline_textures() -> Array[ImageTexture]:
 		for f in FRAMES:
 			_outline_cache.append(ImageTexture.create_from_image(outline_image(f)))
 	return _outline_cache
+
+
+
+static func poison_image() -> Image:
+	var im: = tooth_image().duplicate() as Image
+	for y in im.get_height():
+		for x in im.get_width():
+			var c: = im.get_pixel(x, y)
+			if c.a <= 0.0:
+				continue
+			var hi: = maxf(c.r, maxf(c.g, c.b))
+			var lo: = minf(c.r, minf(c.g, c.b))
+			var sat: = (hi - lo) / maxf(hi, 1.0 / 255.0)
+			if sat > 0.13:
+				var low: = hi * (1 - maxf(0.28, sat))
+				c = Color(low + (hi - low) * 0.55, low, hi, c.a)
+			else:
+				c = Color(minf(1, c.r + 3.0 / 255), c.g * 0.95, minf(1, c.b + 8.0 / 255), c.a)
+			im.set_pixel(x, y, c)
+	return im

@@ -14,10 +14,10 @@
 [ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="12"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="13"]
 
-[node name="SafariRestCenter" type="Node3D" unique_id=783541239]
+[node name="SafariRestCenter" type="Node3D" unique_id=1774926624]
 metadata/music = "None"
 
-[node name="Room" type="Node3D" parent="." unique_id=1286549382]
+[node name="Room" type="Node3D" parent="." unique_id=1831356892]
 script = ExtResource("1")
 size = Vector2(13, 8)
 floor_texture = ExtResource("2")
@@ -34,39 +34,39 @@ window_curtain = Color(0.95, 0.85, 0.45, 1)
 wainscot_height = 0.8
 wainscot_color = Color(0.52, 0.66, 0.48, 1)
 
-[node name="Props" type="Node3D" parent="." unique_id=2094093988]
+[node name="Props" type="Node3D" parent="." unique_id=998226769]
 
-[node name="StubW" type="Node3D" parent="Props" unique_id=788050557]
+[node name="StubW" type="Node3D" parent="Props" unique_id=75156270]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -3.5)
 script = ExtResource("6")
 size = Vector3(2, 2.9, 1)
 color = Color(0.9, 0.86, 0.76, 1)
 
-[node name="StubE" type="Node3D" parent="Props" unique_id=1736649960]
+[node name="StubE" type="Node3D" parent="Props" unique_id=696443843]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -3.5)
 script = ExtResource("6")
 size = Vector3(2, 2.9, 1)
 color = Color(0.9, 0.86, 0.76, 1)
 
-[node name="CornerSE" type="Node3D" parent="Props" unique_id=1566262052]
+[node name="CornerSE" type="Node3D" parent="Props" unique_id=187275065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 2)
 script = ExtResource("6")
 size = Vector3(5, 2.9, 4)
 color = Color(0.9, 0.86, 0.76, 1)
 
-[node name="PlantW" type="Node3D" parent="Props" unique_id=1116444893]
+[node name="PlantW" type="Node3D" parent="Props" unique_id=2147212699]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 3.5)
 script = ExtResource("7")
 model = "furniture/pottedPlant"
 model_scale = 2.4
 
-[node name="PlantE" type="Node3D" parent="Props" unique_id=182273173]
+[node name="PlantE" type="Node3D" parent="Props" unique_id=155265048]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 3.5)
 script = ExtResource("7")
 model = "furniture/pottedPlant"
 model_scale = 2.4
 
-[node name="Rug" type="Node3D" parent="Props" unique_id=1045788535]
+[node name="Rug" type="Node3D" parent="Props" unique_id=1625620660]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.004, 0.2)
 script = ExtResource("7")
 model = "furniture/rugRectangle"
@@ -74,7 +74,7 @@ model_scale = 3.0
 collide = false
 carpet_color = Color(0.55, 0.66, 0.5, 1)
 
-[node name="Doormat" type="Node3D" parent="Props" unique_id=408676149]
+[node name="Doormat" type="Node3D" parent="Props" unique_id=1831043105]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.004, 3.3)
 script = ExtResource("7")
 model = "furniture/rugDoormat"
@@ -82,7 +82,7 @@ model_scale = 2.0
 collide = false
 carpet_color = Color(0.85, 0.46, 0.3, 1)
 
-[node name="WindowLight" type="Node3D" parent="." unique_id=1354044837]
+[node name="WindowLight" type="Node3D" parent="." unique_id=488094974]
 transform = Transform3D(-0.9486833, 0.1911759, -0.25189635, 0, 0.79656625, 0.60455126, 0.31622776, 0.5735277, -0.7556891, 2.4, 1.75, -3.75)
 script = ExtResource("8")
 cookie = ExtResource("4")
@@ -91,31 +91,31 @@ length = 12.0
 energy = 9.0
 spot_angle = 38.0
 
-[node name="Lamp0" type="OmniLight3D" parent="." unique_id=1707431683]
+[node name="Lamp0" type="OmniLight3D" parent="." unique_id=1216447362]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 light_color = Color(1, 0.86, 0.68, 1)
 light_energy = 0.8
 omni_range = 13.0
 
-[node name="NPC_Scientist" parent="." unique_id=1494924960 instance=ExtResource("9")]
+[node name="NPC_Scientist" parent="." unique_id=877553273 instance=ExtResource("9")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -1.5)
 npc_name = "Scientist"
 sprite_sheet = ExtResource("10")
 lines = PackedStringArray("I\'m catching POKéMON to take home as gifts.")
 start_facing = 1
 
-[node name="NPC_Sara" parent="." unique_id=1291694117 instance=ExtResource("9")]
+[node name="NPC_Sara" parent="." unique_id=46424870 instance=ExtResource("9")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -2.5)
 npc_name = "Sara"
 sprite_sheet = ExtResource("11")
 lines = PackedStringArray("SARA: Where did my boyfriend, ERIK, go?")
 
-[node name="sz_rest_center_in" type="Marker3D" parent="." unique_id=1433170762]
+[node name="sz_rest_center_in" type="Marker3D" parent="." unique_id=1465910917]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 3.4)
 script = ExtResource("12")
 facing = 3
 
-[node name="ExitDoor" parent="." unique_id=915024643 instance=ExtResource("13")]
+[node name="ExitDoor" parent="." unique_id=1452167507 instance=ExtResource("13")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 5.4)
 target_scene = "res://scenes/world/overworld.tscn"
 target_spawn = "sz_rest_center_door"

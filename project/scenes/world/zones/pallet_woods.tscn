@@ -5,89 +5,120 @@
 [ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="3"]
 [ext_resource type="Script" uid="uid://clw8juc1sypgx" path="res://scripts/tall_grass.gd" id="4"]
 [ext_resource type="Script" uid="uid://b3thag1pwxb7w" path="res://scripts/spawn_zone.gd" id="5"]
-[ext_resource type="Script" uid="uid://c2emrqjhvd58b" path="res://scripts/world/story_trigger.gd" id="6"]
+[ext_resource type="Script" uid="uid://cq5o0taun2ekv" path="res://scripts/world/static_mon.gd" id="6"]
+[ext_resource type="Script" uid="uid://c2emrqjhvd58b" path="res://scripts/world/story_trigger.gd" id="7"]
 
-[node name="Zone_pallet_woods" type="Node3D" unique_id=1835076020]
+[node name="Zone_pallet_woods" type="Node3D" unique_id=197719894]
 script = ExtResource("1")
 zone_id = "pallet_woods"
 display_name = "PALLET WOODS"
 
-[node name="World" type="Node3D" parent="." unique_id=389831470]
+[node name="World" type="Node3D" parent="." unique_id=1857703910]
 script = ExtResource("2")
 map_file = "res://data/maps/pallet_woods.json"
 
-[node name="Doors" type="Node3D" parent="." unique_id=1748404222]
+[node name="Doors" type="Node3D" parent="." unique_id=1375448839]
 
-[node name="woods_east" type="Marker3D" parent="Doors" unique_id=555058533]
+[node name="woods_east" type="Marker3D" parent="Doors" unique_id=1561075107]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -2)
 script = ExtResource("3")
 
-[node name="woods_clearing" type="Marker3D" parent="Doors" unique_id=368352887]
+[node name="woods_clearing" type="Marker3D" parent="Doors" unique_id=1669791985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55, 0, -2)
 script = ExtResource("3")
 
-[node name="TallGrass" type="Node3D" parent="." unique_id=1528632154]
+[node name="woods_secret_entry" type="Marker3D" parent="Doors" unique_id=1675046759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.5, 0, 1.5)
+script = ExtResource("3")
 
-[node name="Grass1" type="Area3D" parent="TallGrass" unique_id=760993486]
+[node name="TallGrass" type="Node3D" parent="." unique_id=290129162]
+
+[node name="Grass1" type="Area3D" parent="TallGrass" unique_id=86422109]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.5, 0, 11.25)
 script = ExtResource("4")
 size = Vector2(9, 4.5)
+encounter_table = "res://data/encounters/pallet_woods.json"
 
-[node name="Grass2" type="Area3D" parent="TallGrass" unique_id=38868600]
+[node name="Grass2" type="Area3D" parent="TallGrass" unique_id=2095132183]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.5, 0, -11.25)
 script = ExtResource("4")
 size = Vector2(9, 4.5)
+encounter_table = "res://data/encounters/pallet_woods.json"
 
-[node name="Grass3" type="Area3D" parent="TallGrass" unique_id=847831184]
+[node name="Grass3" type="Area3D" parent="TallGrass" unique_id=508579939]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.5, 0, 12.25)
 script = ExtResource("4")
 size = Vector2(9, 4.5)
+encounter_table = "res://data/encounters/pallet_woods.json"
 
-[node name="SpawnZones" type="Node3D" parent="." unique_id=1723913451]
+[node name="SpawnZones" type="Node3D" parent="." unique_id=826181235]
 
-[node name="PWGladeEast" type="Node3D" parent="SpawnZones" unique_id=684508831]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 0, 6)
+[node name="PWGladeEast" type="Node3D" parent="SpawnZones" unique_id=1127361599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.5, 0, 11.25)
 script = ExtResource("5")
-size = Vector2(14, 8)
+encounter_table = "res://data/encounters/pallet_woods.json"
+size = Vector2(8, 4)
 max_alive = 2
 
-[node name="PWGladeWest" type="Node3D" parent="SpawnZones" unique_id=1778393956]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 0, -10)
+[node name="PWGladeWest" type="Node3D" parent="SpawnZones" unique_id=1863913341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.5, 0, -11.25)
 script = ExtResource("5")
-size = Vector2(14, 8)
+encounter_table = "res://data/encounters/pallet_woods.json"
+size = Vector2(8, 4)
 max_alive = 2
 
-[node name="PWGladeSouth" type="Node3D" parent="SpawnZones" unique_id=1326394910]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, 12)
+[node name="PWGladeSouth" type="Node3D" parent="SpawnZones" unique_id=1829628403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.5, 0, 12.25)
 script = ExtResource("5")
-size = Vector2(14, 8)
+encounter_table = "res://data/encounters/pallet_woods.json"
+size = Vector2(8, 4)
 max_alive = 2
 
-[node name="NPCs" type="Node3D" parent="." unique_id=1453311717]
+[node name="NPCs" type="Node3D" parent="." unique_id=849178612]
 
-[node name="Signs" type="Node3D" parent="." unique_id=1497043259]
+[node name="Signs" type="Node3D" parent="." unique_id=1894617847]
 
-[node name="Items" type="Node3D" parent="." unique_id=924914554]
+[node name="Items" type="Node3D" parent="." unique_id=849731073]
 
-[node name="CutTrees" type="Node3D" parent="." unique_id=1476105432]
+[node name="CutTrees" type="Node3D" parent="." unique_id=1674176726]
 
-[node name="Statics" type="Node3D" parent="." unique_id=1764451251]
+[node name="Statics" type="Node3D" parent="." unique_id=854807770]
 
-[node name="FlagWalls" type="Node3D" parent="." unique_id=493116213]
-
-[node name="Triggers" type="Node3D" parent="." unique_id=1376233155]
-
-[node name="MewMusicTrigger" type="Area3D" parent="Triggers" unique_id=1021343784]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -2)
+[node name="Static_pw_nidorino" type="Node3D" parent="Statics" unique_id=1112176785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73, 0, 0)
 script = ExtResource("6")
+uid = "pw_nidorino"
+species = "Nidorino"
+level = 15
+arena_center = Vector3(-73, 0, 0)
+arena_size = Vector2(12, 12)
+specimen = {
+"ivs": {
+"atk": 31,
+"def": 26,
+"hp": 28,
+"spa": 24,
+"spd": 26,
+"spe": 30
+},
+"nature": "adamant"
+}
+
+[node name="FlagWalls" type="Node3D" parent="." unique_id=1377203768]
+
+[node name="Triggers" type="Node3D" parent="." unique_id=832516069]
+
+[node name="MewMusicTrigger" type="Area3D" parent="Triggers" unique_id=323861824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -2)
+script = ExtResource("7")
 event = "mew_music"
 requires_flags = PackedStringArray()
 blocks_flags = PackedStringArray("night_prologue_done")
 size = Vector3(3, 3, 8)
 
-[node name="MewNightTrigger" type="Area3D" parent="Triggers" unique_id=1576355565]
+[node name="MewNightTrigger" type="Area3D" parent="Triggers" unique_id=1915266670]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, 0, -2)
-script = ExtResource("6")
+script = ExtResource("7")
 event = "mew_night"
 requires_flags = PackedStringArray()
 blocks_flags = PackedStringArray("night_prologue_done")

@@ -78,14 +78,25 @@ static func berry_roll(roll: int) -> String:
 
 
 
+
+
+
+const HOLD_ITEMS: = ["everstone", "leftovers", "quick_claw", "soothe_bell", "cleanse_tag", 
+	"silver_powder", "poison_barb", "sharp_beak", "soft_sand", "twisted_spoon", "focus_band", 
+	"hard_stone", "magnet", "spell_tag", "never_melt_ice", "thick_club", "lucky_egg", 
+	"metal_powder", "dragon_fang"]
+
+
 static func held_assignable(id: String) -> bool:
-	return pocket_of(id) == "berries"
+	var pk: = pocket_of(id)
+	return pk == "berries" or pk == "valuable" or HOLD_ITEMS.has(id)
+
 
 
 
 static func held_trigger(id: String, hp: int, max_hp: int, status: String, 
 		confused: = false, pp: = 100.0) -> String:
-	if hp <= 0 or not held_assignable(id):
+	if hp <= 0 or pocket_of(id) != "berries":
 		return ""
 	var e: Dictionary = item(id).get("effect", {})
 	var cure: = String(e.get("cure", ""))

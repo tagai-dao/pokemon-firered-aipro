@@ -37,6 +37,8 @@ var _mine: Node3D = null
 var _theirs: Node3D = null
 var _npc: Node3D = null
 var _arena: Node3D = null
+
+var my_slots: Array = []
 var _snaps: Array = []
 var _last_snap_ms: = 0
 var _last_input_ms: = 0
@@ -86,8 +88,14 @@ func forfeit() -> void :
 
 
 func request_switch(slot: int) -> void :
-	if _active and _net != null:
-		_net.send({"t": "bi", "k": "switch", "slot": slot})
+	if not _active or _net == null:
+		return
+
+	var idx: = my_slots.find(slot) if not my_slots.is_empty() else slot
+	if idx < 0:
+		Dialogue.msg("That Pokémon isn't in your battle team.", 2.0, "info")
+		return
+	_net.send({"t": "bi", "k": "switch", "slot": idx})
 
 
 
@@ -247,6 +255,13 @@ func _event(msg: Dictionary) -> void :
 			var target: = _puppet(_other_side(int(msg.get("side", 0))))
 			if is_instance_valid(target):
 				Vfx.popup(_head(target), "Miss!", Color(0.75, 0.85, 1.0), 1.0, "miss")
+		"decoy":
+			var owner: = _puppet(int(msg.get("side", 0)))
+			if is_instance_valid(owner):
+				for d in owner.combat.live_decoys():
+					if int(d.slot) == int(msg.get("slot", -1)):
+						d.pop()
+						break
 		"faint":
 			var side: = int(msg.get("side", 0))
 			var c: = _puppet(side)

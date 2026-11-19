@@ -25,7 +25,11 @@
     "rival_house_door",
     "lab_door"
    ],
-   "look": {}
+   "look": {
+    "path_edge_depth": 0.75,
+    "path_edge_warp": 0.22,
+    "fireflies": "lamps"
+   }
   },
   {
    "id": "route_1",
@@ -47,9 +51,14 @@
     "r1_band1",
     "r1_road",
     "r1_hill",
-    "r1_hilltop"
+    "r1_hilltop",
+    "r1_boss_approach"
    ],
-   "look": {}
+   "look": {
+    "path_edge_depth": 0.75,
+    "path_edge_warp": 0.22,
+    "fireflies": "lamps"
+   }
   },
   {
    "id": "celadon_city",
@@ -301,9 +310,14 @@
    "scene": "res://scenes/world/zones/pallet_woods.tscn",
    "spawns": [
     "woods_east",
-    "woods_clearing"
+    "woods_clearing",
+    "woods_secret_entry"
    ],
-   "look": {}
+   "look": {
+    "path_edge_depth": 0.75,
+    "path_edge_warp": 0.22,
+    "fireflies": "lamps"
+   }
   },
   {
    "id": "pewter_city",
@@ -328,37 +342,51 @@
     "pw_mart",
     "pw_east",
     "pw_camp",
+    "pw_residences",
+    "pw_square",
     "pw_museum_door",
     "pw_house2_door",
     "pw_gym_door",
     "pw_mart_door",
     "pw_house1_door",
-    "pw_center_door"
+    "pw_center_door",
+    "pw_stone_house_0_0_door",
+    "pw_stone_house_0_1_door",
+    "pw_stone_house_0_2_door",
+    "pw_stone_house_1_0_door",
+    "pw_stone_house_1_1_door",
+    "pw_stone_house_1_2_door",
+    "pw_stone_house_2_0_door",
+    "pw_stone_house_2_1_door",
+    "pw_stone_house_2_2_door",
+    "pw_stone_house_4_0_door",
+    "pw_stone_house_4_1_door",
+    "pw_stone_house_4_2_door",
+    "pw_stone_house_3_0_door"
    ],
    "look": {
     "env": "res://resources/look/pewter_env.tres",
-    "sun_energy": 1.6,
-    "path_tint": "#7a7e83",
-    "path_mix": 1.0,
-    "street_paving": "slabs",
-    "paving_tint": "#8c8f91",
-    "rock_palette": {
-     "dirt": "#8f9294",
-     "grass": "#767d78"
+    "sun_energy": 1.55,
+    "path_clip_to_zone": true,
+    "fireflies": "lamps",
+    "paving_tint": "#c9cbd0",
+    "paving_scale": 0.72,
+    "paving_contrast": 0.74,
+    "paving_brightness": 1.16,
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "terrain_transition": {
+     "start_z": -348,
+     "end_z": -383,
+     "strength": 1.0
     },
-    "tree_palette": {
-     "leafsGreen": "#4a5f42",
-     "leafsDark": "#34452f",
-     "grass": "#3f5a3a",
-     "woodBark": "#4a4640",
-     "woodBarkDark": "#39362f"
+    "cliff_palette": {
+     "earth_light": "#cfc7b4",
+     "earth_dark": "#b4ad9b",
+     "ochre": "#ddd5c2"
     },
-    "ground": {
-     "tint_a": "#dbe2c9",
-     "tint_b": "#9dae8b",
-     "tint_c": "#e8ecd8",
-     "desaturate": 0.2
-    }
+    "cliff_lip": false,
+    "path_edge_depth": 0.65,
+    "path_edge_warp": 0.18
    }
   },
   {
@@ -613,7 +641,7 @@
    "rect": [
     -30,
     -383,
-    76,
+    96,
     188
    ],
    "neighbors": [
@@ -631,6 +659,8 @@
     "r2_east",
     "r2n_south",
     "r2n_road",
+    "r2_trainer_trial",
+    "r2_roost_approach",
     "r2_forest_gate_door",
     "r2_east_gate_door",
     "r2_house_door",
@@ -639,7 +669,19 @@
     "r2_east_gate_back",
     "r2n_gate_back"
    ],
-   "look": {},
+   "look": {
+    "path_edge_depth": 0.65,
+    "path_edge_warp": 0.18,
+    "fireflies": "lamps",
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "terrain_transition": {
+     "start_z": -348,
+     "end_z": -383,
+     "strength": 1.0
+    },
+    "water_sdf": true,
+    "water_lily_count": 5
+   },
    "regions": [
     [
      -30,
@@ -658,6 +700,12 @@
      -383,
      60,
      30
+    ],
+    [
+     30,
+     -225,
+     36,
+     28
     ]
    ]
   },
@@ -710,7 +758,7 @@
     -136,
     -152,
     92,
-    34
+    60
    ],
    "neighbors": [
     "viridian_city"
@@ -729,9 +777,55 @@
     "r22_clearing",
     "r22_gate",
     "r22_ridge",
-    "r22_knoll"
+    "r22_knoll",
+    "r22_boss_entry",
+    "r22_gate_out"
    ],
-   "look": {}
+   "look": {
+    "path_edge_depth": 0.75,
+    "path_edge_warp": 0.22,
+    "fireflies": "lamps",
+    "path_clip_to_zone": true
+   }
+  },
+  {
+   "id": "route_23",
+   "name": "ROUTE 23",
+   "rect": [
+    -176,
+    -372,
+    80,
+    220
+   ],
+   "neighbors": [],
+   "scene": "res://scenes/world/zones/route_23.tscn",
+   "spawns": [
+    "r23_river_south",
+    "r23_river_north",
+    "r23_meadow",
+    "r23_terrace",
+    "r23_foot",
+    "r23_mouth",
+    "r23_boss_entry",
+    "r23_gate_out"
+   ],
+   "look": {
+    "path_edge_depth": 0.65,
+    "path_edge_warp": 0.18,
+    "fireflies": "lamps",
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "ground": {
+     "tint_a": "#ffe7a0",
+     "tint_b": "#d8cf84",
+     "tint_c": "#fff1b6",
+     "desaturate": 0.32
+    },
+    "terrain_transition": {
+     "start_z": -280,
+     "end_z": -352,
+     "strength": 0.85
+    }
+   }
   },
   {
    "id": "route_24",
@@ -804,18 +898,23 @@
     "r4_west_mouth"
    ],
    "look": {
-    "camera_yaw": -90.0,
-    "camera_pitch": -22.0,
-    "camera_distance": 11.0,
-    "camera_pitch_near": 0.0,
-    "camera_pitch_range": [
-     198.0,
-     -447.0,
-     52.0,
-     40.0
-    ],
     "camera_far": 480.0,
-    "fog_density": 0.0004
+    "fog_density": 0.0004,
+    "path_edge_depth": 0.65,
+    "path_edge_warp": 0.18,
+    "fireflies": "lamps",
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "terrain_transition": {
+     "start_z": -348,
+     "end_z": -383,
+     "strength": 1.0
+    },
+    "cliff_lip": false,
+    "cliff_palette": {
+     "earth_light": "#cfc7b4",
+     "earth_dark": "#b4ad9b",
+     "ochre": "#ddd5c2"
+    }
    }
   },
   {
@@ -1148,9 +1247,26 @@
     "vc_school_door",
     "vc_mart_door",
     "vc_house_door",
-    "vc_gym_door"
+    "vc_gym_door",
+    "vc_garden_house_0_0_door",
+    "vc_garden_house_0_1_door",
+    "vc_garden_house_1_0_door",
+    "vc_garden_house_1_1_door",
+    "vc_garden_house_2_0_door",
+    "vc_garden_house_2_1_door"
    ],
-   "look": {}
+   "look": {
+    "path_clip_to_zone": true,
+    "fireflies": "lamps",
+    "paving_tint": "#f1e0ca",
+    "paving_scale": 0.68,
+    "paving_contrast": 0.78,
+    "paving_brightness": 1.35,
+    "env": "res://resources/look/viridian_env.tres",
+    "sun_energy": 1.7,
+    "water_lily_count": 10,
+    "water_sdf": true
+   }
   },
   {
    "id": "viridian_forest",
@@ -1168,26 +1284,38 @@
    "spawns": [
     "vf_south",
     "vf_north",
-    "vf_mid"
+    "vf_mid",
+    "vf_ferns",
+    "vf_hornbeams",
+    "vf_birches",
+    "vf_logs",
+    "vf_ancients",
+    "vf_light",
+    "vf_butterfree_entry",
+    "vf_beedrill_entry"
    ],
    "look": {
     "env": "res://resources/look/forest_env.tres",
     "sun_energy": 0.9,
     "ground": {
-     "tint_a": "#8aa76c",
-     "tint_b": "#557a49",
-     "tint_c": "#9db078"
+     "tint_a": "#718d59",
+     "tint_b": "#48663c",
+     "tint_c": "#91a36d"
     },
     "camera_distance": 10.0,
     "arena_size": 8.0,
     "canopy": {
      "models": [
-      "hgss/viridian_forest/tree",
-      "hgss/viridian_forest/tree_double"
+      "vf_beech",
+      "vf_hornbeam"
      ],
-     "step": 1.6,
-     "scale": 0.8
-    }
+     "step": 2.7,
+     "scale": 4.2
+    },
+    "fireflies": "natural",
+    "path_edge_depth": 0.55,
+    "path_edge_warp": 0.16,
+    "ground_texture": "res://assets/textures/ground_grass.png"
    }
   }
  ]

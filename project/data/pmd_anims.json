@@ -4,7 +4,7 @@
   "flap": {"_doc": "Wind moves: a flyer loops its wing-beat anim (first in chain it has) at rate for the move's duration (min secs) instead of the kind's one-shot; species without one use the normal chain.",
     "moves": ["gust", "twister", "hurricane", "air_slash", "whirlwind"], "chain": ["Fly", "Hover"], "rate": 3.0, "secs": 0.7},
   "swoop": {"_doc": "D107: dash moves that travel the body but are a wing swing, so they play their one-shot (Attack) instead of holding RushFrame for the dash's whole run.",
-    "moves": ["wing_attack", "aerial_ace"]},
+    "moves": ["wing_attack", "aerial_ace", "steel_wing"]},
   "rates": {
     "Idle": 0.6
   },

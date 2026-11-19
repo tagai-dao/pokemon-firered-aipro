@@ -102,7 +102,7 @@ static func build(parent: Node3D, rect: Rect2, level: float, shores: Dictionary,
 
 static func build_body(parent: Node3D, rects: Array, shores: Array, level: float, 
 		land_y: = 0.0, land_size: = Vector2(40.0, 40.0), with_land: = true, 
-		bridges: Array = []) -> Node3D:
+		bridges: Array = [], corner_radius: = CORNER, sdf: Texture2D = null, sdf_bounds: = Vector4.ZERO) -> Node3D:
 	var root: = Node3D.new()
 	root.name = "WaterShore"
 	parent.add_child(root)
@@ -113,7 +113,7 @@ static func build_body(parent: Node3D, rects: Array, shores: Array, level: float
 	if with_land:
 		var land: = Rect2((rects[0] as Rect2).get_center() - land_size * 0.5, land_size)
 		var slabs: Array = [land]
-		for h: Rect2 in WaterDef.body_holes({"rects": rects, "shores": shores}):
+		for h: Rect2 in WaterDef.body_holes({"rects": rects, "shores": shores, "corner_radius": corner_radius}):
 			slabs = _subtract(slabs, h)
 		var thickness: = maxf(land_y - (level - WALL_FOOT), 0.5)
 		for slab: Rect2 in slabs:
@@ -124,11 +124,11 @@ static func build_body(parent: Node3D, rects: Array, shores: Array, level: float
 
 		_box(root, rect.get_center(), rect.size + Vector2(CORNER, CORNER) * 2.0, bed, 0.5, _plain(BED_COLOR), false)
 	var seed0: = int((rects[0] as Rect2).position.x * 71.0 + (rects[0] as Rect2).position.y * 131.0)
-	_banks_body(root, rects, shores, land_y, level - WALL_FOOT, seed0)
+	_banks_body(root, rects, shores, land_y, level - WALL_FOOT, seed0, corner_radius)
 
 	_beach_body(root, rects, shores, land_y, level - WALL_FOOT, bed, seed0)
-	_corner_fills(root, rects, shores, land_y)
-	_water_body(root, rects, level, shores)
+	_corner_fills(root, rects, shores, land_y, corner_radius)
+	_water_body(root, rects, level, shores, sdf, sdf_bounds)
 	_wall_body(root, rects, shores, level, bridges)
 	return root
 
@@ -138,7 +138,7 @@ static func build_body(parent: Node3D, rects: Array, shores: Array, level: float
 
 
 static func _banks_body(root: Node3D, rects: Array, shores: Array, top_y: float, base_y: float, 
-		seed: int) -> void :
+		seed: int, corner_radius: = CORNER) -> void :
 	var top: = func(_x: float, _z: float) -> float: return top_y
 	var base: = func(_x: float, _z: float) -> float: return base_y
 	var li: = 0
@@ -148,7 +148,7 @@ static func _banks_body(root: Node3D, rects: Array, shores: Array, top_y: float,
 		var kinds: PackedStringArray = loop.kinds
 		var n: = pts.size()
 		if not kinds.has("beach") and not kinds.has("open"):
-			_add_bank_run(root, _round_polyline(pts, nrm, true), true, top, base, seed + li)
+			_add_bank_run(root, _round_polyline(pts, nrm, true, corner_radius), true, top, base, seed + li)
 			li += 1
 			continue
 
@@ -181,7 +181,7 @@ static func _banks_body(root: Node3D, rects: Array, shores: Array, top_y: float,
 			var end_i: = (int(r[r.size() - 1]) + 1) % n
 			rp.append(pts[end_i])
 			rn.append(nrm[int(r[r.size() - 1])])
-			_add_bank_run(root, _round_polyline(rp, rn, false), false, top, base, seed + li)
+			_add_bank_run(root, _round_polyline(rp, rn, false, corner_radius), false, top, base, seed + li)
 			li += 1
 
 
@@ -190,7 +190,7 @@ static func _banks_body(root: Node3D, rects: Array, shores: Array, top_y: float,
 
 
 
-static func _corner_fills(root: Node3D, rects: Array, shores: Array, top_y: float) -> void :
+static func _corner_fills(root: Node3D, rects: Array, shores: Array, top_y: float, corner_radius: = CORNER) -> void :
 	for loop in _boundary_loops(rects, shores):
 		var pts: PackedVector2Array = loop.points
 		var nrm: PackedVector2Array = loop.normals
@@ -210,10 +210,10 @@ static func _corner_fills(root: Node3D, rects: Array, shores: Array, top_y: floa
 			var turn: = acos(clampf(u.dot(v), -1.0, 1.0))
 			if turn < 0.3 or turn > PI - 0.3:
 				continue
-			var c: = p + (v - u).normalized() * (CORNER / cos(turn * 0.5))
+			var c: = p + (v - u).normalized() * (corner_radius / cos(turn * 0.5))
 			if (c - p).dot(in_n) <= 0.0 or (c - p).dot(out_n) <= 0.0:
 				continue
-			var d: = CORNER * tan(turn * 0.5)
+			var d: = corner_radius * tan(turn * 0.5)
 			if d > minf((p - prev).length(), (nxt - p).length()) * 0.49:
 				continue
 			var a1: = ((p - u * d) - c).angle()
@@ -221,7 +221,7 @@ static func _corner_fills(root: Node3D, rects: Array, shores: Array, top_y: floa
 			var arc: = PackedVector2Array()
 			for k in 7:
 				var a: = a1 + sweep * (float(k) / 6.0)
-				arc.append(c + Vector2(cos(a), sin(a)) * CORNER)
+				arc.append(c + Vector2(cos(a), sin(a)) * corner_radius)
 			_land_fill(root, p, arc, top_y)
 
 
@@ -331,7 +331,7 @@ static func _add_bank_run(root: Node3D, line: Dictionary, closed: bool, top: Cal
 
 
 
-static func _round_polyline(pts: PackedVector2Array, nrm: PackedVector2Array, closed: bool) -> Dictionary:
+static func _round_polyline(pts: PackedVector2Array, nrm: PackedVector2Array, closed: bool, corner_radius: = CORNER) -> Dictionary:
 	var n: = pts.size()
 	if n < 2:
 		return {"points": pts, "normals": nrm}
@@ -356,20 +356,20 @@ static func _round_polyline(pts: PackedVector2Array, nrm: PackedVector2Array, cl
 			out_p.append(p)
 			out_n.append(in_n)
 			continue
-		var d: = CORNER * tan(turn * 0.5)
+		var d: = corner_radius * tan(turn * 0.5)
 		if d > minf((p - prev).length(), (nxt - p).length()) * 0.49:
 			out_p.append(p)
 			out_n.append(in_n)
 			continue
 		var t1: = p - u * d
 		var t2: = p + v * d
-		var c: = p + (v - u).normalized() * (CORNER / cos(turn * 0.5))
+		var c: = p + (v - u).normalized() * (corner_radius / cos(turn * 0.5))
 		var a1: = (t1 - c).angle()
 		var sweep: = wrapf((t2 - c).angle() - a1, - PI, PI)
 		var s: = 1.0 if (t1 - c).normalized().dot(in_n) >= 0.0 else -1.0
 		for k in 7:
 			var a: = a1 + sweep * (float(k) / 6.0)
-			out_p.append(c + Vector2(cos(a), sin(a)) * CORNER)
+			out_p.append(c + Vector2(cos(a), sin(a)) * corner_radius)
 			out_n.append(Vector2(cos(a), sin(a)) * s)
 	if not closed:
 		out_p.append(pts[n - 1])
@@ -496,7 +496,7 @@ static func _side_segment(rect: Rect2, side: String, a: float, b: float) -> Dict
 
 
 
-static func _water_body(root: Node3D, rects: Array, level: float, shores: Array) -> void :
+static func _water_body(root: Node3D, rects: Array, level: float, shores: Array, sdf: Texture2D = null, sdf_bounds: = Vector4.ZERO) -> void :
 	var mat: = (WATER_MAT as ShaderMaterial).duplicate() as ShaderMaterial
 	var margin: = float(mat.get_shader_parameter("margin"))
 	var n: = mini(rects.size(), 32)
@@ -524,9 +524,21 @@ static func _water_body(root: Node3D, rects: Array, level: float, shores: Array)
 	mat.set_shader_parameter("body_seg_beach", sbw)
 	mat.set_shader_parameter("body_seg_count", ns)
 	mat.set_shader_parameter("body_count", n)
+	if sdf != null:
+		mat.set_shader_parameter("use_body_sdf", true)
+		mat.set_shader_parameter("body_sdf", sdf)
+		mat.set_shader_parameter("body_sdf_bounds", sdf_bounds)
 
 
-	for r: Rect2 in Water.draw_rects({"rects": rects}):
+
+	var surfaces: Array = Water.draw_rects({"rects": rects})
+	if rects.size() > 8:
+
+
+		var bounds: Rect2 = rects[0]
+		for rect: Rect2 in rects: bounds = bounds.merge(rect)
+		surfaces = [bounds]
+	for r: Rect2 in surfaces:
 		var mi: = MeshInstance3D.new()
 		var pm: = PlaneMesh.new()
 		pm.size = r.size + Vector2(margin, margin) * 2.0

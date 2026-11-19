@@ -48,6 +48,11 @@ func _process(delta: float) -> void :
 		return
 	if _crate == null or Story.running or Game.cutscene:
 		return
+
+
+
+
+	_advance(delta)
 	if _delay > 0.0:
 		_delay -= delta
 		if _delay <= 0.0:
@@ -60,9 +65,10 @@ func _process(delta: float) -> void :
 			visible = true
 			_next()
 		return
+	if _holding:
+		return
 	if _walk_target != null:
-		if not _holding:
-			_pause_for_player()
+		_pause_for_player()
 		return
 	if talking:
 		return

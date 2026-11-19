@@ -15,20 +15,32 @@ signal finished
 
 
 const SHADERS: = [
+	"res://shaders/giovanni_floor.gdshader", 
+	"res://shaders/gym_flame.gdshader", 
 	"res://shaders/boulder.gdshader", 
 	"res://shaders/cliff_earth.gdshader", 
 	"res://shaders/cloud_shadow.gdshader", 
 	"res://shaders/firefly.gdshader", 
+	"res://shaders/lamp_fireflies.gdshader", 
 	"res://shaders/flame_jet.gdshader", 
+	"res://shaders/hyper_groove.gdshader", 
+	"res://shaders/quake_ground.gdshader", 
+	"res://shaders/substitute_cloth.gdshader", 
+	"res://shaders/hyper_plasma.gdshader", 
 	"res://shaders/floor_mist.gdshader", 
-	"res://shaders/grass.gdshader", 
 	"res://shaders/ground.gdshader", 
 	"res://shaders/hgss_foliage.gdshader", 
+	"res://shaders/tree_card_transparent.gdshader", 
 	"res://shaders/hgss_lamp_glow.gdshader", 
 	"res://shaders/interior_surface.gdshader", 
 	"res://shaders/legendary_aura.gdshader", 
 	"res://shaders/path_organic.gdshader", 
 	"res://shaders/paving.gdshader", 
+	"res://shaders/garden_water.gdshader", 
+	"res://shaders/garden_stone.gdshader", 
+	"res://shaders/street_banner.gdshader", 
+	"res://shaders/flower_petals.gdshader", 
+	"res://shaders/pallet_lamp.gdshader", 
 	"res://shaders/prop_stylize.gdshader", 
 	"res://shaders/rock_foam.gdshader", 
 	"res://shaders/sand_floor.gdshader", 
@@ -55,6 +67,7 @@ const CANVAS_SHADERS: = [
 	"res://shaders/dragon_breath.gdshader", 
 	"res://shaders/heat_volume.gdshader", 
 	"res://shaders/silhouette_canvas.gdshader", 
+	"res://shaders/status_outline.gdshader", 
 ]
 const UNWARMED: = ["res://shaders/silph_sky.gdshader"]
 
@@ -251,10 +264,7 @@ static func _inline_shaders() -> Array:
 	var out: Array = []
 	for e in INLINE_SHADERS:
 		var src = (load(e[0]) as GDScript).get_script_constant_map().get(e[1])
-		var sh: = Shader.new()
-		sh.code = src if src is String else src.code
-		out.append(sh)
-	var glow: = Shader.new()
-	glow.code = (load("res://shaders/heat_volume.gdshader") as Shader).code.replace("render_mode unshaded;", "render_mode unshaded, blend_add;")
-	out.append(glow)
+
+		out.append(preload("res://scripts/perf/shader_cache.gd").of(src) if src is String else src)
+	out.append(preload("res://scripts/perf/shader_cache.gd").of((load("res://shaders/heat_volume.gdshader") as Shader).code.replace("render_mode unshaded;", "render_mode unshaded, blend_add;")))
 	return out

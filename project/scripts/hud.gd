@@ -49,6 +49,8 @@ var touch_controls: CanvasLayer
 var _saving: Label
 
 var _loc_panel: Control
+
+var _minimap: Minimap
 var _loc_label: Label
 
 var _meal_layout: = Vector3.INF
@@ -65,6 +67,7 @@ var _notice: PanelContainer
 var _hint: Control
 const LOC_TOP: = 16.0
 const LOC_RIGHT: = 14.0
+const MINIMAP_D: = 170.0
 
 const ORB_GAP: = 10.0
 const HINT_INSET: = PkHintBar.INSET
@@ -98,6 +101,10 @@ func _ready() -> void :
 	battle_log = BattleLog.new()
 	add_child(battle_log)
 	results_log = ResultsLog.new()
+
+
+
+	results_log.z_index = 60
 	add_child(results_log)
 	level_card = LevelCard.new()
 	add_child(level_card)
@@ -120,6 +127,7 @@ func _ready() -> void :
 	_msg.offset_bottom = -30
 	_msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_build_party_orbs()
+	_build_minimap()
 	_build_location()
 	meal_chip = MealChip.new()
 	_clock.get_parent().add_child(meal_chip)
@@ -160,6 +168,29 @@ func _build_party_orbs() -> void :
 	party_orbs.anchor_right = 1.0
 	add_child(party_orbs)
 	_refresh_orbs()
+
+
+
+
+func _build_minimap() -> void :
+	_minimap = Minimap.new()
+	_minimap.anchor_left = 1.0
+	_minimap.anchor_right = 1.0
+	_minimap.visibility_changed.connect(_refresh_location)
+	add_child(_minimap)
+	_place_minimap()
+
+
+
+
+
+func _place_minimap() -> void :
+	var d: = MINIMAP_D
+	_minimap.set_diameter(d)
+	_minimap.offset_right = - LOC_RIGHT
+	_minimap.offset_left = - LOC_RIGHT - d
+	_minimap.offset_top = LOC_TOP
+	_minimap.offset_bottom = LOC_TOP + d
 
 
 
@@ -232,6 +263,8 @@ func set_overworld_hud_visible(on: bool) -> void :
 	if on == not _ow_hud_hidden:
 		return
 	_ow_hud_hidden = not on
+	if _minimap != null:
+		_minimap.suppressed = not on
 	if not on:
 		if party_orbs != null:
 			party_orbs.suppressed = true
@@ -262,6 +295,8 @@ func _refresh_orbs() -> void :
 
 
 	var top: = PartyOrbs.TOP
+	if _minimap != null and _minimap.visible:
+		top = maxf(top, _minimap.offset_bottom + ORB_GAP)
 	if _loc_panel != null and _loc_panel.visible:
 		top = maxf(top, _loc_panel.offset_bottom + ORB_GAP)
 	var bottom: = 0.0
@@ -330,6 +365,9 @@ func _on_zone_changed(_zone_id: String, zone_name: String) -> void :
 func _refresh_location() -> void :
 	if _loc_panel == null:
 		return
+	var map_up: = _minimap != null and _minimap.visible
+	if _minimap != null:
+		_place_minimap()
 	var show: = _loc_zone != "" and not Battle.in_battle and not _ow_hud_hidden
 	_loc_panel.visible = show
 	if not show:
@@ -340,7 +378,10 @@ func _refresh_location() -> void :
 	var k: = Controls.ui_scale() if Controls.is_touch() else 1.0
 	_loc_label.add_theme_font_size_override("font_size", int(22.0 * k))
 
+
 	var right: = LOC_RIGHT
+	if map_up:
+		right = - _minimap.offset_left + ORB_GAP
 	var m: = _loc_panel.get_combined_minimum_size()
 	_loc_panel.offset_right = - right
 	_loc_panel.offset_left = - right - m.x
@@ -467,11 +508,14 @@ func _summary_process() -> void :
 		if _summary.respec_open():
 			pass
 		elif _act("pk_back"):
-			_summary.visible = false
-			Audio.ui("sfx/ui/menu_close")
-			Game.menu_open = false
-			if p:
-				p.controls_enabled = true
+			if _summary.back():
+				pass
+			else:
+				_summary.visible = false
+				Audio.ui("sfx/ui/menu_close")
+				Game.menu_open = false
+				if p:
+					p.controls_enabled = true
 		else:
 			if _act("pk_prev"):
 				_summary.step(-1)
@@ -935,7 +979,9 @@ func _process(delta: float) -> void :
 	if menu_hint != _menu_hint:
 		_menu_hint = menu_hint
 		_refresh_hint()
-	meal_chip.visible = _loc_panel.visible and Game.get_player() != null and not Game.daily_build
+	var map_up: = _minimap != null and _minimap.visible
+	_minimap.meals = -1 if Game.daily_build else Game.state.meal_charges()
+	meal_chip.visible = _loc_panel.visible and not map_up and Game.get_player() != null and not Game.daily_build
 	meal_chip.refresh()
 	var meal_layout: = Vector3(meal_chip.position.y, meal_chip.size.y, 1.0 if meal_chip.visible else 0.0)
 	if meal_layout != _meal_layout:

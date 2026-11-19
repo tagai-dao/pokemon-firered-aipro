@@ -315,6 +315,10 @@
     "file": "recall.wav",
     "sha1": "65e7b3e0f532bd4e930db2cee8c256c4c137edf4"
   },
+  "sfx/pokemon/shiny": {
+    "file": "shiny.wav",
+    "sha1": "fd428bb49be68eb5b65f21ea73bc3a3a9dbfb490"
+  },
   "sfx/status/burn": {
     "file": "burn.wav",
     "sha1": "e55e8bf5ad98618eb51ac66da034f3226f9d5dc5"

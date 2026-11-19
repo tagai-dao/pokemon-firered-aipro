@@ -6,6 +6,7 @@ const FxPopups: = preload("res://scripts/ui/fx_popups.gd")
 const Props: = preload("res://scripts/world/props.gd")
 const AsyncAssets: = preload("res://scripts/async_assets.gd")
 const WindupDust: = preload("res://scripts/vfx_windup_dust.gd")
+const LegendaryAuraFx: = preload("res://scripts/world/legendary_aura.gd")
 const Flipbook: = preload("res://scripts/vfx_flipbook.gd")
 const SpriteOutlines: = preload("res://scripts/sprite_outlines.gd")
 const PmdFx: = preload("res://scripts/vfx_pmd.gd")
@@ -21,6 +22,7 @@ const DefenseBuffFx: = preload("res://scripts/vfx_defense_buff.gd")
 const VfxEvade: = preload("res://scripts/vfx_evade.gd")
 const StatDownArrows: = preload("res://scripts/vfx_stat_down.gd")
 const StatusFx: = preload("res://scripts/vfx_status.gd")
+const DisableFx: = preload("res://scripts/vfx_disable.gd")
 const LightFx: = preload("res://scripts/vfx_light.gd")
 const Dex: = preload("res://scripts/dex.gd")
 const MovesData: = preload("res://scripts/moves.gd")
@@ -867,11 +869,12 @@ func _custom_sheet_ids(mv: Dictionary) -> Array:
 	if DefenseBuffFx.CONFIG.has(id):
 		ids.append(String(DefenseBuffFx.CONFIG[id].fx))
 	var extra: = {
+		"follow_me": ["follow_me_hand"], "metronome": ["metronome_finger"], 
 		"confusion": ["puff_purple", "wave_circle_white"], 
 		"stun_spore": ["spores_rse_yellow"], "poison_powder": ["spores_rse_purple"], 
 		"sleep_powder": ["spores_rse_green"], "wing_attack": ["feather"], 
 		"thunder_shock": ["spark"], "thunderbolt": ["spark"], 
-		"rock_throw": ["brown_boulder"], "swift": ["swift_star"], 
+		"rock_throw": ["brown_boulder"], "swift": ["swift_star"], "magical_leaf": [], 
 		"water_pulse": ["weather_ball_water"], 
 		"icicle_spear": ["ice_shard_hit", "ice_shard_pieces"], 
 	}
@@ -1456,13 +1459,15 @@ func status_move_fx(body: Node3D, fx_id: String) -> Node3D:
 	var e: = PmdFx.entry(fx_id)
 	if e.is_empty():
 		return null
-	var size: = 1.3 if fx_id == "growl" else (0.65 if fx_id == "leer" else (1.65 if fx_id == "gust_wind" else 0.95))
-	var y: = 0.56 if fx_id == "growl" else (0.1 if fx_id == "gust_wind" else 0.76)
+	var size: = 1.3 if fx_id == "growl" else (0.65 if fx_id == "leer" else (1.65 if fx_id == "gust_wind" else (1.5 if fx_id == "mean_look" else 0.95)))
+	var y: = 1.5 if fx_id in ["follow_me_hand", "metronome_finger"] else 0.56 if fx_id == "growl" else (0.1 if fx_id == "gust_wind" else (1.75 if fx_id == "mean_look" else 0.76))
 	var ahead: = 0.7 if fx_id == "growl" else (0.29 if fx_id == "leer" else 0.0)
 	var at: = _status_move_anchor(body, y, ahead)
 	var role: = {"scale": h * size / (float(e.frame[1]) * PmdFx.FX_PIXEL_M), 
 		"billboard": true, "no_depth_test": true, 
 		"over": float(e.frames) / float(e.fps) / maxf(body.combat.battle_speed(), 0.001)}
+	if fx_id == "mean_look":
+		role["blend"] = "alpha"
 	var fx: = pmd_fx(fx_id, at, body.aim_dir(), role)
 	if fx != null:
 		fx.reparent(body, true)
@@ -1952,6 +1957,7 @@ func _chatter_quad(size: Vector2, col: Color, pri: int) -> MeshInstance3D:
 const EMOTE_TEX: = {
 	"bang": "res://assets/vfx/emote/bang.png", 
 	"question": "res://assets/vfx/emote/question.png", 
+	"anger": "res://assets/vfx/emote/anger.png", 
 }
 const EMOTE_PIXEL_M: = 0.02
 const EMOTE_POP: = 0.12
@@ -2013,6 +2019,8 @@ const StyleALiveWire: = preload("res://scripts/vfx_live_wire.gd")
 const StyleAChainBolt: = preload("res://scripts/vfx_chain_bolt.gd")
 const StyleAFeathers: = preload("res://scripts/vfx_feathers.gd")
 const StyleAGlint: = preload("res://scripts/vfx_glint.gd")
+
+const ShinySparkle: = preload("res://scripts/vfx_shiny_sparkle.gd")
 const StyleAHeadGlint: = preload("res://scripts/vfx_head_glint.gd")
 const StyleACrescent: = preload("res://scripts/vfx_crescent.gd")
 const StyleAAerialAce: = preload("res://scripts/vfx_aerial_ace.gd")
@@ -2026,7 +2034,6 @@ const StyleAViceGrip: = preload("res://scripts/vfx_vice_grip.gd")
 const StyleAAquaJet: = preload("res://scripts/vfx_aqua_jet.gd")
 const StyleAVoltTackle: = preload("res://scripts/vfx_volt_tackle.gd")
 const StyleADrillRun: = preload("res://scripts/vfx_drill_run.gd")
-const StyleAIronSlam: = preload("res://scripts/vfx_iron_slam.gd")
 const StyleAAquaWave: = preload("res://scripts/vfx_aqua_wave.gd")
 const StyleAAquaSplash: = preload("res://scripts/vfx_aqua_splash.gd")
 const StyleACrossChop: = preload("res://scripts/vfx_cross_chop.gd")
@@ -2173,6 +2180,20 @@ func style_a_feathers(owner: Node3D, fp: Dictionary, windup: float) -> void :
 
 
 
+
+func shiny_sparkle(body: Node3D) -> void :
+	if body == null or not is_instance_valid(body) or get_tree().current_scene == null:
+		return
+	_ensure_style_a_layer()
+	var fx: = ShinySparkle.new()
+	fx.body = body
+	fx.body_h = maxf(body.look_height() if body.has_method("look_height") else 1.0, 0.2)
+	_sa_root.add_child(fx)
+	Audio.play_at("sfx/pokemon/shiny", body.global_position)
+
+
+
+
 func style_a_glint(owner: Node3D, at: Vector3, h: float, gp: Dictionary) -> void :
 	if gp.is_empty() or get_tree().current_scene == null:
 		return
@@ -2286,6 +2307,347 @@ func style_a_aqua_splash(feet: Vector3, h: float, dir: Vector3) -> void :
 	fx.body_h = maxf(h, 0.1)
 	_sa_root.add_child(fx)
 
+
+
+
+
+func fire_aura(body: Node3D, secs: float) -> void :
+	timed_aura(body, "Moltres", secs)
+
+
+
+
+func timed_aura(body: Node3D, key: String, secs: float) -> void :
+	if body.sprite == null:
+		return
+	LegendaryAuraFx.setup(body.sprite, key)
+	var gen: = Time.get_ticks_msec()
+	body.set_meta("fire_aura_gen", gen)
+	get_node("/root/Battle").fight_timer(secs).timeout.connect( func():
+		if is_instance_valid(body) and body.sprite != null and int(body.get_meta("fire_aura_gen", 0)) == gen:
+			body.set_meta("fire_aura_gen", 0)
+			aura_base(body))
+
+
+
+
+func endeavor_aura(body: Node3D, secs: float, by_hp: = true, type: = "normal") -> void :
+	timed_aura(body, "_endeavor" if by_hp else "_normal", secs)
+	var aura: Node = body.sprite.get_node_or_null("LegendaryAura") if body.sprite != null else null
+	if aura == null:
+		return
+	var low: = 1.0 - clampf(float(body.hp) / maxf(float(body.max_hp), 1.0), 0.0, 1.0)
+	aura.power = 0.45 + 1.3 * low if by_hp else 1.0
+	if not by_hp and type == "gold":
+		(aura.aura_material as ShaderMaterial).set_shader_parameter("aura_color", Color(1.0, 0.8, 0.22, 0.95))
+	elif not by_hp and type != "normal":
+		var c: = Dex.type_color(type)
+		(aura.aura_material as ShaderMaterial).set_shader_parameter("aura_color", Color(c.r, c.g, c.b, 0.9))
+
+
+
+var _spirals: = {}
+
+func spiral_frames(col: Color, px: int) -> Array:
+	var key: = "%s_%d" % [col.to_html(), px]
+	if _spirals.has(key):
+		return _spirals[key]
+	var out: Array = []
+	for f in 8:
+		var img: = Image.create(px, px, false, Image.FORMAT_RGBA8)
+		var c: = Vector2(px, px) * 0.5
+		var th: = 0.0
+		while th < TAU * 2.2:
+			var r: = th / (TAU * 2.2) * (px * 0.46)
+			var p: = c + Vector2(cos(th + f * TAU / 8.0), sin(th + f * TAU / 8.0)) * r
+			for o in [Vector2.ZERO, Vector2(1, 0), Vector2(0, 1)]:
+				var q: Vector2 = p + o
+				if q.x >= 0 and q.y >= 0 and q.x < px and q.y < px:
+					img.set_pixel(int(q.x), int(q.y), col)
+			th += 0.05
+		out.append(ImageTexture.create_from_image(img))
+	_spirals[key] = out
+	return out
+
+
+
+func spiral_sprite(col: Color, size: float, fps: = 14.0) -> Sprite3D:
+	var frames: = spiral_frames(col, 24)
+	var spr: = Sprite3D.new()
+	spr.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	spr.no_depth_test = true
+	spr.render_priority = 4
+	spr.shaded = false
+	spr.pixel_size = size / 24.0
+	spr.texture = frames[0]
+	var tw: = spr.create_tween().set_loops()
+	tw.tween_method( func(k: float): spr.texture = frames[int(k) % 8], 0.0, 8.0, 8.0 / fps)
+	return spr
+
+
+
+
+const HAZE_FOG: = 2.0
+
+func haze_fog(user: Node3D, rect: Rect2) -> void :
+	var r: = root()
+	if r == null:
+		return
+	var tint: = Color(0.2, 0.19, 0.24)
+	var h: float = user.look_height()
+	for i in 3:
+		var up: = PmdFx.spawn(r, "smoke_black", user.global_position + Vector3(0, h * 0.9, 0), Vector3.FORWARD, 
+			{"tint": tint, "scale": 0.5 / (32.0 * PmdFx.FX_PIXEL_M), "billboard": true, "over": 0.5})
+		if up != null:
+			var tu: = up.create_tween()
+			tu.tween_interval(i * 0.07)
+			tu.tween_property(up, "position:y", up.position.y + 1.3, 0.4).set_ease(Tween.EASE_OUT)
+	for i in 40:
+
+		var at: = Vector3(rect.position.x + randf() * rect.size.x, 0.0, rect.position.y + randf() * rect.size.y)
+		var near: Array = get_tree().get_nodes_in_group("combatant")
+		if i % 2 == 0 and not near.is_empty():
+			var n: Node3D = near[i / 2 % near.size()]
+			at = n.global_position + Vector3(randf_range(-2.0, 2.0), 0.0, randf_range(-1.5, 1.5))
+		at.y = 1.2 + randf() * 0.8
+		var puff: = PmdFx.spawn(r, "smoke_black", at, Vector3.FORWARD, 
+			{"tint": tint, "scale": randf_range(1.1, 1.7) / (32.0 * PmdFx.FX_PIXEL_M), "billboard": true, "over": HAZE_FOG + 0.4})
+		if puff == null:
+			continue
+		var spr: = puff.get_node_or_null("Sprite") as AnimatedSprite3D
+		if spr != null:
+			spr.modulate.a = 0.0
+			var fade: = spr.create_tween()
+			fade.tween_interval(0.25 + randf() * 0.15)
+			fade.tween_property(spr, "modulate:a", randf_range(0.45, 0.65), 0.45)
+			fade.tween_interval(HAZE_FOG - 1.25)
+			fade.tween_property(spr, "modulate:a", 0.0, 0.6)
+		puff.create_tween().tween_property(puff, "position:y", at.y - 0.9, HAZE_FOG)
+
+
+
+
+func torment_cloud(user: Node3D, target: Node3D) -> Node3D:
+	var th: float = target.look_height()
+	var cloud: = Node3D.new()
+	cloud.name = "TormentCloud"
+	target.add_child(cloud)
+	cloud.position = Vector3(0, th * 1.3 + 0.15, 0)
+	PmdFx.attach(cloud, "smoke_black", Vector3.FORWARD, 
+		{"tint": Color(0.22, 0.16, 0.3), "scale": 0.55 / (32.0 * PmdFx.FX_PIXEL_M), "billboard": true, "no_depth_test": true})
+	var spr: = spiral_sprite(Color(0.72, 0.45, 0.95), 0.32)
+	spr.name = "Spiral"
+	cloud.add_child(spr)
+	cloud.scale = Vector3.ONE * 0.01
+	var grow: = cloud.create_tween()
+	grow.tween_interval(0.3)
+	grow.tween_property(cloud, "scale", Vector3.ONE, 0.18).set_ease(Tween.EASE_OUT)
+	var r: = root()
+	if r != null and is_instance_valid(user):
+		var curl: = PmdFx.spawn(r, "smoke_black", user.global_position + Vector3(0, user.look_height() * 0.9, 0), Vector3.FORWARD, 
+			{"tint": Color(0.22, 0.16, 0.3), "scale": 0.35 / (32.0 * PmdFx.FX_PIXEL_M), "billboard": true, "over": 0.35})
+		if curl != null:
+			var a: Vector3 = curl.global_position
+			var b: Vector3 = target.global_position + cloud.position
+			curl.create_tween().tween_method( func(k: float):
+				if is_instance_valid(curl):
+					curl.global_position = a.lerp(b, k) + Vector3(0, sin(k * PI) * 0.8, 0), 0.0, 1.0, 0.3)
+	return cloud
+
+
+
+func torment_flash(target: Node3D) -> void :
+	var cloud: = target.get_node_or_null("TormentCloud")
+	if cloud == null:
+		return
+	var spr: = cloud.get_node_or_null("Spiral") as Sprite3D
+	if spr != null:
+		var tw: = spr.create_tween()
+		tw.tween_property(spr, "modulate", Color(2.2, 1.6, 2.4), 0.05)
+		tw.tween_property(spr, "modulate", Color.WHITE, 0.25)
+	var pop: = cloud.create_tween()
+	pop.tween_property(cloud, "scale", Vector3.ONE * 1.3, 0.06)
+	pop.tween_property(cloud, "scale", Vector3.ONE, 0.2)
+
+
+
+func snatch_vortex(user: Node3D) -> Node3D:
+	var h: float = user.look_height()
+	var v: = spiral_sprite(Color(0.62, 0.3, 0.9), 0.6 * maxf(h, 0.6), 18.0)
+	v.name = "SnatchVortex"
+	user.add_child(v)
+	var aim: Vector3 = user.aim_dir() if user.has_method("aim_dir") else Vector3.FORWARD
+	v.position = Vector3(aim.x, 0, aim.z).normalized() * 0.55 * maxf(h, 0.6) + Vector3(0, h * 0.55, 0)
+	v.modulate.a = 0.0
+	v.create_tween().tween_property(v, "modulate:a", 0.9, 0.15)
+	return v
+
+
+
+func snatch_orb(victim: Node3D, thief: Node3D, secs: float) -> void :
+	var r: = root()
+	if r == null:
+		return
+	var tex: = GradientTexture2D.new()
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	tex.width = 32
+	tex.height = 32
+	var g: = Gradient.new()
+	g.set_color(0, Color(1, 1, 1, 1))
+	g.set_color(1, Color(1.0, 0.35, 0.2, 0.0))
+	g.add_point(0.45, Color(1.0, 0.7, 0.4, 0.95))
+	tex.gradient = g
+	var orb: = Sprite3D.new()
+	orb.texture = tex
+	orb.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	orb.no_depth_test = true
+	orb.shaded = false
+	orb.render_priority = 5
+	orb.pixel_size = 0.4 / 32.0
+	r.add_child(orb)
+	var a: Vector3 = victim.global_position + Vector3(0, victim.look_height() * 0.9, 0)
+	orb.global_position = a
+	var tw: = orb.create_tween()
+	tw.tween_method( func(k: float):
+		if not is_instance_valid(orb) or not is_instance_valid(thief):
+			return
+		var vx: Node3D = thief.get_node_or_null("SnatchVortex")
+		var b: Vector3 = vx.global_position if vx != null else thief.global_position + Vector3(0, thief.look_height() * 0.55, 0)
+		var e: = 1.0 - pow(1.0 - k, 3.0)
+		var side: = (b - a).cross(Vector3.UP).normalized()
+		orb.global_position = a.lerp(b, e) + (side * cos(k * 14.0) + Vector3.UP * sin(k * 14.0) * 0.5) * (1.0 - e) * 0.6, 0.0, 1.0, secs)
+	tw.tween_callback(orb.queue_free)
+
+
+
+func style_a_drill_cone(owner: Node3D, windup: float) -> void :
+	if get_tree().current_scene == null:
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_horn_drill.gd").new()
+	fx.body = owner
+	fx.windup = windup
+	_sa_root.add_child(fx)
+
+
+
+func flatter_spotlight(target: Node3D, hold: float) -> void :
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_spotlight.gd").new()
+	fx.target = target
+	fx.hold = hold
+	_sa_root.add_child(fx)
+
+
+
+
+func style_a_fist_drop(target: Node3D, h: float) -> void :
+	var r: = root()
+	if r == null:
+		return
+	var e: = PmdFx.entry("hammer_arm_fist")
+	if e.is_empty():
+		return
+	var fist: = PmdFx.spawn(r, "hammer_arm_fist", target.global_position + Vector3.UP * h * 2.2, Vector3.FORWARD, 
+		{"scale": h * 1.3 / (float(e.frame[1]) * PmdFx.FX_PIXEL_M), "billboard": true, "no_depth_test": true, "over": 0.55})
+	if fist != null:
+		fist.create_tween().tween_property(fist, "global_position", target.global_position + Vector3.UP * h * 0.75, 0.1)\
+		.set_ease(Tween.EASE_IN)
+	style_a_seismic_ground(target.global_position, h)
+
+
+
+
+func aura_base(body: Node3D) -> void :
+	if not is_instance_valid(body) or body.sprite == null:
+		return
+	var n: int = int(body.combat.stockpile) if body.get("combat") != null else 0
+	LegendaryAuraFx.setup(body.sprite, "_stockpile" if n > 0 else String(body.species))
+	var aura: Node = body.sprite.get_node_or_null("LegendaryAura")
+	if n > 0 and aura != null:
+		aura.power = STOCKPILE_GLOW[clampi(n, 1, 3) - 1]
+		aura.pulse = 0.35
+
+
+
+const STOCKPILE_GLOW: = [0.55, 0.85, 1.2]
+
+
+
+func stockpile_glow(body: Node3D) -> void :
+	if not is_instance_valid(body) or body.sprite == null:
+		return
+	var n: = int(body.combat.stockpile)
+	if int(body.get_meta("fire_aura_gen", 0)) <= 0:
+		aura_base(body)
+	var tag: Label3D = body.get_node_or_null("StockpileCount")
+	if n <= 0:
+		if tag != null:
+			body.remove_child(tag)
+			tag.queue_free()
+		return
+	if tag == null:
+		tag = Label3D.new()
+		tag.name = "StockpileCount"
+		tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		tag.no_depth_test = true
+		tag.render_priority = 5
+		tag.outline_render_priority = 4
+		tag.font_size = 44
+		tag.outline_size = 10
+		tag.pixel_size = 0.004
+		tag.modulate = Color(1.0, 0.9, 0.62)
+		tag.outline_modulate = Color(0.16, 0.12, 0.08)
+		body.add_child(tag)
+	var h: float = body.look_height()
+	tag.position = Vector3(0, h * 0.75, 0)
+	tag.offset = Vector2(h / 0.004 * 0.5, 0)
+	tag.text = "×%d" % n
+
+
+
+func aura_restore(body: Node3D) -> void :
+	if not is_instance_valid(body) or body.sprite == null:
+		return
+	body.set_meta("fire_aura_gen", 0)
+	aura_base(body)
+
+
+
+
+
+static func shot_height(h: float) -> float:
+	return h if h <= 1.0 else pow(h, 0.4)
+
+
+func style_a_psy_bubble(shot: Node3D, h: float, cfg: = {}) -> Node3D:
+	var r: = root()
+	if r == null:
+		return null
+	var fx: = preload("res://scripts/vfx_psy_bubble.gd").new()
+	fx.shot = shot
+	fx.h = maxf(shot_height(h), 0.3)
+	fx.cfg = cfg
+	r.add_child(fx)
+	if bool(cfg.get("arcs", false)):
+		_ensure_style_a_layer()
+		var arcs: = preload("res://scripts/vfx_shadow_arcs.gd").new()
+		arcs.ball = fx
+		_sa_root.add_child(arcs)
+	return fx
+
+
+func style_a_focus_charge(body: Node3D) -> void :
+	if get_tree().current_scene == null:
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_focus_charge.gd").new()
+	fx.body = body
+	fx.generation = body.combat.prepare_gen
+	_sa_root.add_child(fx)
 
 
 func style_a_revenge_tell(body: Node3D) -> void :
@@ -2416,23 +2778,6 @@ func style_a_bolt_trail(combat: RefCounted, body: Node3D, h: float, dir: Vector3
 	fx.vp = vp
 	_sa_root.add_child(fx)
 	return fx
-
-
-
-
-
-
-func style_a_iron_slam(feet: Vector3, h: float, dir: Vector3) -> void :
-	if get_tree().current_scene == null:
-		return
-	_ensure_style_a_layer()
-	var fx: = StyleAIronSlam.new()
-	var back: = Vector3(dir.x, 0.0, dir.z)
-	back = back.normalized() * (0.1 * h) if back.length_squared() > 0.0001 else Vector3.ZERO
-	fx.ground = feet - back
-	fx.anchor = fx.ground + Vector3(0.0, 0.5 * h, 0.0)
-	fx.body_h = maxf(h, 0.1)
-	_sa_root.add_child(fx)
 
 
 
@@ -2706,7 +3051,7 @@ func _ensure_style_a_layer() -> void :
 
 
 
-func style_a_afterimage(spr: Sprite3D, at: Vector3, g: int, sa: = {}, roll: = 0.0) -> void :
+func style_a_afterimage(spr: Sprite3D, at: Vector3, g: int, sa: = {}, roll: = 0.0, life: = 0.22) -> void :
 	if spr == null or spr.texture == null:
 		return
 	var r: = root()
@@ -2741,7 +3086,7 @@ func style_a_afterimage(spr: Sprite3D, at: Vector3, g: int, sa: = {}, roll: = 0.
 		ghost.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 		ghost.global_basis = (Basis(right, Vector3.UP, back) * Basis(Vector3.BACK, roll)).scaled_local(Vector3(1.2, 0.88, 1.0))
 	var tw: = ghost.create_tween()
-	tw.tween_property(ghost, "modulate:a", 0.0, 0.22)
+	tw.tween_property(ghost, "modulate:a", 0.0, life)
 	tw.tween_callback(ghost.queue_free)
 
 
@@ -2879,6 +3224,22 @@ func wet_aura(body: Node3D, until: float, wet_only: = false) -> void :
 		fx.wet_until = maxf(fx.wet_until, until)
 
 
+
+func mud_aura(body: Node3D, until: float) -> void :
+	var fx: = body.get_node_or_null("MudAura")
+	if fx == null:
+		fx = StatDownArrows.new()
+		fx.name = "MudAura"
+		fx.body = body
+		fx.age = fx.DURATION
+		fx.wet_only = true
+		fx.mud = true
+		fx.wet_until = until
+		body.add_child(fx)
+	else:
+		fx.wet_until = maxf(fx.wet_until, until)
+
+
 func clear_wet_aura(body: Node3D) -> void :
 	for child in body.get_children():
 		if child is StatDownArrows:
@@ -2893,9 +3254,15 @@ func moon_drain(user: Node3D, target: Node3D, shares: Array[int]) -> Control:
 	var fx: = moon_fx("drain", target.sprite.global_position, target.look_height(), user)
 	fx.duration = 1.7
 	fx.shares = shares
+	fx.add_to_group("drain_return")
 	fx.gains.resize(shares.size())
 	fx.arrived.resize(shares.size())
 	fx._sheet = load("res://assets/vfx/pmd/energy_ball.png")
+
+	fx.mote_arrived.connect( func(_index: int, _amount: int):
+		if is_instance_valid(user) and user.alive():
+			user.heal_bounce()
+			Audio.play_at("sfx/battle/drain_arrive", user.global_position, 0.0, 1.0, true))
 	return fx
 
 
@@ -3017,7 +3384,8 @@ func style_a_aoe_art(kind: String, user: Node3D, at: Vector3, h: float, windup: 
 	if get_tree().current_scene == null:
 		return null
 	var paths: = {"fissure": "res://scripts/vfx_fissure.gd", "boulders": "res://scripts/vfx_boulders.gd", 
-		"blades": "res://scripts/vfx_stone_blades.gd"}
+		"blades": "res://scripts/vfx_stone_blades.gd", "chasm": "res://scripts/vfx_chasm.gd", 
+		"sheer_cold": "res://scripts/vfx_sheer_cold.gd"}
 	if not paths.has(kind):
 		return null
 	_ensure_style_a_layer()
@@ -3033,6 +3401,16 @@ func style_a_aoe_art(kind: String, user: Node3D, at: Vector3, h: float, windup: 
 
 
 
+func coin_scatter(at: Vector3, h: float) -> void :
+	var r: = root()
+	if r == null:
+		return
+	var fx: = preload("res://scripts/vfx_coins.gd").new()
+	r.add_child(fx)
+	fx.setup(at, h)
+
+
+
 func style_a_quake(at: Vector3, h: float, reach: float) -> void :
 	if get_tree().current_scene == null:
 		return
@@ -3042,10 +3420,13 @@ func style_a_quake(at: Vector3, h: float, reach: float) -> void :
 	fx.body_h = maxf(h, 0.1)
 	fx.reach = maxf(reach, 1.0)
 	_sa_root.add_child(fx)
+	var ground: = preload("res://scripts/vfx_quake_ground.gd").new()
+	root().add_child(ground)
+	ground.setup(at, maxf(reach, 1.0))
 
 
 
-func style_a_sand_pit(user: Node3D, at: Vector3, h: float, dur: float, tick: float, radius: float) -> void :
+func style_a_sand_pit(user: Node3D, at: Vector3, h: float, dur: float, tick: float, radius: float, state: = {}) -> void :
 	if get_tree().current_scene == null:
 		return
 	_ensure_style_a_layer()
@@ -3056,6 +3437,7 @@ func style_a_sand_pit(user: Node3D, at: Vector3, h: float, dur: float, tick: flo
 	fx.dur = dur
 	fx.tick = tick
 	fx.radius = radius
+	fx.state = state
 	_sa_root.add_child(fx)
 
 
@@ -3105,6 +3487,193 @@ func style_a_vine(user: Node3D, foe: Node3D, aim: Vector3, reach: float, cut_sid
 
 
 
+
+
+func style_a_vine_whip(user: Node3D, foe: Node3D, aim: Vector3, reach: float, k: int, cfg: Dictionary, delay: float, u_hit: float) -> void :
+
+	for n in get_tree().get_nodes_in_group("vine_whip_pending"):
+		if is_instance_valid(n) and n.user == user and n.idx == k and not n.launched:
+			n.remove_from_group("vine_whip_pending")
+			n.launch(foe, aim, reach, delay, u_hit)
+			return
+	var r: = root()
+	if r == null:
+		return
+	var fx: = preload("res://scripts/vfx_vine_whip.gd").new()
+	fx.user = user
+	fx.foe = foe
+	fx.aim = aim
+	fx.reach = reach
+	fx.idx = k
+	fx.arc = preload("res://scripts/combat/whip_sweep.gd").arc(cfg, k)
+	fx.cfg = cfg
+	fx.delay = delay
+	fx.u_hit = u_hit
+	r.add_child(fx)
+
+
+
+func style_a_vine_whip_drop_pending(user: Node3D) -> void :
+	for n in get_tree().get_nodes_in_group("vine_whip_pending"):
+		if is_instance_valid(n) and n.user == user and not n.launched:
+			n.queue_free()
+
+
+
+
+func style_a_vine_whip_tell(user: Node3D, vcfg: Dictionary, windup: float, tips: int) -> void :
+	var r: = root()
+	if r == null:
+		return
+	for n in get_tree().get_nodes_in_group("vine_whip_pending"):
+		if is_instance_valid(n) and n.user == user:
+			n.queue_free()
+	var cfg: Dictionary = preload("res://scripts/combat/whip_sweep.gd").config(vcfg)
+	for k in tips:
+		var fx: = preload("res://scripts/vfx_vine_whip.gd").new()
+		fx.user = user
+		fx.aim = user.aim_dir()
+		fx.idx = k
+		fx.arc = preload("res://scripts/combat/whip_sweep.gd").arc(cfg, k)
+		fx.cfg = cfg
+		fx.windup = maxf(windup, 0.05)
+		fx.launched = false
+		fx.add_to_group("vine_whip_pending")
+		r.add_child(fx)
+
+
+
+func style_a_facade_tell(user: Node3D, status: String) -> void :
+	var r: = root()
+	if r == null:
+		return
+	var fx: = preload("res://scripts/vfx_facade.gd").new()
+	fx.user = user
+	fx.status = status
+	r.add_child(fx)
+
+
+
+func style_a_sunny(user: Node3D) -> void :
+	var r: = root()
+	if r == null:
+		return
+	var fx: = preload("res://scripts/vfx_sunny.gd").new()
+	fx.user = user
+	r.add_child(fx)
+
+
+
+
+func style_a_solo_sun(user: Node3D) -> void :
+	var fx: = preload("res://scripts/vfx_sunny.gd").new()
+	fx.user = user
+	fx.solo = true
+	root().add_child(fx)
+
+
+func style_a_moonlight(user: Node3D) -> void :
+	var fx: = preload("res://scripts/vfx_sunny.gd").new()
+	fx.user = user
+	fx.moonlight = true
+	root().add_child(fx)
+
+
+func cosmic_power(user: Node3D) -> void :
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_cosmic_power.gd").new()
+	fx.user = user
+	_sa_root.add_child(fx)
+
+
+
+func style_a_protect(user: Node3D, _secs: float, eye: = false) -> void :
+	var r: = root()
+	if r == null:
+		return
+	for n in get_tree().get_nodes_in_group("protect_fx"):
+		if is_instance_valid(n) and n.user == user:
+			n.queue_free()
+	var fx: = preload("res://scripts/vfx_protect.gd").new()
+	fx.user = user
+	fx.eye = eye
+	r.add_child(fx)
+
+
+
+func style_a_protect_flash(target: Node3D) -> void :
+	for n in get_tree().get_nodes_in_group("protect_fx"):
+		if is_instance_valid(n) and n.user == target:
+			n.flash()
+
+
+
+
+func style_a_orbs_tell(user: Node3D, windup: float) -> void :
+	var r: = root()
+	if r == null:
+		return
+	for n in get_tree().get_nodes_in_group("orbs_pending"):
+		if is_instance_valid(n) and n.user == user:
+			n.queue_free()
+	var fx: = preload("res://scripts/vfx_orbs.gd").new()
+	fx.user = user
+	fx.windup = maxf(windup, 0.05)
+	fx.add_to_group("orbs_pending")
+	r.add_child(fx)
+
+
+
+func style_a_orbs_release(user: Node3D, pt: Vector3, flight: float, missed: bool) -> void :
+	for n in get_tree().get_nodes_in_group("orbs_pending"):
+		if is_instance_valid(n) and n.user == user and not n.released:
+			n.remove_from_group("orbs_pending")
+			n.release(pt, flight, missed)
+			return
+	var r: = root()
+	if r == null:
+		return
+	var fx: = preload("res://scripts/vfx_orbs.gd").new()
+	fx.user = user
+	r.add_child(fx)
+	fx.release(pt, flight, missed)
+
+
+
+
+func style_a_groove(from: Vector3, to: Vector3, travel: float, cfg: = {}) -> void :
+	var r: = root()
+	if r == null:
+		return
+	var fx: = preload("res://scripts/vfx_groove.gd").new()
+	r.add_child(fx)
+	fx.setup(from, to, travel, cfg)
+
+
+
+func style_a_fire_toss(user: Node3D, to: Vector3) -> void :
+	var r: = root()
+	if r == null:
+		return
+	var fx: = preload("res://scripts/vfx_fire_toss.gd").new()
+	fx.from = Vector3(user.global_position.x, 0.0, user.global_position.z)
+	fx.to = Vector3(to.x, 0.0, to.z)
+	r.add_child(fx)
+
+
+
+func style_a_fire_vortex(foe: Node3D, state: Dictionary, life: float) -> void :
+	var r: = root()
+	if r == null:
+		return
+	var fx: = preload("res://scripts/vfx_fire_vortex.gd").new()
+	fx.follow = foe
+	fx.state = state
+	fx.life = life
+	r.add_child(fx)
+
+
+
 func style_a_seed_shot(user: Node3D, target: Node3D) -> void :
 	if get_tree().current_scene == null:
 		return
@@ -3116,7 +3685,7 @@ func style_a_seed_shot(user: Node3D, target: Node3D) -> void :
 
 
 
-func style_a_needle(user: Node3D, target: Node3D, k: int, flight: float) -> void :
+func style_a_needle(user: Node3D, target: Node3D, k: int, flight: float, size: = 1.0, art: = "needle") -> void :
 	if get_tree().current_scene == null:
 		return
 	_ensure_style_a_layer()
@@ -3125,6 +3694,361 @@ func style_a_needle(user: Node3D, target: Node3D, k: int, flight: float) -> void
 	fx.target = target
 	fx.k = k
 	fx.flight = flight
+	fx.size_mul = size
+	fx.art = art
+	_sa_root.add_child(fx)
+
+
+
+func style_a_boulder(user: Node3D, target: Node3D, k: int, flight: float) -> void :
+	if get_tree().current_scene == null:
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_boulder_shot.gd").new()
+	fx.user = user
+	fx.target = target
+	fx.k = k
+	fx.flight = flight
+	_sa_root.add_child(fx)
+
+
+
+func style_a_egg_shot(user: Node3D, target: Node3D, k: int, flight: float) -> void :
+	if get_tree().current_scene == null:
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_egg_shot.gd").new()
+	fx.user = user
+	fx.target = target
+	fx.k = k
+	fx.flight = flight
+	_sa_root.add_child(fx)
+
+
+
+func style_a_lockon(user: Node3D, target: Node3D) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(target):
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_lockon.gd").new()
+	fx.user = user
+	fx.target = target
+	fx.body_h = maxf(target.look_height(), 0.1)
+	_sa_root.add_child(fx)
+
+
+
+func style_a_future_sight(user: Node3D, target: Node3D, strike_in: float) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(target):
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_future_sight.gd").new()
+	fx.user = user
+	fx.target = target
+	fx.body_h = maxf(target.look_height(), 0.1)
+	fx.strike_in = strike_in
+	_sa_root.add_child(fx)
+
+
+
+func style_a_mirror_coat(user: Node3D, guard: float) -> Control:
+	_ensure_style_a_layer()
+	var fx: Control = preload("res://scripts/vfx_mirror_coat.gd").new()
+	fx.user = user
+	fx.guard = guard
+	_sa_root.add_child(fx)
+	return fx
+
+
+
+func style_a_night_shade(user: Node3D, target: Node3D, delay: float) -> void :
+	_ensure_style_a_layer()
+	var fx: Control = preload("res://scripts/vfx_night_shade.gd").new()
+	fx.user = user
+	fx.target = target
+	fx.delay = delay
+	_sa_root.add_child(fx)
+
+
+
+func style_a_memento(user: Node3D, target: Node3D) -> void :
+	_ensure_style_a_layer()
+	var fx: Control = preload("res://scripts/vfx_memento.gd").new()
+	fx.user = user
+	fx.target = target
+	_sa_root.add_child(fx)
+
+
+
+func style_a_trick(user: Node3D, target: Node3D, user_item: bool, target_item: bool) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(target):
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_trick.gd").new()
+	fx.user = user
+	fx.target = target
+	fx.user_item = user_item
+	fx.target_item = target_item
+	fx.body_h = maxf(user.look_height(), 0.1)
+	_sa_root.add_child(fx)
+
+
+
+func style_a_chain(user: Node3D, target: Node3D) -> Control:
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_chain.gd").new()
+	fx.user = user
+	fx.target = target
+	fx.body_h = maxf(user.look_height(), 0.1)
+	_sa_root.add_child(fx)
+	return fx
+
+
+
+func style_a_amnesia(user: Node3D) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(user):
+		return
+	_ensure_style_a_layer()
+	var h: float = user.look_height()
+	pmd_fx("puff_white", user.global_position + Vector3(0, h * 0.7, 0), user.aim_dir() if user.has_method("aim_dir") else Vector3.RIGHT, {"scale": 0.9})
+	var fx: = preload("res://scripts/vfx_amnesia.gd").new()
+	fx.user = user
+	fx.body_h = maxf(h, 0.1)
+	_sa_root.add_child(fx)
+
+
+
+func style_a_dragon_dance(user: Node3D) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(user):
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_dragon_dance.gd").new()
+	fx.user = user
+	fx.body_h = maxf(user.look_height(), 0.1)
+	_sa_root.add_child(fx)
+
+
+
+func style_a_nightmare(target: Node3D) -> Control:
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_nightmare.gd").new()
+	fx.target = target
+	fx.body_h = maxf(target.look_height(), 0.1)
+	_sa_root.add_child(fx)
+	return fx
+
+
+
+func style_a_role_play(user: Node3D, target: Node3D, ability_name: String) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(user) or not is_instance_valid(target):
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_role_play.gd").new()
+	fx.user = user
+	fx.target = target
+	fx.ability_name = ability_name
+	_sa_root.add_child(fx)
+
+
+
+func style_a_kinesis(user: Node3D, target: Node3D) -> Control:
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_kinesis.gd").new()
+	fx.user = user
+	fx.target = target
+	_sa_root.add_child(fx)
+	return fx
+
+
+
+func style_a_recover(user: Node3D, h: float) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(user):
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_recover.gd").new()
+	fx.user = user
+	fx.body_h = maxf(h, 0.1)
+	_sa_root.add_child(fx)
+
+
+
+func style_a_mist(bodies: Array) -> void :
+	for b in bodies:
+		if not is_instance_valid(b):
+			continue
+		for old in b.get_children():
+			if old.is_in_group("style_a_mist"):
+				old.queue_free()
+		var fx: Node3D = preload("res://scripts/vfx_mist.gd").new()
+		fx.body = b
+		fx.add_to_group("style_a_mist")
+		b.add_child(fx)
+
+
+
+func style_a_perish(user: Node3D, bodies: Array) -> void :
+	if get_tree().current_scene == null:
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_perish.gd").new()
+	fx.user = user
+	fx.bodies = bodies
+	_sa_root.add_child(fx)
+
+
+
+func style_a_recycle(user: Node3D) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(user):
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_recycle.gd").new()
+	fx.user = user
+	_sa_root.add_child(fx)
+
+
+
+func style_a_tears(user: Node3D, target: Node3D) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(target):
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_tears.gd").new()
+	fx.user = user
+	fx.target = target
+	_sa_root.add_child(fx)
+
+
+
+func style_a_camouflage(user: Node3D, col: Color) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(user):
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_camouflage.gd").new()
+	fx.user = user
+	fx.col = col
+	_sa_root.add_child(fx)
+
+
+
+func style_a_refresh(user: Node3D, h: float) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(user):
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_refresh.gd").new()
+	fx.user = user
+	fx.body_h = maxf(h, 0.1)
+	_sa_root.add_child(fx)
+
+
+
+func style_a_drum(user: Node3D, h: float) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(user):
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_drum.gd").new()
+	fx.user = user
+	fx.body_h = maxf(h, 0.1)
+	_sa_root.add_child(fx)
+
+
+
+func style_a_soft_boiled(user: Node3D, h: float) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(user):
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_soft_boiled.gd").new()
+	fx.user = user
+	fx.body_h = maxf(h, 0.1)
+	_sa_root.add_child(fx)
+
+
+
+func style_a_blast(at: Vector3, h: float, radius_m: float) -> void :
+	if get_tree().current_scene == null:
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_blast.gd").new()
+	fx.at = at
+	fx.body_h = maxf(h, 0.1)
+	fx.radius_m = radius_m
+	_sa_root.add_child(fx)
+
+
+func style_a_egg_blast(foe: Node3D, h: float) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(foe):
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_egg_blast.gd").new()
+	fx.foe = foe
+	fx.body_h = maxf(h, 0.1)
+	_sa_root.add_child(fx)
+
+
+
+func style_a_waterfall(foe: Node3D, h: float) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(foe):
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_waterfall.gd").new()
+	fx.foe = foe
+	fx.body_h = maxf(h, 0.1)
+	_sa_root.add_child(fx)
+
+
+func style_a_guillotine(foe: Node3D, h: float) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(foe):
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_guillotine.gd").new()
+	fx.foe = foe
+	fx.body_h = maxf(h, 0.1)
+	_sa_root.add_child(fx)
+
+
+func style_a_hoof(foe: Node3D, h: float, cfg: = {}) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(foe):
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_hoof.gd").new()
+	fx.foe = foe
+	fx.body_h = maxf(h, 0.1)
+	fx.cfg = cfg
+	_sa_root.add_child(fx)
+
+
+
+func style_a_ingrain(user: Node3D, h: float) -> Control:
+	if get_tree().current_scene == null or not is_instance_valid(user):
+		return null
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_ingrain.gd").new()
+	fx.user = user
+	fx.body_h = maxf(h, 0.1)
+	_sa_root.add_child(fx)
+	return fx
+
+
+
+func style_a_tickle(user: Node3D, foe: Node3D) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(user) or not is_instance_valid(foe):
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_tickle.gd").new()
+	fx.user = user
+	fx.foe = foe
+	fx.body_h = user.look_height()
+	fx.foe_h = foe.look_height()
+	_sa_root.add_child(fx)
+
+
+
+func style_a_uproar(user: Node3D, h: float, i: = 0) -> void :
+	if get_tree().current_scene == null or not is_instance_valid(user):
+		return
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_uproar.gd").new()
+	fx.user = user
+	fx.body_h = maxf(h, 0.1)
+	fx.seed_i = i
 	_sa_root.add_child(fx)
 
 
@@ -3166,7 +4090,7 @@ func style_a_teleport(user: Node3D, step: Vector3) -> void :
 
 
 
-func style_a_thunder(at: Vector3, h: float, windup: float) -> Control:
+func style_a_thunder(at: Vector3, h: float, windup: float, caster: Node3D = null) -> Control:
 	if get_tree().current_scene == null:
 		return null
 	_ensure_style_a_layer()
@@ -3174,6 +4098,7 @@ func style_a_thunder(at: Vector3, h: float, windup: float) -> Control:
 	fx.anchor = at
 	fx.body_h = maxf(h, 0.1)
 	fx.windup = windup
+	fx.caster = caster
 	_sa_root.add_child(fx)
 	return fx
 
@@ -3324,3 +4249,89 @@ func turn_dust(body: Node3D, size_mult: = 0.65, opacity: = 0.6, water: = false) 
 	fx.size_mult = size_mult
 	fx.modulate.a = opacity
 	_sa_root.add_child(fx)
+
+
+
+func style_a_spore_bomb(user: Node3D, status: = "poison", drop: = false) -> Control:
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_spore_bomb.gd").new()
+	fx.user = user
+	fx.drop = drop
+	fx.powder_status = status
+	fx.arena = Battle.arena_rect
+	if not fx.arena.has_area():
+		fx.arena = Rect2(Vector2(user.global_position.x, user.global_position.z) - Vector2(12, 9), Vector2(24, 18))
+	_sa_root.add_child(fx)
+	return fx
+
+
+func mean_look_eye(target: Node3D, art: = "eye") -> Node:
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_mean_look.gd").new()
+	fx.art = art
+	fx.target = target
+	_sa_root.add_child(fx)
+	return fx
+
+
+
+func disable_seal(target: Node3D) -> Node:
+	_ensure_style_a_layer()
+	var fx: = DisableFx.new()
+	fx.target = target
+	_sa_root.add_child(fx)
+	return fx
+
+
+func sing_notes(body: Node3D) -> void :
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_sing.gd").new()
+	fx.body = body
+	_sa_root.add_child(fx)
+
+
+
+func grudge_mask(user: Node3D) -> Node:
+	for old in get_tree().get_nodes_in_group("vulpix_seal_fx"):
+		if old.kind == "grudge" and old.user == user and old.revenge < 0.0:
+			old.queue_free()
+	return _vulpix_seal(user, user, "grudge")
+
+func imprison_seals(user: Node3D) -> void :
+	var existing: = get_tree().get_nodes_in_group("vulpix_seal_fx")
+	for foe in get_tree().get_nodes_in_group("combatant"):
+		if foe.side == user.side or not foe.alive() or foe.recalling:
+			continue
+		var found: = false
+		for old in existing:
+			if old.kind == "imprison" and old.user == user and old.target == foe and old.ending < 0.0 and not old.is_queued_for_deletion():
+				found = true
+				break
+		if not found:
+			_vulpix_seal(user, foe, "imprison")
+
+func imprison_flash(target: Node3D) -> void :
+	for fx in get_tree().get_nodes_in_group("vulpix_seal_fx"):
+		if fx.kind == "imprison" and fx.target == target and fx.ending < 0.0:
+			fx.flash()
+
+func _vulpix_seal(user: Node3D, target: Node3D, kind: String) -> Node:
+	var host: = root()
+	if host == null:
+		return null
+	var fx: = preload("res://scripts/vfx_vulpix_seals.gd").new()
+	fx.user = user
+	fx.target = target
+	fx.kind = kind
+	host.add_child(fx)
+	return fx
+
+
+func foresight_scan(user: Node3D, target: Node3D, scent: = false) -> Control:
+	_ensure_style_a_layer()
+	var fx: = preload("res://scripts/vfx_foresight.gd").new()
+	fx.scent = scent
+	fx.user = user
+	fx.target = target
+	_sa_root.add_child(fx)
+	return fx

@@ -6,6 +6,7 @@ extends Control
 
 
 
+
 const YEL: = Color("ffe94a")
 const GLOW: = Color(1.0, 0.63, 0.08, 0.35)
 const ART_BOOST: = 1.25
@@ -16,6 +17,9 @@ const ARC_LIFE: = 1.1
 var anchor: = Vector3.ZERO
 var body_h: = 1.0
 var windup: = 0.5
+var caster: Node3D = null
+
+const CALL: = 0.22
 var _age: = 0.0
 var _hit_t: = -1.0
 var _foes: Array = []
@@ -38,7 +42,7 @@ func strike(foes: Array) -> void :
 	var vfx: = get_node_or_null("/root/Vfx")
 	if vfx != null:
 		vfx.style_a_seismic_ground(anchor, body_h, true)
-		vfx.style_a_contact_sheet(anchor + Vector3.UP * body_h * 0.4, body_h, Vector3.RIGHT, {"sheet": "discharge_hit", "size": 2.4})
+		vfx.style_a_contact_sheet(anchor + Vector3.UP * body_h * 0.4, body_h, Vector3.RIGHT, {"sheet": "discharge_hit", "size": 3.4})
 
 
 func _process(delta: float) -> void :
@@ -89,32 +93,6 @@ func _stroke(pts: PackedVector2Array, w: float, a: float) -> void :
 	draw_polyline(pts, Color(1, 1, 1, a), w * 0.45, true)
 
 
-func _puff(p: Vector2, r: float, rgb: Color, hi: Color, a: float) -> void :
-	draw_circle(p, r, Color(rgb, a))
-	draw_circle(p + Vector2( - r * 0.18, - r * 0.28), r * 0.62, Color(hi, a * 0.55))
-
-
-
-func _cloud(c: Vector2, w: float, a: float, flash: float) -> void :
-	var layers: = [[0, Color8(16, 19, 32), Color8(40, 46, 66)], [1, Color8(34, 40, 62), Color8(84, 94, 128)], 
-		[2, Color8(58, 68, 98), Color8(150, 162, 196)]]
-	var t: = _age
-	for L in layers:
-		var layer: int = L[0]
-		var n: = 10 + layer * 6
-		for i in n:
-			var q: = float(i) / (n - 1) - 0.5
-			var ox: = q * w * (0.95 - 0.12 * layer) + sin(t * 1.3 + i * 2.1 + layer) * w * 0.015
-			var oy: = (w * 0.1 if layer == 0 else - layer * w * 0.07) + cos(i * 1.9 + layer) * w * 0.045 + sin(t * 2.0 + i) * w * 0.01
-			var r: = w * (0.1 + 0.07 * absf(sin(i * 2.3 + layer * 1.7))) * (1.25 if layer == 0 else 1.0)
-			var f: = flash * (1.0 - absf(q) * 1.1)
-			var rgb: Color = L[1]
-			var hi: Color = L[2]
-			rgb = Color(minf(1.0, rgb.r + f * 0.59), minf(1.0, rgb.g + f * 0.59), minf(1.0, rgb.b + f * 0.12))
-			hi = Color(minf(1.0, hi.r + f * 0.59), minf(1.0, hi.g + f * 0.59), minf(1.0, hi.b + f * 0.16))
-			_puff(c + Vector2(ox, oy), r, rgb, hi, a * 0.95)
-
-
 func _draw() -> void :
 	var cam: = _cam()
 	if cam == null or cam.is_position_behind(anchor):
@@ -125,25 +103,24 @@ func _draw() -> void :
 	top.y = minf(top.y, feet.y - hpx * 2.4)
 	var fxc: = feet + Vector2(0, - hpx * 0.5)
 	var struck: = _hit_t >= 0.0
-	var g: = _ease(_age / maxf(windup, 0.001)) if not struck else 1.0 - clampf(_hit_t / 0.5, 0.0, 1.0)
-	if g > 0.0:
-		var lit: = 0.0
-		if not struck and int(_age / 0.13) % 3 == 0:
-			lit = 0.75
-		elif struck and _hit_t < 0.16:
-			lit = 1.0
-		_cloud(top, hpx * 2.5 * (0.35 + 0.65 * g), g, lit)
-		if lit > 0.0 and not struck:
-			var seed: = floorf(_age / 0.13)
-			var xx: = top.x + (_rnd(seed) - 0.5) * hpx * 1.4
-			_stroke(_jag(Vector2(xx, top.y - hpx * 0.1), Vector2(xx + (_rnd(seed + 4.0) - 0.5) * hpx * 0.5, top.y + hpx * 0.3), seed, hpx * 0.08, 4), 
-				maxf(1.5, hpx * 0.04), 0.8)
+	var sky_top: = Vector2(top.x, - hpx * 0.4)
+	_charge(hpx)
+
+	var glow: = 0.0
+	if not struck and _age >= windup:
+		glow = clampf((_age - windup) / CALL, 0.0, 1.0)
+	elif struck:
+		glow = 1.0 - clampf(_hit_t / 0.3, 0.0, 1.0)
+	if glow > 0.0:
+		for i in 6:
+			var r: = hpx * (0.6 + i * 0.45)
+			draw_circle(Vector2(top.x, maxf(top.y - hpx * 0.8, 0.0)), r, Color(1.0, 0.98, 0.78, 0.09 * glow))
 	if not struck:
 		return
 	if _hit_t < BOLT_LIFE:
 		var a: = 1.0 - clampf((_hit_t - 0.16) / 0.26, 0.0, 1.0)
 		var seed: = floorf(_hit_t / 0.045) * 13.0
-		var start: = top + Vector2(0, hpx * 0.3)
+		var start: = sky_top
 		var end: = feet + Vector2((_rnd(seed) - 0.5) * hpx * 0.1, 0)
 		var n: = maxi(6, roundi(start.distance_to(end) / (hpx * 0.22)))
 		var pts: = _jag(start, end, seed, hpx * 0.18, n)
@@ -154,9 +131,39 @@ func _draw() -> void :
 			var an: = PI * 0.5 + (_rnd(seed + k) - 0.5) * 2.4
 			var tip: Vector2 = pts[i] + Vector2(cos(an), sin(an)) * hpx * (0.5 + _rnd(seed + k * 5.0) * 0.6)
 			_stroke(_jag(pts[i], tip, seed + k, hpx * 0.1, 4), w * 0.35, a * 0.85)
-		draw_rect(Rect2(fxc.x - hpx * 0.18, top.y, hpx * 0.36, feet.y - top.y), Color(1.0, 0.965, 0.75, a * 0.5))
+		draw_rect(Rect2(fxc.x - hpx * 0.18, sky_top.y, hpx * 0.36, feet.y - sky_top.y), Color(1.0, 0.965, 0.75, a * 0.5))
 	_ground_arcs(feet, hpx)
 	_bone_flash()
+
+
+
+
+func _charge(hpx_foe: float) -> void :
+	if not is_instance_valid(caster) or caster.sprite == null:
+		return
+	var cam: = _cam()
+	var feet: = cam.unproject_position(caster.sprite.global_position)
+	var head: = cam.unproject_position(caster.sprite.global_position + Vector3.UP * caster.look_height())
+	var h: = maxf(absf(feet.y - head.y) * ART_BOOST, ART_MIN_PX * 0.6)
+	var mid: = feet.lerp(head, 0.5)
+	if _age < windup and _hit_t < 0.0:
+		var k: = _age / maxf(windup, 0.001)
+		var ph: = floorf(_age / 0.04)
+		for i in 5:
+			if _rnd(ph * 3.0 + i) > 0.35 + 0.5 * k:
+				continue
+			var an: = _rnd(ph + i * 7.0) * TAU
+			var r0: = h * 0.25
+			var r1: = h * (0.45 + 0.25 * k)
+			_stroke(_jag(mid + Vector2(cos(an), sin(an)) * r0, mid + Vector2(cos(an), sin(an)) * r1, ph + i, h * 0.06, 4), 
+				maxf(1.5, h * 0.035 * (1.0 + k)), 0.9)
+	var up: = _age - windup
+	if up >= 0.0 and up < CALL:
+		var a: = 1.0 if up < CALL * 0.7 else 1.0 - (up - CALL * 0.7) / (CALL * 0.3)
+		var seed: = floorf(up / 0.04) * 11.0
+		var from: = head + Vector2(0, h * 0.1)
+		var to: = Vector2(from.x + h * 0.4, - h * 0.5)
+		_stroke(_jag(from, to, seed, h * 0.15, maxi(6, roundi(from.distance_to(to) / (h * 0.3)))), maxf(3.0, hpx_foe * 0.16), a)
 
 
 

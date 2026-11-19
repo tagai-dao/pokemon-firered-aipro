@@ -35,6 +35,8 @@ static func can_ride(sp: String) -> bool:
 
 
 var species: = ""
+
+var shiny: = false
 var speed: = 0.0
 
 var weight: = 40.0
@@ -78,7 +80,7 @@ var _heading := 0.0
 
 
 
-func setup(sp: String) -> bool:
+func setup(sp: String, shiny_look: = false) -> bool:
 	var parsed: = data()
 	if not can_ride(sp):
 		return false
@@ -86,6 +88,7 @@ func setup(sp: String) -> bool:
 	if d.get("seat") == null:
 		return false
 	species = sp
+	shiny = shiny_look
 	speed = float(d.get("speed", 0.0))
 	air = bool(d.get("air", false))
 	mode = String(d.get("mode", "land"))
@@ -94,7 +97,7 @@ func setup(sp: String) -> bool:
 	_front = d["front"]
 	_cuts = d.get("foreground", [])
 	_foreground_frames = d.get("foreground_frames", {})
-	var look: = PokemonSprites.spec(sp)
+	var look: = PokemonSprites.spec(sp, shiny)
 	_look = look
 	var pmd: Dictionary = look.get("pmd", {})
 	_idle = pmd.get("Idle", {})

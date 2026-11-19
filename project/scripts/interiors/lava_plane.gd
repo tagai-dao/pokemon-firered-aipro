@@ -43,8 +43,7 @@ func _rebuild() -> void :
 	pm.size = size
 	mi.mesh = pm
 	SpikeLog.mark("shader_new:lava_plane")
-	var sh: = Shader.new()
-	sh.code = SHADER
+	var sh: Shader = preload("res://scripts/perf/shader_cache.gd").of(SHADER)
 	var mat: = ShaderMaterial.new()
 	mat.shader = sh
 	mat.set_shader_parameter("strip", STRIP)

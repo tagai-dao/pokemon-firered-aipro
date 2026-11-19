@@ -47,8 +47,7 @@ func setup(discs: Array) -> void :
 	global_transform = Transform3D.IDENTITY
 	_ring_mat = _glow_mat(Color(0.72, 0.45, 1.0, 0.9))
 	SpikeLog.mark("shader_new:vfx_teleport_discs")
-	_beam_shader = Shader.new()
-	_beam_shader.code = BEAM_SHADER
+	_beam_shader = preload("res://scripts/perf/shader_cache.gd").of(BEAM_SHADER)
 	var cover: = StandardMaterial3D.new()
 	cover.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	cover.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA

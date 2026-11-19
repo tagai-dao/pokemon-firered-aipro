@@ -28,6 +28,7 @@ const CRACKS: = 14
 const MUSIC_KEY: = "mewtwo_escape"
 
 var _vp: SubViewport
+var _cont: SubViewportContainer
 var _cam: Camera3D
 var _tank: Node3D
 var _mewtwo: Sprite3D
@@ -60,15 +61,33 @@ var _aura_mat: ShaderMaterial
 var _rising: = false
 
 
+
+var _screen_ok: = false
+var _aborted: = false
+
+
 func _ready() -> void :
 	layer = 60
 	_load_pmd()
 	_build_ui()
 	_build_world()
+	_screen_ok = _cover != null and _card != null and _box != null and _vp != null and _cam != null
+	if not _screen_ok:
+		push_error("[cine] mewtwo escape: the scene did not build (cover=%s card=%s box=%s vp=%s cam=%s)" % [
+			_cover != null, _card != null, _box != null, _vp != null, _cam != null])
 
 
 
 func play() -> void :
+	if not _screen_ok or _aborted:
+
+
+		push_error("[cine] mewtwo escape skipped: no screen")
+		finished.emit()
+		queue_free()
+		return
+	var t0: = Time.get_ticks_msec()
+	print("[cine] mewtwo escape start")
 	await _card_scene()
 	Audio.push_music(MUSIC_KEY, "music/lavender_town", 1.5)
 	await _fade_cover(0.0, 1.6)
@@ -91,6 +110,14 @@ func play() -> void :
 	await _wait(0.6)
 	await _fade_cover(1.0, 1.4)
 	Audio.pop_music(MUSIC_KEY, 1.5)
+	print("[cine] mewtwo escape done in %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))
+	finished.emit()
+	queue_free()
+
+
+
+func abort() -> void :
+	_aborted = true
 	finished.emit()
 	queue_free()
 
@@ -256,6 +283,19 @@ func _shockwave(at: Vector3, flat: bool, radius: float) -> void :
 
 
 func _process(delta: float) -> void :
+	if not _screen_ok or _aborted:
+		return
+
+
+
+
+	var want: = get_viewport().get_visible_rect().size
+	if want.x >= 8.0 and (_cont.size.x < 8.0 or _cont.size.y < 8.0):
+		_cont.position = Vector2.ZERO
+		_cont.size = want
+		_vp.size = Vector2i(want)
+	elif _vp.size.x < 8 and want.x >= 8.0:
+		_vp.size = Vector2i(want)
 	_t += delta
 	_update_mewtwo(delta)
 	_update_aura()
@@ -289,6 +329,7 @@ func _process(delta: float) -> void :
 
 func _build_ui() -> void :
 	var cont: = SubViewportContainer.new()
+	_cont = cont
 	cont.stretch = true
 	cont.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(cont)
@@ -506,7 +547,11 @@ func _build_giovanni() -> void :
 
 func _load_pmd() -> void :
 	var f: = FileAccess.open(PMD_DIR + "anims.json", FileAccess.READ)
-	_anims = JSON.parse_string(f.get_as_text())
+	if f == null:
+		push_error("[cine] mewtwo escape: %sanims.json is missing" % PMD_DIR)
+		return
+	var parsed = JSON.parse_string(f.get_as_text())
+	_anims = parsed if parsed is Dictionary else {}
 	for a in ["Idle", "Charge", "Hover"]:
 		_tex[a] = load(PMD_DIR + "%s-Anim.png" % a)
 
@@ -518,7 +563,9 @@ func _play(a: String) -> void :
 
 
 func _update_mewtwo(delta: float) -> void :
-	var d: Dictionary = _anims[_anim]
+	var d = _anims.get(_anim)
+	if not (d is Dictionary) or not d.has("durations"):
+		return
 	var durs: Array = d["durations"]
 	var total: = 0.0
 	for x in durs:

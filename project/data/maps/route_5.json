@@ -1662,7 +1662,7 @@
     -385.2
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -1672,7 +1672,7 @@
     -384.6
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -1702,7 +1702,7 @@
     -357.0
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -1744,7 +1744,7 @@
     -317.0
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2115,7 +2115,7 @@
     -329.0
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2125,7 +2125,7 @@
     -312.0
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2135,7 +2135,7 @@
     -337.0
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2145,7 +2145,7 @@
     -335.6
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2155,7 +2155,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2165,7 +2165,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2175,7 +2175,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2185,7 +2185,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2195,7 +2195,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2205,7 +2205,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2215,7 +2215,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2225,7 +2225,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2235,7 +2235,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2245,7 +2245,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2255,7 +2255,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2265,7 +2265,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2275,7 +2275,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2285,7 +2285,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2295,7 +2295,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2305,7 +2305,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2315,7 +2315,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2325,7 +2325,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2335,7 +2335,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2345,7 +2345,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2355,7 +2355,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2365,7 +2365,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2375,7 +2375,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2385,7 +2385,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2395,7 +2395,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2405,7 +2405,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2415,7 +2415,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2425,7 +2425,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2435,7 +2435,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -2445,7 +2445,7 @@
     -306.4
    ],
    "scale": 1.1199999999999999,
-   "collide": "round",
+   "cover": true,
    "y": 0.0
   },
   {
@@ -3438,21 +3438,6 @@
   }
  ],
  "npcs": [
-  {
-   "name": "Day-Care Lady",
-   "node": "NPC_DayCareLady",
-   "pos": [
-    470.0,
-    -340.0
-   ],
-   "sprite": "npc_girl.png",
-   "facing": 0,
-   "lines": [
-    "Welcome to the POKéMON DAY CARE!",
-    "Leave a POKéMON and we'll raise it while you travel."
-   ],
-   "y": 0.0
-  },
   {
    "name": "Hiker",
    "node": "NPC_Hiker5",

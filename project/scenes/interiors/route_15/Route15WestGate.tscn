@@ -10,10 +10,10 @@
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="8"]
 [ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="9"]
 
-[node name="Route15WestGate" type="Node3D" unique_id=1237860158]
+[node name="Route15WestGate" type="Node3D" unique_id=699250131]
 metadata/music = "None"
 
-[node name="Room" type="Node3D" parent="." unique_id=805517231]
+[node name="Room" type="Node3D" parent="." unique_id=1991183067]
 script = ExtResource("1")
 size = Vector2(12, 9)
 layout_quarter_turns = 3
@@ -25,64 +25,64 @@ exit_north_width = 4.0
 wainscot_height = 0.7
 wainscot_color = Color(0.55, 0.58, 0.62, 1)
 
-[node name="Props" type="Node3D" parent="." unique_id=2036827511]
+[node name="Props" type="Node3D" parent="." unique_id=32709221]
 
-[node name="RunnerEdge" type="Node3D" parent="Props" unique_id=1808806026]
+[node name="RunnerEdge" type="Node3D" parent="Props" unique_id=672857029]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.011, 0)
 script = ExtResource("4")
 size = Vector3(10.2, 0.02, 4.3)
 color = Color(0.62, 0.52, 0.34, 1)
 collide = false
 
-[node name="Runner" type="Node3D" parent="Props" unique_id=109318930]
+[node name="Runner" type="Node3D" parent="Props" unique_id=1123663321]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.017, 0)
 script = ExtResource("4")
 size = Vector3(10, 0.02, 4)
 color = Color(0.64, 0.48, 0.3, 1)
 collide = false
 
-[node name="PlantNW" type="Node3D" parent="Props" unique_id=585891086]
+[node name="PlantNW" type="Node3D" parent="Props" unique_id=1696393657]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, -3.7)
 script = ExtResource("5")
 model = "furniture/pottedPlant"
 rot = 270.0
 model_scale = 2.4
 
-[node name="PlantSE" type="Node3D" parent="Props" unique_id=1683533186]
+[node name="PlantSE" type="Node3D" parent="Props" unique_id=287572655]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, 3.7)
 script = ExtResource("5")
 model = "furniture/pottedPlant"
 rot = 270.0
 model_scale = 2.4
 
-[node name="Lamp0" type="OmniLight3D" parent="." unique_id=1747764881]
+[node name="Lamp0" type="OmniLight3D" parent="." unique_id=1417199327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 light_color = Color(1, 0.86, 0.68, 1)
 light_energy = 0.8
 omni_range = 14.0
 
-[node name="NPC_Policeman" parent="." unique_id=1200765988 instance=ExtResource("6")]
+[node name="NPC_Policeman" parent="." unique_id=1019773751 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -3.3)
 npc_name = "Policeman"
 sprite_sheet = ExtResource("7")
 lines = PackedStringArray("Are you the kid who\'s working on a POKéDEX?", "PROF. OAK\'s AIDE came by here.")
 
-[node name="NorthDoor" parent="." unique_id=461400525 instance=ExtResource("8")]
+[node name="NorthDoor" parent="." unique_id=349239873 instance=ExtResource("8")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.65, 0, 0)
 target_scene = "res://scenes/world/overworld.tscn"
 target_spawn = "r15_gate_w_north_out"
 
-[node name="r15_gate_w_in" type="Marker3D" parent="." unique_id=176719959]
+[node name="r15_gate_w_in" type="Marker3D" parent="." unique_id=910072705]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, 0)
 script = ExtResource("9")
 facing = 2
 
-[node name="r15_gate_w_north_in" type="Marker3D" parent="." unique_id=1825553078]
+[node name="r15_gate_w_north_in" type="Marker3D" parent="." unique_id=833598606]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 0)
 script = ExtResource("9")
 facing = 1
 
-[node name="ExitDoor" parent="." unique_id=1349186820 instance=ExtResource("8")]
+[node name="ExitDoor" parent="." unique_id=1788953363 instance=ExtResource("8")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.65, 0, 0)
 target_scene = "res://scenes/world/overworld.tscn"
 target_spawn = "r15_gate_w_out"

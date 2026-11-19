@@ -134,6 +134,8 @@ func show_menu_brand() -> void:
 
 
 func show_press_start(on: bool) -> void :
+	if on:
+		_emblem.hide()
 	_press_on = on
 	_press.visible = on
 

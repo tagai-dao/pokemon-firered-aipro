@@ -12,6 +12,8 @@ const LODGE_FADE: = 0.18
 
 var user: Node3D
 var target: Node3D
+var art: = "needle"
+var size_mul: = 1.0
 var k: = 0
 var flight: = 0.3
 var _age: = 0.0
@@ -34,7 +36,8 @@ func _mouth() -> Vector3:
 func _process(delta: float) -> void :
 	var b: = get_node_or_null("/root/Battle")
 	_age += delta * (b.fight_speed() if b != null else 1.0)
-	if _age > flight + LODGE + LODGE_FADE or not is_instance_valid(user) or not is_instance_valid(target):
+	var life: = flight + 0.12 if art == "bone" else flight + LODGE + LODGE_FADE
+	if _age > life or not is_instance_valid(user) or not is_instance_valid(target):
 		queue_free()
 		return
 	queue_redraw()
@@ -46,12 +49,15 @@ func _draw() -> void :
 		return
 	var feet: Vector3 = user.sprite.global_position
 	var hpx: = maxf(absf(cam.unproject_position(feet + Vector3.UP * user.look_height()).y - cam.unproject_position(feet).y) * ART_BOOST, ART_MIN_PX)
-	var len: = hpx * 0.62
+	var len: = hpx * 0.62 * size_mul
 	var off: = Vector2((k - 1) * hpx * 0.06, (k - 1) * hpx * 0.2)
 	var a: = cam.unproject_position(_from) + Vector2(0, (k - 1) * hpx * 0.12)
 	var foe: = cam.unproject_position(target.global_position + Vector3.UP * target.look_height() * 0.5)
 	var z: = foe + off
 	var ang: = (z - a).angle()
+	if art == "bone":
+		_draw_bone(a, z, hpx)
+		return
 	if _age < flight:
 		var p: = _age / flight
 		for i in range(3, 0, -1):
@@ -60,6 +66,31 @@ func _draw() -> void :
 	else:
 		var q: = clampf((_age - flight - LODGE) / LODGE_FADE, 0.0, 1.0)
 		_needle(z - Vector2(cos(ang), sin(ang)) * len * 0.25, ang, len, 1.0 - q, 0)
+
+
+
+
+func _draw_bone(a: Vector2, z: Vector2, hpx: float) -> void :
+	var u: = maxf(2.0, roundf(hpx * size_mul / 24.0))
+	if _age >= flight:
+		var q: = clampf((_age - flight) / 0.12, 0.0, 1.0)
+		for i in 5:
+			var an: = float(i) / 5.0 * TAU + 0.5
+			var at: = z + Vector2(cos(an), sin(an)) * u * 5.0 * q
+			draw_rect(Rect2(at.round() - Vector2(u, u) * 0.5, Vector2(u, u)), Color("f4ecd0", 1.0 - q))
+		return
+	var p: = _age / flight
+	var c: = a.lerp(z, p) + Vector2(0.0, - sin(p * PI) * hpx * 0.25)
+	var spin: = _age * 22.0 + float(k) * 1.3
+	draw_set_transform(c, spin, Vector2.ONE)
+	var bone: = Color("f4ecd0")
+	var shade: = Color("c8b890")
+	draw_rect(Rect2( - u * 4.0, - u * 0.8, u * 8.0, u * 1.6), bone)
+	for side in [-1.0, 1.0]:
+		draw_rect(Rect2(side * u * 4.0 - u * 1.2, - u * 1.9, u * 2.4, u * 1.6), bone)
+		draw_rect(Rect2(side * u * 4.0 - u * 1.2, u * 0.3, u * 2.4, u * 1.6), bone)
+		draw_rect(Rect2(side * u * 4.0 - u * 1.2, u * 1.4, u * 2.4, u * 0.5), shade)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 func _needle(at: Vector2, ang: float, size: float, alpha: float, frame: int) -> void :
