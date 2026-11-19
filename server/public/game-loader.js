@@ -174,16 +174,20 @@
         signal.addEventListener('abort', cancel, {once: true});
         if (signal.aborted) cancel();
         let timer;
-        const watchdog = () => {
+        const watchdog = (firstByte = false) => {
             clearTimeout(timer);
-            timer = setTimeout(cancel, 60000 + 10000 * attempt);
+            timer = setTimeout(cancel, (firstByte ? 18000 : 30000) + 10000 * attempt);
         };
         try {
-            watchdog();
+            watchdog(true);
             const start = partial.loaded;
             const headers = start ? {Range: 'bytes=' + start + '-'} : {};
-            const response = await fetch(part.url, {signal: controller.signal, credentials: 'omit', headers, cache: attempt ? 'reload' : 'default'});
-            if (!response.ok || !response.body) throw new Error('HTTP ' + response.status);
+            const url = start ? part.url.replace('/payload/sha256/', '/_resume/sha256/') : part.url;
+            const response = await fetch(url, {signal: controller.signal, credentials: 'omit', headers, cache: attempt ? 'reload' : 'default'});
+            if (!response.ok || !response.body) {
+                if (start && response.status === 416) partial.loaded = 0;
+                throw new Error('HTTP ' + response.status);
+            }
             if (response.status === 206) {
                 const expected = 'bytes ' + start + '-' + (part.bytes - 1) + '/' + part.bytes;
                 if (response.headers.get('Content-Range') !== expected) {
@@ -305,8 +309,7 @@
             }
             return false;
         }
-        async function load({part, store}) {
-            const partial = {data: new Uint8Array(part.bytes), loaded: 0};
+        async function load({part, store, partial = {data: new Uint8Array(part.bytes), loaded: 0}}) {
             for (let attempt = 0; attempt < 5; attempt++) {
                 if (abort.signal.aborted) throw new Error('Cancelled');
                 try {
@@ -338,15 +341,15 @@
             const controller = new AbortController();
             const cancel = () => controller.abort();
             abort.signal.addEventListener('abort', cancel, {once:true});
-            let timer, reader;
-            const touch = () => { clearTimeout(timer); timer = setTimeout(cancel, 60000); };
+            let timer, reader, buffer, offset = 0;
+            const touch = () => { clearTimeout(timer); timer = setTimeout(cancel, 15000); };
             try {
                 if (abort.signal.aborted) return;
                 touch();
                 const response = await fetch(bundle.url, {credentials:'omit', signal:controller.signal});
                 if (!response.ok || !response.body) throw Error('Bundle unavailable');
                 reader = response.body.getReader();
-                let buffer, offset = 0;
+
                 while (missing.length) {
                     const {value, done} = await reader.read();
                     if (done) throw Error('Incomplete bundle');
@@ -362,7 +365,8 @@
                         pending.set(bundle.url, offset);
                         report(length);
                         if (offset === buffer.length) {
-                            store(await unpack(part, buffer));
+                            const content = await unpack(part, buffer);
+                            store(content);
                             completed += part.bytes;
                             pending.delete(bundle.url);
                             missing.shift();
@@ -373,6 +377,7 @@
                     }
                 }
             } catch {
+                if (offset > 0 && offset < buffer.length) missing[0].partial = {data:buffer, loaded:offset};
                 if (!abort.signal.aborted) retries++;
             } finally {
                 clearTimeout(timer);

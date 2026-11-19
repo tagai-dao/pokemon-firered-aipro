@@ -9,6 +9,7 @@ func _run() -> void:
 		"CERULEAN CITY POKéMON GYM\\lLEADER: MISTY\\pThe Tomboyish Mermaid!": "华蓝市宝可梦道馆\n馆主：小霞\n活泼俏皮的美人鱼！",
 		"Do you need some game COINS?\nWould you like to buy some?\n(You have ₽381.)": "想买游戏代币吗？（你有₽381。）",
 		"Are you off to ROCK TUNNEL, too?\\pHa?": "你也要去岩山隧道吗？\n啊？",
+		"Welcome to SAFFRON POKéMON GYM!": "欢迎来到金黄市宝可梦道馆！",
 		"PEWTER CITY POKé MART": "深灰市友好商店",
 	}
 	for locale in ["zh_CN", "en"]:

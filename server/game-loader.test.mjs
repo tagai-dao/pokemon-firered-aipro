@@ -74,10 +74,13 @@ test('an interrupted bundle keeps the verified prefix and fetches only the missi
     const window = {addEventListener(){},DecompressionStream,aiproBuildPayload:[file,{size:0,parts:[]}]};
     const element = {after(){}, setAttribute(){}, removeAttribute(){}};
     const requests = [], saved = [];
-    const fetch = async url => {
+    const fetch = async (url, options) => {
         requests.push(url);
-        if (url === '/batch') return new Response(bytes);
-        if (url === next.url) return new Response(second);
+        if (url === '/batch') return new Response(Buffer.concat([bytes, second.subarray(0,73)]));
+        if (url === next.url.replace('/payload/', '/_resume/')) {
+            assert.equal(options.headers.Range, 'bytes=73-');
+            return new Response(second.subarray(73), {status:206, headers:{'Content-Range':'bytes 73-1199/1200'}});
+        }
         throw Error('Unexpected request');
     };
     vm.runInNewContext(loader, {window,document:{createElement:()=>element,getElementById:()=>element},
@@ -92,6 +95,6 @@ test('an interrupted bundle keeps the verified prefix and fetches only the missi
         assert.deepEqual(data.subarray(bytes.length),second);
     },copyToFS(){}, async start(){started=true;}}, {args:[]}, {});
     assert.equal(started,true);
-    assert.deepEqual(requests,['/batch',next.url]);
+    assert.deepEqual(requests,['/batch',next.url.replace('/payload/', '/_resume/')]);
     assert.deepEqual(saved,[part.url,next.url]);
 });

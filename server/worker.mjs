@@ -83,7 +83,7 @@ async function gameAsset(req, env, pathname, player) {
             html = html.replace('src="index.js"', 'src="index.js?payload=2"')
                 .replace('engine.startGame({', 'window.aiproStartGame(engine, GODOT_CONFIG, {')
                 .replace("setStatusMode('notice');", "setStatusMode('notice'); window.aiproAddLoadRetry(statusNotice);")
-                .replace('</head>', '<style>.aipro-load-detail{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:white;text-shadow:0 1px 3px black;font:16px system-ui;pointer-events:none} #status-notice button{margin-top:1em;padding:0.5em 1em}</style><script>window.aiproBuildPayload=' + JSON.stringify(payload) + ';window.aiproRegions=' + JSON.stringify(regions) + ';</script><script src="/public/game-loader.js?v=8"></script></head>');
+                .replace('</head>', '<style>.aipro-load-detail{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:white;text-shadow:0 1px 3px black;font:16px system-ui;pointer-events:none} #status-notice button{margin-top:1em;padding:0.5em 1em}</style><script>window.aiproBuildPayload=' + JSON.stringify(payload) + ';window.aiproRegions=' + JSON.stringify(regions) + ';</script><script src="/public/game-loader.js?v=9"></script></head>');
         }
         return new Response(html.replace('</head>', installHead + '<script>window.aiproPlayer=' + JSON.stringify(player ?? '') + ';</script><script src="/game-login.js"></script></head>'), {headers});
     }
@@ -110,6 +110,25 @@ export default {
     async fetch(req, env) {
         const url = new URL(req.url);
         const path = url.pathname;
+        if (req.method === 'GET' && /^\/_resume\/sha256\/[a-f0-9]{64}\.bin$/.test(path)) {
+            const range = /^bytes=(\d{1,7})-$/.exec(req.headers.get('Range') || '');
+            if (!range) return new Response(null, {status:416});
+            const source = new URL(path.replace('/_resume/', '/payload/'), url);
+            const response = await env.GAME_ASSETS.fetch(new Request(source, {headers:{'Accept-Encoding':'identity'}}));
+            if (!response.ok) return new Response(null, {status:response.status});
+            const size = Number(response.headers.get('Content-Length'));
+            const start = Number(range[1]);
+            if (!Number.isSafeInteger(size) || size <= start || size > 1048576) {
+                await response.body?.cancel();
+                return new Response(null, {status:416});
+            }
+            const bytes = new Uint8Array(await response.arrayBuffer());
+            if (bytes.length !== size) return new Response(null, {status:502});
+            return new Response(bytes.subarray(start), {status:206, headers:{
+                'Content-Type':'application/octet-stream', 'Cache-Control':'no-store, no-transform',
+                'Content-Range': 'bytes ' + start + '-' + (size - 1) + '/' + size,
+            }});
+        }
         const origin = req.headers.get('Origin');
         const cors = {'Access-Control-Allow-Origin': env.TAGAI_ORIGIN, Vary: 'Origin'};
         const session = await readSession(req, env);

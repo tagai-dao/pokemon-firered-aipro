@@ -120,3 +120,17 @@ test('login binds the redirect to the originating browser, and two players excha
         assert.equal((await call(room + '?pin=1234','DELETE',null,env.GAME_ORIGIN,host)).status,200);
     }
 });
+
+test('partial download only returns the requested suffix even when static assets ignore Range', async () => {
+    const name = 'b'.repeat(64) + '.bin';
+    const env = {GAME_ASSETS:{fetch:async req=>{
+        assert.equal(new URL(req.url).pathname,'/payload/sha256/' + name);
+        return new Response(new Uint8Array([1,2,3,4,5]),{headers:{'Content-Length':'5'}});
+    }}};
+    const request = start => new Request('https://test.invalid/_resume/sha256/' + name,{headers:{Range:'bytes='+start+'-'}});
+    const response = await worker.fetch(request(2),env);
+    assert.equal(response.status,206);
+    assert.equal(response.headers.get('Content-Range'),'bytes 2-4/5');
+    assert.deepEqual([...new Uint8Array(await response.arrayBuffer())],[3,4,5]);
+    assert.equal((await worker.fetch(request(5),env)).status,416);
+});
