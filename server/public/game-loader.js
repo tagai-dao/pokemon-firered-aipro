@@ -93,7 +93,7 @@
         window.aiproRecoveryEnabled = true;
         window.aiproReadCheckpoint = () => read()?.save ?? '';
         window.aiproRecordCheckpoint = save => {
-            try { localStorage.setItem(key, JSON.stringify({time: Date.now(), save})); }
+            try { localStorage.setItem(key, JSON.stringify({time: Date.now(), save})); window.aiproCheckpointRecorded?.(); }
             catch { /* The normal save remains available. */ }
         };
         window.aiproClearCheckpoint = () => {

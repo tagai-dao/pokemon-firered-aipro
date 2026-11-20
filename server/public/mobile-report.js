@@ -11,7 +11,7 @@
     const previous = read('sessionStorage', key) || read('localStorage', key);
     const navigation = performance.getEntriesByType('navigation')[0]?.type || 'unknown';
     const run = {build:location.pathname.split('/')[2], start:new Date().toISOString(),
-        navigation, discarded:document.wasDiscarded === true, events:[]};
+        navigation, discarded:typeof document.wasDiscarded === 'boolean' ? document.wasDiscarded : null, events:[]};
     const suspect = previous && (navigation === 'reload' || run.discarded ||
         (!previous.exited && Date.now() - previous.last < 15 * 60 * 1000));
     if (suspect) write('localStorage', key + '-incident', previous);
@@ -26,6 +26,22 @@
         persist();
     }
     window.aiproReportStage = note;
+    let awaitingCheckpoint = false;
+    window.aiproBattlePrint = (...args) => {
+        console.log(...args);
+        const line = String(args[0]);
+        if (line.startsWith('[battle] fight!')) note('battle/fighting');
+        if (/^\[battle\] end: (won|lost|caught|fled|aborted)$/.test(line)) {
+            run.lastBattle = {time:new Date().toISOString(), result:line.slice(14)};
+            awaitingCheckpoint = true;
+            note('battle/end/' + run.lastBattle.result);
+        }
+    };
+    window.aiproCheckpointRecorded = () => {
+        if (!awaitingCheckpoint) return;
+        awaitingCheckpoint = false;
+        note('battle/first-safe-checkpoint');
+    };
     note('page-open');
     setInterval(() => { if (!document.hidden) persist(); }, 10000);
     document.addEventListener('visibilitychange', () => note(document.visibilityState));
@@ -36,6 +52,18 @@
     window.addEventListener('error', e => note('error/' + (e.error?.name || 'resource') + '/' + (e.lineno || 0)));
     window.addEventListener('unhandledrejection', e => note('rejection/' + (e.reason instanceof Error ? e.reason.name : 'unknown')));
     document.addEventListener('DOMContentLoaded', () => {
+        const canvas = document.getElementById('canvas');
+        if (canvas) {
+            document.documentElement.style.overscrollBehaviorX = 'none';
+            document.body.style.overscrollBehaviorX = 'none';
+            canvas.addEventListener('touchstart', event => {
+                const x = event.changedTouches[0]?.clientX;
+                if (event.cancelable && (x <= 24 || x >= innerWidth - 24)) {
+                    event.preventDefault();
+                    note('canvas/edge-touch');
+                }
+            }, {passive:false});
+        }
         const button = document.createElement('button');
         button.type = 'button';
         button.textContent = suspect ? '查看重启记录' : '运行记录';
