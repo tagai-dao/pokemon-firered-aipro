@@ -541,6 +541,7 @@
     const pagePacks = mobileWeb && typeof window.aiproMountPack === 'function' && !!window.pako;
     function mount(engine, path, file) {
         engine.copyToFS(path, file.paged ? file : file.buffer.buffer);
+        window.aiproReportStage?.('mounted/' + path);
         if (path === 'index-world.pck') noteMobileEvent('world-ready');
         delete file.buffer;
         delete file.pages;
@@ -557,6 +558,7 @@
                 const key = queue.shift();
                 const pack = (mobileWeb && regions['mobile-' + key]) || regions[key];
                 pack.paged = pagePacks;
+                window.aiproReportStage?.('loading/' + key);
                 active++;
                 download([pack], () => {}, 2).then(() => {
                     mount(engine, 'index-' + key + '.pck', pack);
@@ -677,6 +679,7 @@
     window.aiproStartGame = async function (engine, config, originalOptions) {
         const progress = document.getElementById('status-progress');
         progress.after(output);
+        window.aiproReportStage?.('startup');
         setupRecovery();
         if (hasInterruptedLaunch()) {
             throw new Error(message('手机上次中断了游戏启动。请点下方重试。', 'The previous mobile launch was interrupted. Select Retry loading to try again.'));
@@ -725,12 +728,14 @@
                 engineResponse = new Response(wasm.buffer, {headers: {'Content-Type': 'application/wasm'}});
                 delete wasm.buffer;
             }
+            window.aiproReportStage?.('engine-init');
             await engine.init(config.executable);
             // The patched web export transfers this ArrayBuffer straight into MEMFS.
             mount(engine, 'index.pck', build[1]);
             setupRegions(engine);
             const loadWorld = build[2] && setupWorldDownload(engine, build[2]);
             await engine.start({args: ['--main-pack', 'index.pck', ...config.args]});
+            window.aiproReportStage?.('engine-running');
             markLaunch(false, 15000);
             if (loadWorld) {
                 if (mobileWeb) requestAnimationFrame(() => requestAnimationFrame(loadWorld));
