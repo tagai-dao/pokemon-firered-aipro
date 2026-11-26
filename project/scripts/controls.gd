@@ -64,6 +64,10 @@ const ACTIONS: = {
 	"sprint": {"kb": [KEY_SHIFT], "pad": [{"btn": JOY_BUTTON_LEFT_SHOULDER}], "touch": "sprint", "mode": "battle", "deadzone": 0.5}, 
 	"jump": {"kb": [KEY_SPACE], "pad": [{"btn": JOY_BUTTON_RIGHT_SHOULDER}], "touch": "jump", "mode": "battle", "deadzone": 0.25}, 
 	"items_page": {"kb": [KEY_Z], "pad": [{"axis": JOY_AXIS_TRIGGER_RIGHT, "value": 1.0}], "touch": "items", "mode": "battle", "deadzone": 0.5}, 
+
+
+	"loadout_prev": {"kb": [KEY_COMMA], "pad": [{"btn": JOY_BUTTON_DPAD_LEFT}], "touch": "", "mode": "battle", "deadzone": 0.25}, 
+	"loadout_next": {"kb": [KEY_PERIOD], "pad": [{"btn": JOY_BUTTON_DPAD_RIGHT}], "touch": "", "mode": "battle", "deadzone": 0.25}, 
 	"pause": {"kb": [KEY_ESCAPE], "pad": [{"btn": JOY_BUTTON_START}], "touch": "pause", "mode": "battle", "deadzone": 0.25}, 
 
 	"confirm": {"kb": [KEY_S], "pad": [{"btn": JOY_BUTTON_A}], "touch": "tap", "mode": "battle", "deadzone": 0.25}, 
@@ -88,6 +92,8 @@ const ACTIONS: = {
 	"pk_next": {"kb": [KEY_E], "pad": [{"btn": JOY_BUTTON_RIGHT_SHOULDER}], "touch": "", "mode": "menu", "deadzone": 0.25}, 
 
 	"pk_alt": {"kb": [KEY_W], "pad": [{"btn": JOY_BUTTON_Y}], "touch": "", "mode": "menu", "deadzone": 0.25}, 
+
+	"pk_stats": {"kb": [KEY_Z], "pad": [{"btn": JOY_BUTTON_LEFT_STICK}], "touch": "", "mode": "menu", "deadzone": 0.25}, 
 
 
 	"evo_cancel": {"kb": [KEY_A], "pad": [{"btn": JOY_BUTTON_B}], "touch": "back", "mode": "menu", "deadzone": 0.25}, 
@@ -143,6 +149,12 @@ static func _add_action(action: StringName, spec: Dictionary) -> void :
 
 
 	InputMap.action_set_deadzone(action, float(spec.get("deadzone", 0.5)))
+
+
+
+
+
+const ESSENTIAL: = ["pk_pause", "pk_ok", "pk_back", "pk_up", "pk_down"]
 
 
 
@@ -231,7 +243,7 @@ static func _load_menu_bindings_once() -> void :
 		if not ACTIONS.has(action) or ACTIONS[action].mode != "menu" or not saved[action] is Array:
 			continue
 		var data: Array = saved[action]
-		var valid: = not data.is_empty()
+		var valid: = true
 		var keyboard: = false
 		var pad: = false
 		for item in data:
@@ -240,7 +252,9 @@ static func _load_menu_bindings_once() -> void :
 				break
 			keyboard = keyboard or item.has("key") or item.has("mouse")
 			pad = pad or item.has("button") or item.has("axis")
-		if valid and keyboard and pad:
+
+
+		if valid:
 			_menu_overrides[action] = data
 			_apply_saved(action, data)
 	for context in _context_overrides:
@@ -248,7 +262,7 @@ static func _load_menu_bindings_once() -> void :
 		if not overrides is Dictionary:
 			continue
 		for action in overrides:
-			if not action in binding_actions(context) or not overrides[action] is Array or overrides[action].is_empty():
+			if not action in binding_actions(context) or not overrides[action] is Array:
 				continue
 			var valid: = true
 			for data in overrides[action]:
@@ -257,6 +271,94 @@ static func _load_menu_bindings_once() -> void :
 					break
 			if valid:
 				_context_overrides[context][action] = overrides[action]
+	_ensure_essential_bindings()
+
+
+
+
+
+static func clear_binding(context: String, action: String, device: String) -> String:
+	if device != "keyboard" and device != "pad":
+		return "Unsupported input."
+	var is_keyboard: = func(item) -> bool:
+		return item is Dictionary and (item.has("key") or item.has("mouse"))
+	var drop: = func(item) -> bool:
+		return is_keyboard.call(item) if device == "keyboard" else not is_keyboard.call(item)
+	if context == "menu" or (ACTIONS.has(action) and ACTIONS[action].mode == "menu"):
+		if not ACTIONS.has(action) or ACTIONS[action].mode != "menu":
+			return "Only menu bindings can be changed here."
+		var family: = _menu_family(action)
+		var after: = {}
+		var left: = 0
+		for member in family:
+			var kept: Array = _saved_events(member).filter( func(item): return not drop.call(item))
+			after[member] = kept
+			left += kept.size()
+		if _is_essential(action):
+
+
+
+			return "This one needs a binding."
+		var before: = _menu_overrides.duplicate(true)
+		var previous: = {}
+		for member in family:
+			previous[member] = _saved_events(member)
+			Input.action_release(member)
+			_menu_overrides[member] = after[member]
+			_apply_saved(member, after[member])
+		if _save_menu_bindings() != OK:
+			_menu_overrides = before
+			for member in previous:
+				_apply_saved(member, previous[member])
+			return "Could not save key bindings."
+		_track_binding_mapping("key_binding_cleared", {"binding_action": action, "binding_device": device, 
+			"previous_binding": previous}, "menu")
+		return ""
+	if not _context_overrides.has(context) or not action in binding_actions(context):
+		return "Unknown binding."
+	var previous_default: = _context_binding_data(action, context)
+	var kept: = previous_default.filter( func(item): return not drop.call(item))
+	if _is_essential(action):
+		return "This one needs a binding."
+	var before_context: Dictionary = _context_overrides[context].duplicate(true)
+	_context_overrides[context][action] = kept
+	if _save_menu_bindings() != OK:
+		_context_overrides[context] = before_context
+		return "Could not save key bindings."
+	if _active_binding_context == context:
+		_activate_binding_context(context, true)
+	_refresh_binding_hints()
+	_track_binding_mapping("key_binding_cleared", {"binding_action": action, "binding_device": device, 
+		"previous_binding": previous_default}, context)
+	return ""
+
+
+static func _is_essential(action: String) -> bool:
+	if action in ESSENTIAL:
+		return true
+	for member in _menu_family(action):
+		if member in ESSENTIAL:
+			return true
+	return false
+
+
+
+
+static func _ensure_essential_bindings() -> void :
+	for action in ESSENTIAL:
+		if not ACTIONS.has(action):
+			continue
+		for member in _menu_family(action):
+			if not _saved_events(member).is_empty():
+				continue
+			_menu_overrides.erase(member)
+			Input.action_release(member)
+			InputMap.action_erase_events(member)
+			if not InputMap.has_action(member):
+				_add_action(member, ACTIONS[member])
+			else:
+				_apply_saved(member, _context_defaults(member, "menu"))
+
 
 
 static func remap_menu(action: String, event: InputEvent) -> String:

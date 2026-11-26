@@ -2,10 +2,13 @@ extends Node
 
 
 
+const Dex: = preload("res://scripts/dex.gd")
 const Trainers: = preload("res://scripts/trainers.gd")
 const PokemonSprites: = preload("res://scripts/pokemon_sprites.gd")
 const CreatureDef: = preload("res://scripts/creature.gd")
 const MonScript: = preload("res://scripts/stats/mon.gd")
+
+const ShinyPity: = preload("res://scripts/shiny_pity.gd")
 const CREATURE_SCENE: = preload("res://scenes/creature.tscn")
 const MonLightScript: = preload("res://scripts/world/mon_light.gd")
 
@@ -17,9 +20,16 @@ var _rates: = {}
 
 
 
-func prepare_scene(scene: PackedScene) -> void :
+
+func prepare_scene(scene: PackedScene, owner: = "") -> void :
+	# On iPhone, prepare the chosen species when it spawns instead of retaining
+	# every potential trainer and encounter animation sheet on map arrival.
+	if Settings.mobile_web:
+		return
 	var species: = {}
 	_collect_scene_species(scene.get_state(), species, {})
+	if owner != "":
+		PokemonSprites.claim(owner, species.keys())
 	for mon in Game.party:
 		species[String(mon.species)] = true
 	for name: String in species:
@@ -60,6 +70,8 @@ func _collect_scene_species(state: SceneState, species: Dictionary, visited: Dic
 
 
 func prepare_table(path: String) -> void :
+	if Settings.mobile_web:
+		return
 	for entry in load_table(path):
 		await PokemonSprites.prepare_species(String(entry.species))
 
@@ -136,10 +148,23 @@ func roll(path: String, mode: String, ctx: = {}) -> Dictionary:
 
 
 
-func spawn_creature(entry: Dictionary, parent: Node, pos: Vector3, is_wild: = true) -> CreatureDef:
+
+
+static func roll_held(table: Array) -> String:
+	var r: = randf() * 100.0
+	for row in table:
+		r -= float(row.get("chance", 0))
+		if r <= 0.0:
+			return String(row.get("item", ""))
+	return ""
+
+
+
+func spawn_creature(entry: Dictionary, parent: Node, pos: Vector3, is_wild: = true, shiny: = false) -> CreatureDef:
 	var lr: Array = entry.get("level_range", [2, 4])
 	var lv: = int(entry.level) if entry.has("level") else randi_range(int(lr[0]), int(lr[1]))
-	var m = MonScript.create(entry.get("species", "Bulbasaur"), lv)
+	var m = MonScript.create(entry.get("species", "Bulbasaur"), lv, null, shiny or Debug.shiny)
+	m.held = roll_held(Dex.species(m.species).get("wild_held", []))
 	var behaviours: = {"passive": CreatureDef.Behaviour.PASSIVE, "flee": CreatureDef.Behaviour.FLEE, "aggressive": CreatureDef.Behaviour.AGGRESSIVE}
 	return spawn_mon(m, parent, pos, is_wild, behaviours.get(entry.get("behaviour", "passive"), CreatureDef.Behaviour.PASSIVE))
 
@@ -190,11 +215,14 @@ func grass_encounter(p: Node3D, table: String) -> void :
 	if not is_instance_valid(p):
 		Battle._ambush = false
 		return
-	var c: = spawn_creature(e, p.get_parent(), target + Vector3(0, -0.8, 0))
+	var c: = spawn_creature(e, p.get_parent(), target + Vector3(0, -0.8, 0), true, 
+		ShinyPity.roll(Time.get_ticks_msec() / 1000.0))
 	c.mode = CreatureDef.Mode.IDLE
 	var tw: = create_tween()
 	tw.tween_property(c, "position", target + Vector3(0, 1.3, 0), 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_property(c, "position", target, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await tw.finished
 	Battle._ambush = false
+	if c.mon != null and c.mon.shiny:
+		Vfx.shiny_sparkle(c)
 	Battle.start_battle(c)

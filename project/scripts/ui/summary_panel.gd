@@ -21,6 +21,13 @@ const PokemonSprites: = preload("res://scripts/pokemon_sprites.gd")
 const PpWarning: = preload("res://scripts/ui/pp_warning.gd")
 const Cooking: = preload("res://scripts/world/cooking.gd")
 const Items: = preload("res://scripts/items.gd")
+const UI: = preload("res://scripts/ui/ui_draw.gd")
+
+
+
+
+const STATUS_NAMES: = {"burn": "BURNED", "poison": "POISONED", "paralysis": "PARALYZED", 
+	"sleep": "ASLEEP", "freeze": "FROZEN"}
 
 const MAX_MOVES: = 4
 const HEADER_H: = 34.0
@@ -47,8 +54,10 @@ var footer: = ""
 
 var read_only: = false
 
-var move_index: = 0
-var move_held: = -1
+var move_index: int:
+	get: return cursor_slot() if move_level == PICK_MOVE else 0
+var move_held: int:
+	get: return -1 if move_grab.is_empty() else int(move_grab.get("slot", 0))
 
 var stat_view: = 0
 var show_iv_ev: bool:
@@ -78,6 +87,30 @@ var _moves_sub: Label
 var _moves_rule: ColorRect
 var _moves_grid: GridContainer
 var _move_cards: Array = []
+
+
+var _moves_grid2: GridContainer
+var _move_cards2: Array = []
+var _move_slots: Array = []
+var _move_slots2: Array = []
+var _move_head1: Label
+var _move_head2: Label
+var _move_cursor: Control
+
+var _move_hold: PanelContainer
+var _move_hold_label: Label
+
+var _move_lockbox: PanelContainer
+var _move_locklabel: Label
+
+
+var _card_w: = 0.0
+var _card_h: = 0.0
+
+
+var _block_rects: Array = []
+const MOVE_GAP: = 10.0
+const MOVE_VGAP: = 12.0
 var _art_area: Control
 var _name_row: Control
 var _art_frame: ArtFrame
@@ -85,6 +118,7 @@ var _memo: VBoxContainer
 var _stats_card: PanelContainer
 var _stats_grid: GridContainer
 var _stats_meta: Label
+var _stats_respec: Button
 var _vitals_card: PanelContainer
 var _hints: PkHintBar
 
@@ -96,6 +130,7 @@ class ArtFrame extends Control:
 	var _portrait: Control
 	var tex: Texture2D
 	var species: = ""
+	var shiny: = false
 	var tint: = Color.WHITE
 	var sprite_px: = 196
 
@@ -105,14 +140,14 @@ class ArtFrame extends Control:
 		set_process(true)
 
 
-	func show_model(name: String) -> void:
+	func show_model(name: String, shiny := false) -> void:
 		_portrait = Preview.new()
 		_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(_portrait)
 		_portrait.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		_portrait.offset_top = 8.0
 		_portrait.offset_bottom = -8.0
-		if _portrait.show_model(name):
+		if _portrait.show_model(name, shiny):
 			set_process(false)
 			queue_redraw()
 
@@ -141,7 +176,7 @@ class ArtFrame extends Control:
 
 
 		if species != "" and PokemonSprites.draw_pmd(self, species, dst, 
-				Time.get_ticks_msec() / 1000.0, tint):
+				Time.get_ticks_msec() / 1000.0, tint, false, shiny):
 			return
 		if tex != null:
 			draw_texture_rect(tex, dst, false, tint)
@@ -231,11 +266,48 @@ func _init() -> void :
 	_moves_rule.color = UiKit.SLATE_200
 	_moves_rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_moves_root.add_child(_moves_rule)
-	_moves_grid = GridContainer.new()
-	_moves_grid.columns = 2
-	_moves_grid.add_theme_constant_override("h_separation", 10)
-	_moves_grid.add_theme_constant_override("v_separation", 12)
-	_moves_root.add_child(_moves_grid)
+
+	_moves_grid = _move_grid()
+	_moves_grid2 = _move_grid()
+	_move_head1 = _small("", UiKit.SLATE_500, 12)
+	_move_head1.add_theme_font_override("font", UiKit.header_font())
+	_move_head2 = _small("", UiKit.SLATE_500, 12)
+	_move_head2.add_theme_font_override("font", UiKit.header_font())
+	for c in [_move_head1, _moves_grid, _move_head2, _moves_grid2]:
+		_moves_root.add_child(c)
+	_move_lockbox = _panel(Color(1, 1, 1, 0.72), UiKit.SLATE_200, 12, 6, 1)
+	_move_locklabel = _small("", UiKit.SLATE_500, 13)
+	_move_locklabel.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_move_locklabel.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_move_locklabel.add_theme_font_override("font", UiKit.header_font())
+	_move_lockbox.add_child(_move_locklabel)
+	_move_lockbox.visible = false
+	_moves_root.add_child(_move_lockbox)
+	_move_hold = PanelContainer.new()
+	_move_hold.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var hbox: = StyleBoxFlat.new()
+	hbox.bg_color = Color(0.96, 0.62, 0.04, 0.16)
+	hbox.set_border_width_all(2)
+	hbox.border_color = Color("f59e0b")
+	hbox.set_corner_radius_all(11)
+	_move_hold.add_theme_stylebox_override("panel", hbox)
+	_move_hold_label = _small("", Color("92400e"), 12)
+	_move_hold_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_move_hold_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_move_hold_label.add_theme_font_override("font", UiKit.header_font())
+	_move_hold.add_child(_move_hold_label)
+	_move_hold.visible = false
+	_moves_root.add_child(_move_hold)
+	_move_cursor = Panel.new()
+	_move_cursor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var cbox: = StyleBoxFlat.new()
+	cbox.bg_color = Color(1, 1, 1, 0)
+	cbox.set_border_width_all(2)
+	cbox.border_color = UiKit.accent()
+	cbox.set_corner_radius_all(11)
+	_move_cursor.add_theme_stylebox_override("panel", cbox)
+	_move_cursor.visible = false
+	_moves_root.add_child(_move_cursor)
 	_moves_root.resized.connect(_layout_moves)
 
 
@@ -272,6 +344,15 @@ func _init() -> void :
 	visible = false
 
 
+
+func _move_grid() -> GridContainer:
+	var g: = GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", 10)
+	g.add_theme_constant_override("v_separation", 12)
+	return g
+
+
 func _ready() -> void :
 
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -301,13 +382,34 @@ func _refresh_nav_caps() -> void :
 
 
 func _process(_delta: float) -> void :
-	if respec_open():
+	if not is_visible_in_tree() or respec_open():
 		return
 
-	if is_visible_in_tree() and Input.is_action_just_pressed("pk_alt"):
-		toggle_iv_ev()
-	elif is_visible_in_tree() and Input.is_action_just_pressed("pk_ok") and can_respec():
+
+	if Input.is_action_just_pressed("pk_pause") and can_respec():
 		_open_respec(_mon())
+		return
+
+	var up: = Input.is_action_just_pressed("pk_up")
+	var down: = Input.is_action_just_pressed("pk_down")
+
+	if moves_editable():
+		if up:
+			move_selected(-1)
+		elif down:
+			move_selected(1)
+		elif Input.is_action_just_pressed("pk_left"):
+			move_selected_h(-1)
+		elif Input.is_action_just_pressed("pk_right"):
+			move_selected_h(1)
+		elif Input.is_action_just_pressed("pk_ok"):
+			confirm_move()
+		elif Input.is_action_just_pressed("pk_alt"):
+			move_alt()
+		elif Input.is_action_just_pressed("pk_stats"):
+			toggle_iv_ev()
+	elif Input.is_action_just_pressed("pk_alt"):
+		toggle_iv_ev()
 
 
 
@@ -331,11 +433,13 @@ func _open_respec(m: RefCounted) -> void :
 		_respec_layer.add_child(_respec)
 		_respec.closed.connect(_on_respec_closed)
 	_respec.open(m)
+	_hints.visible = false
 	_respec.set_anchors_and_offsets_preset.call_deferred(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
 	UiKit.sfx("confirm")
 
 
 func _on_respec_closed(applied: bool) -> void :
+	_hints.visible = true
 	if applied:
 		Audio.ui("sfx/ui/menu_open")
 	refresh()
@@ -372,8 +476,7 @@ func open(i: = 0, ro: = false, _start_page: = -1) -> void :
 	mon_override = null
 	footer = ""
 	read_only = ro
-	move_index = 0
-	move_held = -1
+	_reset_move_cursor()
 	visible = true
 	_apply_bg()
 	refresh()
@@ -384,8 +487,7 @@ func show_mon(m: RefCounted, footer_text: = "", _start_page: = -1) -> void :
 	mon_override = m
 	footer = footer_text
 	read_only = true
-	move_index = 0
-	move_held = -1
+	_reset_move_cursor()
 	visible = true
 	_apply_bg()
 	refresh()
@@ -403,8 +505,7 @@ func step(d: int) -> void :
 		i = posmod(i + d, n)
 	if i != index and not Game.party[i].egg:
 		index = i
-		move_index = 0
-		move_held = -1
+		_reset_move_cursor()
 		Audio.ui("sfx/ui/cursor")
 	refresh()
 
@@ -415,39 +516,198 @@ func toggle_iv_ev() -> void :
 
 
 
+
+
+
+
+
+
+
+
+
+enum {PICK_LOADOUT, PICK_MOVE}
+
+var move_level: = PICK_LOADOUT
+var move_loadout: = 0
+var move_slot: = 0
+
+var move_grab: Dictionary = {}
+
+
+func _reset_move_cursor() -> void :
+	move_level = PICK_LOADOUT
+	move_loadout = 0
+	move_slot = 0
+	move_grab = {}
+
+
+
+func loadout2_unlocked() -> bool:
+	return TrainerLevel.second_loadout_unlocked(Game.state.trainer_level())
+
+
+
+func moves_editable() -> bool:
+	return not read_only and _mon() != null
+
+
+
+func cursor_slot() -> int:
+	return clampi(move_slot, 0, MAX_MOVES - 1)
+
+
+
 func move_selected(d: int) -> void :
-	if read_only:
+	if not moves_editable():
 		return
-	var m = _mon()
-	if m == null or m.moves.is_empty():
+	if move_level == PICK_LOADOUT:
+		var to: = clampi(move_loadout + d, 0, 1 if loadout2_unlocked() else 0)
+		if to == move_loadout:
+			return
+		move_loadout = to
+		move_slot = 0
+		Audio.ui("sfx/ui/cursor")
+		refresh()
 		return
-	var n: = mini(m.moves.size(), MAX_MOVES)
-	if move_held >= 0:
-		var to: = move_held + d
-		if to < 0 or to >= n:
-			return
-		_swap_moves(m, move_held, to)
-		move_held = to
-		move_index = to
-		UiKit.sfx("cursor")
-	else:
-		var i: = clampi(move_index + d, 0, n - 1)
-		if i == move_index:
-			return
-		move_index = i
-		UiKit.sfx("cursor")
+	var row: = cursor_slot() / 2
+	if d < 0 and row == 0:
+		move_level = PICK_LOADOUT
+		move_grab = {}
+		Audio.ui("sfx/ui/cursor")
+		refresh()
+		return
+	var to_row: = row + d
+	if to_row < 0 or to_row > 1:
+		return
+	move_slot = to_row * 2 + cursor_slot() % 2
+	Audio.ui("sfx/ui/cursor")
+	refresh()
+
+
+
+func move_selected_h(d: int) -> void :
+	if not moves_editable() or move_level != PICK_MOVE:
+		return
+	var to: = cursor_slot() + d
+	if to < 0 or to >= MAX_MOVES:
+		return
+	if to / 2 != cursor_slot() / 2:
+		return
+	move_slot = to
+	Audio.ui("sfx/ui/cursor")
 	refresh()
 
 
 
 func confirm_move() -> void :
-	if read_only:
+	if not moves_editable():
 		return
-	if _mon() == null:
+	if move_level == PICK_LOADOUT:
+		move_level = PICK_MOVE
+		move_slot = 0
+		UiKit.sfx("confirm")
+		refresh()
 		return
-	move_held = -1 if move_held >= 0 else move_index
+	if not move_grab.is_empty():
+		_put_grabbed(move_loadout, cursor_slot())
+		move_grab = {}
+		UiKit.sfx("confirm")
+		refresh()
+		return
+	if _slot_move(move_loadout, cursor_slot()) == "":
+		Audio.ui("sfx/ui/error")
+		return
+	move_grab = {"loadout": move_loadout, "slot": cursor_slot()}
 	UiKit.sfx("confirm")
 	refresh()
+
+
+
+
+func move_alt() -> void :
+	if not moves_editable():
+		return
+	if move_level == PICK_LOADOUT:
+		_make_active(move_loadout)
+		return
+	var other: = 1 - move_loadout
+	if other == 1 and not loadout2_unlocked():
+		return
+
+
+	move_loadout = other
+	move_slot = mini(cursor_slot(), MAX_MOVES - 1)
+	Audio.ui("sfx/ui/cursor")
+	refresh()
+
+
+
+func _make_active(lo: int) -> void :
+	var m = _mon()
+	if lo == 1 and not loadout2_unlocked():
+		return
+	if m.loadout(lo).is_empty():
+		return
+	if int(m.active_loadout) == lo:
+		return
+	m.active_loadout = lo
+	Game.party_changed.emit()
+	UiKit.sfx("confirm")
+	refresh()
+
+
+
+func _grabbed_slot() -> int:
+	return int(move_grab.get("slot", 0))
+
+
+
+func _slot_move(lo: int, slot: int) -> String:
+	var arr: Array = _mon().loadout(lo)
+	return String(arr[slot]) if slot >= 0 and slot < arr.size() else ""
+
+
+
+
+func _put_grabbed(lo: int, slot: int) -> bool:
+	var m = _mon()
+	var from_lo: int = int(move_grab.get("loadout", 0))
+	var from_slot: int = int(move_grab.get("slot", 0))
+	if lo == 1 and not loadout2_unlocked():
+		return false
+	var src: Array = m.loadout(from_lo)
+	var dst: Array = m.loadout(lo)
+	if from_slot >= src.size():
+		move_grab = {}
+		return false
+	if from_lo == lo and from_slot == slot:
+		return true
+	var id: = String(src[from_slot])
+	if slot < dst.size():
+		var replaced: = String(dst[slot])
+		dst[slot] = id
+		if from_lo == lo:
+			src[from_slot] = replaced
+		elif from_slot < src.size():
+			src[from_slot] = replaced
+		else:
+			src.append(replaced)
+	else:
+		src.remove_at(from_slot)
+		dst.insert(mini(slot, dst.size()), id)
+	Game.party_changed.emit()
+	return true
+
+
+
+func back() -> bool:
+	if not moves_editable() or move_level == PICK_LOADOUT:
+		return false
+	move_level = PICK_LOADOUT
+	move_grab = {}
+	Audio.ui("sfx/ui/menu_close")
+	refresh()
+	return true
 
 
 func refresh() -> void :
@@ -460,6 +720,7 @@ func refresh() -> void :
 	_footer_text.visible = footer != ""
 	_build_left(m, sp)
 	_build_moves(m)
+	_paint_cursor.call_deferred()
 	_update_hints()
 
 
@@ -517,11 +778,12 @@ func _build_left(m, sp: Dictionary) -> void :
 	_art_frame = ArtFrame.new()
 	_art_frame.sprite_px = SPRITE_PX
 
-	_art_frame.tex = PokemonSprites.icon_fitted(m.art_species, SPRITE_PX, 0.99)
+	_art_frame.tex = PokemonSprites.icon_fitted(m.art_species, SPRITE_PX, 0.99, m.shiny)
 	_art_frame.species = String(m.species)
-	_art_frame.tint = PokemonSprites.tint(m.species)
+	_art_frame.shiny = m.shiny
+	_art_frame.tint = PokemonSprites.tint(m.species, m.shiny)
 	_art_area.add_child(_art_frame)
-	_art_frame.show_model(String(m.art_species))
+	_art_frame.show_model(String(m.art_species), m.shiny)
 	_memo = VBoxContainer.new()
 	_memo.add_theme_constant_override("separation", 1)
 	_memo.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -553,6 +815,17 @@ func _build_left(m, sp: Dictionary) -> void :
 	var tgap: = Control.new()
 	tgap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	types_row.add_child(tgap)
+
+
+
+	var st_key: = String(m.status)
+	if STATUS_NAMES.has(st_key):
+		var sb: = PkBadge.new()
+		sb.kind = &"tag"
+		sb.compact = true
+		sb.text = STATUS_NAMES[st_key]
+		sb.color = UI.STATUS_TAGS[st_key][1]
+		types_row.add_child(sb)
 	types_row.add_child(_item_marker(m))
 	if Cooking.active(m.meal_buff, Clock.minutes):
 		var meal: = _small("MEAL · %s · %s" % [Cooking.description(m.meal_buff), Cooking.time_left(m.meal_buff, Clock.minutes)], UiKit.GREEN, 11)
@@ -587,13 +860,20 @@ func _build_left(m, sp: Dictionary) -> void :
 	var sg: = Control.new()
 	sg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sh.add_child(sg)
-	if can_respec():
-		var tag: = _small("[RESPEC AVAILABLE]", UiKit.AMBER, 11)
-		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		sh.add_child(tag)
+	sh.add_theme_constant_override("separation", 6)
 	_stats_meta = _small(["MAX 250", "IV · MAX 31", "EV · MAX 252"][stat_view], UiKit.SLATE_500, 11)
 	_stats_meta.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	sh.add_child(_stats_meta)
+	if can_respec():
+		_stats_respec = _nav_button("REDISTRIBUTE EVs")
+		_stats_respec.add_theme_font_size_override("font_size", 11)
+		_stats_respec.custom_minimum_size = Vector2(0, 24)
+		_stats_respec.add_theme_color_override("font_color", UiKit.AMBER)
+		_stats_respec.pressed.connect( func() -> void : _open_respec(_mon()))
+		sh.add_child(_stats_respec)
+		var pad: = Control.new()
+		pad.custom_minimum_size = Vector2(2, 0)
+		sh.add_child(pad)
 	_stats_grid = GridContainer.new()
 	_stats_grid.columns = 2
 	_stats_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -669,21 +949,156 @@ func _layout_art() -> void :
 
 
 func _build_moves(m) -> void :
-	for c in _moves_grid.get_children():
-		_moves_grid.remove_child(c)
-		c.queue_free()
+	var unlocked: bool = loadout2_unlocked()
 	_move_cards.clear()
-	_moves_title.text = tr("KNOWN MOVES (%d)") % mini(m.moves.size(), MAX_MOVES)
-	for i in mini(m.moves.size(), MAX_MOVES):
-		var card: = _move_card(m, i)
-		_moves_grid.add_child(card)
-		_move_cards.append(card)
+	_move_cards2.clear()
+	_move_slots.clear()
+	_move_slots2.clear()
+	var two: int = m.loadout(1).size() if unlocked else 0
+	_moves_title.text = "KNOWN MOVES (%d)" % (mini(m.loadout(0).size(), MAX_MOVES) + mini(two, MAX_MOVES))
+
+	_move_head1.text = _head_text(m, 0)
+	_fill_grid(_moves_grid, _move_slots, _move_cards, m, 0)
+
+	_move_head2.text = _head_text(m, 1)
+	if unlocked:
+		_fill_grid(_moves_grid2, _move_slots2, _move_cards2, m, 1)
+	else:
+		for c in _moves_grid2.get_children():
+			_moves_grid2.remove_child(c)
+			c.queue_free()
+		for i in 4:
+			var ph: = _locked_slot(i == 0)
+			_moves_grid2.add_child(ph)
+			_move_slots2.append(ph)
+		_move_locklabel.text = "UNLOCKS AT TRAINER LV %d" % TrainerLevel.loadout2_level()
+	_move_head2.modulate = Color(1, 1, 1) if unlocked else Color(1, 1, 1, 0.7)
+	_move_lockbox.visible = not unlocked
 	if _vitals_card != null:
 		_moves_root.remove_child(_vitals_card)
 		_vitals_card.queue_free()
 	_vitals_card = _vitals(m)
 	_moves_root.add_child(_vitals_card)
 	_layout_moves.call_deferred()
+	if move_level == PICK_LOADOUT and move_loadout == 1 and not unlocked:
+		move_loadout = 0
+	_paint_cursor()
+
+
+
+
+
+func _paint_cursor() -> void :
+	if _move_cursor == null:
+		return
+	if not moves_editable():
+		_move_cursor.visible = false
+		_move_hold.visible = false
+		return
+	var slots: Array = _move_slots if move_loadout == 0 else _move_slots2
+	for a in [_move_slots, _move_slots2]:
+		for c in a:
+			c.modulate = Color(1, 1, 1)
+	var held: = not move_grab.is_empty()
+	var from_lo: int = int(move_grab.get("loadout", -1))
+	var from_slot: int = int(move_grab.get("slot", -1))
+	var from: = _control_at(from_lo, from_slot)
+	if held and from != null:
+		from.modulate = Color(1, 1, 1, 0.4)
+	_move_hold.visible = held and move_level == PICK_MOVE
+	if _move_hold.visible:
+		_move_hold_label.text = _move_name(_slot_move(from_lo, from_slot)).to_upper()
+		var hr: = _card_rect(move_loadout, cursor_slot())
+		_move_hold.position = hr.position
+		_move_hold.size = hr.size
+		_move_cursor.visible = false
+		return
+	var r: = _card_rect(move_loadout, cursor_slot())
+	if move_level == PICK_LOADOUT:
+		if move_loadout >= _block_rects.size():
+			_move_cursor.visible = false
+			return
+		r = _block_rects[move_loadout]
+	if r.size.x <= 0.0:
+		_move_cursor.visible = false
+		return
+	_move_cursor.position = r.position
+	_move_cursor.size = r.size
+	_move_cursor.visible = true
+
+
+
+func _control_at(lo: int, slot: int) -> Control:
+	var a: Array = _move_slots if lo == 0 else _move_slots2
+	if slot < 0 or slot >= a.size():
+		return null
+	return a[slot]
+
+
+
+func _move_name(id: String) -> String:
+	if id == "":
+		return ""
+	return String(Dex.move_for(id, String(_mon().species)).get("name", id))
+
+
+
+func _card_rect(lo: int, slot: int) -> Rect2:
+	if _card_w <= 0.0 or lo >= _block_rects.size():
+		return Rect2()
+	var grid: GridContainer = _moves_grid if lo == 0 else _moves_grid2
+	var sx: int = slot % 2
+	var sy: int = slot / 2
+	var cell: = Vector2((_card_w + MOVE_GAP) * float(sx), (_card_h + MOVE_VGAP) * float(sy))
+	return Rect2(grid.position + cell - Vector2(2, 2), Vector2(_card_w, _card_h) + Vector2(4, 4))
+
+
+
+func _head_text(m, lo: int) -> String:
+	if lo == 1 and not loadout2_unlocked():
+		return "LOADOUT 2"
+	var t: = "LOADOUT %d  ·  %d/4" % [lo + 1, m.loadout(lo).size()]
+	if int(m.active_loadout) == lo:
+		t += "  ·  ACTIVE"
+	return t
+
+
+
+func _fill_grid(grid: GridContainer, slots: Array, cards: Array, m, lo: int) -> void :
+	for c in grid.get_children():
+		grid.remove_child(c)
+		c.queue_free()
+	var arr: Array = m.loadout(lo)
+	for i in MAX_MOVES:
+		var c: Control
+		if i < arr.size():
+			c = _move_card(m, lo, i)
+			cards.append(c)
+		else:
+			c = _empty_slot()
+		grid.add_child(c)
+		slots.append(c)
+
+
+
+func _empty_slot() -> Control:
+	var card: = _panel(Color("f8fafc"), UiKit.SLATE_200, 10, 6, 1)
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var l: = _small("EMPTY", UiKit.SLATE_300, 12)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	card.add_child(l)
+	return card
+
+
+
+func _locked_slot(_first: bool) -> Control:
+	var card: = _panel(Color("f8fafc"), UiKit.SLATE_200, 10, 6, 1)
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	card.modulate = Color(1, 1, 1, 0.5)
+	return card
 
 
 func _layout_moves() -> void :
@@ -697,21 +1112,46 @@ func _layout_moves() -> void :
 	_moves_sub.size = Vector2(w - 24, 18)
 	_moves_rule.position = Vector2(12, 38)
 	_moves_rule.size = Vector2(w - 24, 1)
-	var grid_h: = MOVE_GRID_H
-	var grid_y: = roundf((h - grid_h) * 0.5) + 10.0
-	_moves_grid.position = Vector2(12, grid_y)
-	_moves_grid.size = Vector2(w - 24, grid_h)
-	var cw: = floorf((w - 24 - 10) * 0.5)
-	for c in _move_cards:
-		c.custom_minimum_size = Vector2(cw, MOVE_CARD_H)
+
+
+	var head_h: = 22.0
+	var gap: = 10.0
+	var top: = 46.0
+	var bottom: float = h - 12.0 - 58.0 - 8.0
+	var avail: float = bottom - top
+	var block: float = avail / 2.0
+	var card_h: float = clampf((block - head_h - gap - 12.0) * 0.5, 34.0, MOVE_CARD_H)
+	var grid_h: float = card_h * 2.0 + 12.0
+	var y: float = top + roundf((avail - (head_h + gap + grid_h) * 2.0) * 0.5)
+	var cw: = floorf((w - 24 - MOVE_GAP) * 0.5)
+	_card_w = cw
+	_card_h = card_h
+	for c in _move_slots + _move_slots2:
+		c.custom_minimum_size = Vector2(cw, card_h)
+	var grid2: = Rect2()
+	_block_rects.clear()
+	for pair in [[_move_head1, _moves_grid], [_move_head2, _moves_grid2]]:
+		pair[0].position = Vector2(12, y)
+		pair[0].size = Vector2(w - 24, head_h)
+		pair[1].position = Vector2(12, y + head_h + gap * 0.5)
+		pair[1].size = Vector2(w - 24, grid_h)
+		_block_rects.append(Rect2(12, y - 2, w - 24, head_h + gap * 0.5 + grid_h + 2))
+		if pair[1] == _moves_grid2:
+			grid2 = Rect2(pair[1].position, pair[1].size)
+		y += head_h + grid_h + gap
+
+	if _move_lockbox != null and grid2.size.y > 0.0:
+		_move_lockbox.position = grid2.position
+		_move_lockbox.size = grid2.size
 	if _vitals_card != null:
 		_vitals_card.position = Vector2(12, h - 12 - 58)
 		_vitals_card.size = Vector2(w - 24, 58)
+	_paint_cursor()
 
 
 
-func _move_card(m, i: int) -> Control:
-	var id: = String(m.moves[i])
+func _move_card(m, lo: int, i: int) -> Control:
+	var id: = String(m.loadout(lo)[i])
 	var mv: = Dex.move_for(id, String(m.species))
 	var card: = _panel(Color("f9fafb"), UiKit.SLATE_200, 10, 6, 1)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -737,6 +1177,12 @@ func _move_card(m, i: int) -> Control:
 	var tb: = _type_badge(String(mv.get("type", "normal")))
 	tb.custom_minimum_size = Vector2(tb.custom_minimum_size.x, 20)
 	h2.add_child(tb)
+	var cat: = String(mv.get("category", "status"))
+	var cb: = _type_badge(cat)
+	cb.text = {"physical": "PHYSICAL", "special": "SPECIAL"}.get(cat, "STATUS") as String
+	cb.color = {"physical": Color("e8702a"), "special": Color("4a6fe0")}.get(cat, Color("8b93a5")) as Color
+	cb.custom_minimum_size = Vector2(cb.custom_minimum_size.x, 20)
+	h2.add_child(cb)
 	var gap2: = Control.new()
 	gap2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h2.add_child(gap2)
@@ -964,17 +1410,19 @@ func stat_marks(nature: String) -> Dictionary:
 	return out
 
 
-func _swap_moves(m, a: int, b: int) -> void :
-	var tmp = m.moves[a]
-	m.moves[a] = m.moves[b]
-	m.moves[b] = tmp
-	Game.party_changed.emit()
-
-
 func _update_hints() -> void :
 	if _hints == null:
 		return
 	var hints: = [["pk_alt", "IV/EV"], [["pk_prev", "pk_next"], "Cycle Team"], ["pk_back", "Close"]]
+	if moves_editable() and move_level == PICK_LOADOUT:
+		var m = _mon()
+		var on_active: bool = m != null and int(m.active_loadout) == move_loadout
+		hints = [["pk_ok", "Moves"], ["pk_alt", "Active" if on_active else "Set Active"], 
+			[["pk_up", "pk_down"], "Loadout"], ["pk_stats", "IV/EV"], ["pk_back", "Close"]]
+	elif moves_editable():
+		hints = [["pk_ok", "Put" if not move_grab.is_empty() else "Pick Up"], 
+			["pk_alt", "Other Loadout"], 
+			[["pk_up", "pk_down", "pk_left", "pk_right"], "Move"], ["pk_back", "Close"]]
 	if can_respec():
-		hints.insert(1, ["pk_ok", "Redistribute EVs"])
+		hints.insert(1, ["pk_pause", "Redistribute EVs"])
 	_hints.set_hints(hints)

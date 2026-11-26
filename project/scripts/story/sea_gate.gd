@@ -4,6 +4,7 @@ extends Node
 
 
 
+
 const SEA: = ["route_19", "route_20", "route_21"]
 const SPRITE: = "res://assets/sprites/npc_swimmer_m_land.png"
 
@@ -70,7 +71,7 @@ func _stop(p: Node3D, zone: String) -> void :
 	await Story.wait(0.6)
 	p.show_alert(false)
 	await Story.say("SWIMMER", ["Whoa, hold it right there!", 
-		"The open sea is no place for just anyone. FIRE, GROUND and ROCK POKéMON sink, and the one you ride has its hands full.", 
+		"The open sea is no place for just anyone, and the POKéMON you ride has its hands full keeping you afloat.", 
 		"You need at least one more POKéMON that can fight out there. Come back with a proper team!"])
 
 

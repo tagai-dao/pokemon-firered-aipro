@@ -3,6 +3,7 @@ extends Node3D
 const Cooking: = preload("res://scripts/world/cooking.gd")
 const CookPanel: = preload("res://scripts/ui/cook_panel.gd")
 const CreatureDef: = preload("res://scripts/creature.gd")
+const RestMenu: = preload("res://scripts/ui/rest_menu.gd")
 const ART: = "res://assets/sprites/picnic/cooking/"
 const POT_POS: = Vector3(-1.95, 0.04, -0.2)
 const DURATION: = 4.6
@@ -11,10 +12,12 @@ var animating: = false
 var serving: = false
 var panel: Control
 var _layer: CanvasLayer
+
+var menu: CanvasLayer
 var _toolbar: PkWindow
 var _cook_button: Button
+var _wait_button: Button
 var _exit_button: Button
-var _menu_choice: = 0
 var _hints: PkHintBar
 var _reason: Label
 var _stove: Sprite3D
@@ -45,37 +48,21 @@ func _ready() -> void :
 	panel = CookPanel.new()
 	_layer.add_child(panel)
 	panel.cooked.connect(_start_animation)
-	_toolbar = PkWindow.new()
-	_toolbar.title = "PICNIC"
-	_toolbar.position = Vector2(20, 20)
-	_toolbar.custom_minimum_size = Vector2(310, 0)
-	_layer.add_child(_toolbar)
-	var box: = VBoxContainer.new()
-	_toolbar.add_child(box)
-	_cook_button = Button.new()
-	_cook_button.text = "COOK"
-	_cook_button.custom_minimum_size.y = 42
-	_cook_button.focus_mode = Control.FOCUS_ALL
+	menu = RestMenu.new("PICNIC", ["COOK", picnic.wait_label(), "EXIT"])
+	add_child(menu)
+	_toolbar = menu.window
+	_hints = menu.hints
+	_cook_button = menu.buttons[0]
+	_wait_button = menu.buttons[1]
+	_exit_button = menu.buttons[2]
 	_cook_button.pressed.connect(open_cook)
-	box.add_child(_cook_button)
-	_cook_button.grab_focus.call_deferred()
-	_cook_button.focus_entered.connect( func(): _menu_choice = 0)
-	var exit: = Button.new()
-	_exit_button = exit
-	exit.text = "END PICNIC"
-	exit.custom_minimum_size.y = 36
-	exit.focus_mode = Control.FOCUS_ALL
-	exit.pressed.connect(picnic.end)
-	box.add_child(exit)
-	exit.focus_entered.connect( func(): _menu_choice = 1)
+	_wait_button.pressed.connect(picnic.wait)
+	_exit_button.pressed.connect(picnic.end)
 	_reason = Label.new()
 	_reason.custom_minimum_size.x = 270
 	_reason.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_reason.add_theme_font_size_override("font_size", 13)
-	box.add_child(_reason)
-	_hints = PkHintBar.new()
-	_hints.set_hints([[["pk_up", "pk_down"], "Select"], ["pk_ok", "Confirm"]])
-	_layer.add_child(_hints)
+	menu.box.add_child(_reason)
 
 func near_pot() -> bool:
 	var player: = Game.get_player()
@@ -87,7 +74,7 @@ func owns_menu() -> bool:
 
 
 func toolbar_open() -> bool:
-	return is_instance_valid(_toolbar) and _toolbar.visible
+	return is_instance_valid(menu) and menu.toolbar_open()
 
 func can_open() -> bool:
 	return not animating and not picnic._inviting and near_pot() and not Game.is_busy()\
@@ -103,24 +90,6 @@ func open_cook() -> void :
 	if not can_open():
 		return
 	panel.open(self)
-
-func _input(event: InputEvent) -> void :
-	if owns_menu() or Game.is_busy() or picnic._ended:
-		return
-	var vp: = get_viewport()
-	if event.is_action_pressed("pk_back"):
-		picnic.end()
-	elif event.is_action_pressed("pk_up") or event.is_action_pressed("pk_down"):
-		_menu_choice = 1 - _menu_choice
-		(_cook_button if _menu_choice == 0 and not _cook_button.disabled else _exit_button).grab_focus()
-	elif event.is_action_pressed("pk_ok"):
-		if _menu_choice == 0:
-			open_cook()
-		else:
-			picnic.end()
-	else:
-		return
-	vp.set_input_as_handled()
 
 func commit_meal(id: String, berries: Array) -> Dictionary:
 	if animating or picnic._inviting or not near_pot() or Battle.in_battle or Transitions.busy() or Game.cutscene or Game.talking:
@@ -190,10 +159,6 @@ func _start_animation(result: Dictionary, berries: Array) -> void :
 func _process(delta: float) -> void :
 	if not is_instance_valid(picnic):
 		return
-	var menu_was_visible: = _toolbar.visible
-	_toolbar.visible = not owns_menu() and not Game.is_busy()
-	_hints.visible = _toolbar.visible
-	_hints.position = Vector2(20, get_viewport().get_visible_rect().size.y - _hints.size.y - 20)
 	var reason: String = Game.state.cooking_problem()
 	if reason == "" and not _has_ingredients():
 		reason = "You lack ingredients for an unlocked recipe."
@@ -203,8 +168,9 @@ func _process(delta: float) -> void :
 		_last_reason = reason
 		_reason.text = reason if reason != "" else "Choose a recipe and berries."
 		_cook_button.disabled = reason != ""
-	if _toolbar.visible and not menu_was_visible:
-		(_exit_button if _cook_button.disabled else _cook_button).grab_focus()
+	_wait_button.text = picnic.wait_label()
+	_wait_button.disabled = not picnic.can_wait()
+	menu.set_shown( not owns_menu() and not Game.is_busy() and not picnic.waiting)
 	if animating:
 		_animation_tick(delta)
 	if serving:
@@ -336,6 +302,7 @@ func _service_tick(delta: float) -> void :
 			if elapsed >= EAT_SECONDS:
 				_bowls[i].texture = load(ART + "bowl_empty.png")
 				_eaten[i] = true
+				_meal_heal(i, c)
 				_meal_stat_feedback(c, _result.buff.stats)
 			elif elapsed == 0.0 or floori(elapsed) > floori(previous - _eat_started):
 				c.react_feed()
@@ -343,6 +310,19 @@ func _service_tick(delta: float) -> void :
 	if _eaten.size() == _guests.size() and _feedback_count == 0:
 		serving = false
 		picnic._act_of.clear()
+
+
+func _meal_heal(i: int, c: Node3D) -> void :
+	if i >= Game.party.size():
+		return
+	var m = Game.party[i]
+	var hp: int = Cooking.healed_hp(String(_result.buff.recipe), m.hp, m.max_hp)
+	if hp == m.hp:
+		return
+	m.hp = hp
+	if is_instance_valid(c) and c.mon == m:
+		c.hp = hp
+		c.heal_bounce()
 
 func _meal_stat_feedback(c: Node3D, stats: Dictionary) -> void :
 	_feedback_count += 1

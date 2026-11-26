@@ -54,6 +54,9 @@ class ItemRow extends Control:
 
 	var rate: = 1.0
 
+
+	var sell: = false
+
 	var sold_out: = false
 	var selected: = false:
 		set(v):
@@ -63,6 +66,12 @@ class ItemRow extends Control:
 	func _init(item_id: String) -> void :
 		id = item_id
 		custom_minimum_size = Vector2(0, 46)
+
+
+	func price_text() -> String:
+		if sold_out:
+			return "SOLD OUT"
+		return "₽%d" % (Shop.sell_price(id) if sell else Shop.price_at(id, rate))
 
 	func _draw() -> void :
 		var r: = Rect2(Vector2.ZERO, size)
@@ -81,10 +90,7 @@ class ItemRow extends Control:
 			return
 		UiDraw.item_icon(self, id, Rect2(Vector2(8, (size.y - 30) * 0.5), Vector2(30, 30)))
 		draw_string(f, Vector2(48, baseline), LocalLanguage.text(Items.item_name(id)), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ink)
-		if sold_out:
-			draw_string(f, Vector2(size.x - 150, baseline), LocalLanguage.text("SOLD OUT"), HORIZONTAL_ALIGNMENT_RIGHT, 140, fs, price_col)
-		else:
-			draw_string(f, Vector2(size.x - 150, baseline), LocalLanguage.text("₽%d" % Shop.price_at(id, rate)), HORIZONTAL_ALIGNMENT_RIGHT, 140, fs, price_col)
+		draw_string(f, Vector2(size.x - 150, baseline), price_text(), HORIZONTAL_ALIGNMENT_RIGHT, 140, fs, price_col)
 
 
 
@@ -328,7 +334,9 @@ func _refresh_list() -> void :
 	for id in _ids:
 		var row: = ItemRow.new(id)
 		row.rate = Shop.multiplier(shop_id)
-		row.sold_out = Shop.stock_left(Game.state, shop_id, id, Clock.day_index()) == 0
+		row.sell = sell_mode
+
+		row.sold_out = not sell_mode and Shop.stock_left(Game.state, shop_id, id, Clock.day_index()) == 0
 		_list.add_child(row)
 		_rows.append(row)
 	var cancel: = ItemRow.new("")

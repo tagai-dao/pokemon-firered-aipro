@@ -11,13 +11,13 @@ custom_domain = true
 GAME_ORIGIN = "https://pokemon.tagai.fun"
 TAGAI_ORIGIN = "https://tagai.fun"
 TAGAI_API = "https://bsc-api.tagai.fun"
-ASSET_PREFIX = "v0.1.0-web-lean"
+ASSET_PREFIX = "v0.1.1-web-touch"
 
 [assets]
 directory = "./static"
 binding = "GAME_ASSETS"
 html_handling = "none"
-run_worker_first = ["/*", "!/payload/*", "!/public/game-loader.js"]
+run_worker_first = ["/*", "!/payload/*", "!/public/game-loader.js", "!/public/mobile-pack.js", "!/public/vendor/*"]
 
 [[durable_objects.bindings]]
 name = "GAME_STATE"
@@ -26,3 +26,14 @@ class_name = "GameState"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["GameState"]
+
+[[durable_objects.bindings]]
+name = "MEW_CARD"
+class_name = "MewCard"
+
+[[migrations]]
+tag = "v2-mew-card"
+new_sqlite_classes = ["MewCard"]
+
+[triggers]
+crons = ["*/2 * * * *"]

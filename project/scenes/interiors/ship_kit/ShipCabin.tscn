@@ -10,10 +10,10 @@
 [ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="8"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="9"]
 
-[node name="ShipCabin" type="Node3D" unique_id=1357857645]
+[node name="ShipCabin" type="Node3D" unique_id=1952350376]
 metadata/music = "music/indoors"
 
-[node name="Room" type="Node3D" parent="." unique_id=1497179052]
+[node name="Room" type="Node3D" parent="." unique_id=1655705628]
 script = ExtResource("1")
 size = Vector2(6, 5)
 floor_texture = ExtResource("2")
@@ -29,84 +29,84 @@ window_view = ExtResource("5")
 wainscot_height = 0.9
 wainscot_color = Color(0.24, 0.35, 0.46, 1)
 
-[node name="Props" type="Node3D" parent="." unique_id=551632457]
+[node name="Props" type="Node3D" parent="." unique_id=640685577]
 
-[node name="bed01" type="Node3D" parent="Props" unique_id=524535430]
+[node name="bed01" type="Node3D" parent="Props" unique_id=1085028864]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0, -1.45)
 script = ExtResource("6")
 base = "res://assets/models/ship_kit/"
 model = "bed01"
 
-[node name="window01" type="Node3D" parent="Props" unique_id=1453489891]
+[node name="window01" type="Node3D" parent="Props" unique_id=1886726873]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 1.55, -2.42)
 script = ExtResource("6")
 base = "res://assets/models/ship_kit/"
 model = "window01"
 collide = false
 
-[node name="locker" type="Node3D" parent="Props" unique_id=404214022]
+[node name="locker" type="Node3D" parent="Props" unique_id=1552514075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 0, -2.17)
 script = ExtResource("6")
 base = "res://assets/models/ship_kit/"
 model = "locker"
 
-[node name="shelf01" type="Node3D" parent="Props" unique_id=1005942662]
+[node name="shelf01" type="Node3D" parent="Props" unique_id=831907162]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, -2.17)
 script = ExtResource("6")
 base = "res://assets/models/ship_kit/"
 model = "shelf01"
 
-[node name="fridge" type="Node3D" parent="Props" unique_id=1283858628]
+[node name="fridge" type="Node3D" parent="Props" unique_id=419077595]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0, 0.25)
 script = ExtResource("6")
 base = "res://assets/models/ship_kit/"
 model = "fridge"
 rot = -90.0
 
-[node name="desk03" type="Node3D" parent="Props" unique_id=1991627183]
+[node name="desk03" type="Node3D" parent="Props" unique_id=103808090]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0, 1.25)
 script = ExtResource("6")
 base = "res://assets/models/ship_kit/"
 model = "desk03"
 
-[node name="chair04" type="Node3D" parent="Props" unique_id=799331645]
+[node name="chair04" type="Node3D" parent="Props" unique_id=442568514]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0, 0.45)
 script = ExtResource("6")
 base = "res://assets/models/ship_kit/"
 model = "chair04"
 rot = 180.0
 
-[node name="sink" type="Node3D" parent="Props" unique_id=517241174]
+[node name="sink" type="Node3D" parent="Props" unique_id=1080459506]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.95, 0, 0.85)
 script = ExtResource("6")
 base = "res://assets/models/ship_kit/"
 model = "sink"
 
-[node name="plant01" type="Node3D" parent="Props" unique_id=1355401778]
+[node name="plant01" type="Node3D" parent="Props" unique_id=654934084]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 0, 2.05)
 script = ExtResource("6")
 base = "res://assets/models/ship_kit/"
 model = "plant01"
 
-[node name="box01" type="Node3D" parent="Props" unique_id=1210008921]
+[node name="box01" type="Node3D" parent="Props" unique_id=2054283513]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45, 0, -2.05)
 script = ExtResource("6")
 base = "res://assets/models/ship_kit/"
 model = "box01"
 
-[node name="box02" type="Node3D" parent="Props" unique_id=298258848]
+[node name="box02" type="Node3D" parent="Props" unique_id=1269078463]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, 2)
 script = ExtResource("6")
 base = "res://assets/models/ship_kit/"
 model = "box02"
 
-[node name="vase" type="Node3D" parent="Props" unique_id=244645527]
+[node name="vase" type="Node3D" parent="Props" unique_id=760120571]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0, -2.15)
 script = ExtResource("6")
 base = "res://assets/models/ship_kit/"
 model = "vase"
 
-[node name="royal_cabin_door" type="Node3D" parent="Props" unique_id=1329672534]
+[node name="royal_cabin_door" type="Node3D" parent="Props" unique_id=1351106260]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 2.38)
 script = ExtResource("6")
 base = "res://assets/models/ship_kit/"
@@ -114,7 +114,7 @@ model = "royal_cabin_door"
 rot = 180.0
 collide = false
 
-[node name="WindowLight" type="Node3D" parent="." unique_id=2057128960]
+[node name="WindowLight" type="Node3D" parent="." unique_id=418576113]
 transform = Transform3D(-0.9486833, 0.1911759, -0.25189635, 0, 0.79656625, 0.60455126, 0.31622776, 0.5735277, -0.7556891, 1.45, 1.55, -2.25)
 script = ExtResource("7")
 cookie = ExtResource("4")
@@ -123,18 +123,18 @@ length = 12.0
 energy = 9.0
 spot_angle = 38.0
 
-[node name="Lamp0" type="OmniLight3D" parent="." unique_id=1497852241]
+[node name="Lamp0" type="OmniLight3D" parent="." unique_id=429361657]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 light_color = Color(1, 0.86, 0.68, 1)
 light_energy = 0.75
 omni_range = 10.0
 
-[node name="ship_cabin_in" type="Marker3D" parent="." unique_id=945215288]
+[node name="ship_cabin_in" type="Marker3D" parent="." unique_id=94214837]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 1.2)
 script = ExtResource("8")
 facing = 3
 
-[node name="ExitDoor" parent="." unique_id=2000872270 instance=ExtResource("9")]
+[node name="ExitDoor" parent="." unique_id=201109335 instance=ExtResource("9")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 3.9)
 target_scene = "res://scenes/world/overworld.tscn"
 target_spawn = "ship_cabin_door"

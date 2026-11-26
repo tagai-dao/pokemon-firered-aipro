@@ -109,13 +109,22 @@ static func stock_left(state, shop_id: String, id: String, day: int) -> int:
 
 
 
+
+
+
 static func sell_price(id: String) -> int:
+	if Items.pocket_of(id) == "key":
+		return 0
+	var row: = Items.item(id)
+	if row.has("sell"):
+		return int(row["sell"])
 	return price(id) / 2
 
 
 static func can_sell(state, id: String, n: int) -> bool:
 	n = maxi(n, 1)
-	return price(id) > 0 and state.item_count(id) >= n
+
+	return sell_price(id) > 0 and state.item_count(id) >= n
 
 
 
@@ -169,4 +178,6 @@ static func max_buy(state, id: String, n: int, rate: = 1.0, shop_id: = "", day: 
 
 
 static func max_sell(state, id: String, n: int) -> int:
+	if sell_price(id) <= 0:
+		return 0
 	return clampi(n, 1, maxi(state.item_count(id), 1))

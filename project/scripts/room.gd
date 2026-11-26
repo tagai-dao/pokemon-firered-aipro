@@ -160,6 +160,12 @@ func _layout_size() -> Vector2:
 	set(v):
 		window_view = v
 		_rebuild()
+
+@export var window_view_night: Texture2D:
+	set(v):
+		window_view_night = v
+		_rebuild()
+var _window_material: StandardMaterial3D
 @export var window_trim: = Color(0.96, 0.95, 0.9):
 	set(v):
 		window_trim = v
@@ -184,6 +190,10 @@ func _layout_size() -> Vector2:
 func _ready() -> void :
 	var _p1: = Time.get_ticks_usec()
 	_build()
+	if window_view_night != null:
+		var clock: = get_node_or_null("/root/Clock")
+		if clock != null:
+			clock.period_changed.connect(_update_window_period)
 	if not water.is_empty():
 		add_to_group("water_source")
 	P1Prof.acc("interior room shell build", Time.get_ticks_usec() - _p1)
@@ -268,6 +278,17 @@ func _collider(root: Node3D, center: Vector3, sz: Vector3, layer: = 1) -> void :
 	root.add_child(sb)
 
 
+func _update_window_period(period: String) -> void :
+	if _window_material == null or window_view_night == null:
+		return
+	_window_material.albedo_texture = window_view_night if period == "night" else window_view
+	_window_material.albedo_color = {
+		"morning": Color(1.08, 1.04, 0.94), "midday": Color(1.15, 1.15, 1.15), 
+		"afternoon": Color(1.15, 1.0, 0.86), "sunset": Color(1.0, 0.62, 0.42), 
+		"night": Color(0.7, 0.8, 1.0), 
+	}.get(period, Color.WHITE)
+
+
 func _window(root: Node3D) -> void :
 	var w: = _layout_size().x
 	var d: = _layout_size().y
@@ -301,10 +322,21 @@ func _window(root: Node3D) -> void :
 	pane.albedo_texture = window_view
 	pane.albedo_color = Color(1.15, 1.15, 1.15) if window_view else Color(0.72, 0.86, 1.0)
 	var pm: = MeshInstance3D.new()
-	var bm: = BoxMesh.new()
-	bm.size = (u * ws.x).abs() + Vector3.UP * ws.y + n.abs() * 0.02
-	pm.mesh = bm
+	if window_view_night != null:
+
+		var quad: = QuadMesh.new()
+		quad.size = ws
+		pm.mesh = quad
+		pm.basis = Basis(u, Vector3.UP, n)
+	else:
+		var bm: = BoxMesh.new()
+		bm.size = (u * ws.x).abs() + Vector3.UP * ws.y + n.abs() * 0.02
+		pm.mesh = bm
 	pm.material_override = pane
+	_window_material = pane
+	if window_view_night != null:
+		var clock: = get_node_or_null("/root/Clock")
+		_update_window_period(String(clock.period()) if clock != null else "midday")
 	pm.position = c + n * 0.02
 	pm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(pm)
@@ -564,6 +596,7 @@ func water_rects() -> Array:
 
 
 func _build() -> void :
+	_window_material = null
 	var old: = get_node_or_null("_Generated")
 	if old:
 		remove_child(old)

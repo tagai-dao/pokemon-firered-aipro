@@ -4,7 +4,6 @@ extends Control
 
 
 
-
 signal done(profile_name: String, gender: String)
 
 const MAX_NAME: = 12
@@ -121,8 +120,6 @@ func _commit() -> void :
 	Game.flags["daily_profile"] = true
 
 	BattleTower._identity()
-	Analytics.track("daily_profile_created", {"gender": _gender, "trainer_uid": BattleTower.player_id})
-	Analytics.flush.call_deferred()
 	if Game.daily_build and SaveGame.enabled:
 		SaveGame.save_now()
 	else:

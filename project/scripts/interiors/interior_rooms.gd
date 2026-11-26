@@ -57,6 +57,32 @@ func _process(_delta: float) -> void :
 
 
 
+static func release_scene_cache() -> void:
+	_prepared.clear()
+
+
+# A return point may come from an older save and contain only a scene and coordinates.
+static func prefetch_return(scene: String, point: Vector3) -> void:
+	if not Settings.mobile_web or not scene.begins_with("res://scenes/interiors/"):
+		return
+	var window := JavaScriptBridge.get_interface("window") if OS.has_feature("web") else null
+	if window == null or window.aiproPrefetchRegion == null:
+		return
+	const DIR := "res://data/interiors/"
+	for file in DirAccess.get_files_at(DIR):
+		if file.get_extension() != "json":
+			continue
+		var manifest_data: Variant = JSON.parse_string(FileAccess.get_file_as_string(DIR + file))
+		if not manifest_data is Dictionary or manifest_data.get("scene") != scene:
+			continue
+		for room in manifest_data.get("rooms", []):
+			var r: Array = room.rect
+			if Rect2(r[0], r[1], r[2], r[3]).has_point(Vector2(point.x, point.z)):
+				window.aiproPrefetchRegion("town-" + String(room.scene).get_base_dir().get_file())
+				return
+		return
+
+
 static func prepare_scene(packed: PackedScene, spawn: String, point: Vector3) -> void :
 	var state: = packed.get_state()
 	for i in state.get_node_property_count(0):
@@ -163,6 +189,9 @@ func _own(room_name: String) -> void :
 	if room_name == _holding and built.has(room_name):
 		return
 	_holding = room_name
+	var visit_flag: = String(rooms[room_name].get("visit_flag", ""))
+	if visit_flag != "":
+		Game.flags[visit_flag] = true
 	if room_name == "PewterGym":
 		AnalyticsBeats.beat_once("gym_entered")
 	var keep: = {room_name: true}

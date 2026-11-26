@@ -10,6 +10,9 @@ const MonScript: = preload("res://scripts/stats/mon.gd")
 
 
 static func offer_dict(i: int) -> Dictionary:
+	if Game.party[i].card_epoch > 0:
+		return {}
+	Game.party[i].ensure_ot_id(Game.state.trainer_id, Game.state.player_name)
 	var d: Dictionary = Game.party[i].to_dict()
 	var o: = String(d.get("owner", ""))
 	if o == "" or o == "player":
@@ -20,7 +23,7 @@ static func offer_dict(i: int) -> Dictionary:
 
 static func valid_offer(d: Dictionary) -> bool:
 	var sp: = String(d.get("species", ""))
-	if sp == "" or Dex.species(sp).is_empty():
+	if int(d.get("card_epoch", 0)) > 0 or sp == "" or Dex.species(sp).is_empty():
 		return false
 	var lv: = int(d.get("level", 0))
 	if lv < 1 or lv > 100:
@@ -39,6 +42,8 @@ static func receive(got: Dictionary) -> Dictionary:
 	if not valid_offer(got) or not can_receive():
 		return {"ok": false}
 	var m = MonScript.from_dict(got)
+	if m.ot_id == "":
+		m.ot_id = "legacy:" + String(got.get("owner", "unknown"))
 	m.heal_full()
 	var to_box: bool = Game.party.size() >= Game.MAX_PARTY
 	if to_box:
@@ -63,9 +68,13 @@ static func trade_evolution(species: String) -> String:
 static func apply(give_slot: int, got: Dictionary) -> Dictionary:
 	if not valid_offer(got) or give_slot < 0 or give_slot >= Game.party.size():
 		return {"ok": false}
+	if Game.party[give_slot].card_epoch > 0:
+		return {"ok": false}
 	if Game.is_out(give_slot):
 		Game.recall(give_slot)
 	var m = MonScript.from_dict(got)
+	if m.ot_id == "":
+		m.ot_id = "legacy:" + String(got.get("owner", "unknown"))
 	m.heal_full()
 	Game.party[give_slot] = m
 	Game.state.mark_caught(m.species)

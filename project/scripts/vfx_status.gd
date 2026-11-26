@@ -25,10 +25,14 @@ const SELF_IMPACT_MS: = 270.0
 
 
 
-const PERSISTENT: = ["poison", "burn", "freeze", "sleep", "paralysis"]
+const PERSISTENT: = ["infatuation", "poison", "burn", "freeze", "sleep", "paralysis"]
 const TICK: = ["poison", "burn"]
 
 const CURE: = ["sleep", "confusion", "freeze"]
+
+const PET_HEARTS: = preload("res://assets/vfx/pet/hearts_sheet.png")
+const OUTLINE_SHADER: = preload("res://shaders/status_outline.gdshader")
+const COL_LOVE: = Color("ff80ba")
 
 const COL_POISON: = Color("5a266e")
 const COL_POISON_MID: = Color("d27cec")
@@ -73,6 +77,8 @@ var _cure_which: = ""
 var _self_at: = -1000.0
 var _block_at: = -1000.0
 var _glow: MeshInstance3D = null
+var _love_outline: Control
+var _love_material: ShaderMaterial
 
 
 func _ready() -> void :
@@ -127,6 +133,10 @@ func _live() -> String:
 	if body == null or not is_instance_valid(body) or body.combat == null:
 		return ""
 	return String(body.combat.status)
+
+
+func _infatuated() -> bool:
+	return is_instance_valid(body) and body.combat != null and body.combat.is_infatuated()
 
 
 func _confused() -> bool:
@@ -210,12 +220,13 @@ func _process(delta: float) -> void :
 		queue_free()
 		return
 	_t += delta
-	var show: = has_layer(_live()) or _confused() or _curing("sleep") or _curing("confusion")\
+	var show: = has_layer(_live()) or _infatuated() or _confused() or _curing("sleep") or _curing("confusion")\
 	or _curing("freeze")
 	visible = show
 	if show:
 		queue_redraw()
 	_sync_glow()
+	_sync_love_outline()
 
 
 
@@ -241,6 +252,44 @@ func _sync_glow() -> void :
 	var m: StandardMaterial3D = _glow.material_override
 	m.albedo_color.a = 0.5 + pulse * 0.45
 
+
+
+
+func _sync_love_outline() -> void :
+	var show: bool = _infatuated() and body.alive()
+	if not show:
+		if is_instance_valid(_love_outline):
+			_love_outline.visible = false
+		return
+	if not is_instance_valid(_love_outline):
+		_love_outline = Control.new()
+		_love_outline.name = "InfatuationOutline"
+		_love_outline.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_love_material = ShaderMaterial.new()
+		_love_material.shader = OUTLINE_SHADER
+		_love_outline.material = _love_material
+		_love_outline.draw.connect(_draw_love_outline)
+		add_child(_love_outline)
+	_love_outline.visible = true
+	_love_material.set_shader_parameter("outline_color", Color(COL_LOVE, 0.85 + sin(_t * 3.0) * 0.1))
+	_love_outline.queue_redraw()
+
+
+func _draw_love_outline() -> void :
+	var spr: Sprite3D = body.sprite
+	var cam: = get_viewport().get_camera_3d()
+	if cam == null or spr.texture == null or cam.is_position_behind(spr.global_position):
+		return
+	var fs: = Vector2(float(spr.texture.get_width()) / spr.hframes, float(spr.texture.get_height()) / spr.vframes)
+	var tex_size: = Vector2(spr.texture.get_width(), spr.texture.get_height())
+	var region: = Rect2(Vector2(spr.frame_coords) * fs, fs)
+	_love_material.set_shader_parameter("frame_uv", Vector4(region.position.x / tex_size.x, region.position.y / tex_size.y, region.end.x / tex_size.x, region.end.y / tex_size.y))
+	var origin: = cam.unproject_position(spr.global_position)
+	var h: float = body.look_height()
+	var k: = origin.distance_to(cam.unproject_position(spr.global_position + Vector3.UP * h * spr.scale.y)) * spr.pixel_size / maxf(h, 0.001)
+	_love_outline.draw_set_transform(origin, 0.0, Vector2(-1.0 if spr.flip_h else 1.0, 1.0))
+	_love_outline.draw_texture_rect_region(spr.texture, Rect2(Vector2(( - fs.x * 0.5 + spr.offset.x) * k, - (fs.y * 0.5 + spr.offset.y) * k), fs * k), region)
+	_love_outline.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 func _draw() -> void :
@@ -277,6 +326,8 @@ func _draw() -> void :
 			_paralysis(feet, k, t)
 	if _confused() or _curing("confusion"):
 		_confusion(feet, k, t, true)
+	if _infatuated():
+		_love_hearts(feet, k, t)
 	_sparkles(feet, k)
 	_self_hit_spark(feet, k)
 
@@ -285,13 +336,30 @@ func _draw() -> void :
 
 
 
+
+func _love_hearts(feet: Vector2, k: float, t: float) -> void :
+	var frame_size: = Vector2(float(PET_HEARTS.get_width()) / 4.0, float(PET_HEARTS.get_height()) / 2.0)
+	for i in range(3):
+		var p: = fposmod(t * 0.5 + float(i) / 3.0, 1.0)
+		var at: = _pt(feet, k, sin(float(i) * 5.0 + t * 0.5) * 33.0, -12.0 - p * 70.0)
+		var frame: = clampi(int(p * 8.0), 0, 7)
+		var size: = Vector2.ONE * maxf(8.0, 14.0 * k)
+		var alpha: = minf(1.0, minf(p / 0.12, (1.0 - p) / 0.18))
+		draw_texture_rect_region(PET_HEARTS, Rect2(at - size * 0.5, size), Rect2(Vector2(frame % 4, frame / 4) * frame_size, frame_size), Color(1, 1, 1, alpha))
+
+
 func _poison(feet: Vector2, k: float, t: float, pulse: float) -> void :
-	for i in 4:
-		var p: = fposmod(t * 0.62 + float(i) * 0.25, 1.0)
+
+	var tox: bool = body != null and is_instance_valid(body) and body.combat != null and bool(body.combat.toxic)
+	var heat: = float(body.combat.toxic_n) / float(body.combat.TOXIC_CAP) if tox else 0.0
+	var count: = 4 + (3 + int(heat * 3.0) if tox else 0)
+	var base: = COL_POISON.darkened(0.35) if tox else COL_POISON
+	for i in count:
+		var p: = fposmod(t * (0.62 + heat * 0.25) + float(i) * (1.0 / float(count)), 1.0)
 		var at: = _pt(feet, k, sin(float(i) * 5.0) * 33.0, -12.0 - p * 61.0)
-		var r: = maxf(2.0, (4.0 + sin(p * PI) * 3.0 + pulse * 4.0) * k)
-		draw_circle(at, r, COL_POISON)
-		draw_circle(at - Vector2(1.0, 2.0) * k, maxf(1.4, r * 0.65), COL_POISON_MID)
+		var r: = maxf(2.0, (4.0 + sin(p * PI) * 3.0 + pulse * 4.0 + heat * 2.5) * k)
+		draw_circle(at, r, base)
+		draw_circle(at - Vector2(1.0, 2.0) * k, maxf(1.4, r * 0.65), COL_POISON_MID.darkened(0.25) if tox else COL_POISON_MID)
 		draw_circle(at - Vector2(2.0, 3.0) * k, maxf(1.0, 1.5 * k), COL_POISON_HI)
 	if not _active(_tick_at) or _tick_kind != "poison":
 		return

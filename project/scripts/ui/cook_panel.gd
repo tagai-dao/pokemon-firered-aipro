@@ -254,6 +254,8 @@ func _refresh() -> void :
 	var effect: = Cooking.description(preview) if not preview.is_empty() else "Berries determine the bonus."
 	if berries.has("lum_berry"):
 		effect = "Lum Berry: random effect when cooked."
+	if Cooking.heal_of(String(r.id)) > 0.0:
+		effect += "\nHeals %d%% HP" % roundi(Cooking.heal_of(String(r.id)) * 100.0)
 	_label(effect, Vector2(476, 82), 210, Color("34d399"), 18)
 	_label("Entire party\nDuration: %s in-game\n+%d Breeder XP" % ["3 h" if r.id == "feast" else "2 h 30", int(r.xp)], Vector2(476, 172), 210, UiKit.SLATE_300, 15)
 	_label("REQUIRED INGREDIENTS", Vector2(724, 6), 412, UiKit.SLATE_500, 14)

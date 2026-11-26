@@ -46,6 +46,16 @@ func _ready() -> void :
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_to_group("style_a_stream_art")
+	if String(cfg.get("kind", "jet")) == "mega":
+
+		var h3: = preload("res://scripts/vfx_hyper_beam.gd").new()
+		h3.art = self
+		get_node("/root/Vfx").root().add_child(h3)
+	if String(cfg.get("kind", "jet")) == "puffs":
+
+		var fp: = preload("res://scripts/vfx_flame_puffs.gd").new()
+		fp.art = self
+		get_node("/root/Vfx").root().add_child(fp)
 	for id in ["water_spout_drop", "aqua_tail_splash", "bubble_pop_blue", "ice_shard_hit", "ice_shard_pieces", "bug_buzz", "music_notes", "charge_beam_hit", "gust_purple"]:
 		_sheets[id] = load("res://assets/vfx/pmd/%s.png" % id)
 
@@ -60,6 +70,14 @@ func launch(foe: Node3D, aim_dir: Vector3, reach_m: float, travel_s: float, dur_
 	tick = tick_s
 	_fl = 0.0
 	_last_end = _foe_centre()
+	if String(cfg.get("kind", "jet")) == "mega" and is_instance_valid(user) and not (cfg.get("groove", {}) as Dictionary).is_empty():
+
+
+		var from: = Vector3(user.global_position.x, user.ground_y(), user.global_position.z)
+		var to: = from + Vector3(aim.x, 0.0, aim.z).normalized() * reach
+		if is_instance_valid(foe):
+			to = Vector3(foe.global_position.x, from.y, foe.global_position.z)
+		get_node("/root/Vfx").style_a_groove(from, to, travel, cfg.get("groove", {}))
 
 
 
@@ -101,9 +119,13 @@ func _cam() -> Camera3D:
 	return get_viewport().get_camera_3d()
 
 
-func _hpx(cam: Camera3D, body: Node3D) -> float:
+func _hpx(cam: Camera3D, body: Node3D, damp: = false) -> float:
 	var feet: Vector3 = body.sprite.global_position
-	return maxf(absf(cam.unproject_position(feet + Vector3.UP * body.look_height()).y - cam.unproject_position(feet).y) * ART_BOOST, ART_MIN_PX)
+	var lh: float = body.look_height()
+	var px: = absf(cam.unproject_position(feet + Vector3.UP * lh).y - cam.unproject_position(feet).y)
+	if damp and lh > 1.0:
+		px *= pow(lh, 0.4) / lh
+	return maxf(px * ART_BOOST, ART_MIN_PX)
 
 
 
@@ -144,7 +166,7 @@ func _draw() -> void :
 		return
 	if clash_hide:
 		return
-	var h: = _hpx(cam, user)
+	var h: = _hpx(cam, user, true)
 	var srcs: = _sources()
 	if _fl < 0.0:
 		_draw_tell(cam, srcs, h)
@@ -171,6 +193,11 @@ func _draw() -> void :
 	if kind == "flame":
 		_flame(cam, srcs[0], h, fh)
 		return
+	if kind == "vortex":
+		_vortex(cam, srcs[0], h, fh)
+		return
+	if kind == "puffs":
+		return
 	if kind == "mega":
 		_mega_user(cam, h)
 	for i in srcs.size():
@@ -178,14 +205,16 @@ func _draw() -> void :
 		var to: = fxc
 		if not twin.is_empty():
 			to = fxc + Vector2(0, (1.0 if i == 0 else -1.0) * fh * 0.1)
-		if kind == "jet" or kind == "mega":
+		if kind == "mega":
+			pass
+		elif kind == "jet":
 			_jet(from, to, h, i)
 		else:
 			_helix(from, to, h)
 	if clash_point.is_finite():
 		return
 	if kind == "mega":
-		_mega_foe(cam, h, fxc, fh)
+		pass
 	elif kind == "jet":
 		if String(cfg.get("style", "water")) == "water":
 			_water_foe(cam, h, fxc)
@@ -343,6 +372,67 @@ func _cyc_foe(cam: Camera3D, to: Vector3, foe_px: float, k: float) -> void :
 		var rr: = (0.25 + 0.45 * ph) * foe_px
 		var at: = c + Vector2(cos(an) * rr, sin(an) * rr * 0.8 - 0.35 * foe_px * ph * _rnd(i + 3.0))
 		draw_arc(at, (5.0 + 8.0 * ph) * k, an, an + 1.9, 10, Color(0.957, 0.988, 1.0, sin(ph * PI) * 0.85 * a), maxf(2.2 * k, 1.5), true)
+
+
+
+
+
+
+func _vortex(cam: Camera3D, mouth: Vector3, h_px: float, foe_px: float) -> void :
+	var to: Vector3 = _foe_centre()
+	var f: = 1.0 - pow(1.0 - clampf(_fl / travel, 0.0, 1.0), 2.0)
+	var tl: = clampf((_fl - dur) / 0.25, 0.0, 1.0) if _fl > dur else 0.0
+	var pal: Dictionary = cfg.get("palette", {})
+	var glow: = Color(String(pal.get("glow", "#9fd8ff")))
+	var line: = Color(String(pal.get("line", "#e6f8ff")))
+	var core: = Color(String(pal.get("core", "#ffffff")))
+	var mote: = Color(String(pal.get("mote", "#f4fcff")))
+	var head: = mouth.lerp(to, f)
+	head.y += sin(f * PI) * 0.18 * user.look_height()
+	if cam.is_position_behind(head):
+		return
+	var c: = cam.unproject_position(head)
+	var k: = maxf(h_px / 109.0, 0.55) * 1.2
+	var arrived: = clampf((_fl - travel) / 0.25, 0.0, 1.0)
+	var size: = foe_px * (0.38 + 0.34 * arrived) * (1.0 - tl * 0.4)
+	var a_all: = 1.0 - tl
+	var spin: = _fl * 11.0
+
+	for layer in 2:
+		var r: = size * (1.0 if layer == 0 else 0.62)
+		var dir: = 1.0 if layer == 0 else -1.4
+		for b in 3:
+			var a0: = spin * dir + float(b) * TAU / 3.0 + layer * 0.6
+			_scythe(c, r, a0, 1.25, glow, line, k, a_all * (1.0 if layer == 0 else 0.85))
+	draw_circle(c, size * 0.1, Color(core.r, core.g, core.b, 0.5 * a_all))
+	for i in 14:
+		var ph: = fposmod(_rnd(i) + _fl * 0.9, 1.0)
+		var an: = _rnd(i + 4.0) * TAU + _fl * 7.0
+		var rr: = size * (0.3 + 0.8 * ph)
+		var at: = c + Vector2(cos(an) * rr, sin(an) * rr * 0.8)
+		var sq: = maxf((2.4 + 2.0 * _rnd(i + 8.0)) * k, 1.5)
+		draw_rect(Rect2(at - Vector2(sq, sq) * 0.5, Vector2(sq, sq)), Color(mote.r, mote.g, mote.b, sin(ph * PI) * a_all))
+
+
+
+func _scythe(c: Vector2, r: float, a0: float, span: float, glow: Color, line: Color, k: float, alpha: float) -> void :
+	var outer: = PackedVector2Array()
+	var inner: = PackedVector2Array()
+	var n: = 12
+	for i in n + 1:
+		var q: = float(i) / float(n)
+		var th: = a0 + q * span
+		var w: = sin(q * PI) * r * 0.34
+		outer.append(c + Vector2(cos(th) * r, sin(th) * r * 0.8))
+		inner.append(c + Vector2(cos(th) * (r - w), sin(th) * (r - w) * 0.8))
+	var poly: = PackedVector2Array()
+	poly.append_array(outer)
+	for i in range(n, -1, -1):
+		poly.append(inner[i])
+	var col: = Color(glow.r, glow.g, glow.b, 0.7 * alpha)
+	if Geometry2D.triangulate_polygon(poly).size() >= 3:
+		draw_colored_polygon(poly, col)
+	draw_polyline(outer, Color(line.r, line.g, line.b, 0.95 * alpha), maxf(2.4 * k, 1.5), true)
 
 
 
@@ -523,6 +613,9 @@ func _draw_tell(cam: Camera3D, srcs: Array, h: float) -> void :
 		"flame":
 			_flame_tell(cam, srcs[0], h, g)
 			return
+		"puffs":
+			_flame_tell(cam, srcs[0], h, g)
+			return
 		"mega":
 			_mega_tell(cam, srcs, h, g)
 			return
@@ -597,6 +690,8 @@ func _jet(from: Vector2, to: Vector2, h: float, idx: int) -> void :
 			prev = p
 			have = true
 			u += 4.0
+	if bool(cfg.get("frills", false)):
+		_frills(from, ux, nx, tail, head, hw, h)
 	if String(cfg.get("style", "water")) == "aurora":
 		_rainbow_rings(from, ux, lax, tail, head, h)
 	for i in 22:
@@ -605,6 +700,23 @@ func _jet(from: Vector2, to: Vector2, h: float, idx: int) -> void :
 		var off2: = (_rnd(i + 3.0) - 0.5) * hw * 2.6 * (1.0 + q * 0.6)
 		draw_circle(from + ux * uu + nx * off2, maxf(1.0, h * (0.03 + 0.035 * _rnd(i + 1.0))), 
 			Color(Color.WHITE if i % 3 != 0 else Color("bfeaff"), 0.85 * (1.0 - q * 0.5)))
+
+
+
+
+func _frills(from: Vector2, ux: Vector2, nx: Vector2, tail: float, head: float, hw: float, h: float) -> void :
+	var span: = maxf(head - tail, 1.0)
+	for i in 18:
+		var q: = fposmod(_fl * 3.4 + float(i) / 18.0, 1.0)
+		var u: = tail + span * q
+		var side: = 1.0 if i % 2 == 0 else -1.0
+		var grow: = 0.6 + 0.8 * q
+		var base: = from + ux * u + nx * side * hw * 0.85 * grow
+		var tip: = base + nx * side * h * (0.07 + 0.06 * _rnd(float(i) + floorf(_fl * 18.0))) * grow - ux * h * 0.08
+		var back: = base - ux * h * (0.1 + 0.05 * _rnd(float(i) + 5.0))
+		var fwd: = base + ux * h * 0.04
+		var a: = 0.95 * _alpha_at(u, tail, head, h)
+		draw_colored_polygon(PackedVector2Array([back, tip, fwd]), Color(1, 1, 1, a))
 
 
 func _rainbow_rings(from: Vector2, ux: Vector2, lax: float, tail: float, head: float, h: float) -> void :
@@ -743,11 +855,13 @@ func _life() -> float:
 	var life: = dur + RETRACT + 0.45
 	match String(cfg.get("kind", "jet")):
 		"mega":
-			life = dur + 2.4
+			life = dur + (2.4 if bool(cfg.get("recharge", true)) else RETRACT + 0.9)
 		"tornado":
 			life = maxf(life, travel + 1.9)
 		"flame":
 			life = dur + FLAME_GROUND_LINGER + 0.1
+		"puffs":
+			life = dur + travel + 0.5
 	return life
 
 
@@ -787,24 +901,8 @@ func _feet(cam: Camera3D, body: Node3D) -> Vector2:
 
 
 
-func _mega_tell(cam: Camera3D, srcs: Array, h: float, g: float) -> void :
+func _mega_tell(_cam: Camera3D, _srcs: Array, _h: float, g: float) -> void :
 	draw_rect(Rect2(Vector2.ZERO, get_viewport_rect().size), Color(0, 0, 0, 0.2 * _e(g)))
-	for s in srcs:
-		var m: = cam.unproject_position(s)
-		var r: = h * (0.08 + 0.5 * _e(g))
-		draw_circle(m, r * 1.7, Color(1.0, 0.745, 0.353, 0.3))
-		draw_circle(m, r * 1.2, Color(1.0, 0.863, 0.588, 0.6))
-		draw_circle(m, r * 0.8, Color("fff4d0"))
-		draw_circle(m, r * 0.45, Color.WHITE)
-		for i in 14:
-			var q: = fposmod(_t * 2.6 + float(i) / 14.0, 1.0)
-			var an: = i * 0.9 + _t * 4.0
-			var rr: = h * (1.1 * (1.0 - q) + 0.15)
-			draw_circle(m + Vector2(cos(an) * rr, sin(an) * rr * 0.8), maxf(1.5, h * 0.035), 
-				Color(Color("ffe9a8") if i % 2 == 1 else Color.WHITE, 0.9 * g * (1.0 - q)))
-	var feet: = _feet(cam, user) + Vector2(0, 2)
-	for i in 6:
-		_gring(feet, h * (0.3 + 0.9 * fposmod(_t * 1.6 + float(i) / 6.0, 1.0)), Color(1.0, 0.878, 0.627, 0.4 * g), h / 22.0)
 
 
 
@@ -814,7 +912,7 @@ func _mega_user(cam: Camera3D, h: float) -> void :
 	if _fl < 0.14:
 		draw_rect(Rect2(Vector2.ZERO, get_viewport_rect().size), Color(1.0, 0.98, 0.92, 0.55 * (1.0 - _fl / 0.14)))
 	var e: = _fl - (dur + 0.2)
-	if e <= 0.0:
+	if e <= 0.0 or not bool(cfg.get("recharge", true)):
 		return
 	var g: = _e(e / 0.26) * (1.0 - clampf((e - 1.5) / 0.5, 0.0, 1.0))
 	user.fx_deform = Vector2(1.0 + 0.04 * g, 1.0 - 0.1 * g)
@@ -824,33 +922,6 @@ func _mega_user(cam: Camera3D, h: float) -> void :
 		_puff(head + Vector2((i - 2) * h * 0.12, - q * h * 0.5), h * (0.1 + 0.08 * q), Color(0.82, 0.82, 0.86), 0.5 * g * (1.0 - q))
 	var font: = ThemeDB.fallback_font
 	draw_string(font, head + Vector2( - h * 0.8, - h * 0.75), "RECHARGING", HORIZONTAL_ALIGNMENT_CENTER, h * 1.6, maxi(10, int(h * 0.2)), Color(1.0, 0.914, 0.659, g))
-
-
-
-func _mega_foe(cam: Camera3D, h: float, fxc: Vector2, fh: float) -> void :
-	var age: = _fl - travel
-	if age < 0.0:
-		return
-	var feet_f: = _feet(cam, target) if is_instance_valid(target) else fxc + Vector2(0, fh * 0.5)
-	if age < dur + 3.0:
-		var a: = 0.55 * (1.0 - clampf((age - 1.8) / 1.2, 0.0, 1.0))
-		var a0: = _feet(cam, user) + Vector2(h * 0.4, 2)
-		draw_line(a0, feet_f + Vector2(0, 3), Color(0.078, 0.055, 0.031, a), maxf(2.0, h * 0.16), true)
-		draw_line(a0, feet_f + Vector2(0, 3), Color(1.0, 0.549, 0.157, a * (1.0 - clampf(age / 1.2, 0.0, 1.0))), maxf(1.5, h * 0.05), true)
-	_sheet("charge_beam_hit", int(age * 22.0), fxc, fh * 3.0, 1.0)
-	for k in 3:
-		var e: = age - k * 0.12
-		if e >= 0.0 and e < 0.6:
-			var q: = e / 0.6
-			_gring(feet_f + Vector2(0, 3), fh * (0.3 + 3.2 * _e(q)), Color(1.0, 0.914, 0.659, 0.7 * (1.0 - q)), fh / 10.0 * (1.0 - q))
-	if age < 0.9:
-		var t2: = age
-		for i in 14:
-			var an: = - PI * 0.5 + (_rnd(5.0 + i * 3.0) - 0.5) * 2.4
-			var v: = (4.4 * 0.6 + _rnd(6.0 + i * 3.0) * 4.4 * 0.7) * fh
-			var p: = feet_f + Vector2(cos(an) * v * t2 * 1.2, sin(an) * v * t2 + 4.2 * fh * t2 * t2)
-			var sz: = maxf(2.0, fh * (0.07 + 0.08 * _rnd(5.0 + i)))
-			draw_rect(Rect2(p - Vector2(sz, sz) * 0.5, Vector2(sz, sz)), Color(0.541, 0.478, 0.384, 1.0 - age / 0.9))
 
 
 
@@ -887,10 +958,15 @@ func _tube(cam: Camera3D, from: Vector2, fxc: Vector2, h: float, fh: float) -> v
 			continue
 		var al: = minf(1.0, q * 5.0) * (1.0 - tail)
 		var rr: = h * (0.14 + 0.1 * sin(i + _fl * 10.0))
-		_ring_tube(from + ux * u, rr * 0.35, rr * 1.4, ang, Color(_hsvq(fposmod(float(i) / 16.0 + _fl * 0.9, 1.0)), 0.85 * al), maxf(2.0, h * 0.06))
+		var ring_col: = _hsvq(fposmod(float(i) / 16.0 + _fl * 0.9, 1.0))
+		var sig: Array = cfg.get("colors", [])
+		if not sig.is_empty():
+			ring_col = Color(String(sig[(i + int(_fl * 9.0)) % sig.size()]))
+		_ring_tube(from + ux * u, rr * 0.35, rr * 1.4, ang, Color(ring_col, 0.85 * al), maxf(2.0, h * 0.06))
 	if _fl >= travel - 0.02 and _fl < dur + 0.32:
 		var a2: = 1.0 - clampf((_fl - dur) / 0.32, 0.0, 1.0) if _fl > dur else clampf((_fl - travel) / 0.12, 0.0, 1.0)
-		_sheet("gust_purple", int(_fl * 34.0) % 52, fxc, fh * 1.5, 0.8 * a2)
+		if (cfg.get("colors", []) as Array).is_empty():
+			_sheet("gust_purple", int(_fl * 34.0) % 52, fxc, fh * 1.5, 0.8 * a2)
 	var age: = _fl - travel
 	if age >= 0.0 and age < dur + 0.4:
 		for k in 3:
@@ -899,7 +975,11 @@ func _tube(cam: Camera3D, from: Vector2, fxc: Vector2, h: float, fh: float) -> v
 			for j in 33:
 				var an: = TAU * j / 32.0
 				pts.append(fxc + Vector2(cos(an) * fh * (0.3 + 0.5 * q2), sin(an) * fh * (0.35 + 0.5 * q2)))
-			draw_polyline(pts, Color(1.0, 0.604, 0.91, (1.0 - q2) * 0.6), maxf(1.5, fh / 30.0), true)
+			var fcol: = Color(1.0, 0.604, 0.91)
+			var sigc: Array = cfg.get("colors", [])
+			if not sigc.is_empty():
+				fcol = Color(String(sigc[k % sigc.size()]))
+			draw_polyline(pts, Color(fcol, (1.0 - q2) * 0.6), maxf(1.5, fh / 30.0), true)
 	if is_instance_valid(target):
 		target.jitter_x = sin(age * 50.0) * 0.042 if (age >= 0.0 and age < dur + 0.2) else 0.0
 

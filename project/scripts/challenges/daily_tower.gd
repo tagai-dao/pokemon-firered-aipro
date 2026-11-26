@@ -31,8 +31,6 @@ const RATING_WORDS: = ["FRUSTRATING", "MEEH", "OK", "GREAT", "EPIC"]
 const W: = 760.0
 const H: = 620.0
 
-static var _entry_session: = "untracked"
-
 var day: = ""
 var level: = LEVEL
 var pool: Array = []
@@ -64,7 +62,6 @@ func _ready() -> void :
 	add_to_group("daily_tower_room")
 	_roll()
 	_build_ui()
-	_track_entry()
 
 
 	var ring: = get_tree().get_first_node_in_group("tower_ring") as Node
@@ -80,16 +77,6 @@ func _ready() -> void :
 		panel.show()
 		Game.menu_open = true
 		Game.get_player().controls_enabled = false
-
-
-func _track_entry() -> void :
-
-	if _entry_session == Analytics.session_id:
-		return
-	_entry_session = Analytics.session_id
-	Analytics.track("daily_tower_entered", {"day": day, "level": level, "pool_revision": 2, 
-		"profile_registered": bool(Game.flags.get("daily_profile", false))})
-	Analytics.flush.call_deferred()
 
 
 
@@ -438,16 +425,7 @@ func _show_results(team_names: Array) -> void :
 	layer.add_child(screen)
 	var team: = team_names.duplicate()
 	screen.setup(day, level, difficulty, last_result, team)
-	var value: int = await screen.confirmed
-	Analytics.track("daily_battle_rated", {"rating": value, "day": day, "level": level, 
-		"attempt_id": String(last_result.get("attempt_id", "")), 
-		"balance_schema": int(last_result.get("balance_schema", 0)), 
-		"balance_rules_revision": int(last_result.get("balance_rules_revision", 0)), 
-		"balance_data_hash": String(last_result.get("balance_data_hash", "")), 
-		"difficulty": difficulty, "result": String(last_result.get("result", "")), 
-		"time_ms": int(last_result.get("time_ms", 0)), 
-		"team": team})
-	Analytics.flush.call_deferred()
+	await screen.confirmed
 	await screen.closed
 	layer.queue_free()
 

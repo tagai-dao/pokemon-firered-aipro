@@ -20,6 +20,11 @@ instance uniform vec4 beach_edges = vec4(1.0);
 // shades as one pond with no seam, and deeper water shades smoothly (no dark square over an
 // overlap). body_rects[] (centre, half extents) tell inside from outside.
 uniform vec4 body_rects[32];
+// Detailed opt-in ponds bake the same union field once in tools/gen_masks.gd.
+uniform bool use_body_sdf = false;
+uniform sampler2D body_sdf : filter_linear, repeat_disable;
+uniform vec4 body_sdf_bounds;
+
 uniform int body_count = 0;
 uniform vec4 body_seg_a[128];
 uniform vec4 body_seg_b[128];
@@ -139,7 +144,12 @@ void fragment() {
 	float d0;
 	vec2 out_dir;
 	float edge_w;
-	if (body_count > 1) {
+	if (use_body_sdf) {
+		vec4 field = texture(body_sdf, (p-body_sdf_bounds.xy)/body_sdf_bounds.zw);
+		d0 = (field.r-0.5)*8.0;
+		out_dir = normalize(field.gb*2.0-1.0+vec2(0.00001));
+		edge_w = 0.0;
+	} else if (body_count > 1) {
 		// Union of the body's rects: signed distance to the nearest exposed face.
 		d0 = union_field(p, out_dir, edge_w);
 	} else {

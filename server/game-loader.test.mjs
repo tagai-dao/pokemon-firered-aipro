@@ -98,3 +98,43 @@ test('an interrupted bundle keeps the verified prefix and fetches only the missi
     assert.deepEqual(requests,['/batch',next.url.replace('/payload/', '/_resume/') + '?from=73']);
     assert.deepEqual(saved,[part.url,next.url]);
 });
+
+test('mobile canvas follows browser chrome, safe insets and a stale viewport after rotation', () => {
+    const viewport = {width:844, height:340, scale:1, offsetLeft:0, offsetTop:0, addEventListener(){}};
+    const canvas = {style:{}};
+    const window = {visualViewport:viewport, addEventListener(){}};
+    const records = ['aipro-mobile-lifecycle-v1','aipro-device-report-v1','aipro-device-report-v1-incident'];
+    const checkpoint = 'aipro-ios-checkpoint-v1:test-player';
+    for (const store of ['localStorage','sessionStorage']) {
+        const data = new Set([...records, checkpoint]);
+        window[store] = {data, removeItem:key=>data.delete(key)};
+    }
+    const context = {
+        navigator:{userAgent:'iPhone',language:'zh-CN'}, location:{pathname:'/'},
+        window, innerWidth:844, innerHeight:390, performance:{getEntriesByType:()=>[]},
+        document:{
+            readyState:'complete', addEventListener(){}, body:{appendChild(){}},
+            createElement:()=>({style:{},setAttribute(){}}), getElementById:()=>canvas,
+        },
+        getComputedStyle:()=>({paddingTop:'3px',paddingLeft:'20px',paddingRight:'24px',paddingBottom:'12px'}),
+    };
+    vm.runInNewContext(loader,context);
+    for (const store of ['localStorage','sessionStorage'])
+        assert.deepEqual([...window[store].data], [checkpoint]);
+    assert.deepEqual({...window.aiproCanvasArea},{width:800,height:325});
+    assert.equal(canvas.style.left,'20px');
+    assert.equal(canvas.style.top,'3px');
+    context.devicePixelRatio=3;
+    assert.equal(window.aiproCompactScene(),true);
+    assert.ok(window.aiproDisplayScale() > 1.8);
+    assert.ok(Math.abs(window.aiproDisplayScale() ** 2 * 800 * 325 - 1280 * 720) < 1);
+    context.innerWidth=393;
+    context.innerHeight=793;
+    assert.ok(window.aiproDisplayScale() > 1);
+    context.innerWidth=390;
+    context.innerHeight=844;
+    assert.deepEqual({...window.aiproCanvasArea},{width:346,height:829});
+    viewport.width=390;
+    viewport.height=750;
+    assert.equal(window.aiproCanvasArea.height,735);
+});

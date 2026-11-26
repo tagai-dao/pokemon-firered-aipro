@@ -59,6 +59,7 @@ var show_background: = true:
 		show_background = v
 		queue_redraw()
 
+var world_interaction := false
 var _spec: Array = []
 
 
@@ -109,6 +110,8 @@ func set_hints(list: Array) -> void :
 
 
 static func _cap(v) -> String:
+	if Controls.is_touch():
+		return _touch_cap(v)
 	if v is Array:
 		var parts: = PackedStringArray()
 		for a in v:
@@ -118,11 +121,24 @@ static func _cap(v) -> String:
 	return Controls.key_label(s) if Controls.ACTIONS.has(s) else s
 
 
+
+const TOUCH_CAPS: = {"pk_ok": "A", "pk_back": "B", "pk_alt": "ALT", "pk_start": "START", "pk_pause": "START", "pk_stats": "IV/EV"}
+
+
+static func _touch_cap(v) -> String:
+	if v is Array:
+		return ""
+	return String(TOUCH_CAPS.get(String(v), ""))
+
+
 func _rebuild() -> void :
 	for c in get_children():
 		remove_child(c)
 		c.queue_free()
 	for h in _spec:
+		var touch_verb: bool = world_interaction and Controls.is_touch() and h[0] == "interact"
+		if Controls.is_touch() and not touch_verb and _touch_cap(h[0]) == "":
+			continue
 		if h[0] is String and String(h[0]) == "":
 
 			var dash: = Label.new()
@@ -131,14 +147,14 @@ func _rebuild() -> void :
 			dash.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			dash.add_theme_color_override("font_color", UiKit.SLATE_300)
 			add_child(dash)
-		else:
+		elif not touch_verb:
 			add_child(KeyCap.new(_cap(h[0]), h.size() > 2 and String(h[2]) == "hold"))
 		if h.size() > 2 and String(h[2]) == "ball":
 			add_child(BallIcon.new())
 		var l: = Label.new()
-		l.text = tr(String(h[1])).to_upper() + "   "
+		l.text = LocalLanguage.text(String(h[1])).to_upper() + ("" if touch_verb else "   ")
 		l.add_theme_font_override("font", UiKit.header_font())
-		l.add_theme_font_size_override("font_size", 15)
+		l.add_theme_font_size_override("font_size", 24 if touch_verb else 15)
 		l.add_theme_color_override("font_color", UiKit.SLATE_300)
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		add_child(l)

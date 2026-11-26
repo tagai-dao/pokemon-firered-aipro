@@ -160,7 +160,7 @@ static func header_end() -> Color:
 
 
 static func header_font() -> Font:
-	return _font(HEADER_FONT_PATH, 700)
+	return styled_font(HEADER_FONT_PATH, 700)
 
 
 static func title_font() -> Font:
@@ -168,20 +168,20 @@ static func title_font() -> Font:
 
 
 static func body_font() -> Font:
-	return _font(BODY_FONT_PATH, 500)
+	return styled_font(BODY_FONT_PATH, 500)
 
 
 
 static func pixel_font() -> Font:
-	return _font(SMALL_FONT_PATH, 600)
+	return styled_font(SMALL_FONT_PATH, 600)
 
 
 
 static func small_font() -> Font:
-	return _font(SMALL_FONT_PATH, 500)
+	return styled_font(SMALL_FONT_PATH, 500)
 
 
-static func _font(p: String, weight: int) -> Font:
+static func styled_font(p: String, weight: int) -> Font:
 	var key: = "%s:%d" % [p, weight]
 	if _fonts.has(key):
 		return _fonts[key]
@@ -190,7 +190,7 @@ static func _font(p: String, weight: int) -> Font:
 	if base:
 		var fv: = FontVariation.new()
 		if ResourceLoader.exists(CHINESE_FONT_PATH, "FontFile"):
-			fv.fallbacks = [load(CHINESE_FONT_PATH)]
+			fv.fallbacks = [load(CHINESE_FONT_PATH), preload("res://assets/fonts/Inter.ttf")]
 		fv.base_font = base
 		fv.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): weight}
 		f = fv

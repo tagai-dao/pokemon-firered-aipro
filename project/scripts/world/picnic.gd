@@ -8,10 +8,12 @@ extends Node3D
 
 
 
+
 const CookingScene: = preload("res://scripts/world/picnic_cooking.gd")
 const AsyncAssets: = preload("res://scripts/async_assets.gd")
 const Actions: = preload("res://scripts/companion_actions.gd")
 const WildFriendScript: = preload("res://scripts/wild_friend.gd")
+const RestMenu: = preload("res://scripts/ui/rest_menu.gd")
 
 const TICK: = 0.25
 const HP_RATE: = 0.02
@@ -104,7 +106,6 @@ static func prepare_assets() -> void :
 var _player: Node3D
 var _prop: Node3D
 var _t: = 0.0
-var _regen_t: = 0.0
 var _settle_t: = SETTLE_S
 var _eat_t: = 0.0
 var _ended: = false
@@ -113,7 +114,6 @@ var _awake: = {}
 var _chatter_since: = 0.0
 
 var _cry_since: = 0.0
-var _hp_frac: = {}
 var _ring_ready: = false
 var _expected: = 0
 var _berries: = {}
@@ -128,6 +128,16 @@ var _inviting: = false
 var _asked: = {}
 var _coming: Node3D = null
 var _seated_friends: Array = []
+
+
+
+var _bench: Node3D = null
+signal ended
+
+var bench_menu: CanvasLayer = null
+
+var waiting: = false
+const WAIT_FADE_S: = 0.45
 
 
 
@@ -199,21 +209,28 @@ static func berry_offset(slot: int, count: int) -> Vector3:
 
 
 
-func begin(player: Node3D) -> void :
+func begin(player: Node3D, bench: Node3D = null) -> void :
 	_player = player
+	_bench = bench
 	add_to_group("picnic")
 	player.controls_enabled = false
 	await prepare_assets()
 	if _ended or not is_instance_valid(player):
 		return
-	global_position = player.global_position
+	global_position = player.global_position if bench == null else bench.ring_center()
 	_build_prop()
-	cooking = CookingScene.new()
-	add_child(cooking)
+	if bench == null:
+		cooking = CookingScene.new()
+		add_child(cooking)
+	else:
+		bench_menu = RestMenu.new("BENCH", [wait_label(), "EXIT"])
+		add_child(bench_menu)
+		bench_menu.buttons[0].pressed.connect(wait)
+		bench_menu.buttons[1].pressed.connect(end)
 	_started = true
 	_theme_on()
 	var a: Node = _audio()
-	if a != null:
+	if a != null and bench == null:
 		a.play_at("sfx/world/step_grass", global_position, -10.0)
 	_prop.scale = Vector3.ONE * 0.05
 	var tw: = create_tween()
@@ -236,7 +253,7 @@ func _send_all() -> void :
 
 
 func _process(delta: float) -> void :
-	if _ended or not _started:
+	if _ended or not _started or waiting:
 		return
 	_t += delta
 
@@ -247,6 +264,10 @@ func _process(delta: float) -> void :
 		_game()._msg("You moved away: picnic ended.", 2.0)
 		end()
 		return
+	if is_instance_valid(bench_menu):
+		bench_menu.buttons[0].text = wait_label()
+		bench_menu.buttons[0].disabled = not can_wait()
+		bench_menu.set_shown( not _game().is_busy())
 	_track(delta)
 	if not _ring_ready:
 
@@ -256,16 +277,12 @@ func _process(delta: float) -> void :
 	elif _settle_t > 0.0:
 		_settle_t -= delta
 	else:
-		if not cooking.animating and not cooking.serving:
+		if not is_instance_valid(cooking) or ( not cooking.animating and not cooking.serving):
 			_chatter_tick(delta)
 			_assign_tick(delta)
 			_chase_tick(delta)
 			_chase_cry_tick(delta)
 			_invite_tick(delta)
-	_regen_t += delta
-	while _regen_t >= TICK:
-		_regen_t -= TICK
-		_regen_tick()
 
 
 
@@ -273,6 +290,7 @@ func end() -> void :
 	if _ended:
 		return
 	_ended = true
+	ended.emit()
 	if _inviting:
 		var hud = _game().get_hud()
 		if hud != null and hud._dlg != null:
@@ -280,6 +298,8 @@ func end() -> void :
 	if is_instance_valid(cooking):
 		remove_child(cooking)
 		cooking.queue_free()
+	if is_instance_valid(bench_menu):
+		bench_menu.queue_free()
 	remove_from_group("picnic")
 	_theme_off()
 	var g: Node = _game()
@@ -306,6 +326,56 @@ func end() -> void :
 	var tw: = create_tween()
 	tw.tween_property(_prop, "scale", Vector3.ONE * 0.05, OUT_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_callback(queue_free)
+
+
+
+
+
+func toolbar_open() -> bool:
+	if is_instance_valid(bench_menu):
+		return bench_menu.toolbar_open()
+	return is_instance_valid(cooking) and cooking.toolbar_open()
+
+
+func wait_label() -> String:
+	return "WAIT FOR DAYLIGHT" if get_node("/root/Clock").period() == "night" else "WAIT FOR NIGHT"
+
+
+
+func can_wait() -> bool:
+	return not _game().night_prologue_active()
+
+
+
+
+func wait() -> void :
+	if waiting or _ended or not _started or not can_wait():
+		return
+	waiting = true
+
+	if is_instance_valid(bench_menu):
+		bench_menu.set_shown(false)
+	if is_instance_valid(cooking):
+		cooking.menu.set_shown(false)
+	var clock: Node = get_node("/root/Clock")
+	var fader: Node = get_node("/root/Transitions")
+	var to: float = clock.rest_target(clock.minutes)
+	await fader.fade(1.0, WAIT_FADE_S)
+	clock.minutes = to
+
+
+	var tod: = get_tree().get_first_node_in_group("time_of_day")
+	if tod != null:
+		tod.apply_period(clock.period(), 0.0)
+	_restore_pp()
+	await get_tree().create_timer(0.3).timeout
+	await fader.fade(0.0, WAIT_FADE_S)
+	waiting = false
+	var hud = _game().get_hud()
+	if hud != null and hud.level_card != null:
+		var night: bool = clock.period() == "night"
+		hud.level_card.show_card("REST", "You rested until %s." % clock.format(to), "Your Pokémon's PP were restored.", 
+			Color("6366f1") if night else UiKit.AMBER, "clock")
 
 
 
@@ -422,7 +492,6 @@ func _setup_ring() -> void :
 		c.ring_radius = RING_RADIUS
 		c.come_radius = RING_COME
 		_stay[i] = 0.0
-		_hp_frac[i] = 0.0
 		_fed[i] = true
 		_awake[i] = false
 		_act_of[i] = ""
@@ -646,7 +715,6 @@ func _track(delta: float) -> void :
 		var c = g.companions.get(i)
 		if not g.is_out(i) or not is_instance_valid(c):
 			_stay.erase(i)
-			_hp_frac.erase(i)
 			continue
 		_stay[i] = float(_stay[i]) + delta
 
@@ -662,21 +730,14 @@ func _clear_acts() -> void :
 
 
 
-func _regen_tick() -> void :
+func _restore_pp() -> void :
 	var g: Node = _game()
-	var world_regen: float = g.PP_WORLD_REGEN
-	for i in _out_indices(g):
+	for i in g.party.size():
 		var m = g.party[i]
-		if m.hp <= 0:
-			continue
-		var step: = hp_step(m.hp, m.max_hp, float(_hp_frac.get(i, 0.0)))
-		m.hp = int(step[0])
-		_hp_frac[i] = float(step[1])
-		m.pp = pp_step(m.pp, m.pp_base, world_regen)
+		m.pp = m.pp_base
 		var c = g.companions.get(i)
 		if is_instance_valid(c) and c.mon == m:
-			c.hp = m.hp
-			c.combat.pp_max = minf(m.pp, c.combat.pp_base)
+			c.combat.pp_max = c.combat.pp_base
 
 
 func _out_indices(g) -> Array:
@@ -695,6 +756,8 @@ func _build_prop() -> void :
 	_prop = Node3D.new()
 	_prop.name = "PicnicProp"
 	add_child(_prop)
+	if _bench != null:
+		return
 	var vfx: Node = _vfx()
 	var shadow: MeshInstance3D = vfx.disc(CLOTH.x * 0.5, Color(0, 0, 0, 0.1))
 	shadow.scale = Vector3(1.0, 1.0, CLOTH.y / CLOTH.x)
@@ -813,4 +876,4 @@ func _external_busy() -> bool:
 	var battle: Node = get_node("/root/Battle")
 	var transitions: Node = get_node("/root/Transitions")
 	return battle.in_battle or battle._ambush or g.cutscene or g.talking or transitions.busy()\
-	or (g.menu_open and not (is_instance_valid(cooking) and cooking.owns_menu()))
+	or (g.menu_open and _bench == null and not (is_instance_valid(cooking) and cooking.owns_menu()))

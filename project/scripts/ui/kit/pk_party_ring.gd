@@ -319,6 +319,15 @@ func _draw() -> void :
 		_draw_target()
 	if pick_mode:
 		_draw_pick_header()
+	var cap: = int(Battle.trainer_battle.get("roster", 0))
+	if Battle.in_battle and cap > 0:
+		var used: int = (Battle.trainer_battle.get("used", []) as Array).size()
+		var msg: = "GYM RULE: MAX %d POKÉMON  (%d/%d chosen)" % [cap, used, cap]
+		var pc: = size * 0.5 + Vector2(0, - RADIUS - 62.0)
+		UI.rounded(self, Rect2(pc + Vector2(-190, -17), Vector2(380, 32)), Color(UiKit.INK, 0.85), 10, 2.0, UiKit.AMBER)
+		UI.text_center(self, pc + Vector2(0, 5), msg, 16, UiKit.AMBER, 0)
+		if used >= cap:
+			UI.text_center(self, pc + Vector2(0, 30), "Only your chosen fighters may switch in", 12, UiKit.PAPER, 2)
 
 
 
@@ -359,11 +368,12 @@ func _draw_slot(i: int, c: Vector2) -> void :
 	UiKit.draw_ring(self, c, SLOT_R, 5.0, ratio, UiKit.hp_color(ratio), Color(UiKit.INK, 0.55))
 
 	UiKit.draw_ring(self, c, SLOT_R - 8.0, 3.5, _pp_ratio(i, mon), UiKit.PP_BLUE, Color(UiKit.INK, 0.45))
-	var tint: = PokemonSprites.tint(mon.species)
-	if fainted or (pick_mode and not Battle.pick_eligible(i)):
+	var tint: = PokemonSprites.tint(mon.species, mon.shiny)
+	var barred: bool = Battle.in_battle and not Battle.roster_ok(mon)
+	if fainted or barred or (pick_mode and not Battle.pick_eligible(i)):
 		tint = Color(0.4, 0.4, 0.4)
 	var d: = SLOT_R * 0.72
-	draw_texture_rect(PokemonSprites.disc_icon(mon.art_species, ICON_PX), 
+	draw_texture_rect(PokemonSprites.disc_icon(mon.art_species, ICON_PX, 0.85, mon.shiny), 
 		Rect2(c - Vector2(d, d), Vector2(d, d) * 2.0), false, tint)
 	var f: = UiKit.body_font()
 	draw_string(f, c + Vector2( - SLOT_R - 10.0, SLOT_R + 20), LocalLanguage.text(String(mon.display_name)), 

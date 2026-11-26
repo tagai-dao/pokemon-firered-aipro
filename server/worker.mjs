@@ -2,7 +2,8 @@ import { GameState, roomRoute } from './rooms.mjs';
 import { home, script, gameLogin, titleCss } from './site.mjs';
 import { androidAssetLinks, installHead, manifest, serviceWorker } from './pwa.mjs';
 import { builds } from './build-manifest.mjs';
-export { GameState };
+import {card, MewCard} from './mew.mjs';
+export { GameState, MewCard };
 
 const enc = new TextEncoder();
 const sessionName = '__Host-pokemon';
@@ -77,13 +78,18 @@ async function gameAsset(req, env, pathname, player) {
         const payload = (staged ? ['index.wasm', 'index-boot.pck', 'index-world.pck'] : ['index.wasm', 'index.pck']).map(file => ({
             size: builds[version][file].size, parts: files[file].payload, legacy: files[file].legacy, bundles: files[file].bundles,
         }));
-        const regions = Object.fromEntries(Object.entries(files).filter(([name]) => /^index-(zone|town|music|dex|actor|portrait)-/.test(name)).map(([name, info]) =>
+        const regions = Object.fromEntries(Object.entries(files).filter(([name]) => /^index-(?:mobile-)?(zone|town|music|dex|actor|portrait)-/.test(name)).map(([name, info]) =>
             [name.slice(6, -4), {size: info.size, parts: info.payload}]));
+        const mobileCore = ['index-mobile-boot.pck', 'index-mobile-world.pck'].map(name => {
+            const pack = files[name];
+            return pack ? {size:pack.size, parts:pack.payload, bundles:pack.bundles} : null;
+        });
         if (payload.every(file => file.parts)) {
-            html = html.replace('src="index.js"', 'src="index.js?payload=2"')
+            html = html.replace('user-scalable=no, initial-scale=1.0', 'user-scalable=no, initial-scale=1.0, viewport-fit=cover')
+                .replace('src="index.js"', 'src="index.js?payload=6"')
                 .replace('engine.startGame({', 'window.aiproStartGame(engine, GODOT_CONFIG, {')
                 .replace("setStatusMode('notice');", "setStatusMode('notice'); window.aiproAddLoadRetry(statusNotice);")
-                .replace('</head>', '<style>.aipro-load-detail{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:white;text-shadow:0 1px 3px black;font:16px system-ui;pointer-events:none} #status-notice button{margin-top:1em;padding:0.5em 1em}</style><script>window.aiproBuildPayload=' + JSON.stringify(payload) + ';window.aiproRegions=' + JSON.stringify(regions) + ';</script><script src="/public/game-loader.js?v=13"></script></head>');
+                .replace('</head>', '<style>.aipro-load-detail{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:white;text-shadow:0 1px 3px black;font:16px system-ui;pointer-events:none} #status-notice button{margin-top:1em;padding:0.5em 1em}</style><script>window.aiproBuildPayload=' + JSON.stringify(payload) + ';window.aiproMobileCore=' + JSON.stringify(mobileCore) + ';window.aiproRegions=' + JSON.stringify(regions) + ';</script><script src="/public/vendor/pako-inflate-1.0.11.js"></script><script src="/public/mobile-pack.js?v=3"></script><script src="/public/game-loader.js?v=31"></script></head>');
         }
         return new Response(html.replace('</head>', installHead + '<script>window.aiproPlayer=' + JSON.stringify(player ?? '') + ';</script><script src="/game-login.js"></script></head>'), {headers});
     }
@@ -107,6 +113,10 @@ async function gameAsset(req, env, pathname, player) {
 }
 
 export default {
+    async scheduled(_event, env) {
+        const response = await card(env).fetch('https://card/check',{method:'POST',body:JSON.stringify({op:'tick'})});
+        if (!response.ok) throw Error('Card checkpoint pending');
+    },
     async fetch(req, env) {
         const url = new URL(req.url);
         const path = url.pathname;
@@ -167,12 +177,20 @@ export default {
             headers: { ...confidential, 'Content-Type': 'text/javascript; charset=utf-8' },
         });
         if (['GET', 'HEAD'].includes(req.method) &&
-            /^\/game\/v0\.1\.0-(?:title-login|web-compact|web-staged|web-recovery|web-regions)(?:\/index\.html|\/)?$/.test(path) &&
+            /^\/game\/(?:v0\.1\.1-web(?:-mobile|-paged)?|v0\.1\.0-(?:title-login|web-compact|web-staged|web-recovery|web-regions|web-lean|web-return))(?:\/index\.html|\/)?$/.test(path) &&
             path.split('/')[2] !== env.ASSET_PREFIX) {
             const target = '/game/' + env.ASSET_PREFIX + '/index.html' + url.search;
             return new Response(null, {status: 302, headers: {...confidential, Location: target}});
         }
         if (path.startsWith('/game/')) return gameAsset(req, env, path, session?.player);
+        if (path === '/api/mew' && req.method === 'POST') {
+            if (!session || !session.wallet) return json({error:'wallet_login_required'},401);
+            if (origin !== env.GAME_ORIGIN) return json({},403);
+            const data = await body(req,8192).catch(() => null);
+            if (!['status','claim','save'].includes(data?.op)) return json({},400);
+            return card(env).fetch('https://card/check',{method:'POST',
+                body:JSON.stringify({...data, player:session.player, wallet:session.wallet})});
+        }
         if (path === '/api/session' && req.method === 'GET') return session ? json({player: session.player}) : json({}, 401);
         if (path === '/auth/start' && req.method === 'POST' && origin === env.GAME_ORIGIN) {
             if (!ready) return json({error: 'login_unavailable'}, 503);
@@ -215,7 +233,7 @@ export default {
                 const digest = await crypto.subtle.digest('SHA-256', enc.encode(did));
                 const player = [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, '0')).join('');
                 const code = crypto.randomUUID();
-                const stored = await flowState.fetch('https://state/issue', {method: 'POST', body: JSON.stringify({player, code})});
+                const stored = await flowState.fetch('https://state/issue', {method: 'POST', body: JSON.stringify({player, code, wallet:/^0x[0-9a-f]{40}$/i.test(result.data.wallet) ? result.data.wallet.toLowerCase() : undefined})});
                 return stored.ok ? json({code}, 200, cors) : json({error: 'expired'}, 410, cors);
             } catch {
                 return json({error: 'identity_unavailable'}, 502, cors);
@@ -233,9 +251,9 @@ export default {
             });
             if (consumed.status === 202) return json({pending: true}, 202);
             if (!consumed.ok) return json({error: 'expired'}, 410);
-            const { player, action } = await consumed.json();
+            const { player, action, wallet } = await consumed.json();
             const age = 86400;
-            const serialized = base64(enc.encode(JSON.stringify({player, exp: Date.now() + age * 1000})));
+            const serialized = base64(enc.encode(JSON.stringify({player, wallet, exp: Date.now() + age * 1000})));
             const sig = base64(await crypto.subtle.sign('HMAC', await signKey(env), enc.encode(serialized)));
             const response = json({action});
             response.headers.append('Set-Cookie', cookie(sessionName, serialized + '.' + sig, age));

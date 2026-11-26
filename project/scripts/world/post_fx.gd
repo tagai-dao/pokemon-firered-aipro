@@ -47,8 +47,7 @@ func _ready() -> void :
 	_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	SpikeLog.mark("shader_new:post_fx")
-	var sh: = Shader.new()
-	sh.code = SHADER
+	var sh: Shader = preload("res://scripts/perf/shader_cache.gd").of(SHADER)
 	_mat = ShaderMaterial.new()
 	_mat.shader = sh
 	_rect.material = _mat

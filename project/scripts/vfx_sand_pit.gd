@@ -22,9 +22,12 @@ var tick: = 0.5
 var radius: = 2.2
 var _age: = 0.0
 var _foe: Node3D = null
+var state: Dictionary = {}
+var _closing: = false
 
 
 func _ready() -> void :
+	_age = RACE
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -54,6 +57,9 @@ func _growth() -> float:
 func _process(delta: float) -> void :
 	var b: = get_node_or_null("/root/Battle")
 	_age += delta * (b.fight_speed() if b != null else 1.0)
+	if not _closing and bool(state.get("released", false)) and _age < dur:
+		_closing = true
+		dur = _age
 	if is_instance_valid(_foe):
 		var d: Vector3 = _foe.global_position - anchor
 		d.y = 0.0
@@ -70,7 +76,7 @@ func _draw() -> void :
 		return
 	var c: = cam.unproject_position(anchor) + Vector2(0, 3)
 	var hpx: = maxf(absf(cam.unproject_position(anchor + Vector3.UP * body_h).y - (c.y - 3.0)) * ART_BOOST, ART_MIN_PX)
-	if _age < RACE + 0.2 and is_instance_valid(user):
+	if _age < RACE and is_instance_valid(user):
 		var from: = cam.unproject_position(user.global_position)
 		var head: = clampf(_age / RACE, 0.0, 1.0)
 		for i in 14:

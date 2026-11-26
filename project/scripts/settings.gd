@@ -37,12 +37,19 @@ const AI_DIFFICULTY_MULT: = [1.6, 1.25, 1.0]
 const ANALYTICS_MAX: = 2
 
 
-var path: = "user://settings.cfg"
+const LEGACY_PATH: = "user://settings.cfg"
+
+var path: = LEGACY_PATH
+
+var legacy_path: = ""
 var text_speed: = 1
 var window_mode: = 0
 var battle_tips: = true
+var discord: = true
 
 var first_mon: = false
+
+var zoom_battle: = true
 var quality: = 1
 var resolution: = 0
 var battle_speed: = 0
@@ -60,12 +67,12 @@ const MOBILE_MAX_PHYSICS_STEPS: = 2
 const MOBILE_PHYSICS_HZ: = 30
 
 
-var ios_web := false
+var mobile_web := false
 
 
 func _ready() -> void :
-	ios_web = OS.has_feature("web_ios") or (OS.has_feature("web") and bool(JavaScriptBridge.eval("!!window.aiproIosGraphics")))
-	if ios_web:
+	mobile_web = OS.has_feature("web_ios") or (OS.has_feature("web") and bool(JavaScriptBridge.eval("!!window.aiproMobileGraphics")))
+	if mobile_web:
 		Engine.max_fps = 30
 	if OS.has_feature("mobile") or "--mobile-physics-cap" in OS.get_cmdline_user_args():
 		Engine.max_physics_steps_per_frame = MOBILE_MAX_PHYSICS_STEPS
@@ -78,6 +85,8 @@ func _ready() -> void :
 		get_tree().physics_interpolation = true
 		get_tree().root.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	load_cfg()
+	if "--zoom-battle" in OS.get_cmdline_user_args():
+		zoom_battle = true
 	apply_window_mode()
 
 	get_tree().node_added.connect(_on_node_added)
@@ -88,6 +97,12 @@ func _ready() -> void :
 
 func render_scale(short_edge: float) -> float:
 	var edge: = maxf(short_edge, 1.0)
+	if mobile_web:
+		# Only the 3D viewport is downsampled. Preserve the old scene pixel
+		# budget independently of the sharper HUD and the phone orientation.
+		var compact := bool(JavaScriptBridge.eval("!!(window.aiproCompactScene?.())"))
+		var pixels := maxf(1.0, float(get_window().size.x) * get_window().size.y)
+		return minf(LOW_RENDER_SCALE, LOW_RENDER_SCALE * sqrt((320000.0 if compact else 650000.0) / pixels))
 	if resolution > 0 and not OS.has_feature("mobile"):
 		return minf(1.0, RESOLUTION_HEIGHTS[resolution] / edge)
 	if is_high():
@@ -101,8 +116,9 @@ func apply_render_scale() -> void :
 	if vp == null:
 		return
 	vp.scaling_3d_scale = render_scale(float(mini(get_window().size.x, get_window().size.y)))
-	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR if ios_web or vp.scaling_3d_scale >= 1.0\
-	else Viewport.SCALING_3D_MODE_FSR
+
+	var fsr: = not mobile_web and vp.scaling_3d_scale < 1.0 and RenderingServer.get_current_rendering_method() == "forward_plus"
+	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if fsr else Viewport.SCALING_3D_MODE_BILINEAR
 
 
 
@@ -164,8 +180,12 @@ func set_value(key: String, v) -> void :
 			apply_window_mode()
 		"battle_tips":
 			battle_tips = bool(v)
+		"discord":
+			discord = bool(v)
 		"first_mon":
 			first_mon = bool(v)
+		"zoom_battle":
+			zoom_battle = bool(v)
 		"quality":
 			quality = clampi(int(v), 0, QUALITY_NAMES.size() - 1)
 			apply_quality()
@@ -193,11 +213,36 @@ func default_quality(is_mobile: = OS.has_feature("mobile")) -> int:
 
 
 
+
+
+func _resolve_path() -> void :
+	if path != LEGACY_PATH:
+		return
+	var shared: = SharedPaths.for_user_path(LEGACY_PATH)
+	if shared == "":
+		return
+	legacy_path = LEGACY_PATH
+	path = shared
+
+
+
+
+func read_path() -> String:
+	if FileAccess.file_exists(path):
+		return path
+	if legacy_path != "" and FileAccess.file_exists(legacy_path):
+		return legacy_path
+	return path
+
+
+
 func load_cfg() -> void :
 	text_speed = 1
 	window_mode = 0
 	battle_tips = true
+	discord = true
 	first_mon = false
+	zoom_battle = true
 
 
 	quality = default_quality()
@@ -205,14 +250,17 @@ func load_cfg() -> void :
 	battle_speed = 0
 	ai_difficulty = 1
 	analytics = 1
+	_resolve_path()
 	var cfg: = ConfigFile.new()
-	if cfg.load(path) != OK:
+	if cfg.load(read_path()) != OK:
 		apply_ai_difficulty()
 		return
 	text_speed = clampi(int(cfg.get_value("options", "text_speed", 1)), 0, TEXT_SPEEDS.size() - 1)
 	window_mode = clampi(int(cfg.get_value("options", "window_mode", 0)), 0, WINDOW_MODES.size() - 1)
 	battle_tips = bool(cfg.get_value("options", "battle_tips", true))
+	discord = bool(cfg.get_value("options", "discord", true))
 	first_mon = bool(cfg.get_value("options", "first_mon", false))
+	zoom_battle = bool(cfg.get_value("options", "zoom_battle", true))
 	quality = clampi(int(cfg.get_value("options", "quality", quality)), 0, QUALITY_NAMES.size() - 1)
 	resolution = clampi(int(cfg.get_value("options", "resolution", 0)), 0, RESOLUTION_NAMES.size() - 1)
 	battle_speed = clampi(int(cfg.get_value("options", "battle_speed", 0)), 0, BATTLE_SPEED_MULT.size() - 1)
@@ -226,7 +274,9 @@ func save_cfg() -> void :
 	cfg.set_value("options", "text_speed", text_speed)
 	cfg.set_value("options", "window_mode", window_mode)
 	cfg.set_value("options", "battle_tips", battle_tips)
+	cfg.set_value("options", "discord", discord)
 	cfg.set_value("options", "first_mon", first_mon)
+	cfg.set_value("options", "zoom_battle", zoom_battle)
 	cfg.set_value("options", "quality", quality)
 	cfg.set_value("options", "resolution", resolution)
 	cfg.set_value("options", "battle_speed", battle_speed)
@@ -253,7 +303,7 @@ func apply_window_mode() -> void :
 
 
 func is_high() -> bool:
-	return quality >= 1 and not ios_web
+	return quality >= 1 and not mobile_web
 
 
 

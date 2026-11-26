@@ -10,9 +10,9 @@ config_version=5
 
 [application]
 
-config/name="Pokémon FireRed AIPRO"
-config/description="Pokémon FireRed AIPRO — local 3D remaster based on Pokémon Battle Advanced 0.4.6."
-config/version="0.1.0"
+config/name="Pokemon FireRed AIPRO（3D）"
+config/description="Pokemon FireRed AIPRO（3D） — local 3D remaster based on Pokémon Battle Advanced 0.5.4."
+config/version="0.1.1"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="AIPRO/PBA-0.4.6-Remaster"
 run/main_scene="res://scenes/front/boot.tscn"
@@ -53,6 +53,21 @@ WaterReflections="*res://scripts/world/water_reflections.gd"
 Net="*res://scripts/net/net.gd"
 BattleTower="*res://scripts/challenges/battle_tower.gd"
 
+MewCard="*res://scripts/state/mew_card.gd"
+DiscordPresence="*res://scripts/discord_presence.gd"
+
+[gui]
+
+theme/custom_font="res://assets/fonts/game_default.tres"
+
+[internationalization]
+
+rendering/root_node_layout_direction=1
+
+[layer_names]
+
+3d_render/layer_20="Pallet 3D decor"
+
 [beckett]
 
 effort_schema=2
@@ -86,6 +101,11 @@ camera/depth_of_field/depth_of_field_bokeh_shape=2
 anti_aliasing/quality/msaa_3d=2
 
 [shader_globals]
+
+foliage_mult={
+"type": "vec3",
+"value": Vector3(1, 1, 1)
+}
 
 wind_dir={
 "type": "vec2",

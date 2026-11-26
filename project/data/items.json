@@ -297,6 +297,18 @@
    }
   },
   {
+   "id": "town_map",
+   "name": "Town Map",
+   "category": "key",
+   "price": 0,
+   "effect": {},
+   "description": "A map of the region. With it, the minimap shows the area around you.",
+   "icon": {
+    "shape": "parcel",
+    "color": "#8fc46a"
+   }
+  },
+  {
    "id": "teachy_tv",
    "name": "Teachy TV",
    "category": "key",
@@ -529,10 +541,10 @@
   {
    "id": "star_piece",
    "name": "Star Piece",
-   "category": "key",
+   "category": "valuable",
    "price": 9800,
    "effect": {},
-   "description": "A shard of a pretty gem that sparkles in a red colour.",
+   "description": "A shard of a pretty gem that sparkles in a red colour. It can be sold for a high price.",
    "icon": {
     "shape": "candy",
     "color": "#e86a8a"
@@ -617,6 +629,7 @@
    "name": "Nugget",
    "category": "valuable",
    "price": 5000,
+   "sell": 5000,
    "effect": {},
    "description": "A nugget of purest gold. Sells for a high price.",
    "icon": {
@@ -1131,18 +1144,6 @@
    }
   },
   {
-   "id": "tea",
-   "name": "Tea",
-   "category": "key",
-   "price": 0,
-   "effect": {},
-   "description": "A hot tea from the old woman in CELADON MANSION. Nothing beats thirst like it.",
-   "icon": {
-    "shape": "vial",
-    "color": "#9ac36a"
-   }
-  },
-  {
    "id": "fresh_water",
    "name": "Fresh Water",
    "category": "medicine",
@@ -1401,8 +1402,176 @@
    }
   },
   {
-   "id": "tm17",
-   "name": "TM17 Submission",
+   "id": "tm01",
+   "name": "TM01 Focus Punch",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "focus_punch"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Focus Punch.",
+   "icon": {
+    "shape": "device",
+    "color": "#ef4444"
+   }
+  },
+  {
+   "id": "tm02",
+   "name": "TM02 Dragon Claw",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "dragon_claw"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Dragon Claw.",
+   "icon": {
+    "shape": "device",
+    "color": "#7c3aed"
+   }
+  },
+  {
+   "id": "tm23",
+   "name": "TM23 Iron Tail",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "iron_tail"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Iron Tail.",
+   "icon": {
+    "shape": "device",
+    "color": "#94a3b8"
+   }
+  },
+  {
+   "id": "tm35",
+   "name": "TM35 Flamethrower",
+   "category": "tm",
+   "price": 5500,
+   "effect": {
+    "teach": "flamethrower"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Flamethrower.",
+   "icon": {
+    "shape": "device",
+    "color": "#f97316"
+   }
+  },
+  {
+   "id": "tm50",
+   "name": "TM50 Overheat",
+   "category": "tm",
+   "price": 5500,
+   "effect": {
+    "teach": "overheat"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Overheat.",
+   "icon": {
+    "shape": "device",
+    "color": "#dc2626"
+   }
+  },
+  {
+   "id": "tm13",
+   "name": "TM13 Ice Beam",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "ice_beam"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Ice Beam.",
+   "icon": {
+    "shape": "device",
+    "color": "#67e8f9"
+   }
+  },
+  {
+   "id": "tm22",
+   "name": "TM22 Solar Beam",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "solar_beam"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Solar Beam.",
+   "icon": {
+    "shape": "device",
+    "color": "#a3e635"
+   }
+  },
+  {
+   "id": "tm24",
+   "name": "TM24 Thunderbolt",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "thunderbolt"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Thunderbolt.",
+   "icon": {
+    "shape": "device",
+    "color": "#facc15"
+   }
+  },
+  {
+   "id": "tm30",
+   "name": "TM30 Shadow Ball",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "shadow_ball"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Shadow Ball.",
+   "icon": {
+    "shape": "device",
+    "color": "#7c3aed"
+   }
+  },
+  {
+   "id": "tm08",
+   "name": "TM08 Bulk Up",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "bulk_up"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Bulk Up.",
+   "icon": {
+    "shape": "device",
+    "color": "#fb7185"
+   }
+  },
+  {
+   "id": "tm07",
+   "name": "TM07 Hail",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "hail"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Hail.",
+   "icon": {
+    "shape": "device",
+    "color": "#bae6fd"
+   }
+  },
+  {
+   "id": "tm14",
+   "name": "TM14 Blizzard",
+   "category": "tm",
+   "price": 5500,
+   "effect": {
+    "teach": "blizzard"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Blizzard.",
+   "icon": {
+    "shape": "device",
+    "color": "#38bdf8"
+   }
+  },
+  {
+   "id": "tm51",
+   "name": "TM51 Submission",
    "category": "tm",
    "price": 3000,
    "effect": {
@@ -1447,11 +1616,167 @@
    "name": "TM06 Toxic",
    "category": "tm",
    "price": 3000,
-   "effect": {},
-   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Toxic. (The move is not implemented yet.)",
+   "effect": {
+    "teach": "toxic"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Toxic.",
    "icon": {
     "shape": "device",
     "color": "#a855f7"
+   }
+  },
+  {
+   "id": "tm10",
+   "name": "TM10 Hidden Power",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "hidden_power"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Hidden Power.",
+   "icon": {
+    "shape": "device",
+    "color": "#d62828"
+   }
+  },
+  {
+   "id": "tm12",
+   "name": "TM12 Taunt",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "taunt"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Taunt.",
+   "icon": {
+    "shape": "device",
+    "color": "#5b4a63"
+   }
+  },
+  {
+   "id": "tm37",
+   "name": "TM37 Sandstorm",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "sandstorm"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Sandstorm.",
+   "icon": {
+    "shape": "device",
+    "color": "#b58a52"
+   }
+  },
+  {
+   "id": "tm41",
+   "name": "TM41 Torment",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "torment"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Torment.",
+   "icon": {
+    "shape": "device",
+    "color": "#5b4a63"
+   }
+  },
+  {
+   "id": "tm49",
+   "name": "TM49 Snatch",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "snatch"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Snatch.",
+   "icon": {
+    "shape": "device",
+    "color": "#5b4a63"
+   }
+  },
+  {
+   "id": "tm36",
+   "name": "TM36 Sludge Bomb",
+   "category": "tm",
+   "price": 5000,
+   "effect": {
+    "teach": "sludge_bomb"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Sludge Bomb.",
+   "icon": {
+    "shape": "device",
+    "color": "#a855f7"
+   }
+  },
+  {
+   "id": "tm17",
+   "name": "TM17 Protect",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "protect"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Protect.",
+   "icon": {
+    "shape": "device",
+    "color": "#7dd3fc"
+   }
+  },
+  {
+   "id": "tm21",
+   "name": "TM21 Frustration",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "frustration"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Frustration.",
+   "icon": {
+    "shape": "device",
+    "color": "#b91c1c"
+   }
+  },
+  {
+   "id": "tm27",
+   "name": "TM27 Return",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "return"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Return.",
+   "icon": {
+    "shape": "device",
+    "color": "#f472b6"
+   }
+  },
+  {
+   "id": "tm42",
+   "name": "TM42 Facade",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "facade"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Facade.",
+   "icon": {
+    "shape": "device",
+    "color": "#fb923c"
+   }
+  },
+  {
+   "id": "tm44",
+   "name": "TM44 Rest",
+   "category": "tm",
+   "price": 3000,
+   "effect": {
+    "teach": "rest"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Rest.",
+   "icon": {
+    "shape": "device",
+    "color": "#818cf8"
    }
   },
   {
@@ -1497,8 +1822,10 @@
    "name": "TM11 Sunny Day",
    "category": "tm",
    "price": 3000,
-   "effect": {},
-   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Sunny Day. (The move is not implemented yet.)",
+   "effect": {
+    "teach": "sunny_day"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Sunny Day.",
    "icon": {
     "shape": "device",
     "color": "#f0a030"
@@ -1509,8 +1836,10 @@
    "name": "TM32 Double Team",
    "category": "tm",
    "price": 3000,
-   "effect": {},
-   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Double Team. (No Pok\u00e9mon can learn it yet: not implemented.)",
+   "effect": {
+    "teach": "double_team"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Double Team.",
    "icon": {
     "shape": "device",
     "color": "#9aa8b8"
@@ -1521,8 +1850,10 @@
    "name": "TM47 Steel Wing",
    "category": "tm",
    "price": 3000,
-   "effect": {},
-   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Steel Wing. (The move is not implemented yet.)",
+   "effect": {
+    "teach": "steel_wing"
+   },
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Steel Wing.",
    "icon": {
     "shape": "device",
     "color": "#a8b4c4"
@@ -1616,5 +1947,200 @@
   {"id": "bicycle", "name": "Bicycle", "category": "key", "price": 1000000, "effect": {}, "register": true, "_doc": "N77: shown on the Cerulean BIKE SHOP's counter at FRLG's price -\u20bd1,000,000, which no wallet in the game can reach. Buying it always fails ('Sorry! You can't afford it!'); the bike itself has no gameplay yet (R16/R17/R18 gate their Cycling Roads on a bicycle the game does not have).", "description": "A folding BICYCLE that fits in a bag.", "icon": {"shape": "device", "color": "#3a86d8"}},
   {"id": "silph_key_red", "name": "Silph Red Key", "category": "key", "price": 0, "effect": {}, "description": "One of three security keys needed for the executive elevator on SILPH CO. 10F.", "icon": {"shape": "device", "color": "#e64646"}},
   {"id": "silph_key_blue", "name": "Silph Blue Key", "category": "key", "price": 0, "effect": {}, "description": "One of three security keys needed for the executive elevator on SILPH CO. 10F.", "icon": {"shape": "device", "color": "#4b9bea"}},
-  {"id": "silph_key_gold", "name": "Silph Gold Key", "category": "key", "price": 0, "effect": {}, "description": "One of three security keys needed for the executive elevator on SILPH CO. 10F.", "icon": {"shape": "device", "color": "#e6bd4b"}} ]
+  {"id": "silph_key_gold", "name": "Silph Gold Key", "category": "key", "price": 0, "effect": {}, "description": "One of three security keys needed for the executive elevator on SILPH CO. 10F.", "icon": {"shape": "device", "color": "#e6bd4b"}},
+  {
+   "id": "silver_powder",
+   "name": "Silver Powder",
+   "category": "battle",
+   "price": 100,
+   "effect": {},
+   "description": "A fine silver powder that raises the power of Bug-type moves. (No held effect yet.)",
+   "icon": {
+    "shape": "device",
+    "color": "#c8ccd4"
+   }
+  },
+  {
+   "id": "poison_barb",
+   "name": "Poison Barb",
+   "category": "battle",
+   "price": 100,
+   "effect": {},
+   "description": "A small, poisonous barb that raises the power of Poison-type moves. (No held effect yet.)",
+   "icon": {
+    "shape": "device",
+    "color": "#a05ac8"
+   }
+  },
+  {
+   "id": "sharp_beak",
+   "name": "Sharp Beak",
+   "category": "battle",
+   "price": 100,
+   "effect": {},
+   "description": "A sharply pointed beak that raises the power of Flying-type moves. (No held effect yet.)",
+   "icon": {
+    "shape": "device",
+    "color": "#e0b04a"
+   }
+  },
+  {
+   "id": "soft_sand",
+   "name": "Soft Sand",
+   "category": "battle",
+   "price": 100,
+   "effect": {},
+   "description": "Loose, soft sand that raises the power of Ground-type moves. (No held effect yet.)",
+   "icon": {
+    "shape": "device",
+    "color": "#d8b06a"
+   }
+  },
+  {
+   "id": "twisted_spoon",
+   "name": "Twisted Spoon",
+   "category": "battle",
+   "price": 100,
+   "effect": {},
+   "description": "A spoon with a twisted shape that raises the power of Psychic-type moves. (No held effect yet.)",
+   "icon": {
+    "shape": "device",
+    "color": "#c87ad8"
+   }
+  },
+  {
+   "id": "focus_band",
+   "name": "Focus Band",
+   "category": "battle",
+   "price": 200,
+   "effect": {},
+   "description": "A headband that may let the holder endure a hit with 1 HP left. (No held effect yet.)",
+   "icon": {
+    "shape": "device",
+    "color": "#d8503c"
+   }
+  },
+  {
+   "id": "hard_stone",
+   "name": "Hard Stone",
+   "category": "battle",
+   "price": 100,
+   "effect": {},
+   "description": "A hard stone that raises the power of Rock-type moves. (No held effect yet.)",
+   "icon": {
+    "shape": "device",
+    "color": "#8c7a5a"
+   }
+  },
+  {
+   "id": "magnet",
+   "name": "Magnet",
+   "category": "battle",
+   "price": 100,
+   "effect": {},
+   "description": "An item that raises the power of Electric-type moves. (No held effect yet.)",
+   "icon": {
+    "shape": "device",
+    "color": "#e8c23f"
+   }
+  },
+  {
+   "id": "spell_tag",
+   "name": "Spell Tag",
+   "category": "battle",
+   "price": 100,
+   "effect": {},
+   "description": "A tag with a scary curse on it that raises the power of Ghost-type moves. (No held effect yet.)",
+   "icon": {
+    "shape": "device",
+    "color": "#7a5ac8"
+   }
+  },
+  {
+   "id": "never_melt_ice",
+   "name": "Never-Melt Ice",
+   "category": "battle",
+   "price": 100,
+   "effect": {},
+   "description": "A piece of ice that raises the power of Ice-type moves. (No held effect yet.)",
+   "icon": {
+    "shape": "device",
+    "color": "#9ad8e8"
+   }
+  },
+  {
+   "id": "thick_club",
+   "name": "Thick Club",
+   "category": "battle",
+   "price": 500,
+   "effect": {},
+   "description": "A thick bone that doubles the Attack of the Cubone line. (No held effect yet.)",
+   "icon": {
+    "shape": "device",
+    "color": "#d8ccb0"
+   }
+  },
+  {
+   "id": "lucky_egg",
+   "name": "Lucky Egg",
+   "category": "battle",
+   "price": 200,
+   "effect": {},
+   "description": "An egg filled with joy that raises the experience the holder earns. (No held effect yet.)",
+   "icon": {
+    "shape": "device",
+    "color": "#f0e0b0"
+   }
+  },
+  {
+   "id": "metal_powder",
+   "name": "Metal Powder",
+   "category": "battle",
+   "price": 10,
+   "effect": {},
+   "description": "A fine powder that raises Ditto's Defense. (No held effect yet.)",
+   "icon": {
+    "shape": "device",
+    "color": "#b8bcc4"
+   }
+  },
+  {
+   "id": "dragon_fang",
+   "name": "Dragon Fang",
+   "category": "battle",
+   "price": 100,
+   "effect": {},
+   "description": "A fang that raises the power of Dragon-type moves. (No held effect yet.)",
+   "icon": {
+    "shape": "device",
+    "color": "#c86a3a"
+   }
+  },
+  {
+   "id": "big_pearl",
+   "name": "Big Pearl",
+   "category": "valuable",
+   "price": 7500,
+   "effect": {},
+   "description": "A quite rare pearl that is bigger than an ordinary one. It can be sold for a high price.",
+   "icon": {
+    "shape": "candy",
+    "color": "#efe8dc"
+   }
+  },
+  {
+   "id": "aspear_berry",
+   "name": "Aspear Berry",
+   "category": "berries",
+   "price": 20,
+   "effect": {
+    "cure": "freeze"
+   },
+   "description": "If held by a Pokémon, it defrosts it.",
+   "icon": {
+    "shape": "berry",
+    "color": "#7ec8e0"
+   }
+  }
+ ]
 }

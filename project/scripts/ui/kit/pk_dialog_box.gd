@@ -122,7 +122,7 @@ func _open(speaker: String, lines: Array) -> void :
 	_asking = false
 	_choice_win.visible = false
 	_choice.active = false
-	title = speaker
+	title = LocalLanguage.text(speaker)
 	visible = true
 	_open_frame = Engine.get_process_frames()
 	_show_line()

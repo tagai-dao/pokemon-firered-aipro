@@ -34,4 +34,5 @@ func interact(_player: Node3D) -> void :
 	if id == "" or id == "cancel":
 		return
 	Audio.play("sfx/world/door")
-	Transitions.go_to(SCENE, "cd_%s_lift" % id)
+
+	Transitions.go_to(SCENE, "cd_%s_lift" % id, true)

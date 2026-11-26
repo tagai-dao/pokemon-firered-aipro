@@ -1,0 +1,43 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://c64po04nwbyo1"
+path="res://.godot/imported/stump_tripo_image_ce05cff6-d1c8-49da-a399-ecf34cf208d0_0_0.jpg-6aeda05ac9f1ee244ad7dd4b56b89f6a.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "270f2dfde9143813b4baad19af2166ed"
+}
+
+[deps]
+
+source_file="res://new 3d assets/stump_tripo_image_ce05cff6-d1c8-49da-a399-ecf34cf208d0_0_0.jpg"
+dest_files=["res://.godot/imported/stump_tripo_image_ce05cff6-d1c8-49da-a399-ecf34cf208d0_0_0.jpg-6aeda05ac9f1ee244ad7dd4b56b89f6a.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=1.0
+compress/uastc_level=2
+compress/rdo_quality_loss=0
+compress/hdr_compression=0
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=9
+roughness/mode=0
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=false
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

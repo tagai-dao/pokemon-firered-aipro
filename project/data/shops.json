@@ -28,6 +28,15 @@
   "escape_rope",
   "repel"
  ],
+ "vermilion": [
+  "poke_ball",
+  "super_potion",
+  "antidote",
+  "paralyze_heal",
+  "awakening",
+  "ice_heal",
+  "repel"
+ ],
  "lavender": [
   "great_ball",
   "super_potion",
@@ -40,7 +49,7 @@
   "super_repel"
  ],
  "celadon_2f_items": ["great_ball", "super_potion", "revive", "antidote", "paralyze_heal", "awakening", "burn_heal", "ice_heal", "super_repel"],
- "celadon_2f_tms": ["tm05_roar", "tm15", "tm28", "tm31", "tm43", "tm45"],
+ "celadon_2f_tms": ["tm05_roar", "tm15", "tm28", "tm31", "tm43", "tm45", "tm10", "tm02", "tm23", "tm35", "tm01", "tm50", "tm13", "tm22", "tm24", "tm30", "tm07", "tm14", "tm36", "tm25", "tm12", "tm41", "tm49", "tm37", "tm09", "tm17", "tm21", "tm27", "tm42", "tm44", "tm46", "tm08"],
  "celadon_4f_gifts": ["poke_doll", "fire_stone", "thunder_stone", "water_stone", "leaf_stone"],
  "celadon_5f_x_items": ["x_attack", "x_defense", "x_speed", "x_special", "x_accuracy", "guard_spec", "dire_hit"],
  "celadon_5f_vitamins": ["hp_up", "protein", "iron", "calcium", "zinc", "carbos"],

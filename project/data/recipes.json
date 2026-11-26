@@ -92,7 +92,8 @@
       },
       "mode": "stat",
       "xp": 4,
-      "duration_min": 150
+      "duration_min": 150,
+      "heal": 0.25
     },
     {
       "id": "vegetables",
@@ -106,7 +107,8 @@
       },
       "mode": "tradeoff",
       "xp": 8,
-      "duration_min": 150
+      "duration_min": 150,
+      "heal": 0.35
     },
     {
       "id": "tisane",
@@ -119,7 +121,8 @@
       },
       "mode": "shield",
       "xp": 12,
-      "duration_min": 150
+      "duration_min": 150,
+      "heal": 0.3
     },
     {
       "id": "stew",
@@ -132,7 +135,8 @@
       },
       "mode": "stew",
       "xp": 14,
-      "duration_min": 150
+      "duration_min": 150,
+      "heal": 0.5
     },
     {
       "id": "curry",
@@ -146,7 +150,8 @@
       },
       "mode": "curry",
       "xp": 16,
-      "duration_min": 150
+      "duration_min": 150,
+      "heal": 0.6
     },
     {
       "id": "gratin",
@@ -159,7 +164,8 @@
       },
       "mode": "gratin",
       "xp": 18,
-      "duration_min": 150
+      "duration_min": 150,
+      "heal": 0.6
     },
     {
       "id": "broth",
@@ -175,7 +181,8 @@
       },
       "mode": "broth",
       "xp": 19,
-      "duration_min": 150
+      "duration_min": 150,
+      "heal": 0.75
     },
     {
       "id": "feast",
@@ -192,7 +199,8 @@
       },
       "mode": "feast",
       "xp": 20,
-      "duration_min": 180
+      "duration_min": 180,
+      "heal": 1.0
     }
   ]
 }

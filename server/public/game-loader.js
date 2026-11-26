@@ -11,17 +11,77 @@
     // iPad can report a desktop user agent even in a Home Screen web app.
     const appleMobile = /iP(hone|od|ad)/.test(navigator.userAgent) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    if (appleMobile) {
-        window.aiproIosGraphics = true;
+    const mobileWeb = appleMobile || /Android/i.test(navigator.userAgent);
+    if (mobileWeb) {
+        window.aiproMobileGraphics = true;
+        function fitMobileCanvas() {
+            const canvas = document.getElementById('canvas');
+            if (canvas.addEventListener) {
+                document.documentElement.style.overscrollBehaviorX = 'none';
+                document.body.style.overscrollBehaviorX = 'none';
+                canvas.addEventListener('touchstart', event => {
+                    const x = event.changedTouches[0]?.clientX;
+                    if (event.cancelable && (x <= 24 || x >= innerWidth - 24)) event.preventDefault();
+                }, {passive:false});
+            }
+            const probe = document.createElement('div');
+            probe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
+            document.body.appendChild(probe);
+            const viewport = window.visualViewport;
+            let bounds, layoutWidth, layoutHeight, visualWidth, visualHeight;
+            const update = () => {
+                layoutWidth = innerWidth;
+                layoutHeight = innerHeight;
+                visualWidth = viewport?.width;
+                visualHeight = viewport?.height;
+                const css = getComputedStyle(probe);
+                const top = parseFloat(css.paddingTop) || 0;
+                const left = parseFloat(css.paddingLeft) || 0;
+                const bottom = parseFloat(css.paddingBottom) || 0;
+                const right = parseFloat(css.paddingRight) || 0;
+                // WebKit can expose pre-rotation visualViewport metrics after window.resize.
+                const current = viewport && (viewport.scale !== 1 || Math.abs(viewport.width - innerWidth) <= 2);
+                const width = current ? Math.min(viewport.width, innerWidth) : innerWidth;
+                const height = current ? Math.min(viewport.height, innerHeight) : innerHeight;
+                bounds = {
+                    width:Math.max(1, Math.floor(width - left - right)),
+                    height:Math.max(1, Math.floor(height - top - bottom)),
+                };
+                canvas.style.position = 'fixed';
+                canvas.style.left = ((current ? viewport.offsetLeft : 0) + left) + 'px';
+                canvas.style.top = ((current ? viewport.offsetTop : 0) + top) + 'px';
+            };
+            update();
+            Object.defineProperty(window, 'aiproCanvasArea', {get() {
+                if (layoutWidth !== innerWidth || layoutHeight !== innerHeight ||
+                    visualWidth !== viewport?.width || visualHeight !== viewport?.height) update();
+                return bounds;
+            }});
+            window.addEventListener('resize', update);
+            viewport?.addEventListener('resize', update);
+            viewport?.addEventListener('scroll', update);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fitMobileCanvas, {once:true});
+        else fitMobileCanvas();
+        window.aiproCompactScene = () => appleMobile || document.wasDiscarded === true;
         window.aiproDisplayScale = () => {
-            const cssPixels = innerWidth * innerHeight;
-            // Limit the physical backing buffer, not the size of the game or touch targets.
-            return Math.min(devicePixelRatio || 1, 1.25, Math.sqrt(650000 / Math.max(1, cssPixels)));
+            // Match the original 1280x720 canvas_items interface on landscape phones.
+            // Keep small screens native and bound the cost of the final 2D framebuffer.
+            const area = window.aiproCanvasArea;
+            const pixels = (area?.width || innerWidth) * (area?.height || innerHeight);
+            return Math.min(devicePixelRatio || 1, 3, Math.sqrt(1280 * 720 / Math.max(1, pixels)));
         };
     }
 
+    for (const store of ['localStorage','sessionStorage']) {
+        try {
+            for (const key of ['aipro-mobile-lifecycle-v1','aipro-device-report-v1','aipro-device-report-v1-incident'])
+                window[store]?.removeItem(key);
+        } catch { /* storage is optional */ }
+    }
+
     function setupRecovery() {
-        if (!appleMobile || !/^[a-f0-9]{64}$/.test(window.aiproPlayer || '')) return;
+        if (!mobileWeb || !/^[a-f0-9]{64}$/.test(window.aiproPlayer || '')) return;
         const key = 'aipro-ios-checkpoint-v1:' + window.aiproPlayer;
         const read = () => {
             try {
@@ -43,6 +103,7 @@
         if (!new URLSearchParams(location.search).has('title') && !window.aiproLaunchAction &&
             last && Date.now() - last.time < 30 * 60 * 1000) {
             window.aiproLaunchAction = 'continue';
+            window.aiproAutoResume = true;
         }
         const flush = () => window.aiproFlushCheckpoint?.();
         document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
@@ -129,7 +190,7 @@
     let launchAction;
     let launchMarker;
     function hasInterruptedLaunch() {
-        if (!appleMobile) return false;
+        if (!mobileWeb) return false;
         try {
             const previous = JSON.parse(sessionStorage.getItem(launchKey));
             if (!previous || Date.now() - previous.time >= 120000) return false;
@@ -142,7 +203,7 @@
     }
 
     function markLaunch(running, graceMs = 0) {
-        if (!appleMobile) return;
+        if (!mobileWeb) return;
         try {
             if (running) {
                 launchMarker = JSON.stringify({time: Date.now(), action: launchAction});
@@ -164,7 +225,7 @@
             engineResponse = undefined;
             return Promise.resolve(response);
         }
-        if (path === 'index.pck') return fetch('index.pck?revision=5');
+        if (path === 'index.pck') return fetch('index.pck?revision=13');
         return fetch(path);
     };
 
@@ -228,11 +289,13 @@
         }
     }
 
-    async function unpack(part, bytes) {
+    async function unpack(part, bytes, paged = false) {
         if (bytes.byteLength !== part.bytes) throw new Error('Unexpected download length');
         const digest = await crypto.subtle.digest('SHA-256', bytes);
         const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
         if (hex !== part.sha256) throw new Error('Download checksum mismatch');
+        // Verified mobile PCK pages are inflated on their first filesystem read.
+        if (paged && part.gzip) return bytes;
         const content = part.gzip
             ? new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
             : bytes;
@@ -283,14 +346,19 @@
         let cached = 0;
         const total = build.reduce((sum, file) => sum + file.parts.reduce((n, p) => n + p.bytes, 0), 0);
         for (const file of build) {
-            if (file.stream) file.blocks = [];
+            if (file.paged) file.pages = [];
+            else if (file.stream) file.blocks = [];
             else file.buffer = new Uint8Array(file.size);
-            const store = (part, index, content) => {
+            const store = (part, index, content, wire) => {
+                if (file.paged) {
+                    file.pages[index] = {length:part.length, gzip:part.gzip && !!wire, bytes:wire || content};
+                    return;
+                }
                 if (file.stream) file.blocks[index] = content;
                 else file.buffer.set(content, part.offset);
             };
             const reused = new Set();
-            for (const old of cache ? file.legacy || [] : []) {
+            for (const old of cache && !file.paged ? file.legacy || [] : []) {
                 try {
                     const hit = await cache.match(old.url);
                     if (!hit) continue;
@@ -312,7 +380,7 @@
                 const entries = [];
                 for (let index = i; index < end; index++) {
                     const part = file.parts[index];
-                    if (!reused.has(index)) entries.push({part, store: content => store(part,index,content)});
+                    if (!reused.has(index)) entries.push({part, paged:file.paged, store: (content, wire) => store(part,index,content,wire)});
                 }
                 if (entries.length) jobs.push({entries, bundle: entries.length === bundle?.count ? bundle : null});
                 i = end;
@@ -332,12 +400,13 @@
             const rate = [...buckets.values()].reduce((a,b) => a+b,0) / 10;
             progress(completed + [...pending.values()].reduce((sum,n) => sum+n,0), total, retrying > 0, {cached,rate,retries});
         };
-        async function restore({part, store}) {
+        async function restore({part, paged, store}) {
             if (cache) {
                 try {
                     const hit = await cache.match(part.url);
                     if (hit) {
-                        store(await unpack(part, new Uint8Array(await hit.arrayBuffer())));
+                        const wire = new Uint8Array(await hit.arrayBuffer());
+                        store(await unpack(part, wire, paged), wire);
                         completed += part.bytes;
                         cached += part.bytes;
                         report();
@@ -349,7 +418,7 @@
             }
             return false;
         }
-        async function load({part, store, partial = {data: new Uint8Array(part.bytes), loaded: 0}}) {
+        async function load({part, paged, store, partial = {data: new Uint8Array(part.bytes), loaded: 0}}) {
             let attempt = 0;
             while (true) {
                 if (abort.signal.aborted) throw new Error('Cancelled');
@@ -365,7 +434,7 @@
                     }
                     partial.loaded = 0;
                     const bytes = partial.data;
-                    store(await unpack(part, bytes));
+                    store(await unpack(part, bytes, paged), bytes);
                     completed += part.bytes;
                     pending.delete(part.url);
                     report();
@@ -404,7 +473,7 @@
                     touch();
                     let consumed = 0;
                     while (consumed < value.length && missing.length) {
-                        const {part, store} = missing[0];
+                        const {part, paged, store} = missing[0];
                         buffer ??= new Uint8Array(part.bytes);
                         const length = Math.min(value.length - consumed, buffer.length - offset);
                         buffer.set(value.subarray(consumed, consumed + length), offset);
@@ -413,8 +482,8 @@
                         pending.set(bundle.url, offset);
                         report(length);
                         if (offset === buffer.length) {
-                            const content = await unpack(part, buffer);
-                            store(content);
+                            const content = await unpack(part, buffer, paged);
+                            store(content, buffer);
                             completed += part.bytes;
                             pending.delete(bundle.url);
                             missing.shift();
@@ -455,6 +524,11 @@
             await Promise.all(Array.from({length: lanes}, lane));
         } catch (error) {
             abort.abort();
+            for (const file of build) {
+                delete file.pages;
+                delete file.buffer;
+                delete file.blocks;
+            }
             throw error;
         } finally {
             clearInterval(ticker);
@@ -466,20 +540,32 @@
             Math.round(stats.rate / 1024) + ' KiB/s' + (stats.retries ? ' · ' + message('重试 ', 'Retries ') + stats.retries : '');
     }
 
+    const pagePacks = mobileWeb && typeof window.aiproMountPack === 'function' && !!window.pako;
+    function mount(engine, path, file) {
+        engine.copyToFS(path, file.paged ? file : file.buffer.buffer);
+        delete file.buffer;
+        delete file.pages;
+    }
+
     function setupRegions(engine) {
         const states = new Map();
         const regions = window.aiproRegions || {};
         const queue = [];
+        const speculative = new Set();
         let active = 0;
         function pump() {
-            while (active < 2 && queue.length) {
+            while (active < (mobileWeb ? 1 : 2) && queue.length) {
                 const key = queue.shift();
-                const pack = regions[key];
+                const pack = (mobileWeb && regions['mobile-' + key]) || regions[key];
+                pack.paged = pagePacks;
                 active++;
                 download([pack], () => {}, 2).then(() => {
-                    engine.copyToFS('index-' + key + '.pck', pack.buffer.buffer);
+                    mount(engine, 'index-' + key + '.pck', pack);
                     states.set(key,'ready');
-                }).catch(() => failed(key)).finally(() => {
+                }).catch(() => {
+                    if (speculative.delete(key)) states.delete(key);
+                    else failed(key);
+                }).finally(() => {
                     delete pack.buffer;
                     active--;
                     pump();
@@ -495,7 +581,15 @@
             document.body.appendChild(button);
         };
         window.aiproRegionFailed = failed;
+        window.aiproPrefetchRegion = key => {
+            if (mobileWeb || !regions[key] || states.has(key)) return;
+            speculative.add(key);
+            states.set(key,'loading');
+            queue.push(key);
+            pump();
+        };
         window.aiproRegionStatus = key => {
+            speculative.delete(key);
             const pack = regions[key];
             if (!pack) return 'bundled';
             if (!states.has(key)) {
@@ -509,6 +603,7 @@
     }
 
     function setupWorldDownload(engine, world) {
+        world.paged = pagePacks;
         const panel = document.createElement('div');
         panel.setAttribute('role', 'status');
         panel.style.cssText = 'position:fixed;z-index:10;inset:auto 0 9%;width:min(90%,26rem);margin:auto;text-align:center;background:#19172f;color:#fff;border:1px solid #8174aa;border-radius:12px;padding:14px;font:16px system-ui;box-sizing:border-box';
@@ -526,9 +621,12 @@
         window.aiproRequireWorld = () => {
             waitingForWorld = true;
             if (window.aiproWorldReady) markLaunch(true);
-            else document.body.appendChild(panel);
+            else if (window.aiproAutoResume) {
+                setTimeout(() => { if (waitingForWorld && !window.aiproWorldReady) document.body.appendChild(panel); }, 2500);
+            } else document.body.appendChild(panel);
         };
         window.aiproWorldMounted = () => {
+            waitingForWorld = false;
             panel.remove();
             markLaunch(false, 20000);
         };
@@ -546,7 +644,7 @@
                 });
                 text.textContent = message('正在打开地图…', 'Opening the world…');
                 markLaunch(true);
-                engine.copyToFS('index-world.pck', world.buffer.buffer);
+                mount(engine, 'index-world.pck', world);
                 window.aiproWorldReady = true;
                 if (!waitingForWorld) markLaunch(false);
             } catch (error) {
@@ -594,7 +692,13 @@
             }
             const build = window.aiproBuildPayload;
             if (!Array.isArray(build) || ![2, 3].includes(build.length)) throw new Error('Missing game payload');
-            build[0].stream = appleMobile;
+            if (mobileWeb && build.length === 3) {
+                (window.aiproMobileCore || []).forEach((pack, index) => {
+                    if (pack) build[index + 1] = pack;
+                });
+            }
+            build[0].stream = mobileWeb;
+            build[1].paged = pagePacks;
             await download(build.slice(0, 2), (loaded, total, retrying, stats) => {
                 progress.max = total;
                 progress.value = loaded;
@@ -624,14 +728,13 @@
             }
             await engine.init(config.executable);
             // The patched web export transfers this ArrayBuffer straight into MEMFS.
-            engine.copyToFS('index.pck', build[1].buffer.buffer);
-            delete build[1].buffer;
+            mount(engine, 'index.pck', build[1]);
             setupRegions(engine);
             const loadWorld = build[2] && setupWorldDownload(engine, build[2]);
             await engine.start({args: ['--main-pack', 'index.pck', ...config.args]});
             markLaunch(false, 15000);
             if (loadWorld) {
-                if (appleMobile) requestAnimationFrame(() => requestAnimationFrame(loadWorld));
+                if (mobileWeb) requestAnimationFrame(() => requestAnimationFrame(loadWorld));
                 else void loadWorld();
             }
         } catch (error) {
@@ -656,7 +759,8 @@
             location.reload();
         });
         notice.appendChild(retry);
-        if (appleMobile) {
+        const mobileWeb = appleMobile || /Android/i.test(navigator.userAgent);
+    if (mobileWeb) {
             const title = document.createElement('a');
             const url = new URL(location.href);
             url.hash = '';

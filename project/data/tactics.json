@@ -177,7 +177,7 @@
  "units": {
   "brock/Onix": {
    "params": {
-    "scale": 0.8,
+    "scale": 0.6,
     "bind_chance": 1.0
    },
    "rules": [
@@ -192,11 +192,44 @@
      }
     },
     {
+     "name": "dig_out_of_grass",
+     "when": {
+      "foe_preparing_type": "grass",
+      "ready": "dig"
+     },
+     "do": {
+      "use": "dig"
+     }
+    },
+    {
      "name": "keep_dig_for_water",
      "when": {},
      "do": {
       "avoid": [
        "dig"
+      ]
+     }
+    },
+    {
+     "name": "tomb_the_fast",
+     "when": {
+      "foe_faster": 1.0,
+      "ready": "rock_tomb"
+     },
+     "do": {
+      "use": "rock_tomb"
+     }
+    },
+    {
+     "name": "finish_from_range",
+     "when": {
+      "foe_hp_lt": 0.3,
+      "dist_gt": 3.0
+     },
+     "do": {
+      "prefer": [
+       "rock_throw",
+       "rock_tomb"
       ]
      }
     },
@@ -229,9 +262,50 @@
   },
   "brock/Geodude": {
    "params": {
-    "scale": 0.8
+    "scale": 0.6
    },
    "rules": [
+    {
+     "name": "tomb_the_fast",
+     "when": {
+      "foe_faster": 1.0,
+      "ready": "rock_tomb"
+     },
+     "do": {
+      "use": "rock_tomb"
+     }
+    },
+    {
+     "name": "curl_at_range",
+     "when": {
+      "hp_lt": 0.6,
+      "dist_gt": 4.0,
+      "ready": "defense_curl"
+     },
+     "do": {
+      "use": "defense_curl"
+     }
+    },
+    {
+     "name": "no_idle_curl",
+     "when": {},
+     "do": {
+      "avoid": [
+       "defense_curl",
+       "tackle"
+      ]
+     }
+    },
+    {
+     "name": "rock_first",
+     "when": {},
+     "do": {
+      "prefer": [
+       "rock_throw",
+       "rock_tomb"
+      ]
+     }
+    },
     {
      "name": "tomb_first",
      "when": {

@@ -139,6 +139,18 @@ static func minute_of(minutes: float) -> int:
 
 
 
+
+static func rest_target(minutes: float) -> float:
+	var goal: = "morning" if period_at(minutes) == "night" else "night"
+	var start: = 0.0
+	for p in periods():
+		if String(p.id) == goal:
+			start = float(p.start_min)
+	var t: = floorf(minutes / MINUTES_PER_DAY) * MINUTES_PER_DAY + start
+	return t if t > minutes else t + MINUTES_PER_DAY
+
+
+
 static func format(minutes: float) -> String:
 	return "%s %d:%02d" % [day_name_of(minutes), hour_of(minutes), minute_of(minutes)]
 

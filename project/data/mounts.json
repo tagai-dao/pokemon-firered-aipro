@@ -1554,5 +1554,55 @@
       false,
       false
     ]
+  },
+  "Poliwhirl": {
+    "speed": 6.5,
+    "mode": "water",
+    "seat": [
+      [0, 13],
+      [-1, 13],
+      [-1, 13],
+      [0, 13],
+      [0, 13],
+      [0, 13],
+      [1, 13],
+      [1, 13]
+    ],
+    "front": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "foreground": [22, 22, 22, null, null, null, 22, 22]
+  },
+  "Poliwrath": {
+    "speed": 7.0,
+    "mode": "water",
+    "seat": [
+      [0, 15],
+      [-1, 15],
+      [-1, 15],
+      [0, 15],
+      [0, 15],
+      [0, 15],
+      [1, 15],
+      [1, 15]
+    ],
+    "front": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "foreground": [24, 24, 24, null, null, null, 24, 24]
   }
 }

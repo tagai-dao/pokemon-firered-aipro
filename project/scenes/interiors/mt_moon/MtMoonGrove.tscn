@@ -15,14 +15,14 @@
 [ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="13"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="14"]
 
-[node name="MtMoonGrove" type="Node3D" unique_id=354357646]
+[node name="MtMoonGrove" type="Node3D" unique_id=462398572]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 224, 0, 0)
 metadata/music = "music/indoors"
 metadata/env = "res://resources/look/grove_env.tres"
 metadata/sun_scale = 0.0
 metadata/field = "rock"
 
-[node name="Room" type="Node3D" parent="." unique_id=60407011]
+[node name="Room" type="Node3D" parent="." unique_id=2048781391]
 script = ExtResource("1")
 size = Vector2(17, 17)
 floor_texture = ExtResource("2")
@@ -32,13 +32,13 @@ wall_tint = Color(0, 0, 0, 1)
 exit_width = 3.4
 cave_exit = true
 
-[node name="FloorMist" type="MeshInstance3D" parent="." unique_id=609461150]
+[node name="FloorMist" type="MeshInstance3D" parent="." unique_id=435239296]
 script = ExtResource("5")
 size = Vector2(17, 17)
 
-[node name="Props" type="Node3D" parent="." unique_id=1526966555]
+[node name="Props" type="Node3D" parent="." unique_id=1556940076]
 
-[node name="Cornergrove_1_0" type="Node3D" parent="Props" unique_id=935187812]
+[node name="Cornergrove_1_0" type="Node3D" parent="Props" unique_id=1290781414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -47,7 +47,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_2_0" type="Node3D" parent="Props" unique_id=1683959906]
+[node name="TierEnvgrove_2_0" type="Node3D" parent="Props" unique_id=492956763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3, 0, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -56,7 +56,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_3_0" type="Node3D" parent="Props" unique_id=1261961429]
+[node name="TierEnvgrove_3_0" type="Node3D" parent="Props" unique_id=231188472]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -65,7 +65,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_4_0" type="Node3D" parent="Props" unique_id=2008069613]
+[node name="TierEnvgrove_4_0" type="Node3D" parent="Props" unique_id=1881531772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -74,7 +74,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_5_0" type="Node3D" parent="Props" unique_id=1604264765]
+[node name="TierEnvgrove_5_0" type="Node3D" parent="Props" unique_id=743408531]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -83,7 +83,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_6_0" type="Node3D" parent="Props" unique_id=1031908205]
+[node name="TierEnvgrove_6_0" type="Node3D" parent="Props" unique_id=985144102]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 0, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -92,7 +92,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_7_0" type="Node3D" parent="Props" unique_id=561067540]
+[node name="TierEnvgrove_7_0" type="Node3D" parent="Props" unique_id=1375974047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -101,7 +101,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_8_0" type="Node3D" parent="Props" unique_id=1467104978]
+[node name="TierEnvgrove_8_0" type="Node3D" parent="Props" unique_id=1542821575]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -110,7 +110,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_9_0" type="Node3D" parent="Props" unique_id=763706958]
+[node name="TierEnvgrove_9_0" type="Node3D" parent="Props" unique_id=764515382]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -119,7 +119,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_10_0" type="Node3D" parent="Props" unique_id=1049595454]
+[node name="TierEnvgrove_10_0" type="Node3D" parent="Props" unique_id=1952695764]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -128,7 +128,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_11_0" type="Node3D" parent="Props" unique_id=989499889]
+[node name="TierEnvgrove_11_0" type="Node3D" parent="Props" unique_id=947122123]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -137,7 +137,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_12_0" type="Node3D" parent="Props" unique_id=628017313]
+[node name="TierEnvgrove_12_0" type="Node3D" parent="Props" unique_id=848659430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 0, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -146,7 +146,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_13_0" type="Node3D" parent="Props" unique_id=1345374656]
+[node name="TierEnvgrove_13_0" type="Node3D" parent="Props" unique_id=1889116840]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -155,7 +155,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_14_0" type="Node3D" parent="Props" unique_id=1303766165]
+[node name="TierEnvgrove_14_0" type="Node3D" parent="Props" unique_id=289368821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -164,7 +164,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_15_0" type="Node3D" parent="Props" unique_id=567382132]
+[node name="TierEnvgrove_15_0" type="Node3D" parent="Props" unique_id=982210022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -173,7 +173,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_16_0" type="Node3D" parent="Props" unique_id=1278867531]
+[node name="TierEnvgrove_16_0" type="Node3D" parent="Props" unique_id=1152023772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 0, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -182,7 +182,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="Cornergrove_17_0" type="Node3D" parent="Props" unique_id=1956397156]
+[node name="Cornergrove_17_0" type="Node3D" parent="Props" unique_id=1927809084]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -191,7 +191,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="Cornergrove_0_1" type="Node3D" parent="Props" unique_id=1811899593]
+[node name="Cornergrove_0_1" type="Node3D" parent="Props" unique_id=1863651168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -200,7 +200,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_1_1" type="Node3D" parent="Props" unique_id=292182208]
+[node name="TierEnvgrove_1_1" type="Node3D" parent="Props" unique_id=1931293222]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -209,7 +209,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_2_1" type="Node3D" parent="Props" unique_id=1346797945]
+[node name="TierEnvgrove_2_1" type="Node3D" parent="Props" unique_id=1803374610]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -218,7 +218,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_3_1" type="Node3D" parent="Props" unique_id=1121252326]
+[node name="TierEnvgrove_3_1" type="Node3D" parent="Props" unique_id=168604769]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -227,7 +227,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_4_1" type="Node3D" parent="Props" unique_id=1636226744]
+[node name="TierEnvgrove_4_1" type="Node3D" parent="Props" unique_id=1068331703]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -236,7 +236,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_5_1" type="Node3D" parent="Props" unique_id=932100255]
+[node name="TierEnvgrove_5_1" type="Node3D" parent="Props" unique_id=2016387342]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -245,7 +245,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_6_1" type="Node3D" parent="Props" unique_id=451614764]
+[node name="TierEnvgrove_6_1" type="Node3D" parent="Props" unique_id=656799207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -254,7 +254,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_7_1" type="Node3D" parent="Props" unique_id=19594477]
+[node name="TierEnvgrove_7_1" type="Node3D" parent="Props" unique_id=2135732780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -263,7 +263,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_8_1" type="Node3D" parent="Props" unique_id=458880271]
+[node name="TierEnvgrove_8_1" type="Node3D" parent="Props" unique_id=257044885]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -272,7 +272,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_9_1" type="Node3D" parent="Props" unique_id=627779532]
+[node name="TierEnvgrove_9_1" type="Node3D" parent="Props" unique_id=611618470]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -281,7 +281,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_10_1" type="Node3D" parent="Props" unique_id=950537122]
+[node name="TierEnvgrove_10_1" type="Node3D" parent="Props" unique_id=1139099385]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -290,7 +290,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_11_1" type="Node3D" parent="Props" unique_id=2052287755]
+[node name="TierEnvgrove_11_1" type="Node3D" parent="Props" unique_id=1214064397]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -299,7 +299,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_12_1" type="Node3D" parent="Props" unique_id=95607574]
+[node name="TierEnvgrove_12_1" type="Node3D" parent="Props" unique_id=620502164]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -308,7 +308,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_13_1" type="Node3D" parent="Props" unique_id=237083233]
+[node name="TierEnvgrove_13_1" type="Node3D" parent="Props" unique_id=2093365558]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -317,7 +317,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_14_1" type="Node3D" parent="Props" unique_id=1136241343]
+[node name="TierEnvgrove_14_1" type="Node3D" parent="Props" unique_id=305785670]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -326,7 +326,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_15_1" type="Node3D" parent="Props" unique_id=190102176]
+[node name="TierEnvgrove_15_1" type="Node3D" parent="Props" unique_id=28526218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -335,7 +335,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_16_1" type="Node3D" parent="Props" unique_id=358376960]
+[node name="TierEnvgrove_16_1" type="Node3D" parent="Props" unique_id=1150191889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -344,7 +344,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_17_1" type="Node3D" parent="Props" unique_id=1002952348]
+[node name="TierEnvgrove_17_1" type="Node3D" parent="Props" unique_id=1392620447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -353,7 +353,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="Cornergrove_18_1" type="Node3D" parent="Props" unique_id=1015786376]
+[node name="Cornergrove_18_1" type="Node3D" parent="Props" unique_id=420055406]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, -7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -362,7 +362,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_0_2" type="Node3D" parent="Props" unique_id=2059205606]
+[node name="TierEnvgrove_0_2" type="Node3D" parent="Props" unique_id=1322455597]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0, -6.3)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -371,7 +371,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_1_2" type="Node3D" parent="Props" unique_id=1583907660]
+[node name="TierEnvgrove_1_2" type="Node3D" parent="Props" unique_id=1300925885]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, -6.3)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -380,7 +380,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_17_2" type="Node3D" parent="Props" unique_id=1917196881]
+[node name="TierEnvgrove_17_2" type="Node3D" parent="Props" unique_id=1249558174]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -6.3)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -389,7 +389,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_18_2" type="Node3D" parent="Props" unique_id=1747379903]
+[node name="TierEnvgrove_18_2" type="Node3D" parent="Props" unique_id=1028912633]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, -6.3)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -398,7 +398,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_0_3" type="Node3D" parent="Props" unique_id=221688468]
+[node name="TierEnvgrove_0_3" type="Node3D" parent="Props" unique_id=1000632731]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0, -5.4)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -407,7 +407,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_1_3" type="Node3D" parent="Props" unique_id=168068475]
+[node name="TierEnvgrove_1_3" type="Node3D" parent="Props" unique_id=1998693417]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, -5.4)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -416,7 +416,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_17_3" type="Node3D" parent="Props" unique_id=864353882]
+[node name="TierEnvgrove_17_3" type="Node3D" parent="Props" unique_id=511985599]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -5.4)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -425,7 +425,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_18_3" type="Node3D" parent="Props" unique_id=1382873773]
+[node name="TierEnvgrove_18_3" type="Node3D" parent="Props" unique_id=942433503]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, -5.4)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -434,7 +434,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_0_4" type="Node3D" parent="Props" unique_id=1563357661]
+[node name="TierEnvgrove_0_4" type="Node3D" parent="Props" unique_id=1500266688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0, -4.5)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -443,7 +443,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_1_4" type="Node3D" parent="Props" unique_id=523003700]
+[node name="TierEnvgrove_1_4" type="Node3D" parent="Props" unique_id=52438465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, -4.5)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -452,7 +452,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_17_4" type="Node3D" parent="Props" unique_id=1304765863]
+[node name="TierEnvgrove_17_4" type="Node3D" parent="Props" unique_id=1868181003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -4.5)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -461,7 +461,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_18_4" type="Node3D" parent="Props" unique_id=1861878439]
+[node name="TierEnvgrove_18_4" type="Node3D" parent="Props" unique_id=47429649]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, -4.5)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -470,7 +470,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_0_5" type="Node3D" parent="Props" unique_id=609526321]
+[node name="TierEnvgrove_0_5" type="Node3D" parent="Props" unique_id=421441379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0, -3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -479,7 +479,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_1_5" type="Node3D" parent="Props" unique_id=1057708533]
+[node name="TierEnvgrove_1_5" type="Node3D" parent="Props" unique_id=2077390190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, -3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -488,7 +488,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_17_5" type="Node3D" parent="Props" unique_id=1805035401]
+[node name="TierEnvgrove_17_5" type="Node3D" parent="Props" unique_id=45260922]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -497,7 +497,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_18_5" type="Node3D" parent="Props" unique_id=2077172413]
+[node name="TierEnvgrove_18_5" type="Node3D" parent="Props" unique_id=76867595]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, -3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -506,7 +506,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_0_6" type="Node3D" parent="Props" unique_id=1733954151]
+[node name="TierEnvgrove_0_6" type="Node3D" parent="Props" unique_id=623087855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0, -2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -515,7 +515,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_1_6" type="Node3D" parent="Props" unique_id=555483963]
+[node name="TierEnvgrove_1_6" type="Node3D" parent="Props" unique_id=1499656415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, -2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -524,7 +524,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_17_6" type="Node3D" parent="Props" unique_id=392851158]
+[node name="TierEnvgrove_17_6" type="Node3D" parent="Props" unique_id=456496987]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -533,7 +533,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_18_6" type="Node3D" parent="Props" unique_id=126529764]
+[node name="TierEnvgrove_18_6" type="Node3D" parent="Props" unique_id=1738838262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, -2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -542,7 +542,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_0_7" type="Node3D" parent="Props" unique_id=296162098]
+[node name="TierEnvgrove_0_7" type="Node3D" parent="Props" unique_id=269940266]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0, -1.8)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -551,7 +551,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_1_7" type="Node3D" parent="Props" unique_id=1719916811]
+[node name="TierEnvgrove_1_7" type="Node3D" parent="Props" unique_id=552513619]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, -1.8)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -560,7 +560,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_17_7" type="Node3D" parent="Props" unique_id=2019435638]
+[node name="TierEnvgrove_17_7" type="Node3D" parent="Props" unique_id=16632851]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -1.8)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -569,7 +569,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_18_7" type="Node3D" parent="Props" unique_id=1288937497]
+[node name="TierEnvgrove_18_7" type="Node3D" parent="Props" unique_id=314249011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, -1.8)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -578,7 +578,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_0_8" type="Node3D" parent="Props" unique_id=1559623517]
+[node name="TierEnvgrove_0_8" type="Node3D" parent="Props" unique_id=363409060]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0, -0.9)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -587,7 +587,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_1_8" type="Node3D" parent="Props" unique_id=562865477]
+[node name="TierEnvgrove_1_8" type="Node3D" parent="Props" unique_id=191250100]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, -0.9)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -596,7 +596,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_17_8" type="Node3D" parent="Props" unique_id=156996902]
+[node name="TierEnvgrove_17_8" type="Node3D" parent="Props" unique_id=559049755]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -0.9)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -605,7 +605,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_18_8" type="Node3D" parent="Props" unique_id=1206789087]
+[node name="TierEnvgrove_18_8" type="Node3D" parent="Props" unique_id=1696537049]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, -0.9)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -614,7 +614,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_0_9" type="Node3D" parent="Props" unique_id=2146069096]
+[node name="TierEnvgrove_0_9" type="Node3D" parent="Props" unique_id=1769244978]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0, 0)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -623,7 +623,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_1_9" type="Node3D" parent="Props" unique_id=738684172]
+[node name="TierEnvgrove_1_9" type="Node3D" parent="Props" unique_id=1118855280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 0)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -632,7 +632,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_17_9" type="Node3D" parent="Props" unique_id=952319204]
+[node name="TierEnvgrove_17_9" type="Node3D" parent="Props" unique_id=1827490355]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 0)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -641,7 +641,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_18_9" type="Node3D" parent="Props" unique_id=1401189443]
+[node name="TierEnvgrove_18_9" type="Node3D" parent="Props" unique_id=1264780460]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, 0)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -650,7 +650,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_0_10" type="Node3D" parent="Props" unique_id=349669998]
+[node name="TierEnvgrove_0_10" type="Node3D" parent="Props" unique_id=1222351689]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0, 0.9)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -659,7 +659,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_1_10" type="Node3D" parent="Props" unique_id=13673051]
+[node name="TierEnvgrove_1_10" type="Node3D" parent="Props" unique_id=73343551]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 0.9)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -668,7 +668,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_17_10" type="Node3D" parent="Props" unique_id=1357187001]
+[node name="TierEnvgrove_17_10" type="Node3D" parent="Props" unique_id=1305994627]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 0.9)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -677,7 +677,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_18_10" type="Node3D" parent="Props" unique_id=570701919]
+[node name="TierEnvgrove_18_10" type="Node3D" parent="Props" unique_id=1775568378]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, 0.9)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -686,7 +686,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_0_11" type="Node3D" parent="Props" unique_id=1022435722]
+[node name="TierEnvgrove_0_11" type="Node3D" parent="Props" unique_id=1679826603]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0, 1.8)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -695,7 +695,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_1_11" type="Node3D" parent="Props" unique_id=1795213182]
+[node name="TierEnvgrove_1_11" type="Node3D" parent="Props" unique_id=900782584]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 1.8)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -704,7 +704,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_17_11" type="Node3D" parent="Props" unique_id=891156850]
+[node name="TierEnvgrove_17_11" type="Node3D" parent="Props" unique_id=2011981299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 1.8)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -713,7 +713,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_18_11" type="Node3D" parent="Props" unique_id=1143765358]
+[node name="TierEnvgrove_18_11" type="Node3D" parent="Props" unique_id=1839965801]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, 1.8)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -722,7 +722,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_0_12" type="Node3D" parent="Props" unique_id=1387184292]
+[node name="TierEnvgrove_0_12" type="Node3D" parent="Props" unique_id=1450526931]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0, 2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -731,7 +731,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_1_12" type="Node3D" parent="Props" unique_id=1268596823]
+[node name="TierEnvgrove_1_12" type="Node3D" parent="Props" unique_id=76186107]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -740,7 +740,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_17_12" type="Node3D" parent="Props" unique_id=657335668]
+[node name="TierEnvgrove_17_12" type="Node3D" parent="Props" unique_id=1105132716]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -749,7 +749,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_18_12" type="Node3D" parent="Props" unique_id=916532834]
+[node name="TierEnvgrove_18_12" type="Node3D" parent="Props" unique_id=1752461228]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, 2.7)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -758,7 +758,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_0_13" type="Node3D" parent="Props" unique_id=100429662]
+[node name="TierEnvgrove_0_13" type="Node3D" parent="Props" unique_id=339835462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0, 3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -767,7 +767,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_1_13" type="Node3D" parent="Props" unique_id=964504673]
+[node name="TierEnvgrove_1_13" type="Node3D" parent="Props" unique_id=152151296]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -776,7 +776,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_17_13" type="Node3D" parent="Props" unique_id=2116857761]
+[node name="TierEnvgrove_17_13" type="Node3D" parent="Props" unique_id=1886320101]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -785,7 +785,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_18_13" type="Node3D" parent="Props" unique_id=182530690]
+[node name="TierEnvgrove_18_13" type="Node3D" parent="Props" unique_id=1143685872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, 3.6)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -794,7 +794,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_0_14" type="Node3D" parent="Props" unique_id=1692928509]
+[node name="TierEnvgrove_0_14" type="Node3D" parent="Props" unique_id=1975918882]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0, 4.5)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -803,7 +803,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_1_14" type="Node3D" parent="Props" unique_id=1491858424]
+[node name="TierEnvgrove_1_14" type="Node3D" parent="Props" unique_id=1846238325]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 4.5)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -812,7 +812,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_17_14" type="Node3D" parent="Props" unique_id=668902461]
+[node name="TierEnvgrove_17_14" type="Node3D" parent="Props" unique_id=102833269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 4.5)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -821,7 +821,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_18_14" type="Node3D" parent="Props" unique_id=401179919]
+[node name="TierEnvgrove_18_14" type="Node3D" parent="Props" unique_id=397430421]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, 4.5)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -830,7 +830,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_0_15" type="Node3D" parent="Props" unique_id=292730484]
+[node name="TierEnvgrove_0_15" type="Node3D" parent="Props" unique_id=1477026578]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0, 5.4)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -839,7 +839,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_1_15" type="Node3D" parent="Props" unique_id=1055187591]
+[node name="TierEnvgrove_1_15" type="Node3D" parent="Props" unique_id=404686758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 5.4)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -848,7 +848,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_17_15" type="Node3D" parent="Props" unique_id=1002717861]
+[node name="TierEnvgrove_17_15" type="Node3D" parent="Props" unique_id=665610253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 5.4)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -857,7 +857,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_18_15" type="Node3D" parent="Props" unique_id=249233955]
+[node name="TierEnvgrove_18_15" type="Node3D" parent="Props" unique_id=1181146267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, 5.4)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -866,7 +866,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_0_16" type="Node3D" parent="Props" unique_id=451282338]
+[node name="TierEnvgrove_0_16" type="Node3D" parent="Props" unique_id=915980206]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0, 6.3)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -875,7 +875,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_1_16" type="Node3D" parent="Props" unique_id=1163868401]
+[node name="TierEnvgrove_1_16" type="Node3D" parent="Props" unique_id=378101646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 6.3)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -884,7 +884,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_17_16" type="Node3D" parent="Props" unique_id=810995605]
+[node name="TierEnvgrove_17_16" type="Node3D" parent="Props" unique_id=1767805880]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 6.3)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -893,7 +893,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_18_16" type="Node3D" parent="Props" unique_id=1063471837]
+[node name="TierEnvgrove_18_16" type="Node3D" parent="Props" unique_id=1518313548]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, 6.3)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -902,7 +902,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_0_17" type="Node3D" parent="Props" unique_id=466367645]
+[node name="TierEnvgrove_0_17" type="Node3D" parent="Props" unique_id=864993489]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0, 7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -911,7 +911,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_1_17" type="Node3D" parent="Props" unique_id=1563210901]
+[node name="TierEnvgrove_1_17" type="Node3D" parent="Props" unique_id=693161102]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -920,7 +920,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_17_17" type="Node3D" parent="Props" unique_id=1010215648]
+[node name="TierEnvgrove_17_17" type="Node3D" parent="Props" unique_id=2092282719]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -929,7 +929,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_18_17" type="Node3D" parent="Props" unique_id=1538740762]
+[node name="TierEnvgrove_18_17" type="Node3D" parent="Props" unique_id=1521502290]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, 7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -938,7 +938,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="Cornergrove_0_18" type="Node3D" parent="Props" unique_id=161741403]
+[node name="Cornergrove_0_18" type="Node3D" parent="Props" unique_id=1669293143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 0, 8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -947,7 +947,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_1_18" type="Node3D" parent="Props" unique_id=131901560]
+[node name="TierEnvgrove_1_18" type="Node3D" parent="Props" unique_id=1294695586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -956,7 +956,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_2_18" type="Node3D" parent="Props" unique_id=254340905]
+[node name="TierEnvgrove_2_18" type="Node3D" parent="Props" unique_id=1513792099]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3, 0, 8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -965,7 +965,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_3_18" type="Node3D" parent="Props" unique_id=1767981022]
+[node name="TierEnvgrove_3_18" type="Node3D" parent="Props" unique_id=899971241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, 8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -974,7 +974,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_4_18" type="Node3D" parent="Props" unique_id=1354650860]
+[node name="TierEnvgrove_4_18" type="Node3D" parent="Props" unique_id=1116887107]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -983,7 +983,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_5_18" type="Node3D" parent="Props" unique_id=1535779836]
+[node name="TierEnvgrove_5_18" type="Node3D" parent="Props" unique_id=1895215872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -992,7 +992,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_6_18" type="Node3D" parent="Props" unique_id=162930281]
+[node name="TierEnvgrove_6_18" type="Node3D" parent="Props" unique_id=1690325747]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 0, 8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1001,7 +1001,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_7_18" type="Node3D" parent="Props" unique_id=955162120]
+[node name="TierEnvgrove_7_18" type="Node3D" parent="Props" unique_id=67141749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, 8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1010,7 +1010,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_12_18" type="Node3D" parent="Props" unique_id=1305211007]
+[node name="TierEnvgrove_12_18" type="Node3D" parent="Props" unique_id=1018808408]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 0, 8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1019,7 +1019,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_13_18" type="Node3D" parent="Props" unique_id=1601684533]
+[node name="TierEnvgrove_13_18" type="Node3D" parent="Props" unique_id=180731291]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1028,7 +1028,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_14_18" type="Node3D" parent="Props" unique_id=1562185063]
+[node name="TierEnvgrove_14_18" type="Node3D" parent="Props" unique_id=337717598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1037,7 +1037,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_15_18" type="Node3D" parent="Props" unique_id=1944675431]
+[node name="TierEnvgrove_15_18" type="Node3D" parent="Props" unique_id=626374605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1046,7 +1046,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_16_18" type="Node3D" parent="Props" unique_id=1444248502]
+[node name="TierEnvgrove_16_18" type="Node3D" parent="Props" unique_id=848056612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 0, 8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1055,7 +1055,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="TierEnvgrove_17_18" type="Node3D" parent="Props" unique_id=644466082]
+[node name="TierEnvgrove_17_18" type="Node3D" parent="Props" unique_id=1006551743]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1064,7 +1064,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="Cornergrove_18_18" type="Node3D" parent="Props" unique_id=1150015822]
+[node name="Cornergrove_18_18" type="Node3D" parent="Props" unique_id=2041338334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 0, 8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1073,7 +1073,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="RockTopgrove2_0" type="Node3D" parent="Props" unique_id=524971023]
+[node name="RockTopgrove2_0" type="Node3D" parent="Props" unique_id=456370881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 1.812, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1082,7 +1082,7 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="RockTopgrove2_1" type="Node3D" parent="Props" unique_id=584487072]
+[node name="RockTopgrove2_1" type="Node3D" parent="Props" unique_id=51173230]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 1.812, -8.1)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1091,81 +1091,81 @@ model_scale = 0.9
 collide = false
 fade_when_blocking = true
 
-[node name="WallgroveBlock0" type="Node3D" parent="Props" unique_id=1745321782]
+[node name="WallgroveBlock0" type="Node3D" parent="Props" unique_id=1199512917]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.65)
 visible = false
 script = ExtResource("7")
 size = Vector3(16.9, 1.8, 1.6)
 color = Color(0, 0, 0, 1)
 
-[node name="WallgroveBlock1" type="Node3D" parent="Props" unique_id=1089353202]
+[node name="WallgroveBlock1" type="Node3D" parent="Props" unique_id=913040073]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, 0.9)
 visible = false
 script = ExtResource("7")
 size = Vector3(1.6, 1.8, 15.1)
 color = Color(0, 0, 0, 1)
 
-[node name="WallgroveBlock2" type="Node3D" parent="Props" unique_id=895514175]
+[node name="WallgroveBlock2" type="Node3D" parent="Props" unique_id=337302219]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 0, 0.9)
 visible = false
 script = ExtResource("7")
 size = Vector3(1.6, 1.8, 15.1)
 color = Color(0, 0, 0, 1)
 
-[node name="WallgroveBlock3" type="Node3D" parent="Props" unique_id=1946180486]
+[node name="WallgroveBlock3" type="Node3D" parent="Props" unique_id=14125991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -4.95)
 visible = false
 script = ExtResource("7")
 size = Vector3(1.6, 1.8, 1.6)
 color = Color(0, 0, 0, 1)
 
-[node name="WallgroveBlock4" type="Node3D" parent="Props" unique_id=443349139]
+[node name="WallgroveBlock4" type="Node3D" parent="Props" unique_id=1067197597]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0, -4.95)
 visible = false
 script = ExtResource("7")
 size = Vector3(1.6, 1.8, 1.6)
 color = Color(0, 0, 0, 1)
 
-[node name="WallgroveBlock5" type="Node3D" parent="Props" unique_id=263926762]
+[node name="WallgroveBlock5" type="Node3D" parent="Props" unique_id=114941576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, 4.95)
 visible = false
 script = ExtResource("7")
 size = Vector3(1.6, 1.8, 1.6)
 color = Color(0, 0, 0, 1)
 
-[node name="WallgroveBlock6" type="Node3D" parent="Props" unique_id=102931967]
+[node name="WallgroveBlock6" type="Node3D" parent="Props" unique_id=371831071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.95, 0, 4.95)
 visible = false
 script = ExtResource("7")
 size = Vector3(1.6, 1.8, 1.6)
 color = Color(0, 0, 0, 1)
 
-[node name="WallgroveBlock7" type="Node3D" parent="Props" unique_id=1669991042]
+[node name="WallgroveBlock7" type="Node3D" parent="Props" unique_id=1192313019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, 8.1)
 visible = false
 script = ExtResource("7")
 size = Vector3(5.2, 1.8, 0.7)
 color = Color(0, 0, 0, 1)
 
-[node name="WallgroveBlock8" type="Node3D" parent="Props" unique_id=105885717]
+[node name="WallgroveBlock8" type="Node3D" parent="Props" unique_id=721195019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 8.1)
 visible = false
 script = ExtResource("7")
 size = Vector3(4.3, 1.8, 0.7)
 color = Color(0, 0, 0, 1)
 
-[node name="GroveMoonStone" type="Node3D" parent="Props" unique_id=1357893278]
+[node name="GroveMoonStone" type="Node3D" parent="Props" unique_id=509816284]
 script = ExtResource("8")
 texture = "res://assets/sprites/prop_moonstone_split.png"
 height = 3.8
 
-[node name="MoonStoneBlock" type="Node3D" parent="Props" unique_id=1813483302]
+[node name="MoonStoneBlock" type="Node3D" parent="Props" unique_id=2072359508]
 visible = false
 script = ExtResource("7")
 size = Vector3(2.4, 2.2, 2.4)
 color = Color(0, 0, 0, 1)
 
-[node name="TinyRockgrove_3_3" type="Node3D" parent="Props" unique_id=46413669]
+[node name="TinyRockgrove_3_3" type="Node3D" parent="Props" unique_id=758980336]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -5.4)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1174,7 +1174,7 @@ model_scale = 0.9
 collide = false
 billboard = true
 
-[node name="TinyRockgrove_3_4" type="Node3D" parent="Props" unique_id=1880952822]
+[node name="TinyRockgrove_3_4" type="Node3D" parent="Props" unique_id=818483739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -4.5)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1183,7 +1183,7 @@ model_scale = 0.9
 collide = false
 billboard = true
 
-[node name="TinyRockgrove_4_3" type="Node3D" parent="Props" unique_id=1183032972]
+[node name="TinyRockgrove_4_3" type="Node3D" parent="Props" unique_id=304192870]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -5.4)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1192,7 +1192,7 @@ model_scale = 0.9
 collide = false
 billboard = true
 
-[node name="TinyRockgrove_4_4" type="Node3D" parent="Props" unique_id=614589037]
+[node name="TinyRockgrove_4_4" type="Node3D" parent="Props" unique_id=1773755254]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -4.5)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1201,7 +1201,7 @@ model_scale = 0.9
 collide = false
 billboard = true
 
-[node name="TinyRockgrove_14_3" type="Node3D" parent="Props" unique_id=1002481545]
+[node name="TinyRockgrove_14_3" type="Node3D" parent="Props" unique_id=747517606]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -5.4)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1210,7 +1210,7 @@ model_scale = 0.9
 collide = false
 billboard = true
 
-[node name="TinyRockgrove_14_4" type="Node3D" parent="Props" unique_id=1267131866]
+[node name="TinyRockgrove_14_4" type="Node3D" parent="Props" unique_id=364164041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -4.5)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1219,7 +1219,7 @@ model_scale = 0.9
 collide = false
 billboard = true
 
-[node name="TinyRockgrove_15_3" type="Node3D" parent="Props" unique_id=670767230]
+[node name="TinyRockgrove_15_3" type="Node3D" parent="Props" unique_id=52574547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -5.4)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1228,7 +1228,7 @@ model_scale = 0.9
 collide = false
 billboard = true
 
-[node name="TinyRockgrove_15_4" type="Node3D" parent="Props" unique_id=900263747]
+[node name="TinyRockgrove_15_4" type="Node3D" parent="Props" unique_id=1409466242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -4.5)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1237,7 +1237,7 @@ model_scale = 0.9
 collide = false
 billboard = true
 
-[node name="TinyRockgrove_3_14" type="Node3D" parent="Props" unique_id=2113466930]
+[node name="TinyRockgrove_3_14" type="Node3D" parent="Props" unique_id=510191061]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, 4.5)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1246,7 +1246,7 @@ model_scale = 0.9
 collide = false
 billboard = true
 
-[node name="TinyRockgrove_3_15" type="Node3D" parent="Props" unique_id=899564684]
+[node name="TinyRockgrove_3_15" type="Node3D" parent="Props" unique_id=1455473700]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, 5.4)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1255,7 +1255,7 @@ model_scale = 0.9
 collide = false
 billboard = true
 
-[node name="TinyRockgrove_4_14" type="Node3D" parent="Props" unique_id=1970373276]
+[node name="TinyRockgrove_4_14" type="Node3D" parent="Props" unique_id=1520804642]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 4.5)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1264,7 +1264,7 @@ model_scale = 0.9
 collide = false
 billboard = true
 
-[node name="TinyRockgrove_4_15" type="Node3D" parent="Props" unique_id=1834957094]
+[node name="TinyRockgrove_4_15" type="Node3D" parent="Props" unique_id=1010310346]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 5.4)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1273,7 +1273,7 @@ model_scale = 0.9
 collide = false
 billboard = true
 
-[node name="TinyRockgrove_14_14" type="Node3D" parent="Props" unique_id=73292296]
+[node name="TinyRockgrove_14_14" type="Node3D" parent="Props" unique_id=900387201]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 4.5)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1282,7 +1282,7 @@ model_scale = 0.9
 collide = false
 billboard = true
 
-[node name="TinyRockgrove_14_15" type="Node3D" parent="Props" unique_id=104852533]
+[node name="TinyRockgrove_14_15" type="Node3D" parent="Props" unique_id=2083870985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 5.4)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1291,7 +1291,7 @@ model_scale = 0.9
 collide = false
 billboard = true
 
-[node name="TinyRockgrove_15_14" type="Node3D" parent="Props" unique_id=1236219361]
+[node name="TinyRockgrove_15_14" type="Node3D" parent="Props" unique_id=1969854683]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 4.5)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1300,7 +1300,7 @@ model_scale = 0.9
 collide = false
 billboard = true
 
-[node name="TinyRockgrove_15_15" type="Node3D" parent="Props" unique_id=121459590]
+[node name="TinyRockgrove_15_15" type="Node3D" parent="Props" unique_id=304638769]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 5.4)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1309,7 +1309,7 @@ model_scale = 0.9
 collide = false
 billboard = true
 
-[node name="RockCardgrove_2_17" type="Node3D" parent="Props" unique_id=1439486469]
+[node name="RockCardgrove_2_17" type="Node3D" parent="Props" unique_id=649447175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3, 0, 7.2)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -1318,36 +1318,36 @@ model_scale = 0.9
 collide = false
 billboard = true
 
-[node name="Lamp0" type="OmniLight3D" parent="." unique_id=1846462927]
+[node name="Lamp0" type="OmniLight3D" parent="." unique_id=381283055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 light_color = Color(0.72, 0.8, 1, 1)
 light_energy = 2.4
 omni_range = 23.0
 
-[node name="Lamp1" type="OmniLight3D" parent="." unique_id=55531179]
+[node name="Lamp1" type="OmniLight3D" parent="." unique_id=921343756]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2.6, 0)
 light_color = Color(1, 0.86, 0.68, 1)
 light_energy = 1.2
 omni_range = 13.0
 
-[node name="Lamp2" type="OmniLight3D" parent="." unique_id=1825086687]
+[node name="Lamp2" type="OmniLight3D" parent="." unique_id=959533483]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 2.6, 0)
 light_color = Color(1, 0.86, 0.68, 1)
 light_energy = 1.2
 omni_range = 13.0
 
-[node name="Lamp3" type="OmniLight3D" parent="." unique_id=57740907]
+[node name="Lamp3" type="OmniLight3D" parent="." unique_id=2124642806]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 1.5)
 light_color = Color(0.85, 0.9, 1, 1)
 light_energy = 3.2
 omni_range = 22.0
 
-[node name="Lamp4" type="OmniLight3D" parent="." unique_id=1841760962]
+[node name="Lamp4" type="OmniLight3D" parent="." unique_id=1016271956]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 8.2)
 light_color = Color(0.82, 0.88, 1, 1)
 omni_range = 9.0
 
-[node name="MoonShaft" type="Node3D" parent="." unique_id=58658223]
+[node name="MoonShaft" type="Node3D" parent="." unique_id=151824425]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.2)
 script = ExtResource("9")
 radius = 3.2
@@ -1358,7 +1358,7 @@ tilt_deg = 8.0
 mote_count = 20
 shaft_seed = 1
 
-[node name="MoonShaftEast" type="Node3D" parent="." unique_id=1023517249]
+[node name="MoonShaftEast" type="Node3D" parent="." unique_id=816795800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, -2.2)
 script = ExtResource("9")
 radius = 2.6
@@ -1368,7 +1368,7 @@ pool_opacity = 0.3
 tilt_deg = 11.0
 shaft_seed = 2
 
-[node name="MoonShaftStone" type="Node3D" parent="." unique_id=470781840]
+[node name="MoonShaftStone" type="Node3D" parent="." unique_id=1181372776]
 script = ExtResource("9")
 radius = 2.6
 height = 9.5
@@ -1378,13 +1378,13 @@ tilt_deg = 6.0
 mote_count = 16
 shaft_seed = 3
 
-[node name="Glow" type="OmniLight3D" parent="MoonShaftStone" unique_id=691751151]
+[node name="Glow" type="OmniLight3D" parent="MoonShaftStone" unique_id=215385598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 light_color = Color(0.82, 0.88, 1, 1)
 light_energy = 2.6
 omni_range = 14.0
 
-[node name="AlphaClefable" type="Node3D" parent="." unique_id=482241299]
+[node name="AlphaClefable" type="Node3D" parent="." unique_id=1137854727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.6)
 script = ExtResource("10")
 uid = "mtmoon_clefable"
@@ -1395,7 +1395,7 @@ arena_center = Vector3(0, 0, 3.6)
 arena_size = Vector2(7, 4.2)
 requires_flag = "grove_rite_done"
 
-[node name="GroveClefairy0" type="Node3D" parent="." unique_id=1278604374]
+[node name="GroveClefairy0" type="Node3D" parent="." unique_id=624262543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.2)
 script = ExtResource("10")
 uid = "mmgrove_clefairy_0"
@@ -1404,7 +1404,7 @@ level = 12
 facing = 3
 battle = false
 
-[node name="GroveClefairy1" type="Node3D" parent="." unique_id=328952789]
+[node name="GroveClefairy1" type="Node3D" parent="." unique_id=193015549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.708, 0, 3.837)
 script = ExtResource("10")
 uid = "mmgrove_clefairy_1"
@@ -1413,7 +1413,7 @@ level = 12
 facing = 3
 battle = false
 
-[node name="GroveClefairy2" type="Node3D" parent="." unique_id=1438684901]
+[node name="GroveClefairy2" type="Node3D" parent="." unique_id=442088232]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.121, 0, 2.81)
 script = ExtResource("10")
 uid = "mmgrove_clefairy_2"
@@ -1422,7 +1422,7 @@ level = 12
 facing = 1
 battle = false
 
-[node name="GroveClefairy3" type="Node3D" parent="." unique_id=262371678]
+[node name="GroveClefairy3" type="Node3D" parent="." unique_id=1734113116]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.994, 0, 1.298)
 script = ExtResource("10")
 uid = "mmgrove_clefairy_3"
@@ -1431,7 +1431,7 @@ level = 12
 facing = 1
 battle = false
 
-[node name="GroveClefairy4" type="Node3D" parent="." unique_id=1135561410]
+[node name="GroveClefairy4" type="Node3D" parent="." unique_id=1979771864]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.177, 0, -0.439)
 script = ExtResource("10")
 uid = "mmgrove_clefairy_4"
@@ -1440,7 +1440,7 @@ level = 12
 facing = 1
 battle = false
 
-[node name="GroveClefairy5" type="Node3D" parent="." unique_id=1467443821]
+[node name="GroveClefairy5" type="Node3D" parent="." unique_id=1348819399]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.637, 0, -2.1)
 script = ExtResource("10")
 uid = "mmgrove_clefairy_5"
@@ -1449,7 +1449,7 @@ level = 12
 facing = 1
 battle = false
 
-[node name="GroveClefairy6" type="Node3D" parent="." unique_id=1128419522]
+[node name="GroveClefairy6" type="Node3D" parent="." unique_id=1229793706]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.469, 0, -3.398)
 script = ExtResource("10")
 uid = "mmgrove_clefairy_6"
@@ -1457,7 +1457,7 @@ species = "Clefairy"
 level = 12
 battle = false
 
-[node name="GroveClefairy7" type="Node3D" parent="." unique_id=1570149712]
+[node name="GroveClefairy7" type="Node3D" parent="." unique_id=1502812983]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.873, 0, -4.108)
 script = ExtResource("10")
 uid = "mmgrove_clefairy_7"
@@ -1465,7 +1465,7 @@ species = "Clefairy"
 level = 12
 battle = false
 
-[node name="GroveClefairy8" type="Node3D" parent="." unique_id=2112658114]
+[node name="GroveClefairy8" type="Node3D" parent="." unique_id=970360076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.873, 0, -4.108)
 script = ExtResource("10")
 uid = "mmgrove_clefairy_8"
@@ -1473,7 +1473,7 @@ species = "Clefairy"
 level = 12
 battle = false
 
-[node name="GroveClefairy9" type="Node3D" parent="." unique_id=579364274]
+[node name="GroveClefairy9" type="Node3D" parent="." unique_id=660543239]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.469, 0, -3.398)
 script = ExtResource("10")
 uid = "mmgrove_clefairy_9"
@@ -1481,7 +1481,7 @@ species = "Clefairy"
 level = 12
 battle = false
 
-[node name="GroveClefairy10" type="Node3D" parent="." unique_id=1450252344]
+[node name="GroveClefairy10" type="Node3D" parent="." unique_id=1426534211]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.637, 0, -2.1)
 script = ExtResource("10")
 uid = "mmgrove_clefairy_10"
@@ -1490,7 +1490,7 @@ level = 12
 facing = 2
 battle = false
 
-[node name="GroveClefairy11" type="Node3D" parent="." unique_id=1600305765]
+[node name="GroveClefairy11" type="Node3D" parent="." unique_id=2048567370]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.177, 0, -0.439)
 script = ExtResource("10")
 uid = "mmgrove_clefairy_11"
@@ -1499,7 +1499,7 @@ level = 12
 facing = 2
 battle = false
 
-[node name="GroveClefairy12" type="Node3D" parent="." unique_id=42942980]
+[node name="GroveClefairy12" type="Node3D" parent="." unique_id=132183696]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.994, 0, 1.298)
 script = ExtResource("10")
 uid = "mmgrove_clefairy_12"
@@ -1508,7 +1508,7 @@ level = 12
 facing = 2
 battle = false
 
-[node name="GroveClefairy13" type="Node3D" parent="." unique_id=1758194421]
+[node name="GroveClefairy13" type="Node3D" parent="." unique_id=312918789]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.121, 0, 2.81)
 script = ExtResource("10")
 uid = "mmgrove_clefairy_13"
@@ -1517,7 +1517,7 @@ level = 12
 facing = 2
 battle = false
 
-[node name="GroveClefairy14" type="Node3D" parent="." unique_id=851217711]
+[node name="GroveClefairy14" type="Node3D" parent="." unique_id=586237653]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.708, 0, 3.837)
 script = ExtResource("10")
 uid = "mmgrove_clefairy_14"
@@ -1526,14 +1526,14 @@ level = 12
 facing = 3
 battle = false
 
-[node name="GroveSign" type="Node3D" parent="." unique_id=751355020]
+[node name="GroveSign" type="Node3D" parent="." unique_id=580058526]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 6.3)
 script = ExtResource("11")
 lines = PackedStringArray("The MOON STONE glimmers here.", "CLEFAIRY gather in the moonlight.")
 model = "hgss/common/sign_a"
 model_scale = 0.8
 
-[node name="GroveNightTrigger" type="Area3D" parent="." unique_id=1515862664]
+[node name="GroveNightTrigger" type="Area3D" parent="." unique_id=479042652]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.3)
 script = ExtResource("12")
 event = "grove_night"
@@ -1541,11 +1541,11 @@ requires_flags = PackedStringArray("FLAG_MTMOON_ROCKET_BEATEN")
 blocks_flags = PackedStringArray("grove_rite_done")
 size = Vector3(6, 3, 3)
 
-[node name="mm_grove_in" type="Marker3D" parent="." unique_id=1411629984]
+[node name="mm_grove_in" type="Marker3D" parent="." unique_id=266869322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.2)
 script = ExtResource("13")
 
-[node name="ExitDoor" parent="." unique_id=1853396643 instance=ExtResource("14")]
+[node name="ExitDoor" parent="." unique_id=1946075710 instance=ExtResource("14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.5)
 target_scene = "res://scenes/interiors/mt_moon_interiors.tscn"
 target_spawn = "mm_b2f_from_grove"

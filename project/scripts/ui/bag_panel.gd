@@ -23,6 +23,7 @@ extends Control
 signal give_done(result: Dictionary)
 
 const Items: = preload("res://scripts/items.gd")
+const Shop: = preload("res://scripts/state/shop.gd")
 const UI: = preload("res://scripts/ui/ui_draw.gd")
 
 const Controls: = preload("res://scripts/controls.gd")
@@ -740,7 +741,7 @@ func _selected() -> String:
 
 
 func set_pocket(i: int) -> void :
-	if _give_to >= 0 or mode != "items" or i < 0 or i >= Items.POCKETS.size():
+	if mode != "items" or i < 0 or i >= Items.POCKETS.size():
 		return
 	if i == pocket:
 		return
@@ -753,7 +754,7 @@ func set_pocket(i: int) -> void :
 
 
 func step_pocket(d: int) -> void :
-	if _give_to >= 0 or mode != "items":
+	if mode != "items":
 		return
 	var np: = posmod(pocket + d, Items.POCKETS.size())
 	if np == pocket:
@@ -1135,12 +1136,14 @@ func _effect_text(id: String) -> String:
 		return "Warps to the last heal point."
 	if e.has("evolve"):
 		return "Evolves certain species."
-	if Items.held_assignable(id) and e.is_empty():
+	if Items.pocket_of(id) == "berries" and e.is_empty():
 		return "No effect when held in battle."
 	if Items.pocket_of(id) == "key":
 		return "Key item: no field effect."
-	if int(it.get("price", 0)) > 0:
-		return "Sells for ₽%s." % GameState.format_money(int(it.price)).trim_prefix("₽")
+
+	var pays: int = Shop.sell_price(id)
+	if pays > 0:
+		return "Sells for ₽%s." % GameState.format_money(pays).trim_prefix("₽")
 	return "No field effect."
 
 

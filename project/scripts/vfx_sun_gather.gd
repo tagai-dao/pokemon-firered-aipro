@@ -5,8 +5,6 @@ extends Control
 
 
 
-const PmdFx: = preload("res://scripts/vfx_pmd.gd")
-const CHARGE: = preload("res://assets/vfx/pmd/solar_beam_charge.png")
 const ART_BOOST: = 1.25
 const ART_MIN_PX: = 52.0
 const FADE: = 0.25
@@ -14,7 +12,6 @@ const FADE: = 0.25
 var user: Node3D
 var windup: = 1.0
 var _age: = 0.0
-var _entry: Dictionary
 
 
 func _ready() -> void :
@@ -22,7 +19,6 @@ func _ready() -> void :
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_to_group("style_a_sun_gather")
-	_entry = PmdFx.entry("solar_beam_charge")
 
 
 static func _rnd(n: float) -> float:
@@ -67,20 +63,8 @@ func _draw() -> void :
 		var q: = fposmod(_age * 0.7 + float(i) / 18.0, 1.0)
 		var x: = fp.x + (_rnd(i) - 0.5) * hpx * 1.3
 		var y: = fp.y - q * hpx * 2.0
-		var s: = maxf(2.0, hpx * 0.04)
-		draw_rect(Rect2(x, y, s, s), Color(Color("fff6c0") if i % 3 else Color("ffe27a"), 0.85 * sa * (1.0 - q)))
-
-	var fwd: Vector3 = user.aim_dir()
-	var mouth: = cam.unproject_position(feet3 + fwd * user.look_height() * 0.5 + Vector3.UP * user.look_height() * 0.5)
-	if not _entry.is_empty():
-		var fs: = Vector2(float(_entry.frame[0]), float(_entry.frame[1]))
-		var f: = int(_age * float(_entry.fps)) % int(_entry.frames)
-		var sz: = hpx * 3.2
-		draw_texture_rect_region(CHARGE, Rect2(mouth - Vector2(sz, sz) * 0.5, Vector2(sz, sz)), 
-			Rect2(Vector2(f * fs.x, 0), fs), Color(1, 1, 1, 0.95 * sa))
-	draw_circle(mouth, hpx * (0.1 + 0.5 * g), Color(1.0, 0.863, 0.314, 0.35 * sa))
-	draw_circle(mouth, hpx * (0.06 + 0.3 * g), Color(1.0, 0.949, 0.627, sa))
-	draw_circle(mouth, hpx * (0.03 + 0.14 * g), Color(1, 1, 1, sa))
+		var s: = maxf(2.0, hpx * 0.045)
+		draw_circle(Vector2(x, y), s, Color(Color("fff6c0") if i % 3 else Color("ffe27a"), 0.85 * sa * (1.0 - q)))
 
 
 func _ellipse(c: Vector2, rx: float, ry: float, col: Color) -> void :

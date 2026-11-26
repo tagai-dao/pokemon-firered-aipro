@@ -27,10 +27,12 @@ const ROLE_COLORS: = {"auto": Color(0.9, 0.9, 0.9), "brawler": Color(1.0, 0.45, 
 
 const Dex: = preload("res://scripts/dex.gd")
 const StatCalc: = preload("res://scripts/stats/stat_calc.gd")
+const DashRun: = preload("res://scripts/combat/dash_run.gd")
 const PokemonSprites: = preload("res://scripts/pokemon_sprites.gd")
 const MonScript: = preload("res://scripts/stats/mon.gd")
 const Temper: = preload("res://scripts/wild_temperament.gd")
 const WildActs: = preload("res://scripts/wild_acts.gd")
+const WildPoi: = preload("res://scripts/wild_poi.gd")
 const WildFriendScript: = preload("res://scripts/wild_friend.gd")
 const WildFriendBarScript: = preload("res://scripts/wild_friend_bar.gd")
 const WildNameplateScript: = preload("res://scripts/ui/wild_nameplate.gd")
@@ -53,7 +55,7 @@ const BOB_HOVER_SPEED: = 3.6
 const BOB_FLY_SPEED: = 4.6
 
 
-const PP_REGEN: = 0.2
+const PP_REGEN: = 0.1
 
 
 const PMD_FAINT_TIME: = 0.3
@@ -78,6 +80,10 @@ const HOP_LAND_HOLD: = 0.08
 @export var owner_name: = ""
 @export var talk_lines: PackedStringArray = PackedStringArray()
 
+
+
+@export var requires_flag: = ""
+
 var is_wild: = true
 
 var static_uid: = ""
@@ -98,8 +104,13 @@ var mode: Mode = Mode.WANDER:
 			_amb_end()
 			_asleep = false
 		mode = value
+		_refresh_draw_mode()
 var facing: = Vector3(0, 0, 1)
 var peace_timer: = 0.0
+const TEMPER_MAX: = 8.0
+const TEMPER_BORED: = 25.0
+var _temper_t: = 0.0
+var _bored_t: = 0.0
 
 
 
@@ -305,6 +316,15 @@ var _amb_applied: = Vector2.ONE
 var _amb_to: = Vector3.INF
 
 
+var _amb_slot: = {}
+var _amb_lift: = Vector3.ZERO
+var _amb_lift_applied: = Vector3.ZERO
+var _amb_walk_t: = 0.0
+const AMB_WALK_MAX: = 20.0
+var _wild_pois_cache: Array = []
+var _wild_pois_ready: = false
+
+
 
 var friend: = -1
 var friend_bar: Node3D = null
@@ -350,6 +370,11 @@ var _pmd_t: = 0.0
 var _pmd_oneshot: = false
 var _pmd_hold: = -1
 var _pmd_hold_dash: = false
+
+
+var _pmd_run_anim: = false
+var _pmd_swing_after_run: = false
+var _pmd_lunge_anim: = ""
 var _pmd_swing_map: = false
 var _pmd_swing_from: = 0.0
 var _pmd_hold_t: = 0.0
@@ -449,6 +474,21 @@ var hopping: = false
 
 
 var leaving: = false
+
+var herd: Node = null
+
+
+
+var visit_left: = -1.0
+var visit_cb: = Callable()
+var visit_to: = Vector3.INF
+var _visit_began: = false
+var _visit_acted: = false
+
+
+var flying: = false
+var away: = false
+var flyer: Node = null
 var _leave_to: = Vector3.INF
 var _leave_t: = 0.0
 var _vanishing: = false
@@ -458,6 +498,7 @@ var _vanishing: = false
 var _wild_nameplate: Control
 var _model_visual: Node3D
 var _model_species := ""
+var _model_shiny := false
 
 
 
@@ -470,9 +511,14 @@ func set_home_here() -> void :
 
 
 func _exit_tree() -> void :
+	_amb_release_slot()
 	Creatures.remove(self)
 
 func _ready() -> void :
+
+	if requires_flag != "" and not bool(_game().flags.get(requires_flag, false)):
+		queue_free()
+		return
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	reset_physics_interpolation.call_deferred()
 	combat = Combatant.new(self)
@@ -506,13 +552,14 @@ func _ready() -> void :
 	_ground_y = global_position.y
 	refresh_label()
 	Creatures.add(self)
+	_refresh_draw_mode()
 
 
 
 
 func apply_species(full_heal: = true) -> void :
 	if mon == null or mon.species != species or mon.level != level:
-		mon = MonScript.create(species, level)
+		mon = MonScript.create(species, level, null, Debug.shiny)
 	mon.recalc()
 	if full_heal:
 		mon.heal_full()
@@ -525,7 +572,8 @@ func apply_species(full_heal: = true) -> void :
 		combat.pad = bool(sp.get("pad", false))
 		combat.swim_sink = Dex.swim_sink(species)
 		if combat.moves.is_empty():
-			combat.moves = mon.moves.duplicate() if not mon.moves.is_empty() else sp.get("moves", []).duplicate()
+			combat.moves = mon.active_moves().duplicate() if not mon.active_moves().is_empty() else sp.get("moves", []).duplicate()
+			combat.loadout = mon.active_loadout
 	apply_look()
 
 
@@ -539,6 +587,11 @@ var _transform_restore: Dictionary = {}
 
 func look_species() -> String:
 	return transformed_species if transformed_species != "" else species
+
+
+
+func is_shiny() -> bool:
+	return transformed_species == "" and mon != null and mon.shiny
 
 
 func transform_into(target: Creature) -> bool:
@@ -568,7 +621,8 @@ func clear_transform() -> void :
 	if mon != null:
 		for key in StatCalc.BATTLE_STATS:
 			combat.stats[key] = int(mon.stats.get(key, 10))
-		combat.moves = mon.moves.duplicate()
+		combat.moves = mon.active_moves().duplicate()
+		combat.loadout = mon.active_loadout
 	apply_look()
 
 
@@ -580,7 +634,7 @@ func apply_look() -> void :
 	if card_texture != null:
 		_look = PokemonSprites.apply_look(sprite, PokemonSprites.card(card_texture))
 	else:
-		_look = PokemonSprites.apply(sprite, look_species())
+		_look = PokemonSprites.apply(sprite, look_species(), is_shiny())
 	preload("res://scripts/world/legendary_aura.gd").setup(sprite, look_species() if card_texture == null else "")
 	_pmd_anim = ""
 	_pmd_hop_t = -1.0
@@ -749,6 +803,10 @@ func speed_factor() -> float:
 	return combat.speed_factor()
 
 
+func recovery_factor() -> float:
+	return combat.recovery_factor()
+
+
 func battle_move_speed() -> float:
 	return combat.battle_move_speed()
 
@@ -835,6 +893,8 @@ var _sa_tumble: Dictionary = {}
 var _sa_cut: Dictionary = {}
 var _sa_rolled: = false
 var _sa_dashing: = false
+var _sa_leaning: = false
+const DASH_LEAN: = 0.16
 var _status_billboard: = -1
 var _status_rotation: = Vector3.ZERO
 var _status_gesture: = ""
@@ -962,6 +1022,21 @@ func cancel_status_gesture() -> void :
 		sprite.position.x = 0.0
 
 
+
+
+func _dance(t: float) -> void :
+	if t < 0.2:
+		sprite.scale = Vector3(1.0 + 0.18 * t / 0.2, 1.0 - 0.2 * t / 0.2, 1.0)
+		return
+	var beat: = fmod(t - 0.2, 0.32) / 0.32
+	var jump: = sin(PI * beat)
+	var side: = -1.0 if int((t - 0.2) / 0.32) % 2 == 0 else 1.0
+	sprite.position.y += look_height() * 0.28 * jump
+	sprite.position.x = look_height() * 0.09 * side * jump
+	_status_roll(side * 0.12 * jump)
+	sprite.scale = Vector3(1.0 - 0.08 * jump + 0.18 * pow(beat, 8), 1.0 + 0.15 * jump - 0.2 * pow(beat, 8), 1)
+
+
 func _status_body(delta: float) -> bool:
 	var preparing: = combat.prepare_t > 0.0 and (combat.prepare_id in Combatant.STATUS_GESTURES or combat.prepare_id in Combatant.DEFENSE_BUFFS or combat.prepare_id in Combatant.OTHER_SELF_BUFFS)
 	if not preparing and _status_gesture == "":
@@ -971,17 +1046,7 @@ func _status_body(delta: float) -> bool:
 	if preparing:
 		var p: = clampf(1.0 - combat.prepare_t / combat.prepare_total, 0.0, 1.0)
 		if combat.prepare_id == "rain_dance":
-			var t: = p * combat.prepare_total
-			if t < 0.2:
-				sprite.scale = Vector3(1.0 + 0.18 * t / 0.2, 1.0 - 0.2 * t / 0.2, 1.0)
-			else:
-				var beat: = fmod(t - 0.2, 0.32) / 0.32
-				var jump: = sin(PI * beat)
-				var side: = -1.0 if int((t - 0.2) / 0.32) % 2 == 0 else 1.0
-				sprite.position.y += look_height() * 0.28 * jump
-				sprite.position.x = look_height() * 0.09 * side * jump
-				_status_roll(side * 0.12 * jump)
-				sprite.scale = Vector3(1.0 - 0.08 * jump + 0.18 * pow(beat, 8), 1.0 + 0.15 * jump - 0.2 * pow(beat, 8), 1)
+			_dance(p * combat.prepare_total)
 			return true
 		var e: = 1.0 - pow(1.0 - p, 3.0)
 		sprite.scale = Vector3.ONE.lerp(Vector3(1.18, 0.8, 1.0), e)
@@ -989,21 +1054,43 @@ func _status_body(delta: float) -> bool:
 		return true
 	_status_gesture_t += delta * combat.battle_speed()
 	var t: = _status_gesture_t
-	var duration: = 0.42 if _status_gesture in ["growl", "scary_face"] else 0.3
+	var duration: = 0.42 if _status_gesture in ["growl", "scary_face", "taunt"] else 0.3
 	if _status_gesture in Combatant.OTHER_SELF_BUFFS or _status_gesture == "reaction":
 		duration = 1.0 if _status_gesture == "focus_energy" else 0.65
+	if _status_gesture == "bulk_up":
+		duration = 0.9
+	elif _status_gesture == "belly_drum":
+		duration = 1.45
+	elif _status_gesture == "amnesia":
+		duration = 1.2
+	elif _status_gesture == "melt":
+		duration = 4.0
+	elif _status_gesture == "dragon_dance":
+		duration = 1.7
 	if _status_gesture == "tail_whip":
 		duration = 0.24
+	elif _status_gesture == "encore":
+		duration = 0.5
+	elif _status_gesture == "feather_dance":
+		duration = 0.84
 	elif _status_gesture == "rapid_spin":
 		duration = 0.65
 	elif _status_gesture == "quake_tremble":
 		duration = 0.62
+	elif _status_gesture == "tail_pound":
+		duration = 0.75
 	sprite.position.x = 0.0
 	sprite.scale = Vector3.ONE
 	if t >= duration or not alive() or combat.stagger_t > 0.0 or combat.status == "sleep":
 		_status_gesture = ""
 		return true
-	if _status_gesture in ["growl", "scary_face", "growth"]:
+	if _status_gesture == "encore":
+		var hop: = absf(sin(t / duration * PI * 3.0))
+		sprite.position.y += look_height() * 0.13 * hop
+		sprite.scale = Vector3(1.0, 1.0 + 0.08 * hop, 1.0)
+	elif _status_gesture == "feather_dance":
+		_dance(t)
+	elif _status_gesture in ["growl", "scary_face", "growth", "taunt", "stockpile"]:
 		var p: = clampf(t / 0.065, 0.0, 1.0) if t < 0.065 else clampf((t - 0.065) / 0.355, 0.0, 1.0)
 		var swell: = 1.0 - pow(1.0 - p, 3.0)
 		if t >= 0.065:
@@ -1027,6 +1114,47 @@ func _status_body(delta: float) -> bool:
 		var ph: = sin(t * 75.0)
 		sprite.scale = Vector3(1.0 + 0.18 * amp * ph, 1.0 - 0.18 * amp * ph, 1.0)
 		sprite.position.x = look_height() * 0.03 * amp * sin(t * 140.0)
+	elif _status_gesture == "tail_pound":
+
+
+		var sy: = 1.0
+		var sx: = 1.0
+		if t < 0.3:
+			var k: = t / 0.3
+			sy = 1.0 - 0.2 * k
+			sx = 1.0 + 0.12 * k
+			sprite.position.x = look_height() * 0.02 * k * sin(t * 140.0)
+		elif t < 0.6:
+			var beat: = absf(sin((t - 0.3) / 0.15 * PI))
+			var up: = fmod(t - 0.3, 0.15) < 0.075
+			sy = (0.8 + 0.38 * beat) if up else (0.8 - 0.12 * beat)
+			sx = (1.12 - 0.2 * beat) if up else (1.12 + 0.13 * beat)
+		else:
+			var k: = clampf((t - 0.6) / 0.15, 0.0, 1.0)
+			sy = lerpf(0.65, 1.0, 1.0 - pow(1.0 - k, 3.0))
+			sx = lerpf(1.3, 1.0, 1.0 - pow(1.0 - k, 3.0))
+		sprite.scale = Vector3(sx, sy, 1.0)
+	elif _status_gesture == "bulk_up":
+
+		var pump: = absf(sin(clampf(t / duration, 0.0, 1.0) * TAU))
+		sprite.scale = Vector3(1.0 + 0.16 * pump, 1.0 + 0.1 * pump, 1.0)
+	elif _status_gesture == "belly_drum":
+
+		var q: = fposmod(t, 0.35) / 0.35
+		var beat: = sin(clampf(q / 0.6, 0.0, 1.0) * PI) if t < 1.4 else 0.0
+		sprite.scale = Vector3(1.0 + 0.1 * beat, 1.0 - 0.14 * beat, 1.0)
+	elif _status_gesture == "melt":
+
+		var m: = clampf(t / 0.9, 0.0, 1.0)
+		m = m * m * (3.0 - 2.0 * m)
+		sprite.scale = Vector3(1.0 + 0.4 * m, maxf(1.0 - 0.9 * m, 0.1), 1.0)
+	elif _status_gesture == "amnesia":
+
+		var y: = sin(clampf(t / duration, 0.0, 1.0) * PI)
+		sprite.scale = Vector3(1.0 - 0.04 * y, 1.0 + 0.07 * y, 1.0)
+	elif _status_gesture == "dragon_dance":
+
+		sprite.position.x = sin(clampf(t / duration, 0.0, 1.0) * TAU * 2.0) * look_height() * 0.3
 	elif _status_gesture == "focus_energy":
 		sprite.scale = Vector3(1.0 - 0.04 * sin(PI * clampf(t / 0.42, 0, 1)), 1.0 + 0.08 * sin(PI * clampf(t / 0.42, 0, 1)), 1)
 	elif _status_gesture == "splash":
@@ -1038,7 +1166,7 @@ func _status_body(delta: float) -> bool:
 
 		var turn: = cos(clampf(t / duration, 0.0, 1.0) * TAU * 3.0)
 		sprite.scale = Vector3(signf(turn) * maxf(absf(turn), 0.05), 1.0, 1.0)
-	elif _status_gesture in ["reaction", "curse", "helping_hand", "foresight", "water_sport"]:
+	elif _status_gesture in ["reaction", "curse", "helping_hand", "foresight", "odor_sleuth", "psych_up", "water_sport", "mud_sport"]:
 		var p: = t / duration
 		var wob: = sin(p * PI * 4.0) * (1.0 - p) * 0.08
 		sprite.scale = Vector3(1.0 + wob, 1.0 - absf(wob), 1.0)
@@ -1410,7 +1538,11 @@ func _style_a_body(delta: float) -> void :
 		var wb: Dictionary = StyleA.params(combat.prepare_move, species).get("wind_back", {})
 		if not wb.is_empty():
 			_status_roll( - _cam_side(aim_dir()) * float(wb.get("prep", -0.45)) * e)
-		if String(combat.prepare_id) == "flail":
+		if String(combat.prepare_id) == "focus_punch":
+
+			var fe_ms: = (float(combat.prepare_total) - float(combat.prepare_t)) * 1000.0
+			sprite.position.x += sin(fe_ms * 0.07) * h * 0.03 * e
+		if String(combat.prepare_id) in ["flail", "reversal"]:
 
 
 			var fk: = Flail.visual_k(Flail.power(hp, max_hp))
@@ -1441,6 +1573,9 @@ func _style_a_body(delta: float) -> void :
 			_sa_dashing = false
 			sprite.scale = Vector3.ONE
 			sprite.position.x = 0.0
+			if _sa_leaning:
+				_sa_leaning = false
+				_status_roll(0.0)
 			if not (combat._sa.get("body_flash", {}) as Dictionary).is_empty():
 				sprite.modulate = base_tint()
 			if not (combat._sa.get("head_first", {}) as Dictionary).is_empty():
@@ -1457,7 +1592,18 @@ func _style_a_body(delta: float) -> void :
 	_sa_dashing = true
 	squash = 0.0
 	var v: = pow(combat.dash_progress(), Combatant.SA_TRAVEL_EXP - 1.0)
+	var run_look: = not combat._dash_run.is_empty()
+	if run_look:
+
+		v = maxf(v, 0.55 * clampf((combat.dash_total - combat.dash_t) / 0.1, 0.0, 1.0))
 	sprite.scale = Vector3(1.0 + 0.32 * v, 1.0 - 0.18 * v, 1.0)
+
+
+	var own_roll: bool = not (combat._sa.get("head_first", {}) as Dictionary).is_empty()\
+	or float(combat._sa.get("hop_lean", 0.0)) > 0.0 or bool(combat._sa.spin)
+	if run_look and not own_roll:
+		_status_roll( - _cam_side(combat.dash_dir) * DASH_LEAN * clampf((combat.dash_total - combat.dash_t) / 0.1, 0.0, 1.0))
+		_sa_leaning = true
 
 
 	var tw: Dictionary = combat._sa.get("twist", {})
@@ -1485,9 +1631,18 @@ func _style_a_body(delta: float) -> void :
 		sprite.position.y = h * float(rise_dash.get("prep_h", 0.12)) * (1.0 - combat.dash_progress())
 	var wb_dash: Dictionary = combat._sa.get("wind_back", {})
 	if not wb_dash.is_empty():
+		if run_look:
 
-		var pe: = 1.0 - pow(1.0 - combat.dash_progress(), 3.0)
-		_status_roll( - _cam_side(combat.dash_dir) * (float(wb_dash.get("prep", -0.45)) + float(wb_dash.get("dash", 0.9)) * pe))
+
+			var lq: = DashRun.lunge_q(combat._dash_run, combat.dash_progress())
+			var lean0: = DASH_LEAN * clampf((combat.dash_total - combat.dash_t) / 0.1, 0.0, 1.0)
+			var swing: = float(wb_dash.get("prep", -0.45)) + float(wb_dash.get("dash", 0.9))
+			_status_roll( - _cam_side(combat.dash_dir) * lerpf(lean0, swing, 1.0 - pow(1.0 - lq, 3.0)))
+			_sa_leaning = true
+		else:
+
+			var pe: = 1.0 - pow(1.0 - combat.dash_progress(), 3.0)
+			_status_roll( - _cam_side(combat.dash_dir) * (float(wb_dash.get("prep", -0.45)) + float(wb_dash.get("dash", 0.9)) * pe))
 	var lean: = float(combat._sa.get("hop_lean", 0.0))
 	if lean > 0.0 and combat._dash_hop:
 
@@ -1578,8 +1733,44 @@ func _vfx():
 
 
 func sim(delta: float) -> void :
+	if flying or away:
+		velocity = Vector3.ZERO
+		return
 	_physics_body(delta)
 	_landing_dust_tick()
+
+
+
+
+
+const SELF_SIM_MODES: = [Mode.PLAYER, Mode.BATTLE_AI, Mode.REMOTE, Mode.DUMMY]
+
+
+
+
+
+
+
+
+
+
+func fights() -> bool:
+	return mode in SELF_SIM_MODES
+
+
+
+func advances_per_frame() -> bool:
+	return fights() and is_inside_tree()
+
+
+
+
+func _refresh_draw_mode() -> void :
+	if advances_per_frame():
+		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	else:
+		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
+	reset_physics_interpolation()
 
 
 
@@ -1644,6 +1835,7 @@ func _physics_body(delta: float) -> void :
 		combat.sprinting = false
 	if not unseen:
 		_float_bob(delta * combat.battle_speed())
+		_amb_lift_body(delta)
 
 
 	combat.tick_impact(delta)
@@ -1763,7 +1955,7 @@ func _physics_body(delta: float) -> void :
 			speed = move_speed * 1.4 * (Combatant.SPRINT_MULT if combat.sprinting else 1.0)
 		Mode.PLAYER:
 			combat.obedience_tick(delta)
-			want = combat.player_input()
+			want = combat.player_input(delta)
 			speed = Combatant.BATTLE_MOVE_SPEED * (Combatant.SPRINT_MULT if combat.sprinting else 1.0)
 		Mode.REMOTE:
 
@@ -1880,6 +2072,18 @@ func _wander_logic(delta: float) -> Vector3:
 		var d: = to_p.length()
 
 		temper = Temper.temper(behaviour, d)
+
+
+		_bored_t = maxf(_bored_t - delta, 0.0)
+		if temper != Temper.NONE and _bored_t <= 0.0:
+			_temper_t += delta
+			if _temper_t >= TEMPER_MAX:
+				_temper_t = 0.0
+				_bored_t = TEMPER_BORED
+		elif temper == Temper.NONE:
+			_temper_t = 0.0
+		if _bored_t > 0.0:
+			temper = Temper.NONE
 		var act: = temper
 		if act != Temper.NONE:
 			_amb_end()
@@ -1897,10 +2101,22 @@ func _wander_logic(delta: float) -> Vector3:
 			_flee_cd = Temper.FLEE_COOLDOWN
 			_wander_to = Temper.flee_target(global_position, player.global_position, _home, wander_radius, Temper.FLEE_STEP)
 			_wander_t = Temper.FLEE_STEP / 0.6 + 0.5
+
+
+	if temper == Temper.NONE and herd != null and is_instance_valid(herd):
+		var hv = herd.steer(self)
+		if hv != null:
+			return hv
+	if temper == Temper.NONE and visit_left >= 0.0 and not _visit_began:
+		_visit_began = true
+		if visit_cb.is_valid():
+			visit_cb.call(self)
 	if temper == Temper.NONE:
 		var amb = _amb_logic(delta, player)
 		if amb != null:
 			return amb
+		if visit_left >= 0.0 and visit_to.is_finite():
+			return _visit_walk(player)
 	_wander_t -= delta
 	var v: = _wander_to - global_position
 	v.y = 0.0
@@ -2009,15 +2225,20 @@ func _amb_logic(delta: float, player: Node3D) -> Variant:
 		_amb_to = Temper.flee_target(global_position, player.global_position, _home, wander_radius, Temper.FLEE_STEP)
 	if _amb == "":
 		if _amb_cd < 0.0:
-			_amb_cd = WildActs.gap(randf())
+			_amb_cd = WildActs.gap(randf(), _poi_near_here())
 		_amb_cd -= delta
 		if _amb_cd > 0.0:
 			return null
-		_amb_cd = WildActs.gap(randf())
+		_amb_cd = WildActs.gap(randf(), _poi_near_here())
 		_amb_pick()
 		if _amb == "":
 			return null
-	_amb_t -= delta
+
+
+	if _amb_slot.is_empty() or _amb_slot_arrived() or _amb_walk_t >= AMB_WALK_MAX:
+		_amb_t -= delta
+	else:
+		_amb_walk_t += delta
 	if _amb_t <= 0.0:
 		_amb_end()
 		return null
@@ -2026,10 +2247,14 @@ func _amb_logic(delta: float, player: Node3D) -> Variant:
 
 
 
+
+
 func _amb_pick() -> void :
 	var partner: = _amb_partner_near()
+	var pois: = _pois_in_reach()
 	var ctx: Dictionary = Encounters.ctx_at(global_position)
-	var here: = {"partner": partner != null, "grass": _amb_grass_near(), "water": _amb_water_near()}
+	var here: = {"partner": partner != null, "grass": _amb_grass_near(), "water": _amb_water_near(), 
+		"pois": WildPoi.kinds(pois)}
 	var act: = WildActs.choose(types, ctx.period, ctx.wet, here, randf())
 	if act == "":
 		return
@@ -2038,6 +2263,10 @@ func _amb_pick() -> void :
 	_amb_set(act, t, partner if pair else null)
 	if pair:
 		partner._amb_set(act, t, self)
+	elif not pois.is_empty():
+		var slot: = _claim_poi_slot(act, pois)
+		if not slot.is_empty():
+			_amb_use_slot(slot, act)
 
 
 func _amb_set(act: String, t: float, partner: Creature = null) -> void :
@@ -2073,13 +2302,25 @@ func _amb_end() -> void :
 	_amb = ""
 	_amb_t = 0.0
 	_amb_partner = null
-	_amb_cd = WildActs.gap(randf())
+	_amb_release_slot()
+	_amb_cd = WildActs.gap(randf(), _poi_near_here())
 	if p != null and is_instance_valid(p) and p._amb_partner == self:
 		p._amb_end()
 
 
 
 func _amb_walk(player: Node3D) -> Vector3:
+
+	if not _amb_slot.is_empty():
+		var to: = _amb_to - global_position
+		to.y = 0.0
+		if to.length() > 0.35:
+			facing = to.normalized()
+			return facing * WildActs.WALK_SPEED
+		var face: = Vector3(float(_amb_slot.face.x), 0.0, float(_amb_slot.face.y))
+		if face.length() > 0.01:
+			facing = face.normalized()
+		return Vector3.ZERO
 	match _amb:
 		"run", "startle":
 			return _amb_go(_amb_to, WildActs.RUN_SPEED)
@@ -2119,6 +2360,153 @@ func _amb_deform_body() -> void :
 	sprite.scale.x = sprite.scale.x / _amb_applied.x * _amb_deform.x
 	sprite.scale.y = sprite.scale.y / _amb_applied.y * _amb_deform.y
 	_amb_applied = _amb_deform
+
+
+
+
+func _amb_lift_body(delta: float) -> void :
+	if sprite == null:
+		return
+	if _amb_lift == Vector3.ZERO and _amb_lift_applied == Vector3.ZERO:
+		return
+
+	var want: Vector3 = _amb_lift if (_amb_lift != Vector3.ZERO and _amb_slot_arrived()) else Vector3.ZERO
+	var cur: Vector3 = _amb_lift_applied.move_toward(want, 3.0 * delta)
+
+
+	sprite.position.x += cur.x - _amb_lift_applied.x
+	sprite.position.z += cur.z - _amb_lift_applied.z
+	sprite.position.y += cur.y
+	_amb_lift_applied = cur
+
+
+
+
+
+func _visit_walk(player: Node3D) -> Vector3:
+	var to: = visit_to - global_position
+	to.y = 0.0
+	if to.length() > 0.4:
+		facing = to.normalized()
+		return facing * WildActs.WALK_SPEED
+	if not _visit_acted:
+		_visit_acted = true
+		if _amb_gate(player):
+			_amb_pick()
+	return Vector3.ZERO
+
+
+
+
+func visit_poi() -> bool:
+	var pois: = _pois_in_reach()
+	if pois.is_empty():
+		return false
+	var ctx: Dictionary = Encounters.ctx_at(global_position)
+	var here: = {"partner": false, "grass": _amb_grass_near(), "water": _amb_water_near(), 
+		"pois": WildPoi.kinds(pois)}
+	for i in 8:
+		var act: = WildActs.choose(types, ctx.period, ctx.wet, here, randf())
+		if act == "":
+			return false
+		var slot: = _claim_poi_slot(act, pois)
+		if slot.is_empty():
+			continue
+		_amb_set(act, randf_range(8.0, 12.0), null)
+		_amb_use_slot(slot, act)
+		return true
+	return false
+
+
+
+func visit_end() -> void :
+	visit_left = -1.0
+	visit_to = Vector3.INF
+	_amb_end()
+
+
+
+func visit_paused() -> bool:
+
+
+	return flying or away or observed or _talking or _asleep or peace_timer > 0.0 or mode != Mode.WANDER or _amb == "startle"
+
+
+
+
+
+func _zone_wild_pois() -> Array:
+	if _wild_pois_ready:
+		return _wild_pois_cache
+	var n: = get_parent()
+	while n != null:
+		var w: = n.get_node_or_null("World")
+		if w != null and w.get("data") is Dictionary and not (w.get("data") as Dictionary).is_empty():
+			_wild_pois_cache = (w.get("data") as Dictionary).get("wild_pois", [])
+			_wild_pois_ready = true
+			break
+		n = n.get_parent()
+	return _wild_pois_cache
+
+
+
+func _pois_in_reach() -> Array:
+	var all: = _zone_wild_pois()
+	if all.is_empty():
+		return []
+	return WildPoi.in_reach(all, Vector2(_home.x, _home.z), WildPoi.POI_REACH)
+
+
+
+func _poi_near_here() -> bool:
+	var all: = _zone_wild_pois()
+	return not all.is_empty() and WildPoi.near_poi(all, Vector2(global_position.x, global_position.z))
+
+
+
+func _claim_poi_slot(act: String, pois: Array) -> Dictionary:
+	var here: = Vector2(global_position.x, global_position.z)
+	var ordered: = pois.duplicate()
+	ordered.sort_custom( func(a, b): return WildPoi.distance_to(a, here) < WildPoi.distance_to(b, here))
+	for p in ordered:
+		var kind: = String(p.get("kind", ""))
+		if not WildActs.KIND_ACTS.get(kind, []).has(act):
+			continue
+		if act == "perch" and not WildPoi.perches_on_top(kind):
+			continue
+		for s in WildPoi.slots(p):
+			if WildPoi.book().claim(String(s.key), get_instance_id()):
+				return s
+	return {}
+
+
+
+
+func _amb_use_slot(slot: Dictionary, act: String) -> void :
+	_amb_slot = slot
+	_amb_walk_t = 0.0
+	_amb_to = Vector3(float(slot.pos.x), global_position.y, float(slot.pos.y))
+	_amb_lift = Vector3.ZERO
+	var top: = float(slot.get("top", 0.0))
+	if act == "perch" and top > 0.0:
+		var inward: = Vector3(float(slot.face.x), 0.0, float(slot.face.y)) * float(slot.get("ring", 0.0))
+		var local: = global_transform.basis.inverse() * inward
+		_amb_lift = Vector3(local.x, top, local.z)
+
+
+
+func _amb_slot_arrived() -> bool:
+	if _amb_slot.is_empty():
+		return true
+	return Vector2(global_position.x - float(_amb_slot.pos.x), global_position.z - float(_amb_slot.pos.y)).length() <= 0.35
+
+
+
+func _amb_release_slot() -> void :
+	if not _amb_slot.is_empty():
+		WildPoi.book().release(String(_amb_slot.get("key", "")), get_instance_id())
+	_amb_slot = {}
+	_amb_lift = Vector3.ZERO
 
 
 
@@ -2390,7 +2778,7 @@ func leave_pool(to: Vector3) -> void :
 	leaving = true
 	_leave_to = to
 	_leave_t = LEAVE_WALK_MAX
-	remove_from_group("wild")
+
 	refresh_label()
 
 
@@ -2402,6 +2790,8 @@ func _leave_walk(delta: float) -> Vector3:
 		return v.normalized() * 0.6
 	if not _vanishing:
 		_vanishing = true
+		remove_from_group("wild")
+		refresh_label()
 		_vanish(combat.swimmer)
 	return Vector3.ZERO
 
@@ -2846,6 +3236,61 @@ func hop(to: Vector3) -> void :
 
 
 
+
+func fly_to(to: Vector3, secs: float) -> void :
+	if hopping:
+		return
+	hopping = true
+	velocity = Vector3.ZERO
+	var from: = global_position
+	var d: = to - from
+	d.y = 0.0
+	if d.length() > 0.1:
+		facing = d.normalized()
+	var tw: = create_tween()
+	tw.set_speed_scale(_battle().fight_speed())
+	tw.tween_method( func(t: float): global_position = from.lerp(to, t) + Vector3(0, sin(t * PI) * 0.5, 0), 0.0, 1.0, secs)\
+	.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await tw.finished
+	velocity = Vector3.ZERO
+	hopping = false
+
+
+
+
+
+func psy_toss(lift: float, rise: float, hold: float, to: Vector3, fly: float, on_throw: Callable) -> void :
+	if hopping:
+		return
+	hopping = true
+	velocity = Vector3.ZERO
+	var from: = global_position
+	var top: = from + Vector3(0, lift, 0)
+	var land: = Vector3(to.x, from.y, to.z)
+	var tw: = create_tween()
+	tw.set_speed_scale(_battle().fight_speed())
+	tw.tween_method( func(t: float): global_position = from.lerp(top, 1.0 - pow(1.0 - t, 3.0)), 0.0, 1.0, rise)
+	tw.tween_method( func(t: float): global_position = top + Vector3(sin(t * 70.0) * 0.03, 0, 0), 0.0, hold, hold)
+	await tw.finished
+	on_throw.call()
+	if not is_instance_valid(self) or not alive():
+		hopping = false
+		return
+	var tw2: = create_tween()
+	tw2.set_speed_scale(_battle().fight_speed())
+	tw2.tween_method( func(t: float):
+		var e: = 1.0 - pow(1.0 - t, 2.0)
+		var p: = top.lerp(land, e)
+		p.y = lerpf(top.y, land.y, t * t) + sin(t * PI) * minf(0.6, 0.15 * from.distance_to(land))
+		global_position = p, 0.0, 1.0, fly)
+	tw2.tween_method( func(t: float): global_position = land + Vector3(0, sin(t * PI) * 0.12, 0), 0.0, 1.0, 0.2)
+	await tw2.finished
+	global_position = land
+	velocity = Vector3.ZERO
+	hopping = false
+
+
+
 func react_pet() -> void :
 	if hopping or sprite == null:
 		return
@@ -2935,7 +3380,7 @@ func take_damage(amount: int, dir: Vector3, knock: = 8.0, opts: = {}) -> float:
 		var crit: bool = opts is Dictionary and bool(opts.get("crit", false))
 		var eff: float = float(opts.get("eff", 1.0)) if opts is Dictionary else 1.0
 		var heavy: bool = float(amount) * 3.0 > float(maxi(max_hp, 1))
-		if crit or eff > 1.0 or heavy:
+		if crit or eff > 1.0 or heavy or combat.prepare_id == "focus_punch":
 			combat.interrupt_prepare()
 		_pmd_hurt()
 	var hp_before: = hp
@@ -2945,7 +3390,7 @@ func take_damage(amount: int, dir: Vector3, knock: = 8.0, opts: = {}) -> float:
 	if amount > 0 and dir.length_squared() > 0.0 and src != null and is_instance_valid(src):
 		imp = Combatant.impact_secs(float(amount) / float(maxi(max_hp, 1)), 
 			bool(opts.get("crit", false)), float(opts.get("eff", 1.0)), 
-			amount >= hp_before, bool(opts.get("final", true)), true)
+			amount >= hp_before, bool(opts.get("final", true)), true, float(opts.get("stop_base", 0.07)))
 		if opts is Dictionary and opts.has("stop") and float(opts.stop) >= 0.0:
 			imp = float(opts.stop)
 		if imp > 0.0:
@@ -2957,10 +3402,15 @@ func take_damage(amount: int, dir: Vector3, knock: = 8.0, opts: = {}) -> float:
 	var hp_hit: = amount
 	var grip_hit: = -1
 	var bind: Node = combat.binding
-	if amount > 0 and is_instance_valid(bind) and bind.user == self and src != null and src == bind.foe:
+	if amount > 0 and is_instance_valid(bind) and bind.user == self and src != null and (src == bind.foe or combat.is_held_foe(src)):
 		hp_hit = maxi(1, int(ceil(float(amount) * 0.5)))
 		grip_hit = mini(amount, hp_before)
-	hp = maxi(hp - hp_hit, mini(hp, hp_floor))
+
+	var endure: = combat.endure_t > 0.0 and not (opts is Dictionary and String(opts.get("kind", "")) == "destiny_bond")
+	hp = maxi(hp - hp_hit, mini(hp, maxi(hp_floor, 1 if endure else 0)))
+	if endure and hp == 1 and hp_before > 1 and hp_hit >= hp_before:
+		_vfx().popup(head_pos(0.9), "ENDURED!", Color("ffe890"), 1.0, "status")
+		_vfx().timed_aura(self, "_gold", 0.6)
 	if is_instance_valid(combat.binding):
 		combat.binding.damaged(self, grip_hit if grip_hit >= 0 else maxi(0, hp_before - hp))
 	if mon:
@@ -2988,21 +3438,19 @@ func take_damage(amount: int, dir: Vector3, knock: = 8.0, opts: = {}) -> float:
 			_vfx().popup(head_pos(1.1), "KO! (refilled)", Color(1, 0.4, 0.4))
 			refresh_label()
 			return imp
+		combat.resolve_grudge(opts if opts is Dictionary else {})
+		combat.resolve_destiny_bond()
 		_faint()
 	return imp
 
 
-
-
-func drown() -> void :
-	if mode == Mode.FAINTED:
-		return
-	Audio.play_at("sfx/world/splash_in", global_position, -5.0)
-	_water_splash(1.6)
-	take_damage(hp, Vector3.ZERO, 0.0, {"kind": "drowning"})
-
-
 func _faint() -> void :
+	cancel_status_gesture()
+	combat.disable_t = 0.0
+	combat.disable_move = ""
+	combat.imprison_t = 0.0
+	combat.grudge = false
+	combat.restore_mimic()
 	combat.cancel_binding()
 	combat.clear_rage()
 	Audio.play_at("sfx/pokemon/faint", global_position)
@@ -3063,7 +3511,7 @@ func refresh_label() -> void :
 
 
 
-	label.visible = not leaving and mode != Mode.FAINTED and (is_wild or in_fight)\
+	label.visible = not (leaving and not is_in_group("wild")) and mode != Mode.FAINTED and (is_wild or in_fight)\
 	and not (_amb_mark != null and is_instance_valid(_amb_mark))\
 	and friend < 0 and wounded == ""
 
@@ -3071,6 +3519,8 @@ func refresh_label() -> void :
 	if g and g.in_battle and (g.allies.has(self) or self == g.wild):
 		label.visible = false
 	var st: = ("  [%s]" % combat.status.to_upper()) if combat.status != "" else ""
+	if combat.wet:
+		st += "  [WET]"
 	if combat.stagger_t > 0.0:
 		st += "  [EXHAUSTED]"
 	if in_fight:
@@ -3147,16 +3597,17 @@ func _screen_facing() -> Vector3:
 
 func _refresh_model_visual() -> void:
 	var form := look_species() if card_texture == null else ""
-	if _model_species == form:
+	if _model_species == form and _model_shiny == is_shiny():
 		return
 	_model_species = form
+	_model_shiny = is_shiny()
 	if is_instance_valid(_model_visual):
 		_model_visual.set_enabled(false)
 		sprite.remove_child(_model_visual)
 		_model_visual.queue_free()
 	var visual := preload("res://scripts/aipro_model_visual.gd")
 	var height := visual.pokemon_height(form, look_height())
-	_model_visual = visual.attach(sprite, form, height)
+	_model_visual = visual.attach(sprite, form, height, _model_shiny)
 	if is_instance_valid(_model_visual):
 		_model_visual.set_enabled(true)
 		_model_visual.pose(facing, &"Idle", 1.0)
@@ -3255,15 +3706,34 @@ func play_move_anim(mv: Dictionary) -> void :
 			_pmd_play(wings, true)
 			_pmd_flap_t = maxf(float(mv.get("duration", 0.0)), float(flap.get("secs", 0.7)))
 			return
+	_pmd_swing_after_run = false
 	var a: Dictionary = _pmd()[name]
 	var kind: = String(mv.get("kind", ""))
 	var swoop: Array = chains.get("swoop", {}).get("moves", [])
+	var run_walk: = PokemonSprites.resolve_chain(look_species(), chains.states.move)
 	if kind == "dash" and String(mv.get("id", "")) in swoop:
 		_pmd_play(name, true)
+	elif kind == "dash" and DashRun.uses_run(mv) and run_walk != "":
+
+
+		_pmd_play(run_walk, false)
+		_pmd_run_anim = true
+		_pmd_lunge_anim = name
+		_pmd_swing_after_run = pose != "" and name == pose
 	elif kind == "dash" and pose != "" and name == pose:
 		_pmd_play(name, true, int(a.hit), true, 0.0)
 		_pmd_swing_map = true
 		_pmd_swing_from = float(StyleA.params(mv, species).pose_from)
+	elif kind == "dash" and DashRun.uses_run(mv):
+
+
+		var walk: = PokemonSprites.resolve_chain(look_species(), chains.states.move)
+		if walk != "":
+			_pmd_play(walk, false)
+			_pmd_run_anim = true
+			_pmd_lunge_anim = name
+		else:
+			_pmd_play(name, true, int(a.rush), true, 0.0)
 	elif kind == "dash":
 		_pmd_play(name, true, int(a.rush), true, 0.0)
 	elif kind == "stream":
@@ -3512,6 +3982,19 @@ func _pmd_tick(delta: float) -> void :
 	if pmd.is_empty():
 		return
 	_pmd_update_walking()
+	if _pmd_run_anim:
+		if combat.dash_over() or combat._dash_run.is_empty():
+			_pmd_run_anim = false
+		elif DashRun.lunge_q(combat._dash_run, combat.dash_progress()) > 0.0 and pmd.has(_pmd_lunge_anim):
+			var la: Dictionary = pmd[_pmd_lunge_anim]
+			if _pmd_swing_after_run:
+				_pmd_swing_after_run = false
+				_pmd_run_anim = false
+				_pmd_play(_pmd_lunge_anim, true, int(la.hit), true, 0.0)
+				_pmd_swing_map = true
+				_pmd_swing_from = clampf(float(combat._dash_run.t_run) / maxf(float(combat._dash_run.total), 0.001), 0.0, 0.99)
+			else:
+				_pmd_play(_pmd_lunge_anim, true, int(la.rush), true, 0.0)
 	if _pmd_hop_tick(delta):
 		return
 	if _pmd_anim == "" or not pmd.has(_pmd_anim):
@@ -3519,7 +4002,7 @@ func _pmd_tick(delta: float) -> void :
 	if not pmd.has(_pmd_anim):
 		return
 	var a: Dictionary = pmd[_pmd_anim]
-	if sprite.texture != a.texture:
+	if sprite.texture != PokemonSprites.animation_texture(a):
 		_pmd_bind(_pmd_anim)
 	if _pmd_oneshot:
 		if _pmd_hold >= 0:
@@ -3587,8 +4070,12 @@ func _pmd_update_walking() -> void :
 
 
 func _pmd_rate() -> float:
+	if flying:
+		return 1.0
 	if _wind_t >= 0.0 and combat.can_fly():
 		return 1.0 if (_wind_released and _wind_t > _wind_hold) else 3.0
+	if _pmd_run_anim and _pmd_anim == "Walk":
+		return DashRun.ANIM_X
 	if _pmd_anim == "Walk":
 		if _weighted_battle_walk():
 
@@ -3605,6 +4092,8 @@ func _pmd_state_anim() -> String:
 	var st: Dictionary = PokemonSprites.pmd_anims().states
 	if mode == Mode.FAINTED:
 		return _pmd_pick(st.faint)
+	if flying:
+		return _pmd_pick(["Fly", "Hover"])
 	if combat.stagger_t > 0.0:
 		return _pmd_pick(st.stagger)
 	if combat.status == "sleep" or _napping or _asleep or _amb == "rest":
@@ -3696,6 +4185,7 @@ func _pmd_play(name: String, oneshot: bool, hold: = -1, hold_dash: = false, hold
 	_pmd_hold = hold
 	_pmd_hold_dash = hold_dash
 	_pmd_swing_map = false
+	_pmd_run_anim = false
 	_pmd_hold_t = hold_t
 	_pmd_flap_t = 0.0
 	_pmd_bind(name)
@@ -3704,7 +4194,7 @@ func _pmd_play(name: String, oneshot: bool, hold: = -1, hold_dash: = false, hold
 
 func _pmd_bind(name: String) -> void :
 	var a: Dictionary = _pmd()[name]
-	sprite.texture = a.texture
+	sprite.texture = PokemonSprites.animation_texture(a)
 	sprite.hframes = int(a.frames)
 	sprite.vframes = int(a.dirs)
 

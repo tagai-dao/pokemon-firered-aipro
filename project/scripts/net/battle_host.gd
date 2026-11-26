@@ -71,10 +71,16 @@ func run(net_: Node, my_team: Array, their_team: Array, center: Vector3, peer_na
 	moves.move_released.connect(_on_move_released)
 	moves.hit_landed.connect(_on_hit_landed)
 	moves.move_missed.connect(_on_move_missed)
+	moves.decoy_popped.connect(_on_decoy_popped)
+
+
+
+
 
 	var res: String = await Battle.start_trainer_battle(_npc, peer_name, their_mons, 
 		{"online": true, "center": _center, "arena": _arena, "scripted": true, 
-			"intro_text": "%s wants to battle!" % peer_name})
+			"human_spots": [canonical_spot(HOST_SIDE), canonical_spot(GUEST_SIDE)], 
+			"axis": Vector3.RIGHT, "intro_text": "%s wants to battle!" % peer_name})
 
 	net.send({"t": "be", "k": "end", "winner": _winner_side(res)})
 	_cleanup()
@@ -98,6 +104,30 @@ func _process(delta: float) -> void :
 		_snap_t = 0.0
 		_send_snap()
 	_check_sides()
+
+
+
+
+
+
+const SPOT_X: = 3.0
+const STAND_OFF: = 0.3
+const HOST_SIDE: = -1.0
+const GUEST_SIDE: = 1.0
+
+
+
+func spot_distance() -> float:
+	var a: Vector2 = (Battle.trainer_battle.get("arena", _arena) if Battle.in_battle else _arena)
+	if a.x <= 0.0 and a.y <= 0.0:
+		return SPOT_X
+	return maxf(a.x, a.y) * 0.5 + STAND_OFF
+
+
+
+func canonical_spot(side: float) -> Vector3:
+	var c: Vector3 = Battle.trainer_battle.get("center", _center) if Battle.in_battle else _center
+	return Vector3(c.x + side * spot_distance(), c.y, c.z)
 
 
 
@@ -187,6 +217,7 @@ func _on_rt(arr: Array) -> void :
 	var it: Dictionary = w.combat.remote_intent
 
 	it["move"] = Vector2(float(arr[2]), float(arr[3]))
+	it["world"] = true
 	it["sprint"] = bool(arr[4])
 
 
@@ -245,6 +276,11 @@ func _on_move_missed(user, _target, _move) -> void :
 		net.send({"t": "be", "k": "miss", "side": _side_of(user)})
 
 
+func _on_decoy_popped(owner, slot) -> void :
+	if _active() and is_instance_valid(owner):
+		net.send({"t": "be", "k": "decoy", "side": _side_of(owner), "slot": int(slot)})
+
+
 func _active() -> bool:
 	return net != null and Battle.online and Battle.in_battle
 
@@ -274,6 +310,8 @@ func _cleanup() -> void :
 			moves.hit_landed.disconnect(_on_hit_landed)
 		if moves.move_missed.is_connected(_on_move_missed):
 			moves.move_missed.disconnect(_on_move_missed)
+		if moves.decoy_popped.is_connected(_on_decoy_popped):
+			moves.decoy_popped.disconnect(_on_decoy_popped)
 	if net != null:
 		if net.rt.is_connected(_on_rt):
 			net.rt.disconnect(_on_rt)

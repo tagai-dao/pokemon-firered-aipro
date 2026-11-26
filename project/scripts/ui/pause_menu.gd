@@ -62,7 +62,7 @@ func can_open() -> bool:
 	if is_open or Game.get_player() == null or not Game._evolving.is_empty() or Game.night_prologue_active():
 		return false
 	if Battle.in_battle:
-		return not Battle._intro and not Battle._ending and not Progression._capturing and not Battle._switching
+		return Battle.can_pause_menu()
 	return not Game.is_busy()
 
 
@@ -73,6 +73,8 @@ func _unhandled_input(e: InputEvent) -> void :
 
 
 func open() -> void :
+	if Battle.in_battle and not Battle.can_pause_menu():
+		return
 	is_open = true
 	Game.menu_open = true
 	var p: = Game.get_player()
@@ -90,7 +92,7 @@ func open() -> void :
 		if Battle.online or Battle.online_guest:
 			items = _online_items()
 		else:
-			Battle._battle_paused = true
+			Battle.set_paused(true)
 			items = _battle_items()
 	else:
 		if Game.flags.get("has_pokedex", false):
@@ -107,6 +109,8 @@ func open() -> void :
 			{"id": "online", "label": "ONLINE", "disabled": not SaveGame.enabled}, 
 			{"id": "title", "label": "TITLE"}, 
 		])
+		if SaveGame.enabled and MewCard.supported():
+			items.insert(items.size()-1, {"id":"mew_card","label":MewCard.label("Claim Mew", "申领梦幻")})
 	_list.set_items(items)
 	_card.visible = false
 	_win.visible = true
@@ -122,7 +126,7 @@ func close(restore_controls: = true) -> void :
 	if not is_open:
 		return
 	is_open = false
-	Battle._battle_paused = false
+	Battle.set_paused(false)
 	_watching = null
 	_list.active = false
 	_card.active = false
@@ -174,6 +178,12 @@ func _on_chosen(id: String) -> void :
 			_list.active = false
 			_win.visible = false
 			_card.open_card()
+		"mew_card":
+			_list.active = false
+			var message := await MewCard.refresh(true)
+			if not message.is_empty():
+				await _dialog.say("", [message])
+			_list.active = true
 		"save":
 			await _save()
 		"online":
@@ -245,6 +255,8 @@ func _battle_items() -> Array:
 
 
 func _run() -> void :
+	if not Battle.can_flee():
+		return
 	if not Battle.trainer_battle.is_empty():
 		Game._msg("No! There's no running from a trainer battle!", 1.5)
 		return
@@ -274,6 +286,7 @@ func _save() -> void :
 		return
 	_list.active = false
 	if await _dialog.ask_yes_no("", "Would you like to save the game?"):
+		await MewCard.sync_on_save()
 		var ok: = SaveGame.save_now()
 		if ok:
 			SaveGame.enabled = true

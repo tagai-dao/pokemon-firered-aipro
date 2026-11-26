@@ -11,7 +11,7 @@ extends RefCounted
 
 
 
-const SHADER: = preload("res://shaders/grass.gdshader")
+const SHADER: = preload("res://shaders/hgss_foliage.gdshader")
 const TEX: = preload("res://assets/textures/grass_blade.png")
 const LEAF_TEX: = preload("res://assets/models/hgss/common/egrass_u.png")
 const FLOWER_FRAMES: = "res://assets/models/hgss/common/flower%02d_%d.png"
@@ -34,6 +34,7 @@ static func material() -> ShaderMaterial:
 		_mat = ShaderMaterial.new()
 		_mat.shader = SHADER
 		_mat.set_shader_parameter("albedo_tex", TEX)
+		_mat.set_shader_parameter("blade", true)
 		_mat.set_shader_parameter("sway", 0.05)
 	return _mat
 
@@ -43,6 +44,7 @@ static func _leaf_material() -> ShaderMaterial:
 		_leaf_mat = ShaderMaterial.new()
 		_leaf_mat.shader = SHADER
 		_leaf_mat.set_shader_parameter("albedo_tex", LEAF_TEX)
+		_leaf_mat.set_shader_parameter("blade", true)
 		_leaf_mat.set_shader_parameter("sway", 0.04)
 	return _leaf_mat
 

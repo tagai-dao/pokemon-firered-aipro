@@ -80,6 +80,10 @@ var _rain_img: Image
 var _rain_tex: ImageTexture
 var _air_bytes: = PackedByteArray()
 var move_rain: Dictionary = {}
+
+
+var sun: Dictionary = {}
+const SUN_RAMP: = 2.5
 var cells: Array = []
 
 var flash_level: = 0.0
@@ -255,6 +259,10 @@ func _process(delta: float) -> void :
 		move_rain.clear()
 		refresh()
 		_write_state()
+	if not sun.is_empty() and float(sun.expires) <= Time.get_unix_time_from_system():
+		sun.clear()
+		refresh()
+		_write_state()
 	if flash_level > 0.0:
 		flash_level = maxf(0.0, flash_level - delta / FLASH_SECS)
 		_apply_look()
@@ -275,7 +283,7 @@ func _process(delta: float) -> void :
 
 
 func _idle() -> bool:
-	return cells.is_empty() and move_water.is_empty() and move_rain.is_empty() and not _mem_active
+	return cells.is_empty() and move_water.is_empty() and move_rain.is_empty() and sun.is_empty() and not _mem_active
 
 
 
@@ -325,6 +333,11 @@ func _wet_apply(vfx: Node, body, until: float) -> void :
 		if Fields.is_wet(body):
 			vfx.wet_aura(body, float(body.get_meta("wet_until")), body.get("combat") == null)
 		return
+
+	if _sport_only(body) and not move_water.is_empty():
+		until = minf(until, float(move_water.get("coat_until", until)))
+		if until <= Time.get_unix_time_from_system():
+			return
 	body.set_meta("wet_until", until)
 	vfx.wet_aura(body, until, body.get("combat") == null)
 
@@ -350,6 +363,16 @@ func _wet_source(body: Node3D) -> bool:
 		return true
 	if maxf(type_at("rain", body.global_position), type_at("thunderstorm", body.global_position)) > 0.1:
 		return true
+	return water_sport_at(body.global_position) > 0.1
+
+
+
+func _sport_only(body: Node3D) -> bool:
+	var battle: = get_node_or_null("/root/Battle")
+	if battle != null and battle.debug_wet:
+		return false
+	if maxf(type_at("rain", body.global_position), type_at("thunderstorm", body.global_position)) > 0.1:
+		return false
 	return water_sport_at(body.global_position) > 0.1
 
 
@@ -621,9 +644,10 @@ func spawn_cell(type: String, pos: Vector2, radius: = -1.0, life: = -1.0) -> Dic
 
 
 
-func start_water_sport(at: Vector2, radius: float, seconds: = 300.0) -> void :
+func start_water_sport(at: Vector2, radius: float, seconds: = 300.0, coat: = Fields.WET_DRY) -> void :
 	move_water = {"x": at.x, "z": at.y, "r": radius, 
 		"started": Time.get_unix_time_from_system(), 
+		"coat_until": Time.get_unix_time_from_system() + coat, 
 		"expires": Time.get_unix_time_from_system() + seconds}
 	refresh()
 	_write_state()
@@ -649,10 +673,30 @@ func clear_water_sport() -> void :
 
 
 func start_move_rain(at: Vector2, radius: float, seconds: = 300.0) -> void :
+	sun.clear()
 	move_rain = {"x": at.x, "z": at.y, "r": radius, 
 		"expires": Time.get_unix_time_from_system() + seconds}
 	refresh()
 	_write_state()
+
+
+
+
+
+func start_sunny(at: Vector2, radius: float, seconds: = 300.0) -> void :
+	move_rain.clear()
+	var now: = Time.get_unix_time_from_system()
+	sun = {"x": at.x, "z": at.y, "r": radius, "started": now, "expires": now + seconds}
+	refresh()
+	_write_state()
+
+
+
+func sun_at(pos: Vector3) -> float:
+	if sun.is_empty() or float(sun.expires) <= Time.get_unix_time_from_system():
+		return 0.0
+	var ramp: = clampf((Time.get_unix_time_from_system() - float(sun.started)) / SUN_RAMP, 0.0, 1.0)
+	return ramp * falloff(Vector2(pos.x, pos.z).distance_to(Vector2(sun.x, sun.z)), float(sun.r))
 
 
 func move_rain_at(pos: Vector3) -> float:
@@ -664,6 +708,7 @@ func move_rain_at(pos: Vector3) -> float:
 func clear() -> void :
 	move_water.clear()
 	move_rain.clear()
+	sun.clear()
 	cells = []
 	_spawn_in = _next_interval()
 	refresh()
@@ -682,6 +727,8 @@ func type_at(type: String, pos: Vector3) -> float:
 		if st <= 0.0:
 			continue
 		out = maxf(out, st * falloff(p.distance_to(c["pos"]), float(c["r"])))
+	if type == "rain" or type == "thunderstorm":
+		out *= 1.0 - sun_at(pos)
 	return out
 
 
@@ -790,6 +837,20 @@ func _update_coverage(dm: float) -> void :
 					var cv: = int(f * cloud_ch * 255.0)
 					if cv > _bytes[ci]:
 						_bytes[ci] = cv
+	if not sun.is_empty() and float(sun.expires) > Time.get_unix_time_from_system():
+		var scentre: = Vector2(sun.x, sun.z)
+		var srad: = float(sun.r)
+		var sramp: = clampf((Time.get_unix_time_from_system() - float(sun.started)) / SUN_RAMP, 0.0, 1.0)
+		var slo: = texel(scentre - Vector2.ONE * srad, origin, PX)
+		var shi: = texel(scentre + Vector2.ONE * srad, origin, PX)
+		for yy in range(maxi(0, slo.y), mini(h, shi.y + 1)):
+			for xx in range(maxi(0, slo.x), mini(w, shi.x + 1)):
+				var spos: = origin + Vector2(xx + 0.5, yy + 0.5) * PX
+				var keep: = 1.0 - sramp * falloff(spos.distance_to(scentre), srad)
+				var si: = yy * w + xx
+				_wet_now[si] *= keep
+				_bytes[si * 4 + 2] = int(float(_bytes[si * 4 + 2]) * keep)
+				_bytes[si * 4 + 3] = int(float(_bytes[si * 4 + 3]) * keep)
 	var dry_dh: = (1.0 / float(data["dry_hours"])) * dh
 	var accum_dh: = (1.0 / float(data["snow_accum_hours"])) * dh
 	var melt_dh: = (1.0 / float(data["snow_melt_hours"])) * dh
@@ -965,7 +1026,8 @@ func to_dict() -> Dictionary:
 			cd["drift"] = c["drift"]
 		out.append(cd)
 	return {"seed": _seed, "spawns": _spawn_n, "minutes": _minutes, "cells": out, 
-		"demo": _demo.duplicate(), "move_rain": move_rain.duplicate(), "move_water": move_water.duplicate()}
+		"demo": _demo.duplicate(), "move_rain": move_rain.duplicate(), "move_water": move_water.duplicate(), 
+		"sun": sun.duplicate()}
 
 
 func from_dict(d: Dictionary) -> void :
@@ -975,6 +1037,9 @@ func from_dict(d: Dictionary) -> void :
 	move_rain = d.get("move_rain", {}).duplicate()
 	if not move_rain.has_all(["x", "z", "r", "expires"]) or float(move_rain.expires) <= Time.get_unix_time_from_system():
 		move_rain.clear()
+	sun = d.get("sun", {}).duplicate() if d.get("sun") is Dictionary else {}
+	if not sun.has_all(["x", "z", "r", "started", "expires"]) or float(sun.expires) <= Time.get_unix_time_from_system():
+		sun.clear()
 	_seed = maxi(int(d.get("seed", 1)), 1)
 	_spawn_n = maxi(int(d.get("spawns", 0)), 0)
 	_rng.seed = _seed

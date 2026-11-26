@@ -45,7 +45,12 @@ const OVERBOARD_KNOCK: = 1.5
 const CLIMB_REACH: = 1.0
 
 
+
 const DROWN_TYPES: = ["fire", "ground", "rock"]
+
+const DROWN_TICK: = 2.0
+
+const DROWN_FRACTION: = 16.0
 
 
 
@@ -118,7 +123,9 @@ static func body_shores(rects: Array, shores: Array, zone: = "") -> Array:
 		var key: = "%s|%s" % [zone, rects]
 		if not _banked_warned.has(key):
 			_banked_warned[key] = true
-			push_warning("[water] %s %s: multi-rect beach sides %s built as bank" % [zone, rects, sides])
+
+			if OS.is_debug_build():
+				push_warning("[water] %s %s: multi-rect beach sides %s built as bank" % [zone, rects, sides])
 	return out
 
 
@@ -153,7 +160,8 @@ static func bodies(entries: Array, zone: = "") -> Array:
 					rects.append(_entry_rect(levelled[j]))
 					shores.append((levelled[j] as Dictionary).get("shores", {}))
 					queue.append(j)
-		out.append({"level": level, "rects": rects, "shores": body_shores(rects, shores, zone)})
+		out.append({"level": level, "rects": rects, "shores": body_shores(rects, shores, zone), 
+			"corner_radius": float(levelled[i].get("corner_radius", 0.8))})
 	return out
 
 
@@ -303,14 +311,14 @@ static func body_holes(body: Dictionary) -> Array:
 	var out: Array = []
 	for rect: Rect2 in rects:
 		out.append(rect)
-	out.append_array(_corner_holes(rects, shores))
+	out.append_array(_corner_holes(rects, shores, float(body.get("corner_radius", 0.8))))
 	return out
 
 
 
 
 
-static func _corner_holes(rects: Array, shores: Array) -> Array:
+static func _corner_holes(rects: Array, shores: Array, corner_radius: = 0.8) -> Array:
 	var segs: Array = []
 	for i in rects.size():
 		var rect: Rect2 = rects[i]
@@ -359,7 +367,7 @@ static func _corner_holes(rects: Array, shores: Array) -> Array:
 			var convex: = (lm - p).dot(prev.n as Vector2) > 0.0 and (lm - p).dot(nxt.n as Vector2) > 0.0
 			if convex:
 				continue
-			var far: = p + ( - (prev.n as Vector2) - (nxt.n as Vector2)) * CORNER_HOLE
+			var far: = p + ( - (prev.n as Vector2) - (nxt.n as Vector2)) * minf(CORNER_HOLE, corner_radius * 0.3125)
 			out.append(Rect2(minf(p.x, far.x), minf(p.y, far.y), absf(far.x - p.x), absf(far.y - p.y)))
 	return out
 

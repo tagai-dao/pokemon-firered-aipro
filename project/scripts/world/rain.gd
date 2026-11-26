@@ -232,7 +232,10 @@ func _process(delta: float) -> void :
 	_splash.emitting = splash_on
 	_splash.amount_ratio = wet if splash_on else 0.0
 	_was_on = on
-	_set_audio(wet)
+
+
+	var tr: = get_node_or_null("/root/Transitions")
+	_set_audio(0.0 if tr != null and tr.busy() else wet)
 	if storm > STORM_EPS:
 		_strike_in -= delta
 		if _strike_in <= 0.0:

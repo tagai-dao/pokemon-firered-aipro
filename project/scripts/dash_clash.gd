@@ -168,4 +168,4 @@ func _combo(winner: Node, loser: Node, mv: Dictionary, dir: Vector3, hits: int) 
 		if not last:
 			loser.combat.cancel_knock()
 			loser.combat._knock = Vector3.ZERO
-			await battle.fight_timer(COMBO_GAP).timeout
+			await battle.fight_wait(COMBO_GAP)

@@ -35,6 +35,8 @@ static func can_ride(sp: String) -> bool:
 
 
 var species: = ""
+
+var shiny: = false
 var speed: = 0.0
 
 var weight: = 40.0
@@ -78,7 +80,7 @@ var _heading := 0.0
 
 
 
-func setup(sp: String) -> bool:
+func setup(sp: String, shiny_look: = false) -> bool:
 	var parsed: = data()
 	if not can_ride(sp):
 		return false
@@ -86,6 +88,7 @@ func setup(sp: String) -> bool:
 	if d.get("seat") == null:
 		return false
 	species = sp
+	shiny = shiny_look
 	speed = float(d.get("speed", 0.0))
 	air = bool(d.get("air", false))
 	mode = String(d.get("mode", "land"))
@@ -94,7 +97,7 @@ func setup(sp: String) -> bool:
 	_front = d["front"]
 	_cuts = d.get("foreground", [])
 	_foreground_frames = d.get("foreground_frames", {})
-	var look: = PokemonSprites.spec(sp)
+	var look: = PokemonSprites.spec(sp, shiny)
 	_look = look
 	var pmd: Dictionary = look.get("pmd", {})
 	_idle = pmd.get("Idle", {})
@@ -112,7 +115,7 @@ func setup(sp: String) -> bool:
 	_sprite.pixel_size = _px
 	_sprite.hframes = int(_anim.get("frames", 1))
 	_sprite.vframes = int(_anim.get("dirs", 8))
-	_sprite.texture = _anim.texture
+	_sprite.texture = PokemonSprites.animation_texture(_anim)
 	add_child(_sprite)
 	SpriteLook.setup(_sprite)
 	_foreground = _sprite.duplicate() as Sprite3D
@@ -218,7 +221,7 @@ func tick(delta: float, dir: Vector3, moving: bool) -> void :
 		want = _air
 	if want.get("texture") != _anim.get("texture"):
 		_anim = want
-		_sprite.texture = _anim.texture
+		_sprite.texture = PokemonSprites.animation_texture(_anim)
 		_sprite.hframes = int(_anim.get("frames", 1))
 		_sprite.vframes = int(_anim.get("dirs", 8))
 		_build_bob()

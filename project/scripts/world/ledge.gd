@@ -20,6 +20,8 @@ extends Node3D
 
 @export var flat: = false
 
+@export var art: = true
+
 const Boulders: = preload("res://scripts/world/terrain/boulders.gd")
 const LIP: = 0.1
 const CREATURE_LAYER: = 2
@@ -74,7 +76,8 @@ func _build_flat() -> void :
 
 	var bank: = Node3D.new()
 	bank.position.y = FLAT_BANK
-	Boulders.row(bank, length, FLAT_BANK, hash(global_position), merged_art)
+	if art:
+		Boulders.row(bank, length, FLAT_BANK, hash(global_position), merged_art)
 	add_child(bank)
 
 	_wall(GROUND_LAYER | CREATURE_LAYER, Vector3(length, 1.6, FLAT_WALL), Vector3(0, 0.8, 0))

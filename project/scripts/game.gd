@@ -62,9 +62,20 @@ const WORLD_SCENE: = "res://scenes/world/overworld.tscn"
 const CHECKPOINTS: = {
 	"remember_move": {"label": "N102 Remember Move", "spawn": "vc_center", "trainer_level": 15, 
 		"party": [["Charmander", 20, ["scratch"]], 
-			["Charmeleon", 25, ["scratch", "growl", "smokescreen", "rage"]], ["Ditto", 10]], 
+			["Charmeleon", 25, ["scratch", "growl", "smokescreen", "rage"]], ["Ditto", 10], 
+			["Arcanine", 40, ["ember"]]], 
 		"flags": ["has_parcel", "parcel_delivered", "has_pokedex"], 
 		"bag": {"tiny_mushroom": 4, "big_mushroom": 2}}, 
+
+
+	"route23": {"label": "Route 23 / League gate (8 badges)", "spawn": "r22_gate", "trainer_level": 15, 
+		"party": [["Blastoise", 58, ["hydro_pump", "ice_beam", "bite", "earthquake"]], 
+			["Charizard", 58, ["flamethrower", "air_slash", "dragon_claw", "earthquake"]], 
+			["Venusaur", 58, ["giga_drain", "sludge_bomb", "sleep_powder", "earthquake"]], 
+			["Pikachu", 56, ["thunderbolt", "thunder_wave", "quick_attack", "iron_tail"]]], 
+		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "boulder_badge", "cascade_badge", 
+			"thunder_badge", "rainbow_badge", "soul_badge", "marsh_badge", "volcano_badge", "earth_badge"], 
+		"bag": {"hyper_potion": 20, "revive": 10, "full_heal": 10, "ultra_ball": 20}}, 
 	"silph_co": {"label": "Silph Co. / reception", "spawn": "silph_1f_in", 
 		"scene": "res://scenes/interiors/silph_co_interiors.tscn", "trainer_level": 15, 
 		"party": [["Charizard", 60], ["Pikachu", 60], ["Blastoise", 60], ["Venusaur", 60]], 
@@ -113,6 +124,22 @@ const CHECKPOINTS: = {
 			"pinap_berry": 3, "potion": 3, "poke_ball": 5}}, 
 	"route1": {"label": "Route 1", "spawn": "r1_south", "party": [["Bulbasaur", 8], ["Pidgey", 6]]}, 
 
+	"friend_ball": {"label": "Friend catch prompt (Route 1)", "spawn": "r1_south", "trainer_level": 15, 
+		"party": [["Bulbasaur", 8], ["Pidgey", 6]], "friends": [["Caterpie", 4, 70]], 
+		"bag": {"poke_ball": 3, "great_ball": 3, "ultra_ball": 3, "master_ball": 1, "potion": 3}}, 
+
+	"zoom": {"label": "B145 camera zoom (Route 1, big team)", "spawn": "r1_south", "trainer_level": 15, 
+		"party": [["Onix", 30], ["Venusaur", 30], ["Snorlax", 30], ["Pidgey", 30]], 
+		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "boulder_badge"], 
+		"bag": {"potion": 5, "poke_ball": 10}}, 
+
+	"loadouts": {"label": "N79 two loadouts (Route 1)", "spawn": "r1_south", 
+		"party": [["Clefable", 26, ["pound", "sing", "double_slap", "mega_punch"], ["thunderbolt", "ice_beam", "psychic", "toxic"]], 
+			["Pikachu", 20, ["thunder_shock", "quick_attack", "thunder_wave", "double_team"], ["slam", "swift", "agility", "thunderbolt"]]]}, 
+
+	"route1_starters": {"label": "Route 1 (3 starter lv 5)", "spawn": "r1_south", 
+		"party": [["Bulbasaur", 5], ["Squirtle", 5], ["Charmander", 5]]}, 
+
 	"mount": {"label": "N98 cavalcature (Route 1)", "spawn": "r1_south", 
 		"party": [["Rapidash", 25], ["Arcanine", 25], ["Pidgeot", 25], ["Rhyhorn", 20], ["Bulbasaur", 10]], 
 		"bag": {"potion": 5}}, 
@@ -123,6 +150,14 @@ const CHECKPOINTS: = {
 			"pecha_berry": 20, "sitrus_berry": 20, "chesto_berry": 20, "rawst_berry": 20}}, 
 	"gust_route1": {"label": "Route 1 Gust play-test", "spawn": "r1_road", 
 		"party": [["Rattata", 10], ["Charmander", 10]], "bag": {"potion": 5, "poke_ball": 5}}, 
+	"route1_from_pallet": {"label": "Route 1 da Pallet — Bulbasaur Lv6", "spawn": "start", 
+		"party": [["Bulbasaur", 6]], "trainer_level": 15, 
+		"flags": ["night_prologue_done", "starter_chosen", "has_pokedex"], 
+		"bag": {"potion": 3, "poke_ball": 5}}, 
+	"route1_landscape": {"label": "Route 1 — prati e radura", "spawn": "r1_boss_approach", 
+		"party": [["Wartortle", 12], ["Pidgeotto", 11]], "trainer_level": 15, 
+		"flags": ["night_prologue_done", "starter_chosen", "has_pokedex"], 
+		"bag": {"potion": 10, "poke_ball": 10}}, 
 	"raticate": {"label": "Route 1 Raticate boss", "spawn": "r1_hilltop", 
 		"party": [["Charmander", 10], ["Rattata", 8]], "bag": {"potion": 5, "poke_ball": 5}}, 
 	"viridian": {"label": "Viridian City", "spawn": "vc_center", "party": [["Charmander", 10], ["Rattata", 8]]}, 
@@ -165,8 +200,31 @@ const CHECKPOINTS: = {
 		"scene": "res://scenes/interiors/viridian_city_interiors.tscn", 
 		"party": [["Charmander", 10], ["Rattata", 8], ["Pidgey", 6], ["Rattata", 5]]}, 
 	"viridian_parcel": {"label": "Viridian (parcel)", "spawn": "vc_center", "party": [["Charmander", 10], ["Rattata", 8]], "bag": {"potion": 3}}, 
+	"route2_trainers": {"label": "Route 2 — south trainer trial", "spawn": "r2_trainer_trial", 
+		"party": [["Bulbasaur", 10], ["Pidgey", 9], ["Rattata", 8]], 
+		"flags": ["night_prologue_done", "starter_chosen", "has_parcel", "parcel_delivered", "has_pokedex"], 
+		"bag": {"potion": 6, "poke_ball": 5}}, 
 	"route2": {"label": "Route 2", "spawn": "vc_north", "party": [["Charmander", 10], ["Rattata", 8]], 
 		"flags": ["has_parcel", "parcel_delivered", "has_pokedex"], "bag": {"potion": 3, "poke_ball": 5}}, 
+
+
+	"r2_trainers": {"label": "Route 2 (first trainers)", "spawn": "r2_square", 
+		"party": [["Charmander", 14], ["Rattata", 12]], 
+		"flags": ["has_parcel", "parcel_delivered", "has_pokedex"], "bag": {"potion": 5, "poke_ball": 5}}, 
+
+
+	"r2_rematch": {"label": "Route 2 (rematches)", "spawn": "r2_square", 
+		"party": [["Charmander", 17], ["Rattata", 17]], 
+		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "trainer_bug_catcher_drew", 
+			"trainer_youngster_ryan", "trainer_youngster_dane", "trainer_lass_faye"], 
+		"bag": {"potion": 5, "poke_ball": 5}}, 
+
+	"forest_rematch": {"label": "Viridian Forest (rematches)", "spawn": "vf_south", 
+		"party": [["Charmander", 17], ["Rattata", 17]], 
+		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "trainer_bug_catcher_rick", 
+			"trainer_bug_catcher_doug", "trainer_bug_catcher_anthony", "trainer_bug_catcher_charlie", 
+			"trainer_bug_catcher_sammy"], 
+		"bag": {"potion": 5, "poke_ball": 5}}, 
 	"forest": {"label": "Viridian Forest", "spawn": "vf_south", "party": [["Charmander", 12], ["Rattata", 10]], 
 		"flags": ["has_parcel", "parcel_delivered", "has_pokedex"], "bag": {"potion": 3, "poke_ball": 5}}, 
 
@@ -212,10 +270,21 @@ const CHECKPOINTS: = {
 		"party": [["Charmander", 14], ["Mankey", 13], ["Pidgey", 12]], 
 		"flags": ["has_parcel", "parcel_delivered", "has_pokedex"], "bag": {"potion": 3, "poke_ball": 5}}, 
 
+	"gym_rematch": {"label": "Pewter Gym (rematches)", "spawn": "pw_gym_front", 
+		"party": [["Charmeleon", 27], ["Primeape", 27], ["Pidgeotto", 27]], 
+		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "trainer_camper_liam", 
+			"trainer_hiker_dudley", "trainer_brock", "boulder_badge"], 
+		"bag": {"potion": 5, "poke_ball": 5}}, 
+
 	"cerulean": {"label": "Cerulean City", "spawn": "ce_center", 
 		"party": [["Charmeleon", 20], ["Pidgeotto", 18], ["Mankey", 17], ["Geodude", 16]], 
 		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "boulder_badge"], 
 		"bag": {"potion": 3, "poke_ball": 5, "super_potion": 1}}, 
+
+	"cerulean_camp": {"label": "Cerulean water camp (fire type)", "spawn": "ce_camp", "trainer_level": 15, 
+		"party": [["Charmeleon", 20], ["Pidgeotto", 18], ["Mankey", 17]], 
+		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "boulder_badge"], 
+		"bag": {"potion": 5, "poke_ball": 5, "super_potion": 3}}, 
 
 	"cerulean_badge": {"label": "Cerulean (Cascade Badge)", "spawn": "ce_house2_front", 
 		"party": [["Charmeleon", 20], ["Pidgeotto", 18], ["Mankey", 17], ["Geodude", 16]], 
@@ -256,6 +325,12 @@ const CHECKPOINTS: = {
 		"party": [["Charizard", 30], ["Alakazam", 27], ["Gyarados", 27], ["Raichu", 26], ["Nidoking", 27], ["Snorlax", 28]], 
 		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "boulder_badge", "cascade_badge", "gyarados_done", "cape_scene_seen"], 
 		"bag": {"super_potion": 8, "revive": 2, "poke_ball": 20, "antidote": 3, "repel": 2, "ss_ticket": 1}}, 
+
+	"vm_trade": {"label": "Vermilion House 2 (Spearow -> Farfetch'd trade)", "spawn": "vm_house2_in", 
+		"scene": "res://scenes/interiors/vermilion_interiors.tscn", 
+		"party": [["Spearow", 20], ["Pikachu", 20], ["Charmeleon", 22]], 
+		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "boulder_badge", "cascade_badge", "thunder_badge", "gyarados_done", "cape_scene_seen"], 
+		"bag": {"potion": 3, "poke_ball": 5, "super_potion": 1, "ss_ticket": 1}}, 
 
 	"vermilion": {"label": "Vermilion City", "spawn": "vm_north", 
 		"party": [["Charmeleon", 22], ["Pidgeotto", 20], ["Mankey", 19], ["Geodude", 18], ["Squirtle", 18]], 
@@ -404,6 +479,13 @@ const CHECKPOINTS: = {
 		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "boulder_badge", "cascade_badge", "gyarados_done", "cape_scene_seen", "thunder_badge"], 
 		"bag": {"potion": 3, "poke_ball": 5, "super_potion": 1, "great_ball": 3}}, 
 
+
+	"r13_plank": {"label": "Route 13 (on the plank walk)", "spawn": "r13_plank", 
+		"party": [["Charmeleon", 27], ["Pidgeotto", 25], ["Mankey", 24], ["Geodude", 23], ["Squirtle", 23]], 
+		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "boulder_badge", "cascade_badge", "gyarados_done", "cape_scene_seen", "thunder_badge"], 
+		"registered": "bicycle", 
+		"bag": {"bicycle": 1, "potion": 3, "poke_ball": 5, "super_potion": 1, "great_ball": 3}}, 
+
 	"route14": {"label": "Route 14", "spawn": "r14_east", 
 		"party": [["Charmeleon", 28], ["Pidgeotto", 26], ["Mankey", 25], ["Geodude", 24], ["Squirtle", 24]], 
 		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "boulder_badge", "cascade_badge", "gyarados_done", "cape_scene_seen", "thunder_badge"], 
@@ -540,6 +622,7 @@ const CHECKPOINTS: = {
 		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "boulder_badge", "cascade_badge", "gyarados_done", "cape_scene_seen", "thunder_badge", "soul_badge"], 
 		"bag": {"potion": 5, "super_potion": 3, "poke_ball": 5, "great_ball": 3}}, 
 
+
 	"route19_gate": {"label": "Route 19 (gate test)", "spawn": "r19_start", 
 		"party": [["Lapras", 36], ["Charmeleon", 31], ["Rhydon", 30]], 
 		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "boulder_badge", "cascade_badge", "gyarados_done", "cape_scene_seen", "thunder_badge", "soul_badge"], 
@@ -599,6 +682,23 @@ const CHECKPOINTS: = {
 	"daycare": {"label": "Route 5 Day Care (Pikachu inside, egg soon)", "spawn": "r5_daycare_door", "trainer_level": 15, 
 		"party": [["Charizard", 50], ["Blastoise", 50], ["Venusaur", 50]], 
 		"daycare": ["Pikachu", 12, 1440], "egg_in": 60, 
+		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "boulder_badge"], 
+		"bag": {"potion": 3, "poke_ball": 5}}, 
+
+	"daycare_deposit": {"label": "Route 5 Day Care (empty, try leaving one)", "spawn": "r5_daycare_door", "trainer_level": 15, 
+		"party": [["Charizard", 50], ["Blastoise", 50], ["Venusaur", 50]], 
+		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "boulder_badge"], 
+		"bag": {"potion": 3, "poke_ball": 5}}, 
+
+
+	"daycare_egg4": {"label": "Day Care (egg due, 4 in the party)", "spawn": "r5_daycare_door", "trainer_level": 15, 
+		"party": [["Charizard", 50], ["Blastoise", 50], ["Venusaur", 50], ["Pikachu", 20]], 
+		"daycare": ["Pikachu", 12, 4320], "egg_in": 0, 
+		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "boulder_badge"], 
+		"bag": {"potion": 3, "poke_ball": 5}}, 
+	"daycare_egg6": {"label": "Day Care (egg due, party full)", "spawn": "r5_daycare_door", "trainer_level": 15, 
+		"party": [["Charizard", 50], ["Blastoise", 50], ["Venusaur", 50], ["Pikachu", 20], ["Snorlax", 40], ["Gyarados", 40]], 
+		"daycare": ["Pikachu", 12, 4320], "egg_in": 0, 
 		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "boulder_badge"], 
 		"bag": {"potion": 3, "poke_ball": 5}}, 
 	"daycare_hatch": {"label": "Route 5 Day Care (egg about to hatch)", "spawn": "r5_daycare_door", "trainer_level": 15, 
@@ -741,8 +841,28 @@ const CHECKPOINTS: = {
 
 	"aipro_evolution": {"label": "Evolution Preview", "spawn": "start", "party": [["Bulbasaur", 16]]},
 	"aipro_league": {"label": "Pokémon League Gate", "spawn": "r22_clearing", "party": [["Charmander", 10]]},
+	"pallet_daisy": {"label": "Pallet — Daisy's TOWN MAP", "spawn": "rival_house_door", "party": [["Squirtle", 5]], 
+		"flags": ["has_parcel", "parcel_delivered", "has_pokedex"], "bag": {"potion": 3, "poke_ball": 5}, "no_map": true}, 
+	"pallet_woods_forest": {"label": "Pallet Woods — forest rework", "spawn": "woods_east", 
+		"party": [["Wartortle", 14], ["Pidgeotto", 13]], "trainer_level": 15, 
+		"flags": ["night_prologue_done", "has_pokedex"], "bag": {"poke_ball": 10, "super_potion": 5}}, 
+	"pallet_woods": {"label": "Pallet Woods", "spawn": "woods_east", "party": [["Squirtle", 5]], 
+		"flags": ["night_prologue_done"]}, 
+
+	"rest_test": {"label": "Pallet Woods — bench / picnic rest", "spawn": "woods_clearing", 
+		"party": [["Wartortle", 14], ["Pidgeotto", 13], ["Pikachu", 12]], "trainer_level": 15, 
+		"breeder_level": 15, "hp_frac": 0.35, "pp_frac": 0.2, 
+		"flags": ["night_prologue_done", "has_pokedex"], 
+		"bag": {"rice": 6, "salt": 4, "bitter_herbs": 6, "tiny_mushroom": 6, "big_mushroom": 3, "honey": 4, 
+			"spices": 4, "milk": 4, "oran_berry": 12, "cheri_berry": 12, "pecha_berry": 12, "sitrus_berry": 12, 
+			"chesto_berry": 12, "poke_ball": 5}}, 
+
 	"route22": {"label": "Route 22", "spawn": "r22_grass", "party": [["Charmander", 10], ["Rattata", 8]], 
 		"flags": ["has_parcel", "parcel_delivered", "has_pokedex"], "bag": {"potion": 3, "poke_ball": 5}}, 
+	"route22_landscape": {"label": "Route 22 — lago e radura sud", "spawn": "r22_east", 
+		"party": [["Bulbasaur", 8], ["Pidgey", 6]], "trainer_level": 15, 
+		"flags": ["night_prologue_done", "starter_chosen", "has_parcel", "parcel_delivered", "has_pokedex"], 
+		"bag": {"potion": 5, "poke_ball": 10}}, 
 	"route22_east": {"label": "Route 22 (east)", "spawn": "r22_east", "party": [["Charmander", 10], ["Rattata", 8]], 
 		"flags": ["has_parcel", "parcel_delivered", "has_pokedex"], "bag": {"potion": 3, "poke_ball": 5}}, 
 
@@ -942,14 +1062,11 @@ const PP_WORLD_REGEN: = 0.005
 func _regen_pp(delta: float) -> void :
 	if Battle.in_battle:
 		return
-
-
-	var picnicking: = get_tree().get_first_node_in_group("picnic") != null
 	for i in party.size():
 		var m = party[i]
 		if m.hp <= 0 or m.pp >= m.pp_base:
 			continue
-		if is_out(i) and (picnicking or String(_tired_phase.get(i, CompanionActionsScript.PHASE_NONE)) == CompanionActionsScript.PHASE_REST):
+		if is_out(i) and String(_tired_phase.get(i, CompanionActionsScript.PHASE_NONE)) == CompanionActionsScript.PHASE_REST:
 			continue
 		m.pp = minf(m.pp_base, m.pp + m.pp_base * PP_WORLD_REGEN * delta)
 
@@ -1713,9 +1830,11 @@ func _apply_checkpoint(cp: Dictionary) -> void :
 	party.clear()
 	companions.clear()
 	for e in cp.get("party", []):
-		var m = MonScript.create(String(e[0]), Debug.mon_level if Debug.mon_level > 0 else int(e[1]))
+		var m = MonScript.create(String(e[0]), Debug.mon_level if Debug.mon_level > 0 else int(e[1]), null, Debug.shiny)
 		if e.size() > 2:
 			m.moves = e[2].duplicate()
+		if e.size() > 3:
+			m.moves2 = e[3].duplicate()
 		m.owner = "player"
 		party.append(m)
 
@@ -1761,8 +1880,20 @@ func _apply_checkpoint(cp: Dictionary) -> void :
 	if bl > 0:
 		state.set_breeder_level(bl)
 
+	for m in party:
+		if cp.has("hp_frac"):
+			m.hp = maxi(1, int(m.max_hp * float(cp.hp_frac)))
+		if cp.has("pp_frac"):
+			m.pp = m.pp_base * float(cp.pp_frac)
+
 	var b = cp.get("bag", {"potion": 3})
 	bag = b.duplicate() if b is Dictionary else {}
+	if flags.get("parcel_delivered", false) and not cp.get("no_map", false):
+		bag["town_map"] = 1
+
+	state.friends = []
+	for fr in cp.get("friends", []):
+		state.friends.append({"species": fr[0], "level": fr[1], "f": fr[2]})
 	if cp.has("money"):
 		state.money = int(cp["money"])
 	if cp.has("coins"):
@@ -2198,14 +2329,31 @@ func interact_friend(c) -> void :
 
 
 
+var _friend_asking: = false
+
 func throw_at_friend(c) -> void :
-	if int(bag.get("poke_ball", 0)) <= 0:
-		_msg("Oh no! You don't have a Poké Ball.", 2.5)
+	if _friend_asking or is_busy():
 		return
-	bag["poke_ball"] = int(bag.get("poke_ball", 0)) - 1
+
+	var ball: = ""
+	for b in ["poke_ball", "great_ball", "ultra_ball"]:
+		if int(bag.get(b, 0)) > 0:
+			ball = b
+			break
+	if ball == "":
+		_ball_notice(c, "No Poké Balls!", "You don't have any to throw.")
+		return
+	var hud: = get_hud()
+	if hud != null and hud.has_method("ask_yes_no"):
+		_friend_asking = true
+		var yes: bool = await hud.ask_yes_no("", "Do you want to use a %s to catch %s?" % [ItemsScript.item_name(ball), str(c.species)])
+		_friend_asking = false
+		if not yes or not is_instance_valid(c) or int(bag.get(ball, 0)) <= 0:
+			return
+	bag[ball] = int(bag.get(ball, 0)) - 1
 	var odds: float = WildFriendScript.catch_odds(c.friend)
 	if randf() >= odds:
-		_msg("Argh! It broke free!", 2.0)
+		_ball_notice(c, "Argh!", "It broke free!")
 		if c.has_method("bounce"):
 			c.bounce(0.4)
 		return
@@ -2224,7 +2372,16 @@ func throw_at_friend(c) -> void :
 	_sync_saved_friends()
 	shed_creature(c)
 	party_changed.emit()
-	_msg("Gotcha! %s was caught!" % str(m.species), 3.0)
+	var hud2: = get_hud()
+	if hud2 != null:
+		hud2.show_notice("Gotcha!", "%s was caught!" % str(m.species), str(m.species))
+
+
+
+func _ball_notice(c, title: String, text: String) -> void :
+	var hud: = get_hud()
+	if hud != null:
+		hud.show_notice(title, text, str(c.species) if is_instance_valid(c) else "")
 
 
 
@@ -2358,7 +2515,10 @@ func whiteout() -> void :
 	if p:
 		p.controls_enabled = false
 	var nm: = hero_name()
-	var loss: = state.whiteout_loss()
+	var loss: = state.whiteout()
+	var point: = state.heal_point()
+	SaveGame.checkpoint_whiteout(point)
+	preload("res://scripts/interiors/interior_rooms.gd").prefetch_return(String(point.scene), _heal_pos(point))
 	var lines: = PackedStringArray(["%s is out of usable Pokémon!" % nm])
 	if loss > 0:
 		lines.append("%s panicked and lost %s..." % [nm, GameStateScript.format_money(loss)])
@@ -2372,9 +2532,7 @@ func whiteout() -> void :
 	Audio.clear_jingles()
 	Audio.jingle("music/blackout")
 	await Transitions.fade(1.0, 0.6)
-	state.whiteout()
 	Audio.jingle("music/heal")
-	var point: = state.heal_point()
 	await Transitions.go_to_at(String(point.get("scene", "")), _heal_pos(point), int(point.get("facing", 0)))
 	await get_tree().create_timer(1.0).timeout
 	await Transitions.fade(0.0, 0.6)
@@ -2497,6 +2655,8 @@ func _release_body(i: int, sent_mon: RefCounted, target: Vector3) -> CreatureDef
 	var tw: Tween = get_node("/root/Vfx").send_out_reveal(c)
 	if tw != null:
 		await tw.finished
+	if is_instance_valid(c) and sent_mon.shiny:
+		get_node("/root/Vfx").shiny_sparkle(c)
 	_sending.erase(i)
 	if is_instance_valid(c) and c.mode == CreatureDef.Mode.IDLE:
 		c.mode = CreatureDef.Mode.FOLLOW

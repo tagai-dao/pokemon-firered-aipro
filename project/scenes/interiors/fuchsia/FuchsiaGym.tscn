@@ -14,11 +14,11 @@
 [ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="12"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="13"]
 
-[node name="FuchsiaGym" type="Node3D" unique_id=1768807969]
+[node name="FuchsiaGym" type="Node3D" unique_id=1579367792]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 448, 0, 0)
 metadata/music = "music/indoors"
 
-[node name="Room" type="Node3D" parent="." unique_id=1967700468]
+[node name="Room" type="Node3D" parent="." unique_id=13830146]
 script = ExtResource("1")
 size = Vector2(28, 24)
 wall_height = 5.0
@@ -30,15 +30,15 @@ exit_width = 2.5
 wainscot_height = 1.4
 wainscot_color = Color(0.24, 0.15, 0.1, 1)
 
-[node name="Props" type="Node3D" parent="." unique_id=778942795]
+[node name="Props" type="Node3D" parent="." unique_id=673083589]
 
-[node name="Arena" type="Node3D" parent="Props" unique_id=2026230954]
+[node name="Arena" type="Node3D" parent="Props" unique_id=666719169]
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_arena"
 collide = false
 
-[node name="StageW" type="Node3D" parent="Props" unique_id=1586595462]
+[node name="StageW" type="Node3D" parent="Props" unique_id=539432820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 0, 0)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
@@ -46,7 +46,7 @@ model = "koga_stage"
 rot = 180.0
 collide = false
 
-[node name="StageTopW" type="Node3D" parent="Props" unique_id=605324819]
+[node name="StageTopW" type="Node3D" parent="Props" unique_id=195638500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 0, 0)
 visible = false
 script = ExtResource("5")
@@ -54,7 +54,7 @@ size = Vector3(3.4, 0.7, 4.4)
 color = Color(0, 0, 0, 1)
 walkable_ground = true
 
-[node name="StageRampW" type="Node3D" parent="Props" unique_id=433424100]
+[node name="StageRampW" type="Node3D" parent="Props" unique_id=1934402023]
 transform = Transform3D(0.9161573, -0.40081882, 0, 0.40081882, 0.9161573, 0, 0, 0, 1, -11.6, 0.25838426, 0)
 visible = false
 script = ExtResource("5")
@@ -62,28 +62,28 @@ size = Vector3(1.7464249, 0.2, 1.2)
 color = Color(0, 0, 0, 1)
 walkable_ground = true
 
-[node name="StageRailNW" type="Node3D" parent="Props" unique_id=1125726524]
+[node name="StageRailNW" type="Node3D" parent="Props" unique_id=1659657121]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 0.45, -0.7)
 visible = false
 script = ExtResource("5")
 size = Vector3(1, 0.9, 0.08)
 color = Color(0, 0, 0, 1)
 
-[node name="StageRailSW" type="Node3D" parent="Props" unique_id=1794174110]
+[node name="StageRailSW" type="Node3D" parent="Props" unique_id=40549312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 0.45, 0.7)
 visible = false
 script = ExtResource("5")
 size = Vector3(1, 0.9, 0.08)
 color = Color(0, 0, 0, 1)
 
-[node name="StageE" type="Node3D" parent="Props" unique_id=1704991071]
+[node name="StageE" type="Node3D" parent="Props" unique_id=1592134278]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 0, 0)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_stage"
 collide = false
 
-[node name="StageTopE" type="Node3D" parent="Props" unique_id=201191313]
+[node name="StageTopE" type="Node3D" parent="Props" unique_id=413701992]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 0, 0)
 visible = false
 script = ExtResource("5")
@@ -91,7 +91,7 @@ size = Vector3(3.4, 0.7, 4.4)
 color = Color(0, 0, 0, 1)
 walkable_ground = true
 
-[node name="StageRampE" type="Node3D" parent="Props" unique_id=115294638]
+[node name="StageRampE" type="Node3D" parent="Props" unique_id=1768317235]
 transform = Transform3D(0.9161573, 0.40081882, 0, -0.40081882, 0.9161573, 0, 0, 0, 1, 11.6, 0.25838426, 0)
 visible = false
 script = ExtResource("5")
@@ -99,28 +99,28 @@ size = Vector3(1.7464249, 0.2, 1.2)
 color = Color(0, 0, 0, 1)
 walkable_ground = true
 
-[node name="StageRailNE" type="Node3D" parent="Props" unique_id=843893628]
+[node name="StageRailNE" type="Node3D" parent="Props" unique_id=1504463081]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3, 0.45, -0.7)
 visible = false
 script = ExtResource("5")
 size = Vector3(1, 0.9, 0.08)
 color = Color(0, 0, 0, 1)
 
-[node name="StageRailSE" type="Node3D" parent="Props" unique_id=1917517477]
+[node name="StageRailSE" type="Node3D" parent="Props" unique_id=482412810]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3, 0.45, 0.7)
 visible = false
 script = ExtResource("5")
 size = Vector3(1, 0.9, 0.08)
 color = Color(0, 0, 0, 1)
 
-[node name="Dais" type="Node3D" parent="Props" unique_id=1346138756]
+[node name="Dais" type="Node3D" parent="Props" unique_id=1194581991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.4)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_dais"
 collide = false
 
-[node name="DaisTop" type="Node3D" parent="Props" unique_id=1930144623]
+[node name="DaisTop" type="Node3D" parent="Props" unique_id=1376186155]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.4)
 visible = false
 script = ExtResource("5")
@@ -128,7 +128,7 @@ size = Vector3(5, 0.5, 3)
 color = Color(0, 0, 0, 1)
 walkable_ground = true
 
-[node name="DaisRamp" type="Node3D" parent="Props" unique_id=721775612]
+[node name="DaisRamp" type="Node3D" parent="Props" unique_id=117458623]
 transform = Transform3D(1, 0, 0, 0, 0.9230769, -0.3846154, 0, 0.3846154, 0.9230769, 0, 0.15769231, -7.3)
 visible = false
 script = ExtResource("5")
@@ -136,21 +136,21 @@ size = Vector3(3, 0.2, 1.3)
 color = Color(0, 0, 0, 1)
 walkable_ground = true
 
-[node name="Screen" type="Node3D" parent="Props" unique_id=1367753848]
+[node name="Screen" type="Node3D" parent="Props" unique_id=1312700711]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.4)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_screen"
 collide = false
 
-[node name="ScreenCol" type="Node3D" parent="Props" unique_id=122625790]
+[node name="ScreenCol" type="Node3D" parent="Props" unique_id=1952053125]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -10.4)
 visible = false
 script = ExtResource("5")
 size = Vector3(3.2, 1.6, 0.4)
 color = Color(0, 0, 0, 1)
 
-[node name="BannerBig" type="Node3D" parent="Props" unique_id=275761481]
+[node name="BannerBig" type="Node3D" parent="Props" unique_id=978402792]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -11.85)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
@@ -158,35 +158,35 @@ model = "koga_banner"
 model_scale = 1.5
 collide = false
 
-[node name="ShojiN0" type="Node3D" parent="Props" unique_id=1577890241]
+[node name="ShojiN0" type="Node3D" parent="Props" unique_id=1342772656]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 1.3, -11.9)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_shoji"
 collide = false
 
-[node name="ShojiN1" type="Node3D" parent="Props" unique_id=2126745209]
+[node name="ShojiN1" type="Node3D" parent="Props" unique_id=299706236]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.3, -11.9)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_shoji"
 collide = false
 
-[node name="ShojiN2" type="Node3D" parent="Props" unique_id=991621657]
+[node name="ShojiN2" type="Node3D" parent="Props" unique_id=818955283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.3, -11.9)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_shoji"
 collide = false
 
-[node name="ShojiN3" type="Node3D" parent="Props" unique_id=1901274907]
+[node name="ShojiN3" type="Node3D" parent="Props" unique_id=1115524596]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 1.3, -11.9)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_shoji"
 collide = false
 
-[node name="ShojiW0" type="Node3D" parent="Props" unique_id=366249052]
+[node name="ShojiW0" type="Node3D" parent="Props" unique_id=2102174098]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.9, 1.3, -6.5)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
@@ -194,7 +194,7 @@ model = "koga_shoji"
 rot = 90.0
 collide = false
 
-[node name="ShojiE0" type="Node3D" parent="Props" unique_id=852135343]
+[node name="ShojiE0" type="Node3D" parent="Props" unique_id=403328022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.9, 1.3, -6.5)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
@@ -202,7 +202,7 @@ model = "koga_shoji"
 rot = -90.0
 collide = false
 
-[node name="BannerW0" type="Node3D" parent="Props" unique_id=920135338]
+[node name="BannerW0" type="Node3D" parent="Props" unique_id=827332281]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.9, 1, -2.3)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
@@ -210,7 +210,7 @@ model = "koga_banner"
 rot = 90.0
 collide = false
 
-[node name="BannerE0" type="Node3D" parent="Props" unique_id=513629080]
+[node name="BannerE0" type="Node3D" parent="Props" unique_id=1927785021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.9, 1, -2.3)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
@@ -218,7 +218,7 @@ model = "koga_banner"
 rot = -90.0
 collide = false
 
-[node name="ShojiW1" type="Node3D" parent="Props" unique_id=269239654]
+[node name="ShojiW1" type="Node3D" parent="Props" unique_id=1496683408]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.9, 1.3, 3)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
@@ -226,7 +226,7 @@ model = "koga_shoji"
 rot = 90.0
 collide = false
 
-[node name="ShojiE1" type="Node3D" parent="Props" unique_id=569810925]
+[node name="ShojiE1" type="Node3D" parent="Props" unique_id=258078771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.9, 1.3, 3)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
@@ -234,7 +234,7 @@ model = "koga_shoji"
 rot = -90.0
 collide = false
 
-[node name="BannerW1" type="Node3D" parent="Props" unique_id=1818599702]
+[node name="BannerW1" type="Node3D" parent="Props" unique_id=54214217]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.9, 1, -1.2)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
@@ -242,7 +242,7 @@ model = "koga_banner"
 rot = 90.0
 collide = false
 
-[node name="BannerE1" type="Node3D" parent="Props" unique_id=1032475111]
+[node name="BannerE1" type="Node3D" parent="Props" unique_id=136795291]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.9, 1, -1.2)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
@@ -250,105 +250,105 @@ model = "koga_banner"
 rot = -90.0
 collide = false
 
-[node name="PillarNW" type="Node3D" parent="Props" unique_id=982801365]
+[node name="PillarNW" type="Node3D" parent="Props" unique_id=886668225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -11.5)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_pillar"
 collide = false
 
-[node name="PillarColNW" type="Node3D" parent="Props" unique_id=1905560247]
+[node name="PillarColNW" type="Node3D" parent="Props" unique_id=1825852817]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 1.5, -11.5)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.5, 3, 0.5)
 color = Color(0, 0, 0, 1)
 
-[node name="PillarNE" type="Node3D" parent="Props" unique_id=1938120813]
+[node name="PillarNE" type="Node3D" parent="Props" unique_id=1161439949]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, -11.5)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_pillar"
 collide = false
 
-[node name="PillarColNE" type="Node3D" parent="Props" unique_id=1079741386]
+[node name="PillarColNE" type="Node3D" parent="Props" unique_id=1898907139]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 1.5, -11.5)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.5, 3, 0.5)
 color = Color(0, 0, 0, 1)
 
-[node name="PillarW1" type="Node3D" parent="Props" unique_id=1631456181]
+[node name="PillarW1" type="Node3D" parent="Props" unique_id=367757776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.4, 0, -2)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_pillar"
 collide = false
 
-[node name="PillarColW1" type="Node3D" parent="Props" unique_id=1860471702]
+[node name="PillarColW1" type="Node3D" parent="Props" unique_id=1908447738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.4, 1.5, -2)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.5, 3, 0.5)
 color = Color(0, 0, 0, 1)
 
-[node name="PillarE1" type="Node3D" parent="Props" unique_id=774846797]
+[node name="PillarE1" type="Node3D" parent="Props" unique_id=693170994]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, -2)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_pillar"
 collide = false
 
-[node name="PillarColE1" type="Node3D" parent="Props" unique_id=1265274353]
+[node name="PillarColE1" type="Node3D" parent="Props" unique_id=2033272394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 1.5, -2)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.5, 3, 0.5)
 color = Color(0, 0, 0, 1)
 
-[node name="PillarW2" type="Node3D" parent="Props" unique_id=300770450]
+[node name="PillarW2" type="Node3D" parent="Props" unique_id=840415092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.4, 0, 9)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_pillar"
 collide = false
 
-[node name="PillarColW2" type="Node3D" parent="Props" unique_id=1114332032]
+[node name="PillarColW2" type="Node3D" parent="Props" unique_id=1281706571]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.4, 1.5, 9)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.5, 3, 0.5)
 color = Color(0, 0, 0, 1)
 
-[node name="PillarE2" type="Node3D" parent="Props" unique_id=2032998661]
+[node name="PillarE2" type="Node3D" parent="Props" unique_id=890229011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, 9)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_pillar"
 collide = false
 
-[node name="PillarColE2" type="Node3D" parent="Props" unique_id=1294545094]
+[node name="PillarColE2" type="Node3D" parent="Props" unique_id=255023286]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 1.5, 9)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.5, 3, 0.5)
 color = Color(0, 0, 0, 1)
 
-[node name="LanternNW" type="Node3D" parent="Props" unique_id=733752434]
+[node name="LanternNW" type="Node3D" parent="Props" unique_id=586572123]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -9)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_lantern"
 collide = false
 
-[node name="LanternColNW" type="Node3D" parent="Props" unique_id=1249324413]
+[node name="LanternColNW" type="Node3D" parent="Props" unique_id=1712540576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.9, -9)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.4, 1.8, 0.4)
 color = Color(0, 0, 0, 1)
 
-[node name="LanternNE" type="Node3D" parent="Props" unique_id=1547421074]
+[node name="LanternNE" type="Node3D" parent="Props" unique_id=1743896463]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -9)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
@@ -356,28 +356,28 @@ model = "koga_lantern"
 rot = 180.0
 collide = false
 
-[node name="LanternColNE" type="Node3D" parent="Props" unique_id=595609102]
+[node name="LanternColNE" type="Node3D" parent="Props" unique_id=1872372914]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.9, -9)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.4, 1.8, 0.4)
 color = Color(0, 0, 0, 1)
 
-[node name="LanternSW" type="Node3D" parent="Props" unique_id=606261867]
+[node name="LanternSW" type="Node3D" parent="Props" unique_id=1114837032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 7.5)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_lantern"
 collide = false
 
-[node name="LanternColSW" type="Node3D" parent="Props" unique_id=1210419990]
+[node name="LanternColSW" type="Node3D" parent="Props" unique_id=155555980]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.9, 7.5)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.4, 1.8, 0.4)
 color = Color(0, 0, 0, 1)
 
-[node name="LanternSE" type="Node3D" parent="Props" unique_id=108092081]
+[node name="LanternSE" type="Node3D" parent="Props" unique_id=1931011439]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 7.5)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
@@ -385,28 +385,28 @@ model = "koga_lantern"
 rot = 180.0
 collide = false
 
-[node name="LanternColSE" type="Node3D" parent="Props" unique_id=2071283587]
+[node name="LanternColSE" type="Node3D" parent="Props" unique_id=2125954869]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.9, 7.5)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.4, 1.8, 0.4)
 color = Color(0, 0, 0, 1)
 
-[node name="LanternDW" type="Node3D" parent="Props" unique_id=546692406]
+[node name="LanternDW" type="Node3D" parent="Props" unique_id=574393980]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, -7.2)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_lantern"
 collide = false
 
-[node name="LanternColDW" type="Node3D" parent="Props" unique_id=894870654]
+[node name="LanternColDW" type="Node3D" parent="Props" unique_id=1495281028]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.9, -7.2)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.4, 1.8, 0.4)
 color = Color(0, 0, 0, 1)
 
-[node name="LanternDE" type="Node3D" parent="Props" unique_id=734026360]
+[node name="LanternDE" type="Node3D" parent="Props" unique_id=18221160]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -7.2)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
@@ -414,154 +414,154 @@ model = "koga_lantern"
 rot = 180.0
 collide = false
 
-[node name="LanternColDE" type="Node3D" parent="Props" unique_id=1638615204]
+[node name="LanternColDE" type="Node3D" parent="Props" unique_id=1182366280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.9, -7.2)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.4, 1.8, 0.4)
 color = Color(0, 0, 0, 1)
 
-[node name="RackShurikenW" type="Node3D" parent="Props" unique_id=1109682437]
+[node name="RackShurikenW" type="Node3D" parent="Props" unique_id=1378400857]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -11.5)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_rack_shuriken"
 collide = false
 
-[node name="RackKunaiE" type="Node3D" parent="Props" unique_id=459694638]
+[node name="RackKunaiE" type="Node3D" parent="Props" unique_id=1179851567]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -11.5)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_rack_kunai"
 collide = false
 
-[node name="ScrollRackW" type="Node3D" parent="Props" unique_id=1085786427]
+[node name="ScrollRackW" type="Node3D" parent="Props" unique_id=526575304]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0, -11)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_scroll_rack"
 collide = false
 
-[node name="ScrollRackE" type="Node3D" parent="Props" unique_id=1092644779]
+[node name="ScrollRackE" type="Node3D" parent="Props" unique_id=1070559273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, -11)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_scroll_rack"
 collide = false
 
-[node name="BambooW" type="Node3D" parent="Props" unique_id=666132767]
+[node name="BambooW" type="Node3D" parent="Props" unique_id=1260949770]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 0, 10.6)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_bamboo"
 collide = false
 
-[node name="BambooE" type="Node3D" parent="Props" unique_id=1052042585]
+[node name="BambooE" type="Node3D" parent="Props" unique_id=1388064823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 0, 10.6)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_bamboo"
 collide = false
 
-[node name="BambooNW" type="Node3D" parent="Props" unique_id=1570804663]
+[node name="BambooNW" type="Node3D" parent="Props" unique_id=1007370528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 0, -6)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_bamboo"
 collide = false
 
-[node name="BambooNE" type="Node3D" parent="Props" unique_id=1426872804]
+[node name="BambooNE" type="Node3D" parent="Props" unique_id=1757433605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 0, -6)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_bamboo"
 collide = false
 
-[node name="JarsW" type="Node3D" parent="Props" unique_id=73087960]
+[node name="JarsW" type="Node3D" parent="Props" unique_id=2078538123]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 0, 11.2)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_jars"
 collide = false
 
-[node name="JarsE" type="Node3D" parent="Props" unique_id=805371169]
+[node name="JarsE" type="Node3D" parent="Props" unique_id=1502150045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 0, 11.2)
 script = ExtResource("4")
 base = "res://assets/models/gym_kit/"
 model = "koga_jars"
 collide = false
 
-[node name="RackShurikenWCol" type="Node3D" parent="Props" unique_id=192818893]
+[node name="RackShurikenWCol" type="Node3D" parent="Props" unique_id=1478776353]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.6, -11.5)
 visible = false
 script = ExtResource("5")
 size = Vector3(1.4, 1.2, 0.5)
 color = Color(0, 0, 0, 1)
 
-[node name="RackKunaiECol" type="Node3D" parent="Props" unique_id=1684020314]
+[node name="RackKunaiECol" type="Node3D" parent="Props" unique_id=1716823193]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.6, -11.5)
 visible = false
 script = ExtResource("5")
 size = Vector3(1.3, 1.2, 0.5)
 color = Color(0, 0, 0, 1)
 
-[node name="ScrollRackWCol" type="Node3D" parent="Props" unique_id=661907559]
+[node name="ScrollRackWCol" type="Node3D" parent="Props" unique_id=581919738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0.6, -11)
 visible = false
 script = ExtResource("5")
 size = Vector3(1.1, 1.2, 0.5)
 color = Color(0, 0, 0, 1)
 
-[node name="ScrollRackECol" type="Node3D" parent="Props" unique_id=394119670]
+[node name="ScrollRackECol" type="Node3D" parent="Props" unique_id=1606914346]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0.6, -11)
 visible = false
 script = ExtResource("5")
 size = Vector3(1.1, 1.2, 0.5)
 color = Color(0, 0, 0, 1)
 
-[node name="BambooWCol" type="Node3D" parent="Props" unique_id=2023407056]
+[node name="BambooWCol" type="Node3D" parent="Props" unique_id=857056164]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 0.6, 10.6)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.7, 1.2, 0.7)
 color = Color(0, 0, 0, 1)
 
-[node name="BambooECol" type="Node3D" parent="Props" unique_id=1381003639]
+[node name="BambooECol" type="Node3D" parent="Props" unique_id=1833070755]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 0.6, 10.6)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.7, 1.2, 0.7)
 color = Color(0, 0, 0, 1)
 
-[node name="BambooNWCol" type="Node3D" parent="Props" unique_id=2024726569]
+[node name="BambooNWCol" type="Node3D" parent="Props" unique_id=564019368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 0.6, -6)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.7, 1.2, 0.7)
 color = Color(0, 0, 0, 1)
 
-[node name="BambooNECol" type="Node3D" parent="Props" unique_id=1898952437]
+[node name="BambooNECol" type="Node3D" parent="Props" unique_id=1116823904]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 0.6, -6)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.7, 1.2, 0.7)
 color = Color(0, 0, 0, 1)
 
-[node name="JarsWCol" type="Node3D" parent="Props" unique_id=1997277795]
+[node name="JarsWCol" type="Node3D" parent="Props" unique_id=734447559]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 0.6, 11.2)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.8, 1.2, 0.5)
 color = Color(0, 0, 0, 1)
 
-[node name="JarsECol" type="Node3D" parent="Props" unique_id=119037205]
+[node name="JarsECol" type="Node3D" parent="Props" unique_id=1152086635]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 0.6, 11.2)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.8, 1.2, 0.5)
 color = Color(0, 0, 0, 1)
 
-[node name="Doormat" type="Node3D" parent="Props" unique_id=1086938846]
+[node name="Doormat" type="Node3D" parent="Props" unique_id=1262122726]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, 11)
 script = ExtResource("4")
 model = "furniture/rugDoormat"
@@ -569,89 +569,89 @@ model_scale = 2.4
 collide = false
 carpet_color = Color(0.34, 0.2, 0.44, 1)
 
-[node name="Lamp0" type="OmniLight3D" parent="." unique_id=827386255]
+[node name="Lamp0" type="OmniLight3D" parent="." unique_id=1182693225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, -2)
 light_color = Color(1, 0.82, 0.62, 1)
 light_energy = 1.4
 omni_range = 18.0
 
-[node name="Lamp1" type="OmniLight3D" parent="." unique_id=1654158081]
+[node name="Lamp1" type="OmniLight3D" parent="." unique_id=1101570590]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, -9.4)
 light_color = Color(0.85, 0.6, 1, 1)
 light_energy = 1.3
 omni_range = 9.0
 
-[node name="Lamp2" type="OmniLight3D" parent="." unique_id=1430945018]
+[node name="Lamp2" type="OmniLight3D" parent="." unique_id=305957788]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 3.4, -1.5)
 light_color = Color(1, 0.78, 0.55, 1)
 omni_range = 12.0
 
-[node name="Lamp3" type="OmniLight3D" parent="." unique_id=1221291934]
+[node name="Lamp3" type="OmniLight3D" parent="." unique_id=1059047320]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 3.4, -1.5)
 light_color = Color(1, 0.78, 0.55, 1)
 omni_range = 12.0
 
-[node name="Lamp4" type="OmniLight3D" parent="." unique_id=1953578455]
+[node name="Lamp4" type="OmniLight3D" parent="." unique_id=759095102]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 8)
 light_color = Color(1, 0.82, 0.62, 1)
 light_energy = 0.9
 omni_range = 14.0
 
-[node name="NPC_GymGuide" parent="." unique_id=1260100810 instance=ExtResource("6")]
+[node name="NPC_GymGuide" parent="." unique_id=363864043 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 10)
 npc_name = "Gym Guide"
 sprite_sheet = ExtResource("7")
 lines = PackedStringArray("Yo! Champ in the making!", "FUCHSIA GYM is a ninja dojo, and KOGA is a master of POISON.", "His POKéMON spread poison and smoke, and poison keeps hurting after the battle\'s won.", "His four disciples stand beside him. Fight them for practice if you like, or walk straight up to KOGA!", "Bring an Antidote or two! It\'s amazing how ninja can terrify, even now!")
 
-[node name="Trainer_Kirk" parent="." unique_id=1962447420 instance=ExtResource("6")]
+[node name="Trainer_Kirk" parent="." unique_id=823878530 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, -9.4)
 script = ExtResource("8")
 trainer_id = "juggler_kirk"
 sight = 0.0
 sprite_sheet = ExtResource("9")
 
-[node name="Trainer_Phil" parent="." unique_id=1770888598 instance=ExtResource("6")]
+[node name="Trainer_Phil" parent="." unique_id=1532159228 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, -9.4)
 script = ExtResource("8")
 trainer_id = "tamer_phil"
 sight = 0.0
 sprite_sheet = ExtResource("10")
 
-[node name="Trainer_Edgar" parent="." unique_id=2053971782 instance=ExtResource("6")]
+[node name="Trainer_Edgar" parent="." unique_id=1952239823 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, -9.4)
 script = ExtResource("8")
 trainer_id = "tamer_edgar"
 sight = 0.0
 sprite_sheet = ExtResource("10")
 
-[node name="Trainer_Kayden" parent="." unique_id=596648779 instance=ExtResource("6")]
+[node name="Trainer_Kayden" parent="." unique_id=1691350205 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, -9.4)
 script = ExtResource("8")
 trainer_id = "juggler_kayden"
 sight = 0.0
 sprite_sheet = ExtResource("9")
 
-[node name="NPC_Koga" parent="." unique_id=1883603794 instance=ExtResource("6")]
+[node name="NPC_Koga" parent="." unique_id=225005367 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -8.1)
 script = ExtResource("8")
 trainer_id = "koga"
 sight = 0.0
 sprite_sheet = ExtResource("11")
 
-[node name="fc_gym_in" type="Marker3D" parent="." unique_id=1648543277]
+[node name="fc_gym_in" type="Marker3D" parent="." unique_id=249132087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.5)
 script = ExtResource("12")
 facing = 3
 
-[node name="GymArenaCenter" type="Marker3D" parent="." unique_id=525854340]
+[node name="GymArenaCenter" type="Marker3D" parent="." unique_id=649996999]
 
-[node name="GymSpotPlayer" type="Marker3D" parent="." unique_id=1682150074]
+[node name="GymSpotPlayer" type="Marker3D" parent="." unique_id=2044910969]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 0.7, 0)
 
-[node name="GymSpotFoe" type="Marker3D" parent="." unique_id=737418950]
+[node name="GymSpotFoe" type="Marker3D" parent="." unique_id=1794654903]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 0.7, 0)
 
-[node name="ExitDoor" parent="." unique_id=637359636 instance=ExtResource("13")]
+[node name="ExitDoor" parent="." unique_id=966473577 instance=ExtResource("13")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.4)
 target_scene = "res://scenes/world/overworld.tscn"
 target_spawn = "fc_gym_door"

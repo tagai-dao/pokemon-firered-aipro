@@ -8,6 +8,7 @@ static var _moves: = {}
 static var _move_order: Array = []
 static var _types: = {}
 static var _abilities: = {}
+static var _tutors: = {}
 static var _loaded: = false
 
 
@@ -33,6 +34,9 @@ static func _ensure() -> void :
 	var a = _load_json("res://data/abilities.json")
 	_abilities = a if a is Dictionary else {}
 	_abilities.erase("_doc")
+	var tu = _load_json("res://data/move_tutors.json")
+	_tutors = tu if tu is Dictionary else {}
+	_tutors.erase("_source")
 
 
 static func species(name: String) -> Dictionary:
@@ -61,6 +65,33 @@ static func evolution(name: String, method: String, item: = "") -> Dictionary:
 			continue
 		return evo
 	return {}
+
+
+
+static func pre_evolutions(name: String) -> Array:
+	_ensure()
+	var out: Array = []
+	for sp_name in _species:
+		for evo in evolutions(String(sp_name)):
+			if String(evo.get("into", "")) == name and not out.has(sp_name):
+				out.append(String(sp_name))
+	return out
+
+
+
+static func evolution_line_before(name: String) -> Array:
+	var out: Array = []
+	var cur: = name
+	for _i in 5:
+		var pres: = pre_evolutions(cur)
+		if pres.is_empty():
+			break
+		var pre: = String(pres[0])
+		if pre == name or out.has(pre):
+			break
+		out.append(pre)
+		cur = pre
+	return out
 
 
 
@@ -104,6 +135,12 @@ static func whip_reach(species_name: String, mv: Dictionary) -> float:
 static func whip_tips(species_name: String, mv: Dictionary) -> int:
 	var w: Dictionary = species(species_name).get("whip", {})
 	return int(w.get("tips", mv.get("tips", 1)))
+
+
+
+
+static func mouth_px(species_name: String) -> Array:
+	return species(species_name).get("mouth_px", [])
 
 
 
@@ -185,6 +222,9 @@ const PP_POOL_REF: = 100.0
 
 static func hit_count(mv: Dictionary) -> int:
 	var kind: = String(mv.get("kind", ""))
+	var counts: Array = mv.get("hit_counts", [])
+	if not counts.is_empty():
+		return int(counts.max())
 	if kind == "stream":
 		if bool(mv.get("once", false)):
 			return 1
@@ -235,7 +275,7 @@ const PP_ACC_ANCHOR: = 95.0
 const PP_ANCHOR_COST: = 4.0
 
 static func _melee_pp_cost(mv: Dictionary) -> float:
-	var power: = maxf(float(mv.get("power", 0.0)), 1.0)
+	var power: = maxf(float(mv.get("cost_power", mv.get("power", 0.0))), 1.0)
 	var spd: = float(mv.get("speed", PP_SPEED_ANCHOR))
 	var acc: = float(mv.get("accuracy", 100.0))
 	var c: = PP_ANCHOR_COST * (power / PP_POWER_ANCHOR) * pow(spd / PP_SPEED_ANCHOR, 1.5) * pow(PP_ACC_ANCHOR / maxf(acc, 1.0), 0.5)
@@ -244,7 +284,8 @@ static func _melee_pp_cost(mv: Dictionary) -> float:
 
 
 
-const FATIGUE_ANCHORS: = [[5.0, 50.0], [10.0, 35.0], [40.0, 10.0]]
+
+const FATIGUE_ANCHORS: = [[5.0, 20.0], [10.0, 17.0], [40.0, 10.0]]
 
 
 
@@ -263,12 +304,15 @@ static func fatigue_for_uses(uses: float) -> float:
 
 
 
+
+
+
 static func fatigue(mv: Dictionary) -> float:
 	if mv.has("fatigue"):
-		return float(mv.fatigue) * 2.0
+		return floorf(float(mv.fatigue))
 	if mv.has("uses"):
-		return fatigue_for_uses(float(mv.uses)) * 2.0
-	return pp_cost(mv) * 20.0
+		return floorf(fatigue_for_uses(float(mv.uses)))
+	return floorf(pp_cost(mv) * 10.0)
 
 
 
@@ -322,20 +366,37 @@ static func _cooldown_weight(mv: Dictionary) -> float:
 
 
 
-const CD_ANCHOR_CD: = 2.5
+
+
+
+const CD_ANCHOR_CD: = 1.0
+
+const CD_ANCHOR_CD_LONG: = 2.5
 const CD_ANCHOR_POWER: = 35.0
 const CD_ANCHOR_SPEED: = 10.0
 const CD_ANCHOR_RANGE: = 4.0
 const CD_ANCHOR_ACC: = 95.0
 
+
+const MELEE_KINDS_CD: = ["dash", "arc", "multi_arc", "whip"]
+const CD_ANCHOR_MIN: = 0.6
+
 static func _dash_arc_cooldown(mv: Dictionary) -> float:
-	var power: = maxf(float(mv.get("power", 0.0)), 1.0)
+	var melee: = String(mv.get("kind", "")) in MELEE_KINDS_CD
+	var power: = maxf(float(mv.get("cost_power", mv.get("power", 0.0))), 1.0)
 	var reach: = maxf(float(mv.get("range", mv.get("radius", CD_ANCHOR_RANGE))), 0.1)
 	var spd: = float(mv.get("speed", CD_ANCHOR_SPEED))
 	var acc: = float(mv.get("accuracy", 100.0))
-	var cd: = CD_ANCHOR_CD * pow(power / CD_ANCHOR_POWER, 0.5) * pow(spd / CD_ANCHOR_SPEED, 1.1)\
-	* pow(reach / CD_ANCHOR_RANGE, 0.3) * pow(CD_ANCHOR_ACC / maxf(acc, 1.0), 0.2)
-	return maxf(cd, MIN_COOLDOWN)
+	var cd: = (CD_ANCHOR_CD if melee else CD_ANCHOR_CD_LONG) * pow(power / CD_ANCHOR_POWER, 0.5)\
+	* pow(spd / CD_ANCHOR_SPEED, 1.1) * pow(reach / CD_ANCHOR_RANGE, 0.3)\
+	* pow(CD_ANCHOR_ACC / maxf(acc, 1.0), 0.2)
+	return maxf(cd, CD_ANCHOR_MIN if melee else MIN_COOLDOWN)
+
+
+
+
+static func front_speed(mv: Dictionary, default: = 25.0) -> float:
+	return float(mv.get("front_speed", mv.get("speed", default)))
 
 
 
@@ -344,22 +405,34 @@ static func _dash_arc_cooldown(mv: Dictionary) -> float:
 static func stream_active_time(mv: Dictionary) -> float:
 	if String(mv.get("kind", "")) != "stream" or bool(mv.get("once", false)):
 		return 0.0
-	var front: = float(mv.get("range", 8.0)) / float(mv.get("front_speed", 25.0)) if String(mv.get("id", "")) == "dragon_breath" else 0.0
+	var front: = float(mv.get("range", 8.0)) / front_speed(mv) if String(mv.get("id", "")) == "dragon_breath" else 0.0
 	return prepare_time(mv) + float(mv.get("duration", 1.0)) + front
 
 
 
 
 static func cooldown(mv: Dictionary) -> float:
-	if String(mv.get("id", "")) in ["bind", "wrap"]:
+	if String(mv.get("id", "")) in ["bind", "wrap", "clamp"]:
 		return GLOBAL_COOLDOWN
+	if not mv.has("cooldown") and String(mv.get("kind", "")) == "stream" and not bool(mv.get("once", false))\
+	and float(mv.get("power", 0.0)) > 0.0:
+
+
+		return snappedf(maxf(3.0 + (float(mv.power) - 65.0) / 22.5, 2.0), 0.5)
+	if not mv.has("cooldown"):
+		if is_stat_move(mv):
+			return STAT_MOVE_COOLDOWN
+		if String(mv.get("kind", "")) == "projectile" and float(mv.get("power", 0.0)) > 0.0:
+			return projectile_cooldown(mv)
 	var cd: = _raw_cooldown(mv)
 	if not mv.has("cooldown"):
 		cd *= RECOVERY_MULT
 		if float(mv.get("power", 0.0)) > 0.0:
 
 
-			var tell: = float(mv.get("windup", 0.3))
+
+
+			var tell: = float(mv.get("cd_tell", 0.3)) if String(mv.get("kind", "")) == "dash" else float(mv.get("windup", 0.3))
 			cd *= pow(maxf(0.3 / maxf(tell, 0.15), 1.0), 0.75)
 	return snappedf(cd, 0.5)
 
@@ -374,6 +447,18 @@ static func _raw_cooldown(mv: Dictionary) -> float:
 	if is_stat_move(mv):
 		cd *= STAT_MOVE_COOLDOWN_MULT
 	return cd
+
+
+
+const STAT_MOVE_COOLDOWN: = 6.0
+
+
+const PROJ_CD_ANCHOR: = 2.5
+const PROJ_CD_POWER: = 40.0
+static func projectile_cooldown(mv: Dictionary) -> float:
+	var power: = maxf(float(mv.get("power", 0.0)), 1.0)
+	var acc: = maxf(float(mv.get("accuracy", 100.0)), 1.0)
+	return snappedf(maxf(PROJ_CD_ANCHOR * pow(power / PROJ_CD_POWER, 0.3) * pow(100.0 / acc, 0.2), 1.5), 0.5)
 
 
 
@@ -394,4 +479,73 @@ static func move_for(id: String, species: String) -> Dictionary:
 		mv = mv.duplicate(true)
 		mv["kind"] = "whip"
 		mv["range"] = 6.0
+	if id == "spore" or id in ["poison_powder", "sleep_powder", "stun_spore", "sweet_scent"] and (species in ["Bulbasaur", "Ivysaur", "Venusaur", "Paras", "Parasect", "Butterfree"] or (id != "sweet_scent" and species in ["Oddish", "Gloom", "Vileplume", "Venonat", "Venomoth", "Tangela", "Exeggcute", "Exeggutor"])):
+		mv = mv.duplicate(true)
+		mv["spore_bomb"] = true
+		mv["kind"] = "zone"
+		mv["arena"] = true
+		mv["duration"] = 5.0
+		if species in ["Butterfree", "Venomoth"]:
+			mv["spore_flight"] = true
+		if id == "sweet_scent":
+			mv["effect"] = {"stat": "eva", "stages": -1, "chance": 1.0}
+		else:
+			mv["effect"] = {"status": "sleep" if id in ["sleep_powder", "spore"] else "paralysis" if id == "stun_spore" else "poison", "chance": 1.0}
+	var sw: Dictionary = mv.get("species_windup", {})
+	if sw.has(species):
+		mv = mv.duplicate(true)
+		mv["windup"] = float(sw[species])
 	return mv
+
+
+
+static func has_species_windup(id: String, species: String) -> bool:
+	return (move(id).get("species_windup", {}) as Dictionary).has(species)
+
+
+
+
+static func species_moves(species_name: String) -> Array:
+	_ensure()
+	var sp: = species(species_name)
+	var out: Array = []
+	if sp.is_empty():
+		return out
+	var cands: Array = []
+	var ls: Array = (sp.get("learnset", []) as Array).duplicate()
+	ls.append_array(sp.get("learnset_todo", []))
+	ls.sort_custom( func(a, b): return int(a[0]) < int(b[0]))
+	for e in ls:
+		cands.append(e[1])
+	cands.append_array(sp.get("evo_moves", []))
+	cands.append_array(sp.get("tm", []))
+	cands.append_array(sp.get("tm_todo", []))
+	for id in cands:
+		if _moves.has(id) and not out.has(id):
+			out.append(id)
+	return out
+
+
+
+static func species_todo(species_name: String) -> Array:
+	_ensure()
+	var out: Array = []
+	var sp: = species(species_name)
+	var candidates: Array = sp.get("tm_todo", []).duplicate()
+	for entry in sp.get("learnset_todo", []):
+		candidates.append(entry[1])
+	for id in candidates:
+		if not _moves.has(id) and not out.has(id):
+			out.append(id)
+	return out
+
+
+
+static func reload() -> void :
+	_loaded = false
+	_species = {}
+	_moves = {}
+	_move_order = []
+	_types = {}
+	_abilities = {}
+	_tutors = {}

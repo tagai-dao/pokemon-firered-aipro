@@ -48,6 +48,15 @@ static func ev_multiplier(level: int) -> int:
 	return 2 if level >= int(table().get("ev_double_level", 10)) else 1
 
 
+
+static func loadout2_level() -> int:
+	return int(table().get("loadout2_level", 10))
+
+
+static func second_loadout_unlocked(level: int) -> bool:
+	return level >= loadout2_level()
+
+
 static func respec_unlocked(level: int) -> bool:
 	return level >= int(table().get("respec_level", 15))
 
@@ -83,6 +92,8 @@ static func unlock_lines(level: int, order: Array) -> Array:
 		out.append("You can now read %s EVs!" % StatCalc.STAT_NAMES[order[i]])
 	if level == int(table().get("ev_double_level", 10)):
 		out.append("EVs gained are now doubled!")
+	if level == loadout2_level():
+		out.append("Your Pokémon can now keep a second set of moves!")
 	if level == int(table().get("respec_level", 15)):
 		out.append("Each Pokémon can now redistribute its EVs once!")
 	return out

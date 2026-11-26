@@ -86,7 +86,10 @@ func dialogue(source: String) -> String:
 		var page := pages[i].replace("\\n", "\n").replace("\\l", "\n").strip_edges()
 		var localized := text(page)
 		if localized == page:
-			localized = _dialogue_keys.get(_compact(page).to_lower(), page)
+			var lines := page.split("\n")
+			for j in lines.size():
+				lines[j] = text(lines[j])
+			localized = "\n".join(lines)
 		pages[i] = localized
 	return "\n".join(pages)
 

@@ -9,14 +9,15 @@
 [ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="7"]
 [ext_resource type="Texture2D" uid="uid://bjoxmvp3rg336" path="res://assets/sprites/npc_fan_club_chairman.png" id="8"]
 [ext_resource type="Texture2D" uid="uid://c8rg6c7e56aet" path="res://assets/sprites/npc_super_nerd.png" id="9"]
-[ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="10"]
-[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/creature.tscn" id="10"]
+[ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="12"]
 
-[node name="VmFanClub" type="Node3D" unique_id=2138209279]
+[node name="VmFanClub" type="Node3D" unique_id=1444448763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 448, 0, 0)
 metadata/music = "music/indoors"
 
-[node name="Room" type="Node3D" parent="." unique_id=1471763485]
+[node name="Room" type="Node3D" parent="." unique_id=272138257]
 script = ExtResource("1")
 size = Vector2(12, 9)
 floor_texture = ExtResource("2")
@@ -27,35 +28,35 @@ exit_width = 2.0
 wainscot_height = 0.9
 wainscot_color = Color(0.91, 0.69, 0.35, 1)
 
-[node name="Props" type="Node3D" parent="." unique_id=727316100]
+[node name="Props" type="Node3D" parent="." unique_id=1720968588]
 
-[node name="CabinetW" type="Node3D" parent="Props" unique_id=1834189402]
+[node name="CabinetW" type="Node3D" parent="Props" unique_id=989510891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -4.2)
 script = ExtResource("4")
 size = Vector3(1.9, 2, 0.5)
 color = Color(0.2, 0.29, 0.22, 1)
 
-[node name="CabinetE" type="Node3D" parent="Props" unique_id=978755838]
+[node name="CabinetE" type="Node3D" parent="Props" unique_id=552011280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -4.2)
 script = ExtResource("4")
 size = Vector3(1.9, 2, 0.5)
 color = Color(0.2, 0.29, 0.22, 1)
 
-[node name="CabinetWAwning" type="Node3D" parent="Props" unique_id=46690265]
+[node name="CabinetWAwning" type="Node3D" parent="Props" unique_id=513715444]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2, -4.2)
 script = ExtResource("4")
 size = Vector3(2, 0.18, 0.6)
 color = Color(0.42, 0.85, 0.55, 1)
 collide = false
 
-[node name="CabinetEAwning" type="Node3D" parent="Props" unique_id=526529955]
+[node name="CabinetEAwning" type="Node3D" parent="Props" unique_id=116928227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, -4.2)
 script = ExtResource("4")
 size = Vector3(2, 0.18, 0.6)
 color = Color(0.42, 0.85, 0.55, 1)
 collide = false
 
-[node name="CabinetWBooks" type="Node3D" parent="Props" unique_id=826361145]
+[node name="CabinetWBooks" type="Node3D" parent="Props" unique_id=1547984406]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.25, -3.94)
 script = ExtResource("4")
 size = Vector3(1.7, 0.65, 0.04)
@@ -63,7 +64,7 @@ color = Color(1, 1, 1, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="CabinetWBooks2" type="Node3D" parent="Props" unique_id=156184272]
+[node name="CabinetWBooks2" type="Node3D" parent="Props" unique_id=2128309744]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.95, -3.94)
 script = ExtResource("4")
 size = Vector3(1.7, 0.65, 0.04)
@@ -71,7 +72,7 @@ color = Color(1, 1, 1, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="CabinetEBooks" type="Node3D" parent="Props" unique_id=435989402]
+[node name="CabinetEBooks" type="Node3D" parent="Props" unique_id=104801264]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.25, -3.94)
 script = ExtResource("4")
 size = Vector3(1.7, 0.65, 0.04)
@@ -79,7 +80,7 @@ color = Color(1, 1, 1, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="CabinetEBooks2" type="Node3D" parent="Props" unique_id=323054710]
+[node name="CabinetEBooks2" type="Node3D" parent="Props" unique_id=807297611]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.95, -3.94)
 script = ExtResource("4")
 size = Vector3(1.7, 0.65, 0.04)
@@ -87,35 +88,35 @@ color = Color(1, 1, 1, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="PictureW" type="Node3D" parent="Props" unique_id=698837146]
+[node name="PictureW" type="Node3D" parent="Props" unique_id=1714846010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.5, -4.46)
 script = ExtResource("4")
 size = Vector3(0.9, 0.65, 0.04)
 color = Color(0.97, 0.97, 0.93, 1)
 collide = false
 
-[node name="PictureWArt" type="Node3D" parent="Props" unique_id=278319432]
+[node name="PictureWArt" type="Node3D" parent="Props" unique_id=1772495811]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.58, -4.43)
 script = ExtResource("4")
 size = Vector3(0.7, 0.45, 0.04)
 color = Color(0.91, 0.86, 0.55, 1)
 collide = false
 
-[node name="PictureE" type="Node3D" parent="Props" unique_id=561973071]
+[node name="PictureE" type="Node3D" parent="Props" unique_id=1205783235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.5, -4.46)
 script = ExtResource("4")
 size = Vector3(0.9, 0.65, 0.04)
 color = Color(0.97, 0.97, 0.93, 1)
 collide = false
 
-[node name="PictureEArt" type="Node3D" parent="Props" unique_id=2084974911]
+[node name="PictureEArt" type="Node3D" parent="Props" unique_id=326231294]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.58, -4.43)
 script = ExtResource("4")
 size = Vector3(0.7, 0.45, 0.04)
 color = Color(0.91, 0.86, 0.55, 1)
 collide = false
 
-[node name="Rug" type="Node3D" parent="Props" unique_id=448882192]
+[node name="Rug" type="Node3D" parent="Props" unique_id=25331564]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 script = ExtResource("6")
 model = "furniture/rugRectangle"
@@ -123,21 +124,21 @@ model_scale = 5.2
 collide = false
 carpet_color = Color(0.78, 0.56, 0.75, 1)
 
-[node name="Table" type="Node3D" parent="Props" unique_id=1900765390]
+[node name="Table" type="Node3D" parent="Props" unique_id=1489178469]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
 script = ExtResource("6")
 model = "furniture/tableCloth"
 model_scale = 2.4
 carpet_color = Color(0.91, 0.88, 0.66, 1)
 
-[node name="ChairN" type="Node3D" parent="Props" unique_id=1759067410]
+[node name="ChairN" type="Node3D" parent="Props" unique_id=1814873244]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
 script = ExtResource("6")
 model = "furniture/loungeChair"
 model_scale = 2.8
 carpet_color = Color(0.91, 0.69, 0.35, 1)
 
-[node name="ChairW" type="Node3D" parent="Props" unique_id=65502586]
+[node name="ChairW" type="Node3D" parent="Props" unique_id=1570304923]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -0.75)
 script = ExtResource("6")
 model = "furniture/loungeChair"
@@ -145,7 +146,7 @@ rot = 90.0
 model_scale = 2.8
 carpet_color = Color(0.91, 0.69, 0.35, 1)
 
-[node name="ChairE" type="Node3D" parent="Props" unique_id=353011941]
+[node name="ChairE" type="Node3D" parent="Props" unique_id=2001469978]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -0.75)
 script = ExtResource("6")
 model = "furniture/loungeChair"
@@ -153,13 +154,13 @@ rot = -90.0
 model_scale = 2.8
 carpet_color = Color(0.91, 0.69, 0.35, 1)
 
-[node name="ShelfLW" type="Node3D" parent="Props" unique_id=662659263]
+[node name="ShelfLW" type="Node3D" parent="Props" unique_id=298000770]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7, 0, -0.55)
 script = ExtResource("4")
 size = Vector3(0.5, 2, 1.8)
 color = Color(0.71, 0.87, 0.93, 1)
 
-[node name="ShelfLWBooks" type="Node3D" parent="Props" unique_id=1726493059]
+[node name="ShelfLWBooks" type="Node3D" parent="Props" unique_id=552825320]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.43, 0.28, -0.55)
 script = ExtResource("4")
 size = Vector3(0.04, 1.45, 1.45)
@@ -167,13 +168,13 @@ color = Color(0.63, 0.93, 0.63, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="ShelfLW2" type="Node3D" parent="Props" unique_id=890995938]
+[node name="ShelfLW2" type="Node3D" parent="Props" unique_id=1261328603]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7, 0, 1.55)
 script = ExtResource("4")
 size = Vector3(0.5, 2, 1.8)
 color = Color(0.71, 0.87, 0.93, 1)
 
-[node name="ShelfLW2Books" type="Node3D" parent="Props" unique_id=1348199127]
+[node name="ShelfLW2Books" type="Node3D" parent="Props" unique_id=997431605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.43, 0.28, 1.55)
 script = ExtResource("4")
 size = Vector3(0.04, 1.45, 1.45)
@@ -181,13 +182,13 @@ color = Color(0.63, 0.93, 0.63, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="ShelfRW" type="Node3D" parent="Props" unique_id=1686768993]
+[node name="ShelfRW" type="Node3D" parent="Props" unique_id=1035876404]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 0, -0.55)
 script = ExtResource("4")
 size = Vector3(0.5, 2, 1.8)
 color = Color(0.71, 0.87, 0.93, 1)
 
-[node name="ShelfRWBooks" type="Node3D" parent="Props" unique_id=50061338]
+[node name="ShelfRWBooks" type="Node3D" parent="Props" unique_id=1672834889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.43, 0.28, -0.55)
 script = ExtResource("4")
 size = Vector3(0.04, 1.45, 1.45)
@@ -195,13 +196,13 @@ color = Color(0.63, 0.93, 0.63, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="ShelfRW2" type="Node3D" parent="Props" unique_id=315981181]
+[node name="ShelfRW2" type="Node3D" parent="Props" unique_id=1756142643]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 0, 1.55)
 script = ExtResource("4")
 size = Vector3(0.5, 2, 1.8)
 color = Color(0.71, 0.87, 0.93, 1)
 
-[node name="ShelfRW2Books" type="Node3D" parent="Props" unique_id=1772949998]
+[node name="ShelfRW2Books" type="Node3D" parent="Props" unique_id=1252530494]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.43, 0.28, 1.55)
 script = ExtResource("4")
 size = Vector3(0.04, 1.45, 1.45)
@@ -209,31 +210,31 @@ color = Color(0.63, 0.93, 0.63, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="PlantNW" type="Node3D" parent="Props" unique_id=1369792686]
+[node name="PlantNW" type="Node3D" parent="Props" unique_id=988719471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -2.9)
 script = ExtResource("6")
 model = "furniture/pottedPlant"
 model_scale = 2.4
 
-[node name="PlantSW" type="Node3D" parent="Props" unique_id=1671038100]
+[node name="PlantSW" type="Node3D" parent="Props" unique_id=889555512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, 3.2)
 script = ExtResource("6")
 model = "furniture/pottedPlant"
 model_scale = 2.4
 
-[node name="PlantNE" type="Node3D" parent="Props" unique_id=2030057026]
+[node name="PlantNE" type="Node3D" parent="Props" unique_id=1060317359]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -2.9)
 script = ExtResource("6")
 model = "furniture/pottedPlant"
 model_scale = 2.4
 
-[node name="PlantSE" type="Node3D" parent="Props" unique_id=662079316]
+[node name="PlantSE" type="Node3D" parent="Props" unique_id=1439439843]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 3.2)
 script = ExtResource("6")
 model = "furniture/pottedPlant"
 model_scale = 2.4
 
-[node name="Doormat" type="Node3D" parent="Props" unique_id=1182226930]
+[node name="Doormat" type="Node3D" parent="Props" unique_id=1832836303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 4.2)
 script = ExtResource("6")
 model = "furniture/rugRectangle"
@@ -241,37 +242,73 @@ model_scale = 1.5
 collide = false
 carpet_color = Color(0.78, 0.31, 0.25, 1)
 
-[node name="Lamp0" type="OmniLight3D" parent="." unique_id=357524]
+[node name="Lamp0" type="OmniLight3D" parent="." unique_id=1272255998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 light_color = Color(1, 0.86, 0.68, 1)
 light_energy = 0.8
 omni_range = 14.0
 
-[node name="NPC_Chairman" parent="." unique_id=349886087 instance=ExtResource("7")]
+[node name="NPC_Chairman" parent="." unique_id=1545387960 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0, -2.6)
 npc_name = "Chairman"
 sprite_sheet = ExtResource("8")
 lines = PackedStringArray("Good! Then listen up!", "My favorite RAPIDASH... It\'s cute, lovely, smart...", "plus amazing... you think so? Oh yes, it\'s stunning...", "I want you to have this!", "Take a BIKE VOUCHER to the BIKE SHOP\nin CERULEAN CITY for a BICYCLE,\nfree of charge!")
 
-[node name="NPC_Fan1" parent="." unique_id=907190895 instance=ExtResource("7")]
+[node name="NPC_Fan1" parent="." unique_id=210338526 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0, -2.7)
 npc_name = "Fan"
 lines = PackedStringArray("Our CHAIRMAN is very vocal about\nPOKéMON.")
 start_facing = 3
 
-[node name="NPC_Fan2" parent="." unique_id=1499085276 instance=ExtResource("7")]
+[node name="NPC_Fan2" parent="." unique_id=75749551 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, -2.7)
 npc_name = "Fan"
 sprite_sheet = ExtResource("9")
 lines = PackedStringArray("Let\'s all listen politely to other\nTRAINERS!")
 start_facing = 3
 
-[node name="vm_club_in" type="Marker3D" parent="." unique_id=366084151]
+[node name="HomePikachu" parent="." unique_id=201299282 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, -1.6)
+species = "Pikachu"
+level = 20
+move_speed = 1.2
+trainer_owned = true
+talk_lines = PackedStringArray("PIKACHU: Pika pika!", "PIKACHU is back on its favourite rug.")
+requires_flag = "fan_club_pets_home"
+
+[node name="HomeClefairy" parent="." unique_id=1971525615 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -0.3)
+species = "Clefairy"
+level = 20
+move_speed = 1.2
+trainer_owned = true
+talk_lines = PackedStringArray("CLEFAIRY: Pi pippippi!", "CLEFAIRY hums along with the radio.")
+requires_flag = "fan_club_pets_home"
+
+[node name="HomeEevee" parent="." unique_id=309636689 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 0, 1.8)
+species = "Eevee"
+level = 20
+move_speed = 1.2
+trainer_owned = true
+talk_lines = PackedStringArray("EEVEE: Vee! Veevee!", "EEVEE circles the CHAIRMAN\'s chair.")
+requires_flag = "fan_club_pets_home"
+
+[node name="HomeGrowlithe" parent="." unique_id=373987970 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 2.2)
+species = "Growlithe"
+level = 20
+move_speed = 1.2
+trainer_owned = true
+talk_lines = PackedStringArray("GROWLITHE: Arf! Arf!", "GROWLITHE guards the FAN CLUB door.")
+requires_flag = "fan_club_pets_home"
+
+[node name="vm_club_in" type="Marker3D" parent="." unique_id=2036007180]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 3.9)
-script = ExtResource("10")
+script = ExtResource("11")
 facing = 3
 
-[node name="ExitDoor" parent="." unique_id=321087683 instance=ExtResource("11")]
+[node name="ExitDoor" parent="." unique_id=2135263096 instance=ExtResource("12")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 5.9)
 target_scene = "res://scenes/world/overworld.tscn"
 target_spawn = "fan_club_door"

@@ -23,7 +23,7 @@ var _win: PkWindow
 var _name_value: Label
 var _time_value: Label
 var _dex_value: Label
-var _badge: TrainerCard.BadgeSlot
+var _badge: Polygon2D
 var _party_row: HBoxContainer
 
 
@@ -75,11 +75,14 @@ func _init() -> void :
 	var top: = HBoxContainer.new()
 	top.add_theme_constant_override("separation", 24)
 	root.add_child(top)
-	_badge = TrainerCard.BadgeSlot.new()
-	_badge.badge_id = "boulder"
-	_badge.custom_minimum_size = Vector2(72, 72)
-	_badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	top.add_child(_badge)
+	var badge_frame := Control.new()
+	_badge = Polygon2D.new()
+	for i in 5:
+		_badge.polygon = Array(_badge.polygon) + [Vector2(36, 36) + Vector2.UP.rotated(TAU * i / 5) * 29.0]
+	badge_frame.add_child(_badge)
+	badge_frame.custom_minimum_size = Vector2(72, 72)
+	badge_frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	top.add_child(badge_frame)
 	var rows: = GridContainer.new()
 	rows.columns = 2
 	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -134,7 +137,7 @@ func refresh() -> void :
 	_name_value.text = Game.state.player_name
 	_time_value.text = GameState.format_time(Game.state.play_time)
 	_dex_value.text = tr("%d seen / %d caught") % [Game.state.dex_seen_count(), Game.state.dex_caught_count()]
-	_badge.earned = Game.state.badges.has("boulder") or bool(Game.flags.get("boulder_badge", false))
+	_badge.color = Color.SILVER if Game.state.badges.has("boulder") or bool(Game.flags.get("boulder_badge", false)) else UiKit.SLATE_700
 	_badge.queue_redraw()
 	for c in _party_row.get_children():
 		_party_row.remove_child(c)
@@ -147,7 +150,7 @@ func _party_cell(m) -> Control:
 	var col: = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 2)
 	var icon: = TextureRect.new()
-	icon.texture = PokemonSprites.icon_fitted(String(m.species), 64)
+	icon.texture = PokemonSprites.icon_fitted(String(m.species), 64, 0.95, m.shiny)
 	icon.custom_minimum_size = Vector2(64, 64)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

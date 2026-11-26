@@ -47,23 +47,24 @@ func _draw() -> void :
 	var fade_from: = float(cp.get("fade_from_ms", 300.0))
 	var a: = 1.0 - clampf((age - fade_from) / maxf(float(cp.get("fade_ms", 320.0)), 1.0), 0.0, 1.0)
 	var rot: = float(cp.get("rot", 0.7))
-	_crescent(p, int(age / 1000.0 * FPS), float(cp.get("size_a", 2.4)) * hpx, - rot * side, a)
+	var tint: = Color(String(cp.get("col", "#ffffff")))
+	_crescent(p, int(age / 1000.0 * FPS), float(cp.get("size_a", 2.4)) * hpx, - rot * side, a, tint)
 	_crescent(p, int(maxf(age - float(cp.get("delay_b_ms", 50.0)), 0.0) / 1000.0 * FPS), 
-		float(cp.get("size_b", 2.2)) * hpx, rot * side, a)
+		float(cp.get("size_b", 2.2)) * hpx, rot * side, a, tint)
 
 	if age >= float(cp.get("line_from_ms", 300.0)):
 		var la: = 1.0 - clampf((age - float(cp.get("line_from_ms", 300.0)))
 			/ maxf(float(cp.get("line_ms", 320.0)), 1.0), 0.0, 1.0)
 		var wid: = maxf(1.5, hpx / 30.0)
-		var col: = Color(1.0, 1.0, 1.0, la)
+		var col: = Color(tint, la)
 		draw_line(p + Vector2(-0.55 * hpx, -0.5 * hpx), p + Vector2(0.7 * hpx, 0.5 * hpx), col, wid, true)
 		draw_line(p + Vector2(-0.55 * hpx, 0.5 * hpx), p + Vector2(0.7 * hpx, -0.5 * hpx), col, wid, true)
 
 
-func _crescent(p: Vector2, frame: int, size: float, rot: float, a: float) -> void :
+func _crescent(p: Vector2, frame: int, size: float, rot: float, a: float, tint: = Color.WHITE) -> void :
 	if frame < 0 or frame >= FRAMES or a <= 0.0:
 		return
 	draw_set_transform(p, rot, Vector2.ONE)
 	draw_texture_rect_region(TEX, Rect2( - size * 0.5, - size * 0.5, size, size), 
-		Rect2(frame * FRAME, 0, FRAME, FRAME), Color(1.0, 1.0, 1.0, a))
+		Rect2(frame * FRAME, 0, FRAME, FRAME), Color(tint, a))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

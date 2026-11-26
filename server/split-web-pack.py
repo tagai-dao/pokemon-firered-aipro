@@ -65,6 +65,14 @@ def split(source):
     def pack_for(path):
         path = path.removeprefix("res://")
         source = Path(path.removesuffix(".import"))
+        if path.startswith("data/mobile_foliage/"):
+            return "mobile-zone-" + source.stem
+        if path.startswith("data/zone_foliage/"):
+            return "zone-" + source.stem
+        if path.startswith(("assets/sprites/foliage/", "assets/models/pewter_kit/", "assets/models/viridian_kit/", "assets/models/rock_kit/", "assets/models/pallet_kit/")):
+            return "world"
+        if path.startswith("new 3d assets/") or path.startswith("assets/pokemon/") and ("pmd_shiny/" in path or "_shiny.png" in path):
+            return "world"
         if path.startswith("assets/ui/portraits/trainers/") and source.suffix == ".png":
             return "portrait-" + source.stem
         if deferred(path) and path.startswith("assets/aipro_3d/kanto/"):
@@ -107,9 +115,13 @@ def split(source):
                 companions[key] = owner if companions.get(key, owner) == owner else 'boot'
 
     groups = defaultdict(list)
+    mobile_zones = {pack_for(path) for path, row in rows if path.removeprefix("res://").startswith("data/mobile_foliage/")}
     for path, row in rows:
         key = path.removeprefix("res://")
-        groups[companions.get(key, pack_for(path))].append(row)
+        owner = companions.get(key, pack_for(path))
+        groups[owner].append(row)
+        if "mobile-" + owner in mobile_zones and not key.startswith("data/zone_foliage/"):
+            groups["mobile-" + owner].append(row)
     if not groups["world"] or not groups["boot"]:
         raise ValueError("Expected two nonempty packs")
     for suffix, entries in groups.items():

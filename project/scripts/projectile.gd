@@ -14,10 +14,16 @@ const CLASH_DASH_R: = 1.0
 
 const HIT_OFFSET: = 0.6
 
+
+
+const ART_R: = 0.15
+const CLOSE_MAX: = 0.2
+
 var user: Node
 var mv: Dictionary
 var vel: = Vector3.ZERO
 var homing: = false
+var _follow_redirected: = false
 var speed: = 12.0
 var range_m: = 10.0
 var turn: = 4.0
@@ -43,7 +49,9 @@ var fx: = ""
 
 
 
+var only_target: Node3D = null
 var style_art: = ""
+var _head_scale: = 1.0
 
 var live_wire: = false
 
@@ -63,7 +71,7 @@ var hit_radius: = 0.75
 var _flight_t: = 0.0
 var _flight: = 0.9
 var launch_delay: = 0.0
-var _art: Control
+var _art: Node
 var _from: = Vector3.ZERO
 var _aim: = Vector3.ZERO
 var _curve_c: = Vector3.ZERO
@@ -83,6 +91,9 @@ var cooldown_resolved: = false
 
 
 var clashing: = false
+var _closing: Node = null
+var _close_t: = 0.0
+var _close_prev: = INF
 var held: = false
 var speed_scale: = 1.0
 var power_scale: = 1.0
@@ -113,6 +124,7 @@ func setup(u: Node, m: Dictionary, dir: Vector3, is_homing: bool) -> void :
 	_col = Dex.type_color(m.get("type", "normal"))
 	var sa: Dictionary = StyleA.params(m)
 	style_art = String(sa.get("art", ""))
+	_head_scale = float(sa.get("head_scale", 1.0))
 	live_wire = bool(sa.get("live_wire", false))
 	chain_bolt = not (sa.get("chain_bolt", {}) as Dictionary).is_empty()
 	travel_ease = sa.get("travel_ease", {})
@@ -151,16 +163,21 @@ func _ready() -> void :
 			_art = _vfx.dragon_rage(user, "travel", self, global_position, hh)
 		elif style_art == "fire_blast":
 			_art = _vfx.fire_blast(user, "travel", self, null, global_position, hh, vel.normalized())
+		elif style_art == "psy_bubble":
+			_art = _vfx.style_a_psy_bubble(self, hh, StyleA.params(mv).get("ball", {}))
 		else:
 			_art = _vfx.style_a_projectile(self, style_art, hh, vel.normalized(), leaf_i)
-		if _art != null and style_art not in ["fire_blast", "dragon_rage"]:
+		if _art != null and style_art not in ["fire_blast", "dragon_rage", "psy_bubble"]:
 			_art.start_world = global_position
+			_art.head_scale = _head_scale
 			if style_art == "electro_ball":
 				_art.k = StyleA.electro_k(user)
 			_art.shot_range = range_m
 			_art.ground_y = user.ground_y() if is_instance_valid(user) else 0.0
 	if is_instance_valid(user):
-		if is_instance_valid(user.opponent):
+		if is_instance_valid(only_target):
+			target = only_target
+		elif is_instance_valid(user.opponent):
 			target = user.opponent
 		else:
 			var ts: Array = _moves.targets_of(user)
@@ -329,6 +346,23 @@ func _advance(delta: float) -> void :
 		if style_art == "razor_leaf":
 			_init_leaf_curve()
 			_shot_len = _curve_len
+	var attractor: = preload("res://scripts/combat/combatant.gd").follow_me_target(user)
+	if style_art == "air_cutter":
+		attractor = null
+	if attractor != null and is_instance_valid(target) and target.side == attractor.side and target != attractor and not _hit_done:
+		if miss_target == target:
+			miss_target = attractor
+		target = attractor
+		homing = true
+		turn = maxf(turn, 20.0)
+		_closing = null
+		_follow_redirected = true
+		_curved = false
+	if _follow_redirected and is_instance_valid(target) and target.alive() and target != miss_target and not _landing:
+		_from = global_position
+		_aim = target.global_position + Vector3.UP * target.look_height() * 0.4
+		_shot_len = maxf(_from.distance_to(_aim), 0.01)
+		_travelled = 0.0
 
 	if homing and is_instance_valid(target) and target.alive() and target != miss_target:
 		var aim_y: = HIT_OFFSET
@@ -336,7 +370,7 @@ func _advance(delta: float) -> void :
 			aim_y = target.look_height() * 0.4
 		var want: = (target.global_position + Vector3(0, aim_y, 0) - global_position).normalized() * speed
 		vel = vel.lerp(want, clampf(turn * d, 0.0, 1.0)).normalized() * speed
-	if style_art == "swift":
+	if style_art in ["swift", "magical_leaf"]:
 		_step_swift(d)
 	elif style_art in ["fire_blast", "dragon_rage"]:
 
@@ -392,6 +426,8 @@ func _advance(delta: float) -> void :
 				return
 	if fx != "rings" or not _hit_done:
 		for t in _moves.targets_of(user):
+			if only_target != null and t != only_target:
+				continue
 			if t == miss_target:
 				continue
 			var th: = HIT_OFFSET
@@ -409,17 +445,62 @@ func _advance(delta: float) -> void :
 				continue
 			if _rejected.has(tid):
 				continue
+			if not _touching(t, th, d):
+				continue
 			if not _moves.hit(user, t, mv, vel.normalized(), power_scale, final_hit):
 				_rejected[tid] = true
 				continue
 			cooldown_resolved = true
+			_splash(t)
 			if fx == "rings":
 				_hit_done = true
 			else:
 				_on_hit(t)
 				return
-	if _travelled > range_m and not _landing:
+	if _travelled > range_m and not _landing and not is_instance_valid(_closing):
 		_on_end()
+
+
+
+
+func _touching(t: Node, th: float, d: float) -> bool:
+	if fx == "rings":
+		return true
+	var gap: float = global_position.distance_to(t.global_position + Vector3(0, th, 0))\
+	- (t.body_radius() if t.has_method("body_radius") else 0.3) - art_radius()
+	if _closing != t:
+		_closing = t
+		_close_t = 0.0
+		_close_prev = INF
+	_close_t += d
+	var closest: bool = gap >= _close_prev
+	_close_prev = gap
+	if gap <= 0.0 or closest or _close_t >= CLOSE_MAX:
+		_closing = null
+		return true
+	return false
+
+
+
+
+func art_radius() -> float:
+	if style_art == "psy_bubble":
+		var hh: float = user.look_height() if is_instance_valid(user) and user.has_method("look_height") else 1.0
+		return float(StyleA.params(mv).get("ball", {}).get("size", 1.7)) * maxf(hh, 0.3) * 0.25
+	return ART_R
+
+
+
+
+func _splash(first: Node) -> void :
+	var radius: = float(mv.get("splash", 0.0))
+	if radius <= 0.0 or not is_instance_valid(first):
+		return
+	for o in _moves.targets_of(user):
+		if o == first or o == miss_target or not is_instance_valid(o) or not o.alive():
+			continue
+		if o.global_position.distance_to(first.global_position) <= radius:
+			_moves.hit(user, o, mv, vel.normalized(), power_scale, false)
 
 
 

@@ -33,6 +33,7 @@ const LOOP_SLOTS: = ["music/mew_night", "music/tower_lounge", "music/tower_pulse
 	"music/cerulean", "music/vermilion", "music/route_11", "music/route_24", "music/celadon", "music/game_corner", "music/rocket_hideout", "music/cinnabar", "music/silph_co", "music/silph_finale_approach", "music/silph_finale_boss", 
 	"sfx/gym/hum"]
 
+
 const CFG_PATH: = "user://audio.cfg"
 
 const BUS_DEFAULTS: = {"Music": 0.8, "SFX": 1.0, "UI": 1.0, "Ambience": 0.6}
@@ -48,8 +49,11 @@ const SILENT_DB: = -80.0
 
 const JINGLE_MAX_SECS: = 8.0
 const JINGLE_CAPS: = {"music/encounter": 3.0, "music/victory": 5.0, "music/victory_trainer": 5.0, 
-	"music/eyes_meet_boy": 3.5, "music/eyes_meet_girl": 3.5, "music/eyes_meet_bad_guy": 3.5, 
-	"music/eyes_meet_rocket_duo": 3.5}
+	"music/eyes_meet": 3.5}
+
+
+const SUSTAIN_JINGLES: = ["music/eyes_meet_boy", "music/eyes_meet_girl", "music/eyes_meet_bad_guy", 
+	"music/eyes_meet_rocket_duo"]
 const JINGLE_CUT_FADE: = 0.3
 
 
@@ -80,6 +84,10 @@ signal jingles_done
 signal sfx_played(slot: String)
 
 var _cfg: = ConfigFile.new()
+
+var cfg_path: = CFG_PATH
+
+var _legacy_cfg_path: = ""
 var _streams: = {}
 var _warned: = {}
 var _tweens: = {}
@@ -153,8 +161,26 @@ func _ensure_buses() -> void :
 		AudioServer.set_bus_send(idx, "Master")
 
 
+func _resolve_cfg_path() -> void :
+	var shared: = SharedPaths.for_user_path(CFG_PATH)
+	if shared == "":
+		return
+	_legacy_cfg_path = CFG_PATH
+	cfg_path = shared
+
+
+
+func _read_cfg_path() -> String:
+	if FileAccess.file_exists(cfg_path):
+		return cfg_path
+	if _legacy_cfg_path != "" and FileAccess.file_exists(_legacy_cfg_path):
+		return _legacy_cfg_path
+	return cfg_path
+
+
 func _load_volumes() -> void :
-	_cfg.load(CFG_PATH)
+	_resolve_cfg_path()
+	_cfg.load(_read_cfg_path())
 	for bus in BUS_DEFAULTS:
 		var v: = clampf(float(_cfg.get_value("volume", bus, BUS_DEFAULTS[bus])), 0.0, 1.0)
 		_apply_volume(bus, v)
@@ -165,7 +191,7 @@ func set_volume(bus: String, v: float) -> void :
 	v = clampf(v, 0.0, 1.0)
 	_apply_volume(bus, v)
 	_cfg.set_value("volume", bus, v)
-	_cfg.save(CFG_PATH)
+	_cfg.save(cfg_path)
 
 
 func get_volume(bus: String) -> float:
@@ -404,7 +430,8 @@ func _play_next_jingle() -> void :
 	_jingle.volume_db = 0.0
 	_jingle.play()
 
-	var secs: = minf(float(JINGLE_CAPS.get(slot, JINGLE_MAX_SECS)), JINGLE_MAX_SECS)
+	var secs: = 120.0 if slot in SUSTAIN_JINGLES\
+	else minf(float(JINGLE_CAPS.get(slot, JINGLE_MAX_SECS)), JINGLE_MAX_SECS)
 	var len_s: = st.get_length()
 	if _jingle_audible.has(slot):
 		len_s = minf(float(_jingle_audible[slot]) + JINGLE_TAIL, len_s if len_s > 0.0 else INF)

@@ -75,6 +75,8 @@ const SING_SLOT: = "sfx/moves/sing"
 
 @export var serum: = false
 
+@export var specimen: Dictionary = {}
+
 
 
 @export var touch: = false
@@ -365,13 +367,19 @@ func _start_fixed_battle(c: Creature) -> void :
 
 func _spawn_creature(at: Vector3) -> Creature:
 	var c: Creature
-	if moves.is_empty():
+	if moves.is_empty() and specimen.is_empty():
 		c = Encounters.spawn_creature(
 			{"species": species, "level": level, "behaviour": "passive"}, get_parent(), at, 
 			battle)
 	else:
 		var m = preload("res://scripts/stats/mon.gd").create(species, level)
-		m.moves = Array(moves)
+		if not moves.is_empty():
+			m.moves = Array(moves)
+		if not specimen.is_empty():
+			m.ivs = specimen.ivs.duplicate()
+			m.nature = specimen.nature
+			m.recalc()
+			m.heal_full()
 		c = Encounters.spawn_mon(m, get_parent(), at, battle, Creature.Behaviour.PASSIVE)
 	c.static_uid = uid if battle else ""
 	if serum:

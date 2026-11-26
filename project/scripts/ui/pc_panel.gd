@@ -155,8 +155,9 @@ class PmdCanvas extends Control:
 	func _draw() -> void :
 		if mon == null:
 			return
-		var species: = String(mon.species)
-		var d: Dictionary = PokemonSprites.pmd_ui(species)
+
+		var species: = String(mon.art_species)
+		var d: Dictionary = PokemonSprites.pmd_ui(species, mon.shiny)
 		if not d.is_empty():
 			var used: Rect2i = d.used
 			if used.size.x > 0 and used.size.y > 0:
@@ -181,7 +182,7 @@ class PmdCanvas extends Control:
 				draw_texture_rect_region(d.texture, Rect2(pos, Vector2(w, h)), src, tint)
 				return
 		var px: = int(minf(size.x, size.y)) - 8
-		var icon: = PokemonSprites.icon_fitted(species, maxi(px, 8))
+		var icon: = PokemonSprites.icon_fitted(species, maxi(px, 8), 0.95, mon.shiny)
 		if icon:
 			var s: = icon.get_size()
 			last_h = int(s.y)
@@ -219,7 +220,7 @@ class PmdSlot extends Control:
 		else:
 			canvas.frozen = int(m.hp) <= 0
 			canvas.tint = Color(0.45, 0.45, 0.45) if canvas.frozen\
-			else PokemonSprites.tint(String(m.species))
+			else PokemonSprites.tint(String(m.art_species), m.shiny)
 		canvas.queue_redraw()
 
 
@@ -468,7 +469,7 @@ func _refresh() -> void :
 func _sync_detail_model() -> void:
 	var mon = _focused_mon()
 	_detail_model.visible = mode != "boot" and mon != null and int(mon.hp) > 0 \
-		and _detail_model.show_model(String(mon.art_species))
+		and _detail_model.show_model(String(mon.art_species), mon.shiny)
 
 
 func _update_hints() -> void :
@@ -1243,7 +1244,7 @@ func _draw_box() -> void :
 			_box_labels.visible = true
 			_box_labels.queue_redraw()
 		else:
-			var icon: = PokemonSprites.icon_fitted(String(m.art_species), 46)
+			var icon: = PokemonSprites.icon_fitted(String(m.art_species), 46, 0.95, m.shiny)
 			if icon:
 				draw_texture_rect(icon, Rect2(tr.position + Vector2(7, 6), Vector2(46, 46)), 
 					false, PokemonSprites.tint(String(m.species)))
@@ -1462,7 +1463,7 @@ func _draw_move_fx() -> void :
 	sb.shadow_size = 18
 	sb.shadow_offset = Vector2(0, 8)
 	draw_style_box(sb, r)
-	var icon: = PokemonSprites.icon_fitted(String(m.art_species), 44)
+	var icon: = PokemonSprites.icon_fitted(String(m.art_species), 44, 0.95, m.shiny)
 	if icon:
 		draw_texture_rect(icon, Rect2(r.position + Vector2(9, 15), Vector2(44, 44)), 
 			false, PokemonSprites.tint(String(m.species)))

@@ -11,6 +11,7 @@ extends Node3D
 @export var dof_band: = 3.5
 
 @export var occluder_alpha: = 0.05
+@export var tree_occluder_alpha: = 0.35
 @export var occluder_half_width: = 5.0
 
 
@@ -27,9 +28,27 @@ var _shake: = 0.0
 var _punch: = 0.0
 var _punch_t: = 0.0
 var _shake_decay: = 2.5
+
+var clearing_owner: Node
+var clearing_at: = Vector3.ZERO
 var _fixed: = false
 var _fixed_at: = Vector3.ZERO
 var _fixed_dist: = 16.0
+
+
+
+
+const ZOOM_PAD: = 2.2
+const ZOOM_MIN_DIST: = 9.0
+
+
+
+const ZOOM_OUT_RATE: = 6.0
+const ZOOM_IN_RATE: = 1.0
+const ZOOM_DEADBAND: = 0.3
+
+
+var _fighters: Array = []
 
 var _zone_dist: = 0.0
 
@@ -52,6 +71,7 @@ var _base_fov := 35.0
 var _trail_shot := 0.0
 var _mounted_shot := 0.0
 var _flight_shot := 0.0
+var _house_shot := 0.0
 var _gym_shot := 0.0
 
 @onready var camera: Camera3D = $Camera3D
@@ -146,10 +166,20 @@ func punch(zoom: = 0.09) -> void :
 
 
 func focus_battle(a: Node3D, b: Node3D) -> void :
+	focus_fighters([a, b])
+
+
+
+
+func focus_fighters(list: Array) -> void :
 	if _fixed:
+
+		var st: = get_node_or_null("/root/Settings")
+		if st != null and bool(st.zoom_battle):
+			_fighters = list.filter( func(f): return is_instance_valid(f))
 		return
-	_a = a
-	_b = b
+	_a = list[0] if list.size() > 0 else null
+	_b = list[1] if list.size() > 1 else null
 
 
 
@@ -159,6 +189,7 @@ func focus_fixed(at: Vector3, dist: float) -> void :
 	_fixed_dist = dist
 	_a = null
 	_b = null
+	_fighters.clear()
 
 
 
@@ -172,28 +203,109 @@ func visible_ground(dist: float) -> Vector2:
 	return Vector2(dist * cos(p) - h / tan(p + f), dist * cos(p) - h / tan(maxf(p - f, 0.05)))
 
 
+
+
+
+
+
+
+func zoom_fit_dist(pa: Vector3, pb: Vector3, ha: = 0.0, hb: = 0.0) -> float:
+	return zoom_fit_points([pa, pb], [ha, hb])
+
+
+
+func zoom_fit_points(pts: Array, heights: Array) -> float:
+	var ax: = _cam_axes()
+	var away: = 1.0 / maxf(tan(deg_to_rad(pitch_deg)), 0.1)
+
+
+	var sum: = Vector3.ZERO
+	for p in pts:
+		sum += p
+	var focus: = sum / maxf(float(pts.size()), 1.0)
+	var all: Array = pts.duplicate()
+	for i in pts.size():
+		all.append(pts[i] - ax[0] * (float(heights[i]) * away))
+	var fwd_c: = focus.dot(ax[0])
+	var side_c0: = focus.dot(ax[1])
+	var ext_fwd: = 0.0
+	var ext_side: = 0.0
+	for p in all:
+		ext_fwd = maxf(ext_fwd, absf(p.dot(ax[0]) - fwd_c))
+		ext_side = maxf(ext_side, absf(p.dot(ax[1]) - side_c0))
+	var unit: = visible_ground(1.0)
+	var fwd_c0: = maxf(minf(unit.x, - unit.y), 0.05)
+	var size: = get_viewport().get_visible_rect().size if is_inside_tree() else Vector2(16, 9)
+	var side_c: = tan(deg_to_rad(camera.fov) * 0.5) * maxf(size.x / maxf(size.y, 1.0), 0.35)
+	var side: = ext_side + ZOOM_PAD
+	var fwd: = ext_fwd + ZOOM_PAD * 0.7
+	return maxf(side / side_c, fwd / fwd_c0)
+
+
+
+
+func _body_height(n: Node3D) -> float:
+	if n == null:
+		return 0.0
+	if n.has_method("look_height"):
+		return float(n.call("look_height"))
+	return 0.0
+
+
+func hold_clearing(owner: Node, at: Vector3) -> void :
+	clearing_owner = owner
+	clearing_at = at
+
+
+func release_clearing(owner: Node) -> void :
+	if clearing_owner == owner:
+		clearing_owner = null
+
+
 func focus_follow(t: Node3D) -> void :
 	_fixed = false
 	_a = null
 	_b = null
+	_fighters.clear()
 	target = t
 
 
 func _process(delta: float) -> void :
 	var focus: = global_position
 	var want: = _base_dist()
+	var zooming: = false
 	if _fixed:
 		focus = _fixed_at
 		want = _fixed_dist
+		_fighters = _fighters.filter( func(f): return is_instance_valid(f) and f.is_inside_tree())
+		if not _fighters.is_empty():
+			var pts: Array = []
+			var heights: Array = []
+			var sum: = Vector3.ZERO
+			for f in _fighters:
+				var feet: = _drawn(f)
+				sum += feet
+				pts.append(feet)
+				heights.append(_body_height(f))
+			zooming = true
+			focus = sum / float(_fighters.size())
+			want = clampf(zoom_fit_points(pts, heights), ZOOM_MIN_DIST, _fixed_dist)
 	elif is_instance_valid(_a) and is_instance_valid(_b):
 		var pa: = _drawn(_a)
 		var pb: = _drawn(_b)
 		focus = (pa + pb) * 0.5
 		want = distance * 0.85 + pa.distance_to(pb) * battle_extra_per_meter
+	elif is_instance_valid(clearing_owner):
+		focus = clearing_at
 	elif is_instance_valid(target):
 		focus = _drawn(target)
 	global_position = global_position.lerp(focus, 1.0 - exp( - follow_sharpness * delta))
-	_dist = lerpf(_dist, want, 1.0 - exp(-3.0 * delta))
+	var dist_rate: = 3.0
+	if zooming:
+
+		dist_rate = ZOOM_OUT_RATE if want > _dist else (ZOOM_IN_RATE if want < _dist - ZOOM_DEADBAND else 0.0)
+	if dist_rate > 0.0:
+		_dist = lerpf(_dist, want, 1.0 - exp( - dist_rate * delta))
 	if _punch_t > 0.0:
 		_punch_t = maxf(_punch_t - delta, 0.0)
 		var pp: = 1.0 - _punch_t / 0.26
@@ -282,7 +394,7 @@ func _fade_target(n: Node3D, f: Vector3) -> float:
 	if n.is_in_group("fade_building") and n.has_meta("rect"):
 		var r: Rect2 = n.get_meta("rect")
 		var height: float = n.get_meta("height", 5.0)
-		var tan_p: = tan(deg_to_rad(pitch_deg))
+		var tan_p := maxf(tan(-camera.rotation.x), 0.1)
 
 
 		var sp: = _cam_span(r, f, d, s_axis)
@@ -291,6 +403,10 @@ func _fade_target(n: Node3D, f: Vector3) -> float:
 		return 1.0 - building_alpha if hidden else 0.0
 	if _in_battle():
 		return 1.0 if _in_battle_view(n, f) else 0.0
+	var alpha: = float(n.get_meta("occluder_alpha", tree_occluder_alpha)) if n.has_meta("tree_card") else occluder_alpha
+
+	if n.get_meta("fade_foreground", false) and _in_battle_view(n, f):
+		return 1.0 - alpha
 	var p: = n.global_position
 	var off: = p - f
 	var along: = off.x * d.x + off.z * d.z
@@ -306,10 +422,15 @@ func _fade_target(n: Node3D, f: Vector3) -> float:
 			cover = true
 		else:
 			var sp2: = _cam_span(r2, f, d, s_axis)
+			if n.has_meta("tree_card"):
+
+
+				var reach: = float(n.get_meta("height", 100.0)) / maxf(tan(-camera.rotation.x), 0.1)
+				cover = sp2[1] > 0.8 and sp2[0] < minf(_dist * 0.8, reach)
 			cover = cover and sp2[2] < 0.0 and sp2[3] > 0.0
 	else:
 		cover = cover and absf(side) < occluder_half_width
-	return 1.0 - occluder_alpha if cover else 0.0
+	return 1.0 - alpha if cover else 0.0
 
 
 
@@ -348,11 +469,26 @@ func _fade_buildings(delta: float) -> void :
 		_fading[n] = true
 	var eye: = camera.global_position
 	var at: = target.global_position if is_instance_valid(target) else f
+	var walking: bool = is_instance_valid(target) and target.has_method("set_cover_outline") and not _in_battle() and not Game.is_busy() and not Game.biking and target.riding_slot() < 0
+	var outline_ready: bool = walking and target.supports_cover_outline()
+	var covered := false
 	for n in _fading.keys():
 		if not is_instance_valid(n):
 			_fading.erase(n)
 			continue
 		var want: = _fade_target(n, f)
+
+		if is_instance_valid(clearing_owner) and not _in_battle() and is_instance_valid(target):
+			want = maxf(want, _fade_target(n, target.global_position))
+		if outline_ready and (n.has_meta("tree_card") or n.is_in_group("fade_building")):
+			if want > 0.0 and not covered:
+				for geom in n.get_meta("geoms", []):
+					if is_instance_valid(geom):
+						var inv: Transform3D = geom.global_transform.affine_inverse()
+						if geom.get_aabb().intersects_segment(inv * eye, inv * (at + Vector3.UP)) != null:
+							covered = true
+							break
+			want = 0.0
 		var cur: float = n.get_meta("fade", 0.0)
 		var nv: = cur
 		if is_equal_approx(cur, want):
@@ -365,9 +501,8 @@ func _fade_buildings(delta: float) -> void :
 			nv = move_toward(cur, want, delta * 4.0)
 			n.set_meta("fade", nv)
 		_set_fade(n, nv, eye, at)
-
-
-
+	if is_instance_valid(target) and target.has_method("set_cover_outline"):
+		target.set_cover_outline(covered)
 
 
 func _set_fade(n: Node3D, nv: float, eye: Vector3, at: Vector3) -> void :
@@ -381,9 +516,23 @@ func _set_fade(n: Node3D, nv: float, eye: Vector3, at: Vector3) -> void :
 			var inv: = gi.global_transform.affine_inverse()
 			if gi.get_aabb().intersects_segment(inv * eye, inv * at) == null:
 				a = 0.0
+		if not n.has_meta("tree_card"):
+			_keep_shadow(gi, a)
 		if n.is_in_group("fade_building"):
 			_blend_while_faded(gi, a > 0.0)
-		gi.transparency = a
+		if n.has_meta("tree_card"):
+			preload("res://scripts/world/tree_cards.gd").set_fade(gi as MeshInstance3D, a)
+		else:
+			gi.transparency = a
+
+
+
+
+
+func _keep_shadow(gi: GeometryInstance3D, a: float) -> void :
+	var mi: = gi as MeshInstance3D
+	var twin: = gi.get_meta("shadow_twin") as MeshInstance3D if gi.has_meta("shadow_twin") else null
+	if mi == null or mi.mesh == null:
 		if a > 0.0:
 			if not gi.has_meta("fade_shadow"):
 				gi.set_meta("fade_shadow", gi.cast_shadow)
@@ -391,6 +540,30 @@ func _set_fade(n: Node3D, nv: float, eye: Vector3, at: Vector3) -> void :
 		elif gi.has_meta("fade_shadow"):
 			gi.cast_shadow = gi.get_meta("fade_shadow")
 			gi.remove_meta("fade_shadow")
+		return
+	if twin == null:
+		if a <= 0.0 or gi.has_meta("fade_mats"):
+			return
+		twin = MeshInstance3D.new()
+		twin.name = "ShadowTwin"
+		twin.mesh = mi.mesh
+		for i in mi.mesh.get_surface_count():
+			twin.set_surface_override_material(i, mi.get_active_material(i))
+		twin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		twin.set_meta("orig_cast", gi.cast_shadow)
+		mi.add_child(twin)
+		mi.set_meta("shadow_twin", twin)
+	var casts: bool = int(twin.get_meta("orig_cast", 1)) != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if a > 0.0:
+		if not gi.has_meta("fade_shadow"):
+			gi.set_meta("fade_shadow", gi.cast_shadow)
+		gi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		twin.visible = casts and a < 0.999
+	else:
+		if gi.has_meta("fade_shadow"):
+			gi.cast_shadow = gi.get_meta("fade_shadow")
+			gi.remove_meta("fade_shadow")
+		twin.visible = false
 
 
 
@@ -439,7 +612,14 @@ func _apply(delta: = 1.0 / 60.0) -> void :
 	var gym := Battle.in_battle and _fixed and is_instance_valid(target) and "gym" in Game.event_zone(target)
 	_gym_shot = lerpf(_gym_shot, 1.0 if gym else 0.0, 1.0 - exp(-4.0 * delta))
 	var elevation := lerpf(pitch_deg + _pitch_off, 26.0, _gym_shot)
-	var p := deg_to_rad(lerpf(lerpf(elevation, 20.0, _trail_shot), 24.0, _flight_shot))
+	var behind_house := 0.0
+	if zone == "pallet_town" and not mounted:
+		var pos := target.global_position
+		for center in [Vector2(-7.5, -12.0), Vector2(7.5, -12.0), Vector2(7.2, -3.0)]:
+			var offset := Vector2(pos.x, pos.z) - Vector2(center)
+			behind_house = maxf(behind_house, (1.0 - smoothstep(3.0, 5.5, absf(offset.x))) * (1.0 - smoothstep(1.5, 4.0, absf(offset.y))))
+	_house_shot = lerpf(_house_shot, behind_house, 1.0 - exp(-4.0 * delta))
+	var p := deg_to_rad(lerpf(lerpf(lerpf(elevation, 20.0, _trail_shot), 58.0, _house_shot), 24.0, _flight_shot))
 	rotation.y = deg_to_rad(_yaw_off)
 	var d: = lerpf(_dist, minf(_dist, 8.8), _trail_shot) * (1.0 - _punch_cur)
 	d = lerpf(d, 12.5, _flight_shot)
@@ -447,7 +627,6 @@ func _apply(delta: = 1.0 / 60.0) -> void :
 	camera.position = Vector3(side, sin(p) * d + 0.65 * _trail_shot + maxf(0.45 * _mounted_shot, 1.25 * _flight_shot), cos(p) * d)
 	camera.rotation = Vector3(-p, atan2(side, maxf(camera.position.z, 0.01)), 0.0)
 	camera.fov = lerpf(_base_fov, maxf(_base_fov, 46.0), maxf(maxf(_trail_shot, _flight_shot), _gym_shot * 0.52))
-
 
 	RenderingServer.global_shader_parameter_set("main_cam_pos", camera.global_position)
 	var attr: = camera.attributes as CameraAttributesPractical

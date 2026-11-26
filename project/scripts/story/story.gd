@@ -109,7 +109,8 @@ func trigger(event: String, _source: Node) -> void :
 		"cycling_road_guard":
 			cycling_road_guard(_source)
 		"mega_punch_tutor", "mega_kick_tutor", "substitute_tutor", "rock_slide_tutor", \
-		"dream_eater_tutor", "seismic_toss_tutor", "counter_tutor", "mimic_tutor", "metronome_tutor":
+		"dream_eater_tutor", "seismic_toss_tutor", "counter_tutor", "mimic_tutor", "metronome_tutor", \
+		"soft_boiled_tutor", "thunder_wave_tutor":
 			await preload("res://scripts/story/move_tutor.gd").run(self, _source, event)
 		"battle_tower":
 			var tower_room: = get_tree().get_first_node_in_group("battle_tower_room")
@@ -156,6 +157,8 @@ func trigger(event: String, _source: Node) -> void :
 			ss_anne_surge()
 		"rescue_tutorial":
 			rescue_tutorial()
+		"route22_rival":
+			route22_rival(_source)
 		"cerulean_rival":
 			cerulean_rival()
 		"vermilion_green":
@@ -228,6 +231,9 @@ func _lines_for(npc_name: String) -> PackedStringArray:
 				return PackedStringArray(["MR. FUJI: Be careful, child.\nThis man is dangerous.", 
 					"He won't let me leave until you\nhave dealt with his men."])
 		"Daisy":
+			if daisy_owes_map():
+				return PackedStringArray(["Oh, hi, {PLAYER}!", "Grandpa asked you to run an errand,\nI hear.", 
+					"Here, this will help you on\nyour quest."])
 			if f.get("rival_battle_done", false):
 				return PackedStringArray(["{PLAYER}, I heard you had\na battle against {RIVAL}.", "I wish I'd seen that!"])
 			return PackedStringArray(["Hi, {PLAYER}!", "My brother, {RIVAL}, is out at\nGrandpa's LAB."])
@@ -526,6 +532,18 @@ func mart_parcel() -> void :
 
 
 
+
+func daisy_owes_map() -> bool:
+	return Game.flags.get("parcel_delivered", false) and Game.item_count("town_map") == 0
+
+
+func daisy_town_map() -> void :
+	if not daisy_owes_map():
+		return
+	await receive_item("town_map", 1, "the TOWN MAP", "DAISY")
+
+
+
 func parcel_deliver() -> void :
 	if running:
 		return
@@ -717,7 +735,14 @@ func trade_with_npc(npc) -> void :
 		end()
 		return
 
-	var mon = trade_swap(slot, gives, nick)
+
+
+	if not await ask(who, "You'll give me your %s\nand get my %s.\nThat's final — trade?" % [wants.to_upper(), shows.to_upper()]):
+		await say(who, ["Aww, oh well."])
+		end()
+		return
+
+	var mon = trade_swap(slot, gives, nick, String(npc.trade_ot) if npc.trade_ot != "" else who)
 	await trade_transfer(given, mon, String(npc.trade_ot) if npc.trade_ot != "" else who.to_upper())
 	Game.flags[key] = true
 	Audio.jingle("music/item_get")
@@ -727,10 +752,11 @@ func trade_with_npc(npc) -> void :
 
 
 
-func trade_swap(slot: int, gives: String, nick: String):
+func trade_swap(slot: int, gives: String, nick: String, ot: = "trade"):
 	var level: = int(Game.party[slot].level)
 	var mon = MonScript.create(gives, level)
 	mon.owner = "player"
+	mon.ot_id = "npc:" + ot
 	if nick != "":
 		mon.nickname = nick
 	mon.met_level = level
@@ -744,7 +770,7 @@ func trade_swap(slot: int, gives: String, nick: String):
 
 func _party_slot_of(sp: String) -> int:
 	for i in Game.party.size():
-		if String(Game.party[i].species) == sp:
+		if Game.party[i].card_epoch == 0 and String(Game.party[i].species) == sp:
 			return i
 	return -1
 
@@ -844,16 +870,18 @@ func daycare_lady(who: String) -> void :
 				Audio.jingle("music/item_get")
 				await say("", ["%s received the EGG!" % Game.state.player_name])
 				await say(who, ["Keep it with you and walk around.", "It will hatch before long!"])
+
+
 		var cost: = Daycare.price(gained)
-		if await ask(who, "Take back your %s? That will be ₽%d." % [nm, cost]):
+		if await ask(who, "Take back your %s?\nThe fee is ₽%d." % [nm, cost]):
 			var r: Dictionary = Daycare.take_back(Game.state)
 			if r.ok:
 				Game.party_changed.emit()
 				Audio.jingle("music/item_get")
 				await say("", ["%s took back %s!" % [Game.state.player_name, nm]])
-				await say(who, ["Thank you! Come again!"])
+				await say(who, ["That will be ₽%d, dear. Thank you!" % int(r.get("cost", cost))])
 			else:
-				await say(who, [String(r.text), "Come back when you're ready."])
+				await say(who, [String(r.text), "It costs ₽%d, and come back when you're ready." % cost])
 		else:
 			await say(who, ["All right, we'll keep looking after it.", "Come back any time!"])
 		end()
@@ -861,7 +889,7 @@ func daycare_lady(who: String) -> void :
 	var items: = []
 	for i in Game.party.size():
 		var mi = Game.party[i]
-		if not mi.egg and not Game.state.is_out(i):
+		if mi.card_epoch == 0 and not mi.egg and not Game.state.is_out(i):
 			items.append({"id": str(i), "label": "%s  Lv%d" % [String(mi.display_name).to_upper(), int(mi.level)]})
 	if items.is_empty() or Game.state.healthy_count() < 2:
 		await say(who, ["Leave a POKéMON and we'll raise it for you!", 
@@ -998,7 +1026,9 @@ func pewter_east_block() -> void :
 	p.show_alert(true)
 
 
-	await say("Youngster", ["You can't go east to Route 3 without the Boulder Badge.", 
+	var guide: = _scene_node("NPC_Youngster")
+	var guide_name: = String(guide.get("npc_name")) if guide != null else "Youngster"
+	await say(guide_name, ["You can't go east to Route 3 without the Boulder Badge.", 
 		"Beat Leader Brock at the Pewter Gym and come back!"])
 	p.show_alert(false)
 	var back: = p.global_position + Vector3(-2.5, 0, 0)
@@ -1214,6 +1244,50 @@ func rival_battle() -> void :
 	Audio.pop_music("story", 1.5)
 	Game.flags["rival_battle_done"] = true
 	AnalyticsBeats.beat("rival_battle_done", {"won": bool(Game.flags.get("rival_battle_won", false))})
+	end()
+
+
+
+
+func route22_rival(source: Node) -> void :
+	if running or Debug.no_trainers or not Game.flags.get("has_pokedex", false)\
+	or Game.flags.get("rival2_done", false) or Game.flags.get("trainer_rival_blue_route22", false):
+		return
+	if Game.state.first_healthy() < 0:
+		return
+	var spot: = _marker("Route22RivalEntry")
+	if source != null:
+		spot = source.get_parent().get_parent().find_child("Route22RivalEntry", true, false) as Node3D
+	if spot == null or player() == null:
+		return
+	var zone: = spot.get_parent().get_parent()
+	await begin()
+	var p: = player()
+	p.velocity = Vector3.ZERO
+
+	await p.walk_to(Vector3(p.global_position.x, 0, clampf(p.global_position.z, -123.3, -121.7)), 16.0, 3.6)
+	p.face_toward(spot.global_position)
+	var rival: Node = NPC_SCENE.instantiate()
+	rival.set_script(load("res://scripts/trainer.gd"))
+	rival.name = "Trainer_Blue"
+	rival.trainer_id = "rival_blue_route22"
+	rival.sprite_sheet = load("res://assets/sprites/npc_rival.png")
+	rival.start_facing = 2
+	rival.script_speed = 3.6
+	rival.position = (zone as Node3D).to_local(spot.global_position)
+	zone.add_child(rival)
+	Transitions.reset_interp(rival)
+	Audio.push_music("story", "music/rival", 0.3)
+	await rival.walk_to(p.global_position + Vector3(-1.3, 0, 0), 8.0)
+	face_each_other(rival, p)
+	await wait(0.25)
+	var result: String = await rival._battle_sequence(true)
+	Audio.pop_music("story", 1.0)
+	if result == "lost":
+		running = false
+		return
+	if is_instance_valid(rival):
+		rival.queue_free()
 	end()
 
 
@@ -2614,14 +2688,13 @@ const THIRSTY_DRINKS: = [
 
 
 
+
+
 func mansion_tea() -> void :
 	if running or Game.flags.get("got_tea", false):
 		return
 	await begin()
 	Game.flags["got_tea"] = true
-	Game.add_item("tea", 1)
-	Audio.jingle(receive_jingle("tea"))
-	await say("", ["{PLAYER} received TEA\nfrom the old woman."])
 	await say("", ["Nothing beats thirst like some hot\nTEA.", "It really is the best."])
 	end()
 
@@ -2854,9 +2927,15 @@ const HOLD_WEST_GATE: = Vector2(-9.7, -7.9)
 const HOLD_CRATES: = [
 	{"node": "HoldCrate1", "species": "Pikachu", "open_scale": 0.4, "x": 7.0}, 
 	{"node": "HoldCrate2", "species": "Clefairy", "open_scale": 0.4, "x": 10.5}, 
-	{"node": "HoldCrate3", "species": "Eevee", "open_scale": 0.25, "x": 8.0, "z": -8.3}, 
+	{"node": "HoldCrate3", "species": "Eevee", "open_scale": 0.25, "x": 8.0}, 
 	{"node": "HoldCrate4", "species": "Growlithe", "open_scale": 0.25, "x": 12.2}, 
 ]
+
+
+
+
+const HOLD_CRATE_CLEAR: = 1.25
+const HOLD_CRATE_LANE: = -7.7
 
 
 
@@ -2943,11 +3022,13 @@ from the FAN CLUB.""",
 	var pets: Array = []
 	for c in HOLD_CRATES:
 		var box: = _scene_node(String(c["node"]))
+		var back: = -9.9
 		if box != null:
+			back = box.global_position.z - room.global_position.z
 			box.set("model", "container_open")
 			box.set("model_scale", float(c["open_scale"]))
 			box.set("rot", 90.0)
-		var at: = room.global_position + Vector3(float(c["x"]), 0.0, float(c.get("z", -9.9)))
+		var at: = room.global_position + Vector3(float(c["x"]), 0.0, back + HOLD_CRATE_CLEAR)
 		var pet: Creature = Encounters.spawn_creature(
 			{"species": String(c["species"]), "level": 20, "behaviour": "passive"}, room, at)
 		pet.mode = Creature.Mode.IDLE
@@ -2960,11 +3041,18 @@ from the FAN CLUB.""",
 		await wait(0.35)
 		pets.append(pet)
 
-	var gather: Array = []
+
+	var paths: Array = []
+	var lane: = room.global_position.z + HOLD_CRATE_LANE
 	for i in pets.size():
-		var side: = -1.5 + float(i) * 1.0
-		gather.append(p.global_position + Vector3(side, 0.0, 1.4))
-	await _hold_drive(pets, gather, 3.6)
+		var side: = -1.65 + float(i) * 1.1
+		var slot: = p.global_position + Vector3(side, 0.0, 1.9 - absf(side) * 0.25)
+		var pet: Node3D = pets[i]
+		paths.append([
+			Vector3(pet.global_position.x, pet.global_position.y, lane), 
+			Vector3(slot.x, pet.global_position.y, lane), 
+			slot])
+	await _hold_drive(pets, paths, 3.6)
 	Game.flags["vm_pokemon_freed"] = true
 	Game.flags["ss_anne_homecoming_pending"] = true
 	AnalyticsBeats.beat("vm_pokemon_freed")
@@ -2998,30 +3086,36 @@ func ss_anne_homecoming() -> void :
 	await Transitions.fade(1.0, 0.5)
 	var cine: = MewtwoEscape.new()
 	get_tree().root.add_child(cine)
-	await cine.play()
+
+
+
+	var cine_done: = [false]
+	cine.finished.connect( func() -> void : cine_done[0] = true)
+	cine.play()
+	var cine_cap: = 150.0
+	var cine_waited: = 0.0
+	while is_instance_valid(cine) and not cine_done[0] and cine_waited < cine_cap:
+		await get_tree().process_frame
+		cine_waited += get_process_delta_time()
+	if is_instance_valid(cine) and not cine_done[0]:
+		push_warning("[story] the MEWTWO scene overran %.0f s — forcing the arc on" % cine_cap)
+		if cine.has_method("abort"):
+			cine.abort()
+		cine_done[0] = true
+	print("[story] mewtwo scene finished after %.1f s" % cine_waited)
+
+
+
+	Game.flags["fan_club_pets_home"] = true
 	await goto(VERMILION_INTERIORS, "vm_club_in")
 	await wait(0.4)
 	var p: = player()
 	var chair: = find_npc("Chairman")
-	var room: = _scene_node("VmFanClub")
 	if p == null or chair == null:
 		push_error("[story] ss_anne_homecoming: the Fan Club is not up")
 		end()
 		return
 	await p.walk_to(chair.global_position + Vector3(0, 0, 5.0), 6.0)
-
-	var pets: Array = []
-	for i in HOLD_CRATES.size():
-		var species: = String(HOLD_CRATES[i]["species"])
-		var at: = chair.global_position + Vector3(-2.25 + float(i) * 1.5, 0.0, 1.8 + 0.4 * float(i % 2))
-		var pet: Creature = Encounters.spawn_creature(
-			{"species": species, "level": 20, "behaviour": "passive"}, room if room != null else get_tree().current_scene, at)
-		pet.mode = Creature.Mode.IDLE
-		pet.facing = Vector3(0, 0, 1)
-		pet._animate(0.0, false)
-		pet.name = "Home" + species
-		_tame_display(pet)
-		pets.append(pet)
 	face_each_other(chair, p)
 	await say("Chairman", ["Welcome home, everyone. Every chair\nis full again.", 
 		"And {PLAYER}, take this. The BIKE SHOP in\nCERULEAN still owes the FAN CLUB a favour."])
@@ -3055,22 +3149,46 @@ func _hold_points(room: Node3D, pts: Array) -> Array:
 
 
 
-func _hold_drive(pets: Array, targets: Array, speed: = 4.0) -> void :
+
+
+func _hold_drive(pets: Array, paths: Array, speed: = 4.0) -> void :
+	var legs: Array = []
+	var stall_at: Array = []
+	var stall: Array = []
+	for i in pets.size():
+		legs.append(0)
+		stall_at.append(Vector3.INF)
+		stall.append(0.0)
 	while true:
 		var arrived: = 0
+		var dt: = get_physics_process_delta_time()
 		for i in pets.size():
 			var pet = pets[i]
 			if not is_instance_valid(pet):
 				arrived += 1
 				continue
-			var target: Vector3 = targets[i]
+			var path: Array = paths[i]
+			var last: = path.size() - 1
+			var leg: int = mini(int(legs[i]), last)
+			if pet.global_position.distance_to(stall_at[i]) > 0.08:
+				stall_at[i] = pet.global_position
+				stall[i] = 0.0
+			else:
+				stall[i] = float(stall[i]) + dt
+				if float(stall[i]) >= 1.0 and leg < last:
+					legs[i] = leg + 1
+					stall[i] = 0.0
+					continue
+			var target: Vector3 = path[leg]
 			var to: Vector3 = target - pet.global_position
 			to.y = 0.0
 			if to.length() <= 0.15:
+				if leg < last:
+					legs[i] = leg + 1
+					continue
 				pet._animate(0.0, false)
 				arrived += 1
 				continue
-			var dt: = get_physics_process_delta_time()
 			var dir: = to.normalized()
 			pet.global_position += dir * minf(speed * dt, to.length())
 			pet.facing = dir
@@ -3155,6 +3273,7 @@ func _auto_run() -> void :
 		if p == null or ball == null:
 			_auto_busy = false
 			return
+		p.velocity = Vector3.ZERO
 		p.global_position = ball.global_position + Vector3(0, 0, 1.0)
 		Transitions.reset_interp(p)
 		Game.start_dialogue(ball)
@@ -3189,8 +3308,8 @@ func _auto_run() -> void :
 			Game.flags["auto_gym_entered"] = true
 		_auto_busy = false
 		return
-	if not f.get("trainer_camper_liam", false):
-		print("[story] autoplay step 7 -> Camper Liam")
+	if not f.get("trainer_camper_liam", false) or not f.get("trainer_hiker_dudley", false):
+		print("[story] autoplay step 7 -> Camper Liam + Hiker Dudley")
 		await _auto_gym_liam()
 		_auto_busy = false
 		return
@@ -3352,11 +3471,19 @@ func _auto_to_gym() -> void :
 
 	var chain: Array = []
 
+	var front: = _marker("pw_gym_front")
+	var gx: float = front.global_position.x if front else -17.35
+	var gz: float = front.global_position.z if front else -429.5
 	if p and p.global_position.z < -427.0:
-		chain = [Vector2(-14.0, -429.5), Vector2(-14.0, -433.0)]
+		chain = [Vector2(gx, gz), Vector2(gx, gz - 3.5)]
 	else:
-		chain = [Vector2(0.0, -415.0), Vector2(0.0, -429.5), Vector2(-14.0, -429.5), Vector2(-14.0, -433.0)]
+		chain = [Vector2(0.0, -415.0), Vector2(0.0, gz), Vector2(gx, gz), Vector2(gx, gz - 3.5)]
 	await _walk_chain(chain)
+
+	var t0: = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < 10000 and (_scene_path() != E2E_PEWTER or Transitions.busy()
+			or not is_instance_valid(player())):
+		await get_tree().process_frame
 
 
 func _in_pewter_interior() -> bool:
@@ -3364,27 +3491,35 @@ func _in_pewter_interior() -> bool:
 
 
 
+
 func _auto_gym_liam() -> void :
 	Debug.autoplay_boost(20)
 	_auto_boost_level = 20
-	var spot: = _marker("LiamSpot")
-	if spot == null:
-		_auto_failed = "gym: no LiamSpot"
+	var liam: = _marker("LiamSpot")
+	var dudley: = _marker("DudleySpot")
+	if liam == null or dudley == null:
+		_auto_failed = "gym: no LiamSpot / DudleySpot"
 		return
-
-
-	var sx: float = spot.global_position.x
-	var sz: float = spot.global_position.z
-	await _walk_chain([Vector2(sx + 7.5, 9.0), Vector2(sx - 2.5, 9.0), Vector2(sx - 2.5, sz - 1.0), 
-		Vector2(sx, sz - 1.0)])
+	await _walk_chain([Vector2(0.4 + _room_x(liam), liam.global_position.z + 4.0), 
+		Vector2(0.4 + _room_x(liam), liam.global_position.z)])
 	if not await _wait_flag("trainer_camper_liam", 240.0):
 		_auto_failed = "Liam battle never finished (trainer_camper_liam)"
+		return
+	await _walk_chain([Vector2(-0.4 + _room_x(dudley), dudley.global_position.z)])
+	if not await _wait_flag("trainer_hiker_dudley", 240.0):
+		_auto_failed = "Dudley battle never finished (trainer_hiker_dudley)"
+
+
+
+func _room_x(spot: Node3D) -> float:
+	var room: = spot.get_parent() as Node3D
+	return room.global_position.x if room else spot.global_position.x
 
 
 
 func _auto_gym_brock() -> void :
-	Debug.autoplay_boost(22)
-	_auto_boost_level = 22
+	Debug.autoplay_boost(26)
+	_auto_boost_level = 26
 	var center: = _marker("GymArenaCenter")
 	var spot: = _marker("BrockSpot")
 	if center == null or spot == null:

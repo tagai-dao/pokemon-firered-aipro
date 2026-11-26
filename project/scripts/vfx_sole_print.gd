@@ -38,7 +38,7 @@ func capture_kick(species: String) -> void :
 	var row: = mini(ROW, int(kick.dirs) - 1)
 	ghost_anchor = Vector2(kick.anchor[row][ghost_frame][0], kick.anchor[row][ghost_frame][1])
 	ghost_base = float(look.visible_m) / float(look.pixel_size)
-	var image: Image = kick.texture.get_image().get_region(Rect2i(ghost_frame * int(kick.w), row * int(kick.h), int(kick.w), int(kick.h)))
+	var image: Image = preload("res://scripts/pokemon_sprites.gd").animation_texture(kick).get_image().get_region(Rect2i(ghost_frame * int(kick.w), row * int(kick.h), int(kick.w), int(kick.h)))
 	image.convert(Image.FORMAT_RGBA8)
 
 	for y in image.get_height():

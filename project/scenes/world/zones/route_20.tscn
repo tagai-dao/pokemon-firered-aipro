@@ -15,94 +15,94 @@
 [ext_resource type="Script" uid="uid://duiuago7coixe" path="res://scripts/world/item_pickup.gd" id="13"]
 [ext_resource type="Script" uid="uid://cq5o0taun2ekv" path="res://scripts/world/static_mon.gd" id="14"]
 
-[node name="Zone_route_20" type="Node3D" unique_id=1775469916]
+[node name="Zone_route_20" type="Node3D" unique_id=1979795561]
 script = ExtResource("1")
 zone_id = "route_20"
 display_name = "ROUTE 20"
 
-[node name="World" type="Node3D" parent="." unique_id=1194034299]
+[node name="World" type="Node3D" parent="." unique_id=665542748]
 script = ExtResource("2")
 map_file = "res://data/maps/route_20.json"
 
-[node name="Doors" type="Node3D" parent="." unique_id=615296886]
+[node name="Doors" type="Node3D" parent="." unique_id=107249711]
 
-[node name="r20_entrance" type="Marker3D" parent="Doors" unique_id=352634104]
+[node name="r20_entrance" type="Marker3D" parent="Doors" unique_id=1445321937]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 249, 0, 240.5)
 script = ExtResource("3")
 
-[node name="r20_exit" type="Marker3D" parent="Doors" unique_id=313311317]
+[node name="r20_exit" type="Marker3D" parent="Doors" unique_id=300910118]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197, 0, 232)
 script = ExtResource("3")
 
-[node name="r20_big" type="Marker3D" parent="Doors" unique_id=1146831275]
+[node name="r20_big" type="Marker3D" parent="Doors" unique_id=1293979772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137, 0, 225)
 script = ExtResource("3")
 
-[node name="r20_roger" type="Marker3D" parent="Doors" unique_id=31942794]
+[node name="r20_roger" type="Marker3D" parent="Doors" unique_id=1270526086]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173, 0, 231)
 script = ExtResource("3")
 
-[node name="Door_seafoam_east" parent="Doors" unique_id=32166064 instance=ExtResource("4")]
+[node name="Door_seafoam_east" parent="Doors" unique_id=2013815481 instance=ExtResource("4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 246.6, 0, 242)
 target_scene = "res://scenes/interiors/seafoam_interiors.tscn"
 target_spawn = "sf_east_in"
 
-[node name="r20_entrance2" type="Marker3D" parent="Doors" unique_id=803896396]
+[node name="r20_entrance2" type="Marker3D" parent="Doors" unique_id=97227277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 246.6, 0, 243.6)
 script = ExtResource("3")
 
-[node name="Door_seafoam_west" parent="Doors" unique_id=1102249750 instance=ExtResource("4")]
+[node name="Door_seafoam_west" parent="Doors" unique_id=1389121139 instance=ExtResource("4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.4, 0, 234)
 target_scene = "res://scenes/interiors/seafoam_interiors.tscn"
 target_spawn = "sf_west_in"
 
-[node name="r20_exit2" type="Marker3D" parent="Doors" unique_id=1398184554]
+[node name="r20_exit2" type="Marker3D" parent="Doors" unique_id=1711279899]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.4, 0, 235.6)
 script = ExtResource("3")
 
-[node name="Markers" type="Node3D" parent="." unique_id=509823882]
+[node name="Markers" type="Node3D" parent="." unique_id=688051917]
 
-[node name="R20LandingEast" type="Marker3D" parent="Markers" unique_id=1440370801]
+[node name="R20LandingEast" type="Marker3D" parent="Markers" unique_id=166826885]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 248.5, 0, 242)
 
-[node name="R20LandingWest" type="Marker3D" parent="Markers" unique_id=682158696]
+[node name="R20LandingWest" type="Marker3D" parent="Markers" unique_id=576542211]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197.5, 0, 234)
 
-[node name="R20RingBarry" type="Marker3D" parent="Markers" unique_id=1530617931]
+[node name="R20RingBarry" type="Marker3D" parent="Markers" unique_id=524116533]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 311, 0, 233)
 
-[node name="R20RingDarrin" type="Marker3D" parent="Markers" unique_id=136447961]
+[node name="R20RingDarrin" type="Marker3D" parent="Markers" unique_id=246698199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 301, 0, 237)
 
-[node name="R20RingShirley" type="Marker3D" parent="Markers" unique_id=1822397463]
+[node name="R20RingShirley" type="Marker3D" parent="Markers" unique_id=1879043597]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275, 0, 235)
 
-[node name="R20RingTiffany" type="Marker3D" parent="Markers" unique_id=2080570867]
+[node name="R20RingTiffany" type="Marker3D" parent="Markers" unique_id=403502486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 196, 0, 237)
 
-[node name="R20RingIrene" type="Marker3D" parent="Markers" unique_id=1847746920]
+[node name="R20RingIrene" type="Marker3D" parent="Markers" unique_id=1115956026]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 249, 0, 243.8)
 
-[node name="R20RingRoger" type="Marker3D" parent="Markers" unique_id=994607803]
+[node name="R20RingRoger" type="Marker3D" parent="Markers" unique_id=1091803993]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, 231)
 
-[node name="R20RingNora" type="Marker3D" parent="Markers" unique_id=837556918]
+[node name="R20RingNora" type="Marker3D" parent="Markers" unique_id=461443125]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157, 0, 232)
 
-[node name="R20RingDean" type="Marker3D" parent="Markers" unique_id=1934888387]
+[node name="R20RingDean" type="Marker3D" parent="Markers" unique_id=740464721]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135, 0, 235)
 
-[node name="R20RingMissy" type="Marker3D" parent="Markers" unique_id=203300041]
+[node name="R20RingMissy" type="Marker3D" parent="Markers" unique_id=1657207979]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121, 0, 243)
 
-[node name="R20RingMelissa" type="Marker3D" parent="Markers" unique_id=981076975]
+[node name="R20RingMelissa" type="Marker3D" parent="Markers" unique_id=127811190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105, 0, 237)
 
-[node name="TallGrass" type="Node3D" parent="." unique_id=1417381852]
+[node name="TallGrass" type="Node3D" parent="." unique_id=543297909]
 
-[node name="SpawnZones" type="Node3D" parent="." unique_id=1372563265]
+[node name="SpawnZones" type="Node3D" parent="." unique_id=2134521716]
 
-[node name="R20Sea1" type="Node3D" parent="SpawnZones" unique_id=1087716855]
+[node name="R20Sea1" type="Node3D" parent="SpawnZones" unique_id=1697325325]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -110,7 +110,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea2" type="Node3D" parent="SpawnZones" unique_id=531800683]
+[node name="R20Sea2" type="Node3D" parent="SpawnZones" unique_id=1703642137]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -118,7 +118,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea3" type="Node3D" parent="SpawnZones" unique_id=1445999101]
+[node name="R20Sea3" type="Node3D" parent="SpawnZones" unique_id=1829889105]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -126,7 +126,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea4" type="Node3D" parent="SpawnZones" unique_id=1188015043]
+[node name="R20Sea4" type="Node3D" parent="SpawnZones" unique_id=678982440]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -134,7 +134,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea5" type="Node3D" parent="SpawnZones" unique_id=1467009739]
+[node name="R20Sea5" type="Node3D" parent="SpawnZones" unique_id=1676874687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -142,7 +142,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea6" type="Node3D" parent="SpawnZones" unique_id=680557408]
+[node name="R20Sea6" type="Node3D" parent="SpawnZones" unique_id=1169342802]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -150,7 +150,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea7" type="Node3D" parent="SpawnZones" unique_id=168168785]
+[node name="R20Sea7" type="Node3D" parent="SpawnZones" unique_id=921957436]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -158,7 +158,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea8" type="Node3D" parent="SpawnZones" unique_id=82745605]
+[node name="R20Sea8" type="Node3D" parent="SpawnZones" unique_id=708436065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -166,7 +166,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea9" type="Node3D" parent="SpawnZones" unique_id=1670859637]
+[node name="R20Sea9" type="Node3D" parent="SpawnZones" unique_id=1068652225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -174,7 +174,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea10" type="Node3D" parent="SpawnZones" unique_id=840048261]
+[node name="R20Sea10" type="Node3D" parent="SpawnZones" unique_id=87697660]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -182,7 +182,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea11" type="Node3D" parent="SpawnZones" unique_id=475301363]
+[node name="R20Sea11" type="Node3D" parent="SpawnZones" unique_id=1016036004]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -190,7 +190,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea12" type="Node3D" parent="SpawnZones" unique_id=737109367]
+[node name="R20Sea12" type="Node3D" parent="SpawnZones" unique_id=2036943324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -198,7 +198,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea13" type="Node3D" parent="SpawnZones" unique_id=453988753]
+[node name="R20Sea13" type="Node3D" parent="SpawnZones" unique_id=1746699249]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -206,7 +206,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea14" type="Node3D" parent="SpawnZones" unique_id=1112741700]
+[node name="R20Sea14" type="Node3D" parent="SpawnZones" unique_id=1869165004]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -214,7 +214,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea15" type="Node3D" parent="SpawnZones" unique_id=1468858115]
+[node name="R20Sea15" type="Node3D" parent="SpawnZones" unique_id=504230136]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -222,7 +222,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea16" type="Node3D" parent="SpawnZones" unique_id=895351373]
+[node name="R20Sea16" type="Node3D" parent="SpawnZones" unique_id=2002250166]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -230,7 +230,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea17" type="Node3D" parent="SpawnZones" unique_id=764987876]
+[node name="R20Sea17" type="Node3D" parent="SpawnZones" unique_id=1109459958]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -238,7 +238,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea18" type="Node3D" parent="SpawnZones" unique_id=1147615574]
+[node name="R20Sea18" type="Node3D" parent="SpawnZones" unique_id=969052967]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -246,7 +246,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea19" type="Node3D" parent="SpawnZones" unique_id=1559815605]
+[node name="R20Sea19" type="Node3D" parent="SpawnZones" unique_id=709606030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -254,7 +254,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea20" type="Node3D" parent="SpawnZones" unique_id=863461146]
+[node name="R20Sea20" type="Node3D" parent="SpawnZones" unique_id=449838208]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -262,7 +262,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea21" type="Node3D" parent="SpawnZones" unique_id=1238972045]
+[node name="R20Sea21" type="Node3D" parent="SpawnZones" unique_id=1793383393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -270,7 +270,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea22" type="Node3D" parent="SpawnZones" unique_id=1010107374]
+[node name="R20Sea22" type="Node3D" parent="SpawnZones" unique_id=281936313]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -278,7 +278,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea23" type="Node3D" parent="SpawnZones" unique_id=1924037690]
+[node name="R20Sea23" type="Node3D" parent="SpawnZones" unique_id=110935864]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -286,7 +286,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea24" type="Node3D" parent="SpawnZones" unique_id=914271632]
+[node name="R20Sea24" type="Node3D" parent="SpawnZones" unique_id=364299426]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -294,7 +294,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea25" type="Node3D" parent="SpawnZones" unique_id=595911415]
+[node name="R20Sea25" type="Node3D" parent="SpawnZones" unique_id=1841417817]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -302,7 +302,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea26" type="Node3D" parent="SpawnZones" unique_id=892751481]
+[node name="R20Sea26" type="Node3D" parent="SpawnZones" unique_id=1655389533]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -310,7 +310,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea27" type="Node3D" parent="SpawnZones" unique_id=108542889]
+[node name="R20Sea27" type="Node3D" parent="SpawnZones" unique_id=289040129]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -318,7 +318,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea28" type="Node3D" parent="SpawnZones" unique_id=170486521]
+[node name="R20Sea28" type="Node3D" parent="SpawnZones" unique_id=679417731]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -326,7 +326,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea29" type="Node3D" parent="SpawnZones" unique_id=420780093]
+[node name="R20Sea29" type="Node3D" parent="SpawnZones" unique_id=2130770791]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -334,7 +334,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea30" type="Node3D" parent="SpawnZones" unique_id=940892083]
+[node name="R20Sea30" type="Node3D" parent="SpawnZones" unique_id=1691377310]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -342,7 +342,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea31" type="Node3D" parent="SpawnZones" unique_id=310080217]
+[node name="R20Sea31" type="Node3D" parent="SpawnZones" unique_id=787458746]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -350,7 +350,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea32" type="Node3D" parent="SpawnZones" unique_id=835768662]
+[node name="R20Sea32" type="Node3D" parent="SpawnZones" unique_id=2122675969]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -358,7 +358,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea33" type="Node3D" parent="SpawnZones" unique_id=706775116]
+[node name="R20Sea33" type="Node3D" parent="SpawnZones" unique_id=1675499077]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -366,7 +366,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea34" type="Node3D" parent="SpawnZones" unique_id=1044090329]
+[node name="R20Sea34" type="Node3D" parent="SpawnZones" unique_id=226549538]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -374,7 +374,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea35" type="Node3D" parent="SpawnZones" unique_id=2094242349]
+[node name="R20Sea35" type="Node3D" parent="SpawnZones" unique_id=1959849130]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -382,7 +382,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea36" type="Node3D" parent="SpawnZones" unique_id=744947346]
+[node name="R20Sea36" type="Node3D" parent="SpawnZones" unique_id=2113318078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -390,7 +390,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea37" type="Node3D" parent="SpawnZones" unique_id=360567282]
+[node name="R20Sea37" type="Node3D" parent="SpawnZones" unique_id=1066301055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -398,7 +398,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea38" type="Node3D" parent="SpawnZones" unique_id=1406587901]
+[node name="R20Sea38" type="Node3D" parent="SpawnZones" unique_id=1014643968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -406,7 +406,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea39" type="Node3D" parent="SpawnZones" unique_id=960073863]
+[node name="R20Sea39" type="Node3D" parent="SpawnZones" unique_id=2102703841]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -414,7 +414,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea40" type="Node3D" parent="SpawnZones" unique_id=1268681818]
+[node name="R20Sea40" type="Node3D" parent="SpawnZones" unique_id=637994900]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -422,7 +422,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea41" type="Node3D" parent="SpawnZones" unique_id=837899588]
+[node name="R20Sea41" type="Node3D" parent="SpawnZones" unique_id=115441818]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -430,7 +430,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea42" type="Node3D" parent="SpawnZones" unique_id=1178639684]
+[node name="R20Sea42" type="Node3D" parent="SpawnZones" unique_id=1082030262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -438,7 +438,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea43" type="Node3D" parent="SpawnZones" unique_id=2141175063]
+[node name="R20Sea43" type="Node3D" parent="SpawnZones" unique_id=1429602340]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 191, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -446,7 +446,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea44" type="Node3D" parent="SpawnZones" unique_id=1051255095]
+[node name="R20Sea44" type="Node3D" parent="SpawnZones" unique_id=862394505]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 251, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -454,7 +454,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea45" type="Node3D" parent="SpawnZones" unique_id=142640892]
+[node name="R20Sea45" type="Node3D" parent="SpawnZones" unique_id=327482416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 251, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -462,7 +462,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea46" type="Node3D" parent="SpawnZones" unique_id=790985868]
+[node name="R20Sea46" type="Node3D" parent="SpawnZones" unique_id=1278571225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 257, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -470,7 +470,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea47" type="Node3D" parent="SpawnZones" unique_id=1731954241]
+[node name="R20Sea47" type="Node3D" parent="SpawnZones" unique_id=1780552609]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 257, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -478,7 +478,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea48" type="Node3D" parent="SpawnZones" unique_id=1715499214]
+[node name="R20Sea48" type="Node3D" parent="SpawnZones" unique_id=752576688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 257, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -486,7 +486,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea49" type="Node3D" parent="SpawnZones" unique_id=1446089489]
+[node name="R20Sea49" type="Node3D" parent="SpawnZones" unique_id=814925996]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 257, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -494,7 +494,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea50" type="Node3D" parent="SpawnZones" unique_id=1330555846]
+[node name="R20Sea50" type="Node3D" parent="SpawnZones" unique_id=1999048580]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 263, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -502,7 +502,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea51" type="Node3D" parent="SpawnZones" unique_id=1719261788]
+[node name="R20Sea51" type="Node3D" parent="SpawnZones" unique_id=2127680999]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 263, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -510,7 +510,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea52" type="Node3D" parent="SpawnZones" unique_id=496974810]
+[node name="R20Sea52" type="Node3D" parent="SpawnZones" unique_id=1911294258]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 263, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -518,7 +518,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea53" type="Node3D" parent="SpawnZones" unique_id=1989785852]
+[node name="R20Sea53" type="Node3D" parent="SpawnZones" unique_id=771629937]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 263, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -526,7 +526,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea54" type="Node3D" parent="SpawnZones" unique_id=1614363699]
+[node name="R20Sea54" type="Node3D" parent="SpawnZones" unique_id=1085634754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 269, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -534,7 +534,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea55" type="Node3D" parent="SpawnZones" unique_id=380240708]
+[node name="R20Sea55" type="Node3D" parent="SpawnZones" unique_id=806243737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 269, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -542,7 +542,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea56" type="Node3D" parent="SpawnZones" unique_id=1683280658]
+[node name="R20Sea56" type="Node3D" parent="SpawnZones" unique_id=1517496989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 269, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -550,7 +550,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea57" type="Node3D" parent="SpawnZones" unique_id=1131401649]
+[node name="R20Sea57" type="Node3D" parent="SpawnZones" unique_id=409307753]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 269, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -558,7 +558,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea58" type="Node3D" parent="SpawnZones" unique_id=1836493213]
+[node name="R20Sea58" type="Node3D" parent="SpawnZones" unique_id=809331791]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -566,7 +566,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea59" type="Node3D" parent="SpawnZones" unique_id=874239363]
+[node name="R20Sea59" type="Node3D" parent="SpawnZones" unique_id=169547649]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -574,7 +574,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea60" type="Node3D" parent="SpawnZones" unique_id=1051984165]
+[node name="R20Sea60" type="Node3D" parent="SpawnZones" unique_id=313260827]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -582,7 +582,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea61" type="Node3D" parent="SpawnZones" unique_id=801890955]
+[node name="R20Sea61" type="Node3D" parent="SpawnZones" unique_id=4837022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -590,7 +590,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea62" type="Node3D" parent="SpawnZones" unique_id=1918920378]
+[node name="R20Sea62" type="Node3D" parent="SpawnZones" unique_id=757844153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -598,7 +598,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea63" type="Node3D" parent="SpawnZones" unique_id=285644767]
+[node name="R20Sea63" type="Node3D" parent="SpawnZones" unique_id=2083829423]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -606,7 +606,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea64" type="Node3D" parent="SpawnZones" unique_id=491176694]
+[node name="R20Sea64" type="Node3D" parent="SpawnZones" unique_id=544334622]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -614,7 +614,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea65" type="Node3D" parent="SpawnZones" unique_id=1550488002]
+[node name="R20Sea65" type="Node3D" parent="SpawnZones" unique_id=1084606734]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -622,7 +622,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea66" type="Node3D" parent="SpawnZones" unique_id=432562848]
+[node name="R20Sea66" type="Node3D" parent="SpawnZones" unique_id=348375876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -630,7 +630,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea67" type="Node3D" parent="SpawnZones" unique_id=721315369]
+[node name="R20Sea67" type="Node3D" parent="SpawnZones" unique_id=1508246916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -638,7 +638,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea68" type="Node3D" parent="SpawnZones" unique_id=1215701213]
+[node name="R20Sea68" type="Node3D" parent="SpawnZones" unique_id=1059890599]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -646,7 +646,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea69" type="Node3D" parent="SpawnZones" unique_id=1027890089]
+[node name="R20Sea69" type="Node3D" parent="SpawnZones" unique_id=63167427]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -654,7 +654,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea70" type="Node3D" parent="SpawnZones" unique_id=913300896]
+[node name="R20Sea70" type="Node3D" parent="SpawnZones" unique_id=1959226855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 293, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -662,7 +662,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea71" type="Node3D" parent="SpawnZones" unique_id=1309732513]
+[node name="R20Sea71" type="Node3D" parent="SpawnZones" unique_id=820129948]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 293, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -670,7 +670,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea72" type="Node3D" parent="SpawnZones" unique_id=1401344736]
+[node name="R20Sea72" type="Node3D" parent="SpawnZones" unique_id=860449553]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 293, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -678,7 +678,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea73" type="Node3D" parent="SpawnZones" unique_id=1829440974]
+[node name="R20Sea73" type="Node3D" parent="SpawnZones" unique_id=1469248253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 293, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -686,7 +686,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea74" type="Node3D" parent="SpawnZones" unique_id=1088340450]
+[node name="R20Sea74" type="Node3D" parent="SpawnZones" unique_id=1491940598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 299, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -694,7 +694,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea75" type="Node3D" parent="SpawnZones" unique_id=1781075116]
+[node name="R20Sea75" type="Node3D" parent="SpawnZones" unique_id=1196970251]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 299, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -702,7 +702,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea76" type="Node3D" parent="SpawnZones" unique_id=190978868]
+[node name="R20Sea76" type="Node3D" parent="SpawnZones" unique_id=1354663676]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 299, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -710,7 +710,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea77" type="Node3D" parent="SpawnZones" unique_id=1842035022]
+[node name="R20Sea77" type="Node3D" parent="SpawnZones" unique_id=1476457115]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 299, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -718,7 +718,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea78" type="Node3D" parent="SpawnZones" unique_id=1070960501]
+[node name="R20Sea78" type="Node3D" parent="SpawnZones" unique_id=1761061728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 305, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -726,7 +726,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea79" type="Node3D" parent="SpawnZones" unique_id=819130972]
+[node name="R20Sea79" type="Node3D" parent="SpawnZones" unique_id=1840558424]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 305, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -734,7 +734,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea80" type="Node3D" parent="SpawnZones" unique_id=2013456776]
+[node name="R20Sea80" type="Node3D" parent="SpawnZones" unique_id=981448493]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 305, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -742,7 +742,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea81" type="Node3D" parent="SpawnZones" unique_id=1119465812]
+[node name="R20Sea81" type="Node3D" parent="SpawnZones" unique_id=1500239786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 305, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -750,7 +750,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea82" type="Node3D" parent="SpawnZones" unique_id=388551087]
+[node name="R20Sea82" type="Node3D" parent="SpawnZones" unique_id=1100392656]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 311, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -758,7 +758,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea83" type="Node3D" parent="SpawnZones" unique_id=43546576]
+[node name="R20Sea83" type="Node3D" parent="SpawnZones" unique_id=910192665]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 311, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -766,7 +766,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea84" type="Node3D" parent="SpawnZones" unique_id=365989304]
+[node name="R20Sea84" type="Node3D" parent="SpawnZones" unique_id=1197833226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 311, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -774,7 +774,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea85" type="Node3D" parent="SpawnZones" unique_id=86539181]
+[node name="R20Sea85" type="Node3D" parent="SpawnZones" unique_id=1557353760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 311, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -782,7 +782,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea86" type="Node3D" parent="SpawnZones" unique_id=260318318]
+[node name="R20Sea86" type="Node3D" parent="SpawnZones" unique_id=980768266]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 317, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -790,7 +790,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea87" type="Node3D" parent="SpawnZones" unique_id=1996376452]
+[node name="R20Sea87" type="Node3D" parent="SpawnZones" unique_id=40406338]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 317, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -798,7 +798,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea88" type="Node3D" parent="SpawnZones" unique_id=1923692498]
+[node name="R20Sea88" type="Node3D" parent="SpawnZones" unique_id=784760357]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 317, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -806,7 +806,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea89" type="Node3D" parent="SpawnZones" unique_id=643482343]
+[node name="R20Sea89" type="Node3D" parent="SpawnZones" unique_id=163876449]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 317, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -814,7 +814,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea90" type="Node3D" parent="SpawnZones" unique_id=194748850]
+[node name="R20Sea90" type="Node3D" parent="SpawnZones" unique_id=1627312324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 323, 0, 223.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -822,7 +822,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea91" type="Node3D" parent="SpawnZones" unique_id=1592579647]
+[node name="R20Sea91" type="Node3D" parent="SpawnZones" unique_id=926763999]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 323, 0, 230.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -830,7 +830,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea92" type="Node3D" parent="SpawnZones" unique_id=40044707]
+[node name="R20Sea92" type="Node3D" parent="SpawnZones" unique_id=1388335703]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 323, 0, 237.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -838,7 +838,7 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Sea93" type="Node3D" parent="SpawnZones" unique_id=1689850404]
+[node name="R20Sea93" type="Node3D" parent="SpawnZones" unique_id=383882654]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 323, 0, 244.5)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_water.json"
@@ -846,37 +846,37 @@ size = Vector2(6, 7)
 max_alive = 1
 mode = "swim"
 
-[node name="R20Roger" type="Node3D" parent="SpawnZones" unique_id=1877065325]
+[node name="R20Roger" type="Node3D" parent="SpawnZones" unique_id=393334859]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174, 0, 233)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_grove.json"
 size = Vector2(8, 6)
 max_alive = 1
 
-[node name="R20Big" type="Node3D" parent="SpawnZones" unique_id=2073404314]
+[node name="R20Big" type="Node3D" parent="SpawnZones" unique_id=982517858]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137, 0, 227)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_grove.json"
 size = Vector2(10, 6)
 max_alive = 1
 
-[node name="R20PadE" type="Node3D" parent="SpawnZones" unique_id=2045320235]
+[node name="R20PadE" type="Node3D" parent="SpawnZones" unique_id=1663522639]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 249, 0, 242)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_grove.json"
 size = Vector2(4, 6)
 max_alive = 1
 
-[node name="R20PadW" type="Node3D" parent="SpawnZones" unique_id=1335196012]
+[node name="R20PadW" type="Node3D" parent="SpawnZones" unique_id=998646484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197, 0, 234)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/route_20_grove.json"
 size = Vector2(4, 6)
 max_alive = 1
 
-[node name="NPCs" type="Node3D" parent="." unique_id=115116520]
+[node name="NPCs" type="Node3D" parent="." unique_id=2081063514]
 
-[node name="Trainer_barry" parent="NPCs" unique_id=1584427362 instance=ExtResource("6")]
+[node name="Trainer_barry" parent="NPCs" unique_id=149875891 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 311, -0.5, 233)
 script = ExtResource("7")
 trainer_id = "route20_barry"
@@ -886,7 +886,7 @@ bob_height = 0.04
 swim_sink = 0.4
 wander_radius = 2.5
 
-[node name="Trainer_darrin" parent="NPCs" unique_id=1070350787 instance=ExtResource("6")]
+[node name="Trainer_darrin" parent="NPCs" unique_id=1812238694 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 301, -0.5, 237)
 script = ExtResource("7")
 trainer_id = "route20_darrin"
@@ -896,7 +896,7 @@ bob_height = 0.04
 swim_sink = 0.4
 wander_radius = 2.5
 
-[node name="Trainer_shirley" parent="NPCs" unique_id=657247287 instance=ExtResource("6")]
+[node name="Trainer_shirley" parent="NPCs" unique_id=347000472 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275, -0.5, 235)
 script = ExtResource("7")
 trainer_id = "route20_shirley"
@@ -906,7 +906,7 @@ bob_height = 0.04
 swim_sink = 0.4
 look_mode = 1
 
-[node name="Trainer_tiffany" parent="NPCs" unique_id=696532910 instance=ExtResource("6")]
+[node name="Trainer_tiffany" parent="NPCs" unique_id=1465054975 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 197, -0.5, 237)
 script = ExtResource("7")
 trainer_id = "route20_tiffany"
@@ -916,7 +916,7 @@ bob_height = 0.04
 swim_sink = 0.4
 look_mode = 1
 
-[node name="Trainer_irene" parent="NPCs" unique_id=513122198 instance=ExtResource("6")]
+[node name="Trainer_irene" parent="NPCs" unique_id=486481291 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 249, 0, 243.8)
 script = ExtResource("7")
 trainer_id = "route20_irene"
@@ -924,7 +924,7 @@ sight = 4.0
 sprite_sheet = ExtResource("10")
 start_facing = 1
 
-[node name="Trainer_roger" parent="NPCs" unique_id=1155038945 instance=ExtResource("6")]
+[node name="Trainer_roger" parent="NPCs" unique_id=1337173924 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, 233)
 script = ExtResource("7")
 trainer_id = "route20_roger"
@@ -932,7 +932,7 @@ sight = 2.0
 sprite_sheet = ExtResource("11")
 wander_radius = 1.5
 
-[node name="Trainer_nora" parent="NPCs" unique_id=331575601 instance=ExtResource("6")]
+[node name="Trainer_nora" parent="NPCs" unique_id=1604584947 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157, -0.5, 229)
 script = ExtResource("7")
 trainer_id = "route20_nora"
@@ -941,7 +941,7 @@ sprite_sheet = ExtResource("9")
 bob_height = 0.04
 swim_sink = 0.4
 
-[node name="Trainer_dean" parent="NPCs" unique_id=829523894 instance=ExtResource("6")]
+[node name="Trainer_dean" parent="NPCs" unique_id=573929456 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135, -0.5, 235)
 script = ExtResource("7")
 trainer_id = "route20_dean"
@@ -951,14 +951,14 @@ bob_height = 0.04
 swim_sink = 0.4
 wander_radius = 2.5
 
-[node name="Trainer_missy" parent="NPCs" unique_id=1068499298 instance=ExtResource("6")]
+[node name="Trainer_missy" parent="NPCs" unique_id=1865189809 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121, 0, 243)
 script = ExtResource("7")
 trainer_id = "route20_missy"
 sight = 2.0
 sprite_sheet = ExtResource("10")
 
-[node name="Trainer_melissa" parent="NPCs" unique_id=1946616098 instance=ExtResource("6")]
+[node name="Trainer_melissa" parent="NPCs" unique_id=947385657 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105, -0.5, 237)
 script = ExtResource("7")
 trainer_id = "route20_melissa"
@@ -968,43 +968,43 @@ bob_height = 0.04
 swim_sink = 0.4
 look_mode = 2
 
-[node name="Signs" type="Node3D" parent="." unique_id=1954889499]
+[node name="Signs" type="Node3D" parent="." unique_id=1498790085]
 
-[node name="SeafoamSignE" type="Node3D" parent="Signs" unique_id=1399413619]
+[node name="SeafoamSignE" type="Node3D" parent="Signs" unique_id=125945410]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250.4, 0, 245.4)
 script = ExtResource("12")
 lines = PackedStringArray("SEAFOAM ISLANDS")
 model = "hgss/route_1/sign_route"
 model_scale = 0.8
 
-[node name="SeafoamSignW" type="Node3D" parent="Signs" unique_id=789047089]
+[node name="SeafoamSignW" type="Node3D" parent="Signs" unique_id=1526628333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 195.6, 0, 237.4)
 script = ExtResource("12")
 lines = PackedStringArray("SEAFOAM ISLANDS")
 model = "hgss/route_1/sign_route"
 model_scale = 0.8
 
-[node name="Items" type="Node3D" parent="." unique_id=842467789]
+[node name="Items" type="Node3D" parent="." unique_id=1420788882]
 
-[node name="Item_r20_stardust" type="Node3D" parent="Items" unique_id=943159716]
+[node name="Item_r20_stardust" type="Node3D" parent="Items" unique_id=922148691]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135, 0, 227)
 script = ExtResource("13")
 uid = "r20_stardust"
 item_id = "stardust"
 hidden = true
 
-[node name="Item_r20_pearl" type="Node3D" parent="Items" unique_id=485088145]
+[node name="Item_r20_pearl" type="Node3D" parent="Items" unique_id=1132483695]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 172, 0, 236.2)
 script = ExtResource("13")
 uid = "r20_pearl"
 item_id = "pearl"
 hidden = true
 
-[node name="CutTrees" type="Node3D" parent="." unique_id=932464053]
+[node name="CutTrees" type="Node3D" parent="." unique_id=309342229]
 
-[node name="Statics" type="Node3D" parent="." unique_id=841206416]
+[node name="Statics" type="Node3D" parent="." unique_id=1016182835]
 
-[node name="Static_r20_boss" type="Node3D" parent="Statics" unique_id=968325216]
+[node name="Static_r20_boss" type="Node3D" parent="Statics" unique_id=42849351]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300, 0, 236)
 script = ExtResource("14")
 uid = "r20_boss"
@@ -1013,6 +1013,6 @@ level = 38
 arena_center = Vector3(300, 0, 236)
 arena_size = Vector2(12, 12)
 
-[node name="FlagWalls" type="Node3D" parent="." unique_id=597607386]
+[node name="FlagWalls" type="Node3D" parent="." unique_id=525113717]
 
-[node name="Triggers" type="Node3D" parent="." unique_id=2046466007]
+[node name="Triggers" type="Node3D" parent="." unique_id=204196780]

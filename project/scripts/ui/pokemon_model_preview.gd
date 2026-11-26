@@ -7,14 +7,16 @@ var _preview: SubViewportContainer
 var _stage: SubViewport
 var _model: Node3D
 var _species := ""
+var _shiny := false
 var _bounds := AABB()
 var full_body := false
 
 
-func show_model(species: String) -> bool:
-	if species == _species:
+func show_model(species: String, shiny := false) -> bool:
+	if species == _species and shiny == _shiny:
 		return is_instance_valid(_model)
 	_species = species
+	_shiny = shiny
 	if is_instance_valid(_model):
 		_model.get_parent().free()
 		_model = null
@@ -49,7 +51,7 @@ func show_model(species: String) -> bool:
 		_stage.add_child(camera)
 	var source := Sprite3D.new()
 	_stage.add_child(source)
-	_model = Visual.attach(source, species, 1.0)
+	_model = Visual.attach(source, species, 1.0, shiny)
 	if _model == null:
 		source.free()
 		return false

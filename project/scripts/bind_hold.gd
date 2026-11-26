@@ -1,9 +1,16 @@
 extends Control
 
 
-const CAPTURE: = 1.1
+
+const CAPTURE: = 0.5
 const RELEASE: = 0.8
 const TICK: = 2.0
+
+
+
+const REACH_TELL: = 0.45
+const REACH_TRAVEL: = 0.45
+const REACH_STAGGER: = 0.08
 
 const ONIX_CHAIN: = [Vector2(2, 32), Vector2(5, 38), Vector2(10, 44), Vector2(16, 47), 
 	Vector2(22, 47), Vector2(28, 44), Vector2(32, 39), Vector2(29, 35), Vector2(24, 32), 
@@ -15,8 +22,12 @@ const HEADS: = {
 	"Arbok": preload("res://assets/vfx/bind/arbok_head.png"), 
 }
 const HURT_ONIX: = preload("res://assets/vfx/bind/onix_hurt.png")
-const STRANDS: = {"Tentacool": 2, "Tentacruel": 4, "Bellsprout": 2, "Weepinbell": 3, "Victreebel": 5, 
-	"Bulbasaur": 2, "Ivysaur": 3, "Venusaur": 5}
+
+const SHELL: = preload("res://assets/pokemon/shellder/pmd/Withdraw-Anim.png")
+const SHELL_FRAME: = Vector2(24, 32)
+const SHELL_SHUT: = 5
+
+const VINES_PER_GRAB: = 2
 var user: Node3D
 var foe: Node3D
 var move: Dictionary
@@ -30,6 +41,12 @@ var released: = false
 var release_time: = 0.0
 var ranged: = false
 var reaching: = false
+
+
+
+var lead: Control = null
+var followers: Array = []
+var secondary: = false
 var missed: = false
 var _done: = false
 var _positions: Array[Vector3] = []
@@ -62,20 +79,28 @@ func setup(a: Node3D, b: Node3D, mv: Dictionary, direction: Vector3) -> void :
 	strength = float(user.hp) * 0.5
 	remaining = strength
 	_battle_started = user._battle().in_battle
+
+
+	var joins_cast: bool = ranged and is_instance_valid(user.combat.binding) and user.combat.binding != self
 	for actor in [user, foe]:
 		_positions.append(actor.global_position)
 		_modes.append(actor.mode)
 		_visible.append(actor.sprite.visible)
-		actor.combat.cancel_prepare()
+		if not (actor == user and joins_cast):
+			actor.combat.cancel_prepare()
 		actor.combat.dash_t = 0.0
 		actor.combat._lunge_t = 0.0
 		actor.combat.cancel_knock()
 		actor.velocity = Vector3.ZERO
-		actor.combat.binding = self
+		if actor == user and joins_cast:
+			secondary = true
+			user.combat.extra_bindings.append(self)
+		else:
+			actor.combat.binding = self
 		actor.tree_exiting.connect(cancel, CONNECT_ONE_SHOT)
 	_snapshot()
 
-func setup_reach(a: Node3D, b: Node3D, mv: Dictionary, direction: Vector3, miss: Node) -> void :
+func setup_reach(a: Node3D, b: Node3D, mv: Dictionary, direction: Vector3, miss: Node, lead_hold: Control = null) -> void :
 	user = a
 	foe = b
 	move = mv.duplicate(true)
@@ -83,6 +108,10 @@ func setup_reach(a: Node3D, b: Node3D, mv: Dictionary, direction: Vector3, miss:
 	ranged = true
 	reaching = true
 	missed = miss != null
+	if lead_hold != null:
+		lead = lead_hold
+		lead_hold.followers.append(self)
+		return
 	_positions.append(a.global_position)
 	_modes.append(a.mode)
 	_visible.append(a.sprite.visible)
@@ -90,7 +119,16 @@ func setup_reach(a: Node3D, b: Node3D, mv: Dictionary, direction: Vector3, miss:
 	a.tree_exiting.connect(cancel, CONNECT_ONE_SHOT)
 	_battle_started = a._battle().in_battle
 
+
+func _vines_3d() -> bool:
+	return ranged and not user.species.begins_with("Tentac")
+
+
 func _ready() -> void :
+	if _vines_3d():
+		var v3: = preload("res://scripts/vfx_wrap_vines.gd").new()
+		v3.hold = self
+		get_node("/root/Vfx").root().add_child(v3)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_to_group("bind_hold")
@@ -138,6 +176,13 @@ func _sprite_image(actor: Node3D) -> Dictionary:
 func _process(delta: float) -> void :
 	if _done:
 		return
+	if lead != null:
+		if not is_instance_valid(lead) or lead._done:
+			_done = true
+			queue_free()
+		else:
+			age = lead.age
+		return
 	if not _valid():
 		cancel()
 		return
@@ -147,13 +192,15 @@ func _process(delta: float) -> void :
 	if reaching:
 		age += d
 		queue_redraw()
-		if age >= 0.32:
-			var mv: = move.duplicate(true)
+		if age >= REACH_TELL + REACH_TRAVEL + REACH_STAGGER * float(maxi(VINES_PER_GRAB - 1, 0)):
 			user.combat.binding = null
-			if not missed and is_instance_valid(foe) and foe.alive()\
-			and foe.global_position.distance_to(user.global_position) <= 6.0\
-			and (foe.global_position - user.global_position).normalized().dot(dir) > 0.8:
-				user._moves().hit(user, foe, mv, dir)
+			for h in [self] + followers:
+				if is_instance_valid(h):
+					h._finish_reach()
+			for f in followers:
+				if is_instance_valid(f):
+					f._done = true
+					f.queue_free()
 			_done = true
 			queue_free()
 		return
@@ -208,10 +255,39 @@ func pose() -> void :
 			user.label.visible = false
 		foe.sprite.visible = false
 
+
+func _finish_reach() -> void :
+	if not missed and is_instance_valid(foe) and foe.alive()\
+	and foe.global_position.distance_to(user.global_position) <= 6.0\
+	and (foe.global_position - user.global_position).normalized().dot(dir) > 0.8:
+		user._moves().hit(user, foe, move.duplicate(true), dir)
+
+
+
+func _siblings() -> Array:
+	var out: Array = []
+	if not is_instance_valid(user):
+		return out
+	var b = user.combat.binding
+	if is_instance_valid(b) and b != self and b.user == user:
+		out.append(b)
+	for h in user.combat.extra_bindings:
+		if is_instance_valid(h) and h != self:
+			out.append(h)
+	return out
+
+
+
+func _foe_gone() -> bool:
+	return not is_instance_valid(foe) or not foe.alive() or foe.evolving or _positions.size() < 2\
+	or foe.mode != _modes[1] or foe.global_position.distance_to(_positions[1]) > 0.12
+
 func damaged(actor: Node, actual: int) -> void :
 	if _done or reaching or released:
 		return
 	if actor == user:
+		if secondary:
+			return
 		remaining = maxf(0.0, remaining - float(actual))
 		if remaining <= 0.0:
 			release()
@@ -222,6 +298,8 @@ func release() -> void :
 	if released or _done:
 		return
 	released = true
+	for h in _siblings():
+		h.release()
 
 
 	for actor in [user, foe]:
@@ -231,7 +309,15 @@ func release() -> void :
 func cancel() -> void :
 	if _done:
 		return
+
+
+	var propagate: = not reaching and not _foe_gone()
+	var sibs: Array = _siblings() if propagate else []
 	_done = true
+	for f in followers:
+		if is_instance_valid(f):
+			f._done = true
+			f.queue_free()
 	for i in _visible.size():
 		var actor = [user, foe][i]
 		if is_instance_valid(actor):
@@ -242,6 +328,17 @@ func cancel() -> void :
 			actor.refresh_label()
 			if actor.tree_exiting.is_connected(cancel):
 				actor.tree_exiting.disconnect(cancel)
+	if is_instance_valid(user):
+		user.combat.extra_bindings.erase(self)
+		if not propagate and not reaching and user.combat.binding == null:
+			for h in user.combat.extra_bindings:
+				if is_instance_valid(h) and not h._done:
+					user.combat.binding = h
+					user.combat.extra_bindings.erase(h)
+					h.secondary = false
+					break
+	for h in sibs:
+		h.cancel()
 	queue_free()
 
 func _exit_tree() -> void :
@@ -267,17 +364,22 @@ func _draw() -> void :
 	var from: = cam.unproject_position(user.global_position + Vector3.UP * user.look_height() * 0.4)
 	if reaching:
 		var end: = feet - Vector2(0, foe.look_height() * ppm * 0.4)
-		_strand(from, from.lerp(end, _smooth(age / 0.24)), ppm)
+		if not _vines_3d():
+			_reach_vines(from, end, feet, ppm)
 		return
 	if age <= 0.0 or not _appearance_sampled:
 		return
 	var grip: = _smooth(age / CAPTURE) * (1.0 - _smooth(release_time / RELEASE))
 	var pulse_age: = fposmod(hold_time, 1.0)
 	var pulse: = sin(pulse_age / 0.38 * PI) if age >= CAPTURE and not released and pulse_age < 0.38 else 0.0
+	if user.species == "Shellder":
+		_draw_clamp(cam, feet, ppm, from, grip, pulse)
+		return
 	var thick: float = (10.0 if user.species == "Onix" else 11.0) * _pixel_m * ppm
 	if ranged:
-		thick = maxf(3.0, foe.look_height() * ppm * 0.19)
-		_strand(from, feet - Vector2(0, thick), ppm)
+		thick = _vine_px(ppm) * 1.4
+		if not _vines_3d():
+			_strand(from, feet - Vector2(0, thick), ppm)
 	var target_h: = _held_size.y * _vertical_ppm * 0.7
 	var rx: = maxf(target_h * 0.36 + thick * 0.18, thick * 0.85 if user.species == "Onix" else 0.0) * (1.0 - 0.14 * pulse)
 	var ry: = maxf(3.0, thick * 0.22) * (1.0 - 0.1 * pulse)
@@ -319,6 +421,29 @@ func _draw() -> void :
 		draw_rect(bar, Color("#526757"))
 		draw_rect(Rect2(bar.position, Vector2(bar.size.x * (1.0 - remaining / maxf(strength, 0.001)), bar.size.y)), Color("#edd6a2"))
 
+
+
+func _draw_clamp(cam: Camera3D, feet: Vector2, ppm: float, from: Vector2, grip: float, pulse: float) -> void :
+	var centre: = cam.unproject_position(foe.global_position + _foe_center)
+	_pic(_foe_tex, centre, _foe_size * Vector2(ppm, _vertical_ppm))
+	var side: = -1.0 if from.x > feet.x else 1.0
+	var px_m: = float(user.sprite.pixel_size)
+	var size: = SHELL_FRAME * px_m * Vector2(ppm, _vertical_ppm) * 1.15 * (1.0 - 0.1 * pulse)
+	var hung: = centre + Vector2(side * _foe_size.x * ppm * 0.34, - _foe_size.y * _vertical_ppm * 0.08)
+	var at: = from.lerp(hung, grip)
+	if pulse > 0.0:
+		at.x += sin(hold_time * 90.0) * 2.0 * pulse
+	draw_set_transform(at, 0.0, Vector2( - side, 1.0))
+	draw_texture_rect_region(SHELL, Rect2( - size * 0.5, size), Rect2(Vector2(SHELL_SHUT * SHELL_FRAME.x, 0), SHELL_FRAME))
+	draw_set_transform(Vector2.ZERO)
+	if not released:
+		var top: = minf(centre.y - _foe_size.y * _vertical_ppm * 0.6, at.y - size.y * 0.6)
+		var bar: = Rect2(feet.x - 28, top - 13, 56, 5)
+		draw_rect(bar.grow(1), Color("#182d24"))
+		draw_rect(bar, Color("#526757"))
+		draw_rect(Rect2(bar.position, Vector2(bar.size.x * (1.0 - remaining / maxf(strength, 0.001)), bar.size.y)), Color("#edd6a2"))
+
+
 func _body(points: PackedVector2Array, fronts: Array[bool], front: bool, thick: float, ppm: float, 
 		grip: float, base: Vector2, rx: float, rise: float) -> void :
 	if not ranged and user.species == "Onix":
@@ -355,22 +480,22 @@ func _body(points: PackedVector2Array, fronts: Array[bool], front: bool, thick: 
 		var at: = initial.lerp(hold_at, grip)
 		_pic(head, at, size_px, 0.16 * grip, true if grip > 0.5 else side < 0.0)
 
-func _tube(path: PackedVector2Array, thick: float, front: bool) -> void :
+func _tube(path: PackedVector2Array, thick: float, front: bool, tip_leaf: = false) -> void :
 	if path.size() < 2:
 		return
 	var tentacle: bool = user.species.begins_with("Tentac")
 	var vine: bool = ranged and not tentacle
-	var col: = Color("#51883e") if vine else (Color("#59a8c5") if tentacle else Color("#8b5cb4"))
+	var col: = Color("#3fae3f") if vine else (Color("#59a8c5") if tentacle else Color("#8b5cb4"))
 	if user.species == "Arbok":
 		col = Color("#7855a0")
 	if user.species == "Tentacruel":
 		col = Color("#c65f6c")
-	draw_polyline(path, Color("#2a203a"), maxf(2.0, thick), true)
+	draw_polyline(path, Color("#123d18") if vine else Color("#2a203a"), maxf(2.0, thick), true)
 	draw_polyline(path, col, maxf(1.5, thick * 0.76), true)
 	var highlight: = PackedVector2Array()
 	for p in path:
 		highlight.append(p - Vector2(0, thick * 0.18))
-	var light: = col.lightened(0.25) if ranged else Color("#a27bc5" if user.species == "Arbok" else "#ad7dd0")
+	var light: = Color("#8de06a") if vine else col.lightened(0.25) if ranged else Color("#a27bc5" if user.species == "Arbok" else "#ad7dd0")
 	draw_polyline(highlight, light, maxf(1.0, thick * 0.28), true)
 	if front:
 		if not ranged:
@@ -381,16 +506,100 @@ func _tube(path: PackedVector2Array, thick: float, front: bool) -> void :
 		else:
 			for i in range(4, path.size(), 12):
 				draw_circle(path[i] + Vector2(0, thick * 0.2), maxf(1.0, thick * 0.12), Color("#d9bb65") if not vine else Color("#86b758"))
+	if vine:
+		_vine_leaves(path, thick, tip_leaf)
 
-func _strand(from: Vector2, to: Vector2, ppm: float) -> void :
-	var tips: = int(STRANDS.get(user.species, 2))
+
+
+func _vine_px(ppm: float) -> float:
+	return maxf(2.0, ppm * 0.085 * 1.25 * clampf(user.look_height() / 1.4, 0.4, 1.0))
+
+
+
+
+func _side_origin(i: int, from: Vector2, to: Vector2, ppm: float) -> Vector2:
+	var w: = clampf(1.0 - absf(to.x - from.x) / maxf(user.look_height() * ppm * 1.2, 1.0), 0.0, 1.0)
+	var r: float = user.body_radius() * ppm * 1.1
+	return from + Vector2((-1.0 if i % 2 == 0 else 1.0) * r * w, 0.0)
+
+
+func _reach_vines(from: Vector2, end: Vector2, feet: Vector2, ppm: float) -> void :
+	var tips: = VINES_PER_GRAB
+	var uh: float = user.look_height() * ppm
+	var side: = -1.0 if from.x > end.x else 1.0
+
+	if age > REACH_TELL * 0.35 and age < REACH_TELL + REACH_TRAVEL:
+		var a: = clampf((age - REACH_TELL * 0.35) / (REACH_TELL * 0.3), 0.0, 1.0)
+		var ufeet: = get_viewport().get_camera_3d().unproject_position(user.global_position)
+		draw_dashed_line(ufeet, feet, Color(1.0, 0.92, 0.47, 0.5 * a), 2.0, 7.0)
 	for i in tips:
+		var t: = age - REACH_STAGGER * float(i)
+		if t < 0.0:
+			continue
+		var o: = _side_origin(i, from, end, ppm)
+		var top: = o + Vector2((-1.0 if i % 2 == 0 else 1.0) * uh * 0.18 if absf(o.x - from.x) > 1.0 else side * (uh * 0.28 + float(i) * uh * 0.22), - uh * (0.75 + 0.08 * float(i)))
+		var to: = end + Vector2(0.0, float(i) * 2.0)
+		var rise_ctl: = o + Vector2(side * uh * 0.1, - uh * 0.5)
+		var tip: Vector2
+		var ctl: Vector2
+		if t < REACH_TELL:
+
+			var q: = _smooth(t / (REACH_TELL * 0.45))
+			var sway: = sin(age * 12.0 + float(i) * 2.0) * uh * 0.07 * q
+			tip = o.lerp(top, q) + Vector2(sway, 0.0)
+			ctl = rise_ctl
+		else:
+
+
+			var u: = _smooth((t - REACH_TELL) / REACH_TRAVEL)
+			var sway0: = Vector2(sin((REACH_TELL + REACH_STAGGER * float(i)) * 12.0 + float(i) * 2.0) * uh * 0.07, 0.0) * (1.0 - u)
+			var arch: = Vector2((top.x + to.x) * 0.5, minf(top.y, to.y) - uh * 0.45)
+			tip = top * (1.0 - u) * (1.0 - u) + arch * 2.0 * (1.0 - u) * u + to * u * u + sway0
+			ctl = rise_ctl.lerp(Vector2((o.x + tip.x) * 0.5, minf(o.y, tip.y) - uh * 0.3), u)
 		var path: = PackedVector2Array()
 		for j in 25:
 			var p: = float(j) / 24.0
-			var end: = to if i == 0 else from.lerp(to, 0.72) + Vector2(0, (i - 1.0) * ppm * 0.22)
-			path.append(from.lerp(end, p) + Vector2(0, sin(p * PI) * ppm * (0.18 + float(i) * 0.08)))
-		_tube(path, maxf(3.0, ppm * 0.09), false)
+			path.append(o * (1.0 - p) * (1.0 - p) + ctl * 2.0 * (1.0 - p) * p + tip * p * p)
+		_tube(path, _vine_px(ppm), false, true)
+
+
+
+func _vine_leaves(path: PackedVector2Array, thick: float, tip_leaf: bool) -> void :
+	var n: = path.size()
+	for i in range(3, n - 2, 4):
+		var a: = (path[i + 1] - path[i - 1]).angle()
+		var w: = thick * (1.0 - 0.55 * float(i) / float(n))
+		draw_line(path[i] + Vector2.from_angle(a + PI * 0.5) * w * 0.4, path[i] + Vector2.from_angle(a - PI * 0.5) * w * 0.4, Color("#2a4a1c"), maxf(1.0, thick * 0.12))
+		if i % 8 == 3:
+			for sg in [-1.0, 1.0]:
+				var c: Vector2 = path[i] + Vector2.from_angle(a + sg * 0.9) * w * 0.55
+				_leaf(c, a + sg * 0.9, w * 0.95, w * 0.42, Color("#123d18"))
+				_leaf(c, a + sg * 0.9, w * 0.78, w * 0.3, Color("#5fd05a"))
+	if tip_leaf and n >= 3:
+		var at: = path[n - 1]
+		var ang: = (at - path[n - 3]).angle()
+		_leaf(at + Vector2.from_angle(ang) * thick * 0.9, ang, thick * 2.0, thick * 0.8, Color("#123d18"))
+		_leaf(at + Vector2.from_angle(ang) * thick * 0.9, ang, thick * 1.7, thick * 0.6, Color("#78d65f"))
+
+
+func _leaf(c: Vector2, rot: float, rx: float, ry: float, col: Color) -> void :
+	var poly: = PackedVector2Array()
+	for k in 12:
+		var th: = TAU * float(k) / 12.0
+		poly.append(c + Vector2(cos(th) * rx, sin(th) * ry).rotated(rot))
+	draw_colored_polygon(poly, col)
+
+
+func _strand(from: Vector2, to: Vector2, ppm: float) -> void :
+	var tips: = VINES_PER_GRAB
+	for i in tips:
+		var o: = _side_origin(i, from, to, ppm)
+		var path: = PackedVector2Array()
+		for j in 25:
+			var p: = float(j) / 24.0
+			var end: = to if i == 0 else o.lerp(to, 0.72) + Vector2(0, (i - 1.0) * ppm * 0.22)
+			path.append(o.lerp(end, p) + Vector2(0, sin(p * PI) * ppm * (0.18 + float(i) * 0.08)))
+		_tube(path, _vine_px(ppm), false)
 
 
 func cam_side() -> bool:

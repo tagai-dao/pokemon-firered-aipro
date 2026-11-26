@@ -18,15 +18,29 @@ extends Control
 const REASON_TEXT: = {
 	"left": "Your friend left.", 
 	"timeout": "The connection was lost.", 
-	"ice_timeout": "Couldn't connect. One of your networks blocks direct connections.", 
-	"expired": "Nobody joined. The room has closed.", 
+	"ice_timeout": "Couldn't open a direct connection.", 
+	"expired": "Nobody joined in time, so the room closed.", 
 	"not_found": "There's no room with that ID.", 
 	"bad_pin": "That PIN is wrong.", 
 	"full": "That room is already in use.", 
 	"kind": "That room is for a different activity.", 
 	"version": "Your friend's game is a different version.", 
-	"http": "Couldn't reach the server.", 
+	"http": "Couldn't reach the online server.", 
 	"cancelled": "", 
+}
+
+
+const REASON_ADVICE: = {
+	"left": "Open a new room to play again.", 
+	"timeout": "Check that your friend's game is still running.", 
+	"ice_timeout": "A firewall, a VPN or a mobile network can block it.\nTry another Wi-Fi, on either side, then connect again.", 
+	"expired": "Open a new room and share the code again.", 
+	"not_found": "Check the 6-character code and try again.", 
+	"bad_pin": "The PIN is the 4 digits your friend chose.", 
+	"full": "Ask your friend to open a new room.", 
+	"kind": "Both of you must pick TRADE or BATTLE.", 
+	"version": "Battles need both games on %s or newer.\nUpdate both games — trading still works.", 
+	"http": "Check your internet connection and try again.", 
 }
 const ID_ALPHABET: = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 const PIN_ALPHABET: = "0123456789"
@@ -736,7 +750,7 @@ func _on_battle_finished(result: String) -> void :
 	net.leave()
 	var lines: Array = []
 	if result == "aborted":
-		var text: String = String(REASON_TEXT.get(ob.reason, "")) if ob != null else ""
+		var text: String = reason_body(String(ob.reason)) if ob != null else ""
 		lines = [text if text != "" else "The battle was interrupted."]
 	if not lines.is_empty():
 		screen = "message"
@@ -796,7 +810,7 @@ func _on_closed(reason: String) -> void :
 		return
 	if _trade != null and _trade.state == TradeSession.State.DONE:
 		return
-	var text: String = String(REASON_TEXT.get(reason, REASON_TEXT["http"]))
+	var text: String = reason_body(reason)
 	if text == "":
 		close()
 		return
@@ -806,6 +820,18 @@ func _on_closed(reason: String) -> void :
 	_content.queue_redraw()
 	await _dialog.say_error(reason, text)
 	close()
+
+
+
+
+static func reason_body(reason: String) -> String:
+	var head: = String(REASON_TEXT.get(reason, REASON_TEXT["http"]))
+	if head == "":
+		return ""
+	var advice: = String(REASON_ADVICE.get(reason, ""))
+	if advice.contains("%s"):
+		advice = advice % String(ProjectSettings.get_setting("application/config/version", ""))
+	return head if advice == "" else head + "\n" + advice
 
 
 func _on_chosen(id: String) -> void :

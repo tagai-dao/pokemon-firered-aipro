@@ -38,7 +38,7 @@ var _dig_cancel: = ""
 var _dig_exit: = false
 const GROUND_BOX: = Rect2(60, 600, 180, 90)
 const IMPACT_MS: = [0, 20, 40, 60, 80, 100, 120, 160, 180, 220, 300, 360, 420, 460, 500, 660, 700, 1000]
-const SELF_SPECIES: = {"focus_energy": "Rattata", "charge": "Voltorb", "growth": "Bellsprout", "agility": "Hitmonchan", "meditate": "Hitmonlee", "curse": "Slowpoke", "helping_hand": "Nidoran F", "rain_dance": "Poliwag", "sweet_scent": "Oddish", "water_sport": "Psyduck", "foresight": "Machop", "splash": "Magikarp"}
+const SELF_SPECIES: = {"focus_energy": "Rattata", "charge": "Voltorb", "growth": "Bellsprout", "agility": "Hitmonchan", "meditate": "Hitmonlee", "curse": "Slowpoke", "helping_hand": "Nidoran F", "rain_dance": "Poliwag", "sweet_scent": "Oddish", "water_sport": "Psyduck", "mud_sport": "Geodude", "splash": "Magikarp"}
 const DEFENSE_SPECIES: = {"harden": "Metapod", "defense_curl": "Geodude", "withdraw": "Squirtle", "reflect": "Kadabra"}
 const STREAM_MOVES: = ["gust", "sand_attack", "flamethrower"]
 const STATUS_MOVES: = ["growl", "tail_whip", "leer", "scary_face", "screech", "metal_sound"]
@@ -1607,7 +1607,7 @@ func _capture_seismic_throw() -> void :
 
 
 func _revenge_foe_hit(p: Node, generation: int) -> void :
-	await Battle.fight_timer(0.12).timeout
+	await Battle.fight_wait(0.12)
 	if not is_instance_valid(p) or p != Battle.partner or p.combat.prepare_gen != generation or p.combat.prepare_id != "revenge" or not is_instance_valid(Battle.wild):
 		return
 	var incoming: Dictionary = Dex.move("tackle").duplicate(true)

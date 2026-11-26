@@ -151,7 +151,7 @@ func _sync_portrait(lift: float) -> void:
 	var art := _portrait_rect(lift).grow(-5.0)
 	_portrait.position = art.position
 	_portrait.size = art.size
-	_portrait.visible = _portrait.show_model(String(mon.art_species))
+	_portrait.visible = _portrait.show_model(String(mon.art_species), mon.shiny)
 
 
 func _portrait_rect(lift: float) -> Rect2:
@@ -209,9 +209,9 @@ func _draw() -> void :
 	elif selected:
 		draw_style_box(UiKit.pill(UiKit.accent_light(), UiKit.accent_border(), 12), r)
 	var f: = UiKit.body_font()
-	var icon: = PokemonSprites.icon_fitted(m.art_species, 60)
+	var icon: = PokemonSprites.icon_fitted(m.art_species, 60, 0.95, m.shiny)
 	if icon:
-		var t: = PokemonSprites.tint(m.art_species)
+		var t: = PokemonSprites.tint(m.art_species, m.shiny)
 		if m.hp <= 0:
 			t = Color(0.4, 0.4, 0.4)
 		draw_texture_rect(icon, Rect2(Vector2(12, (size.y - 60) * 0.5), Vector2(60, 60)), false, t)
@@ -299,13 +299,13 @@ func _draw_card() -> void :
 
 	var frame := _portrait_rect(lift)
 	draw_style_box(UiKit.pill(UiKit.SLATE_100, UiKit.SLATE_300, 12), frame)
-	var tint: = PokemonSprites.tint(m.art_species)
+	var tint: = PokemonSprites.tint(m.art_species, m.shiny)
 	if fainted:
 		tint = Color(0.45, 0.45, 0.45)
 	var dst := frame.grow(-5.0)
 	if (not is_instance_valid(_portrait) or not _portrait.visible) and not PokemonSprites.draw_pmd(
-			self, m.art_species, dst, Time.get_ticks_msec() / 1000.0, tint, fainted, true):
-		var icon: = PokemonSprites.icon_fitted(m.art_species, 64)
+			self, m.art_species, dst, Time.get_ticks_msec() / 1000.0, tint, fainted, m.shiny, true):
+		var icon: = PokemonSprites.icon_fitted(m.art_species, 64, 0.95, m.shiny)
 		if icon:
 			draw_texture_rect(icon, Rect2(frame.get_center() - Vector2(32, 32), Vector2(64, 64)), false, tint)
 

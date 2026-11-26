@@ -49,6 +49,17 @@ var hopping: = false
 
 var mount: Node3D = null
 
+
+const SHORE_REACH: = 2.2
+
+
+
+
+static func shore_hop_reach(from: Vector3, dry: Vector2) -> bool:
+	return dry.is_finite() and dry.distance_to(Vector2(from.x, from.z)) <= SHORE_REACH
+
+
+
 var _ride_mode: = "land"
 var _ride_notice_at: = -3000
 
@@ -106,6 +117,34 @@ func _update_mount_water(delta: float, dir: Vector3, moving: bool) -> void :
 		sprite.position = seat - Vector3(0.0, minf(mount.sink(), maxf(seat.y, 0.0)), 0.0)
 	sprite.frame = row * 3
 
+
+
+var seat_offset: = Vector3(0.0, 0.0, 0.0)
+
+
+var seat_rows: = 29
+
+var seated: = false:
+	set(v):
+		seated = v
+		if not v:
+
+			sprite.region_enabled = false
+			sprite.hframes = 3
+			sprite.vframes = 4
+			sprite.offset = Vector2(0.0, 16.0)
+
+
+
+func _pose_seated() -> void :
+	velocity = Vector3.ZERO
+	sprite.texture = _walk_tex
+	sprite.hframes = 1
+	sprite.vframes = 1
+	sprite.region_enabled = true
+	sprite.region_rect = Rect2(0.0, row * 32.0, 32.0, seat_rows)
+	sprite.offset = Vector2(0.0, 32.0 - seat_rows * 0.5)
+	sprite.position = seat_offset
 
 
 const FLY_HEIGHT: = 3.0
@@ -221,6 +260,11 @@ func _physics_process(delta: float) -> void :
 
 
 func _advance(delta: float) -> void :
+	if seated:
+
+		velocity = Vector3.ZERO
+		_pose_seated()
+		return
 	_enforce_cycling_road()
 	if controls_enabled:
 		_poll_registered()
@@ -254,7 +298,7 @@ func _advance(delta: float) -> void :
 	velocity.z = world_dir.y * speed
 	if mount != null and String(mount.mode) == "both" and _ride_mode == "land" and velocity.length() > 0.01:
 		var ahead: = global_position + velocity.normalized() * 0.8
-		if Water.surface(Game.water_rects(), ahead.x, ahead.z) != Water.Surface.GROUND:
+		if not _ground_at(ahead.x, ahead.z):
 			_ride_badge_notice("Fuchsia", String(mount.species))
 	if mount != null and _ride_mode == "water" and velocity.length() > 0.01:
 
@@ -317,13 +361,15 @@ func _advance(delta: float) -> void :
 	if mount != null:
 
 
-		var wet: bool = _ride_mode != "land"\
-		and Water.surface(Game.water_rects(), global_position.x, global_position.z) != Water.Surface.GROUND
+		var wet: bool = _ride_mode != "land" and not _ground_at(global_position.x, global_position.z)
 
 
 		if wet and _ride_mode == "both" and is_on_wall() and not hopping:
 			var dry: = Water.nearest_ground(Game.water_rects(), global_position.x, global_position.z)
-			if dry.is_finite():
+
+
+
+			if shore_hop_reach(global_position, dry):
 				hop(Vector3(dry.x, Game.ground_y(Vector3(dry.x, global_position.y + 2.0, dry.y), global_position.y) + 0.02, dry.y), true)
 				return
 		_update_mount_water(delta, Vector3(world_dir.x, 0.0, world_dir.y), moving)
@@ -379,6 +425,9 @@ func _advance(delta: float) -> void :
 					Game.rest_with(_focus_npc.follow_slot)
 				else:
 					Game.pet(_focus_npc.follow_slot)
+		elif _focus_npc.has_method("sit_down"):
+			if Input.is_action_just_pressed("interact"):
+				_focus_npc.sit_down(self)
 		elif Input.is_action_just_pressed("interact"):
 			Game.start_dialogue(_focus_npc)
 
@@ -547,6 +596,31 @@ func facing_vector() -> Vector3:
 	return ROW_VEC[row]
 
 
+var _cover_material: ShaderMaterial
+var _cover_meshes: Array[MeshInstance3D] = []
+var _cover_active := false
+
+func supports_cover_outline() -> bool:
+	return is_instance_valid(_model_visual) and _model_visual.is_visible_in_tree() and not _model_visual.is_in_group("pending_web_model")
+
+func set_cover_outline(active: bool) -> void:
+	if active == _cover_active or not is_instance_valid(_model_visual):
+		return
+	if active and _cover_meshes.is_empty():
+		for mesh in preload("res://scripts/world/props.gd").meshes(_model_visual):
+			if mesh.material_overlay == null:
+				_cover_meshes.append(mesh)
+		if _cover_meshes.is_empty():
+			return
+		_cover_material = ShaderMaterial.new()
+		_cover_material.shader = preload("res://shaders/player_cover.gdshader")
+		_cover_material.render_priority = 2
+	_cover_active = active
+	for mesh in _cover_meshes:
+		if is_instance_valid(mesh):
+			mesh.material_overlay = _cover_material if active else null
+
+
 func _update_model_visual(delta: float, moving: bool) -> void:
 	if not is_instance_valid(_model_visual):
 		return
@@ -613,12 +687,18 @@ func mount_up(slot: int) -> bool:
 		return false
 	var sp: = ""
 	var c = Game.companions.get(slot) if Game.companions != null else null
+	var mon = null
+	if slot >= 0 and slot < Game.party.size():
+		mon = Game.party[slot]
+	elif c != null and is_instance_valid(c):
+		mon = c.mon
 	if c != null and is_instance_valid(c):
 		sp = String(c.species)
-	elif slot >= 0 and slot < Game.party.size():
-		sp = String(Game.party[slot].species)
+	elif mon != null:
+		sp = String(mon.species)
 	var rig: = MountRig.new()
-	if not rig.setup(sp):
+
+	if not rig.setup(sp, mon != null and bool(mon.shiny)):
 		rig.queue_free()
 		return false
 	if rig.air and not Game.flags.get("volcano_badge", false):
@@ -629,7 +709,7 @@ func mount_up(slot: int) -> bool:
 	if ride_mode != "land" and not Game.flags.get("soul_badge", false):
 
 		var at: Vector3 = c.global_position if is_instance_valid(c) else global_position
-		if ride_mode == "water" or Water.surface(Game.water_rects(), at.x, at.z) != Water.Surface.GROUND:
+		if ride_mode == "water" or not _ground_at(at.x, at.z):
 			_ride_badge_notice("Fuchsia", sp)
 			rig.queue_free()
 			return false
@@ -682,7 +762,7 @@ func is_flying() -> bool:
 
 
 func _landing_spot() -> Vector3:
-	if Water.surface(Game.water_rects(), global_position.x, global_position.z) != Water.Surface.GROUND:
+	if not _ground_at(global_position.x, global_position.z):
 		return Vector3.INF
 	return Vector3(global_position.x, _ground_below() + 0.02, global_position.z)
 
@@ -843,6 +923,14 @@ func _poll_flashlight() -> void :
 
 
 
+
+
+
+func _ground_at(x: float, z: float) -> bool:
+	return Game.surface_at(x, z) == Water.Surface.GROUND
+
+
+
 func on_cycling_road() -> bool:
 	return not _indoors() and Game.item_count("bicycle") > 0 and CyclingRoad.contains(global_position.x, global_position.z)
 
@@ -870,7 +958,7 @@ func toggle_bike() -> String:
 		Game.biking = false
 		return ""
 	if mount != null or _indoors() or hopping or Battle.in_battle or Game.is_busy()\
-	or Water.surface(Game.water_rects(), global_position.x, global_position.z) != Water.Surface.GROUND:
+	or not _ground_at(global_position.x, global_position.z):
 		return "You can't use it here."
 	Game.biking = true
 	return ""

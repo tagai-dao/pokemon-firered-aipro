@@ -112,7 +112,7 @@ func _build_mesh() -> QuadMesh:
 	m.billboard_keep_scale = true
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.vertex_color_use_as_albedo = true
-	m.fog_enabled = false
+	m.disable_fog = true
 	m.albedo_color = Color(FLAKE_COLOR.r, FLAKE_COLOR.g, FLAKE_COLOR.b, FLAKE_ALPHA)
 	m.albedo_texture = tex
 	m.emission_enabled = true

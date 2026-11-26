@@ -22,445 +22,445 @@
 [ext_resource type="Texture2D" uid="uid://dup4crndo4a0y" path="res://assets/sprites/npc_youngster.png" id="20"]
 [ext_resource type="Script" uid="uid://duiuago7coixe" path="res://scripts/world/item_pickup.gd" id="21"]
 
-[node name="Zone_celadon_city" type="Node3D" unique_id=1831189147]
+[node name="Zone_celadon_city" type="Node3D" unique_id=1963771767]
 script = ExtResource("1")
 zone_id = "celadon_city"
 display_name = "CELADON CITY"
 
-[node name="World" type="Node3D" parent="." unique_id=957402898]
+[node name="World" type="Node3D" parent="." unique_id=1070590924]
 script = ExtResource("2")
 map_file = "res://data/maps/celadon_city.json"
 
-[node name="Doors" type="Node3D" parent="." unique_id=980365035]
+[node name="Doors" type="Node3D" parent="." unique_id=1517189286]
 
-[node name="Door_dept_store" parent="Doors" unique_id=1197160156 instance=ExtResource("3")]
+[node name="Door_dept_store" parent="Doors" unique_id=854334307 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 290, 0, -283.85)
 target_scene = "res://scenes/interiors/celadon_dept_interiors.tscn"
 target_spawn = "cd_1f_in"
 
-[node name="cd_1f_door" type="Marker3D" parent="Doors" unique_id=1137088377]
+[node name="cd_1f_door" type="Marker3D" parent="Doors" unique_id=1929772958]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 290, 0, -282.4)
 script = ExtResource("4")
 
-[node name="Door_mansion" parent="Doors" unique_id=1388459625 instance=ExtResource("3")]
+[node name="Door_mansion" parent="Doors" unique_id=1776170141 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 325, 0, -283.85)
 target_scene = "res://scenes/interiors/celadon_mansion_interiors.tscn"
 target_spawn = "cm_1f_in"
 
-[node name="cm_1f_door" type="Marker3D" parent="Doors" unique_id=1492164131]
+[node name="cm_1f_door" type="Marker3D" parent="Doors" unique_id=1323309338]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 325, 0, -282.4)
 script = ExtResource("4")
 
-[node name="Door_pokecenter" parent="Doors" unique_id=1717229322 instance=ExtResource("3")]
+[node name="Door_pokecenter" parent="Doors" unique_id=1347191160 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 359, 0, -283.85)
 target_scene = "res://scenes/interiors/celadon_interiors.tscn"
 target_spawn = "cl_center_in"
 
-[node name="cl_center_door" type="Marker3D" parent="Doors" unique_id=110136172]
+[node name="cl_center_door" type="Marker3D" parent="Doors" unique_id=816343940]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 359, 0, -282.4)
 script = ExtResource("4")
 
-[node name="Door_game_corner" parent="Doors" unique_id=485059511 instance=ExtResource("3")]
+[node name="Door_game_corner" parent="Doors" unique_id=752576008 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 332.5, 0, -261.35)
 target_scene = "res://scenes/interiors/celadon_interiors.tscn"
 target_spawn = "cl_gamecorner_in"
 
-[node name="cl_gamecorner_door" type="Marker3D" parent="Doors" unique_id=2102614839]
+[node name="cl_gamecorner_door" type="Marker3D" parent="Doors" unique_id=2004026991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 332.5, 0, -259.9)
 script = ExtResource("4")
 
-[node name="Door_prize_room" parent="Doors" unique_id=831633870 instance=ExtResource("3")]
+[node name="Door_prize_room" parent="Doors" unique_id=1119544247 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344, 0, -261.35)
 target_scene = "res://scenes/interiors/celadon_interiors.tscn"
 target_spawn = "cl_prize_in"
 
-[node name="cl_prize_door" type="Marker3D" parent="Doors" unique_id=74824790]
+[node name="cl_prize_door" type="Marker3D" parent="Doors" unique_id=1229837605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344, 0, -259.9)
 script = ExtResource("4")
 
-[node name="Door_restaurant" parent="Doors" unique_id=1163135213 instance=ExtResource("3")]
+[node name="Door_restaurant" parent="Doors" unique_id=1539351938 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 338.5, 0, -248.35)
 target_scene = "res://scenes/interiors/celadon_interiors.tscn"
 target_spawn = "cl_restaurant_in"
 
-[node name="cl_restaurant_door" type="Marker3D" parent="Doors" unique_id=1916634682]
+[node name="cl_restaurant_door" type="Marker3D" parent="Doors" unique_id=928292390]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 338.5, 0, -246.9)
 script = ExtResource("4")
 
-[node name="Door_house" parent="Doors" unique_id=836777327 instance=ExtResource("3")]
+[node name="Door_house" parent="Doors" unique_id=767445667 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 347.5, 0, -248.35)
 target_scene = "res://scenes/interiors/celadon_interiors.tscn"
 target_spawn = "cl_house_in"
 
-[node name="cl_house_door" type="Marker3D" parent="Doors" unique_id=2008565063]
+[node name="cl_house_door" type="Marker3D" parent="Doors" unique_id=675157028]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 347.5, 0, -246.9)
 script = ExtResource("4")
 
-[node name="Door_hotel" parent="Doors" unique_id=1303492507 instance=ExtResource("3")]
+[node name="Door_hotel" parent="Doors" unique_id=1588268898 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 362.5, 0, -248.35)
 target_scene = "res://scenes/interiors/celadon_interiors.tscn"
 target_spawn = "cl_hotel_in"
 
-[node name="cl_hotel_door" type="Marker3D" parent="Doors" unique_id=1450086632]
+[node name="cl_hotel_door" type="Marker3D" parent="Doors" unique_id=317901986]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 362.5, 0, -246.9)
 script = ExtResource("4")
 
-[node name="Door_gym" parent="Doors" unique_id=1307844525 instance=ExtResource("3")]
+[node name="Door_gym" parent="Doors" unique_id=1254931108 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281, 0, -262.35)
 target_scene = "res://scenes/interiors/celadon_gym_interiors.tscn"
 target_spawn = "cg_gym_in"
 
-[node name="cg_gym_door" type="Marker3D" parent="Doors" unique_id=79245242]
+[node name="cg_gym_door" type="Marker3D" parent="Doors" unique_id=106699268]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281, 0, -260.9)
 script = ExtResource("4")
 
-[node name="Door_shop_1_flowers" type="Node3D" parent="Doors" unique_id=357483379]
+[node name="Door_shop_1_flowers" type="Node3D" parent="Doors" unique_id=1277727534]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 284.027, 0, -283.1)
 script = ExtResource("5")
 title = "FLOWERS"
 lines = PackedStringArray("Roses, tulips and lilies fill the window.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_2_bakery" type="Node3D" parent="Doors" unique_id=1867175361]
+[node name="Door_shop_2_bakery" type="Node3D" parent="Doors" unique_id=869122899]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 296.167, 0, -283.1)
 script = ExtResource("5")
 title = "BAKERY"
 lines = PackedStringArray("Warm bread smell drifts out. Sold out for today.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_3_boutique" type="Node3D" parent="Doors" unique_id=950535612]
+[node name="Door_shop_3_boutique" type="Node3D" parent="Doors" unique_id=810016682]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 299.673, 0, -283.1)
 script = ExtResource("5")
 title = "BOUTIQUE"
 lines = PackedStringArray("Spring fashions in the window.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_4_café" type="Node3D" parent="Doors" unique_id=2005223794]
+[node name="Door_shop_4_café" type="Node3D" parent="Doors" unique_id=502443179]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 303.433, 0, -283.1)
 script = ExtResource("5")
 title = "CAFÉ"
 lines = PackedStringArray("A card on the door: \'Back in five minutes.\'", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_5_toys" type="Node3D" parent="Doors" unique_id=1594828333]
+[node name="Door_shop_5_toys" type="Node3D" parent="Doors" unique_id=455536709]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 307.142, 0, -283.1)
 script = ExtResource("5")
 title = "TOYS"
 lines = PackedStringArray("Plush POKéMON fill the window.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_6_books" type="Node3D" parent="Doors" unique_id=251439609]
+[node name="Door_shop_6_books" type="Node3D" parent="Doors" unique_id=1383461384]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 310.759, 0, -283.1)
 script = ExtResource("5")
 title = "BOOKS"
 lines = PackedStringArray("A shelf of trainer guides in the window.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_7_shoes" type="Node3D" parent="Doors" unique_id=1782884128]
+[node name="Door_shop_7_shoes" type="Node3D" parent="Doors" unique_id=776848634]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 314.271, 0, -283.1)
 script = ExtResource("5")
 title = "SHOES"
 lines = PackedStringArray("Running shoes! Sale on every size.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_8_teas" type="Node3D" parent="Doors" unique_id=533979844]
+[node name="Door_shop_8_teas" type="Node3D" parent="Doors" unique_id=73147856]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 317.875, 0, -283.1)
 script = ExtResource("5")
 title = "TEAS"
 lines = PackedStringArray("Herbal tea brewed fresh. Come back later.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_9_candy" type="Node3D" parent="Doors" unique_id=2078158775]
+[node name="Door_shop_9_candy" type="Node3D" parent="Doors" unique_id=1474860880]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 329.175, 0, -283.1)
 script = ExtResource("5")
 title = "CANDY"
 lines = PackedStringArray("Jars of sweets line the window.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_10_salon" type="Node3D" parent="Doors" unique_id=396769357]
+[node name="Door_shop_10_salon" type="Node3D" parent="Doors" unique_id=2267547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 332.631, 0, -283.1)
 script = ExtResource("5")
 title = "SALON"
 lines = PackedStringArray("Please ring for an appointment.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_11_photo" type="Node3D" parent="Doors" unique_id=711495120]
+[node name="Door_shop_11_photo" type="Node3D" parent="Doors" unique_id=1643088340]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 336.086, 0, -283.1)
 script = ExtResource("5")
 title = "PHOTO"
 lines = PackedStringArray("Photo prints while you wait... usually.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_12_deli" type="Node3D" parent="Doors" unique_id=865496093]
+[node name="Door_shop_12_deli" type="Node3D" parent="Doors" unique_id=1294777876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 339.615, 0, -283.1)
 script = ExtResource("5")
 title = "DELI"
 lines = PackedStringArray("Cheese, ham and fresh rolls. Closed right now.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_13_gems" type="Node3D" parent="Doors" unique_id=1510322349]
+[node name="Door_shop_13_gems" type="Node3D" parent="Doors" unique_id=1747429682]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 343.001, 0, -283.1)
 script = ExtResource("5")
 title = "GEMS"
 lines = PackedStringArray("A single ring glitters behind the glass.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_14_fruit" type="Node3D" parent="Doors" unique_id=320567618]
+[node name="Door_shop_14_fruit" type="Node3D" parent="Doors" unique_id=1504437484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346.507, 0, -283.1)
 script = ExtResource("5")
 title = "FRUIT"
 lines = PackedStringArray("Crates of fruit stand out front.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_15_noodles" type="Node3D" parent="Doors" unique_id=908523074]
+[node name="Door_shop_15_noodles" type="Node3D" parent="Doors" unique_id=1358873752]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350.267, 0, -283.1)
 script = ExtResource("5")
 title = "NOODLES"
 lines = PackedStringArray("The lunch rush is over. Back this evening.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_16_clothes" type="Node3D" parent="Doors" unique_id=83493873]
+[node name="Door_shop_16_clothes" type="Node3D" parent="Doors" unique_id=1332667246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 353.976, 0, -283.1)
 script = ExtResource("5")
 title = "CLOTHES"
 lines = PackedStringArray("Jackets and scarves on mannequins.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_17_pizza" type="Node3D" parent="Doors" unique_id=1245455600]
+[node name="Door_shop_17_pizza" type="Node3D" parent="Doors" unique_id=1016438102]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 364.14, 0, -283.1)
 script = ExtResource("5")
 title = "PIZZA"
 lines = PackedStringArray("The oven is cold. Back at six.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_18_sushi" type="Node3D" parent="Doors" unique_id=719806117]
+[node name="Door_shop_18_sushi" type="Node3D" parent="Doors" unique_id=1881387219]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 367.652, 0, -283.1)
 script = ExtResource("5")
 title = "SUSHI"
 lines = PackedStringArray("Plastic sushi in the window looks real.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_19_hats" type="Node3D" parent="Doors" unique_id=1085784114]
+[node name="Door_shop_19_hats" type="Node3D" parent="Doors" unique_id=885528544]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 371.256, 0, -283.1)
 script = ExtResource("5")
 title = "HATS"
 lines = PackedStringArray("A hat for every head.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_20_music" type="Node3D" parent="Doors" unique_id=537056990]
+[node name="Door_shop_20_music" type="Node3D" parent="Doors" unique_id=510492565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 374.966, 0, -283.1)
 script = ExtResource("5")
 title = "MUSIC"
 lines = PackedStringArray("A guitar hangs in the window.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_21_games" type="Node3D" parent="Doors" unique_id=1892601650]
+[node name="Door_shop_21_games" type="Node3D" parent="Doors" unique_id=1570250128]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 378.422, 0, -283.1)
 script = ExtResource("5")
 title = "GAMES"
 lines = PackedStringArray("Board games stacked to the ceiling.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_22_sweets" type="Node3D" parent="Doors" unique_id=2053008460]
+[node name="Door_shop_22_sweets" type="Node3D" parent="Doors" unique_id=63867633]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 324.08, 0, -260.6)
 script = ExtResource("5")
 title = "SWEETS"
 lines = PackedStringArray("Cakes under glass. Sold out.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_23_tailor" type="Node3D" parent="Doors" unique_id=368551854]
+[node name="Door_shop_23_tailor" type="Node3D" parent="Doors" unique_id=1749733181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 327.609, 0, -260.6)
 script = ExtResource("5")
 title = "TAILOR"
 lines = PackedStringArray("Suits pinned and waiting for pickup.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_24_cheese" type="Node3D" parent="Doors" unique_id=1913134579]
+[node name="Door_shop_24_cheese" type="Node3D" parent="Doors" unique_id=287913327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 338.826, 0, -260.6)
 script = ExtResource("5")
 title = "CHEESE"
 lines = PackedStringArray("A wheel of cheese as big as a table.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_25_fish" type="Node3D" parent="Doors" unique_id=2059321063]
+[node name="Door_shop_25_fish" type="Node3D" parent="Doors" unique_id=328556223]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 371.491, 0, -260.6)
 script = ExtResource("5")
 title = "FISH"
 lines = PackedStringArray("The fish counter is empty.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_26_gifts" type="Node3D" parent="Doors" unique_id=1044602095]
+[node name="Door_shop_26_gifts" type="Node3D" parent="Doors" unique_id=467296934]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 375.251, 0, -260.6)
 script = ExtResource("5")
 title = "GIFTS"
 lines = PackedStringArray("Gift boxes tied with ribbon.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_27_watches" type="Node3D" parent="Doors" unique_id=1194231178]
+[node name="Door_shop_27_watches" type="Node3D" parent="Doors" unique_id=87538711]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 378.96, 0, -260.6)
 script = ExtResource("5")
 title = "WATCHES"
 lines = PackedStringArray("Every clock shows a different time.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_28_soda" type="Node3D" parent="Doors" unique_id=1576097797]
+[node name="Door_shop_28_soda" type="Node3D" parent="Doors" unique_id=1296043149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 343, 0, -247.6)
 script = ExtResource("5")
 title = "SODA"
 lines = PackedStringArray("A fizzy drinks poster in the window.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_29_pasta" type="Node3D" parent="Doors" unique_id=1575421971]
+[node name="Door_shop_29_pasta" type="Node3D" parent="Doors" unique_id=1601815704]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 351.208, 0, -247.6)
 script = ExtResource("5")
 title = "PASTA"
 lines = PackedStringArray("Fresh pasta, made every morning.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_30_kites" type="Node3D" parent="Doors" unique_id=530921332]
+[node name="Door_shop_30_kites" type="Node3D" parent="Doors" unique_id=1222239610]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 354.812, 0, -247.6)
 script = ExtResource("5")
 title = "KITES"
 lines = PackedStringArray("Kites of every colour hang inside.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_31_sports" type="Node3D" parent="Doors" unique_id=1208913658]
+[node name="Door_shop_31_sports" type="Node3D" parent="Doors" unique_id=665619028]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 358.522, 0, -247.6)
 script = ExtResource("5")
 title = "SPORTS"
 lines = PackedStringArray("Rackets and balls in the window.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_32_party" type="Node3D" parent="Doors" unique_id=1848816375]
+[node name="Door_shop_32_party" type="Node3D" parent="Doors" unique_id=1706375255]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 367.862, 0, -247.6)
 script = ExtResource("5")
 title = "PARTY"
 lines = PackedStringArray("Balloons and streamers inside.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_33_tools" type="Node3D" parent="Doors" unique_id=64323062]
+[node name="Door_shop_33_tools" type="Node3D" parent="Doors" unique_id=1444800632]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 324.433, 0, -274.9)
 script = ExtResource("5")
 title = "TOOLS"
 lines = PackedStringArray("Hammers and saws on the wall.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_34_linen" type="Node3D" parent="Doors" unique_id=2004643999]
+[node name="Door_shop_34_linen" type="Node3D" parent="Doors" unique_id=492326364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 327.783, 0, -274.9)
 script = ExtResource("5")
 title = "LINEN"
 lines = PackedStringArray("Neatly folded sheets and towels.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_35_grill" type="Node3D" parent="Doors" unique_id=1795209045]
+[node name="Door_shop_35_grill" type="Node3D" parent="Doors" unique_id=759007646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 331.133, 0, -274.9)
 script = ExtResource("5")
 title = "GRILL"
 lines = PackedStringArray("The smell of barbecue lingers.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_36_diner" type="Node3D" parent="Doors" unique_id=869938659]
+[node name="Door_shop_36_diner" type="Node3D" parent="Doors" unique_id=1938011270]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 334.607, 0, -274.9)
 script = ExtResource("5")
 title = "DINER"
 lines = PackedStringArray("A neon \'open\' sign, switched off.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_37_maps" type="Node3D" parent="Doors" unique_id=376284804]
+[node name="Door_shop_37_maps" type="Node3D" parent="Doors" unique_id=591680235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 338.225, 0, -274.9)
 script = ExtResource("5")
 title = "MAPS"
 lines = PackedStringArray("Maps of KANTO fill the window.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_38_crafts" type="Node3D" parent="Doors" unique_id=119043802]
+[node name="Door_shop_38_crafts" type="Node3D" parent="Doors" unique_id=2004605023]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.824, 0, -274.9)
 script = ExtResource("5")
 title = "CRAFTS"
 lines = PackedStringArray("Yarn, beads and paint pots.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_39_coffee" type="Node3D" parent="Doors" unique_id=97194538]
+[node name="Door_shop_39_coffee" type="Node3D" parent="Doors" unique_id=268939320]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 374.05, 0, -274.9)
 script = ExtResource("5")
 title = "COFFEE"
 lines = PackedStringArray("The espresso machine hums inside.", "The shop is closed for now.")
 model = ""
 
-[node name="Door_shop_40_meats" type="Node3D" parent="Doors" unique_id=74062722]
+[node name="Door_shop_40_meats" type="Node3D" parent="Doors" unique_id=365572701]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 377.699, 0, -274.9)
 script = ExtResource("5")
 title = "MEATS"
 lines = PackedStringArray("Sausages hang in the window.", "The shop is closed for now.")
 model = ""
 
-[node name="cc_east" type="Marker3D" parent="Doors" unique_id=929783595]
+[node name="cc_east" type="Marker3D" parent="Doors" unique_id=348221930]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 376, 0, -279)
 script = ExtResource("4")
 
-[node name="cc_store" type="Marker3D" parent="Doors" unique_id=2116528567]
+[node name="cc_store" type="Marker3D" parent="Doors" unique_id=1436530823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 290, 0, -279)
 script = ExtResource("4")
 
-[node name="cc_mansion" type="Marker3D" parent="Doors" unique_id=638890234]
+[node name="cc_mansion" type="Marker3D" parent="Doors" unique_id=1385526452]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 325, 0, -279)
 script = ExtResource("4")
 
-[node name="cc_center" type="Marker3D" parent="Doors" unique_id=837053121]
+[node name="cc_center" type="Marker3D" parent="Doors" unique_id=1745959231]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 359, 0, -279)
 script = ExtResource("4")
 
-[node name="cc_west" type="Marker3D" parent="Doors" unique_id=333760704]
+[node name="cc_west" type="Marker3D" parent="Doors" unique_id=334744371]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 272, 0, -260)
 script = ExtResource("4")
 
-[node name="cc_gym" type="Marker3D" parent="Doors" unique_id=805921650]
+[node name="cc_gym" type="Marker3D" parent="Doors" unique_id=1111959074]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281, 0, -260)
 script = ExtResource("4")
 
-[node name="cc_game_corner" type="Marker3D" parent="Doors" unique_id=780081367]
+[node name="cc_game_corner" type="Marker3D" parent="Doors" unique_id=113774184]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 332.5, 0, -257)
 script = ExtResource("4")
 
-[node name="cc_hotel" type="Marker3D" parent="Doors" unique_id=1994805066]
+[node name="cc_hotel" type="Marker3D" parent="Doors" unique_id=1668474585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 362.5, 0, -244)
 script = ExtResource("4")
 
-[node name="cc_garden" type="Marker3D" parent="Doors" unique_id=867445611]
+[node name="cc_garden" type="Marker3D" parent="Doors" unique_id=671857905]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 296, 0, -262)
 script = ExtResource("4")
 
-[node name="cc_east_park" type="Marker3D" parent="Doors" unique_id=1324097901]
+[node name="cc_east_park" type="Marker3D" parent="Doors" unique_id=2054990044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 361, 0, -262.5)
 script = ExtResource("4")
 
-[node name="cc_park" type="Marker3D" parent="Doors" unique_id=48636631]
+[node name="cc_park" type="Marker3D" parent="Doors" unique_id=908142487]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 345, 0, -236)
 script = ExtResource("4")
 
-[node name="TallGrass" type="Node3D" parent="." unique_id=513345945]
+[node name="TallGrass" type="Node3D" parent="." unique_id=135563862]
 
-[node name="Grass1" type="Area3D" parent="TallGrass" unique_id=775969257]
+[node name="Grass1" type="Area3D" parent="TallGrass" unique_id=1252994535]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 277, 0, -250.5)
 script = ExtResource("6")
 size = Vector2(14, 9)
 encounter_table = "res://data/encounters/celadon_garden.json"
 
-[node name="Grass2" type="Area3D" parent="TallGrass" unique_id=1217481896]
+[node name="Grass2" type="Area3D" parent="TallGrass" unique_id=1110648200]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 295, 0, -250.5)
 script = ExtResource("6")
 size = Vector2(14, 9)
 encounter_table = "res://data/encounters/celadon_garden.json"
 
-[node name="Grass3" type="Area3D" parent="TallGrass" unique_id=1630231463]
+[node name="Grass3" type="Area3D" parent="TallGrass" unique_id=453568334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 276, 0, -237.5)
 script = ExtResource("6")
 size = Vector2(12, 9)
 encounter_table = "res://data/encounters/celadon_garden.json"
 
-[node name="SpawnZones" type="Node3D" parent="." unique_id=654729176]
+[node name="SpawnZones" type="Node3D" parent="." unique_id=927205942]
 
-[node name="GardenPondSwim" type="Node3D" parent="SpawnZones" unique_id=1239050477]
+[node name="GardenPondSwim" type="Node3D" parent="SpawnZones" unique_id=194292704]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 294, 0, -234)
 script = ExtResource("7")
 encounter_table = "res://data/encounters/celadon_pond.json"
@@ -468,31 +468,31 @@ size = Vector2(14, 4)
 max_alive = 2
 mode = "swim"
 
-[node name="GardenNorth" type="Node3D" parent="SpawnZones" unique_id=1606455373]
+[node name="GardenNorth" type="Node3D" parent="SpawnZones" unique_id=1087309330]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 286, 0, -270)
 script = ExtResource("7")
 encounter_table = "res://data/encounters/celadon_garden.json"
 size = Vector2(14, 7)
 
-[node name="GardenWest" type="Node3D" parent="SpawnZones" unique_id=169342005]
+[node name="GardenWest" type="Node3D" parent="SpawnZones" unique_id=8227731]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 277, 0, -248)
 script = ExtResource("7")
 encounter_table = "res://data/encounters/celadon_garden.json"
 size = Vector2(14, 8)
 
-[node name="GardenEast" type="Node3D" parent="SpawnZones" unique_id=1881959622]
+[node name="GardenEast" type="Node3D" parent="SpawnZones" unique_id=1316837468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 295, 0, -248)
 script = ExtResource("7")
 encounter_table = "res://data/encounters/celadon_garden.json"
 size = Vector2(14, 8)
 
-[node name="GardenSouth" type="Node3D" parent="SpawnZones" unique_id=1838930074]
+[node name="GardenSouth" type="Node3D" parent="SpawnZones" unique_id=226878559]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 276, 0, -236)
 script = ExtResource("7")
 encounter_table = "res://data/encounters/celadon_garden.json"
 size = Vector2(12, 8)
 
-[node name="CityPondSwim" type="Node3D" parent="SpawnZones" unique_id=1254617313]
+[node name="CityPondSwim" type="Node3D" parent="SpawnZones" unique_id=1413176331]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 316.8, 0, -266)
 script = ExtResource("7")
 encounter_table = "res://data/encounters/celadon_pond.json"
@@ -500,223 +500,230 @@ size = Vector2(5, 5)
 max_alive = 2
 mode = "swim"
 
-[node name="CityPondPark" type="Node3D" parent="SpawnZones" unique_id=1054073598]
+[node name="CityPondPark" type="Node3D" parent="SpawnZones" unique_id=185617155]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 316.5, 0, -272)
 script = ExtResource("7")
 encounter_table = "res://data/encounters/celadon_city.json"
 size = Vector2(9, 3)
 max_alive = 2
 
-[node name="CityEastPark" type="Node3D" parent="SpawnZones" unique_id=221998115]
+[node name="CityEastPark" type="Node3D" parent="SpawnZones" unique_id=1474750040]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 361, 0, -266)
 script = ExtResource("7")
 encounter_table = "res://data/encounters/celadon_city.json"
 size = Vector2(15, 12)
 
-[node name="CityParkWest" type="Node3D" parent="SpawnZones" unique_id=1125625074]
+[node name="CityParkWest" type="Node3D" parent="SpawnZones" unique_id=341472784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 322, 0, -235)
 script = ExtResource("7")
 encounter_table = "res://data/encounters/celadon_city.json"
 size = Vector2(22, 8)
 
-[node name="CityParkMid" type="Node3D" parent="SpawnZones" unique_id=2091415610]
+[node name="CityParkMid" type="Node3D" parent="SpawnZones" unique_id=1690035630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346, 0, -235)
 script = ExtResource("7")
 encounter_table = "res://data/encounters/celadon_city.json"
 size = Vector2(22, 8)
 
-[node name="CityParkEast" type="Node3D" parent="SpawnZones" unique_id=130844268]
+[node name="CityParkEast" type="Node3D" parent="SpawnZones" unique_id=241320763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 368, 0, -235)
 script = ExtResource("7")
 encounter_table = "res://data/encounters/celadon_city.json"
 size = Vector2(20, 8)
 
-[node name="CityNorthBand" type="Node3D" parent="SpawnZones" unique_id=2084921187]
+[node name="CityNorthBand" type="Node3D" parent="SpawnZones" unique_id=1310239906]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300, 0, -292)
 script = ExtResource("7")
 encounter_table = "res://data/encounters/celadon_city.json"
 size = Vector2(30, 8)
 
-[node name="CityNorthEast" type="Node3D" parent="SpawnZones" unique_id=1328646046]
+[node name="CityNorthEast" type="Node3D" parent="SpawnZones" unique_id=948614423]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344, 0, -292)
 script = ExtResource("7")
 encounter_table = "res://data/encounters/celadon_city.json"
 size = Vector2(30, 8)
 
-[node name="CitySouthRow" type="Node3D" parent="SpawnZones" unique_id=835555952]
+[node name="CitySouthRow" type="Node3D" parent="SpawnZones" unique_id=1203451484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 366, 0, -251)
 script = ExtResource("7")
 encounter_table = "res://data/encounters/celadon_city.json"
 size = Vector2(14, 4.5)
 max_alive = 2
 
-[node name="CityEastPlaza" type="Node3D" parent="SpawnZones" unique_id=1734176625]
+[node name="CityEastPlaza" type="Node3D" parent="SpawnZones" unique_id=2095579936]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 376, 0, -268)
 script = ExtResource("7")
 encounter_table = "res://data/encounters/celadon_city.json"
 size = Vector2(7, 12)
 max_alive = 2
 
-[node name="CitySquare" type="Node3D" parent="SpawnZones" unique_id=1749616979]
+[node name="CitySquare" type="Node3D" parent="SpawnZones" unique_id=1715317436]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 321.5, 0, -251)
 script = ExtResource("7")
 encounter_table = "res://data/encounters/celadon_city.json"
 size = Vector2(22, 5)
 max_alive = 2
 
-[node name="NPCs" type="Node3D" parent="." unique_id=118561485]
+[node name="NPCs" type="Node3D" parent="." unique_id=1217880651]
 
-[node name="NPC_CcRocket1" parent="NPCs" unique_id=1126028672 instance=ExtResource("8")]
+[node name="NPC_CcRocket1" parent="NPCs" unique_id=1411445933 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 360, 0, -275.8)
 npc_name = "Rocket"
 sprite_sheet = ExtResource("9")
 lines = PackedStringArray("Keep out of TEAM ROCKET\'s way!")
 
-[node name="NPC_CcFatMan" parent="NPCs" unique_id=1448177631 instance=ExtResource("8")]
+[node name="NPC_CcFatMan" parent="NPCs" unique_id=395526626 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340, 0, -275.8)
 npc_name = "Fat Man"
 sprite_sheet = ExtResource("10")
 lines = PackedStringArray("This is my trusted pal, POLIWRATH.", "It evolved from a POLIWHIRL when I used a\nWATER STONE.")
 
-[node name="NPC_CcLittleGirl" parent="NPCs" unique_id=2080759936 instance=ExtResource("8")]
+[node name="NPC_CcLittleGirl" parent="NPCs" unique_id=1762591341 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 286, 0, -272)
 npc_name = "Little Girl"
 sprite_sheet = ExtResource("11")
 lines = PackedStringArray("I got my KOFFING in CINNABAR.", "It\'s usually nice, but it breathes poison\nwhen it\'s angry.")
 
-[node name="NPC_CcWoman" parent="NPCs" unique_id=672692079 instance=ExtResource("8")]
+[node name="NPC_CcWoman" parent="NPCs" unique_id=985278554 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300, 0, -262.5)
 npc_name = "Woman"
 sprite_sheet = ExtResource("12")
 lines = PackedStringArray("CELADON takes pride in its efforts to\nkeep the city beautiful.", "That\'s why the new GAME CORNER is bad\nfor our city\'s image.")
 
-[node name="NPC_CcOldMan1" parent="NPCs" unique_id=1234380744 instance=ExtResource("8")]
+[node name="NPC_CcOldMan1" parent="NPCs" unique_id=1222279519 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 322, 0, -253.5)
 npc_name = "Old Man"
 sprite_sheet = ExtResource("13")
 lines = PackedStringArray("Moan... I blew it all at the slots!", "I knew I should have cashed in my COINS\nfor prizes!")
 
-[node name="NPC_CcRocket2" parent="NPCs" unique_id=1383255857 instance=ExtResource("8")]
+[node name="NPC_CcSoftboiledTutor" parent="NPCs" unique_id=885253103 instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 316, 0, -276)
+npc_name = "Old Man"
+sprite_sheet = ExtResource("13")
+lines = PackedStringArray("Hello, there!")
+story_event = "soft_boiled_tutor"
+
+[node name="NPC_CcRocket2" parent="NPCs" unique_id=436503216 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340, 0, -241.5)
 npc_name = "Rocket"
 sprite_sheet = ExtResource("9")
 lines = PackedStringArray("What are you staring at? Get lost, or\nI\'ll punch you.")
 
-[node name="NPC_CcOldMan3" parent="NPCs" unique_id=912726379 instance=ExtResource("8")]
+[node name="NPC_CcOldMan3" parent="NPCs" unique_id=167587186 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 284, 0, -259.8)
 npc_name = "Old Man"
 sprite_sheet = ExtResource("13")
 lines = PackedStringArray("Heheh! This GYM is great!", "It\'s full of women!")
 
-[node name="NPC_CcBoy" parent="NPCs" unique_id=1676706376 instance=ExtResource("8")]
+[node name="NPC_CcBoy" parent="NPCs" unique_id=501881723 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 321, 0, -281.8)
 npc_name = "Boy"
 sprite_sheet = ExtResource("14")
 lines = PackedStringArray("Aaaagh, ow... I scalded my tongue!", "This nice old lady in the MANSION gave\nme some TEA.", "But it was boiling hot! Gotta cool it to\ndrink it.")
 
-[node name="NPC_CcScientist" parent="NPCs" unique_id=165899091 instance=ExtResource("8")]
+[node name="NPC_CcScientist" parent="NPCs" unique_id=1231389729 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 358, 0, -254)
 npc_name = "Scientist"
 sprite_sheet = ExtResource("15")
 lines = PackedStringArray("Oh, what am I to do...", "Someone stole our SILPH SCOPE.", "The thief came running this way, I\'m\nsure of it.", "But I lost sight of him! Where\'d he go?")
 
-[node name="NPC_CcShopper0" parent="NPCs" unique_id=1143787214 instance=ExtResource("8")]
+[node name="NPC_CcShopper0" parent="NPCs" unique_id=418373692 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 302, 0, -281.6)
 npc_name = "Shopper"
 sprite_sheet = ExtResource("12")
 lines = PackedStringArray("Everything in CELADON is so fashionable!")
 wander_radius = 2.5
 
-[node name="NPC_CcShopper1" parent="NPCs" unique_id=1766809818 instance=ExtResource("8")]
+[node name="NPC_CcShopper1" parent="NPCs" unique_id=2101988423 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 312, 0, -281.6)
 npc_name = "Shopper"
 lines = PackedStringArray("I\'m saving up for that jacket in the window.")
 wander_radius = 2.5
 
-[node name="NPC_CcShopper2" parent="NPCs" unique_id=1280405122 instance=ExtResource("8")]
+[node name="NPC_CcShopper2" parent="NPCs" unique_id=1620858902 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 322, 0, -276)
 npc_name = "Lass"
 sprite_sheet = ExtResource("16")
 lines = PackedStringArray("The DEPT. STORE has everything. I\'d live there if I could.")
 wander_radius = 2.5
 
-[node name="NPC_CcShopper3" parent="NPCs" unique_id=348062931 instance=ExtResource("8")]
+[node name="NPC_CcShopper3" parent="NPCs" unique_id=1306029462 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 336, 0, -281.6)
 npc_name = "Office Worker"
 sprite_sheet = ExtResource("17")
 lines = PackedStringArray("Lunch break! Where did I park my bag?")
 wander_radius = 2.5
 
-[node name="NPC_CcShopper4" parent="NPCs" unique_id=1760108338 instance=ExtResource("8")]
+[node name="NPC_CcShopper4" parent="NPCs" unique_id=719124455 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346, 0, -276)
 npc_name = "Gentleman"
 sprite_sheet = ExtResource("18")
 lines = PackedStringArray("This city is a feast for the eyes.")
 wander_radius = 2.5
 
-[node name="NPC_CcShopper5" parent="NPCs" unique_id=36374050 instance=ExtResource("8")]
+[node name="NPC_CcShopper5" parent="NPCs" unique_id=740216975 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 356, 0, -276)
 npc_name = "Kid"
 sprite_sheet = ExtResource("14")
 lines = PackedStringArray("I want a plush POKéMON from the toy shop!")
 wander_radius = 2.5
 
-[node name="NPC_CcShopper6" parent="NPCs" unique_id=1372961624 instance=ExtResource("8")]
+[node name="NPC_CcShopper6" parent="NPCs" unique_id=833254095 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 368, 0, -281.6)
 npc_name = "Shopper"
 sprite_sheet = ExtResource("19")
 lines = PackedStringArray("So many shops, so little time.")
 wander_radius = 2.5
 
-[node name="NPC_CcShopper7" parent="NPCs" unique_id=295189581 instance=ExtResource("8")]
+[node name="NPC_CcShopper7" parent="NPCs" unique_id=768805111 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 378, 0, -276)
 npc_name = "Old Man"
 sprite_sheet = ExtResource("13")
 lines = PackedStringArray("I\'ve lived here forty years. The city never sleeps.")
 wander_radius = 2.5
 
-[node name="NPC_CcShopper8" parent="NPCs" unique_id=1437762615 instance=ExtResource("8")]
+[node name="NPC_CcShopper8" parent="NPCs" unique_id=965227929 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 318, 0, -258)
 npc_name = "Youngster"
 sprite_sheet = ExtResource("20")
 lines = PackedStringArray("I like to watch the POKéMON in the park.")
 wander_radius = 2.5
 
-[node name="NPC_CcShopper9" parent="NPCs" unique_id=426153193 instance=ExtResource("8")]
+[node name="NPC_CcShopper9" parent="NPCs" unique_id=494881001 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352, 0, -258)
 npc_name = "Woman"
 sprite_sheet = ExtResource("12")
 lines = PackedStringArray("The restaurant smells wonderful, doesn\'t it?")
 wander_radius = 2.5
 
-[node name="NPC_CcShopper10" parent="NPCs" unique_id=604697675 instance=ExtResource("8")]
+[node name="NPC_CcShopper10" parent="NPCs" unique_id=1601325291 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 366, 0, -246)
 npc_name = "Balding Man"
 sprite_sheet = ExtResource("10")
 lines = PackedStringArray("A quiet stroll after a big lunch.")
 wander_radius = 2.5
 
-[node name="NPC_CcShopper11" parent="NPCs" unique_id=1580739140 instance=ExtResource("8")]
+[node name="NPC_CcShopper11" parent="NPCs" unique_id=793895342 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 336, 0, -246)
 npc_name = "Little Girl"
 sprite_sheet = ExtResource("11")
 lines = PackedStringArray("I can\'t wait to see the flowers in ERIKA\'s garden!")
 wander_radius = 2.5
 
-[node name="NPC_CcShopper12" parent="NPCs" unique_id=750428616 instance=ExtResource("8")]
+[node name="NPC_CcShopper12" parent="NPCs" unique_id=477923584 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 326, 0, -246)
 npc_name = "Girl"
 lines = PackedStringArray("Pidgey are everywhere in the city. They\'re so tame.")
 wander_radius = 2.5
 
-[node name="NPC_CcShopper13" parent="NPCs" unique_id=1123863227 instance=ExtResource("8")]
+[node name="NPC_CcShopper13" parent="NPCs" unique_id=326711269 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 376, 0, -250)
 npc_name = "Shopper"
 sprite_sheet = ExtResource("16")
 lines = PackedStringArray("Careful, the street\'s busy this time of day.")
 wander_radius = 2.5
 
-[node name="NPC_MarketBerries" parent="NPCs" unique_id=815735396 instance=ExtResource("8")]
+[node name="NPC_MarketBerries" parent="NPCs" unique_id=473449874 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 355, 0, -271.4)
 npc_name = "Berry Merchant"
 sprite_sheet = ExtResource("12")
@@ -724,7 +731,7 @@ lines = PackedStringArray("Hi there! May I help you?")
 action = 2
 shop_id = "celadon_berries"
 
-[node name="NPC_MarketIngredients" parent="NPCs" unique_id=1882634889 instance=ExtResource("8")]
+[node name="NPC_MarketIngredients" parent="NPCs" unique_id=577152708 instance=ExtResource("8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 367, 0, -271.4)
 npc_name = "Ingredient Merchant"
 sprite_sheet = ExtResource("10")
@@ -732,90 +739,90 @@ lines = PackedStringArray("Hi there! May I help you?")
 action = 2
 shop_id = "celadon_ingredients"
 
-[node name="Signs" type="Node3D" parent="." unique_id=1965791753]
+[node name="Signs" type="Node3D" parent="." unique_id=570614798]
 
-[node name="Route7Sign" type="Node3D" parent="Signs" unique_id=1658795105]
+[node name="Route7Sign" type="Node3D" parent="Signs" unique_id=1792673262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 379, 0, -275.8)
 script = ExtResource("5")
 lines = PackedStringArray("ROUTE 7", "SAFFRON CITY - EAST")
 model = "hgss/celadon_city/sign_board"
 model_scale = 0.8
 
-[node name="Route16Sign" type="Node3D" parent="Signs" unique_id=1248862702]
+[node name="Route16Sign" type="Node3D" parent="Signs" unique_id=1784481961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 270, 0, -262.4)
 script = ExtResource("5")
 lines = PackedStringArray("ROUTE 16", "FUCHSIA CITY - WEST")
 model = "hgss/celadon_city/sign_board"
 model_scale = 0.8
 
-[node name="CcSignDept" type="Node3D" parent="Signs" unique_id=288862962]
+[node name="CcSignDept" type="Node3D" parent="Signs" unique_id=2020748401]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 296, 0, -281.8)
 script = ExtResource("5")
 lines = PackedStringArray("Find what you need at the CELADON DEPT. STORE!")
 model = "hgss/celadon_city/sign_board"
 model_scale = 0.8
 
-[node name="CcSignCity" type="Node3D" parent="Signs" unique_id=959153573]
+[node name="CcSignCity" type="Node3D" parent="Signs" unique_id=680520052]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 310.8, 0, -274)
 script = ExtResource("5")
 lines = PackedStringArray("CELADON CITY", "The City of Rainbow Dreams")
 model = "hgss/celadon_city/sign_board"
 model_scale = 0.8
 
-[node name="CcSignMansion" type="Node3D" parent="Signs" unique_id=456507046]
+[node name="CcSignMansion" type="Node3D" parent="Signs" unique_id=543814040]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 329, 0, -281.8)
 script = ExtResource("5")
 lines = PackedStringArray("CELADON MANSION")
 model = "hgss/celadon_city/sign_board"
 model_scale = 0.8
 
-[node name="CcSignXAcc" type="Node3D" parent="Signs" unique_id=2077293988]
+[node name="CcSignXAcc" type="Node3D" parent="Signs" unique_id=296827489]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 336, 0, -275.6)
 script = ExtResource("5")
 lines = PackedStringArray("TRAINER TIPS", "X ACCURACY boosts the accuracy of techniques.", "DIRE HIT jacks up the likelihood of critical hits.", "Get your items at the CELADON DEPT. STORE!")
 model = "hgss/celadon_city/sign_board"
 model_scale = 0.8
 
-[node name="CcSignGameCorner" type="Node3D" parent="Signs" unique_id=515647159]
+[node name="CcSignGameCorner" type="Node3D" parent="Signs" unique_id=1686307463]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 330, 0, -259.8)
 script = ExtResource("5")
 lines = PackedStringArray("ROCKET GAME CORNER", "The playground for grown-ups!")
 model = "hgss/celadon_city/sign_board"
 model_scale = 0.8
 
-[node name="CcSignPrize" type="Node3D" parent="Signs" unique_id=836169042]
+[node name="CcSignPrize" type="Node3D" parent="Signs" unique_id=1494097251]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341, 0, -259.8)
 script = ExtResource("5")
 lines = PackedStringArray("COINS exchanged for prizes!", "PRIZE EXCHANGE")
 model = "hgss/celadon_city/sign_board"
 model_scale = 0.8
 
-[node name="CcSignGuard" type="Node3D" parent="Signs" unique_id=2024195599]
+[node name="CcSignGuard" type="Node3D" parent="Signs" unique_id=225329439]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 354, 0, -259.8)
 script = ExtResource("5")
 lines = PackedStringArray("TRAINER TIPS", "GUARD SPEC. protects POKéMON from status-reduction moves during battle.", "Get your items at the CELADON DEPT. STORE!")
 model = "hgss/celadon_city/sign_board"
 model_scale = 0.8
 
-[node name="CcSignGym" type="Node3D" parent="Signs" unique_id=2077459024]
+[node name="CcSignGym" type="Node3D" parent="Signs" unique_id=630345390]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 286.5, 0, -262.4)
 script = ExtResource("5")
 lines = PackedStringArray("CELADON CITY POKéMON GYM", "LEADER: ERIKA", "The Nature-Loving Princess!")
 model = "hgss/celadon_city/sign_board"
 model_scale = 0.8
 
-[node name="Items" type="Node3D" parent="." unique_id=1385964275]
+[node name="Items" type="Node3D" parent="." unique_id=1922254177]
 
-[node name="Item_cc_ether" type="Node3D" parent="Items" unique_id=2049823201]
+[node name="Item_cc_ether" type="Node3D" parent="Items" unique_id=693649246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 274, 0, -298.5)
 script = ExtResource("21")
 uid = "cc_ether"
 item_id = "ether"
 
-[node name="CutTrees" type="Node3D" parent="." unique_id=1773888403]
+[node name="CutTrees" type="Node3D" parent="." unique_id=1610678185]
 
-[node name="Statics" type="Node3D" parent="." unique_id=688984470]
+[node name="Statics" type="Node3D" parent="." unique_id=962115025]
 
-[node name="FlagWalls" type="Node3D" parent="." unique_id=925616557]
+[node name="FlagWalls" type="Node3D" parent="." unique_id=359956115]
 
-[node name="Triggers" type="Node3D" parent="." unique_id=1347709428]
+[node name="Triggers" type="Node3D" parent="." unique_id=1411247215]

@@ -74,6 +74,29 @@ var by_kind: = {}
 var slow_sims: Array = []
 
 
+func _ready() -> void :
+
+
+	process_priority = -9
+
+
+
+
+
+
+
+func _process(delta: float) -> void :
+	for i in range(_all.size() - 1, -1, -1):
+		var c = _all[i]
+		if not is_instance_valid(c) or c.is_queued_for_deletion():
+			continue
+		if not c.has_method("advances_per_frame") or not c.advances_per_frame():
+			continue
+		if not c.can_process():
+			continue
+		c.sim(delta)
+
+
 func _physics_process(delta: float) -> void :
 	var t_loop: = Time.get_ticks_usec() if prof_on else 0
 	_frame += 1
@@ -93,6 +116,10 @@ func _physics_process(delta: float) -> void :
 				stats.cant += 1
 			continue
 		var id: int = c.get_instance_id()
+		if c.has_method("advances_per_frame") and c.advances_per_frame():
+
+
+			continue
 		var t: = 0
 		if throttled:
 			var t_tier: = Time.get_ticks_usec() if prof_on else 0

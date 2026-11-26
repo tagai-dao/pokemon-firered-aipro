@@ -13,6 +13,7 @@ global uniform float wind_time;
 uniform vec4 albedo : source_color = vec4(1.0);
 uniform sampler2D albedo_tex : source_color, filter_nearest_mipmap, repeat_enable;
 uniform bool use_tex = false;
+uniform float alpha_cutoff = 0.0;
 uniform float texel_per_m = 16.0;
 uniform float noise_amount = 0.1;
 uniform float levels = 24.0;
@@ -44,7 +45,11 @@ void vertex() {
 void fragment() {
 	vec3 base = albedo.rgb;
 	if (use_tex) {
-		base *= texture(albedo_tex, UV).rgb;
+		vec4 texel = texture(albedo_tex, UV);
+		if (texel.a * albedo.a < alpha_cutoff) {
+			discard;
+		}
+		base *= texel.rgb;
 	}
 	vec3 an = abs(world_normal);
 	bool top = an.y > max(an.x, an.z);

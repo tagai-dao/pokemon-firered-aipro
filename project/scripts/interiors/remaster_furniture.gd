@@ -11,6 +11,11 @@ const DARK := Color("#344652")
 const BOOK_COLORS := [Color("#ad5b46"), Color("#567485"), Color("#74916b"), Color("#c99753")]
 
 static func fixture(base: String, model: String) -> String:
+	if base.ends_with("/pallet_house_comparison/dp/"):
+		match model:
+			"lab_shelf": return "Bookshelf"
+			"lab_table": return "PokemonTable"
+			"desk": return "ComputerDesk"
 	if base.ends_with("/oaks_lab/") and model in ["Bookshelf", "PokemonTable", "ComputerDesk", "CloneMachine"]:
 		return model
 	if model in ["hgss/mt_moon/cage_tall", "hgss/mt_moon/cage_wide"]:

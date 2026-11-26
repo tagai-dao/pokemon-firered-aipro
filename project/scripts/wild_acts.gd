@@ -59,6 +59,20 @@ const POOLS: = {
 const PAIR_ACTS: = ["faceoff", "groom"]
 
 
+
+const KIND_ACTS: = {
+	"rock": ["bask", "perch", "dig", "rest"], 
+	"stump": ["perch", "forage", "groom", "curious"], 
+	"log": ["forage", "dig", "rest", "play"], 
+	"pond": ["drink", "splash", "curious"], 
+
+
+	"tree": ["shelter", "rest", "forage", "perch", "groom"], 
+}
+const POI_BIAS: = 4.0
+const POI_GAP: = 0.4
+
+
 const FX: = {
 	"run": "wildrun", 
 	"perch": "wildperch", 
@@ -143,27 +157,36 @@ static func weight(act: String, period: String) -> float:
 
 
 
+static func poi_bias(act: String, kinds: Array) -> float:
+	for k in kinds:
+		if KIND_ACTS.get(String(k), []).has(act):
+			return POI_BIAS
+	return 1.0
+
+
+
 
 static func choose(types: Array, period: String, wet: bool, here: Dictionary, roll: float) -> String:
 	var cands: = []
 	var total: = 0.0
+	var kinds: Array = here.get("pois", [])
 	for a in pool(types) + universal(wet):
 		if cands.has(a) or not can_do(a, here):
 			continue
 		cands.append(a)
-		total += weight(a, period)
+		total += weight(a, period) * poi_bias(a, kinds)
 	if total <= 0.0:
 		return ""
 	var r: = roll * total
 	for a in cands:
-		r -= weight(a, period)
+		r -= weight(a, period) * poi_bias(a, kinds)
 		if r < 0.0:
 			return a
 	return cands[-1]
 
 
-static func gap(roll: float) -> float:
-	return lerpf(ACT_MIN, ACT_MAX, roll)
+static func gap(roll: float, near_poi: = false) -> float:
+	return lerpf(ACT_MIN, ACT_MAX, roll) * (POI_GAP if near_poi else 1.0)
 
 
 static func hold(roll: float) -> float:

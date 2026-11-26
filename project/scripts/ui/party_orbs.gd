@@ -285,9 +285,9 @@ func _draw_slot(i: int, c: Vector2, k: float) -> void :
 	draw_style_box(_box(UiKit.SLATE_800, UiKit.SLATE_700, 5, 2), tr)
 	draw_colored_polygon(PackedVector2Array([tr.position, tr.position + Vector2(tr.size.x, 0), tr.position + tr.size]), 
 		Color(UiKit.SLATE_700, 0.55))
-	var icon: = PokemonSprites.icon_fitted(mon.art_species, ICON_PX, 0.92)
+	var icon: = PokemonSprites.icon_fitted(mon.art_species, ICON_PX, 0.92, mon.shiny)
 	if icon:
-		var t: = PokemonSprites.tint(mon.species)
+		var t: = PokemonSprites.tint(mon.species, mon.shiny)
 		if fainted:
 			t = Color(0.5, 0.5, 0.5, 0.55)
 		draw_texture_rect(icon, tr.grow(-2.0 * k), false, t)

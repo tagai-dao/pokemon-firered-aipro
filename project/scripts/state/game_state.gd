@@ -41,6 +41,7 @@ const TRAINER_PAYOUTS: = {
 	"psychic": 20, 
 	"juggler": 40, "tamer": 40, 
 	"burglar": 24, "super_nerd": 24, 
+	"cooltrainer": 36, 
 	"black_belt": 24, 
 	"team_rocket": 32, 
 }
@@ -49,6 +50,8 @@ const HOME_HEAL_POINT: = {"scene": "res://scenes/interiors/pallet_town_interiors
 	"pos": [38.4, 0.0, 1.2], "facing": 3, "home": true}
 
 
+var pending_card := {}
+var card_load := 0
 var party: Array = []
 var box: Array = []
 var bag: Dictionary = {}
@@ -130,6 +133,8 @@ func _init() -> void :
 
 
 func reset_new_game() -> void :
+	card_load += 1
+	pending_card = {}
 	party = []
 	box = []
 	bag = DEFAULT_BAG.duplicate()
@@ -185,7 +190,7 @@ func to_dict() -> Dictionary:
 	var b: Array = []
 	for m in box:
 		b.append(m.to_dict())
-	return {"v": SAVE_VERSION, "party": p, "box": b, "bag": bag.duplicate(), "friends": friends.duplicate(true), 
+	return {"v": SAVE_VERSION, "pending_card":pending_card.duplicate(true), "party": p, "box": b, "bag": bag.duplicate(), "friends": friends.duplicate(true),
 		"selected_ball": selected_ball, "quick_slots": quick_slots.duplicate(), 
 		"registered_item": registered_item, 
 		"flags": flags.duplicate(), "badges": badges.duplicate(), 
@@ -203,15 +208,23 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void :
+	card_load += 1
+	pending_card = d.get("pending_card", {}).duplicate(true)
 	reset_runtime()
 	party = []
 	for md in d.get("party", []):
 		if md is Dictionary:
-			party.append(MonScript.from_dict(md))
+			if int(md.get("card_epoch",0)) > 0:
+				pending_card = {"mon":md.duplicate(true),"box":false}
+			else:
+				party.append(MonScript.from_dict(md))
 	box = []
 	for md in d.get("box", []):
 		if md is Dictionary:
-			box.append(MonScript.from_dict(md))
+			if int(md.get("card_epoch",0)) > 0:
+				pending_card = {"mon":md.duplicate(true),"box":true}
+			else:
+				box.append(MonScript.from_dict(md))
 	var b = d.get("bag", DEFAULT_BAG)
 	bag = b.duplicate() if b is Dictionary else DEFAULT_BAG.duplicate()
 	selected_ball = str(d.get("selected_ball", "poke_ball"))
@@ -220,6 +233,12 @@ func from_dict(d: Dictionary) -> void :
 	registered_item = str(d.get("registered_item", ""))
 	var f = d.get("flags", {})
 	flags = f.duplicate() if f is Dictionary else {}
+
+
+
+	if bag.has("tea"):
+		bag.erase("tea")
+		flags["tea_removed"] = true
 	if not flags.get("night_prologue_started", false):
 		flags["night_prologue_done"] = true
 	var bd = d.get("badges", [])
@@ -234,6 +253,8 @@ func from_dict(d: Dictionary) -> void :
 	rival_name = rn if rn != "" else DEFAULT_RIVAL_NAME
 	var tid: = str(d.get("trainer_id", "")).strip_edges()
 	trainer_id = tid if tid != "" else new_trainer_id()
+	for mon in party + box:
+		mon.ensure_ot_id(trainer_id, player_name)
 	started_at = maxi(int(d.get("started_at", 0)), 0)
 	var pt = d.get("play_time", 0.0)
 	play_time = maxf(0.0, float(pt)) if (pt is float or pt is int) else 0.0
@@ -511,6 +532,8 @@ func withdraw_from_box(j: int) -> Dictionary:
 func release_from_box(j: int) -> Dictionary:
 	if j < 0 or j >= box.size():
 		return {"ok": false, "text": "There's nothing to release."}
+	if box[j].card_epoch > 0:
+		return {"ok":false, "text":MewCard.label("This Mew belongs to your card.", "这只梦幻与持有的卡牌绑定。")}
 	if party.size() + box.size() <= 1:
 		return {"ok": false, "text": "You can't release your last Pokémon!"}
 	var m = box[j]
@@ -704,7 +727,7 @@ func remove_item(id: String, n: = 1) -> bool:
 
 func give_held(i: int, id: String) -> Dictionary:
 	if i < 0 or i >= party.size() or not ItemsData.held_assignable(id) or item_count(id) <= 0:
-		return {"ok": false, "text": "That berry is no longer available."}
+		return {"ok": false, "text": "That item is no longer available."}
 	var m = party[i]
 	var old: = String(m.held)
 	remove_item(id)

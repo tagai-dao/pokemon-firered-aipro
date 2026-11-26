@@ -10,15 +10,15 @@
 [ext_resource type="Script" uid="uid://cjby5h0huik2e" path="res://scripts/world/post_fx.gd" id="8"]
 [ext_resource type="Script" uid="uid://bkahau4ra32t4" path="res://scripts/hud.gd" id="9"]
 
-[node name="Route10Interiors" type="Node3D" unique_id=1046135310]
+[node name="Route10Interiors" type="Node3D" unique_id=1085010619]
 script = ExtResource("1")
 manifest = "res://data/interiors/route_10.json"
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1534075763]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1870506546]
 environment = ExtResource("2")
 script = ExtResource("3")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1376886844]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1460969215]
 transform = Transform3D(0.79643947, 0.22412123, -0.56165284, 0, 0.92878425, 0.3706209, 0.60471827, -0.29517713, 0.73972046, 0, 10, 0)
 light_color = Color(1, 0.8648233, 0.63315433, 1)
 light_energy = 0.64
@@ -26,25 +26,25 @@ shadow_enabled = true
 script = ExtResource("4")
 energy_scale = 0.4
 
-[node name="Player" parent="." unique_id=1173841944 instance=ExtResource("5")]
+[node name="Player" parent="." unique_id=293789600 instance=ExtResource("5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.7)
 
-[node name="CameraRig" type="Node3D" parent="." unique_id=1342727004]
+[node name="CameraRig" type="Node3D" parent="." unique_id=1175814389]
 script = ExtResource("6")
 target_path = NodePath("../Player")
 pitch_deg = 30.0
 distance = 12.0
 dof_band = 2.5
 
-[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=364762135]
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=114939190]
 attributes = ExtResource("7")
 current = true
 fov = 30.0
 far = 72.0
 
-[node name="PostFX" type="CanvasLayer" parent="." unique_id=1274227392]
+[node name="PostFX" type="CanvasLayer" parent="." unique_id=1906510374]
 layer = 0
 script = ExtResource("8")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1559501067]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1429367650]
 script = ExtResource("9")

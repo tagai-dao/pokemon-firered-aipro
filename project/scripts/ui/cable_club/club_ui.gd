@@ -210,6 +210,7 @@ class AnimSprite extends TextureRect:
 	const ModelPreview := preload("res://scripts/ui/pokemon_model_preview.gd")
 	var _portrait: Control
 	var _species := ""
+	var _shiny := false
 
 	func _ready() -> void:
 		_refresh_model()
@@ -222,7 +223,7 @@ class AnimSprite extends TextureRect:
 			_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			add_child(_portrait)
 			_portrait.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		_portrait.visible = _portrait.show_model(_species)
+		_portrait.visible = _portrait.show_model(_species, _shiny)
 		texture = null if _portrait.visible else _atlas
 
 	var animate: = true
@@ -237,9 +238,10 @@ class AnimSprite extends TextureRect:
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	func set_species(sp: String) -> void :
+	func set_species(sp: String, shiny := false) -> void :
 		_species = sp
-		var fr: Dictionary = ClubUi.PokemonSprites.front_frames(sp)
+		_shiny = shiny
+		var fr: Dictionary = ClubUi.PokemonSprites.front_frames(sp, shiny)
 		var tex: Texture2D = fr.get("texture")
 		_frames = maxi(1, int(fr.get("frames", 1)))
 		if tex == null:
@@ -532,8 +534,12 @@ class Notice extends Control:
 		else Vector2(_rect.position.x + 18, _rect.position.y + 61)
 
 
+
+
 	func _body_size() -> Vector2:
-		return Vector2(_rect.size.x - 36, 34) if _asking else Vector2(_rect.size.x - 36, 20)
+		if _asking:
+			return Vector2(_rect.size.x - 36, 34)
+		return Vector2(_rect.size.x - 36, 66 if _hint != "" else 20)
 
 
 	func _buttons() -> Array:
@@ -658,7 +664,7 @@ class MonCard extends Control:
 		spr = AnimSprite.new()
 		spr.position = Vector2(12, 26)
 		spr.size = Vector2(ClubUi.SPRITE, ClubUi.SPRITE)
-		spr.set_species(String(mon.species))
+		spr.set_species(String(mon.species), mon.shiny)
 		add_child(spr)
 		var tx: = 120.0
 		for t in Array(mon.types):
@@ -819,7 +825,7 @@ class PartyRail extends Control:
 				UiKit.accent_border() if on else UiKit.SLATE_200, 12)
 			sb.set_border_width_all(2 if on else 1)
 			draw_style_box(sb, r)
-			var icon: = ClubUi.PokemonSprites.icon_fitted(String(m.species), 44, 0.92)
+			var icon: = ClubUi.PokemonSprites.icon_fitted(String(m.species), 44, 0.92, m.shiny)
 			if icon != null:
 				var ir: = Rect2(r.position + Vector2(10, 15), Vector2(44, 44))
 				draw_texture_rect(icon, ir, false)
@@ -901,7 +907,7 @@ class OfferCard extends Control:
 		var spr: = AnimSprite.new()
 		spr.position = Vector2(24, 40)
 		spr.size = Vector2(104, 104)
-		spr.set_species(String(mon.species))
+		spr.set_species(String(mon.species), mon.shiny)
 		add_child(spr)
 		var tx: = 20.0 + ClubUi.OFFER_SPRITE + 12.0
 		for t in Array(mon.types):
@@ -1200,7 +1206,7 @@ class ConfirmPopover extends Control:
 		var spr: = AnimSprite.new()
 		spr.position = Vector2(18, 16)
 		spr.size = Vector2(48, 48)
-		spr.set_species(String(m.species))
+		spr.set_species(String(m.species), m.shiny)
 		add_child(spr)
 		q_box.add_child(ClubUi.part_line([{"t": "OFFER "}, 
 			{"t": String(m.display_name).to_upper(), "b": true}, {"t": "?"}], 20, 24))
