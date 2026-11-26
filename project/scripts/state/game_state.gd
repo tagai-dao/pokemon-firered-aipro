@@ -50,6 +50,8 @@ const HOME_HEAL_POINT: = {"scene": "res://scenes/interiors/pallet_town_interiors
 	"pos": [38.4, 0.0, 1.2], "facing": 3, "home": true}
 
 
+var pending_card := {}
+var card_load := 0
 var party: Array = []
 var box: Array = []
 var bag: Dictionary = {}
@@ -131,6 +133,8 @@ func _init() -> void :
 
 
 func reset_new_game() -> void :
+	card_load += 1
+	pending_card = {}
 	party = []
 	box = []
 	bag = DEFAULT_BAG.duplicate()
@@ -186,7 +190,7 @@ func to_dict() -> Dictionary:
 	var b: Array = []
 	for m in box:
 		b.append(m.to_dict())
-	return {"v": SAVE_VERSION, "party": p, "box": b, "bag": bag.duplicate(), "friends": friends.duplicate(true), 
+	return {"v": SAVE_VERSION, "pending_card":pending_card.duplicate(true), "party": p, "box": b, "bag": bag.duplicate(), "friends": friends.duplicate(true),
 		"selected_ball": selected_ball, "quick_slots": quick_slots.duplicate(), 
 		"registered_item": registered_item, 
 		"flags": flags.duplicate(), "badges": badges.duplicate(), 
@@ -204,15 +208,23 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void :
+	card_load += 1
+	pending_card = d.get("pending_card", {}).duplicate(true)
 	reset_runtime()
 	party = []
 	for md in d.get("party", []):
 		if md is Dictionary:
-			party.append(MonScript.from_dict(md))
+			if int(md.get("card_epoch",0)) > 0:
+				pending_card = {"mon":md.duplicate(true),"box":false}
+			else:
+				party.append(MonScript.from_dict(md))
 	box = []
 	for md in d.get("box", []):
 		if md is Dictionary:
-			box.append(MonScript.from_dict(md))
+			if int(md.get("card_epoch",0)) > 0:
+				pending_card = {"mon":md.duplicate(true),"box":true}
+			else:
+				box.append(MonScript.from_dict(md))
 	var b = d.get("bag", DEFAULT_BAG)
 	bag = b.duplicate() if b is Dictionary else DEFAULT_BAG.duplicate()
 	selected_ball = str(d.get("selected_ball", "poke_ball"))
@@ -520,6 +532,8 @@ func withdraw_from_box(j: int) -> Dictionary:
 func release_from_box(j: int) -> Dictionary:
 	if j < 0 or j >= box.size():
 		return {"ok": false, "text": "There's nothing to release."}
+	if box[j].card_epoch > 0:
+		return {"ok":false, "text":MewCard.label("This Mew belongs to your card.", "这只梦幻与持有的卡牌绑定。")}
 	if party.size() + box.size() <= 1:
 		return {"ok": false, "text": "You can't release your last Pokémon!"}
 	var m = box[j]

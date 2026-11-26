@@ -25,7 +25,7 @@ test('login binds the redirect to the originating browser, and two players excha
     t.mock.method(globalThis, 'fetch', async (url, init) => {
         assert.equal(url, env.TAGAI_API + '/auth/pokemonIdentity');
         const {twitterId} = JSON.parse(init.body);
-        return Response.json({success: true, data: {did: 'did:privy:' + twitterId}});
+        return Response.json({success: true, data: {did: 'did:privy:' + twitterId, wallet:twitterId === '1' ? '0x'+'ab'.repeat(20) : undefined}});
     });
     function call(path, method = 'GET', data, origin, cookie) {
         const headers = {};
@@ -110,6 +110,12 @@ test('login binds the redirect to the originating browser, and two players excha
     assert.equal(existing.headers.has('Set-Cookie'), false);
     const {player} = await (await call('/api/session','GET',null,null,host)).json();
     assert.match(player, /^[0-9a-f]{64}$/);
+    env.MEW_CARD = {idFromName:id=>id, get:()=>({fetch:(_,init)=>Response.json(JSON.parse(init.body))})};
+    const probe = {op:'status', player:'supplied', wallet:'0x'+'cd'.repeat(20)};
+    assert.equal((await call('/api/mew','POST',probe,env.GAME_ORIGIN,guest)).status,401);
+    assert.equal((await call('/api/mew','POST',probe,'https://other.invalid',host)).status,403);
+    assert.deepEqual(await (await call('/api/mew','POST',probe,env.GAME_ORIGIN,host)).json(),
+        {op:'status',player,wallet:'0x'+'ab'.repeat(20)});
     const html = await (await call('/game/v0.1.1-web-touch/index.html','GET',null,null,host)).text();
     assert.ok(html.includes(player));
     const part = await call('/game/v0.1.1-web-touch/index.wasm','GET',null,null,host);

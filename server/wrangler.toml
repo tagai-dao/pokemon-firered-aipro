@@ -26,3 +26,14 @@ class_name = "GameState"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["GameState"]
+
+[[durable_objects.bindings]]
+name = "MEW_CARD"
+class_name = "MewCard"
+
+[[migrations]]
+tag = "v2-mew-card"
+new_sqlite_classes = ["MewCard"]
+
+[triggers]
+crons = ["*/2 * * * *"]

@@ -53,6 +53,7 @@ WaterReflections="*res://scripts/world/water_reflections.gd"
 Net="*res://scripts/net/net.gd"
 BattleTower="*res://scripts/challenges/battle_tower.gd"
 
+MewCard="*res://scripts/state/mew_card.gd"
 DiscordPresence="*res://scripts/discord_presence.gd"
 
 [gui]
