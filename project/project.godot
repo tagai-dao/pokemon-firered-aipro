@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Pokémon FireRed AIPRO"
-config/description="Pokémon FireRed AIPRO — local 3D remaster based on Pokémon Battle Advanced 0.5.4."
+config/name="Pokemon FireRed AIPRO（3D）"
+config/description="Pokemon FireRed AIPRO（3D） — local 3D remaster based on Pokémon Battle Advanced 0.5.4."
 config/version="0.1.1"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="AIPRO/PBA-0.4.6-Remaster"

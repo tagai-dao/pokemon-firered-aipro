@@ -1,3 +1,4 @@
+import {patchMobileAudio} from './mobile-audio-build.mjs';
 import { access, readdir, cp, mkdir, open, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
@@ -32,15 +33,19 @@ for (const name of files) {
         const original = await readFile(join(source, name), 'utf8');
         const fetchCall = 'return fetch(file).then(function (response)';
         const fileWrite = 'FS.writeFile(path,new Uint8Array(buffer))';
+        // Each voice has its own source node. The decoded PCM can be shared
+        // across simultaneous voices, including a new source created on resume.
+        const sampleBuffer = 'getAudioBuffer(){return this._duplicateAudioBuffer()}';
         const audioInit = 'GodotAudio.ctx=ctx;';
         const audioResume = 'GodotAudio.ctx.resume()';
         const screenScale = 'GodotDisplayScreen.hidpi?window.devicePixelRatio||1:1';
         const viewportSize = 'width=Math.floor(window.innerWidth*scale);height=Math.floor(window.innerHeight*scale)';
-        if (![viewportSize, fetchCall, fileWrite, audioInit, audioResume, screenScale].every(token => original.includes(token))) {
+        if (![viewportSize, fetchCall, fileWrite, sampleBuffer, audioInit, audioResume, screenScale].every(token => original.includes(token))) {
             throw Error('Unsupported Godot web template: review the loader hooks');
         }
-        const script = original
+        const script = patchMobileAudio(original)
             .replace(fetchCall, 'return (window.aiproFetchEngine || fetch)(file).then(function (response)')
+            .replace(sampleBuffer, 'getAudioBuffer(){return this._audioBuffer}')
             .replace(audioInit, audioInit + 'window.aiproBindAudio?.(ctx);')
             .replace(audioResume, audioResume + '.catch(()=>{})')
             .replace(viewportSize, 'const area=window.aiproCanvasArea;width=Math.floor((area?.width??window.innerWidth)*scale);height=Math.floor((area?.height??window.innerHeight)*scale)')

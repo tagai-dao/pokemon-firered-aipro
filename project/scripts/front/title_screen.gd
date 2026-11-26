@@ -72,6 +72,14 @@ func _init() -> void :
 	_logo.size = Vector2(624, 252)
 	_logo.modulate.a = 0.0
 	add_child(_logo)
+	var game_name := Label.new()
+	game_name.text = ProjectSettings.get_setting("application/config/name")
+	game_name.position = Vector2(0, 242)
+	game_name.size = Vector2(624, 38)
+	game_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	game_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	game_name.add_theme_font_size_override("font_size", 24)
+	_logo.add_child(game_name)
 	_emblem = FireRedLogo.new()
 	add_child(_emblem)
 	_emblem.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)

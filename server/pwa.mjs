@@ -1,7 +1,7 @@
 export const manifest = {
     id: '/',
-    name: 'Pokémon FireRed AIPRO',
-    short_name: 'FireRed AIPRO',
+    name: 'Pokemon FireRed AIPRO（3D）',
+    short_name: 'Pokemon FireRed AIPRO（3D）',
     start_url: '/',
     scope: '/',
     display: 'standalone',
@@ -15,6 +15,7 @@ export const manifest = {
 };
 
 export const installHead = `<meta name="theme-color" content="#23132f">
+<meta name="apple-mobile-web-app-title" content="Pokemon FireRed AIPRO（3D）">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">`;
@@ -25,7 +26,7 @@ self.addEventListener('fetch', event => {
     if (event.request.mode !== 'navigate' || event.request.method !== 'GET' ||
         url.origin !== self.location.origin || url.pathname !== '/') return;
     event.respondWith(fetch(event.request).catch(() => new Response(
-        '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>FireRed AIPRO</title><h1>当前无法连接游戏</h1><p>联网后重新打开游戏。</p><a href="/">重试</a>',
+        '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pokemon FireRed AIPRO（3D）</title><h1>当前无法连接游戏</h1><p>联网后重新打开游戏。</p><a href="/">重试</a>',
         {status: 503, headers: {'Content-Type': 'text/html; charset=utf-8'}}
     )));
 });

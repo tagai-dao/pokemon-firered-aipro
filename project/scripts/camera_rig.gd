@@ -71,6 +71,7 @@ var _base_fov := 35.0
 var _trail_shot := 0.0
 var _mounted_shot := 0.0
 var _flight_shot := 0.0
+var _house_shot := 0.0
 var _gym_shot := 0.0
 
 @onready var camera: Camera3D = $Camera3D
@@ -393,7 +394,7 @@ func _fade_target(n: Node3D, f: Vector3) -> float:
 	if n.is_in_group("fade_building") and n.has_meta("rect"):
 		var r: Rect2 = n.get_meta("rect")
 		var height: float = n.get_meta("height", 5.0)
-		var tan_p: = tan(deg_to_rad(pitch_deg))
+		var tan_p := maxf(tan(-camera.rotation.x), 0.1)
 
 
 		var sp: = _cam_span(r, f, d, s_axis)
@@ -424,7 +425,7 @@ func _fade_target(n: Node3D, f: Vector3) -> float:
 			if n.has_meta("tree_card"):
 
 
-				var reach: = float(n.get_meta("height", 100.0)) / maxf(tan(deg_to_rad(pitch_deg + _pitch_off)), 0.1)
+				var reach: = float(n.get_meta("height", 100.0)) / maxf(tan(-camera.rotation.x), 0.1)
 				cover = sp2[1] > 0.8 and sp2[0] < minf(_dist * 0.8, reach)
 			cover = cover and sp2[2] < 0.0 and sp2[3] > 0.0
 	else:
@@ -468,6 +469,9 @@ func _fade_buildings(delta: float) -> void :
 		_fading[n] = true
 	var eye: = camera.global_position
 	var at: = target.global_position if is_instance_valid(target) else f
+	var walking: bool = is_instance_valid(target) and target.has_method("set_cover_outline") and not _in_battle() and not Game.is_busy() and not Game.biking and target.riding_slot() < 0
+	var outline_ready: bool = walking and target.supports_cover_outline()
+	var covered := false
 	for n in _fading.keys():
 		if not is_instance_valid(n):
 			_fading.erase(n)
@@ -476,6 +480,15 @@ func _fade_buildings(delta: float) -> void :
 
 		if is_instance_valid(clearing_owner) and not _in_battle() and is_instance_valid(target):
 			want = maxf(want, _fade_target(n, target.global_position))
+		if outline_ready and (n.has_meta("tree_card") or n.is_in_group("fade_building")):
+			if want > 0.0 and not covered:
+				for geom in n.get_meta("geoms", []):
+					if is_instance_valid(geom):
+						var inv: Transform3D = geom.global_transform.affine_inverse()
+						if geom.get_aabb().intersects_segment(inv * eye, inv * (at + Vector3.UP)) != null:
+							covered = true
+							break
+			want = 0.0
 		var cur: float = n.get_meta("fade", 0.0)
 		var nv: = cur
 		if is_equal_approx(cur, want):
@@ -488,9 +501,8 @@ func _fade_buildings(delta: float) -> void :
 			nv = move_toward(cur, want, delta * 4.0)
 			n.set_meta("fade", nv)
 		_set_fade(n, nv, eye, at)
-
-
-
+	if is_instance_valid(target) and target.has_method("set_cover_outline"):
+		target.set_cover_outline(covered)
 
 
 func _set_fade(n: Node3D, nv: float, eye: Vector3, at: Vector3) -> void :
@@ -600,7 +612,14 @@ func _apply(delta: = 1.0 / 60.0) -> void :
 	var gym := Battle.in_battle and _fixed and is_instance_valid(target) and "gym" in Game.event_zone(target)
 	_gym_shot = lerpf(_gym_shot, 1.0 if gym else 0.0, 1.0 - exp(-4.0 * delta))
 	var elevation := lerpf(pitch_deg + _pitch_off, 26.0, _gym_shot)
-	var p := deg_to_rad(lerpf(lerpf(elevation, 20.0, _trail_shot), 24.0, _flight_shot))
+	var behind_house := 0.0
+	if zone == "pallet_town" and not mounted:
+		var pos := target.global_position
+		for center in [Vector2(-7.5, -12.0), Vector2(7.5, -12.0), Vector2(7.2, -3.0)]:
+			var offset := Vector2(pos.x, pos.z) - Vector2(center)
+			behind_house = maxf(behind_house, (1.0 - smoothstep(3.0, 5.5, absf(offset.x))) * (1.0 - smoothstep(1.5, 4.0, absf(offset.y))))
+	_house_shot = lerpf(_house_shot, behind_house, 1.0 - exp(-4.0 * delta))
+	var p := deg_to_rad(lerpf(lerpf(lerpf(elevation, 20.0, _trail_shot), 58.0, _house_shot), 24.0, _flight_shot))
 	rotation.y = deg_to_rad(_yaw_off)
 	var d: = lerpf(_dist, minf(_dist, 8.8), _trail_shot) * (1.0 - _punch_cur)
 	d = lerpf(d, 12.5, _flight_shot)

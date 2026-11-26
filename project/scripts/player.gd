@@ -596,6 +596,31 @@ func facing_vector() -> Vector3:
 	return ROW_VEC[row]
 
 
+var _cover_material: ShaderMaterial
+var _cover_meshes: Array[MeshInstance3D] = []
+var _cover_active := false
+
+func supports_cover_outline() -> bool:
+	return is_instance_valid(_model_visual) and _model_visual.is_visible_in_tree() and not _model_visual.is_in_group("pending_web_model")
+
+func set_cover_outline(active: bool) -> void:
+	if active == _cover_active or not is_instance_valid(_model_visual):
+		return
+	if active and _cover_meshes.is_empty():
+		for mesh in preload("res://scripts/world/props.gd").meshes(_model_visual):
+			if mesh.material_overlay == null:
+				_cover_meshes.append(mesh)
+		if _cover_meshes.is_empty():
+			return
+		_cover_material = ShaderMaterial.new()
+		_cover_material.shader = preload("res://shaders/player_cover.gdshader")
+		_cover_material.render_priority = 2
+	_cover_active = active
+	for mesh in _cover_meshes:
+		if is_instance_valid(mesh):
+			mesh.material_overlay = _cover_material if active else null
+
+
 func _update_model_visual(delta: float, moving: bool) -> void:
 	if not is_instance_valid(_model_visual):
 		return

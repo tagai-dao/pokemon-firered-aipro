@@ -2,6 +2,11 @@
 (() => {
     const decoded = new Map();
     const budget = 6;
+    let mountedBytes = 0;
+    window.aiproPackMemory = () => ({
+        mountedPageBytes: mountedBytes,
+        decodedCacheBytes: Array.from(decoded.values()).reduce((sum, bytes) => sum + bytes.byteLength, 0),
+    });
     function bytesOf(page) {
         if (!page.gzip) return page.bytes;
         let bytes = decoded.get(page);
@@ -9,6 +14,7 @@
         else {
             if (decoded.size >= budget) decoded.delete(decoded.keys().next().value);
             bytes = window.pako.ungzip(page.bytes);
+            if (bytes.length !== page.length) throw Error("Unexpected mobile pack page length");
         }
         decoded.set(page, bytes);
         return bytes;
@@ -31,6 +37,7 @@
             return count;
         }
         const node = fs.create(path, 0o444);
+        mountedBytes += pages.reduce((sum, page) => sum + page.bytes.byteLength, 0);
         node.usedBytes = size;
         // MEMFS mmap uses contents.subarray for partial mappings.
         node.contents = {length:size, subarray(start = 0, end = size) {

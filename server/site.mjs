@@ -3,10 +3,10 @@ import { installHead } from './pwa.mjs';
 export const home = version => `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 ${installHead}
-<title>Pokémon FireRed AIPRO</title><link rel="stylesheet" href="/title.css"><script type="module" src="/site.js"></script></head>
+<title>Pokemon FireRed AIPRO（3D）</title><link rel="stylesheet" href="/title.css"><script type="module" src="/site.js"></script></head>
 <body data-game-path="/game/${version}/index.html">
 <main>
-<h1><span>Pokémon</span> FireRed AIPRO</h1>
+<h1><span>Pokemon</span> FireRed AIPRO（3D）</h1>
 <button id="start" type="button" hidden><span class="keyboard">按 S </span>启动游戏</button>
 <div id="menu" aria-label="游戏菜单" hidden>
 <button type="button" data-action="continue">继续游戏</button>

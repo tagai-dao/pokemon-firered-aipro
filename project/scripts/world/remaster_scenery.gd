@@ -161,7 +161,7 @@ static func _roof_material(tint: Color) -> ShaderMaterial:
 	return _roof_materials[tint]
 
 
-static func _house_trim(root: Node3D, size: Vector3, openings: Array[Vector3], parts: Array) -> void:
+static func _house_trim(root: Node3D, size: Vector3, openings: Array[Vector3], parts: Array, door_x: float, door_w: float, door_h: float, porch: bool) -> void:
 	var batch := SurfaceTool.new()
 	var box := BoxMesh.new()
 	for x in [-size.x * 0.485, size.x * 0.485]:
@@ -175,6 +175,25 @@ static func _house_trim(root: Node3D, size: Vector3, openings: Array[Vector3], p
 		for side in [-1.0, 1.0]:
 			batch.append_from(box, 0, Transform3D(Basis.from_scale(Vector3(size.x * 0.043, size.y * 0.33, 0.055)),
 				opening + Vector3(side * size.x * 0.116, 0, 0)))
+	# Give the door a readable silhouette from an oblique follow camera.
+	# All pieces share the existing trim surface and have no collision.
+	if porch:
+		var front := size.z * 0.5
+		var span := door_w * 1.52
+		var reach := minf(door_w * 0.65, 0.56)
+		var head := door_h + 0.18
+		batch.append_from(box, 0, Transform3D(Basis(Vector3.RIGHT, 0.13) * Basis.from_scale(Vector3(span, 0.11, reach)),
+			Vector3(door_x, head, front + reach * 0.5)))
+		for side in [-1.0, 1.0]:
+			batch.append_from(box, 0, Transform3D(Basis(Vector3.RIGHT, 0.78) * Basis.from_scale(Vector3(0.075, reach * 0.8, 0.075)),
+				Vector3(door_x + side * span * 0.37, head - reach * 0.32, front + reach * 0.30)))
+		batch.append_from(box, 0, Transform3D(Basis.from_scale(Vector3(span, 0.13, reach)), Vector3(door_x, 0.065, front + reach * 0.46)))
+		# The front gable faces the walking route. Trim follows the actual roof slope.
+		var rise := size.y * (0.34 / 0.72)
+		var run := size.x * 0.55
+		for side in [-1.0, 1.0]:
+			batch.append_from(box, 0, Transform3D(Basis(Vector3.BACK, -side * atan2(rise, run)) * Basis.from_scale(Vector3(Vector2(run, rise).length(), 0.09, 0.10)),
+				Vector3(side * run * 0.5, size.y + size.y * (0.16 / 0.72), front * 1.12)))
 	batch.set_material(material(Color("#d3c3a3")))
 	var mesh := MeshInstance3D.new()
 	mesh.mesh = batch.commit()
@@ -202,8 +221,8 @@ static func replace_building(inst: Node3D, spec: Dictionary, map_file: String) -
 	pivot.global_transform = orientation * Transform3D(Basis.IDENTITY, base)
 	var door_x := float(spec.get("door_dx", 0.0)) - base.x
 	var id := String(spec.id)
-	var main := Color("#f7e4b8")
-	var trim := Color("#efe9db")
+	var main := Color("#cbba98")
+	var trim := Color("#e3d7c3")
 	var roof := Color("#517e9e")
 	var source := String(spec.model).get_file()
 	if source == "gatehouse" or id == "league_gate":
@@ -246,17 +265,18 @@ static func replace_building(inst: Node3D, spec: Dictionary, map_file: String) -
 	var door_h := minf(wall * 0.73, 1.55)
 	var door_w := minf(width * 0.23, 0.92)
 	_box(pivot, Vector3(door_w + 0.16, door_h + 0.13, 0.09), Vector3(door_x, door_h * 0.5, front + 0.025), trim, parts)
-	_box(pivot, Vector3(door_w, door_h, 0.09), Vector3(door_x, door_h * 0.5, front + 0.08), Color("#536c73"), parts)
+	_box(pivot, Vector3(door_w, door_h, 0.09), Vector3(door_x, door_h * 0.5, front + 0.08), Color("#465865"), parts)
 	var openings: Array[Vector3] = []
 	for x in [-width * 0.31, width * 0.31]:
 		if absf(x - door_x) < door_w * 0.9:
 			continue
 		for z in [-front, front]:
 			_box(pivot, Vector3(width * 0.22, wall * 0.40, 0.08), Vector3(x, wall * 0.60, z), trim, parts)
-			_box(pivot, Vector3(width * 0.18, wall * 0.31, 0.09), Vector3(x, wall * 0.60, z + signf(z) * 0.035), Color("#6e9ca7"), parts)
+			_box(pivot, Vector3(width * 0.18, wall * 0.31, 0.09), Vector3(x, wall * 0.60, z + signf(z) * 0.035), Color("#547f8c"), parts)
 			_box(pivot, Vector3(0.065, wall * 0.33, 0.1), Vector3(x, wall * 0.60, z + signf(z) * 0.055), trim, parts)
 			openings.append(Vector3(x, wall * 0.60, z + signf(z) * 0.055))
-	_house_trim(pivot, Vector3(width, wall, depth), openings, parts)
+	_house_trim(pivot, Vector3(width, wall, depth), openings, parts, door_x, door_w, door_h,
+		not id.begins_with("shop_") and source not in ["pokemart", "pokecenter"])
 	if source in ["house", "house_a", "house_b", "house_c", "house2"]:
 		var chimney := Vector3(width * 0.26, wall + height * 0.23, -depth * 0.26)
 		_box(pivot, Vector3(0.35, height * 0.30, 0.39), chimney, Color("#a77864"), parts)
