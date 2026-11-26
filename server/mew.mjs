@@ -7,39 +7,65 @@ const reply = (data, status = 200) => Response.json(data, {status, headers:{'Cac
 export const card = env => env.MEW_CARD.get(env.MEW_CARD.idFromName(contract + ':' + token));
 
 async function rpc(url, method, params) {
-    const res = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}), signal:AbortSignal.timeout(8000)});
-    const data = await res.json();
-    if (!res.ok || data.error || data.result == null) throw Error('rpc_unavailable');
+    let res;
+    try {
+        res = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}), signal:AbortSignal.timeout(8000)});
+    } catch { throw Error(method + ':transport'); }
+    if (!res.ok) throw Error(method + ':http_' + res.status);
+    const data = await res.json().catch(() => null);
+    if (data?.error || data?.result == null) {
+        const code = Number.isInteger(data?.error?.code) ? data.error.code : 'invalid_response';
+        throw Error(method + ':' + code);
+    }
     return data.result;
 }
 
 export async function syncChain(previous, call) {
     if (await call('eth_chainId', []) !== '0x38') throw Error('wrong_network');
     const head = Number(BigInt((await call('eth_getBlockByNumber',['finalized',false])).number));
-    if (!Number.isSafeInteger(head) || head < (previous?.block ?? 0)) throw Error('stale_rpc');
-    const end = previous ? Math.min(head, previous.block + 2000) : head;
-    let state = previous ? {...previous} : {epoch:1, claim:null};
-    if (previous && end > previous.block) {
-        const logs = await call('eth_getLogs',[{address:contract, fromBlock:hex(previous.block+1),
+    const scan = previous?.scan ?? previous;
+    if (!Number.isSafeInteger(head) || head < (scan?.block ?? 0)) throw Error('stale_rpc');
+    let owner = scan?.owner;
+    let epoch = scan?.epoch ?? 1;
+    let block = scan?.block ?? head;
+    // Keep each RPC range bounded. Long outages can span several invocations.
+    // Intermediate scans are provisional; only the final owner check can revoke a claim.
+    for (let page = 0; block < head && page < 6; page++) {
+        const end = Math.min(head, block + 2000);
+        const logs = await call('eth_getLogs',[{address:contract, fromBlock:hex(block+1),
             toBlock:hex(end), topics:[transfer,null,null,'0x'+token]}]);
         for (const log of logs.sort((a,b) => Number(BigInt(a.blockNumber)-BigInt(b.blockNumber)) || Number(BigInt(a.logIndex)-BigInt(b.logIndex)))) {
             const from = '0x'+log.topics[1].slice(-40).toLowerCase();
             const to = '0x'+log.topics[2].slice(-40).toLowerCase();
-            if (log.removed || from !== state.owner) throw Error('incomplete_history');
-            if (from !== to) { state.owner = to; state.epoch++; state.claim = null; }
+            if (log.removed || from !== owner) throw Error('incomplete_history');
+            if (from !== to) { owner = to; epoch++; }
         }
+        block = end;
     }
-    // A burn ends the entitlement, including while ownerOf would revert.
+    if (block < head) return {...previous, scan:{block,owner,epoch}, caughtUp:false};
     const zero = '0x'+'0'.repeat(40);
-    if (!previous || state.owner !== zero) {
-        const raw = await call('eth_call',[{to:contract,data:'0x6352211e'+token},hex(end)]);
+    if (owner !== zero) {
+        const raw = await call('eth_call',[{to:contract,data:'0x6352211e'+token},hex(head)]);
         if (!/^0x0{24}[a-f0-9]{40}$/i.test(raw)) throw Error('bad_owner');
-        const owner = '0x'+raw.slice(-40).toLowerCase();
-        if (previous && owner !== state.owner) throw Error('incomplete_history');
-        state.owner = owner;
+        const confirmed = '0x'+raw.slice(-40).toLowerCase();
+        if (previous && confirmed !== owner) throw Error('incomplete_history');
+        owner = confirmed;
     }
-    return {...state, block:end, caughtUp:end === head};
+    return {epoch,owner,block,claim:epoch === previous?.epoch ? previous.claim : null,caughtUp:true};
+}
+
+async function syncWithFallback(previous,env) {
+    const urls = [env.BSC_RPC || 'https://bsc-rpc.publicnode.com',
+        env.BSC_RPC_FALLBACK || 'https://rpc-bsc.48.club'];
+    let last;
+    for (const url of new Set(urls)) {
+        try {
+            // A retry starts from the same stored checkpoint and verifies its own finalized head.
+            return await syncChain(previous,(method,params) => rpc(url,method,params));
+        } catch (err) { last = err; }
+    }
+    throw last;
 }
 
 // Match Mew's level-five medium-slow experience and learnset in species.json.
@@ -61,13 +87,27 @@ export class MewCard {
     }
     async handle(req) {
         const data = await req.json();
+        if (data.op === 'health') {
+            const run = await this.store.get('lastTick');
+            const fresh = run?.ok && Date.now() - run.at < 360000;
+            return reply({ready:Boolean(fresh), lastTick:run ?? null},fresh ? 200 : 503);
+        }
         let state = await this.store.get('card');
         // Checkpoints survive process eviction and RPC outages.
         if (!state || !state.caughtUp || Date.now()-state.checked > 10000 || data.op !== 'status') {
-            state = await syncChain(state,(m,p) => rpc(this.env.BSC_RPC || 'https://bsc-rpc.publicnode.com',m,p));
+            try {
+                state = await syncWithFallback(state,this.env);
+            } catch (err) {
+                if (data.op === 'tick') {
+                    const detail = /^(eth_[A-Za-z]+:(?:-?[0-9]+|http_[0-9]+|transport|invalid_response)|wrong_network|stale_rpc|incomplete_history|bad_owner)$/.test(err.message) ? err.message : 'unavailable';
+                    await this.store.put('lastTick',{at:Date.now(),ok:false,block:state?.block ?? null,detail});
+                }
+                throw err;
+            }
             state.checked = Date.now();
             await this.store.put('card',state);
         }
+        if (data.op === 'tick') await this.store.put('lastTick',{at:Date.now(),ok:state.caughtUp,block:state.block,detail:state.caughtUp ? 'current' : 'catching_up'});
         if (!state.caughtUp) return reply({error:'catching_up'},503);
         if (data.op === 'tick') return reply({});
         if (data.wallet !== state.owner) return reply({status:'absent'});

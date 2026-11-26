@@ -145,6 +145,7 @@ export default {
         const cors = {'Access-Control-Allow-Origin': env.TAGAI_ORIGIN, Vary: 'Origin'};
         const session = await readSession(req, env);
         const ready = typeof env.SESSION_SECRET === 'string' && env.SESSION_SECRET.length >= 32;
+        if (path === '/healthz/mew' && req.method === 'GET') return card(env).fetch('https://card/check',{method:'POST',body:JSON.stringify({op:'health'})});
         if (path === '/healthz') return json({ready}, ready ? 200 : 503);
         if (path === '/') return new Response(home(env.ASSET_PREFIX), {headers: {
             ...confidential, 'Content-Type': 'text/html; charset=utf-8',

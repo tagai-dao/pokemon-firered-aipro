@@ -50,3 +50,38 @@ test('one claim per continuous holder, including a finalized round trip between 
     assert.equal((await call('status')).status,'absent');
     assert.equal((await call('status',{wallet:b,player:'q'})).status,'eligible');
 });
+
+test('scheduled check falls back after HTTP 429, without skipping a transfer', async t => {
+    const primary = 'https://primary.invalid', backup = 'https://backup.invalid';
+    const a='0x'+'ab'.repeat(20), b='0x'+'bc'.repeat(20);
+    const topic = addr=>'0x'+addr.slice(2).padStart(64,'0');
+    const storage=new Map([['card',{epoch:3,owner:a,block:100,caughtUp:true,claim:{player:'old'}}]]);
+    const ranges=[];
+    t.mock.method(globalThis,'fetch',async (url,opts) => {
+        if (url === primary) return new Response('rate limited',{status:429});
+        assert.equal(url,backup);
+        const {method,params}=JSON.parse(opts.body);
+        let result;
+        if (method === 'eth_chainId') result='0x38';
+        if (method === 'eth_getBlockByNumber') result={number:'0x3300'};
+        if (method === 'eth_getLogs') {
+            ranges.push([Number(params[0].fromBlock),Number(params[0].toBlock)]);
+            result=ranges.length === 1 ? [{blockNumber:'0x66',logIndex:'0x1',topics:['',topic(a),topic(b)]}] : [];
+        }
+        if (method === 'eth_call') {
+            assert.equal(params[1],'0x3300');
+            result=topic(b);
+        }
+        return Response.json({result});
+    });
+    const obj=new MewCard({storage:{get:k=>structuredClone(storage.get(k)),put:(k,v)=>storage.set(k,structuredClone(v))}},
+        {BSC_RPC:primary,BSC_RPC_FALLBACK:backup});
+    const tick=()=>obj.fetch(new Request('https://card/check',{method:'POST',body:'{"op":"tick"}'}));
+    assert.equal((await tick()).status,503);
+    assert.deepEqual(storage.get('card').claim,{player:'old'});
+    assert.equal((await tick()).status,200);
+    assert.deepEqual(ranges,[[101,2100],[2101,4100],[4101,6100],[6101,8100],[8101,10100],[10101,12100],[12101,13056]]);
+    assert.equal(storage.get('card').claim,null);
+    assert.equal(storage.get('card').epoch,4);
+    assert.equal(storage.get('lastTick').ok,true);
+});
