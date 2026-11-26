@@ -2,7 +2,8 @@ import { GameState, roomRoute } from './rooms.mjs';
 import { home, script, gameLogin, titleCss } from './site.mjs';
 import { androidAssetLinks, installHead, manifest, serviceWorker } from './pwa.mjs';
 import { builds } from './build-manifest.mjs';
-export { GameState };
+import {card, MewCard} from './mew.mjs';
+export { GameState, MewCard };
 
 const enc = new TextEncoder();
 const sessionName = '__Host-pokemon';
@@ -112,6 +113,10 @@ async function gameAsset(req, env, pathname, player) {
 }
 
 export default {
+    async scheduled(_event, env) {
+        const response = await card(env).fetch('https://card/check',{method:'POST',body:JSON.stringify({op:'tick'})});
+        if (!response.ok) throw Error('Card checkpoint pending');
+    },
     async fetch(req, env) {
         const url = new URL(req.url);
         const path = url.pathname;
@@ -178,6 +183,14 @@ export default {
             return new Response(null, {status: 302, headers: {...confidential, Location: target}});
         }
         if (path.startsWith('/game/')) return gameAsset(req, env, path, session?.player);
+        if (path === '/api/mew' && req.method === 'POST') {
+            if (!session || !session.wallet) return json({error:'wallet_login_required'},401);
+            if (origin !== env.GAME_ORIGIN) return json({},403);
+            const data = await body(req,8192).catch(() => null);
+            if (!['status','claim','save'].includes(data?.op)) return json({},400);
+            return card(env).fetch('https://card/check',{method:'POST',
+                body:JSON.stringify({...data, player:session.player, wallet:session.wallet})});
+        }
         if (path === '/api/session' && req.method === 'GET') return session ? json({player: session.player}) : json({}, 401);
         if (path === '/auth/start' && req.method === 'POST' && origin === env.GAME_ORIGIN) {
             if (!ready) return json({error: 'login_unavailable'}, 503);
@@ -220,7 +233,7 @@ export default {
                 const digest = await crypto.subtle.digest('SHA-256', enc.encode(did));
                 const player = [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, '0')).join('');
                 const code = crypto.randomUUID();
-                const stored = await flowState.fetch('https://state/issue', {method: 'POST', body: JSON.stringify({player, code})});
+                const stored = await flowState.fetch('https://state/issue', {method: 'POST', body: JSON.stringify({player, code, wallet:/^0x[0-9a-f]{40}$/i.test(result.data.wallet) ? result.data.wallet.toLowerCase() : undefined})});
                 return stored.ok ? json({code}, 200, cors) : json({error: 'expired'}, 410, cors);
             } catch {
                 return json({error: 'identity_unavailable'}, 502, cors);
@@ -238,9 +251,9 @@ export default {
             });
             if (consumed.status === 202) return json({pending: true}, 202);
             if (!consumed.ok) return json({error: 'expired'}, 410);
-            const { player, action } = await consumed.json();
+            const { player, action, wallet } = await consumed.json();
             const age = 86400;
-            const serialized = base64(enc.encode(JSON.stringify({player, exp: Date.now() + age * 1000})));
+            const serialized = base64(enc.encode(JSON.stringify({player, wallet, exp: Date.now() + age * 1000})));
             const sig = base64(await crypto.subtle.sign('HMAC', await signKey(env), enc.encode(serialized)));
             const response = json({action});
             response.headers.append('Set-Cookie', cookie(sessionName, serialized + '.' + sig, age));

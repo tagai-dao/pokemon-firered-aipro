@@ -109,6 +109,8 @@ func open() -> void :
 			{"id": "online", "label": "ONLINE", "disabled": not SaveGame.enabled}, 
 			{"id": "title", "label": "TITLE"}, 
 		])
+		if SaveGame.enabled and MewCard.supported():
+			items.insert(items.size()-1, {"id":"mew_card","label":MewCard.label("Claim Mew", "申领梦幻")})
 	_list.set_items(items)
 	_card.visible = false
 	_win.visible = true
@@ -176,6 +178,12 @@ func _on_chosen(id: String) -> void :
 			_list.active = false
 			_win.visible = false
 			_card.open_card()
+		"mew_card":
+			_list.active = false
+			var message := await MewCard.refresh(true)
+			if not message.is_empty():
+				await _dialog.say("", [message])
+			_list.active = true
 		"save":
 			await _save()
 		"online":
@@ -278,6 +286,7 @@ func _save() -> void :
 		return
 	_list.active = false
 	if await _dialog.ask_yes_no("", "Would you like to save the game?"):
+		await MewCard.sync_on_save()
 		var ok: = SaveGame.save_now()
 		if ok:
 			SaveGame.enabled = true

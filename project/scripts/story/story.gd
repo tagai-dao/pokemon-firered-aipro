@@ -770,7 +770,7 @@ func trade_swap(slot: int, gives: String, nick: String, ot: = "trade"):
 
 func _party_slot_of(sp: String) -> int:
 	for i in Game.party.size():
-		if String(Game.party[i].species) == sp:
+		if Game.party[i].card_epoch == 0 and String(Game.party[i].species) == sp:
 			return i
 	return -1
 
@@ -889,7 +889,7 @@ func daycare_lady(who: String) -> void :
 	var items: = []
 	for i in Game.party.size():
 		var mi = Game.party[i]
-		if not mi.egg and not Game.state.is_out(i):
+		if mi.card_epoch == 0 and not mi.egg and not Game.state.is_out(i):
 			items.append({"id": str(i), "label": "%s  Lv%d" % [String(mi.display_name).to_upper(), int(mi.level)]})
 	if items.is_empty() or Game.state.healthy_count() < 2:
 		await say(who, ["Leave a POKéMON and we'll raise it for you!", 

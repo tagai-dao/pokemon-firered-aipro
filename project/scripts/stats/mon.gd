@@ -75,6 +75,8 @@ var evo_pending: = false
 
 
 var met_level: = 0
+var card_epoch := 0
+var card_revision := 0
 var met_zone: = ""
 
 var default_wild: = false
@@ -431,12 +433,16 @@ func ensure_ot_id(trainer_id: String, trainer_name: String) -> void :
 
 
 func to_dict() -> Dictionary:
-	return {"species": species, "nickname": nickname, "level": level, "nature": nature, 
+	var data := {"species": species, "nickname": nickname, "level": level, "nature": nature,
 		"ivs": ivs.duplicate(), "evs": evs.duplicate(), "ev_respec_used": ev_respec_used, "hp": hp, "pp": pp, "status": status, "held": held, "meal_buff": meal_buff.duplicate(true), "owner": owner, "ball": ball, "gender": gender, "ability_slot": ability_slot, "moves": moves.duplicate(), "xp": xp, "evo_cancelled_level": evo_cancelled_level, 
 		"moves2": moves2.duplicate(), "active_loadout": active_loadout, "ot_id": ot_id, 
 		"evo_pending": evo_pending, "met_level": met_level, "met_zone": met_zone, "friend": friend, 
 		"default_wild": default_wild, "default_assist": default_assist, "battle_role": battle_role, 
 		"egg": egg, "egg_steps": egg_steps, "shiny": shiny}
+	if card_epoch > 0:
+		data["card_epoch"] = card_epoch
+		data["card_revision"] = card_revision
+	return data
 
 
 static func from_dict(d: Dictionary) -> RefCounted:
@@ -483,6 +489,8 @@ static func from_dict(d: Dictionary) -> RefCounted:
 	m.evo_cancelled_level = int(d.get("evo_cancelled_level", 0))
 	m.evo_pending = bool(d.get("evo_pending", false))
 	m.met_level = int(d.get("met_level", 0))
+	m.card_epoch = int(d.get("card_epoch", 0))
+	m.card_revision = int(d.get("card_revision", 0))
 	m.met_zone = String(d.get("met_zone", ""))
 	m.default_wild = bool(d.get("default_wild", false))
 	m.default_assist = bool(d.get("default_assist", false)) and not m.default_wild
