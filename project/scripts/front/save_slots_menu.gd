@@ -66,7 +66,7 @@ func open(peeks: Array) -> void :
 		rows.append({"id": str(i), "label": _row_label(i, peeks[i] if i < peeks.size() else {})})
 	rows.append({"id": "cancel", "label": "CLOSE"})
 	slots.set_items(rows)
-	slots.index = 0
+	slots.index = clampi(SaveGame.slot, 0, SLOTS - 1)
 	side.index = 0
 	visible = true
 	_set_pane(0)

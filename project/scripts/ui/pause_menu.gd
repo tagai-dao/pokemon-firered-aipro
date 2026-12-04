@@ -297,6 +297,8 @@ func _forfeit() -> void :
 		_list.active = true
 
 
+const Cloud := preload("res://scripts/state/cloud_saves.gd")
+
 func _save() -> void :
 	if not SaveGame.enabled:
 		return
@@ -306,7 +308,22 @@ func _save() -> void :
 		if ok:
 			SaveGame.enabled = true
 			Game.get_hud().show_saving()
-		await _dialog.say("", [tr("%s saved the game.") % Game.state.player_name if ok else "The game could not be saved."])
+		var status := "Saved on this device." if ok else "The game could not be saved."
+		if ok and not Cloud.account.is_empty():
+			Cloud.set_option("last_slot", SaveGame.slot)
+			if Cloud.option("automatic", false):
+				var snapshot := SaveGame.peek_slot(SaveGame.slot)
+				if snapshot.is_empty() or not Cloud.enqueue(SaveGame.slot, snapshot):
+					status = "Saved locally. Could not queue cloud backup."
+				else:
+					var result := await Cloud.flush(SaveGame.slot)
+					if result == 200:
+						status = "Saved locally and backed up to cloud."
+					elif result in [0, 202, 503]:
+						status = "Saved locally. Cloud backup pending."
+					else:
+						status = LocalLanguage.text("Saved on this device.") + " " + LocalLanguage.text(Cloud.error_text(result))
+		await _dialog.say("", [status])
 	_list.active = true
 
 

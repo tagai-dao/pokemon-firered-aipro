@@ -16,35 +16,68 @@ class Dialog:
 
 class Front:
 	extends "res://scripts/front/front_end.gd"
-	func _open_menu() -> void:
+	var played := -1
+	func _ready() -> void:
 		pass
+	func _process(_delta: float) -> void:
+		pass
+	func _open_menu() -> void:
+		Cloud.viewing = false
+	func continue_game(slot := 0) -> void:
+		played = slot
 
+const Cloud := preload("res://scripts/state/cloud_saves.gd")
 var rev := 0
 var remote := {}
 var race := false
-var paths := []
+var disconnected := false
+var lose_response := false
+var last_id := ""
 
-func api(method, url, b):
-	paths.append(url)
+func api(method, url, body):
+	if disconnected:
+		return {"code":0,"body":{}}
+	if url.contains("action=list"):
+		var rows := []
+		if rev > 0:
+			rows.append({"slot":2,"revision":rev,"trainer":"Red","location":remote.location,"badges":0,"play_time":10})
+		return {"code":200,"body":{"slots":rows}}
+	if not url.contains("slot=2"):
+		return {"code":400,"body":{}}
 	if method == HTTPClient.METHOD_GET:
 		return {"code":200,"body":{"revision":rev,"snapshot":remote.duplicate(true)}}
 	if race:
 		rev += 1
 		race = false
-	if b.revision != rev:
+	if last_id == body.request_id and body.revision + 1 == rev:
+		return {"code":200,"body":{"revision":rev}}
+	if body.revision != rev:
 		return {"code":409,"body":{}}
 	rev += 1
-	remote = b.snapshot.duplicate(true)
+	last_id = body.request_id
+	remote = body.snapshot.duplicate(true)
+	if lose_response:
+		lose_response = false
+		return {"code":0,"body":{}}
 	return {"code":200,"body":{"revision":rev}}
 
 func _ready() -> void:
 	call_deferred("_run")
 
+func choose(panel: Control, id: String) -> bool:
+	for i in panel.list.items.size():
+		if panel.list.items[i].id == id:
+			panel.list.index = i
+			panel.list.confirm()
+			return true
+	return false
+
 func _run() -> void:
 	var saves = load("res://scripts/state/save_game.gd")
 	var game = get_tree().root.get_node("Game")
-	var front = Front.new()
-	var dialog = Dialog.new()
+	var front := Front.new()
+	add_child(front)
+	var dialog := Dialog.new()
 	front._title = load("res://scripts/front/title_screen.gd").new()
 	front._menu = Menu.new()
 	front._dialog = dialog
@@ -59,36 +92,64 @@ func _run() -> void:
 	saves.path = pc
 	saves.set_slot(2)
 	saves.write(snapshot)
-	dialog.choices = ["cancel"]
-	await front._open_cloud_picker()
-	var cancelled := paths.is_empty()
-	dialog.choices = ["2","upload","yes"]
-	await front._open_cloud_picker()
+	front._cloud_slot(2)
+	dialog.choices = ["yes"]
+	var ok := choose(front.get_child(-1), "upload")
 	saves.path = phone
 	saves.set_slot(0)
-	dialog.choices = ["2","restore","yes"]
-	await front._open_cloud_picker()
-	var restored: bool = saves.peek_slot(2).get("location") == "Pallet" and saves.peek_slot(0).is_empty()
+	front._open_cloud_picker(true)
+	ok = ok and front._picker.list.items[2].label.contains("Pallet")
+	if OS.get_cmdline_user_args().has("capture"):
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(OS.get_temp_dir().path_join("aipro-sync-picker.png"))
+	choose(front._picker,"2")
+	dialog.choices = ["yes"]
+	choose(front.get_child(-1),"restore")
+	ok = ok and saves.peek_slot(2).get("location") == "Pallet" and saves.peek_slot(0).is_empty() and front.played == 2
+
 	saves.path = pc
 	snapshot.location = "Indigo"
 	saves.write(snapshot)
-	dialog.choices = ["upload","yes"]
-	await front._cloud_slot(2)
+	Cloud.enqueue(2,saves.peek_slot(2))
+	disconnected = true
+	var offline := await Cloud.flush(2)
+	disconnected = false
+	lose_response = true
+	var lost := await Cloud.flush(2)
+	var retried := await Cloud.flush(2)
+	ok = ok and offline == 0 and lost == 0 and retried == 200 and rev == 2
 	saves.path = phone
 	snapshot.location = "Pewter"
 	saves.write(snapshot)
-	dialog.messages.clear()
-	dialog.choices = ["cancel"]
-	await front._cloud_slot(2)
-	var ok: bool = cancelled and restored and paths.all(func(url): return url == "/api/saves?slot=2") and rev == 2 and remote.location=="Indigo" and saves.peek_slot(2).location=="Pewter" and "Both devices changed" in str(dialog.messages)
+	Cloud.enqueue(2,saves.peek_slot(2))
+	var conflict := await Cloud.flush(2)
+	ok = ok and conflict == 409 and remote.location == "Indigo" and saves.peek_slot(2).location == "Pewter"
+
+	front._cloud_slot(2)
+	choose(front.get_child(-1),"cancel")
+	front._cloud_slot(2)
+	dialog.choices = ["yes","back"]
+	choose(front.get_child(-1),"copy")
+	ok = ok and saves.peek_slot(0).location == "Indigo" and saves.peek_slot(2).location == "Pewter"
+	front._cloud_slot(2)
+	dialog.choices = ["yes","back"]
+	choose(front.get_child(-1),"restore")
+	ok = ok and saves.peek_slot(2).location == "Indigo"
+	front._cloud_slot(2)
+	dialog.choices = ["yes","back"]
+	choose(front.get_child(-1),"recover")
+	ok = ok and saves.peek_slot(2).location == "Pewter"
+	front._cloud_slot(2)
 	race = true
-	dialog.choices = ["upload","yes"]
-	await front._cloud_slot(2)
-	ok = ok and remote.location=="Indigo" and "Cloud changed." in str(dialog.messages)
-	print("Cloud device baselines, cancel, second race: ",ok)
-	front._title.free()
+	dialog.choices = ["yes"]
+	choose(front.get_child(-1),"upload")
+	ok = ok and remote.location == "Indigo" and Cloud.error_text(409) in dialog.messages
+	print("Cloud third-slot discovery, resume, queue retry, conflicts and local recovery: ",ok)
 	front._menu.free()
+	front._title.free()
 	front._hints.free()
+	dialog._face.free()
 	dialog.free()
-	front.free()
+	front.queue_free()
+	await get_tree().create_timer(0.6).timeout
 	get_tree().quit(0 if ok else 1)

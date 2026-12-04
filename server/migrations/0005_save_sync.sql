@@ -1,0 +1,2 @@
+ALTER TABLE saves ADD COLUMN backed_up_at INTEGER;
+ALTER TABLE saves ADD COLUMN request_id TEXT;
