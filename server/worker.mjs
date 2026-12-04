@@ -179,7 +179,7 @@ export default {
             headers: { ...confidential, 'Content-Type': 'text/javascript; charset=utf-8' },
         });
         if (['GET', 'HEAD'].includes(req.method) &&
-            /^\/game\/(?:v0\.1\.1-web(?:-mobile|-paged|-touch)?|v0\.1\.0-(?:title-login|web-compact|web-staged|web-recovery|web-regions|web-lean|web-return))(?:\/index\.html|\/)?$/.test(path) &&
+            /^\/game\/(?:v0\.2\.0-online(?:-[a-z0-9]+)?|v0\.1\.1-web(?:-mobile|-paged|-touch)?|v0\.1\.0-(?:title-login|web-compact|web-staged|web-recovery|web-regions|web-lean|web-return))(?:\/index\.html|\/)?$/.test(path) &&
             path.split('/')[2] !== env.ASSET_PREFIX) {
             const target = '/game/' + env.ASSET_PREFIX + '/index.html' + url.search;
             return new Response(null, {status: 302, headers: {...confidential, Location: target}});
