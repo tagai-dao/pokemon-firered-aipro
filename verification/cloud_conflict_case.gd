@@ -144,6 +144,21 @@ func _run() -> void:
 	dialog.choices = ["yes"]
 	choose(front.get_child(-1),"upload")
 	ok = ok and remote.location == "Indigo" and Cloud.error_text(409) in dialog.messages
+	disconnected = true
+	front._device_backup(2)
+	dialog.choices = ["yes"]
+	ok = choose(front.get_child(-1),"create") and ok
+	snapshot.location = "Lavender"
+	saves.write(snapshot)
+	Cloud.enqueue(2,saves.peek_slot(2))
+	front._device_backup(2)
+	dialog.choices = ["yes"]
+	ok = choose(front.get_child(-1),"restore") and ok
+	ok = ok and saves.peek_slot(2).location == "Pewter" and not Cloud.read(Cloud.meta_path(2)).has_section("queue")
+	front._device_backup(2)
+	dialog.choices = ["yes"]
+	ok = choose(front.get_child(-1),"undo") and ok
+	ok = ok and saves.peek_slot(2).location == "Lavender" and remote.location == "Indigo"
 	print("Cloud third-slot discovery, resume, queue retry, conflicts and local recovery: ",ok)
 	front._menu.free()
 	front._title.free()
