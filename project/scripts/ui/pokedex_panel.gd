@@ -220,35 +220,20 @@ class Row extends Control:
 
 
 class ArtFrame extends Control:
-	const Preview := preload("res://scripts/ui/pokemon_model_preview.gd")
 	var tex: Texture2D
-	var tint := Color.WHITE
-	var _portrait: Control
-	var _model: Node3D:
-		get:
-			return _portrait._model if _portrait != null else null
-	const SPRITE_PX := 140.0
+	var tint: = Color.WHITE
+	const SPRITE_PX: = 140.0
 
-	func _init() -> void:
+	func _init() -> void :
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-
-	func show_model(species: String) -> void:
-		if _portrait == null:
-			if species.is_empty():
-				return
-			_portrait = Preview.new()
-			_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			add_child(_portrait)
-			_portrait.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		_portrait.show_model(species)
 
 	func _draw() -> void :
 		var r: = Rect2(Vector2.ZERO, size)
 
 		UiKit.skew_rect(self, r, Color("eef1f6"), UiKit.SLATE_200)
 		UiKit.skew_rect(self, r.grow(-4.0), Color(1, 1, 1, 0.45))
-		if tex == null or is_instance_valid(_model):
+		if tex == null:
 			return
 		var s: = SPRITE_PX / maxf(tex.get_width(), tex.get_height())
 		var d: = Vector2(tex.get_width(), tex.get_height()) * s
@@ -726,6 +711,77 @@ func open() -> void :
 	_armed_frame = Engine.get_process_frames()
 
 
+
+
+
+signal registered_closed
+var registering: = false
+var _stamp: Label
+var _tap_catcher: Control
+
+
+func show_registered(species: String) -> void :
+	open()
+	show_entry(species)
+	registering = true
+	_update_hints()
+	if _stamp == null:
+		_stamp = Label.new()
+		_stamp.text = "NEW DATA REGISTERED"
+		_stamp.add_theme_font_override("font", UiKit.header_font())
+		_stamp.add_theme_font_size_override("font_size", 22)
+		_stamp.add_theme_color_override("font_color", UiKit.WHITE)
+		var sb: = StyleBoxFlat.new()
+		sb.bg_color = UiKit.accent()
+		sb.border_color = UiKit.WHITE
+		sb.set_border_width_all(3)
+		sb.set_content_margin_all(10)
+		sb.skew = Vector2(-0.2, 0)
+		_stamp.add_theme_stylebox_override("normal", sb)
+		_stamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+		_tap_catcher = Control.new()
+		_tap_catcher.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_tap_catcher.mouse_filter = Control.MOUSE_FILTER_STOP
+		_tap_catcher.gui_input.connect( func(ev: InputEvent):
+			if registering and ev is InputEventMouseButton and ev.pressed and Engine.get_process_frames() != _armed_frame:
+				_end_registered())
+		add_child(_tap_catcher)
+		add_child(_stamp)
+	_tap_catcher.visible = true
+	move_child(_tap_catcher, -1)
+	move_child(_stamp, -1)
+	_stamp.visible = true
+	_stamp.reset_size()
+	_stamp.pivot_offset = _stamp.size * 0.5
+
+	_stamp.position = ART.get_center() - _stamp.size * 0.5 + Vector2(0, ART.size.y * 0.5 - 6)
+	_stamp.rotation = deg_to_rad(-6)
+	_stamp.scale = Vector2.ONE * 2.2
+	_stamp.modulate.a = 0.0
+	var tw: = create_tween().set_parallel(true)
+	tw.tween_interval(0.35)
+	tw.chain().tween_property(_stamp, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(_stamp, "modulate:a", 1.0, 0.12)
+	tw.chain().tween_callback( func(): UiKit.sfx("confirm"))
+	if _art != null:
+		_art.modulate = Color(2.2, 2.2, 2.2)
+		create_tween().tween_property(_art, "modulate", Color.WHITE, 0.5).set_delay(0.35)
+	if Debug.auto_dialog:
+		get_tree().create_timer(1.2).timeout.connect( func():
+			if registering:
+				_end_registered())
+
+
+func _end_registered() -> void :
+	registering = false
+	if _stamp != null:
+		_stamp.visible = false
+		_tap_catcher.visible = false
+	close()
+	registered_closed.emit()
+
+
 func close() -> void :
 	if not visible:
 		return
@@ -789,6 +845,11 @@ func _unhandled_input(e: InputEvent) -> void :
 	if not visible or not is_visible_in_tree() or Engine.get_process_frames() == _armed_frame:
 		return
 	var handled: = true
+	if registering:
+		if e.is_action_pressed("pk_ok") or e.is_action_pressed("pk_back") or e.is_action_pressed("interact"):
+			_end_registered()
+		get_viewport().set_input_as_handled()
+		return
 	if mode == "entry":
 		if e.is_action_pressed("pk_back"):
 			back()
@@ -1176,7 +1237,6 @@ func _update_detail() -> void :
 	_status.position = Vector2(minf(936.0, 1030.0 - _status.size.x - 8.0), 168)
 
 
-	_art.show_model(species if caught else "")
 	_art.tex = PokemonSprites.front(species) if seen else null
 	_art.tint = PokemonSprites.tint(species) if caught else Color(0.42, 0.46, 0.52)
 	_art.queue_redraw()
@@ -1335,7 +1395,9 @@ func _play_cry() -> void :
 func _update_hints() -> void :
 	if _hints == null:
 		return
-	if mode == "entry":
+	if registering:
+		_hints.set_hints([["pk_ok", "OK"]])
+	elif mode == "entry":
 		var h: Array = [[["pk_up", "pk_down"], "Browse"]]
 		var species: = String(_current_entry().get("species", ""))
 		if species != "" and bool(_current_entry().get("caught", false)) and cry_slot(species) != "":

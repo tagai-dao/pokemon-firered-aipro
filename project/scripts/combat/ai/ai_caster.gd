@@ -36,7 +36,7 @@ func steer(_c, d: float, dir: Vector3, side_v: Vector3, b: Vector2, _low_hp: boo
 		return ( - dir + side_v * 0.5).normalized()
 	if d > b.y:
 		return (dir + side_v * 0.3).normalized()
-	return want
+	return _orbit(side_v, want, delta)
 
 
 func pick_move(c, pool: Array, dmg: Dictionary, best: String) -> String:

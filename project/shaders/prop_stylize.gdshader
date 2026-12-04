@@ -9,6 +9,7 @@ global uniform vec2 wind_dir;
 global uniform float wind_strength;
 global uniform float wind_gust;
 global uniform float wind_time;
+global uniform float cast_shrink;  // battle cast scale: the prop shrinks into its own origin
 
 uniform vec4 albedo : source_color = vec4(1.0);
 uniform sampler2D albedo_tex : source_color, filter_nearest_mipmap, repeat_enable;
@@ -30,6 +31,7 @@ varying vec3 world_normal;
 float hash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
 
 void vertex() {
+	VERTEX *= cast_shrink;
 	if (is_foliage) {
 		vec3 o = MODEL_MATRIX[3].xyz;
 		vec2 wd = normalize(wind_dir);
@@ -70,5 +72,9 @@ void light() {
 	float ndl = clamp(dot(NORMAL, LIGHT), 0.0, 1.0) * ATTENUATION;
 	float x = ndl * bands;
 	float stepped = (floor(x) + smoothstep(1.0 - band_soft, 1.0, fract(x))) / bands;
+	// a lamp's pool fades smoothly: banding its distance falloff drew hard rings on the props (Route 12's decks)
+	if (!LIGHT_IS_DIRECTIONAL) {
+		stepped = ndl;
+	}
 	DIFFUSE_LIGHT += LIGHT_COLOR * stepped / PI;  // LIGHT_COLOR includes energy × PI
 }

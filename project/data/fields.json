@@ -16,6 +16,34 @@
 			"ground": 1.3
 		}
 	},
+	"frozen_lake": {
+		"label": "FROZEN LAKE",
+		"badge_line": "ICE  ▲",
+		"buffs": {
+			"ice": 1.5
+		}
+	},
+	"training_pit": {
+		"label": "TRAINING PIT",
+		"badge_line": "FIGHTING  ▲",
+		"buffs": {
+			"fighting": 1.5
+		}
+	},
+	"haunted_altar": {
+		"label": "HAUNTED ALTAR",
+		"badge_line": "GHOST  ▲",
+		"buffs": {
+			"ghost": 1.5
+		}
+	},
+	"dragon_pond": {
+		"label": "DRAGON POND",
+		"badge_line": "DRAGON  ▲",
+		"buffs": {
+			"dragon": 1.5
+		}
+	},
 	"mud_body": {
 		"in": {
 			"electric": 0.5

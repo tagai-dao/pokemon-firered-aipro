@@ -17,7 +17,7 @@ const ACTION_LABELS: = {
 	"move_left": "Move left", "move_right": "Move right", 
 	"move_up": "Move up", "move_down": "Move down", 
 	"run": "Run", "jump": "Fly / Land", "sprint": "Dodge (tap)", 
-	"interact": "Interact", "ride": "Ride / stop riding", "flashlight": "Flashlight", 
+	"interact": "Interact", "ride": "Ride / stop riding", "pilot": "Control your Pokémon", "flashlight": "Flashlight",
 	"registered": "Registered item / flashlight", 
 	"feed": "Feed", "inspect": "Observe (hold)", "party_ring": "Party ring", 
 	"evo_cancel": "Stop evolution", 
@@ -26,7 +26,7 @@ const ACTION_LABELS: = {
 	"loadout_prev": "Previous move loadout", "loadout_next": "Next move loadout", 
 	"party_1": "Pokémon 1", "party_2": "Pokémon 2", "party_3": "Pokémon 3", 
 	"party_4": "Pokémon 4", "party_5": "Pokémon 5", "party_6": "Pokémon 6", 
-	"pause": "Battle pause", "confirm": "Confirm", "control_other": "Control other fighter", 
+	"pause": "Battle pause", "confirm": "Confirm", "control_other": "Control other fighter", "target_next": "Next target",
 	"pk_pause": "Start menu", 
 	"pk_up": "Menu up", "pk_down": "Menu down", "pk_left": "Menu left", "pk_right": "Menu right", 
 	"pk_ok": "Confirm", "pk_back": "Back", "pk_start": "Name entry: jump to END", 
@@ -47,6 +47,7 @@ const LEFT_LAYOUT: = [
 	{"actions": ["run"]}, 
 	{"actions": ["interact"]}, 
 	{"actions": ["ride"]}, 
+	{"actions": ["pilot"]},
 	{"actions": ["inspect"]}, 
 	{"actions": ["flashlight"]}, 
 	{"actions": ["registered"]}, 
@@ -81,6 +82,7 @@ const RIGHT_LAYOUT: = [
 	{"actions": ["pause"]}, 
 	{"actions": ["confirm"]}, 
 	{"actions": ["control_other"]}, 
+	{"actions": ["target_next"]},
 ]
 
 const WIN_W: = 940.0

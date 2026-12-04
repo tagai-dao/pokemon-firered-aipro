@@ -419,10 +419,14 @@
    ]
   ],
   "attackers": [
-   "Persian",
+   "Arbok",
    "Growlithe",
    "Ekans"
   ]
+ },
+ "route_11": {
+  "victims": [["Spearow", 35], ["Sandshrew", 35], ["Ekans", 35], ["Drowzee", 30]],
+  "attackers": ["Spearow", "Ekans", "Sandshrew"]
  },
  "route_12": {
   "victims": [
@@ -666,9 +670,9 @@
    ]
   ],
   "attackers": [
+   "Dodrio",
    "Raticate",
-   "Fearow",
-   "Primeape"
+   "Fearow"
   ]
  },
  "route_18": {
@@ -699,9 +703,9 @@
    ]
   ],
   "attackers": [
+   "Lickitung",
    "Raticate",
-   "Fearow",
-   "Lickitung"
+   "Fearow"
   ]
  }
 }

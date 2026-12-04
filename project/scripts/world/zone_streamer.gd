@@ -355,6 +355,7 @@ func _set_active(id: String, _show_name: bool) -> void :
 	_apply_look(id)
 	P1Prof.span("streamer _set_active %s _apply_look" % id, Time.get_ticks_usec() - _p1_look)
 	active = id
+	Game.flags["visited_" + id] = true
 
 	if id == "viridian_forest":
 		AnalyticsBeats.beat_once("forest_entered")
@@ -490,6 +491,14 @@ func _add_zone(id: String, scene: PackedScene) -> void :
 				z.set_canopy_visible(id != active)
 			if loaded.get(id) == z and z.has_method("set_backdrop_visible"):
 				z.set_backdrop_visible(id == active))
+
+
+
+	if id == "route_1" and z.has_signal("built"):
+		z.built.connect( func() -> void :
+			await get_tree().physics_frame
+			if loaded.get(id) == z and is_instance_valid(z):
+				Game.spawn_tutorial_wounded_in(z), CONNECT_ONE_SHOT)
 	if get_parent().is_node_ready():
 		var _p1_a: = Time.get_ticks_usec()
 		get_parent().add_child(z)

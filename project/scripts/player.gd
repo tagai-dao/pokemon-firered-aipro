@@ -38,6 +38,8 @@ var _grass: Array = []
 
 var _grace: = 0.0
 
+var _cave_dist: = 0.0
+
 var _steps_since: = 0
 
 var _new_tile: = false
@@ -57,6 +59,53 @@ const SHORE_REACH: = 2.2
 
 static func shore_hop_reach(from: Vector3, dry: Vector2) -> bool:
 	return dry.is_finite() and dry.distance_to(Vector2(from.x, from.z)) <= SHORE_REACH
+
+
+
+
+
+static func nearest_dry(x: float, z: float) -> Vector2:
+	var p: = Vector2(x, z)
+	var best: = Water.nearest_ground(Game.water_rects(), x, z)
+	var bd: = best.distance_to(p) if best.is_finite() else INF
+	for b in Transitions.bridge_rects():
+		var r: Rect2 = b
+		if r.size.x < 1.2 or r.size.y < 1.2:
+			continue
+		var q: = Vector2(clampf(x, r.position.x + 0.6, r.end.x - 0.6), clampf(z, r.position.y + 0.6, r.end.y - 0.6))
+		var d: = q.distance_to(p)
+		if d < bd:
+			bd = d
+			best = q
+	return best
+
+
+
+
+
+func _shore_clear(land: Vector3) -> bool:
+	var space: = get_world_3d().direct_space_state
+	var mask: = collision_mask
+	var skip: Array[RID] = [get_rid()]
+	if mount != null and mount is CollisionObject3D:
+		skip.append((mount as CollisionObject3D).get_rid())
+	var flat: = Vector3(land.x - global_position.x, 0.0, land.z - global_position.z)
+	var inland: = flat.normalized() if flat.length() > 0.01 else Vector3.ZERO
+	var ray: = PhysicsRayQueryParameters3D.create(Vector3(global_position.x, land.y + 0.7, global_position.z),
+		land + Vector3(0, 0.7, 0), mask, skip)
+	if not space.intersect_ray(ray).is_empty():
+		return false
+	var ball: = SphereShape3D.new()
+	ball.radius = 0.4
+	var q: = PhysicsShapeQueryParameters3D.new()
+	q.shape = ball
+	q.collision_mask = mask
+	q.exclude = skip
+	for at in [land, land + inland * 1.0]:
+		q.transform = Transform3D(Basis(), at + Vector3(0, 0.85, 0))
+		if not space.intersect_shape(q, 1).is_empty():
+			return false
+	return true
 
 
 
@@ -149,8 +198,6 @@ func _pose_seated() -> void :
 
 const FLY_HEIGHT: = 3.0
 
-const RIDE_HOLD: = 0.35
-var _hold_t: = 0.0
 var _hold_armed: = false
 
 
@@ -169,6 +216,14 @@ const TRAIL_BREAK: = 4.0
 var _trail: Array[Vector3] = []
 
 var script_move: = Vector2.ZERO
+
+
+var pilot: Node3D = null
+const PILOT_GAP: = 1.3
+const PILOT_TRAIL_STEP: = 0.35
+
+const PILOT_TAP_PX: = 90.0
+var _pilot_trail: Array[Vector3] = []
 
 var _rig: Node3D
 
@@ -224,6 +279,9 @@ func _ready() -> void :
 
 
 func _on_battle_started(_partner = null, _wild = null) -> void :
+
+
+	stop_pilot()
 	Game.biking = false
 
 
@@ -245,6 +303,28 @@ func _mount_fights() -> bool:
 func _on_battle_ended(_result: String) -> void :
 	_grace = EncounterRate.GRACE_M
 	_steps_since = 0
+	var driven: = int(Battle.get("_piloted_lead"))
+	if driven >= 0:
+		Battle._piloted_lead = -1
+		_resume_pilot(driven)
+
+
+
+
+
+func _resume_pilot(slot: int) -> void :
+	var t0: = Time.get_ticks_msec()
+	while is_inside_tree() and Time.get_ticks_msec() - t0 < 4000:
+		await get_tree().process_frame
+		if not is_inside_tree() or Battle.in_battle or pilot != null or mount != null:
+			return
+		if not Game.state.is_out(slot) or Game.party[slot].hp <= 0:
+			return
+		var c = Game.companions.get(slot)
+		if Game.is_busy() or not _pilot_ok(c):
+			continue
+		start_pilot(c)
+		return
 
 
 func _process(delta: float) -> void :
@@ -280,6 +360,15 @@ func _advance(delta: float) -> void :
 		input = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 		if debug_move != Vector2.ZERO:
 			input = debug_move.rotated(deg_to_rad(yaw))
+	var pilot_gap: = 0.0
+	if pilot != null:
+		if not _pilot_ok(pilot):
+			stop_pilot()
+		else:
+
+			var follow: = _pilot_follow()
+			input = follow.rotated(deg_to_rad(yaw)) if follow != Vector2.ZERO else Vector2.ZERO
+			pilot_gap = global_position.distance_to(pilot.global_position)
 	if script_move != Vector2.ZERO:
 		input = script_move.rotated(deg_to_rad(yaw))
 
@@ -292,10 +381,19 @@ func _advance(delta: float) -> void :
 		speed = debug_speed
 	if Game.biking:
 		speed = bike_speed
+	if pilot != null and pilot_gap > 3.0:
+		speed = run_speed
 	if mount != null:
 		speed = float(mount.speed)
 	velocity.x = world_dir.x * speed
 	velocity.z = world_dir.y * speed
+	if pilot != null and mount == null and velocity.length() > 0.01 and _ground_at(global_position.x, global_position.z):
+
+
+		var step: = global_position + Vector3(velocity.x, 0.0, velocity.z).normalized() * 0.6
+		if not _ground_at(step.x, step.z):
+			velocity.x = 0.0
+			velocity.z = 0.0
 	if mount != null and String(mount.mode) == "both" and _ride_mode == "land" and velocity.length() > 0.01:
 		var ahead: = global_position + velocity.normalized() * 0.8
 		if not _ground_at(ahead.x, ahead.z):
@@ -333,7 +431,8 @@ func _advance(delta: float) -> void :
 		if controls_enabled and is_on_floor():
 			Game.egg_walk(Vector2(velocity.x, velocity.z).length() * delta)
 
-		if not _grass.is_empty() and not (mount != null and mount.air):
+
+		if pilot == null and not _grass.is_empty() and not (mount != null and mount.air):
 			var d: = Vector2(velocity.x, velocity.z).length() * delta
 			_dist += d
 			if _grace > 0.0:
@@ -341,6 +440,23 @@ func _advance(delta: float) -> void :
 			while _dist >= EncounterRate.STEP_M:
 				_dist -= EncounterRate.STEP_M
 				_grass_step()
+		elif pilot == null and mount != null and mount.surfing and not mount.air\
+		and Game.surface_at(global_position.x, global_position.z) != Water.Surface.GROUND:
+
+			var d: = Vector2(velocity.x, velocity.z).length() * delta
+			_dist += d
+			if _grace > 0.0:
+				_grace = maxf(_grace - d, 0.0)
+			while _dist >= EncounterRate.STEP_M:
+				_dist -= EncounterRate.STEP_M
+				_surf_step()
+		elif pilot == null and _grass.is_empty() and (mount == null or not (mount.air or mount.surfing)):
+
+
+			_cave_dist += Vector2(velocity.x, velocity.z).length() * delta
+			while _cave_dist >= EncounterRate.STEP_M:
+				_cave_dist -= EncounterRate.STEP_M
+				_cave_step()
 	else:
 		_anim_t = 0.0
 	var step_gap: = 0.2 if Game.biking else (0.24 if Input.is_action_pressed("run") else 0.32)
@@ -365,17 +481,32 @@ func _advance(delta: float) -> void :
 
 
 		if wet and _ride_mode == "both" and is_on_wall() and not hopping:
-			var dry: = Water.nearest_ground(Game.water_rects(), global_position.x, global_position.z)
+			var dry: = nearest_dry(global_position.x, global_position.z)
 
 
 
 			if shore_hop_reach(global_position, dry):
-				hop(Vector3(dry.x, Game.ground_y(Vector3(dry.x, global_position.y + 2.0, dry.y), global_position.y) + 0.02, dry.y), true)
-				return
+				var land: = Vector3(dry.x, Game.ground_y(Vector3(dry.x, global_position.y + 2.0, dry.y), global_position.y) + 0.02, dry.y)
+
+
+				if _shore_clear(land):
+					hop(land, true)
+					return
 		_update_mount_water(delta, Vector3(world_dir.x, 0.0, world_dir.y), moving)
 	else:
 		sprite.position = Vector3.ZERO
 	_update_model_visual(delta, moving)
+	if controls_enabled and not Game.is_busy() and Input.is_action_just_pressed("pilot"):
+		toggle_pilot()
+	if pilot != null:
+		_pilot_grass()
+	if pilot != null:
+
+
+		_pilot_actions()
+		if pilot != null:
+			_keep_pilot_camera()
+		return
 	_update_npc_focus()
 	_update_inspect()
 
@@ -406,19 +537,11 @@ func _advance(delta: float) -> void :
 		elif _focus_npc.is_in_group("companion"):
 
 
-
 			if Input.is_action_just_pressed("ride"):
 				if mount_up(_focus_npc.follow_slot):
 					return
 			elif Input.is_action_just_pressed("interact"):
-				_hold_t = 0.0
 				_hold_armed = true
-			elif _hold_armed and Controls.is_touch() and Input.is_action_pressed("interact"):
-				_hold_t += delta
-				if _hold_t >= RIDE_HOLD:
-					_hold_armed = false
-					if mount_up(_focus_npc.follow_slot):
-						return
 			elif _hold_armed and Input.is_action_just_released("interact"):
 				_hold_armed = false
 				if _focus_npc.has_method("asking") and _focus_npc.asking():
@@ -435,13 +558,33 @@ func _advance(delta: float) -> void :
 
 
 func _update_inspect() -> void :
-	var ok: bool = controls_enabled and not Game.is_busy() and _focus_npc != null\
-	and is_instance_valid(_focus_npc) and _focus_npc.is_in_group("wild")\
-	and BreederLevel.inspect_visible(Game.state.breeder_level())
-	if ok and Input.is_action_pressed("inspect"):
-		Game.open_observe(_focus_npc)
+	var t: Node3D = _inspect_target()
+	if t != null and Input.is_action_pressed("inspect"):
+		Game.open_observe(t)
 	else:
 		Game.close_observe()
+
+
+
+
+func _inspect_target() -> Node3D:
+	if not controls_enabled or Game.is_busy() or not BreederLevel.inspect_visible(Game.state.breeder_level()):
+		return null
+	var f: = _focus_npc
+	if f != null and is_instance_valid(f) and (f.is_in_group("wild") or f.is_in_group("cornered") or f.is_in_group("wounded") or f.is_in_group("friend")):
+		return f
+	var best: Node3D = null
+	var best_d: = 4.0
+	for n in get_tree().get_nodes_in_group("statue"):
+		if not is_instance_valid(n) or n.mon == null or not n.is_visible_in_tree():
+			continue
+		var to: Vector3 = n.global_position - global_position
+		to.y = 0.0
+		var d: = to.length()
+		if d < best_d and (d < 1.3 or facing_vector().dot(to / maxf(d, 0.001)) > 0.5):
+			best = n
+			best_d = d
+	return best
 
 
 
@@ -553,11 +696,13 @@ func face_toward(pos: Vector3) -> void :
 	_update_model_visual(1.0, false)
 
 
-func _grass_step() -> void :
-	if not controls_enabled or Game.is_busy() or Game.state.repel_steps > 0:
+func _grass_step(patch: Node = null) -> void :
+	if not controls_enabled or Game.is_busy() or Game.state.encounter_blocked():
 		return
-	var patch: Node = _grass[-1]
-	if patch.has_method("rustle_step"):
+	var driven: = patch != null
+	if patch == null:
+		patch = _grass[-1]
+	if not driven and patch.has_method("rustle_step"):
 		patch.rustle_step(global_position, facing_vector())
 	if Debug.no_encounters or Debug.no_grass_battles or Game.night_prologue_active():
 		return
@@ -577,6 +722,55 @@ func _grass_step() -> void :
 	if randf() < EncounterRate.per_step_chance(rate):
 		_steps_since = 0
 		Encounters.grass_encounter(self, patch.encounter_table)
+
+
+
+
+func _cave_step() -> void :
+	if not controls_enabled or Game.is_busy() or Game.state.encounter_blocked():
+		return
+	if Debug.no_encounters or Debug.no_grass_battles or Game.night_prologue_active():
+		return
+
+	if Game.flags.get("tower_5f_purified", false):
+		return
+	var zone: = Encounters.cave_zone_at(global_position)
+	if zone.is_empty():
+		return
+	_grace = maxf(_grace - EncounterRate.STEP_M, 0.0)
+	if EncounterRate.grace_blocks(_grace):
+		return
+	var table: String = zone.table
+	var rate: = Encounters.table_rate(table)
+	if _steps_since < EncounterRate.cooldown_steps(rate):
+		_steps_since += 1
+		if randf() >= EncounterRate.COOLDOWN_BYPASS:
+			return
+	if randf() < EncounterRate.per_step_chance(rate):
+		_steps_since = 0
+		Encounters.cave_encounter(self, table)
+
+
+
+func _surf_step() -> void :
+	if not controls_enabled or Game.is_busy() or Game.state.encounter_blocked():
+		return
+	if Debug.no_encounters or Debug.no_grass_battles or Game.night_prologue_active():
+		return
+	if EncounterRate.grace_blocks(_grace):
+		return
+	var zone: = Encounters.surf_zone_at(global_position)
+	if zone.is_empty():
+		return
+	var table: String = zone.table
+	var rate: = Encounters.table_rate(table)
+	if _steps_since < EncounterRate.cooldown_steps(rate):
+		_steps_since += 1
+		if randf() >= EncounterRate.COOLDOWN_BYPASS:
+			return
+	if randf() < EncounterRate.per_step_chance(rate):
+		_steps_since = 0
+		Encounters.surf_encounter(self, table)
 
 
 
@@ -679,7 +873,231 @@ func _record_trail() -> void :
 
 
 
+
+
+
+func toggle_pilot() -> void :
+	if pilot != null:
+		stop_pilot()
+		return
+	var pick: Node3D = _focus_npc if _focus_npc != null and _focus_npc.is_in_group("companion") else null
+	if pick == null:
+		var best: = INF
+		for c in get_tree().get_nodes_in_group("companion"):
+			var d: float = c.global_position.distance_to(global_position)
+			if _pilot_ok(c) and d < best:
+				best = d
+				pick = c
+	start_pilot(pick)
+
+
+
+func _pilot_ok(c) -> bool:
+	return c != null and is_instance_valid(c) and c.is_in_group("companion")\
+	and c.mode == Creature.Mode.FOLLOW and int(c.get("friend")) < 0 and not c.evolving\
+	and not (c.combat != null and c.combat.fish)
+
+
+func start_pilot(c: Node3D) -> bool:
+	if mount != null or Game.biking or hopping:
+		return false
+	if not _pilot_ok(c):
+		if c == null:
+			var nh: = Game.get_hud()
+			if nh != null and nh.has_method("show_notice"):
+				nh.show_notice("Control", "No POKéMON is out of its BALL.", "")
+		return false
+	if c.has_method("clear_act"):
+		c.clear_act()
+	c.piloted = true
+	c.add_collision_exception_with(self)
+	pilot = c
+	_pilot_trail = [global_position, c.global_position]
+	_keep_pilot_camera()
+	return true
+
+
+func stop_pilot() -> void :
+	if pilot == null:
+		return
+	if is_instance_valid(pilot):
+		pilot.piloted = false
+		for b in pilot.get_collision_exceptions():
+			pilot.remove_collision_exception_with(b)
+	pilot = null
+	_focus_npc = null
+	_pilot_trail.clear()
+	if not is_instance_valid(_rig):
+		_rig = get_tree().get_first_node_in_group("camera_rig") as Node3D
+	if _rig != null and _rig.get("target") != self and _rig.has_method("focus_follow") and not Battle.in_battle:
+		_rig.focus_follow(self)
+
+
+
+
+var _pilot_last: = Vector3.INF
+var _pilot_patch: Node = null
+
+
+func _pilot_grass() -> void :
+	var at: Vector3 = pilot.global_position
+	var here: Node = null
+	for g in get_tree().get_nodes_in_group("tall_grass"):
+		if g.encounters_enabled and g._footprint().has_point(Vector2(at.x, at.z)):
+			here = g
+	if here != _pilot_patch and here != null and _pilot_patch == null:
+		_new_tile = true
+		Audio.play("sfx/world/grass_rustle", -4.0)
+	_pilot_patch = here
+	if here == null:
+		_pilot_last = Vector3.INF
+		return
+	if _pilot_last.is_finite():
+		var d: = Vector2(at.x - _pilot_last.x, at.z - _pilot_last.z).length()
+		if d < 1.0:
+			_dist += d
+			if _grace > 0.0:
+				_grace = maxf(_grace - d, 0.0)
+			while _dist >= EncounterRate.STEP_M:
+				_dist -= EncounterRate.STEP_M
+				_grass_step(here)
+	_pilot_last = at
+
+
+
+
+func _pilot_actions() -> void :
+	for w in get_tree().get_nodes_in_group("wild"):
+		if w is PhysicsBody3D and w.global_position.distance_to(pilot.global_position) < 4.0:
+			pilot.add_collision_exception_with(w)
+	var w: = _pilot_wild() if controls_enabled and not Game.is_busy() else null
+	if w == null and controls_enabled and not Game.is_busy():
+		w = _pilot_device()
+	if w != _focus_npc:
+		_focus_npc = w
+	var hud: = Game.get_hud()
+	if w != null and hud and hud.has_method("show_interact_prompt"):
+		hud.show_interact_prompt(w)
+	elif hud and hud.has_method("hide_interact_prompt"):
+		hud.hide_interact_prompt()
+	if not controls_enabled or Game.is_busy():
+		return
+	if Input.is_action_just_pressed("ride") and MountRig.can_ride(String(pilot.species)):
+		var slot: = int(pilot.follow_slot)
+		stop_pilot()
+		mount_up(slot)
+		return
+	if w != null and Input.is_action_just_pressed("interact"):
+		if w.is_in_group("pilot_device"):
+			Game.start_dialogue(w)
+		else:
+			Battle.engage(w)
+
+
+
+func _pilot_device() -> Node3D:
+	var best: Node3D = null
+	var best_d: = 1.6
+	for n in get_tree().get_nodes_in_group("pilot_device"):
+		var to: Vector3 = n.global_position - pilot.global_position
+		to.y = 0.0
+		if to.length() < best_d:
+			best = n
+			best_d = to.length()
+	return best
+
+
+
+func _pilot_wild() -> Node3D:
+	if Game.party.is_empty():
+		return null
+	var best: Node3D = null
+	var best_d: = INF
+	var face: Vector3 = pilot.get("facing") if pilot.get("facing") is Vector3 else Vector3.ZERO
+	for w in get_tree().get_nodes_in_group("wild"):
+		if not w.visible or not w.alive() or w.peace_timer > 0.0 or w.flying or w.away:
+			continue
+		var to: Vector3 = w.global_position - pilot.global_position
+		to.y = 0.0
+		var d: = to.length()
+		var reach: = ENGAGE_RANGE_WATER if (w.combat and w.combat.swimmer) else ENGAGE_RANGE
+		if d < reach and d < best_d and (d < 1.6 or face.dot(to / maxf(d, 0.001)) > 0.5):
+			best = w
+			best_d = d
+	return best
+
+
+
+func _keep_pilot_camera() -> void :
+	if Game.is_busy() or Battle.in_battle:
+		return
+	if not is_instance_valid(_rig):
+		_rig = get_tree().get_first_node_in_group("camera_rig") as Node3D
+	if _rig != null and _rig.get("target") != pilot and _rig.has_method("focus_follow"):
+		_rig.focus_follow(pilot)
+
+
+
+
+func _pilot_follow() -> Vector2:
+	var at: Vector3 = pilot.global_position
+
+	if (_pilot_trail.is_empty() or _pilot_trail[-1].distance_to(at) > PILOT_TRAIL_STEP) and _ground_at(at.x, at.z):
+		_pilot_trail.append(at)
+		if _pilot_trail.size() > 96:
+			_pilot_trail.pop_front()
+	var gap: = global_position.distance_to(at)
+
+
+	if gap < PILOT_GAP:
+		return Vector2.ZERO
+
+	var near: = 0
+	var near_d: = INF
+	for i in _pilot_trail.size():
+		var d: = Vector2(_pilot_trail[i].x - global_position.x, _pilot_trail[i].z - global_position.z).length()
+		if d < near_d:
+			near_d = d
+			near = i
+	if near > 0:
+		_pilot_trail = _pilot_trail.slice(near)
+	var aim: Vector3 = _pilot_trail[mini(1, _pilot_trail.size() - 1)]
+	var to: = Vector2(aim.x - global_position.x, aim.z - global_position.z)
+	if to.length() < 0.05:
+		to = Vector2(at.x - global_position.x, at.z - global_position.z)
+	return to.normalized()
+
+
+
+func _unhandled_input(e: InputEvent) -> void :
+	if not (e is InputEventScreenTouch and e.pressed) or not controls_enabled or Game.is_busy():
+		return
+	var cam: = get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	if pilot != null:
+		if _tap_hits(cam, self, e.position):
+			stop_pilot()
+			get_viewport().set_input_as_handled()
+		return
+	for c in get_tree().get_nodes_in_group("companion"):
+		if _pilot_ok(c) and _tap_hits(cam, c, e.position):
+			if start_pilot(c):
+				get_viewport().set_input_as_handled()
+			return
+
+
+func _tap_hits(cam: Camera3D, body: Node3D, at: Vector2) -> bool:
+	var mid: = body.global_position + Vector3(0.0, 0.6, 0.0)
+	return not cam.is_position_behind(mid) and cam.unproject_position(mid).distance_to(at) < PILOT_TAP_PX
+
+
+func _exit_tree() -> void :
+	stop_pilot()
+
+
 func mount_up(slot: int) -> bool:
+	stop_pilot()
 	if mount != null:
 		return false
 	if on_cycling_road():
@@ -746,6 +1164,13 @@ func _ride_badge_notice(city: String, species: String) -> void :
 
 
 
+func _dismount_notice(species: String) -> void :
+	var hud: = Game.get_hud()
+	if hud != null and hud.level_card != null and not hud.level_card.is_showing():
+		hud.level_card.show_card("RIDE", "You must be closer to land to dismount", species)
+
+
+
 
 
 
@@ -769,7 +1194,7 @@ func _landing_spot() -> Vector3:
 
 
 func _shore_spot() -> Vector3:
-	var dry: = Water.nearest_ground(Game.water_rects(), global_position.x, global_position.z)
+	var dry: = nearest_dry(global_position.x, global_position.z)
 	if not dry.is_finite():
 		return Vector3(global_position.x, _ground_below() + 0.02, global_position.z)
 	var g: = Transitions.ground_y(Vector3(dry.x, global_position.y + 2.0, dry.y), _ground_below())
@@ -788,9 +1213,35 @@ func _beside(at: Vector3) -> Vector3:
 	return at
 
 
+
+
+
+func stow_mount() -> void :
+	if mount == null:
+		return
+	mount.queue_free()
+	mount = null
+	sprite.position = Vector3.ZERO
+	var c = Game.companions.get(_ride_slot) if Game.companions != null else null
+	if c != null and is_instance_valid(c):
+		c.visible = true
+		c.set_physics_process(true)
+	if _ride_mode != "land":
+		collision_mask |= WATER_LAYER
+		_ride_mode = "land"
+	_ride_slot = -1
+
+
 func dismount(force: = false) -> void :
 	if mount == null:
 		return
+
+
+	if not force and _ride_mode != "land" and not _ground_at(global_position.x, global_position.z):
+		var bank: = nearest_dry(global_position.x, global_position.z)
+		if not shore_hop_reach(global_position, bank):
+			_dismount_notice(String(mount.species))
+			return
 	var was_air: bool = mount.air
 	var land_to: = Vector3.INF
 	if was_air:
@@ -816,7 +1267,7 @@ func dismount(force: = false) -> void :
 		collision_mask |= WATER_LAYER
 		_ride_mode = "land"
 
-		var dry: = Water.nearest_ground(Game.water_rects(), global_position.x, global_position.z)
+		var dry: = nearest_dry(global_position.x, global_position.z)
 		if dry.is_finite() and Vector2(dry.x - global_position.x, dry.y - global_position.z).length() > 0.05:
 			var to: = Vector3(dry.x, Transitions.ground_y(Vector3(dry.x, global_position.y + 2.0, dry.y), global_position.y) + 0.02, dry.y)
 			hop(to, true)
@@ -940,6 +1391,10 @@ func _enforce_cycling_road() -> void :
 	if Game.biking or Battle.in_battle or hopping or not on_cycling_road():
 		return
 	if mount != null:
+
+
+		if _ride_mode != "land" and not _ground_at(global_position.x, global_position.z):
+			return
 		dismount(true)
 	Game.biking = true
 

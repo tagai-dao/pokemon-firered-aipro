@@ -116,10 +116,7 @@ func _ready() -> void :
 	for d in BattleTower.challenges:
 		var b: = ChallengeButton.new()
 		b.definition = d
-		if BattleTower.is_rental(d):
-			_load_portrait(b, String(d.trainer_class) + "_1")
-		else:
-			b.portrait = PokemonSprites.icon_fitted(String(d.rental.species), 40)
+		b.portrait = load("res://assets/ui/portraits/trainers/" + String(d.trainer_class) + "_1.png") if BattleTower.is_rental(d) else PokemonSprites.icon_fitted(String(d.rental.species), 40)
 		b.custom_minimum_size.y = 46
 		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		b.toggle_mode = true

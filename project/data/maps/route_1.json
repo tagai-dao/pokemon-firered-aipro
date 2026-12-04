@@ -353,7 +353,7 @@
    "tree_card": "03_elm",
    "height_m": 5.6,
    "pos": [
-    9.1805,
+    7.5805,
     -96.2857
    ],
    "ordered": true,
@@ -989,7 +989,7 @@
    "tree_card": "02_linden",
    "height_m": 6.0,
    "pos": [
-    7.8667,
+    6.3667,
     -23.3164
    ],
    "ordered": true,
@@ -49454,7 +49454,26 @@
    "y": 0.0
   }
  ],
- "triggers": [],
+ "triggers": [
+  {
+   "node": "MartWoundedTrigger",
+   "event": "mart_wounded_tutorial",
+   "pos": [
+    0.0,
+    -25.8
+   ],
+   "size": [
+    66.0,
+    3.0,
+    1.6
+   ],
+   "requires": [],
+   "blocks": [
+    "wounded_tutorial_potions"
+   ],
+   "y": 0.0
+  }
+ ],
  "cut_trees": [],
  "trainers": [],
  "flag_walls": [],

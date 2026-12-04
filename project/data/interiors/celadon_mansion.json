@@ -31,10 +31,29 @@
    ],
    "spawns": [
     "cm_2f_in",
+    "cm_2f_from_above",
     "cm_2f_from_below"
    ],
    "next": [
+    "CeladonMansion3F",
     "CeladonMansion1F"
+   ]
+  },
+  {
+   "node": "CeladonMansion3F",
+   "scene": "res://scenes/interiors/celadon_mansion/CeladonMansion3F.tscn",
+   "rect": [
+    104.5,
+    -8.5,
+    15,
+    17
+   ],
+   "spawns": [
+    "cm_3f_in",
+    "cm_3f_from_below"
+   ],
+   "next": [
+    "CeladonMansion2F"
    ]
   }
  ]

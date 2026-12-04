@@ -12,6 +12,10 @@ const STAND_M: = 0.95
 const RING_M: = 1.5
 
 
+
+const MAX_DY: = 0.6
+
+
 var rot: = 0.0
 var _picnic: Node3D = null
 var _player: Node3D = null
@@ -45,13 +49,18 @@ func prompt_verb() -> String:
 
 func prompt_hidden() -> bool:
 	var p: = Game.get_player()
-	return seated() or p == null or p.mount != null or Game.biking
+	return seated() or p == null or p.mount != null or Game.biking or not same_level(p)
+
+
+
+func same_level(p: Node3D) -> bool:
+	return absf(p.global_position.y - global_position.y) <= MAX_DY
 
 
 
 func sit_down(player: Node3D) -> void :
 
-	if Engine.get_process_frames() == _stood_frame or seated() or Game.is_busy() or get_tree().get_first_node_in_group("picnic") != null:
+	if Engine.get_process_frames() == _stood_frame or seated() or not same_level(player) or Game.is_busy() or get_tree().get_first_node_in_group("picnic") != null:
 		return
 	_player = player
 	player.global_position = global_position

@@ -56,11 +56,20 @@ func _ready() -> void :
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_battle = get_node_or_null("/root/Battle")
-	_font = UiKit.styled_font("res://assets/fonts/Nunito.ttf", 500)
-	_title_font = UiKit.styled_font("res://assets/fonts/PixelifySans.ttf", 600)
+	_font = _load_font()
+	_title_font = load("res://assets/fonts/PixelifySans.ttf")
 	_dex = load("res://scripts/dex.gd")
 	_sprites = load("res://scripts/pokemon_sprites.gd")
 	set_process(true)
+
+
+func _load_font() -> Font:
+	for p in ["res://assets/fonts/Nunito.ttf", "res://assets/fonts/PixelifySans.ttf"]:
+		if ResourceLoader.exists(p):
+			var f = load(p)
+			if f is Font:
+				return f
+	return ThemeDB.fallback_font
 
 
 func _process(delta: float) -> void :

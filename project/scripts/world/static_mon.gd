@@ -55,6 +55,14 @@ const SING_SLOT: = "sfx/moves/sing"
 @export var arena_size: = Vector2.ZERO
 
 
+@export var arena_lead: = Vector3.INF
+
+
+@export var arena_burst: = Vector3.INF
+
+@export var arena_wide_camera: = false
+
+
 @export var battle: = true
 
 
@@ -66,16 +74,27 @@ const SING_SLOT: = "sfx/moves/sing"
 
 @export var sleeper: = false
 
+
+@export var sleep_scale: = 1.0
+const SHRINK_TIME: = 0.9
+
 @export var requires_flag: = ""
 
 
 @export var hidden_by_flag: = ""
+
+
+@export var terrain: = ""
 
 @export var moves: PackedStringArray = PackedStringArray()
 
 @export var serum: = false
 
 @export var specimen: Dictionary = {}
+
+@export var adds: Array = []
+
+@export var ai_tier: = ""
 
 
 
@@ -125,6 +144,8 @@ func _ready() -> void :
 	if battle and Game.flags.get("static_" + uid, false):
 		queue_free()
 		return
+	if terrain != "" and battle:
+		Game.battle_started.connect(_terrain_on_battle)
 	if talk_message != "" or sleeper:
 		add_to_group("npc")
 	if sleeper:
@@ -230,7 +251,11 @@ func interact(_p: Node) -> void :
 	elif sleeper:
 		_touch_fight()
 	elif talk_message != "":
-		Game._msg(talk_message, 4.0)
+		var hud: Node = Game.get_hud()
+		if hud != null and hud.has_method("show_notice"):
+			hud.show_notice(species.to_upper(), talk_message, species, 4.0)
+		else:
+			Game._msg(talk_message, 4.0)
 
 
 
@@ -273,8 +298,14 @@ func _wake_up() -> void :
 	Game.flags[uid + "_awake"] = true
 	_wake_body()
 	Vfx.shake(0.5, 0.6)
-	_hop()
 	Audio.cry(species, _pet.global_position, 0.8)
+	if not is_equal_approx(_scale, SCALE):
+
+		var tw: = create_tween()
+		tw.tween_property(self, "_scale", SCALE, SHRINK_TIME).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+		await tw.finished
+		_pet.label.position.y = _pet.look_height() * _scale + 0.4
+	_hop()
 	await get_tree().create_timer(0.9).timeout
 	await Story.say("", ["%s woke up!\nIt is furious!" % species.to_upper()])
 	Story.end()
@@ -292,6 +323,7 @@ func _wake_body() -> void :
 		return
 	_pet._napping = false
 	_pet._pmd_anim = ""
+	_pet.remove_meta("look_scale")
 	_pet.add_to_group("wild")
 	_pet.is_wild = true
 	_pet.peace_timer = 0.0
@@ -338,6 +370,8 @@ func _burst_out(p: Node3D) -> void :
 			arena_size.x, arena_size.y)
 		target.x = clampf(target.x, r.position.x + 0.6, r.end.x - 0.6)
 		target.z = clampf(target.z, r.position.y + 0.6, r.end.y - 0.6)
+	if arena_burst.is_finite():
+		target = get_parent().to_global(arena_burst)
 	target.y = Transitions.ground_y(target, p.global_position.y)
 	var c: = _spawn_creature(target + Vector3(0, -0.8, 0))
 	var tw: = create_tween()
@@ -376,8 +410,14 @@ func _spawn_creature(at: Vector3) -> Creature:
 		if not moves.is_empty():
 			m.moves = Array(moves)
 		if not specimen.is_empty():
-			m.ivs = specimen.ivs.duplicate()
+			if specimen.has("ivs_min"):
+				for st in ["hp", "atk", "def", "spa", "spd", "spe"]:
+					m.ivs[st] = randi_range(int(specimen.ivs_min), 31)
+			else:
+				m.ivs = specimen.ivs.duplicate()
 			m.nature = specimen.nature
+			for s in specimen.get("evs", {}):
+				m.evs[s] = int(specimen.evs[s])
 			m.recalc()
 			m.heal_full()
 		c = Encounters.spawn_mon(m, get_parent(), at, battle, Creature.Behaviour.PASSIVE)
@@ -387,6 +427,11 @@ func _spawn_creature(at: Vector3) -> Creature:
 	if battle:
 		c.static_arena_center = get_parent().to_global(arena_center)
 		c.static_arena_size = arena_size
+		if arena_lead.is_finite():
+			c.static_arena_lead = get_parent().to_global(arena_lead)
+		c.static_wide_camera = arena_wide_camera
+		c.boss_adds = adds
+		c.boss_ai_tier = ai_tier
 	if not battle:
 		c.remove_from_group("wild")
 		c.is_wild = false
@@ -402,6 +447,8 @@ func _spawn_creature(at: Vector3) -> Creature:
 		c._napping = true
 		c.is_wild = false
 		c.label.visible = false
+		_scale = SCALE * sleep_scale
+		c.set_meta("look_scale", sleep_scale)
 	c.mode = Creature.Mode.IDLE
 	c.peace_timer = 0.0
 	c.facing = ROW_VEC[clampi(facing, 0, 3)]
@@ -468,6 +515,11 @@ func celebrate(on: = true) -> void :
 
 
 func _process(delta: float) -> void :
+
+
+	if battle and Game.flags.get("static_" + uid, false) and not Battle.in_battle:
+		queue_free()
+		return
 	if _pet == null or not is_instance_valid(_pet):
 		return
 	if _pet.mode != Creature.Mode.IDLE:
@@ -550,3 +602,21 @@ func _hop() -> void :
 	var tw: = spr.create_tween()
 	tw.tween_property(spr, "position:y", 0.18, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_property(spr, "position:y", 0.0, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+
+
+func _terrain_on_battle(_fighter, wild) -> void :
+	if not is_instance_valid(wild) or String(wild.get("static_uid")) != uid:
+		return
+	var t: Node3D = preload("res://scripts/story/finale_terrain.gd").new()
+	t.name = "BossTerrain"
+	t.origin = get_parent().to_global(arena_center)
+	t.half = Vector2(maxf(arena_size.x * 0.5 - 1.0, 2.0), maxf(arena_size.y * 0.5 - 1.0, 2.0))
+	get_tree().current_scene.add_child(t)
+	t.apply(terrain)
+	Battle.ai_hazard = t.ai_hazard
+	await Game.battle_ended
+	Battle.ai_hazard = Callable()
+	if is_instance_valid(t):
+		t.clear()
+		t.queue_free()

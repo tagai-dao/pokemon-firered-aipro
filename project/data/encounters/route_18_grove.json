@@ -1,37 +1,39 @@
 {
   "area": "Route 18 shore lawns",
-  "_doc": "Route 18's visible roamers (N19): the lawns and road shoulders.",
+  "_doc": "Route 18's visible roamers (N19): the flower field, the sea road's verges, the Fuchsia road. 0.7.0: FRLG's levels (Rattata 22, Spearow 20-22), Doduo and Spearow in herds (Route 17's table).",
   "rate": 14,
   "entries": [
-    {
-      "species": "Spearow",
-      "level_range": [
-        24,
-        28
-      ],
-      "weight": 35,
-      "mode": "visible",
-      "time": "day",
-      "behaviour": "passive"
-    },
     {
       "species": "Doduo",
       "level_range": [
         24,
         28
       ],
-      "weight": 35,
+      "weight": 40,
       "mode": "visible",
       "time": "day",
-      "behaviour": "passive"
+      "behaviour": "passive",
+      "herd": [2, 3]
+    },
+    {
+      "species": "Spearow",
+      "level_range": [
+        20,
+        22
+      ],
+      "weight": 30,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive",
+      "herd": [2, 3]
     },
     {
       "species": "Rattata",
       "level_range": [
-        24,
-        27
+        22,
+        22
       ],
-      "weight": 25,
+      "weight": 30,
       "mode": "visible",
       "time": "day",
       "behaviour": "passive"

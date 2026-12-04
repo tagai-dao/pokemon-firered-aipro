@@ -6,6 +6,13 @@ extends "res://scripts/trainer.gd"
 
 
 @export var field_axis: = Vector3.RIGHT
+
+
+@export var auto_axis: = false
+
+
+
+@export var axis_lock: = ""
 var companion: Node3D
 
 func _ready() -> void :
@@ -67,10 +74,24 @@ func _spot_sequence() -> void :
 	script_speed = 2.8
 	var toward: Vector3 = p.global_position - global_position
 	toward.y = 0
-	if toward.length() > 1.3: await walk_to(p.global_position - toward.normalized() * 1.3, 8.0)
+
+
+	if toward.length() > 1.3 and not bool(_def.get("keep_spots", false)): await walk_to(p.global_position - toward.normalized() * 1.3, 8.0)
 	face(p.global_position - global_position)
 	p.face_toward(global_position)
 	await _battle_sequence(true)
+
+
+
+func _side_axis(p: Node3D) -> Vector3:
+	var d: = p.global_position - field_center
+	if axis_lock == "x":
+		return Vector3( - signf(d.x) if d.x != 0.0 else 1.0, 0, 0)
+	if axis_lock == "z":
+		return Vector3(0, 0, - signf(d.z) if d.z != 0.0 else 1.0)
+	if absf(d.x) >= absf(d.z):
+		return Vector3( - signf(d.x) if d.x != 0.0 else 1.0, 0, 0)
+	return Vector3(0, 0, - signf(d.z))
 
 func _battle_opts(p: Node3D) -> Dictionary:
 	var opts: = super (p)
@@ -78,7 +99,10 @@ func _battle_opts(p: Node3D) -> Dictionary:
 	var a: Array = _def.get("arena", [8, 8])
 	opts["arena"] = Vector2(float(a[0]), float(a[1]))
 	opts["center"] = field_center
-	opts["axis"] = field_axis
+	opts["axis"] = _side_axis(p) if auto_axis else field_axis
+
+
+	if bool(_def.get("keep_spots", false)): opts["keep_spots"] = true
 	if is_instance_valid(companion): companion.hide()
 
 	_cleared.clear()

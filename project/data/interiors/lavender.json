@@ -35,10 +35,10 @@
    "node": "LavenderVolunteerHouse",
    "scene": "res://scenes/interiors/lavender/LavenderVolunteerHouse.tscn",
    "rect": [
-    105.5,
-    -3.5,
-    13,
-    7
+    104.5,
+    -3.75,
+    15.0,
+    7.5
    ],
    "spawns": [
     "lv_volunteer_in"
@@ -49,10 +49,10 @@
    "node": "LavenderHouse1",
    "scene": "res://scenes/interiors/lavender/LavenderHouse1.tscn",
    "rect": [
-    162.0,
-    -3.5,
-    12,
-    7
+    161.125,
+    -3.75,
+    13.75,
+    7.5
    ],
    "spawns": [
     "lv_house1_in"
@@ -63,10 +63,10 @@
    "node": "LavenderHouse2",
    "scene": "res://scenes/interiors/lavender/LavenderHouse2.tscn",
    "rect": [
-    218.0,
-    -3.5,
-    12,
-    7
+    217.125,
+    -3.75,
+    13.75,
+    7.5
    ],
    "spawns": [
     "lv_house2_in"

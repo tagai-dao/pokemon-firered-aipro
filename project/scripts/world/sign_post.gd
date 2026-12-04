@@ -19,6 +19,8 @@ const Props: = preload("res://scripts/world/props.gd")
 @export var model_billboard: = false
 @export var model_tint: = Color.WHITE
 
+@export var town_colour: = ""
+
 @export var hidden_by_flag: = ""
 
 
@@ -45,6 +47,8 @@ func _ready() -> void :
 		var opts: = {"scale": model_scale, "collide": "box", "rot": model_rot, "tint": model_tint}
 		if model_billboard:
 			opts["billboard"] = true
+		if town_colour != "":
+			opts["town_colour"] = town_colour
 		var inst: = Props.place(self, model, global_position, opts)
 		if model == "pewter_kit/signpost" and board_texts.size() == 2:
 			for i in 2:

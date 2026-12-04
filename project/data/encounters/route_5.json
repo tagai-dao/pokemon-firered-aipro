@@ -1,6 +1,6 @@
 {
  "area": "Route 5",
- "_doc": "FRLG Route 5 base (Pidgey 40, Meowth 35, Oddish/Bellsprout 25; Bulbapedia, docs/superpowers/references/frlg/zones/route_5.json) reshaped by N15 day/night/rain: day = Pidgey, Rattata, Bellsprout, r.Pidgeotto; night = Meowth (nocturnal, the Persian-boss payoff), Oddish, r.Gloom, r.Raticate; rain adds Poliwag by day (the pond meadow) and extra Oddish by night. Rattata/Pidgeotto/Gloom/Raticate/Poliwag are ours (not FRLG Route 5). Land rows mode both, rate 20.",
+ "_doc": "FireRed/LeafGreen Route 5 (Bulbapedia, docs/superpowers/references/frlg/zones/route_5.json): Pidgey 40, Meowth 35, Oddish (FR) / Bellsprout (LG) 25; the version pair is day/night (Bellsprout by day, Oddish by night). 0.7.0 rework: back to FRLG (the N15 extras Rattata, Pidgeotto, Gloom, Raticate and rain Poliwag are gone); Pidgey and Meowth come in herds (N77). Land rows mode both, rate 20.",
  "rate": 20,
  "entries": [
   {
@@ -12,17 +12,25 @@
    "weight": 40,
    "mode": "both",
    "time": "day",
-   "behaviour": "passive"
+   "herd": [
+    2,
+    3
+   ],
+   "behaviour": "flee"
   },
   {
-   "species": "Rattata",
+   "species": "Meowth",
    "level_range": [
-    12,
-    15
+    10,
+    16
    ],
    "weight": 35,
    "mode": "both",
    "time": "day",
+   "herd": [
+    2,
+    3
+   ],
    "behaviour": "passive"
   },
   {
@@ -37,70 +45,33 @@
    "behaviour": "passive"
   },
   {
-   "species": "Pidgeotto",
+   "species": "Pidgey",
    "level_range": [
-    15,
+    13,
     16
    ],
-   "weight": 10,
+   "weight": 40,
    "mode": "both",
-   "time": "day",
-   "behaviour": "passive"
+   "time": "night",
+   "herd": [
+    2,
+    3
+   ],
+   "behaviour": "flee"
   },
   {
    "species": "Meowth",
    "level_range": [
-    12,
+    10,
     16
    ],
-   "weight": 50,
+   "weight": 35,
    "mode": "both",
    "time": "night",
-   "behaviour": "passive"
-  },
-  {
-   "species": "Oddish",
-   "level_range": [
-    13,
-    16
+   "herd": [
+    2,
+    3
    ],
-   "weight": 30,
-   "mode": "both",
-   "time": "night",
-   "behaviour": "passive"
-  },
-  {
-   "species": "Gloom",
-   "level_range": [
-    15,
-    16
-   ],
-   "weight": 10,
-   "mode": "both",
-   "time": "night",
-   "behaviour": "passive"
-  },
-  {
-   "species": "Raticate",
-   "level_range": [
-    14,
-    16
-   ],
-   "weight": 10,
-   "mode": "both",
-   "time": "night",
-   "behaviour": "passive"
-  },
-  {
-   "species": "Poliwag",
-   "level_range": [
-    12,
-    14
-   ],
-   "weight": 25,
-   "mode": "both",
-   "time": "day",
-   "weather": "rain",
    "behaviour": "passive"
   },
   {
@@ -112,7 +83,6 @@
    "weight": 25,
    "mode": "both",
    "time": "night",
-   "weather": "rain",
    "behaviour": "passive"
   }
  ]

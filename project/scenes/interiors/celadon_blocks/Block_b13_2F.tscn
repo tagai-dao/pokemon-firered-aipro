@@ -1,0 +1,336 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/room.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/floor_wood.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/wallpaper_cream.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/window_mask.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/window_view.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/window_view_night.png" id="6"]
+[ext_resource type="Script" path="res://scripts/interiors/prop_model.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/prop.gd" id="8"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/plant_floor_stone.png" id="9"]
+[ext_resource type="Script" path="res://scripts/interiors/window_light.gd" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_kid.png" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/creature.tscn" id="13"]
+[ext_resource type="Script" path="res://scripts/world/item_pickup.gd" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="15"]
+[ext_resource type="Script" path="res://scripts/spawn_point.gd" id="16"]
+
+[node name="Block_b13_2F" type="Node3D" unique_id=1133095196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2240, 0, 0)
+metadata/music = "music/indoors"
+metadata/sun_scale = 0.0
+
+[node name="Room" type="Node3D" parent="." unique_id=1259317890]
+script = ExtResource("1")
+size = Vector2(13.75, 8.75)
+floor_texture = ExtResource("2")
+wall_texture = ExtResource("3")
+exit_width = 0.0
+stairwell = Rect2(4.225, -4.375, 1.15, 3)
+stairwell_depth = 2.1
+stairwell_open_south = true
+window_side = 1
+window_offset = -3.0
+window_size = Vector2(1.3, 1.2)
+window_y = 1.75
+window_mask = ExtResource("4")
+window_view = ExtResource("5")
+window_view_night = ExtResource("6")
+window_curtain = Color(0.88, 0.55, 0.62, 1)
+wainscot_height = 0.8
+wainscot_color = Color(0.88, 0.55, 0.62, 1)
+
+[node name="Props" type="Node3D" parent="." unique_id=2128666732]
+
+[node name="Sink" type="Node3D" parent="Props" unique_id=61589123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -4.075)
+script = ExtResource("7")
+base = "res://assets/models/pallet_house_comparison/dp/"
+model = "22_kitchen_sink"
+model_scale = 0.9
+
+[node name="Cupboard" type="Node3D" parent="Props" unique_id=2080509269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -4.075)
+script = ExtResource("7")
+base = "res://assets/models/pallet_house_comparison/dp/"
+model = "shelf"
+
+[node name="Dining" type="Node3D" parent="Props" unique_id=541500843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.125, 0, -0.625)
+script = ExtResource("7")
+base = "res://assets/models/pallet_house_comparison/dp/"
+model = "00_table_1"
+model_stretch = Vector3(1.8, 1, 1.4)
+collide = false
+
+[node name="DiningBlocker" type="Node3D" parent="Props" unique_id=2091182745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.125, 0, -0.625)
+visible = false
+script = ExtResource("8")
+size = Vector3(1.6, 0.75, 1.2)
+color = Color(0, 0, 0, 1)
+
+[node name="BedWall" type="Node3D" parent="Props" unique_id=653294727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 0, 1.25)
+script = ExtResource("8")
+size = Vector3(5.25, 1.1, 0.25)
+color = Color(0.86, 0.82, 0.72, 1)
+
+[node name="Bed" type="Node3D" parent="Props" unique_id=20654346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 2.875)
+script = ExtResource("7")
+base = "res://assets/models/pallet_house_comparison/dp/"
+model = "bed"
+model_scale = 0.9
+
+[node name="TV" type="Node3D" parent="Props" unique_id=672195236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0, -4.075)
+script = ExtResource("7")
+base = "res://assets/models/pallet_house_comparison/dp/"
+model = "tv"
+model_scale = 0.8
+
+[node name="Sofa" type="Node3D" parent="Props" unique_id=1030720701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0, -2.3)
+script = ExtResource("7")
+base = "res://assets/models/pallet_house_comparison/dp/"
+model = "17_sofa_3"
+rot = 180.0
+model_scale = 0.6
+
+[node name="FlatRug" type="Node3D" parent="Props" unique_id=1905132631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0.012, -3.2)
+script = ExtResource("8")
+size = Vector3(2.6, 0.015, 1.4)
+color = Color(0.88, 0.55, 0.62, 1)
+collide = false
+
+[node name="FlatPlantW" type="Node3D" parent="Props" unique_id=354882987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.625, 0, 3.75)
+script = ExtResource("7")
+base = "res://assets/models/pallet_house_comparison/dp/"
+model = "plant"
+model_scale = 0.6
+
+[node name="FlatPlantE" type="Node3D" parent="Props" unique_id=1791906516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.175, 0, 3.575)
+script = ExtResource("7")
+base = "res://assets/models/pallet_house_comparison/dp/"
+model = "plant"
+model_scale = 0.6
+
+[node name="UpFlight" type="Node3D" parent="Props" unique_id=1821718176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, -2.875)
+script = ExtResource("7")
+model = "town/stairs-wide-stone"
+rot = 90.0
+model_stretch = Vector3(3, 1.8, 1.15)
+collide = false
+
+[node name="UpRailBar" type="Node3D" parent="Props" unique_id=1428670955]
+transform = Transform3D(1, 0, 0, 0, 0.8574929, -0.51449573, 0, 0.51449573, 0.8574929, 5.675, 1.8, -2.875)
+script = ExtResource("8")
+size = Vector3(0.05, 0.05, 3.598571)
+color = Color(0.3, 0.32, 0.34, 1)
+collide = false
+
+[node name="UpRailPost0" type="Node3D" parent="Props" unique_id=355029879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.675, 1.656, -4.135)
+script = ExtResource("8")
+size = Vector3(0.05, 0.9, 0.05)
+color = Color(0.3, 0.32, 0.34, 1)
+collide = false
+
+[node name="UpRailPost1" type="Node3D" parent="Props" unique_id=977634716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.675, 0.9, -2.875)
+script = ExtResource("8")
+size = Vector3(0.05, 0.9, 0.05)
+color = Color(0.3, 0.32, 0.34, 1)
+collide = false
+
+[node name="UpRailPost2" type="Node3D" parent="Props" unique_id=1217839250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.675, 0.09, -1.525)
+script = ExtResource("8")
+size = Vector3(0.05, 0.9, 0.05)
+color = Color(0.3, 0.32, 0.34, 1)
+collide = false
+
+[node name="UpSide" type="Node3D" parent="Props" unique_id=299625087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.575, 0, -2.875)
+visible = false
+script = ExtResource("8")
+size = Vector3(0.1, 1.2, 3)
+color = Color(0, 0, 0, 1)
+
+[node name="DownFlight" type="Node3D" parent="Props" unique_id=489489622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, -1.8, -2.875)
+script = ExtResource("7")
+model = "town/stairs-wide-stone"
+rot = -90.0
+model_stretch = Vector3(3, 1.8, 1.15)
+collide = false
+
+[node name="WellRail" type="Node3D" parent="Props" unique_id=1033733912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.185, 0.85, -2.875)
+script = ExtResource("8")
+size = Vector3(0.06, 0.06, 3)
+color = Color(0.3, 0.32, 0.34, 1)
+collide = false
+
+[node name="WellPost0" type="Node3D" parent="Props" unique_id=1253436339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.185, 0, -4.275)
+script = ExtResource("8")
+size = Vector3(0.07, 0.9, 0.07)
+color = Color(0.3, 0.32, 0.34, 1)
+collide = false
+
+[node name="WellPost1" type="Node3D" parent="Props" unique_id=248581426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.185, 0, -2.875)
+script = ExtResource("8")
+size = Vector3(0.07, 0.9, 0.07)
+color = Color(0.3, 0.32, 0.34, 1)
+collide = false
+
+[node name="WellPost2" type="Node3D" parent="Props" unique_id=1644875056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.185, 0, -1.425)
+script = ExtResource("8")
+size = Vector3(0.07, 0.9, 0.07)
+color = Color(0.3, 0.32, 0.34, 1)
+collide = false
+
+[node name="WellSide" type="Node3D" parent="Props" unique_id=1699854845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.185, -0.45, -2.875)
+visible = false
+script = ExtResource("8")
+size = Vector3(0.08, 1.4, 3)
+color = Color(0, 0, 0, 1)
+
+[node name="CorridorWall0" type="Node3D" parent="Props" unique_id=1896075553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.775, 0, -2.9125)
+script = ExtResource("8")
+size = Vector3(0.22, 1.1, 2.925)
+color = Color(0.86, 0.82, 0.72, 1)
+
+[node name="CorridorWall1" type="Node3D" parent="Props" unique_id=520410423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.775, 0, 2.1625)
+script = ExtResource("8")
+size = Vector3(0.22, 1.1, 4.425)
+color = Color(0.86, 0.82, 0.72, 1)
+
+[node name="CorridorFloor0" type="Node3D" parent="Props" unique_id=1754171281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.055, 0.008, 0)
+script = ExtResource("8")
+size = Vector3(0.34, 0.012, 8.75)
+color = Color(0.78, 0.78, 0.76, 1)
+texture = ExtResource("9")
+collide = false
+
+[node name="CorridorFloor1" type="Node3D" parent="Props" unique_id=335891814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.008, 1.5)
+script = ExtResource("8")
+size = Vector3(1.15, 0.012, 5.75)
+color = Color(0.78, 0.78, 0.76, 1)
+texture = ExtResource("9")
+collide = false
+
+[node name="CorridorFloor2" type="Node3D" parent="Props" unique_id=303722402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.125, 0.008, 0)
+script = ExtResource("8")
+size = Vector3(1.5, 0.012, 8.75)
+color = Color(0.78, 0.78, 0.76, 1)
+texture = ExtResource("9")
+collide = false
+
+[node name="DoorMat" type="Node3D" parent="Props" unique_id=1014702935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.775, 0.004, -0.75)
+script = ExtResource("7")
+model = "furniture/rugRectangle"
+rot = 90.0
+collide = false
+carpet_color = Color(0.85, 0.46, 0.3, 1)
+
+[node name="CorridorPlant" type="Node3D" parent="Props" unique_id=1093327855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.625, 0, 3.575)
+script = ExtResource("7")
+base = "res://assets/models/pallet_house_comparison/dp/"
+model = "plant"
+model_scale = 0.6
+
+[node name="WindowLight" type="Node3D" parent="." unique_id=2004429573]
+transform = Transform3D(-0.9486833, 0.1911759, -0.25189635, 0, 0.79656625, 0.60455126, 0.31622776, 0.5735277, -0.7556891, -3, 1.75, -4.125)
+script = ExtResource("10")
+cookie = ExtResource("4")
+win_size = Vector2(1.3, 1.2)
+length = 12.0
+energy = 9.0
+spot_angle = 38.0
+track_period_energy = true
+
+[node name="Lamp0" type="OmniLight3D" parent="." unique_id=461884548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 3, -1.5)
+light_color = Color(1, 0.86, 0.68, 1)
+light_energy = 0.8
+light_size = 0.5
+shadow_enabled = true
+omni_range = 10.0
+
+[node name="Lamp1" type="OmniLight3D" parent="." unique_id=1612364785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 3, -1.5)
+light_color = Color(1, 0.86, 0.68, 1)
+light_energy = 0.8
+light_size = 0.5
+shadow_enabled = true
+omni_range = 10.0
+
+[node name="Lamp2" type="OmniLight3D" parent="." unique_id=860251697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 2.5)
+light_color = Color(1, 0.86, 0.68, 1)
+light_energy = 0.6
+light_size = 0.5
+omni_range = 10.0
+
+[node name="Kid" parent="." unique_id=1250451431 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 1.4)
+npc_name = "Kid"
+sprite_sheet = ExtResource("12")
+lines = PackedStringArray("I hid a candy somewhere and forgot where!")
+
+[node name="PetClefairy" parent="." unique_id=1088998741 instance=ExtResource("13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, 3)
+species = "Clefairy"
+level = 20
+move_speed = 1.2
+trainer_owned = true
+owner_name = "the kid"
+talk_lines = PackedStringArray("Clefairy: Clef!")
+
+[node name="Item_rare_candy" type="Node3D" parent="." unique_id=70153993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, 3.4)
+script = ExtResource("14")
+uid = "cb_b13_rare_candy"
+item_id = "rare_candy"
+hidden = true
+
+[node name="UpStair" parent="." unique_id=1124691681 instance=ExtResource("15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, -2.275)
+target_scene = "res://scenes/interiors/celadon_blocks_interiors.tscn"
+target_spawn = "b13_3f_down_foot"
+
+[node name="DownStair" parent="." unique_id=196650836 instance=ExtResource("15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, -2.375)
+target_scene = "res://scenes/interiors/celadon_blocks_interiors.tscn"
+target_spawn = "b13_1f_up_foot"
+
+[node name="b13_2f_up_foot" type="Marker3D" parent="." unique_id=664901696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, -0.675)
+script = ExtResource("16")
+
+[node name="b13_2f_up_foot2" type="Marker3D" parent="." unique_id=1591914154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, -0.675)
+script = ExtResource("16")
+
+[node name="b13_2f_down_foot" type="Marker3D" parent="." unique_id=1557085411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, -0.675)
+script = ExtResource("16")

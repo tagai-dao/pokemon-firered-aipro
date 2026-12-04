@@ -1,5 +1,5 @@
 {
-"_doc": "Seafoam Islands (tools/gen_seafoam_floors.py). water = lake rects in tile edges (c0, r0, c1, r1).",
+"_doc": "Seafoam Islands (tools/gen_seafoam_floors.py). water = lake rects in tile edges (c0, r0, c1, r1); water_iced = the lake once the League is won (its west strip frozen for Lorelei).",
 "east": {
 "cols": 14,
 "rows": [
@@ -69,6 +69,14 @@
 "water": [
 [
 13,
+6,
+40,
+29
+]
+],
+"water_iced": [
+[
+21,
 6,
 40,
 29

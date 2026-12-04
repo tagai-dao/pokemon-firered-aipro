@@ -673,6 +673,7 @@ func open() -> void :
 
 
 
+
 func open_give(i: int) -> void :
 	open()
 	_give_to = i
@@ -718,16 +719,20 @@ func modal() -> bool:
 
 
 
+
+
+
 func _ids() -> Array:
+	var giving: = _give_to >= 0
 	var pk: String = Items.POCKETS[pocket][0]
 	var out: Array = []
 	for id in Items.all_ids():
-		if Items.pocket_of(id) == pk and Game.item_count(id) > 0:
+		if (giving or Items.pocket_of(id) == pk) and Game.item_count(id) > 0:
 			out.append(id)
 	for id in Game.bag.keys():
-		if not out.has(id) and Items.pocket_of(id) == pk and Game.item_count(id) > 0:
+		if not out.has(id) and (giving or Items.pocket_of(id) == pk) and Game.item_count(id) > 0:
 			out.append(id)
-	if _give_to >= 0:
+	if giving:
 		out = out.filter( func(id): return Items.held_assignable(id))
 	if _search_query != "":
 		out = out.filter( func(id: String) -> bool:
@@ -812,12 +817,14 @@ func _on_chosen(id: String) -> void :
 	if Items.held_assignable(id):
 		_action_id = id
 		_item_actions.set_header(Items.item_name(id).to_upper())
-		_item_actions.set_actions([
-			{"id": "use", "label": "Use"}, 
+		var actions: Array = [
 			{"id": "give", "label": "Give to Pokémon"}, 
 			{"id": "toss", "label": "Toss"}, 
 			{"id": "cancel", "label": "Cancel"}, 
-		])
+		]
+		if Items.can_use(id):
+			actions.push_front({"id": "use", "label": "Use"})
+		_item_actions.set_actions(actions)
 		_item_actions.size = _item_actions.get_combined_minimum_size()
 		_item_actions.position = ((size - _item_actions.size) * 0.5).round()
 		_item_actions.visible = true
@@ -1048,7 +1055,7 @@ func _kind(id: String) -> String:
 		return "CAPTURE"
 	if e.has("teach"):
 		return "TECHNICAL MACHINE"
-	if e.has("pp"):
+	if e.has("pp") or e.has("pp_up"):
 		return "PP RECOVERY"
 	if e.has("hp"):
 		return "RECOVERY"
@@ -1105,8 +1112,10 @@ func _effect_text(id: String) -> String:
 	if Items.pocket_of(id) == "balls":
 		var mult: = float(it.get("catch_mult", 1.0))
 		return "Standard catch rate." if mult <= 1.0 else "Catch rate ×%.1f." % mult
+	if e.has("pp_up"):
+		return "Raises the shared PP pool by 20% (max 3 uses per creature)."
 	if e.has("pp"):
-		return "Restores %d shared PP." % int(e.pp)
+		return "Fully restores shared PP." if str(e.pp) == "full" else "Restores %d shared PP." % int(e.pp)
 	if e.has("hp"):
 		return "Fully restores HP." if str(e.hp) == "full" else "Restores +%d HP to one creature." % int(e.hp)
 	if e.has("cure"):

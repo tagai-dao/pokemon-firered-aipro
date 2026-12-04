@@ -61,7 +61,7 @@
         3,
         5
       ],
-      "weight": 10,
+      "weight": 0.2,
       "mode": "visible",
       "time": "night",
       "behaviour": "passive"

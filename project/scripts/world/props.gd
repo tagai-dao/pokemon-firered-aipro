@@ -22,6 +22,11 @@ extends RefCounted
 
 const ROOT: = "res://assets/models/kenney/"
 
+const DOCK_LANTERN: = {"cerulean_kit/dock_lamp_a": Vector3(0.81, 0.57, 0.5),
+	"cerulean_kit/dock_lamp_b": Vector3(0.5, 0.79, 0.5)}
+
+const DOCK_LIGHT_LIFT: = 1.2
+
 
 const HGSS_ROOT: = "res://assets/models/"
 const STYLIZE_SHADER: = preload("res://shaders/prop_stylize.gdshader")
@@ -132,7 +137,7 @@ static func _scene(path: String) -> PackedScene:
 static func model_path(id: String, root: = "") -> String:
 	if root == "":
 		var authored: = id.begins_with("hgss/") or id.begins_with("pallet_kit/") or id.begins_with("viridian_kit/")\
-		or id.begins_with("pewter_kit/") or id.begins_with("rock_kit/") or id.begins_with("forest_kit/")
+		or id.begins_with("pewter_kit/") or id.begins_with("cerulean_kit/") or id.begins_with("rock_kit/") or id.begins_with("forest_kit/") or id.begins_with("indigo_kit/") or id.begins_with("vermilion_kit/") or id.begins_with("celadon_kit/")
 		root = HGSS_ROOT if authored else ROOT
 	return root + id + ".glb"
 
@@ -168,7 +173,9 @@ static func _remap(m: Material, tex: Texture2D, palette: = {}, stylize: = false)
 		out.albedo_color = palette.get(sm.resource_name, NATURE_PALETTE.get(sm.resource_name))
 	if out != sm:
 		out.roughness = 0.9
-	var res: Material = _stylized(out) if stylize else out
+
+
+	var res: Material = _stylized(out) if stylize and not out.emission_enabled else out
 	_mats[key] = res
 	return res
 
@@ -206,7 +213,7 @@ static func _hgss_material(m: Material, billboard: = false, tint: = Color.WHITE,
 		_mats[key] = fm
 		return fm
 	var out: = sm.duplicate()
-	out.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	out.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	out.albedo_color = tint
 
 
@@ -385,7 +392,7 @@ static func walkthrough_foliage(id: String) -> bool:
 static func place(parent: Node, id: String, pos: Vector3, opts: = {}) -> Node3D:
 	var hgss: = id.begins_with("hgss/")
 	var pallet_kit: = id.begins_with("pallet_kit/")
-	var authored_kit: = pallet_kit or id.begins_with("viridian_kit/") or id.begins_with("pewter_kit/") or id.begins_with("rock_kit/") or id.begins_with("forest_kit/")
+	var authored_kit: = pallet_kit or id.begins_with("viridian_kit/") or id.begins_with("pewter_kit/") or id.begins_with("cerulean_kit/") or id.begins_with("rock_kit/") or id.begins_with("forest_kit/") or id.begins_with("indigo_kit/") or id.begins_with("vermilion_kit/") or id.begins_with("celadon_kit/")
 	var low_foliage: = id in ["pallet_kit/berry_bush_full", "pallet_kit/hedge_full", "pallet_kit/grass_low", "pallet_kit/grass_tall", "pallet_kit/flowers_white", "pallet_kit/flowers_yellow"]
 	var inst: Node3D = _scene(model_path(id, String(opts.get("root", "")))).instantiate()
 	inst.name = id.get_file().validate_node_name()
@@ -397,6 +404,11 @@ static func place(parent: Node, id: String, pos: Vector3, opts: = {}) -> Node3D:
 	var tex: Texture2D = opts.get("texture", null)
 	var palette: Dictionary = opts.get("palette", {})
 	var stylize: = bool(opts.get("stylize", not authored_kit))
+
+
+	var town_colour: = String(opts.get("town_colour", ""))
+	if not stylize and not id.contains("tree"):
+		inst.add_to_group("cast_prop")
 	if id == "town/hedge":
 		palette = palette.duplicate()
 		palette["colormap"] = _hedge_material()
@@ -408,6 +420,8 @@ static func place(parent: Node, id: String, pos: Vector3, opts: = {}) -> Node3D:
 
 			var r: = _hgss_material(m, bool(opts.get("billboard", false)), opts.get("tint", Color.WHITE), bool(opts.get("windows", false)), opts.get("sway", 0.04))\
 			if hgss else (_remap(m, tex, palette, stylizes(id)) if stylize else m)
+			if town_colour != "" and r is BaseMaterial3D:
+				r = _town_colour(r, id, town_colour)
 			if low_foliage and r is StandardMaterial3D:
 				var key: = "contact_foliage_%s" % r.get_instance_id()
 				if not _mats.has(key):
@@ -452,7 +466,10 @@ static func place(parent: Node, id: String, pos: Vector3, opts: = {}) -> Node3D:
 			for mi: MeshInstance3D in meshes(inst):
 				mi.create_trimesh_collision()
 		"box":
-			body = _box_collider(parent, bounds(inst), 1.0, opts.get("collide_into", null))
+			if id.begins_with("rock_kit/") and not id.ends_with("rock-arch"):
+				body = _hull_collider(parent, inst, 1.0, opts.get("collide_into", null))
+			else:
+				body = _box_collider(parent, bounds(inst), 1.0, opts.get("collide_into", null))
 		"trunk":
 			var bb: = bounds(inst)
 			body = _trunk_collider(parent, pos, maxf(bb.size.x * 0.18, 0.3), bb.size.y, opts.get("collide_into", null))
@@ -495,11 +512,11 @@ static func place(parent: Node, id: String, pos: Vector3, opts: = {}) -> Node3D:
 			inst.set_meta("back_z", bb2.position.z)
 			register_fader(inst, Rect2(bb2.position.x, bb2.position.z, bb2.size.x, bb2.size.z))
 	if id == "town/lantern" or bool(opts.get("light", false)):
-		_lantern_light(parent, inst, id in ["pallet_kit/lamp", "viridian_kit/lamp", "pewter_kit/lamp"], bool(opts.get("lamp_fireflies", false)), id == "pewter_kit/lamp", id == "viridian_kit/lamp")
-	if id in ["viridian_kit/market_stall", "pewter_kit/market_stall"]:
+		_lantern_light(parent, inst, id in ["pallet_kit/lamp", "viridian_kit/lamp", "pewter_kit/lamp"], bool(opts.get("lamp_fireflies", false)), id == "pewter_kit/lamp", id == "viridian_kit/lamp", DOCK_LANTERN.get(id, Vector3.INF))
+	if id in ["viridian_kit/market_stall", "pewter_kit/market_stall", "cerulean_kit/market_stall", "cerulean_kit/market_stall_lavender", "cerulean_kit/market_stall_vermilion", "cerulean_kit/market_stall_fuchsia"]:
 		preload("res://scripts/world/market_goods.gd").place(inst, String(opts.get("stock", "berries")), id == "pewter_kit/market_stall")
 	if id == "viridian_kit/lamp":
-		preload("res://scripts/world/street_banner.gd").place(inst)
+		preload("res://scripts/world/street_banner.gd").place(inst, town_colour)
 	if id == "pallet_kit/fountain":
 		inst.add_child(preload("res://scripts/world/garden_fountain.gd").new())
 	if id == "pallet_kit/planter":
@@ -563,7 +580,22 @@ static func contact_shadow_material() -> StandardMaterial3D:
 
 
 
-static func _lantern_light(parent: Node, inst: Node3D, pallet: = false, fireflies: = false, stone: = false, id_viridian: = false) -> void :
+
+static func _town_colour(m: BaseMaterial3D, id: String, colour: String) -> Material:
+	var key: = "town_colour_%s_%s_%s" % [id, colour, m.get_instance_id()]
+	if not _mats.has(key):
+		var path: = "res://assets/models/%s_%s.png" % [id, colour]
+		if not ResourceLoader.exists(path):
+			push_warning("props: no %s colour texture %s" % [colour, path])
+			_mats[key] = m
+		else:
+			var d: BaseMaterial3D = m.duplicate()
+			d.albedo_texture = load(path)
+			_mats[key] = d
+	return _mats[key]
+
+
+static func _lantern_light(parent: Node, inst: Node3D, pallet: = false, fireflies: = false, stone: = false, id_viridian: = false, lantern_at: = Vector3.INF) -> void :
 	var bb: = bounds(inst)
 	var head: = Vector3(bb.get_center().x, bb.position.y + bb.size.y, bb.get_center().z)
 	var light: = OmniLight3D.new()
@@ -575,16 +607,29 @@ static func _lantern_light(parent: Node, inst: Node3D, pallet: = false, fireflie
 	parent.add_child(light)
 
 	light.global_position = head - Vector3(0, bb.size.y * 0.12, 0)
+	if lantern_at.is_finite():
+
+
+		var mi: MeshInstance3D = (inst.get_meta("geoms") as Array)[0]
+		var box: AABB = mi.mesh.get_aabb()
+		light.global_position = mi.global_transform * (box.position + box.size * lantern_at)
+
+
+		light.global_position.y += DOCK_LIGHT_LIFT
+		light.light_color = Color(1.0, 0.82, 0.9)
+		light.light_energy = 4.5
 	if fireflies:
 		var swarm: = preload("res://scripts/world/lamp_fireflies.gd").new()
 		swarm.name = "LampFireflies"
 		if pallet:
 			pallet_decor(swarm)
 		light.add_child(swarm)
+		if lantern_at.is_finite():
+			swarm.position.y = - DOCK_LIGHT_LIFT
 
 	var nl: = NightLights.new()
 	nl.light = light
-	if pallet:
+	if pallet or lantern_at.is_finite():
 		for mi in meshes(inst):
 			for i in mi.mesh.get_surface_count():
 				var source: = mi.get_active_material(i) as StandardMaterial3D
@@ -596,6 +641,11 @@ static func _lantern_light(parent: Node, inst: Node3D, pallet: = false, fireflie
 				mat.set_shader_parameter("albedo_color", source.albedo_color)
 				var box: AABB = mi.mesh.get_aabb()
 				mat.set_shader_parameter("globe_bottom", box.position.y + box.size.y * 0.87)
+				if lantern_at.is_finite():
+
+					mat.set_shader_parameter("globe_bottom", box.position.y + box.size.y * (lantern_at.y - 0.11))
+					mat.set_shader_parameter("globe_top", box.position.y + box.size.y * (lantern_at.y + 0.11))
+					mat.set_shader_parameter("glass_only", true)
 				if id_viridian:
 					mat.set_shader_parameter("globe_bottom", box.position.y + box.size.y * 0.5)
 					mat.set_shader_parameter("glass_only", true)
@@ -627,6 +677,54 @@ static func _box_collider(parent: Node, bb: AABB, min_h: = 1.0, sink: StaticBody
 		cs.global_position = at
 	else:
 		sb.global_position = at
+	return sb
+
+
+static var _hull_cache: = {}
+
+
+
+
+
+static func _hull_collider(parent: Node, inst: Node3D, min_h: = 1.0, sink: StaticBody3D = null) -> StaticBody3D:
+	var pts: = PackedVector2Array()
+	var y0: = INF
+	var y1: = - INF
+	for mi: MeshInstance3D in meshes(inst):
+		if mi.mesh == null:
+			continue
+		if not _hull_cache.has(mi.mesh):
+			var cv: ConvexPolygonShape3D = mi.mesh.create_convex_shape(true, true)
+			_hull_cache[mi.mesh] = cv.points if cv != null else PackedVector3Array()
+		for v: Vector3 in _hull_cache[mi.mesh]:
+			var w: = mi.global_transform * v
+			pts.append(Vector2(w.x, w.z))
+			y0 = minf(y0, w.y)
+			y1 = maxf(y1, w.y)
+	if pts.size() < 3:
+		return _box_collider(parent, bounds(inst), min_h, sink)
+	var hull: = Geometry2D.convex_hull(pts)
+
+	var cen: = Vector2.ZERO
+	for q in hull:
+		cen += q
+	cen /= maxf(hull.size(), 1)
+	for i in hull.size():
+		hull[i] = cen + (hull[i] - cen) * 0.88
+	var h: = maxf(y1 - y0, min_h)
+	var pts3: = PackedVector3Array()
+	for q in hull:
+		pts3.append(Vector3(q.x, y0, q.y))
+		pts3.append(Vector3(q.x, y0 + h, q.y))
+	var sb: = sink if sink else StaticBody3D.new()
+	var cs: = CollisionShape3D.new()
+	var sh: = ConvexPolygonShape3D.new()
+	sh.points = pts3
+	cs.shape = sh
+	sb.add_child(cs)
+	if not sink:
+		parent.add_child(sb)
+	cs.global_transform = Transform3D.IDENTITY
 	return sb
 
 

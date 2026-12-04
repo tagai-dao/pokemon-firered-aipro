@@ -37,7 +37,7 @@ const RIVAL_LEVEL: = 5
 
 
 
-const RIVAL_ARENA: = Vector2(10, 6.4)
+const RIVAL_ARENA: = Vector2(10, 5.6)
 
 const COUNTER: = {"Bulbasaur": "Charmander", "Charmander": "Squirtle", "Squirtle": "Bulbasaur"}
 
@@ -108,10 +108,20 @@ func trigger(event: String, _source: Node) -> void :
 			saffron_rocket_gate(_source)
 		"cycling_road_guard":
 			cycling_road_guard(_source)
+		"indigo_turnstile", "indigo_turnstile_out", "indigo_train_board", "indigo_welcome":
+			await preload("res://scripts/story/indigo_station.gd").run(self, _source, event)
+		"league_walk_in":
+			await preload("res://scripts/story/league_arena.gd").run(self, _source, event)
+		"league_desk", "league_online_desk", "league_bracket", "league_ranking", "league_exit_guard":
+			await preload("res://scripts/story/league_hall.gd").run(self, _source, event)
 		"mega_punch_tutor", "mega_kick_tutor", "substitute_tutor", "rock_slide_tutor", \
 		"dream_eater_tutor", "seismic_toss_tutor", "counter_tutor", "mimic_tutor", "metronome_tutor", \
-		"soft_boiled_tutor", "thunder_wave_tutor":
+		"soft_boiled_tutor", "thunder_wave_tutor", "double_edge_tutor":
 			await preload("res://scripts/story/move_tutor.gd").run(self, _source, event)
+		"name_rater":
+			await preload("res://scripts/story/name_rater.gd").run(self, _source)
+		"water_lesson":
+			await preload("res://scripts/story/water_lesson.gd").run(self, _source)
 		"battle_tower":
 			var tower_room: = get_tree().get_first_node_in_group("battle_tower_room")
 			if tower_room != null:
@@ -149,20 +159,42 @@ func trigger(event: String, _source: Node) -> void :
 			grove_night()
 		"cerulean_police":
 			cerulean_police()
+		"cerulean_misty_thanks":
+			cerulean_misty_thanks()
+		"cerulean_gate_police":
+			cerulean_gate_police()
+		"cerulean_south_block":
+			guard_block("NPC_SouthPolice", Vector3(0, 0, -2.6))
+		"cerulean_east_block":
+			guard_block("NPC_GatePolice", Vector3(-2.6, 0, 0))
 		"cape_gyarados":
 			cape_gyarados()
 		"vm_president":
 			vm_president()
 		"ss_anne_surge":
 			ss_anne_surge()
+		"ss_anne_hold_1":
+			ss_anne_hold_grunt(1)
+		"ss_anne_hold_2":
+			ss_anne_hold_grunt(2)
+		"ss_anne_hold_3":
+			ss_anne_hold_grunt(3)
+		"ss_anne_hold_4":
+			ss_anne_hold_grunt(4)
 		"rescue_tutorial":
 			rescue_tutorial()
+		"mart_wounded_tutorial":
+			mart_wounded_tutorial()
 		"route22_rival":
 			route22_rival(_source)
 		"cerulean_rival":
 			cerulean_rival()
 		"vermilion_green":
 			vermilion_green()
+		"ss_anne_rival":
+			ss_anne_rival()
+		"ss_anne_lookouts":
+			ss_anne_lookouts()
 		"fuchsia_green":
 			fuchsia_green()
 		"cinnabar_green":
@@ -187,6 +219,8 @@ func trigger(event: String, _source: Node) -> void :
 			tower_fuji_rescue()
 		"fuji_flute_gift":
 			fuji_flute_gift()
+		"fuji_flute_stop":
+			fuji_flute_stop()
 		"mr_psychic_tm29":
 			mr_psychic_tm29()
 		"warden_nugget":
@@ -230,6 +264,11 @@ func _lines_for(npc_name: String) -> PackedStringArray:
 			if not f.get("tower_koga_done", false) and not f.get("rescued_mr_fuji", false):
 				return PackedStringArray(["MR. FUJI: Be careful, child.\nThis man is dangerous.", 
 					"He won't let me leave until you\nhave dealt with his men."])
+
+
+
+			if f.get("got_poke_flute", false):
+				return PackedStringArray(["MR. FUJI: Has my POKé FLUTE\nhelped you?"])
 		"Daisy":
 			if daisy_owes_map():
 				return PackedStringArray(["Oh, hi, {PLAYER}!", "Grandpa asked you to run an errand,\nI hear.", 
@@ -257,6 +296,12 @@ func _lines_for(npc_name: String) -> PackedStringArray:
 				return PackedStringArray(["My POKéMON looks a lot\ntougher than yours."])
 			return PackedStringArray(["Heh, I don't need to be\ngreedy like you. I'm mature!", 
 				"Go ahead and choose, {PLAYER}!"])
+		"Mart Clerk":
+
+			if f.get("wounded_tutorial_potions", false):
+				return PackedStringArray(["Hi! I work at a POKéMON MART.",
+					"It's part of a convenient chain selling\nall sorts of items.",
+					"Please, visit us in VIRIDIAN CITY."])
 		"Clerk":
 			if f.get("has_parcel", false) and not f.get("has_pokedex", false):
 				return PackedStringArray(["Okay, thanks! Please say hi to\nPROF. OAK for me, too."])
@@ -279,12 +324,6 @@ func _lines_for(npc_name: String) -> PackedStringArray:
 				return PackedStringArray(["BILL: That GYARADOS is still\nthrashing out there!", 
 					"Those ROCKET creeps did this to it.\nPlease, calm it down!"])
 			return PackedStringArray()
-		"Mr. Fuji":
-
-
-			if f.get("got_poke_flute", false):
-				return PackedStringArray(["MR. FUJI: Has my POKé FLUTE\nhelped you?"])
-			return PackedStringArray()
 		"Excavator":
 
 
@@ -294,13 +333,18 @@ func _lines_for(npc_name: String) -> PackedStringArray:
 		"Robbed Man":
 
 			if f.get("cerulean_tm_recovered", false):
-				return PackedStringArray(["You got it back! And you kept those\nthugs off my street.", 
-					"Keep it. It's no use to me now —\nI've had my fill of digging.", 
-					"TM28 DIG. Teach it to something\nwith claws and a bad temper."])
+				return PackedStringArray(["MISTY came by and told me everything.",
+					"Those thugs are gone and my house is\nquiet again. Thank you.",
+					"I'll tidy up in my own time.\nThe TM was the least of it."])
 			return PackedStringArray()
 		"Policeman":
 
 
+
+
+			var zs: Node = get_tree().get_first_node_in_group("zone_streamer")
+			if zs == null or String(zs.get("active")) != "cerulean_city":
+				return PackedStringArray()
 			if f.get("cerulean_robbery_open", false):
 				return PackedStringArray(["The owner's still shaken up.", 
 					"Anything you find out there,\nyou bring it to me."])
@@ -428,9 +472,9 @@ func mew_night() -> void :
 	var blue: = spawn_npc(RIVAL, "res://assets/sprites/npc_rival.png", centre + Vector3(11.0, 0, 0))
 	await blue.walk_to(centre + Vector3(2.2, 0, 0.4))
 	face_each_other(blue, p)
-	await say(RIVAL, ["Whoa! What POKéMON was that?!", "I've never seen one like it!"])
+	await say(rival_display_name(), ["Whoa! What POKéMON was that?!", "I've never seen one like it!"])
 	await wait(0.4)
-	await say(RIVAL, ["...Anyway. I'm going to bed.", "Tomorrow we get our first POKéMON,\n{PLAYER}. See you!"])
+	await say(rival_display_name(), ["...Anyway. I'm going to bed.", "Tomorrow we get our first POKéMON,\n{PLAYER}. See you!"])
 	await blue.walk_to(centre + Vector3(11.0, 0, 0.4))
 	blue.queue_free()
 	await wait(0.5)
@@ -978,6 +1022,57 @@ func rescue_tutorial() -> void :
 	end()
 
 
+
+
+func mart_wounded_tutorial() -> void :
+	await begin()
+	var p: = player()
+	var clerk: = find_npc("Mart Clerk")
+	if p == null or clerk == null:
+		end()
+		return
+	var mark: = Label3D.new()
+	mark.text = "!"
+	mark.font_size = 96
+	mark.outline_size = 18
+	mark.modulate = Color(1.0, 0.85, 0.2)
+	mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	mark.no_depth_test = true
+	var sp = clerk.get("sprite")
+	var frame_h: = 1.2
+	if sp != null and sp.texture:
+		frame_h = float(sp.texture.get_height()) / float(maxi(sp.vframes, 1)) * sp.pixel_size * 0.6
+	mark.position = Vector3(0, frame_h + 0.4, 0)
+	clerk.add_child(mark)
+
+	var side: = clerk.global_position + Vector3(0.0, 0.0, 1.6)
+	if Vector2(p.global_position.x - side.x, p.global_position.z - side.z).length() > 1.0:
+		await p.walk_to(side)
+	var to: Vector3 = p.global_position - clerk.global_position
+	to.y = 0.0
+	if to.length() > 0.01:
+		clerk.face(to.normalized())
+	p.face_toward(clerk.global_position)
+	await get_tree().create_timer(0.9).timeout
+	mark.queue_free()
+	await say("Mart Clerk", ["Hey, you! Over here!",
+		"See that RATTATA? It's hurt so badly\nthat it can't even stand up!",
+		"A hurt wild POKéMON won't fight you.\nWalk up to it and use a POTION on it.",
+		"If it feels better, it will want to\nfollow you. Go on, help it!",
+		"Here, take these. I'll give you 2."])
+	await receive_item("potion", 2, "2 POTIONS", "the CLERK")
+	Game.flags["wounded_tutorial_potions"] = true
+	Game.flags["gift_mart_clerk"] = true
+	AnalyticsBeats.beat("wounded_tutorial")
+
+	for w in get_tree().get_nodes_in_group("wounded"):
+		if is_instance_valid(w) and w.has_meta("tutorial"):
+			await say("Mart Clerk", ["Go on, give it one now!"])
+			await Game.heal_wounded(w)
+			break
+	end()
+
+
 func saffron_rocket_gate(source: Node3D) -> void :
 
 	if Game.is_busy():
@@ -1386,6 +1481,106 @@ func vermilion_green() -> void :
 
 
 
+
+
+
+func ss_anne_rival() -> void :
+	if running or Game.flags.get("ss_anne_blue_done", false):
+		return
+	await begin()
+	var p: = player()
+	var spot: = _marker("SSAnneRivalSpot")
+	if p == null or spot == null:
+		push_error("[story] ss_anne_rival: player or SSAnneRivalSpot missing")
+		end()
+		return
+	var waiting: = _scene_node("NPC_BlueWaiting")
+	var from: = waiting.global_position if waiting != null else spot.global_position
+	if waiting != null:
+		waiting.queue_free()
+	var rival: Node = NPC_SCENE.instantiate()
+	rival.set_script(load("res://scripts/trainer.gd"))
+	rival.trainer_id = "ss_anne_blue"
+	rival.sprite_sheet = load("res://assets/sprites/hd2d/NPC_179_Champion_Blue_Oak.png")
+	rival.start_facing = 0
+	rival.sight = 0.0
+	spot.get_parent().add_child(rival)
+	rival.name = "Trainer_Blue"
+	rival.global_position = from
+	Transitions.reset_interp(rival)
+	p.show_alert(true)
+	Audio.push_music("story", "music/rival", 0.3)
+	await wait(0.5)
+	p.show_alert(false)
+
+	var meet: = Vector3(p.global_position.x, from.y, p.global_position.z - 1.6)
+	await rival.walk_path([Vector3(from.x, from.y, meet.z), meet])
+	face_each_other(rival, p)
+	await wait(0.3)
+	var result: String = await rival._battle_sequence(true)
+	if result == "lost":
+		running = false
+		return
+	Game.cutscene = true
+	p.controls_enabled = false
+	if result == "won":
+		await say(rival_display_name(), Trainers.get_def("ss_anne_blue").get("after", []))
+		if is_instance_valid(rival):
+
+			await rival.walk_path([Vector3(rival.global_position.x, from.y, p.global_position.z + 1.4),
+				Vector3(rival.global_position.x - 16.0, from.y, p.global_position.z + 1.4)], 6.0)
+	Audio.pop_music("story", 1.5)
+	if is_instance_valid(rival):
+		rival.queue_free()
+	end()
+
+
+
+
+
+
+
+func ss_anne_lookouts() -> void :
+	if running or Game.flags.get("ss_anne_lookouts_gone", false):
+		return
+	var lead: = _scene_node("Trainer_RocketLookoutN")
+	var mate: = _scene_node("Trainer_RocketLookoutS")
+	var p: = player()
+	if lead == null or mate == null or p == null:
+		return
+	await begin()
+	p.show_alert(true)
+	await wait(0.5)
+	p.show_alert(false)
+	p.face_toward((lead.global_position + mate.global_position) * 0.5)
+	face_each_other(lead, p)
+	mate.face(p.global_position - mate.global_position)
+	var result: String = await lead._battle_sequence(true)
+	if result == "lost":
+		running = false
+		return
+	Game.cutscene = true
+	p.controls_enabled = false
+	if result == "won":
+		await say("Grunt", Trainers.get_def("rocket_ship_lookout_2").get("after", []))
+
+		var ring: = _marker("LookoutArena")
+		var hatch: = (ring.global_position if ring != null else lead.global_position) + Vector3(-6.2, 0, 0)
+		for g in [lead, mate]:
+			if is_instance_valid(g):
+				g.walk_to(hatch, 4.0)
+				await wait(0.35)
+		await wait(1.6)
+		for g in [lead, mate]:
+			if is_instance_valid(g):
+				g.queue_free()
+		Game.flags["ss_anne_lookouts_gone"] = true
+	end()
+
+
+
+
+
 func fuchsia_green() -> void :
 	if running or Game.flags.get("fuchsia_green_met", false):
 		return
@@ -1521,7 +1716,11 @@ func tower_purified() -> void :
 	await begin()
 
 
-	await Game.heal_with_fade()
+	var seal: = get_tree().get_first_node_in_group("tower_seal")
+	if seal != null:
+		await seal.purify(Game.heal_party.bind("music/heal_tower"))
+	else:
+		Game.heal_party("music/heal_tower")
 	Game.flags["tower_5f_purified"] = true
 	await say("", ["Entered the purified and protected\nzone.", 
 		"{PLAYER}'s POKéMON were fully\nhealed."])
@@ -1688,7 +1887,10 @@ func _tower_marowak_phase(p: Node3D, rival: Node, ring: Node3D, woke: bool) -> v
 	Audio.cry("Marowak", p.global_position)
 	await say("", ["The ghost was the restless spirit\nof CUBONE's mother!", 
 		"The mother's spirit was calmed.", "It departed to the afterlife…"])
-	await say(rname, ["...Hmph. Don't think I owe you one.", "Smell ya later!"])
+
+	await say(rname, ["...Hmph. Don't think I owe you one.",
+		"I'm heading to FUCHSIA CITY.\nThere's a GYM there I haven't\ncleaned up yet.",
+		"Smell ya later!"])
 	var rspr: = rival.get("sprite") as Sprite3D
 	if rspr != null:
 		var out: = create_tween()
@@ -1819,7 +2021,34 @@ func tower_fuji_rescue() -> void :
 	Game.flags["hide_pokehouse_fuji"] = false
 	Game.flags["rescued_mr_fuji"] = true
 	await goto(LAVENDER_INTERIORS, "lv_volunteer_in")
+	if not Game.flags.get("got_poke_flute", false):
+		await _fuji_stop_beat()
 	end()
+
+
+
+
+
+
+func fuji_flute_stop() -> void :
+	if running or not Game.flags.get("rescued_mr_fuji", false) or Game.flags.get("got_poke_flute", false):
+		return
+	await begin()
+	await _fuji_stop_beat()
+	end()
+
+
+func _fuji_stop_beat() -> void :
+	var p: = player()
+	var fuji: = find_npc("Mr. Fuji")
+	if p != null:
+		if fuji != null:
+			p.face_toward(fuji.global_position)
+		p.show_alert(true)
+		await get_tree().create_timer(0.7).timeout
+		p.show_alert(false)
+	await say("", FUJI_FLUTE_OPEN)
+	await _give_poke_flute()
 
 
 
@@ -1967,7 +2196,7 @@ func _grove_celebrate(on: bool) -> void :
 
 const GROVE_GAP: = 5.0
 
-func _grove_walk_pair(p: Node3D, fairy: Creature, points: Array) -> void :
+func _grove_walk_pair(p: Node3D, fairy: Creature, points: Array, gap: = GROVE_GAP) -> void :
 	for wp in points:
 		var target: = Vector3(wp.x, fairy.global_position.y, wp.z)
 		while is_instance_valid(fairy):
@@ -1980,11 +2209,11 @@ func _grove_walk_pair(p: Node3D, fairy: Creature, points: Array) -> void :
 			fairy.facing = dir
 			fairy.global_position += dir * minf(fairy.move_speed * delta, to.length())
 			fairy._animate(delta, true)
-			_grove_trail(p, fairy, GROVE_GAP)
+			_grove_trail(p, fairy, gap)
 			await get_tree().physics_frame
 
 	while is_instance_valid(p) and is_instance_valid(fairy):
-		if _grove_trail(p, fairy, GROVE_GAP) <= 0.12:
+		if _grove_trail(p, fairy, gap) <= 0.12:
 			break
 		await get_tree().physics_frame
 	if is_instance_valid(p):
@@ -2027,8 +2256,13 @@ const MT_MM_HOOK_PATH: = [Vector2(-4.05, 7.65), Vector2(2.25, 7.65), Vector2(2.2
 	Vector2(10.35, -3.15), Vector2(10.35, -9.45), Vector2(-4.05, -9.45), Vector2(-4.05, -4.95)]
 
 
-const MT_MM_GUIDE_PATH: = [Vector2(-13.05, -13.95), Vector2(-9.45, -13.95), 
-	Vector2(-9.45, -5.85), Vector2(-12.15, -5.85), Vector2(-12.15, -3.15)]
+
+
+
+const MT_MM_GUIDE_PATH: = [Vector2(-13.05, -13.95), Vector2(-9.45, -13.95), Vector2(-9.45, -14.85)]
+const MT_MM_FOLLOW_PATH: = [Vector2(-9.45, -9.45), Vector2(-9.45, -13.05), Vector2(-9.45, -14.85)]
+
+var _mt_guide: Creature = null
 const GROVE_RUN_SPEED: = 4.0
 const ClefairyGuideScript: = preload("res://scripts/story/clefairy_guide.gd")
 
@@ -2248,16 +2482,10 @@ func mt_moon_shakedown() -> void :
 	print("[story] mt_moon_shakedown")
 	face_each_other(m, p)
 	f.face(p.global_position - f.global_position)
-	await say("TEAM ROCKET", ["Well, well. A kid with POKéMON.", 
-		"Hand them over. Both of them.\nNow."])
 
-
-	var guard: = 0
-	while guard < 2 and await ask("TEAM ROCKET", "Going to hand them over?"):
-		guard += 1
-		await say("TEAM ROCKET", ["Hah! That's what I thought.", 
-			"You'll give them up when the\nboss says so."])
-	await say("TEAM ROCKET", ["Tch. Big talk for a brat.", "The boss is digging up north.", 
+	await say("TEAM ROCKET", ["Well, well. A kid with POKéMON,\nsniffing around our garden.",
+		"Lucky for you, we've got bigger\nfish to fry today.",
+		"The boss is digging below.\nGo bother him, if you dare.",
 		"He'll deal with you — he likes it\nwhen they cry."])
 
 	var ladder: = Vector3(p.global_position.x, p.global_position.y, p.global_position.z)
@@ -2311,7 +2539,7 @@ func mt_moon_rescue() -> void :
 		return
 	Game.flags["trainer_%s" % PROTON] = true
 	await say(name, def.get("defeat", []))
-	await say(name, ["Fine. The boys in CERULEAN are\nhaving more fun anyway."])
+	await say(name, ["CERULEAN, then. I've got business\nthere.", "Don't follow me, kid. You won't\nlike what you find."])
 
 	await proton.walk_to(proton.global_position + Vector3(-7.2, 0, 0.0))
 	if is_instance_valid(proton):
@@ -2362,17 +2590,37 @@ func mt_moon_rescue() -> void :
 	Game.flags["FLAG_GOT_%s_FOSSIL" % upper] = true
 	Game.flags["FLAG_GOT_FOSSIL_FROM_MT_MOON"] = true
 	AnalyticsBeats.beat("fossil_taken", {"fossil": String(took)})
-
-	for f in ["FossilDome", "FossilHelix"]:
-		var dig: = _scene_node(f)
-		if dig != null:
-			dig.queue_free()
 	await say(mname, ["All right.", "Then this fossil is mine!"])
 	await say(mname, ["Far away, on CINNABAR ISLAND,", "there's a POKéMON LAB.", 
 		"They do research on regenerating\nfossils."])
 	Game.flags["FLAG_MTMOON_ROCKET_BEATEN"] = true
 	AnalyticsBeats.beat("mtmoon_rocket_beaten")
+	await _mt_follow_to_grove()
 	end()
+	if Game.flags.get("mm06_guide_done", false):
+		Transitions.go_to("res://scenes/interiors/mt_moon_interiors.tscn", "mm_grove_in")
+
+
+
+
+
+func _mt_follow_to_grove() -> void :
+	var p: = player()
+	var room: = _mt_room()
+	if p == null or room == null or _mt_guide == null or not is_instance_valid(_mt_guide):
+		return
+	var fairy: = _mt_guide
+	fairy.facing = (p.global_position - fairy.global_position).normalized()
+	fairy._animate(0.0, false)
+	await say("", ["CLEFAIRY wants you to follow it!"])
+	var base: = room.global_position
+	var pts: Array = []
+	for off in MT_MM_FOLLOW_PATH:
+		pts.append(Vector3(base.x + off.x, fairy.global_position.y, base.z + off.y))
+	await _grove_walk_pair(p, fairy, pts, 1.6)
+	fairy.queue_free()
+	_mt_guide = null
+	Game.flags["mm06_guide_done"] = true
 
 
 
@@ -2381,6 +2629,11 @@ func _swap_cages() -> void :
 	var room: = _mt_room()
 	if room == null:
 		return
+
+	for i in 4:
+		var w: = _scene_node("CageTallWall%d" % (i + 1))
+		if w != null:
+			w.queue_free()
 	for spec in [["CageTallClosed", "CageTallOpen", "hgss/mt_moon/cage_tall_open"], 
 			["CageWideClosed", "CageWideOpen", "hgss/mt_moon/cage_wide_open"]]:
 		var old: = _scene_node(spec[0])
@@ -2429,8 +2682,17 @@ func _free_captives() -> void :
 			pet.get_parent().remove_child(pet)
 			room.add_child(pet)
 			n.queue_free()
+			_mt_guide = pet
 		else:
 			runners.append({"node": n, "pet": pet})
+
+
+	var p: = player()
+	var floor_y: float = p.global_position.y if p != null else 0.0
+	for pet in [guide_pet] + runners.map( func(r): return r["pet"]):
+		if pet != null and is_instance_valid(pet):
+			pet.global_position.y = floor_y
+			Transitions.reset_interp(pet)
 	if not runners.is_empty():
 		var pets: = []
 		for r in runners:
@@ -2444,18 +2706,61 @@ func _free_captives() -> void :
 	if guide_pet == null or not is_instance_valid(guide_pet):
 		return
 
-	var p: = player()
+
 	if p != null:
-		var at: = p.global_position + Vector3(-1.1, 0.0, 1.1)
-		guide_pet.global_position = Vector3(at.x, guide_pet.global_position.y, at.z)
-		Transitions.reset_interp(guide_pet)
-		guide_pet.facing = Vector3(1, 0, -1).normalized()
+		var base: = room.global_position
+		var pts: Array = []
+		for off in MT_MM_CAGE_TO_DIG:
+			pts.append(Vector3(base.x + off.x, floor_y, base.z + off.y))
+		pts.append(_mt_free_beside(p, floor_y))
+		await _mt_pet_walk(guide_pet, pts)
+		guide_pet.facing = (p.global_position - guide_pet.global_position).normalized()
 		guide_pet._animate(0.0, false)
-	var guide: = Node3D.new()
-	guide.name = "ClefairyGuide"
-	guide.set_script(ClefairyGuideScript)
-	room.add_child(guide)
-	guide.call("setup", guide_pet, MT_MM_GUIDE_PATH, room)
+
+
+
+
+
+
+const MT_MM_CAGE_TO_DIG: = [Vector2(-13.05, -13.05), Vector2(-9.45, -13.05), Vector2(-9.45, -10.35)]
+
+
+
+
+func _mt_free_beside(p: Node3D, floor_y: float) -> Vector3:
+	var space: = p.get_world_3d().direct_space_state
+	var shape: = SphereShape3D.new()
+	shape.radius = 0.35
+	var q: = PhysicsShapeQueryParameters3D.new()
+	q.shape = shape
+	q.collision_mask = 1
+	q.exclude = [p.get_rid()]
+	for off in [Vector3(-1.1, 0, 1.1), Vector3(1.1, 0, 1.1), Vector3(0, 0, 1.3), Vector3(1.3, 0, 0),
+			Vector3(-1.3, 0, 0), Vector3(1.1, 0, -1.1), Vector3(-1.1, 0, -1.1), Vector3(0, 0, -1.3)]:
+		var at: = Vector3(p.global_position.x + off.x, floor_y, p.global_position.z + off.z)
+		q.transform = Transform3D(Basis(), at + Vector3(0, 0.6, 0))
+		if space.intersect_shape(q, 1).is_empty():
+			return at
+	return Vector3(p.global_position.x, floor_y, p.global_position.z + 1.1)
+
+
+
+
+func _mt_pet_walk(pet: Creature, points: Array) -> void :
+	for wp in points:
+		while is_instance_valid(pet):
+			var to: Vector3 = wp - pet.global_position
+			to.y = 0.0
+			if to.length() <= 0.12:
+				break
+			var dt: = get_physics_process_delta_time()
+			var dir: = to.normalized()
+			pet.facing = dir
+			pet.global_position += dir * minf(pet.move_speed * dt, to.length())
+			pet._animate(dt, true)
+			await get_tree().physics_frame
+	if is_instance_valid(pet):
+		pet._animate(0.0, false)
 
 
 
@@ -2504,8 +2809,25 @@ func _cape_gyarados_body() -> Node3D:
 
 
 
-const CAPE_FOCUS: = Vector3(629.5, 1.2, -529.0)
+
+const CAPE_FOCUS: = Vector3(628.0, 1.2, -529.0)
 const CAPE_CAM_DIST: = 15.5
+const CAPE_PLAYER: = Vector3(622.6, 0.0, -530.0)
+const CAPE_MUSIC: = "music/rocket_hideout"
+const CAPE_MUSIC_KEY: = "cape"
+
+const CAPE_MISTY_RESERVE: = [["Staryu", 18], ["Goldeen", 19]]
+
+
+
+func _cape_place_player() -> void :
+	var p: = player()
+	if p == null:
+		return
+	if p.has_method("walk_to"):
+		await p.walk_to(Vector3(CAPE_PLAYER.x, p.global_position.y, CAPE_PLAYER.z), 6.0)
+	if p.has_method("face_toward"):
+		p.face_toward(CAPE_FOCUS)
 
 
 
@@ -2524,6 +2846,10 @@ func cape_gyarados() -> void :
 
 		await _cape_ending(misty, bill, null)
 		return
+
+
+	Audio.push_music(CAPE_MUSIC_KEY, CAPE_MUSIC, 1.0)
+	await _cape_place_player()
 	if not Game.flags.get(CapeEvent.FLAG_SEEN, false):
 		Game.flags[CapeEvent.FLAG_SEEN] = true
 		await _cape_intro(misty, bill, gy)
@@ -2533,21 +2859,42 @@ func cape_gyarados() -> void :
 
 
 	var starmie: Node3D = CapeFx.spawn_starmie(misty)
+	starmie.set_meta("tactic_unit", "cape/Misty")
 	Battle.guest_allies = [starmie]
+
+	var team: Array = []
+	for e in CAPE_MISTY_RESERVE:
+		var tm = MonScript.create(String(e[0]), int(e[1]))
+		tm.owner = "Misty"
+		tm.set_meta("tactic_unit", "cape/Misty")
+		team.append(tm)
+	Battle.guest_queue = team
+	Battle.guest_trainer = misty
 	Battle.max_fighters = 2
+	Battle.wild_music = CAPE_MUSIC
 	Battle.trainer_callout(misty, "Go, STARMIE!")
+
+
+	gy.set_meta("capture_blocked", true)
+	gy.set_meta("capture_block_msg", "MISTY: Don't! Leave it to me -\njust calm it down!")
+	gy.set_meta("persist_fainted", true)
 	Battle.engage(gy)
 	var t0: = Time.get_ticks_msec()
 	while not Battle.in_battle and Time.get_ticks_msec() - t0 < 4000:
 		await get_tree().process_frame
 	if not Battle.in_battle:
 		Battle.guest_allies = []
+		Battle.guest_queue = []
+		Battle.guest_trainer = null
 		Battle.max_fighters = 0
+		Battle.wild_music = ""
+		Audio.pop_music(CAPE_MUSIC_KEY)
 		if is_instance_valid(starmie):
 			starmie.queue_free()
 		end()
 		return
 	var result: String = await Game.battle_ended
+	Battle.wild_music = ""
 	var ending: = CapeEvent.outcome(result)
 	if ending != "retry":
 
@@ -2556,6 +2903,7 @@ func cape_gyarados() -> void :
 		Game.flags[CapeEvent.FLAG_PARTY_BEFORE] = party_before
 	await begin()
 	if ending == "retry":
+		Audio.pop_music(CAPE_MUSIC_KEY)
 		end()
 		return
 
@@ -2568,7 +2916,7 @@ func _cape_intro(misty: Node3D, bill: Node3D, gy: Node3D) -> void :
 	var rig = Game.get_camera_rig()
 	if rig:
 		rig.focus_fixed(CAPE_FOCUS, CAPE_CAM_DIST)
-	var starmie: Node3D = CapeFx.spawn_starmie(misty)
+	var starmie: Node3D = CapeFx.spawn_starmie(misty, Vector3(5.0, 0, 3.0))
 	await CapeFx.eruption(gy)
 	await say("Misty", ["Stay back! That GYARADOS has gone\ncompletely berserk!"])
 	await CapeFx.tide_slam(gy, starmie)
@@ -2598,17 +2946,18 @@ func _cape_ending(misty: Node3D, bill: Node3D, gy: Node3D) -> void :
 				_cape_hand_over()
 				await say("Misty", ["Thank you! I'll take good care of it.\nIt's not ready to battle yet."])
 			else:
+				Game.flags["cape_gyarados_kept"] = true
 				await say("Misty", ["…You're right. It's yours.\nPlease be gentle with it."])
 		else:
 			if gy == null:
 				gy = _cape_gyarados_body()
 			if is_instance_valid(gy):
 
-				gy.mode = Creature.Mode.IDLE
 				await CapeFx.serum_drain(gy)
-			await say("Misty", ["It's calmed down… I'll take it.\nIt's not ready to battle yet."])
+			await say("Misty", ["It's calmed down… I'll take it."])
 			if is_instance_valid(gy):
-				gy.queue_free()
+				await CapeFx.misty_catch(misty, gy)
+			await say("Misty", ["It's safe now. It's not ready to\nbattle yet, though."])
 		Game.flags[CapeEvent.FLAG_ASKED] = true
 	if not Game.flags.get(CapeEvent.FLAG_TICKET, false):
 		face_each_other(bill, player())
@@ -2625,6 +2974,7 @@ func _cape_ending(misty: Node3D, bill: Node3D, gy: Node3D) -> void :
 	AnalyticsBeats.beat("cape_gyarados_done", {"result": result})
 	await say("Misty", ["I'm going back to the GYM.\nCome and challenge me!"])
 	await _cape_leave(misty, bill)
+	Audio.pop_music(CAPE_MUSIC_KEY, 2.0)
 	end()
 
 
@@ -2662,6 +3012,19 @@ func fuji_flute_gift() -> void :
 	if Game.flags.get("got_poke_flute", false):
 		return
 	await begin()
+	await _give_poke_flute()
+	end()
+
+
+
+const FUJI_FLUTE_OPEN: = ["MR. FUJI: {PLAYER}…",
+	"Your POKéDEX quest is one that\nrequires strong dedication.",
+	"Without deep love for POKéMON,\nyour quest may fail.",
+	"I'm not sure if this will help you,\nbut I'd like you to have it."]
+
+
+
+func _give_poke_flute() -> void :
 	Game.flags["got_poke_flute"] = true
 	Game.add_item("poke_flute", 1)
 	Audio.jingle(receive_jingle("poke_flute"))
@@ -2669,7 +3032,6 @@ func fuji_flute_gift() -> void :
 	await say("", ["{PLAYER} received a POKé FLUTE\nfrom MR. FUJI."])
 	await say("", ["Upon hearing the POKé FLUTE,\nsleeping POKéMON will spring awake.", 
 		"Try using it on POKéMON that are\nsleeping obstacles."])
-	end()
 
 
 
@@ -2846,8 +3208,103 @@ func cerulean_police() -> void :
 
 	Game.flags["cerulean_robbery_open"] = true
 	await say("", ["{PLAYER} showed the CASCADE BADGE.", "The POLICEMAN steps aside."])
-	await police.walk_to(Vector3(485.4, police.global_position.y, -443.0), 4.0)
+
+	await police.walk_to(police.global_position + Vector3(2.4, 0.0, 2.8), 4.0)
 	end()
+
+
+
+
+
+
+func cerulean_misty_thanks() -> void :
+	if running or Game.flags.get("cerulean_misty_thanked", false):
+		return
+	await begin()
+	var p: = player()
+	if p == null:
+		end()
+		return
+
+
+	var centre: = _marker("AlcoveArena")
+	if centre != null:
+		await p.walk_to(Vector3(centre.global_position.x, p.global_position.y, centre.global_position.z + 0.5), 6.0)
+	var mouth: = _marker("ce_pocket")
+	var from: Vector3 = p.global_position + Vector3(0.0, 0.0, 9.0)
+	if mouth != null:
+		from = Vector3(mouth.global_position.x, p.global_position.y, mouth.global_position.z)
+	var misty: = spawn_npc("Misty", "res://assets/sprites/hd2d/NPC_149_Gym_Leader_Misty.png", from)
+	if p.has_method("face"):
+		p.face(from - p.global_position)
+	await misty.walk_to(p.global_position + Vector3(0.0, 0.0, 2.4), 8.0)
+	face_each_other(misty, p)
+	await wait(0.3)
+	await say("MISTY", ["{PLAYER}! I saw the smoke over the ridge and ran all the way from the GYM.",
+		"So TEAM ROCKET was behind all of it: the raging GYARADOS, the burglary and that TM. Thank you for putting a stop to it.",
+		"Keep TM28, it's yours. There's no need to go back to the house, I'll explain everything to its owner.",
+		"The road south to ROUTE 5 is open again.",
+		"But listen: SAFFRON CITY is under siege by TEAM ROCKET and nobody is getting in through its gates.",
+		"Take the UNDERGROUND PATH on ROUTE 5 instead. It runs from CERULEAN straight to VERMILION CITY.",
+		"Good luck, {PLAYER}!"])
+	Game.flags["cerulean_misty_thanked"] = true
+	if is_instance_valid(misty):
+		await misty.walk_to(from, 8.0)
+		misty.queue_free()
+	end()
+
+
+
+
+
+func guard_block(node: String, push: Vector3) -> void :
+	if running:
+		return
+	var guard: = _scene_node(node)
+	var p: = player()
+	if guard == null or p == null:
+		push_error("[story] guard_block: %s or the player is missing" % node)
+		return
+	await begin()
+	var mark: = Label3D.new()
+	mark.text = "!"
+	mark.font_size = 96
+	mark.outline_size = 18
+	mark.modulate = Color(1.0, 0.85, 0.2)
+	mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	mark.no_depth_test = true
+	mark.position = Vector3(0, 1.6, 0)
+	guard.add_child(mark)
+	if guard.has_method("face"):
+		guard.face(p.global_position - guard.global_position)
+	await wait(0.6)
+	mark.queue_free()
+	var lines: PackedStringArray = guard.get("lines") if guard.get("lines") != null else PackedStringArray()
+	await say(String(guard.get("npc_name")) if guard.get("npc_name") != null else "Officer", lines)
+	var back: = p.global_position + push
+	await p.walk_to(Vector3(back.x, p.global_position.y, back.z))
+	end()
+
+
+
+
+
+func cerulean_gate_police() -> void :
+	if running or Game.flags.get("cerulean_gate_briefed", false):
+		return
+	await begin()
+	Game.flags["cerulean_gate_briefed"] = true
+	var p: = player()
+	p.show_alert(true)
+	await wait(0.4)
+	p.show_alert(false)
+	await say("Officer", ["Hold it! …Oh, just a TRAINER.\nWelcome to CERULEAN CITY.",
+		"Watch yourself in town. There's been a burglary.",
+		"TEAM ROCKET broke into a house on NORTH STREET\nand made off with a TM.",
+		"Until it turns up, nobody leaves by the\nsouth road to ROUTE 5."])
+	end()
+
+
 
 
 
@@ -2855,44 +3312,33 @@ func cerulean_police() -> void :
 
 const VERMILION_INTERIORS: = "res://scenes/interiors/vermilion_interiors.tscn"
 
-const VM_CLUB_DOOR: = Vector3(448.0, 0.0, -83.0)
-
 func vm_president() -> void :
 	if running or Game.flags.get("vm_president_met", false):
 		return
-	var pres: = find_npc("Chairman")
 	var p: = player()
-	if pres == null or p == null:
-		push_error("[story] vm_president: the President or the player is missing")
+	if p == null:
+		push_error("[story] vm_president: no player")
 		return
 	await begin()
 	p.show_alert(true)
 	await wait(0.5)
+	await say("Chairman", ["Oh! Wait, wait!"])
 	p.show_alert(false)
 
-	var base_y: = pres.global_position.y
-	pres.walk_path([Vector3(448.2, base_y, -70.8), Vector3(VM_CLUB_DOOR.x, base_y, VM_CLUB_DOOR.z)])
+	await p.walk_to(Vector3(479.5, p.global_position.y, p.global_position.z), 3.0)
+	var sz: = p.global_position.z + 7.0
+	var pres: = spawn_npc("Chairman", CHAIRMAN_SPRITE, Vector3(479.5, Game.ground_y(Vector3(479.5, 0, sz), p.global_position.y), sz))
+	p.face_toward(pres.global_position)
+	await pres.walk_to(p.global_position + Vector3(0, 0, 1.5))
+	face_each_other(pres, p)
+	await say("Chairman", ["You there - you're a POKéMON\nTRAINER, aren't you?",
+		"POKéMON have been disappearing\nfrom this town.",
+		"Come to the FAN CLUB with me.\nI'll explain inside. Follow me!"])
 
 
-	p.controls_enabled = true
-	Game.cutscene = false
-	var t: = 0.0
-	while is_instance_valid(pres) and pres.get("_walk_target") != null and t < 30.0:
-		await get_tree().physics_frame
-		t += get_physics_process_delta_time()
-	while is_instance_valid(pres) and p.global_position.distance_to(pres.global_position) > 3.0:
-
-		if p.global_position.distance_to(pres.global_position) > 60.0:
-			end()
-			return
-		await get_tree().physics_frame
-	if not is_instance_valid(pres):
-		end()
-		return
-	Game.cutscene = true
-	p.controls_enabled = false
-	p.script_move = Vector2.ZERO
-	p.debug_move = Vector2.ZERO
+	var dest: = pres.global_position + Vector3(0, 0, 4.0)
+	pres.walk_to(dest)
+	await p.walk_to(dest - Vector3(0, 0, 1.0), 8.0, NpcScript.SCRIPT_SPEED)
 	await goto(VERMILION_INTERIORS, "vm_club_in")
 	await wait(0.4)
 	p = player()
@@ -2901,7 +3347,7 @@ func vm_president() -> void :
 	if chair != null and p != null:
 		await p.walk_to(chair.global_position + Vector3(0, 0, 5.0), 6.0)
 		face_each_other(chair, p)
-		await say("Chairman", ["Thank you for coming. Look around - half\nthe chairs are empty.", 
+		await say("Chairman", ["Thank you for coming. Look around - half\nthe beds are empty.",
 			"Our members' POKéMON have gone missing.\nNot wandered off. Taken.", 
 			"The harbour watchers saw crates carried\naboard the S.S. ANNE after dark.", 
 			"They won't let me aboard. Someone ought\nto look into that ship."])
@@ -2921,21 +3367,51 @@ func hide_pier_crew() -> void :
 
 const SURGE_SPRITE: = "res://assets/sprites/hd2d/NPC_150_Gym_Leader_Lt_Surge.png"
 const CHAIRMAN_SPRITE: = "res://assets/sprites/npc_fan_club_chairman.png"
-const HOLD_CARGO: = Vector2(9.2, -7.9)
-const HOLD_WEST_GATE: = Vector2(-9.7, -7.9)
+
+const HOLD_CARGO: = Vector2(6.5, -6.0)
+const HOLD_WEST_GATE: = Vector2(-7.3, -5.0)
 
 const HOLD_CRATES: = [
-	{"node": "HoldCrate1", "species": "Pikachu", "open_scale": 0.4, "x": 7.0}, 
-	{"node": "HoldCrate2", "species": "Clefairy", "open_scale": 0.4, "x": 10.5}, 
-	{"node": "HoldCrate3", "species": "Eevee", "open_scale": 0.25, "x": 8.0}, 
-	{"node": "HoldCrate4", "species": "Growlithe", "open_scale": 0.25, "x": 12.2}, 
+	{"node": "HoldCrate1", "species": "Pikachu", "open_scale": 0.4, "x": 1.8},
+	{"node": "HoldCrate2", "species": "Clefairy", "open_scale": 0.4, "x": 5.3},
+	{"node": "HoldCrate3", "species": "Eevee", "open_scale": 0.25, "x": 3.0},
+	{"node": "HoldCrate4", "species": "Growlithe", "open_scale": 0.25, "x": 7.75},
 ]
 
 
 
 
 const HOLD_CRATE_CLEAR: = 1.25
-const HOLD_CRATE_LANE: = -7.7
+const HOLD_CRATE_LANE: = -6.4
+const HOLD_VIEW: = Vector2(4.6, -6.3)
+
+
+
+
+
+func ss_anne_hold_grunt(n: int) -> void :
+	if running or Game.flags.get("vm_pokemon_freed", false):
+		return
+	var tid: = "rocket_ship_%d" % n
+	if n == 4 and not Game.flags.get("ss_anne_surge_seen", false):
+		await ss_anne_surge()
+	if Game.flags.get("trainer_" + tid, false):
+		return
+	var g: = _scene_node("Trainer_ShipGrunt%d" % n)
+	var p: = player()
+	if g == null or p == null or running:
+		return
+	await begin()
+	p.show_alert(true)
+	await wait(0.5)
+	p.show_alert(false)
+	face_each_other(g, p)
+	var result: String = await g._battle_sequence(true)
+	if result == "lost":
+		running = false
+		return
+	end()
+
 
 
 
@@ -2946,22 +3422,27 @@ func ss_anne_surge() -> void :
 		return
 	var p: = player()
 	var room: = _scene_node("SSAnneCargoHold")
-	if p == null or room == null:
-		push_error("[story] ss_anne_surge: player or cargo hold missing")
+	var surge: = _scene_node("NPC_SurgeHold")
+	if p == null or room == null or surge == null:
+		push_error("[story] ss_anne_surge: player, cargo hold or Surge missing")
 		return
 	await begin()
 	print("[story] ss_anne_surge")
-	var surge: = spawn_npc("Lt. Surge", SURGE_SPRITE, 
-		room.global_position + Vector3(9.2, 0.0, -1.2))
+	p.show_alert(true)
+	await wait(0.5)
+	p.show_alert(false)
 	surge.script_speed = 4.0
+	var to: = p.global_position - surge.global_position
+	to.y = 0.0
+	await surge.walk_to(p.global_position - to.normalized() * 1.5, 8.0)
 	face_each_other(surge, p)
-	await wait(0.45)
+	await wait(0.3)
 	await say("Lt. Surge", ["So you're the brat making a mess of my hold.", 
-		"""These ELECTRIC POKéMON? They work for me now.
-Better pay than any trainer.""", 
+		"These ELECTRIC POKéMON? They work for me now.\nBetter pay than any trainer.",
 		"The grunts can mop up. I have a GYM to run."])
 
-	await surge.walk_path(_hold_points(room, [Vector2(9.2, 6.9), Vector2(11.8, 6.9)]), 8.0)
+	await surge.walk_path(_hold_points(room, [Vector2(p.global_position.x - room.global_position.x, -5.0),
+		Vector2(-7.6, -5.0), Vector2(-7.6, -3.0)]), 8.0)
 	await wait(0.25)
 	if is_instance_valid(surge):
 		surge.queue_free()
@@ -2993,8 +3474,8 @@ func ss_anne_release() -> void :
 	if g4 != null:
 		face_each_other(g4, p)
 	await say("Grunt", ["The boss... he'll hear about this!"])
-	var run_off: = {"Trainer_ShipGrunt1": Vector2(10.8, 7.9), "Trainer_ShipGrunt2": Vector2(-9.4, 0.0), 
-		"Trainer_ShipGrunt3": Vector2(-7.0, -7.9), "Trainer_ShipGrunt4": Vector2(0.5, -7.9)}
+	var run_off: = {"Trainer_ShipGrunt1": Vector2(7.2, 5.2), "Trainer_ShipGrunt2": Vector2(-7.3, -2.6),
+		"Trainer_ShipGrunt3": Vector2(-7.0, -6.2), "Trainer_ShipGrunt4": Vector2(-0.5, -6.2)}
 	for n in run_off:
 		var grunt: = _scene_node(n)
 		if grunt != null:
@@ -3006,12 +3487,16 @@ func ss_anne_release() -> void :
 		if gone != null:
 			gone.queue_free()
 
+
+	await p.walk_to(room.global_position + Vector3(HOLD_VIEW.x, 0.0, HOLD_VIEW.y), 6.0)
+	p.face_toward(room.global_position + Vector3(HOLD_VIEW.x, 0.0, -9.9))
+
 	var pres: = spawn_npc("Chairman", CHAIRMAN_SPRITE, 
 		room.global_position + Vector3(HOLD_WEST_GATE.x, 0.0, HOLD_WEST_GATE.y))
 	pres.script_speed = 4.5
 	pres.face(Vector3.RIGHT)
 	await say("", ["Footsteps hurry down the stairs and along the hold."])
-	await pres.walk_path(_hold_points(room, [Vector2(-6.0, -7.9), HOLD_CARGO]), 8.0)
+	await pres.walk_path(_hold_points(room, [Vector2(-5.5, -6.4), HOLD_CARGO]), 8.0)
 	if is_instance_valid(pres):
 		face_each_other(pres, p)
 	await say("Chairman", ["The crates - you found them!", 
@@ -3117,7 +3602,7 @@ func ss_anne_homecoming() -> void :
 		return
 	await p.walk_to(chair.global_position + Vector3(0, 0, 5.0), 6.0)
 	face_each_other(chair, p)
-	await say("Chairman", ["Welcome home, everyone. Every chair\nis full again.", 
+	await say("Chairman", ["Welcome home, everyone. Every bed\nis full again.",
 		"And {PLAYER}, take this. The BIKE SHOP in\nCERULEAN still owes the FAN CLUB a favour."])
 
 	if not Game.flags.get("vm_bike_voucher", false):
@@ -3159,9 +3644,13 @@ func _hold_drive(pets: Array, paths: Array, speed: = 4.0) -> void :
 		legs.append(0)
 		stall_at.append(Vector3.INF)
 		stall.append(0.0)
+	var elapsed: = 0.0
 	while true:
 		var arrived: = 0
 		var dt: = get_physics_process_delta_time()
+		elapsed += dt
+		if elapsed > 8.0:
+			return
 		for i in pets.size():
 			var pet = pets[i]
 			if not is_instance_valid(pet):
@@ -3178,6 +3667,10 @@ func _hold_drive(pets: Array, paths: Array, speed: = 4.0) -> void :
 				if float(stall[i]) >= 1.0 and leg < last:
 					legs[i] = leg + 1
 					stall[i] = 0.0
+					continue
+				if float(stall[i]) >= 1.5:
+					pet._animate(0.0, false)
+					arrived += 1
 					continue
 			var target: Vector3 = path[leg]
 			var to: Vector3 = target - pet.global_position
@@ -3273,7 +3766,6 @@ func _auto_run() -> void :
 		if p == null or ball == null:
 			_auto_busy = false
 			return
-		p.velocity = Vector3.ZERO
 		p.global_position = ball.global_position + Vector3(0, 0, 1.0)
 		Transitions.reset_interp(p)
 		Game.start_dialogue(ball)

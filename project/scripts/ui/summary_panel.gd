@@ -40,7 +40,7 @@ const COL_GAP: = 16.0
 const BANNER_H: = 48.0
 const MOVES_GAP: = 10.0
 const ART_W: = 469.0
-const ART_H: = 172.0
+const ART_H: = 112.0
 
 
 const SPRITE_PX: = 196
@@ -126,8 +126,6 @@ var _hints: PkHintBar
 
 class ArtFrame extends Control:
 	const PokemonSprites: = preload("res://scripts/pokemon_sprites.gd")
-	const Preview := preload("res://scripts/ui/pokemon_model_preview.gd")
-	var _portrait: Control
 	var tex: Texture2D
 	var species: = ""
 	var shiny: = false
@@ -140,17 +138,6 @@ class ArtFrame extends Control:
 		set_process(true)
 
 
-	func show_model(name: String, shiny := false) -> void:
-		_portrait = Preview.new()
-		_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(_portrait)
-		_portrait.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		_portrait.offset_top = 8.0
-		_portrait.offset_bottom = -8.0
-		if _portrait.show_model(name, shiny):
-			set_process(false)
-			queue_redraw()
-
 	func _process(_delta: float) -> void :
 		if is_visible_in_tree():
 			queue_redraw()
@@ -158,15 +145,15 @@ class ArtFrame extends Control:
 
 	func sprite_rect() -> Rect2:
 		var r: = Rect2(Vector2(8, 6), size - Vector2(16, 12))
-		var extent := minf(sprite_px, minf(r.size.x, r.size.y))
-		return Rect2(r.get_center() - Vector2.ONE * extent * 0.5, Vector2.ONE * extent)
+		return Rect2(Vector2(r.get_center().x - sprite_px * 0.5, r.end.y - sprite_px),
+			Vector2(sprite_px, sprite_px))
 
 	func _draw() -> void :
 		var r: = Rect2(Vector2(8, 6), size - Vector2(16, 12))
 		UiKit.skew_rect(self, r, Color("eef1f6"), Color("dbe1ea"))
 		var inner: = r.grow(-5.0)
 		UiKit.skew_rect(self, inner, Color(1, 1, 1, 0.55), Color.TRANSPARENT)
-		if (_portrait != null and is_instance_valid(_portrait._model)) or (tex == null and species == ""):
+		if tex == null and species == "":
 			return
 		var dst: = sprite_rect()
 
@@ -783,7 +770,6 @@ func _build_left(m, sp: Dictionary) -> void :
 	_art_frame.shiny = m.shiny
 	_art_frame.tint = PokemonSprites.tint(m.species, m.shiny)
 	_art_area.add_child(_art_frame)
-	_art_frame.show_model(String(m.art_species), m.shiny)
 	_memo = VBoxContainer.new()
 	_memo.add_theme_constant_override("separation", 1)
 	_memo.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -937,10 +923,8 @@ func _layout_art() -> void :
 		return
 	var w: = _art_area.size.x
 	var x: = 9.0
-	var art_space := maxf(0.0, _art_area.size.y - 42.0)
-	var art_height := minf(ART_H, art_space)
-	_art_frame.position = Vector2(x, roundf((art_space - art_height) * 0.5))
-	_art_frame.size = Vector2(w - x * 2.0, art_height)
+	_art_frame.position = Vector2(x, roundf((_art_area.size.y - ART_H) * 0.5) - 3.0)
+	_art_frame.size = Vector2(w - x * 2.0, ART_H)
 	if _memo != null:
 		_memo.position = Vector2(0, _art_area.size.y - 38.0)
 		_memo.size = Vector2(w, 36.0)

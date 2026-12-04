@@ -43,8 +43,8 @@ func _init() -> void :
 	clock_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clock_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	clock_label.add_theme_font_override("font", UiKit.pixel_font())
-	clock_label.add_theme_font_size_override("font_size", 11)
-	clock_label.add_theme_color_override("font_color", Color("#c0ddd4"))
+	clock_label.add_theme_font_size_override("font_size", 9)
+	clock_label.add_theme_color_override("font_color", UiKit.accent_border().lerp(UiKit.WHITE, 0.45))
 	box.add_child(clock_label)
 	safari_label = Label.new()
 	safari_label.name = "safari_line"
@@ -58,6 +58,4 @@ func _init() -> void :
 
 
 func _draw() -> void :
-	var card := UiKit.pill(Color("#102a31e8"), Color("#77a9a0"), 12)
-	draw_style_box(card, Rect2(Vector2.ZERO, size))
-	draw_rect(Rect2(Vector2(size.x - 8.0, 8.0), Vector2(2.0, size.y - 16.0)), Color("#b0ddd0"))
+	UiKit.skew_rect(self, Rect2(Vector2.ZERO, size), Color(UiKit.SLATE_900, 0.88), UiKit.accent_border())

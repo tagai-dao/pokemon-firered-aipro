@@ -1,6 +1,7 @@
 {
   "area": "Pewter City (trees and flower garden)",
   "_doc": "Not in FireRed/LeafGreen — ours, user-approved. Pewter's trees and its fenced flower garden: Caterpie, Weedle and the odd Pidgey in the branches by day; Oddish, Zubat and Koffing by night (N15 Content table). mode: both (user's call, 2026-11-13): roamers plus tall-grass ambushes.",
+  "rate": 21,
   "entries": [
     {"species": "Caterpie", "level_range": [6, 8], "weight": 45, "mode": "both", "time": "day", "behaviour": "passive"},
     {"species": "Weedle",   "level_range": [6, 8], "weight": 45, "mode": "both", "time": "day", "behaviour": "passive"},

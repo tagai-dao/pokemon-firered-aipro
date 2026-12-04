@@ -7,16 +7,36 @@
    "node": "Route15WestGate",
    "scene": "res://scenes/interiors/route_15/Route15WestGate.tscn",
    "rect": [
-    -6.0,
-    -4.5,
-    12.0,
-    9.0
+    -6.25,
+    -8.125,
+    12.5,
+    16.25
    ],
    "spawns": [
     "r15_gate_w_in",
-    "r15_gate_w_north_in"
+    "r15_gate_w_north_in",
+    "r15_gate_1f_from_above"
    ],
-   "next": []
+   "next": [
+    "Route15Lookout2F"
+   ]
+  },
+  {
+   "node": "Route15Lookout2F",
+   "scene": "res://scenes/interiors/route_15/Route15Lookout2F.tscn",
+   "rect": [
+    49.125,
+    -5.0,
+    13.75,
+    10.0
+   ],
+   "spawns": [
+    "r15_gate_2f_in",
+    "r15_gate_2f_from_below"
+   ],
+   "next": [
+    "Route15WestGate"
+   ]
   }
  ]
 }

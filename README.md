@@ -1,8 +1,10 @@
 # Pokémon FireRed AIPRO · 场景重制开发版
 
-本地重制版 v0.1.1 基于 Pokémon Battle Advanced 0.5.4。此版加入 23 号道路、联盟关卡、常青市和尼比市的新住宅、六名训练家、三个存档槽、异色宝可梦和第二套招式配置。v0.1.0 的单槽存档在第一个槽位读取。
+本地重制版 **v0.2.0** 基于所提供 APK / DMG 的 **Pokémon Battle Advanced 0.7.2**，已接入冠军之路推石机关、石英高原、往返列车、16 人联盟赛及名人堂、发电厂电力机关、水上教学和城镇地图。角色、宝可梦、跟随、对战和新增名人堂沿用 AIPRO 的 3D 模型；新 NPC 复用同风格角色。旧三槽存档继续使用原路径和格式。恢复记录、范围和验证见 [0.7.2 升级说明](docs/upstream-0.7.2.md)。
 
-[正常启动](http://127.0.0.1:8770/) · [大木博士拦路](http://127.0.0.1:8770/?preview=oak) · [真新镇](http://127.0.0.1:8770/?preview=pallet) · [1 号道路](http://127.0.0.1:8770/?preview=route1) · [常青市](http://127.0.0.1:8770/?preview=viridian) · [快龙飞行](http://127.0.0.1:8770/?preview=flight) · [19 号道路渡水](http://127.0.0.1:8770/?preview=surf) · [华蓝道馆](http://127.0.0.1:8770/?preview=gym) · [月见山救援](http://127.0.0.1:8770/?preview=moon) · [正辉海角](http://127.0.0.1:8770/?preview=cape) · [玉虹游戏城](http://127.0.0.1:8770/?preview=celadon) · [紫苑宝可梦塔](http://127.0.0.1:8770/?preview=tower) · [红莲研究所](http://127.0.0.1:8770/?preview=cinnabar) · [希鲁夫终局](http://127.0.0.1:8770/?preview=finale) · [常青决战](http://127.0.0.1:8770/?preview=showdown) · [3D 进化](http://127.0.0.1:8770/?preview=evolution) · [17 号道路骑行者](http://127.0.0.1:8770/?preview=cycling) · [联盟大门](http://127.0.0.1:8770/?preview=league)
+v0.1.1 曾加入 23 号道路、联盟关卡、常青市和尼比市的新住宅、六名训练家、三个存档槽、异色宝可梦和第二套招式配置。v0.1.0 的单槽存档在第一个槽位读取。
+
+[正常启动](http://127.0.0.1:8770/) · [大木博士拦路](http://127.0.0.1:8770/?preview=oak) · [真新镇](http://127.0.0.1:8770/?preview=pallet) · [1 号道路](http://127.0.0.1:8770/?preview=route1) · [常青市](http://127.0.0.1:8770/?preview=viridian) · [快龙飞行](http://127.0.0.1:8770/?preview=flight) · [19 号道路渡水](http://127.0.0.1:8770/?preview=surf) · [华蓝道馆](http://127.0.0.1:8770/?preview=gym) · [月见山救援](http://127.0.0.1:8770/?preview=moon) · [正辉海角](http://127.0.0.1:8770/?preview=cape) · [玉虹游戏城](http://127.0.0.1:8770/?preview=celadon) · [紫苑宝可梦塔](http://127.0.0.1:8770/?preview=tower) · [红莲研究所](http://127.0.0.1:8770/?preview=cinnabar) · [希鲁夫终局](http://127.0.0.1:8770/?preview=finale) · [常青决战](http://127.0.0.1:8770/?preview=showdown) · [3D 进化](http://127.0.0.1:8770/?preview=evolution) · [17 号道路骑行者](http://127.0.0.1:8770/?preview=cycling) · [联盟大门](http://127.0.0.1:8770/?preview=league) · [冠军之路](http://127.0.0.1:8770/?preview=victory) · [石英高原](http://127.0.0.1:8770/?preview=indigo) · [联盟报名](http://127.0.0.1:8770/?preview=tournament) · [联盟决赛](http://127.0.0.1:8770/?preview=league_final) · [发电厂](http://127.0.0.1:8770/?preview=plant)
 
 浏览器使用方向键移动，Shift 奔跑，S 互动。战斗中用 Q/W/E/R 出招。渡水入口按 ↓ 入海。「大木博士拦路」会把主角放在原触发区前，按 ↑ 触发，再按 S 推进对话。各直达入口禁用存档，使用预设队伍和场景。服务停机后可双击「浏览器试玩.command」。
 
@@ -26,16 +28,18 @@
 - 红莲研究所及其他使用相同资产的房间更新了服务器机柜、实验桌、桌台和沙发。希鲁夫终局的三只传说宝可梦、火箭队指挥团及同行角色使用 3D 模型。宝可梦盒子的详情栏加入了 3D 模型预览。
 
 - 进化过场用前后两种形态的 3D 模型，沿用原来的节拍、取消窗口和完成提示。宝可梦塔、火箭队基地、正辉海角和希鲁夫的部分淡入淡出现在会同步隐藏或显示 3D 模型。
-- 道路上的骑车训练家和游泳训练家有独立的 Blender 模型。关卡门楼和反向建筑按原模型朝向重建外观。联盟大门在 22 号道路西端，可进入 0.5.4 新增的关卡室内。APK 恢复工程的地图、传送和训练家数据没有石英高原的可达场景，也没有四天王或冠军战。
+- 道路上的骑车训练家和游泳训练家有独立的 Blender 模型。关卡门楼和反向建筑按原模型朝向重建外观。联盟大门在 22 号道路西端，可进入 0.5.4 新增的关卡室内。0.7.2 已补齐冠军之路、石英高原和四轮联盟淘汰赛；这是十六人锦标赛流程。
 - 共享室内资产新增电脑终端、盆栽、宝可梦塔墓碑与月见山岩块。大木博士开场、初始宝可梦卡、训练家卡、联机交换演出和有对应模型的对战开场加入 3D 主体。
 
 ## 复测
+
+OhMyGame 右侧预览使用根目录的 `npm run dev`。首次启动会用 Godot 4.7.1 和同版本的 Web 导出模板构建 `dist/`。改动游戏后可运行 `npm run build` 刷新预览资源。如果 Godot 不在 PATH 或 macOS 的 Applications 目录，可以把 `GODOT` 设为其可执行文件的路径。
 
 `verification/interior_rooms.gd` 逐个加载 213 个室内场景文件并执行场景初始化。`verification/remaster_assets.gd` 另有进化两种形态、骑车及游泳模型、训练家卡和联盟门的专项检查。
 
 导入和浏览器导出使用 Godot 4.7.1。可用 `godot --headless --path project --editor --import` 与 `godot --headless --path project --export-release 'Web Local'`。测试 `verification/route1.gd` 对照固定波波遭遇，`verification/pallet_lab.gd` 复测原版研究所门点，`verification/remaster_flow.gd` 复测拉普拉斯尾流和华蓝道馆开战。用 `verification/checkpoint_parity.gd` 分别运行原版和重制版，已核对 17 个检查点的位置、队伍、背包、金钱和剧情旗标。`verification/story_continuity.gd` 会实际经过拦路触发区，再连续走到领取图鉴。通过 `-- red models` 或 `-- green models` 逐帧检查主角，原版运行时省略 `models`。追加 `route3` 会继续实走 2 号道路、常青森林南北门和尼比市，完成道馆两场战斗并走到 3 号道路。测试跳过沿途可选训练家战，使用原版调试接口控制战斗。男女主角和基线均已通过。`verification/night_prologue.gd` 单独验证梦幻绕飞和卧室换场。`verification/remaster_assets.gd` 验证研究所陈设、道馆外观、角色模型和图鉴预览。用 Blender 后台运行 `blender -b --python art/build_characters.py` 可重建训练家和 NPC 模型。
 
-`verification/moon_to_cerulean.gd` 从月见山救援检查点开始，在同一份游戏状态下验证化石奖励、华蓝市劲敌、海角暴鲤龙和船票、华蓝道馆、圣安奴号货舱救援、超梦逃离及枯叶道馆。测试用场景跳转连接部分路段，用确定性的伤害推进战斗。追加 `celadon` 会用同一份状态继续完成玉虹游戏城开门、火箭队基地的雅典娜战、莉佳道馆、紫苑宝可梦塔、富士老人救援和浅红道馆。追加 `finale` 继续验证红莲研究所、夏伯、金黄市开放、娜姿、希鲁夫三把钥匙、希鲁夫 11 楼终局及坂木战。验收用场景跳转连接部分路段，核对行政电梯的三把钥匙后从 11 楼入口开始演出。22 号道路联盟门仍使用 0.4.6 的关闭状态。
+`verification/moon_to_cerulean.gd` 从月见山救援检查点开始，在同一份游戏状态下验证化石奖励、华蓝市劲敌、海角暴鲤龙和船票、华蓝道馆、圣安奴号货舱救援、超梦逃离及枯叶道馆。测试用场景跳转连接部分路段，用确定性的伤害推进战斗。追加 `celadon` 会用同一份状态继续完成玉虹游戏城开门、火箭队基地的雅典娜战、莉佳道馆、紫苑宝可梦塔、富士老人救援和浅红道馆。追加 `finale` 继续验证红莲研究所、夏伯、金黄市开放、娜姿、希鲁夫三把钥匙、希鲁夫 11 楼终局及坂木战。验收用场景跳转连接部分路段，核对行政电梯的三把钥匙后从 11 楼入口开始演出。0.7.2 的联盟门按徽章条件开放，后续通过冠军之路前往石英高原。
 
 地图对齐方法参考 [FireRed Remake and Remaster 的实现记录](https://github.com/benpushkarev-commits/FireRed-remake-and-remaster/blob/main/docs/STATE.md)。关东宝可梦模型沿用上一版的 [Pokémon 3D API 资源](https://github.com/Pokemon-3D-api/assets/tree/429de1288cea0d43f5b4f56305d2276e94239d65/models/opt/regular)。
 

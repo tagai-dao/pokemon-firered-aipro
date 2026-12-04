@@ -20,6 +20,16 @@
     "cue_ball_3"
    ]
   },
+  "cue_ball": {
+   "gender": "m",
+   "tint": "#c0392b",
+   "label": "CUE BALL",
+   "files": [
+    "cue_ball_1",
+    "cue_ball_2",
+    "cue_ball_3"
+   ]
+  },
   "bird_keeper": {
    "gender": "m",
    "tint": "#3f9a7a",
@@ -197,9 +207,9 @@
    "label": "ROCKET EXECUTIVE"
   },
   "rocket_pocket_boss": {
-   "file": "rocket_boss",
+   "file": "proton",
    "tint": "#6a2f8a",
-   "label": "ROCKET BOSS"
+   "label": "ROCKET EXECUTIVE"
   },
   "rival_blue_route22": {
    "path": "res://assets/ui/portraits/blue_battle.png",

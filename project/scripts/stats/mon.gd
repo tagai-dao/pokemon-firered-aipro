@@ -28,6 +28,8 @@ var level: = 1
 var nature: = "hardy"
 var ivs: = {}
 var evs: = {}
+const MAX_PP_UPS: = 3
+var pp_ups: = 0
 var ev_respec_used: = false
 
 var stats: = {}
@@ -109,7 +111,7 @@ var max_hp: int:
 		return int(stats.get("hp", 1))
 var pp_base: float:
 	get:
-		return float(_sp().get("pp", 100))
+		return float(_sp().get("pp", 100)) * (1.0 + 0.2 * pp_ups)
 var sprite: String:
 	get:
 		return _sp().get("sprite", DEFAULT_SPRITE)
@@ -164,6 +166,14 @@ static func create(sp_name: String, lv: int, rng: RandomNumberGenerator = null, 
 	return m
 
 
+
+
+func make_good_specimen() -> void :
+	nature = StatCalc.perfect_nature(_sp().get("base", {}))
+	ivs = StatCalc.good_ivs()
+	recalc()
+
+
 func _sp() -> Dictionary:
 	return Dex.species(species)
 
@@ -191,7 +201,9 @@ func recalc() -> void :
 	var base: Dictionary = _sp().get("base", {})
 	for s in StatCalc.STATS:
 		stats[s] = StatCalc.stat(s, int(base.get(s, 50)), int(ivs.get(s, 0)), int(evs.get(s, 0)), level, nature)
-	if old_max > 0:
+	if egg:
+		hp = 0
+	elif old_max > 0:
 		hp = clampi(hp + (max_hp - old_max), 0, max_hp)
 
 
@@ -207,6 +219,8 @@ func heal_full() -> void :
 
 
 func set_friend(v: int) -> void :
+	if held == "soothe_bell" and v > friend:
+		v = friend + ceili(float(v - friend) * Items.SOOTHE_BELL_MULT)
 	friend = clampi(v, 0, 255)
 
 
@@ -222,7 +236,7 @@ static func mood(v: int) -> String:
 
 
 func is_fainted() -> bool:
-	return hp <= 0
+	return hp <= 0 and not egg
 
 
 
@@ -330,6 +344,8 @@ func add_exp(amount: int) -> Array:
 
 
 func evolution_target() -> String:
+	if held == "everstone":
+		return ""
 	for evo in Dex.evolutions(species):
 		if String(evo.get("method", "level")) != "level":
 			continue
@@ -348,6 +364,10 @@ func evolve(into: String) -> Array:
 	species = into
 	evo_cancelled_level = 0
 	evo_pending = false
+
+	for id in _sp().get("forgets", []):
+		moves.erase(id)
+		moves2.erase(id)
 	var candidates: Array = []
 	for e in _sp().get("learnset", []):
 		if int(e[0]) == level:
@@ -370,7 +390,7 @@ func evolve(into: String) -> Array:
 
 func forgotten_moves() -> Array:
 	var result: Array = []
-	var seen: Array = []
+	var seen: Array = (_sp().get("forgets", []) as Array).duplicate()
 	var chain: Array = [species]
 	chain.append_array(Dex.evolution_line_before(species))
 	for sp_name in chain:
@@ -432,9 +452,28 @@ func ensure_ot_id(trainer_id: String, trainer_name: String) -> void :
 		ot_id = trainer_id
 
 
+
+const NICK_LEN: = 10
+
+
+
+static func clean_nickname(typed: String, sp_name: String) -> String:
+	var n: = typed.strip_edges().left(NICK_LEN)
+	return "" if n == "" or n.to_lower() == sp_name.to_lower() else n
+
+
+
+
+func can_rename(trainer_id: String, trainer_name: String) -> bool:
+	if egg:
+		return false
+	ensure_ot_id(trainer_id, trainer_name)
+	return ot_id == trainer_id
+
+
 func to_dict() -> Dictionary:
 	var data := {"species": species, "nickname": nickname, "level": level, "nature": nature,
-		"ivs": ivs.duplicate(), "evs": evs.duplicate(), "ev_respec_used": ev_respec_used, "hp": hp, "pp": pp, "status": status, "held": held, "meal_buff": meal_buff.duplicate(true), "owner": owner, "ball": ball, "gender": gender, "ability_slot": ability_slot, "moves": moves.duplicate(), "xp": xp, "evo_cancelled_level": evo_cancelled_level, 
+		"ivs": ivs.duplicate(), "evs": evs.duplicate(), "ev_respec_used": ev_respec_used, "pp_ups": pp_ups, "hp": hp, "pp": pp, "status": status, "held": held, "meal_buff": meal_buff.duplicate(true), "owner": owner, "ball": ball, "gender": gender, "ability_slot": ability_slot, "moves": moves.duplicate(), "xp": xp, "evo_cancelled_level": evo_cancelled_level,
 		"moves2": moves2.duplicate(), "active_loadout": active_loadout, "ot_id": ot_id, 
 		"evo_pending": evo_pending, "met_level": met_level, "met_zone": met_zone, "friend": friend, 
 		"default_wild": default_wild, "default_assist": default_assist, "battle_role": battle_role, 
@@ -454,6 +493,7 @@ static func from_dict(d: Dictionary) -> RefCounted:
 	m.ivs = d.get("ivs", StatCalc.random_ivs())
 	m.evs = d.get("evs", StatCalc.zero_evs())
 	m.ev_respec_used = bool(d.get("ev_respec_used", false))
+	m.pp_ups = clampi(int(d.get("pp_ups", 0)), 0, MAX_PP_UPS)
 	m.shiny = bool(d.get("shiny", false))
 	m.meal_buff = Cooking.clean_buff(d.get("meal_buff", {}))
 	m.held = String(d.get("held", ""))

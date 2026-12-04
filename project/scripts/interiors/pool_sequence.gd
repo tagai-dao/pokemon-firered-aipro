@@ -8,9 +8,9 @@ extends Node3D
 
 
 
-const CAMERA_OUT_SECS: = 1.0
-const FRAME_BOX: = Vector2(24.0, 18.0)
-const FRAME_SHIFT: = Vector3(0.0, 0.0, -1.5)
+
+
+
 const RISE_SECS: = 0.9
 const LOWER_SECS: = 0.8
 const DIM_TO: = 0.18
@@ -21,22 +21,25 @@ const SPOT_COLORS: = [Color(1.0, 0.93, 0.78), Color(0.2, 0.85, 1.0), Color(1.0, 
 	Color(1.0, 0.85, 0.2), Color(0.45, 1.0, 0.5)]
 
 
+
+
 const CUES: = [
-	{"t": 0.0, "id": "step", "text": "Misty faces you; the camera pulls out to the whole pool"}, 
-	{"t": 1.2, "id": "line", "text": "Her catch phrase (2.2 s text box)"}, 
-	{"t": 3.2, "id": "dim", "text": "Ceiling lights dim"}, 
-	{"t": 3.8, "id": "spot", "pad": 1, "text": "West spot on: cyan"}, 
-	{"t": 4.0, "id": "spot", "pad": 2, "text": "East spot on: magenta"}, 
-	{"t": 4.2, "id": "spot", "pad": 3, "text": "North spot on: yellow"}, 
-	{"t": 4.4, "id": "spot", "pad": 4, "text": "South spot on: green"}, 
-	{"t": 4.9, "id": "rise", "pads": [1, 2], "text": "West + east buoys breach"}, 
-	{"t": 5.3, "id": "rise", "pads": [3, 4], "text": "North + south buoys breach"}, 
-	{"t": 5.8, "id": "spot", "pad": 0, "text": "Centre spot on: warm white"}, 
-	{"t": 6.0, "id": "rise", "pads": [0], "text": "The crowned centre buoy breaches"}, 
-	{"t": 7.2, "id": "handover", "text": "Fight begins"}, 
+	{"t": 0.0, "id": "step", "text": "Misty faces you; the duel pads sink"},
+	{"t": 0.2, "id": "line", "text": "Her catch phrase (2.2 s text box)"},
+	{"t": 1.4, "id": "dim", "text": "Hall lights dim"},
+	{"t": 2.0, "id": "spot", "pad": 1, "text": "West spot on: cyan"},
+	{"t": 2.2, "id": "spot", "pad": 2, "text": "East spot on: magenta"},
+	{"t": 2.4, "id": "spot", "pad": 3, "text": "North spot on: yellow"},
+	{"t": 2.6, "id": "spot", "pad": 4, "text": "South spot on: green"},
+	{"t": 3.1, "id": "rise", "pads": [1, 2], "text": "West + east buoys breach"},
+	{"t": 3.5, "id": "rise", "pads": [3, 4], "text": "North + south buoys breach"},
+	{"t": 4.0, "id": "spot", "pad": 0, "text": "Centre spot on: warm white"},
+	{"t": 4.2, "id": "rise", "pads": [0], "text": "The crowned centre buoy breaches"},
+	{"t": 5.2, "id": "handover", "text": "Fight begins"},
 ]
 
 @export var start_lowered: = true
+const MISTY_PADS: = 5
 
 var running: = false
 var phase: = ""
@@ -57,6 +60,8 @@ func _ready() -> void :
 	_make_plugs()
 	if start_lowered:
 		set_pads(false, 0.0)
+	else:
+		set_pads(true, 0.0)
 
 
 func _process(delta: float) -> void :
@@ -70,17 +75,26 @@ func _process(delta: float) -> void :
 
 
 
-
 func set_pads(up: bool, secs: = 0.0) -> void :
-	for b in _buoys:
-		if is_instance_valid(b):
-			b.set_raised(up, secs)
-	for pl in _plugs:
-		(pl as StaticBody3D).collision_layer = 0 if up else 8
+	_raise(range(0, mini(MISTY_PADS, _buoys.size())), up, secs)
+	_raise(range(MISTY_PADS, _buoys.size()), not up, secs)
+
+
+
+
+func _raise(idx: Array, up: bool, secs: float) -> void :
+	for i in idx:
+		if i < _buoys.size() and is_instance_valid(_buoys[i]):
+			_buoys[i].set_raised(up, secs)
+		if i < _plugs.size():
+			(_plugs[i] as StaticBody3D).collision_layer = 0 if up else 8
+
 
 
 
 func battle_opts(opts: Dictionary) -> Dictionary:
+	opts["pre_fight"] = func(trainer: Node3D) -> void :
+		await pre_battle(trainer, trainer.get("_def") if trainer.get("_def") is Dictionary else {})
 	return opts
 
 
@@ -96,7 +110,6 @@ func pre_battle(trainer: Node3D, def: Dictionary) -> void :
 	var player: = get_tree().get_first_node_in_group("player") as Node3D
 	var line: = String(def.get("sequence_intro", "My policy is an all-out offensive\nwith WATER-type POKéMON!"))
 	var hud: = Dialogue.hud()
-	_frame_room()
 	for cue in CUES:
 		await _wait_to(t0, float(cue["t"]))
 		if not is_inside_tree():
@@ -126,12 +139,11 @@ func post_battle(_result: String) -> void :
 		(s as SpotLight3D).visible = false
 	for bm in _beams:
 		(bm as MeshInstance3D).visible = false
-	for b in _buoys:
-		if is_instance_valid(b):
-			b.set_raised(false, LOWER_SECS)
-	for pl in _plugs:
-		(pl as StaticBody3D).collision_layer = 8
+	_raise(range(0, mini(MISTY_PADS, _buoys.size())), false, LOWER_SECS)
 	await get_tree().create_timer(LOWER_SECS).timeout
+	if not is_inside_tree():
+		return
+	_raise(range(MISTY_PADS, _buoys.size()), true, RISE_SECS)
 	if not is_inside_tree():
 		return
 	_restore_lights(0.7)
@@ -144,6 +156,7 @@ func post_battle(_result: String) -> void :
 func _do_cue(cue: Dictionary, line: String, hud, misty: Node3D, player: Node3D) -> void :
 	match String(cue["id"]):
 		"step":
+			_raise(range(MISTY_PADS, _buoys.size()), false, LOWER_SECS)
 			if is_instance_valid(misty) and is_instance_valid(player):
 				misty.face(player.global_position - misty.global_position)
 			Audio.play("sfx/gym/thunk", -10.0)
@@ -154,11 +167,7 @@ func _do_cue(cue: Dictionary, line: String, hud, misty: Node3D, player: Node3D) 
 		"spot":
 			_spot_on(int(cue.get("pad", 0)))
 		"rise":
-			for k in cue.get("pads", []):
-				if int(k) < _buoys.size() and is_instance_valid(_buoys[int(k)]):
-					(_buoys[int(k)] as Node).call("set_raised", true, RISE_SECS)
-			for pl in _plugs:
-				(pl as StaticBody3D).collision_layer = 0
+			_raise(cue.get("pads", []), true, RISE_SECS)
 		"handover":
 			pass
 
@@ -178,13 +187,6 @@ func _show_line(hud, line: String) -> void :
 	get_tree().create_timer(2.2).timeout.connect( func():
 		if token == _line_token and is_instance_valid(hud) and hud.get("_dlg") != null:
 			hud._dlg.close())
-
-
-
-func _frame_room() -> void :
-	var cam: = Dialogue.camera_rig()
-	if cam != null:
-		cam.focus_fixed(_center() + FRAME_SHIFT, Battle._fit_cam_dist(FRAME_BOX))
 
 
 
@@ -249,7 +251,7 @@ func _center() -> Vector3:
 
 
 func _make_spots() -> void :
-	for i in _buoys.size():
+	for i in mini(MISTY_PADS, _buoys.size()):
 		var b: = _buoys[i] as Node3D
 		var at: = Vector3(b.position.x, 0.0, b.position.z)
 		var sp: = SpotLight3D.new()

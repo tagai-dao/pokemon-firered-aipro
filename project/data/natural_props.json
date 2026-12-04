@@ -62,5 +62,45 @@
       0.452045,
       0.680929
     ]
+  },
+  "cave_kit/cave-mushroom": {
+    "kind": "stump",
+    "size": [
+      0.974499,
+      0.776167,
+      0.80668
+    ]
+  },
+  "cave_kit/cave-rocks": {
+    "kind": "rock",
+    "size": [
+      0.934351,
+      0.976387,
+      0.815885
+    ]
+  },
+  "cave_kit/cave-crystals": {
+    "kind": "rock",
+    "size": [
+      0.976467,
+      0.731872,
+      0.911496
+    ]
+  },
+  "cave_kit/cave-fossil": {
+    "kind": "rock",
+    "size": [
+      0.976053,
+      0.494712,
+      0.765944
+    ]
+  },
+  "cave_kit/cave-pond": {
+    "kind": "pond",
+    "size": [
+      0.976256,
+      0.139465,
+      0.785208
+    ]
   }
 }

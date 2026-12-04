@@ -9,6 +9,7 @@ const CreatureDef: = preload("res://scripts/creature.gd")
 const MonScript: = preload("res://scripts/stats/mon.gd")
 
 const ShinyPity: = preload("res://scripts/shiny_pity.gd")
+const SurfAmbush: = preload("res://scripts/surf_ambush.gd")
 const CREATURE_SCENE: = preload("res://scenes/creature.tscn")
 const MonLightScript: = preload("res://scripts/world/mon_light.gd")
 
@@ -190,6 +191,128 @@ func spawn_mon(m: RefCounted, parent: Node, pos: Vector3, is_wild: = true, behav
 
 
 
+
+func surf_zone_at(p: Vector3) -> Dictionary:
+	var zones: Array = []
+	for z in get_tree().get_nodes_in_group("spawn_zone"):
+		if z.mode == "swim":
+			zones.append({"pos": Vector2(z.global_position.x, z.global_position.z), "size": z.size,
+				"radius": z.radius, "table": z.encounter_table, "mode": "swim"})
+	return SurfAmbush.zone_for(zones, Vector2(p.x, p.z))
+
+
+
+func surf_encounter(p: Node3D, table: String) -> void :
+	if Game.is_busy() or Game.party.is_empty():
+		return
+	var pool: = SurfAmbush.pool(load_table(table), ctx_at(p.global_position), self)
+	if pool.is_empty():
+		return
+	var total: = 0.0
+	for e in pool:
+		total += float(e.get("weight", 1))
+	var r: = randf() * total
+	var e: Dictionary = pool[-1]
+	for row in pool:
+		r -= float(row.get("weight", 1))
+		if r <= 0.0:
+			e = row
+			break
+	Battle._ambush = true
+	Battle.snapshot_out()
+	p.controls_enabled = false
+	p.show_alert(true)
+	Vfx.water_splash(p, true, 0.8, 0.6, Vector3.INF)
+	await get_tree().create_timer(0.6).timeout
+	p.show_alert(false)
+	if not is_instance_valid(p):
+		Battle._ambush = false
+		return
+	var ahead: Vector3 = p.facing_vector()
+	var target: Vector3 = p.global_position + Vector3(ahead.x, 0.0, ahead.z).normalized() * 2.2
+	target.y = p.global_position.y
+	await PokemonSprites.prepare_species(String(e.species))
+	if not is_instance_valid(p):
+		Battle._ambush = false
+		return
+	var c: = spawn_creature(e, p.get_parent(), target + Vector3(0, -0.8, 0), true,
+		ShinyPity.roll(Time.get_ticks_msec() / 1000.0))
+	c.mode = CreatureDef.Mode.IDLE
+	var tw: = create_tween()
+	tw.tween_property(c, "position", target + Vector3(0, 0.6, 0), 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(c, "position", target, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await tw.finished
+	Battle._ambush = false
+	if c.mon != null and c.mon.shiny:
+		Vfx.shiny_sparkle(c)
+	Battle.start_battle(c)
+
+
+
+
+
+func cave_zone_at(p: Vector3) -> Dictionary:
+	var zones: Array = []
+	for z in get_tree().get_nodes_in_group("cave_zone"):
+		zones.append({"pos": Vector2(z.global_position.x, z.global_position.z), "size": z.size,
+			"radius": z.radius, "table": z.encounter_table, "mode": z.mode})
+	return SurfAmbush.cave_zone_for(zones, Vector2(p.x, p.z))
+
+
+
+
+func cave_encounter(p: Node3D, table: String) -> void :
+	if Game.is_busy() or Game.party.is_empty():
+		return
+	var pool: = SurfAmbush.cave_pool(load_table(table), ctx_at(p.global_position), self)
+	if pool.is_empty():
+		return
+	var total: = 0.0
+	for e in pool:
+		total += float(e.get("weight", 1))
+	var r: = randf() * total
+	var e: Dictionary = pool[-1]
+	for row in pool:
+		r -= float(row.get("weight", 1))
+		if r <= 0.0:
+			e = row
+			break
+	Battle._ambush = true
+	Battle.snapshot_out()
+	p.controls_enabled = false
+	var ahead: Vector3 = p.facing_vector()
+	ahead = Vector3(ahead.x, 0.0, ahead.z).normalized()
+	var target: Vector3 = p.global_position + ahead * 2.2
+	var eye: = Vector3(0, 0.5, 0)
+	var q: = PhysicsRayQueryParameters3D.create(p.global_position + eye, target + eye)
+	q.exclude = [p.get_rid()]
+	if not p.get_world_3d().direct_space_state.intersect_ray(q).is_empty():
+		target = p.global_position - ahead * 2.2
+	target.y = p.global_position.y
+	p.show_alert(true)
+	Vfx.rising_dust(target, 1.2, 0.8)
+	Vfx.shake(0.05, 0.5)
+	await get_tree().create_timer(0.6).timeout
+	p.show_alert(false)
+	await PokemonSprites.prepare_species(String(e.species))
+	if not is_instance_valid(p):
+		Battle._ambush = false
+		return
+	var c: = spawn_creature(e, p.get_parent(), target + Vector3(0, 2.6, 0), true,
+		ShinyPity.roll(Time.get_ticks_msec() / 1000.0))
+	c.mode = CreatureDef.Mode.IDLE
+	var tw: = create_tween()
+	tw.tween_property(c, "global_position", target, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await tw.finished
+	Vfx.rising_dust(target, 0.8, 1.0)
+	Battle._ambush = false
+	if c.mon != null and c.mon.shiny:
+		Vfx.shiny_sparkle(c)
+	Battle.start_battle(c)
+
+
+
+
 func grass_encounter(p: Node3D, table: String) -> void :
 	if Game.is_busy() or Game.party.is_empty():
 		return
@@ -200,17 +323,26 @@ func grass_encounter(p: Node3D, table: String) -> void :
 	Battle.snapshot_out()
 	p.controls_enabled = false
 
+	var driven = p.get("pilot")
+	var src: Node3D = driven if driven != null and is_instance_valid(driven) else p
+	var ahead: Vector3 = (driven.facing if src == driven else p.facing_vector())
+
 
 	var grass = p.get("_grass")
+	if src == driven and p.get("_pilot_patch") != null:
+		grass = [p.get("_pilot_patch")]
 	if grass is Array and not grass.is_empty():
 		var g: Node = grass[-1]
 		if g.has_method("shake"):
-			g.shake(p.global_position)
+			g.shake(src.global_position)
 	p.show_alert(true)
 	await get_tree().create_timer(0.6).timeout
 	p.show_alert(false)
-	var target: Vector3 = p.global_position + p.facing_vector() * 2.2
-	target.y = Transitions.ground_y(target, p.global_position.y)
+	if not is_instance_valid(src):
+		src = p
+		ahead = p.facing_vector()
+	var target: Vector3 = src.global_position + Vector3(ahead.x, 0.0, ahead.z).normalized() * 2.2
+	target.y = Transitions.ground_y(target, src.global_position.y)
 	await PokemonSprites.prepare_species(String(e.species))
 	if not is_instance_valid(p):
 		Battle._ambush = false

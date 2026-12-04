@@ -16,7 +16,7 @@ signal dash_clashed(a, b, result)
 const ProjectileClash: = preload("res://scripts/projectile_clash.gd")
 const Dex: = preload("res://scripts/dex.gd")
 const BodySize: = preload("res://scripts/combat/body_size.gd")
-const CLASH_DIST: = 1.7
+const CLASH_SLACK: = 0.02
 const KB_BASE: = 0.3
 const KB_PER: = 0.025
 const KB_CAP: = 1.2
@@ -26,8 +26,28 @@ const WINNER_KEEPS: = 0.5
 const COMBO_GAP: = 0.13
 
 
+
+
+static func draw_move(mv: Dictionary) -> Dictionary:
+	var out: = mv.duplicate()
+	out["_clash_draw"] = true
+	return out
+
+
 static func knock_for(dmg: float) -> float:
 	return 0.0 if dmg <= 0.0 else clampf(KB_BASE + KB_PER * dmg, 0.0, KB_CAP)
+
+
+
+
+static func head_on(a: Node, b: Node) -> bool:
+	if a.side == b.side or not (ProjectileClash.dasher_ok(a) and ProjectileClash.dasher_ok(b)):
+		return false
+	var to_b: Vector3 = b.global_position - a.global_position
+	to_b.y = 0.0
+	if to_b.length() < 0.01 or a.combat.dash_dir.dot(to_b) <= 0.0 or b.combat.dash_dir.dot( - to_b) <= 0.0:
+		return false
+	return not (a.combat.passes_under(b) or b.combat.passes_under(a))
 
 
 func _physics_process(_delta: float) -> void :
@@ -41,19 +61,11 @@ func _physics_process(_delta: float) -> void :
 		for j in range(i + 1, dashers.size()):
 			var a: Node = dashers[i]
 			var b: Node = dashers[j]
-			if a.side == b.side or not (ProjectileClash.dasher_ok(a) and ProjectileClash.dasher_ok(b)):
-				continue
+
+
 			var to_b: Vector3 = b.global_position - a.global_position
 			to_b.y = 0.0
-
-
-			var clash: = maxf(CLASH_DIST, BodySize.contact(a.combat.body_radius(), b.combat.body_radius(), 1.2) - 0.3)
-			if to_b.length() > clash or to_b.length() < 0.01:
-				continue
-
-			if a.combat.dash_dir.dot(to_b) <= 0.0 or b.combat.dash_dir.dot( - to_b) <= 0.0:
-				continue
-			if a.combat.passes_under(b) or b.combat.passes_under(a):
+			if to_b.length() > maxf(a.combat.reach_to(b), b.combat.reach_to(a)) + CLASH_SLACK or not head_on(a, b):
 				continue
 			_resolve(a, b)
 			return
@@ -126,8 +138,8 @@ func _resolve_contacts(a: Node, b: Node) -> void :
 
 		var took_a: float = d_b / float(hits_b) * 0.5
 		var took_b: float = d_a / float(hits_a) * 0.5
-		moves.hit(a, b, mva, dir, 0.5 / float(hits_a), true)
-		moves.hit(b, a, mvb, - dir, 0.5 / float(hits_b), true)
+		moves.hit(a, b, draw_move(mva), dir, 0.5 / float(hits_a), true)
+		moves.hit(b, a, draw_move(mvb), - dir, 0.5 / float(hits_b), true)
 		a.combat.queue_knock( - dir * knock_for(took_a))
 		b.combat.queue_knock(dir * knock_for(took_b))
 	else:
@@ -139,12 +151,12 @@ func _resolve_contacts(a: Node, b: Node) -> void :
 			await _combo(b, a, mvb, - dir, hits_b)
 
 
-func _both_here(a: Node, b: Node) -> bool:
+func _both_here(a, b) -> bool:
 	return is_instance_valid(a) and is_instance_valid(b) and a.alive() and b.alive()
 
 
 
-func _abort_lock(a: Node, b: Node, fx: Control) -> void :
+func _abort_lock(a, b, fx) -> void :
 	for body in [a, b]:
 		if is_instance_valid(body):
 			body.combat.stun_t = 0.0

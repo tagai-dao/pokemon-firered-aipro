@@ -259,7 +259,7 @@ func _mon_sprite(mon) -> TextureRect:
 	tr.position = Vector2(520, 210)
 	tr.size = Vector2(240, 240)
 	tr.pivot_offset = Vector2(120, 120)
-	tr.set_species(String(mon.species), mon.shiny)
+	tr.set_species(String(mon.species), bool(mon.shiny))
 	tr.modulate.a = 0.0
 	return tr
 
@@ -368,9 +368,9 @@ class _ResultCard extends Control:
 		draw_string(UiKit.header_font(), Vector2(r.position.x, r.position.y + 38), LocalLanguage.text("TRADE COMPLETED!"), 
 			HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 28, Color.WHITE)
 		var got_name: = String(_mon.display_name)
-		var tex: = ClubUi.PokemonSprites.front(String(_mon.species))
+		var tex: = ClubUi.PokemonSprites.front(String(_mon.species), bool(_mon.shiny))
 		var spr: = Rect2(r.get_center().x - 110.0, r.position.y + 78.0, 220.0, 220.0)
-		if tex != null and not _portrait.visible:
+		if tex != null:
 			draw_texture_rect(tex, spr, false)
 		draw_string(UiKit.header_font(), Vector2(r.position.x, r.position.y + 336), LocalLanguage.text(got_name), 
 			HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 40, UiKit.SLATE_900)

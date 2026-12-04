@@ -123,7 +123,7 @@ func ring_ratios(i: int) -> Vector2:
 func orb_state(i: int) -> String:
 	if i < 0 or i >= Game.party.size():
 		return ""
-	if Game.party[i].hp <= 0:
+	if Game.party[i].hp <= 0 and not Game.party[i].egg:
 		return "fainted"
 	if Game.is_out(i):
 		var c = Game.companions[i]

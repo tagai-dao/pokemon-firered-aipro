@@ -35,10 +35,10 @@
    "node": "VermilionGym",
    "scene": "res://scenes/interiors/vermilion/VermilionGym.tscn",
    "rect": [
-    98.0,
-    -12.0,
-    28.0,
-    24.0
+    100.0,
+    -10.0,
+    24.0,
+    20.0
    ],
    "spawns": [
     "vm_gym_in"
@@ -49,10 +49,10 @@
    "node": "VmHouse1",
    "scene": "res://scenes/interiors/vermilion/VmHouse1.tscn",
    "rect": [
-    162.0,
-    -3.5,
-    12,
-    7
+    161.125,
+    -3.75,
+    13.75,
+    7.5
    ],
    "spawns": [
     "vm_house1_in"
@@ -63,10 +63,10 @@
    "node": "VmHouse2",
    "scene": "res://scenes/interiors/vermilion/VmHouse2.tscn",
    "rect": [
-    218.0,
-    -3.5,
-    12,
-    7
+    217.125,
+    -3.75,
+    13.75,
+    7.5
    ],
    "spawns": [
     "vm_house2_in"
@@ -77,10 +77,10 @@
    "node": "VmHouse3",
    "scene": "res://scenes/interiors/vermilion/VmHouse3.tscn",
    "rect": [
-    274.0,
-    -3.5,
-    12,
-    7
+    273.125,
+    -3.75,
+    13.75,
+    7.5
    ],
    "spawns": [
     "vm_house3_in"
@@ -91,10 +91,10 @@
    "node": "VmHouse4",
    "scene": "res://scenes/interiors/vermilion/VmHouse4.tscn",
    "rect": [
-    330.0,
-    -3.5,
-    12,
-    7
+    329.125,
+    -3.75,
+    13.75,
+    7.5
    ],
    "spawns": [
     "vm_house4_in"
@@ -105,10 +105,10 @@
    "node": "VmHouse5",
    "scene": "res://scenes/interiors/vermilion/VmHouse5.tscn",
    "rect": [
-    386.0,
-    -3.5,
-    12,
-    7
+    385.125,
+    -3.75,
+    13.75,
+    7.5
    ],
    "spawns": [
     "vm_house5_in"
@@ -119,10 +119,10 @@
    "node": "VmFanClub",
    "scene": "res://scenes/interiors/vermilion/VmFanClub.tscn",
    "rect": [
-    442.0,
-    -4.5,
-    12,
-    9
+    440.5,
+    -5.625,
+    15.0,
+    11.25
    ],
    "spawns": [
     "vm_club_in"
@@ -130,10 +130,136 @@
    "next": []
   },
   {
+   "node": "VmEastRow1",
+   "scene": "res://scenes/interiors/vermilion/VmEastRow1.tscn",
+   "rect": [
+    497.125,
+    -3.75,
+    13.75,
+    7.5
+   ],
+   "spawns": [
+    "vm_east_row_1_in"
+   ],
+   "next": []
+  },
+  {
+   "node": "VmEastRow2",
+   "scene": "res://scenes/interiors/vermilion/VmEastRow2.tscn",
+   "rect": [
+    553.125,
+    -3.75,
+    13.75,
+    7.5
+   ],
+   "spawns": [
+    "vm_east_row_2_in"
+   ],
+   "next": []
+  },
+  {
+   "node": "VmEastRow3",
+   "scene": "res://scenes/interiors/vermilion/VmEastRow3.tscn",
+   "rect": [
+    609.125,
+    -3.75,
+    13.75,
+    7.5
+   ],
+   "spawns": [
+    "vm_east_row_3_in"
+   ],
+   "next": []
+  },
+  {
+   "node": "VmEastRow4",
+   "scene": "res://scenes/interiors/vermilion/VmEastRow4.tscn",
+   "rect": [
+    664.5,
+    -3.75,
+    15.0,
+    7.5
+   ],
+   "spawns": [
+    "vm_east_row_4_in"
+   ],
+   "next": []
+  },
+  {
+   "node": "VmEastRow5",
+   "scene": "res://scenes/interiors/vermilion/VmEastRow5.tscn",
+   "rect": [
+    721.125,
+    -3.75,
+    13.75,
+    7.5
+   ],
+   "spawns": [
+    "vm_east_row_5_in"
+   ],
+   "next": []
+  },
+  {
+   "node": "VmQuayRow1",
+   "scene": "res://scenes/interiors/vermilion/VmQuayRow1.tscn",
+   "rect": [
+    776.5,
+    -3.75,
+    15.0,
+    7.5
+   ],
+   "spawns": [
+    "vm_quay_row_1_in"
+   ],
+   "next": []
+  },
+  {
+   "node": "VmQuayRow2",
+   "scene": "res://scenes/interiors/vermilion/VmQuayRow2.tscn",
+   "rect": [
+    832.5,
+    -3.75,
+    15.0,
+    7.5
+   ],
+   "spawns": [
+    "vm_quay_row_2_in"
+   ],
+   "next": []
+  },
+  {
+   "node": "VmQuayRow3",
+   "scene": "res://scenes/interiors/vermilion/VmQuayRow3.tscn",
+   "rect": [
+    888.5,
+    -3.75,
+    15.0,
+    7.5
+   ],
+   "spawns": [
+    "vm_quay_row_3_in"
+   ],
+   "next": []
+  },
+  {
+   "node": "VmSquareEast",
+   "scene": "res://scenes/interiors/vermilion/VmSquareEast.tscn",
+   "rect": [
+    945.125,
+    -3.75,
+    13.75,
+    7.5
+   ],
+   "spawns": [
+    "vm_square_east_in"
+   ],
+   "next": []
+  },
+  {
    "node": "VermilionBattleTower",
    "scene": "res://scenes/interiors/vermilion/VermilionBattleTower.tscn",
    "rect": [
-    490.0,
+    994.0,
     -12.0,
     28.0,
     24.0
@@ -147,7 +273,7 @@
    "node": "VermilionDailyTower",
    "scene": "res://scenes/interiors/vermilion/VermilionDailyTower.tscn",
    "rect": [
-    546.0,
+    1050.0,
     -12.0,
     28.0,
     24.0

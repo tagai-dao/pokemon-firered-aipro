@@ -21,6 +21,12 @@ const R: = 0.17
 const LID_OPEN: = -1.1
 
 
+
+
+static func cast_k() -> float:
+	return Battle.cast_scale
+
+
 static func _mat(col: Color, rough: = 0.35, emissive: = false) -> StandardMaterial3D:
 	var m: = StandardMaterial3D.new()
 	m.albedo_color = col
@@ -108,6 +114,7 @@ static func make_ball(ball_id: String) -> Node3D:
 	button.rotation.x = PI / 2.0
 	button.position = Vector3(0, 0, R * 1.0)
 	body.add_child(button)
+	ball.scale = Vector3.ONE * cast_k()
 	return ball
 
 
@@ -122,7 +129,13 @@ static func _part(ball: Node3D, path: String) -> Node3D:
 static func _tw(host: Node) -> Tween:
 	var b: = host.get_node_or_null("/root/Battle")
 	if b != null:
-		return b.fight_tween(host)
+		var tw: Tween = b.fight_tween(host)
+
+
+		var prog: = host.get_node_or_null("/root/Progression")
+		if prog != null and prog._side_capture and b.fight_speed() > 0.0:
+			tw.set_speed_scale(1.0)
+		return tw
 	return host.create_tween()
 
 
@@ -186,12 +199,13 @@ static func throw_and_wobble(host: Node, parent: Node3D, from: Vector3, w: Node3
 			var h: float = w.look_height() if w.has_method("look_height") else 0.9
 			return w.global_position + Vector3(0, h * 0.9, 0)
 		return from + Vector3(0, 0.9, 0)
-	await fly(host, ball, from, target)
+	var k: = cast_k()
+	await fly(host, ball, from, target, 0.45, 1.6 * k)
 	if not _ok(ball, w):
 		return null
 	Audio.play_at("sfx/capture/ball_hit", ball.global_position)
 
-	var hover: Vector3 = target.call() + Vector3(0, 0.35, 0)
+	var hover: Vector3 = target.call() + Vector3(0, 0.35 * k, 0)
 	var tw0: = _tw(host)
 	tw0.tween_property(ball, "global_position", hover, 0.12).set_ease(Tween.EASE_OUT)
 	await tw0.finished
@@ -219,7 +233,7 @@ static func throw_and_wobble(host: Node, parent: Node3D, from: Vector3, w: Node3
 
 	var gy: float = w.ground_y() if w.has_method("ground_y") else w.global_position.y
 	var on_water: bool = is_instance_valid(w.combat) and w.combat.surface() != Water.Surface.GROUND
-	var rest: = gy + R * (0.7 if on_water else 1.0)
+	var rest: = gy + R * k * (0.7 if on_water else 1.0)
 	var ground: = Vector3(w.global_position.x, rest, w.global_position.z)
 	var tw3: = _tw(host)
 	tw3.tween_property(ball, "global_position", ground, 0.45).set_trans(Tween.TRANS_SINE if on_water else Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
@@ -302,8 +316,9 @@ static func send_out(host: Node, parent: Node3D, from: Vector3, to: Vector3, bal
 	parent.add_child(ball)
 	ball.global_position = from
 	Audio.play_at("sfx/pokemon/ball_throw", from)
-	var land: = to + Vector3(0, R + 0.25, 0)
-	await fly(host, ball, from, func() -> Vector3: return land, 0.35, 1.4)
+	var k: = cast_k()
+	var land: = to + Vector3(0, (R + 0.25) * k, 0)
+	await fly(host, ball, from, func() -> Vector3: return land, 0.35, 1.4 * k)
 	if not is_instance_valid(ball):
 		return
 	await set_lid(host, ball, true, 0.08)

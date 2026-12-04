@@ -31,10 +31,20 @@ func hud() -> Node:
 	return get_tree().get_first_node_in_group("hud")
 
 
+
+
 func msg(text: String, secs: = 2.5, kind: = "info") -> void :
 	var h: = hud()
 	if h:
 		h.show_message(text, secs, kind)
+
+
+
+
+func debug_msg(text: String, secs: = 2.5) -> void :
+	var h: = hud()
+	if h:
+		h.debug_message(text, secs)
 
 
 

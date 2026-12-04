@@ -16,7 +16,7 @@ func _run() -> void:
 	await root.get_node("Transitions").go_to("res://scenes/world/overworld.tscn", "start", true)
 	TranslationServer.set_locale("zh_CN")
 	var font = load("res://assets/fonts/AiproNotoSansSC.ttf")
-	for file in ["zh_CN.json", "zh_CN_dialogue.json", "zh_CN_draft.json"]:
+	for file in ["zh_CN.json", "zh_CN_dialogue.json", "zh_CN_draft.json", "zh_CN_upstream_072.json"]:
 		var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/i18n/" + file))
 		for translation in catalog.values():
 			for letter in String(translation):
@@ -35,7 +35,7 @@ func _run() -> void:
 	current_scene.add_child(ball)
 	ball.global_position = at
 	var wild = root.get_node("Encounters").spawn_creature({"species":"Pidgey", "level":2}, current_scene, at)
-	for pair in [[ball, "选择"], [wild, "战斗"]]:
+	for pair in [[ball, "查看"], [wild, "战斗"]]:
 		hud.show_interact_prompt(pair[0])
 		var bar = hud._prompt
 		if not hud.interact_available() or bar.get_child_count() != 1 or not bar.get_child(0).text.begins_with(pair[1]):
@@ -62,8 +62,13 @@ func _run() -> void:
 			return
 		for index in 4:
 			var rect: Rect2 = hud.battle_hud.move_rect(index)
-			if not rect.has_area() or not bounds.encloses(rect) or not touch._battle_hit(5, rect.get_center()) or not Input.is_action_pressed("move_%d" % (index + 1)):
+			if not rect.has_area() or not bounds.encloses(rect) or not touch._battle_hit(5, rect.get_center()):
 				printerr("Battle move hit test failed at ", window_size, " slot ", index, " rect ", rect)
+				quit(1)
+				return
+			touch._process(touch.MOVE_WAIT_SECS + 0.01)
+			if not Input.is_action_pressed("move_%d" % (index + 1)):
+				printerr("Delayed skill press did not fire")
 				quit(1)
 				return
 			touch._end(5)

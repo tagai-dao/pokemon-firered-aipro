@@ -109,7 +109,7 @@ func _process(delta: float) -> void :
 func _follow() -> void :
 	if body == null or not is_instance_valid(body):
 		return
-	var h: float = body.look_height()
+	var h: float = body.look_height() * float(body.get_meta("look_scale", 1.0))
 	match anchor:
 		"feet":
 			global_position = body.global_position + Vector3(0.0, 0.04, 0.0)

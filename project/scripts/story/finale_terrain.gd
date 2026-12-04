@@ -14,6 +14,10 @@ const ZONE_WARN: = 1.2
 const BURN_AFTER: = 2.0
 var kind: = ""
 var cinematic: = false
+
+
+var origin: = Vector3.ZERO
+var half: = Vector2(9.5, 5.5)
 var zones: Array[Dictionary] = []
 var weather: Control
 var _bolt_t: = 1.5
@@ -108,7 +112,7 @@ func dangers() -> Array:
 	if kind == "thunder" and weather != null:
 		for w in weather.warnings:
 			if float(w.age) < BOLT_WARN + 0.2:
-				out.append({"center": w.at, "radius": BOLT_RADIUS, "eta": BOLT_WARN - float(w.age), "bolt": true})
+				out.append({"center": origin + w.at, "radius": BOLT_RADIUS, "eta": BOLT_WARN - float(w.age), "bolt": true})
 	elif kind == "fire":
 		for z in zones:
 			out.append({"center": z.center, "radius": ZONE_RADIUS, "eta": maxf(ZONE_WARN - float(z.age), 0.0), "bolt": false})
@@ -141,19 +145,19 @@ func _fighters() -> Array:
 	return out
 
 func _random_point() -> Vector3:
-	return Vector3(randf_range(-9.5, 9.5), 0.12, randf_range(-5.5, 5.5))
+	return Vector3(randf_range( - half.x, half.x), 0.12, randf_range( - half.y, half.y))
 
 func _bolt() -> void :
 	var gen: = _generation
 	var at: = _random_point()
 	weather.warnings.append({"at": at, "age": 0.0})
-	Audio.play_at("sfx/moves/beam_charge", at, -8.0, 1.6)
+	Audio.play_at("sfx/moves/beam_charge", origin + at, -8.0, 1.6)
 	await get_tree().create_timer(BOLT_WARN).timeout
 	if not is_inside_tree() or kind != "thunder" or gen != _generation or cinematic or Battle._battle_paused:
 		return
-	Audio.play_at("sfx/moves/thunder", at, -2.0, 1.1)
+	Audio.play_at("sfx/moves/thunder", origin + at, -2.0, 1.1)
 	for f in _fighters():
-		var flat: Vector3 = f.global_position - at
+		var flat: Vector3 = f.global_position - (origin + at)
 		flat.y = 0
 		if flat.length() <= BOLT_RADIUS and not "electric" in f.types:
 			f.take_damage(maxi(1, int(f.max_hp * BOLT_DAMAGE)), flat.normalized() if flat.length() > 0.05 else Vector3.BACK, 5.0, {})

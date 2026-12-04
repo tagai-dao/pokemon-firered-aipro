@@ -1,0 +1,1086 @@
+{
+ "town": "celadon_blocks",
+ "scene": "res://scenes/interiors/celadon_blocks_interiors.tscn",
+ "spacing": 56.0,
+ "rooms": [
+  {
+   "node": "RocketBlock1F",
+   "scene": "res://scenes/interiors/celadon_blocks/RocketBlock1F.tscn",
+   "rect": [
+    -6.875,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "rb_1f_in",
+    "rb_1f_up_foot"
+   ],
+   "next": [
+    "RocketBlock2F"
+   ]
+  },
+  {
+   "node": "RocketBlock2F",
+   "scene": "res://scenes/interiors/celadon_blocks/RocketBlock2F.tscn",
+   "rect": [
+    49.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "rb_2f_up_foot",
+    "rb_2f_up_foot",
+    "rb_2f_down_foot"
+   ],
+   "next": [
+    "RocketBlock3F",
+    "RocketBlock1F"
+   ]
+  },
+  {
+   "node": "RocketBlock3F",
+   "scene": "res://scenes/interiors/celadon_blocks/RocketBlock3F.tscn",
+   "rect": [
+    105.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "rb_3f_down_foot",
+    "rb_3f_down_foot"
+   ],
+   "next": [
+    "RocketBlock2F"
+   ]
+  },
+  {
+   "node": "Block_b01_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b01_1F.tscn",
+   "rect": [
+    161.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b01_1f_in",
+    "b01_1f_up_foot"
+   ],
+   "next": [
+    "Block_b01_2F"
+   ]
+  },
+  {
+   "node": "Block_b01_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b01_2F.tscn",
+   "rect": [
+    217.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b01_2f_up_foot",
+    "b01_2f_up_foot",
+    "b01_2f_down_foot"
+   ],
+   "next": [
+    "Block_b01_3F",
+    "Block_b01_1F"
+   ]
+  },
+  {
+   "node": "Block_b01_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b01_3F.tscn",
+   "rect": [
+    273.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b01_3f_down_foot",
+    "b01_3f_down_foot"
+   ],
+   "next": [
+    "Block_b01_2F"
+   ]
+  },
+  {
+   "node": "Block_b02_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b02_1F.tscn",
+   "rect": [
+    329.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b02_1f_in",
+    "b02_1f_up_foot"
+   ],
+   "next": [
+    "Block_b02_2F"
+   ]
+  },
+  {
+   "node": "Block_b02_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b02_2F.tscn",
+   "rect": [
+    385.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b02_2f_up_foot",
+    "b02_2f_up_foot",
+    "b02_2f_down_foot"
+   ],
+   "next": [
+    "Block_b02_3F",
+    "Block_b02_1F"
+   ]
+  },
+  {
+   "node": "Block_b02_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b02_3F.tscn",
+   "rect": [
+    441.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b02_3f_down_foot",
+    "b02_3f_down_foot"
+   ],
+   "next": [
+    "Block_b02_2F"
+   ]
+  },
+  {
+   "node": "Block_b03_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b03_1F.tscn",
+   "rect": [
+    497.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b03_1f_in",
+    "b03_1f_up_foot"
+   ],
+   "next": [
+    "Block_b03_2F"
+   ]
+  },
+  {
+   "node": "Block_b03_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b03_2F.tscn",
+   "rect": [
+    553.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b03_2f_up_foot",
+    "b03_2f_up_foot",
+    "b03_2f_down_foot"
+   ],
+   "next": [
+    "Block_b03_3F",
+    "Block_b03_1F"
+   ]
+  },
+  {
+   "node": "Block_b03_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b03_3F.tscn",
+   "rect": [
+    609.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b03_3f_down_foot",
+    "b03_3f_down_foot"
+   ],
+   "next": [
+    "Block_b03_2F"
+   ]
+  },
+  {
+   "node": "Block_b04_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b04_1F.tscn",
+   "rect": [
+    665.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b04_1f_in",
+    "b04_1f_up_foot"
+   ],
+   "next": [
+    "Block_b04_2F"
+   ]
+  },
+  {
+   "node": "Block_b04_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b04_2F.tscn",
+   "rect": [
+    721.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b04_2f_up_foot",
+    "b04_2f_up_foot",
+    "b04_2f_down_foot"
+   ],
+   "next": [
+    "Block_b04_3F",
+    "Block_b04_1F"
+   ]
+  },
+  {
+   "node": "Block_b04_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b04_3F.tscn",
+   "rect": [
+    777.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b04_3f_down_foot",
+    "b04_3f_down_foot"
+   ],
+   "next": [
+    "Block_b04_2F"
+   ]
+  },
+  {
+   "node": "Block_b05_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b05_1F.tscn",
+   "rect": [
+    833.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b05_1f_in",
+    "b05_1f_up_foot"
+   ],
+   "next": [
+    "Block_b05_2F"
+   ]
+  },
+  {
+   "node": "Block_b05_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b05_2F.tscn",
+   "rect": [
+    889.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b05_2f_up_foot",
+    "b05_2f_up_foot",
+    "b05_2f_down_foot"
+   ],
+   "next": [
+    "Block_b05_3F",
+    "Block_b05_1F"
+   ]
+  },
+  {
+   "node": "Block_b05_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b05_3F.tscn",
+   "rect": [
+    945.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b05_3f_down_foot",
+    "b05_3f_down_foot"
+   ],
+   "next": [
+    "Block_b05_2F"
+   ]
+  },
+  {
+   "node": "Block_b06_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b06_1F.tscn",
+   "rect": [
+    1001.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b06_1f_in",
+    "b06_1f_up_foot"
+   ],
+   "next": [
+    "Block_b06_2F"
+   ]
+  },
+  {
+   "node": "Block_b06_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b06_2F.tscn",
+   "rect": [
+    1057.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b06_2f_up_foot",
+    "b06_2f_up_foot",
+    "b06_2f_down_foot"
+   ],
+   "next": [
+    "Block_b06_3F",
+    "Block_b06_1F"
+   ]
+  },
+  {
+   "node": "Block_b06_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b06_3F.tscn",
+   "rect": [
+    1113.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b06_3f_down_foot",
+    "b06_3f_down_foot"
+   ],
+   "next": [
+    "Block_b06_2F"
+   ]
+  },
+  {
+   "node": "Block_b07_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b07_1F.tscn",
+   "rect": [
+    1169.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b07_1f_in",
+    "b07_1f_up_foot"
+   ],
+   "next": [
+    "Block_b07_2F"
+   ]
+  },
+  {
+   "node": "Block_b07_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b07_2F.tscn",
+   "rect": [
+    1225.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b07_2f_up_foot",
+    "b07_2f_up_foot",
+    "b07_2f_down_foot"
+   ],
+   "next": [
+    "Block_b07_3F",
+    "Block_b07_1F"
+   ]
+  },
+  {
+   "node": "Block_b07_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b07_3F.tscn",
+   "rect": [
+    1281.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b07_3f_down_foot",
+    "b07_3f_down_foot"
+   ],
+   "next": [
+    "Block_b07_2F"
+   ]
+  },
+  {
+   "node": "Block_b08_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b08_1F.tscn",
+   "rect": [
+    1337.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b08_1f_in",
+    "b08_1f_up_foot"
+   ],
+   "next": [
+    "Block_b08_2F"
+   ]
+  },
+  {
+   "node": "Block_b08_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b08_2F.tscn",
+   "rect": [
+    1393.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b08_2f_up_foot",
+    "b08_2f_up_foot",
+    "b08_2f_down_foot"
+   ],
+   "next": [
+    "Block_b08_3F",
+    "Block_b08_1F"
+   ]
+  },
+  {
+   "node": "Block_b08_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b08_3F.tscn",
+   "rect": [
+    1449.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b08_3f_down_foot",
+    "b08_3f_down_foot"
+   ],
+   "next": [
+    "Block_b08_2F"
+   ]
+  },
+  {
+   "node": "Block_b09_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b09_1F.tscn",
+   "rect": [
+    1505.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b09_1f_in",
+    "b09_1f_up_foot"
+   ],
+   "next": [
+    "Block_b09_2F"
+   ]
+  },
+  {
+   "node": "Block_b09_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b09_2F.tscn",
+   "rect": [
+    1561.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b09_2f_up_foot",
+    "b09_2f_up_foot",
+    "b09_2f_down_foot"
+   ],
+   "next": [
+    "Block_b09_3F",
+    "Block_b09_1F"
+   ]
+  },
+  {
+   "node": "Block_b09_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b09_3F.tscn",
+   "rect": [
+    1617.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b09_3f_down_foot",
+    "b09_3f_down_foot"
+   ],
+   "next": [
+    "Block_b09_2F"
+   ]
+  },
+  {
+   "node": "Block_b10_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b10_1F.tscn",
+   "rect": [
+    1673.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b10_1f_in",
+    "b10_1f_up_foot"
+   ],
+   "next": [
+    "Block_b10_2F"
+   ]
+  },
+  {
+   "node": "Block_b10_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b10_2F.tscn",
+   "rect": [
+    1729.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b10_2f_up_foot",
+    "b10_2f_up_foot",
+    "b10_2f_down_foot"
+   ],
+   "next": [
+    "Block_b10_3F",
+    "Block_b10_1F"
+   ]
+  },
+  {
+   "node": "Block_b10_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b10_3F.tscn",
+   "rect": [
+    1785.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b10_3f_down_foot",
+    "b10_3f_down_foot"
+   ],
+   "next": [
+    "Block_b10_2F"
+   ]
+  },
+  {
+   "node": "Block_b11_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b11_1F.tscn",
+   "rect": [
+    1841.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b11_1f_in",
+    "b11_1f_up_foot"
+   ],
+   "next": [
+    "Block_b11_2F"
+   ]
+  },
+  {
+   "node": "Block_b11_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b11_2F.tscn",
+   "rect": [
+    1897.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b11_2f_up_foot",
+    "b11_2f_up_foot",
+    "b11_2f_down_foot"
+   ],
+   "next": [
+    "Block_b11_3F",
+    "Block_b11_1F"
+   ]
+  },
+  {
+   "node": "Block_b11_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b11_3F.tscn",
+   "rect": [
+    1953.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b11_3f_down_foot",
+    "b11_3f_down_foot"
+   ],
+   "next": [
+    "Block_b11_2F"
+   ]
+  },
+  {
+   "node": "Block_b12_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b12_1F.tscn",
+   "rect": [
+    2009.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b12_1f_in",
+    "b12_1f_up_foot"
+   ],
+   "next": [
+    "Block_b12_2F"
+   ]
+  },
+  {
+   "node": "Block_b12_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b12_2F.tscn",
+   "rect": [
+    2065.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b12_2f_up_foot",
+    "b12_2f_up_foot",
+    "b12_2f_down_foot"
+   ],
+   "next": [
+    "Block_b12_3F",
+    "Block_b12_1F"
+   ]
+  },
+  {
+   "node": "Block_b12_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b12_3F.tscn",
+   "rect": [
+    2121.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b12_3f_down_foot",
+    "b12_3f_down_foot"
+   ],
+   "next": [
+    "Block_b12_2F"
+   ]
+  },
+  {
+   "node": "Block_b13_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b13_1F.tscn",
+   "rect": [
+    2177.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b13_1f_in",
+    "b13_1f_up_foot"
+   ],
+   "next": [
+    "Block_b13_2F"
+   ]
+  },
+  {
+   "node": "Block_b13_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b13_2F.tscn",
+   "rect": [
+    2233.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b13_2f_up_foot",
+    "b13_2f_up_foot",
+    "b13_2f_down_foot"
+   ],
+   "next": [
+    "Block_b13_3F",
+    "Block_b13_1F"
+   ]
+  },
+  {
+   "node": "Block_b13_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b13_3F.tscn",
+   "rect": [
+    2289.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b13_3f_down_foot",
+    "b13_3f_down_foot"
+   ],
+   "next": [
+    "Block_b13_2F"
+   ]
+  },
+  {
+   "node": "Block_b14_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b14_1F.tscn",
+   "rect": [
+    2345.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b14_1f_in",
+    "b14_1f_up_foot"
+   ],
+   "next": [
+    "Block_b14_2F"
+   ]
+  },
+  {
+   "node": "Block_b14_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b14_2F.tscn",
+   "rect": [
+    2401.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b14_2f_up_foot",
+    "b14_2f_up_foot",
+    "b14_2f_down_foot"
+   ],
+   "next": [
+    "Block_b14_3F",
+    "Block_b14_1F"
+   ]
+  },
+  {
+   "node": "Block_b14_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b14_3F.tscn",
+   "rect": [
+    2457.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b14_3f_down_foot",
+    "b14_3f_down_foot"
+   ],
+   "next": [
+    "Block_b14_2F"
+   ]
+  },
+  {
+   "node": "Block_b15_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b15_1F.tscn",
+   "rect": [
+    2513.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b15_1f_in",
+    "b15_1f_up_foot"
+   ],
+   "next": [
+    "Block_b15_2F"
+   ]
+  },
+  {
+   "node": "Block_b15_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b15_2F.tscn",
+   "rect": [
+    2569.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b15_2f_up_foot",
+    "b15_2f_up_foot",
+    "b15_2f_down_foot"
+   ],
+   "next": [
+    "Block_b15_3F",
+    "Block_b15_1F"
+   ]
+  },
+  {
+   "node": "Block_b15_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b15_3F.tscn",
+   "rect": [
+    2625.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b15_3f_down_foot",
+    "b15_3f_down_foot"
+   ],
+   "next": [
+    "Block_b15_2F"
+   ]
+  },
+  {
+   "node": "Block_b16_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b16_1F.tscn",
+   "rect": [
+    2681.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b16_1f_in",
+    "b16_1f_up_foot"
+   ],
+   "next": [
+    "Block_b16_2F"
+   ]
+  },
+  {
+   "node": "Block_b16_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b16_2F.tscn",
+   "rect": [
+    2737.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b16_2f_up_foot",
+    "b16_2f_up_foot",
+    "b16_2f_down_foot"
+   ],
+   "next": [
+    "Block_b16_3F",
+    "Block_b16_1F"
+   ]
+  },
+  {
+   "node": "Block_b16_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b16_3F.tscn",
+   "rect": [
+    2793.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b16_3f_down_foot",
+    "b16_3f_down_foot"
+   ],
+   "next": [
+    "Block_b16_2F"
+   ]
+  },
+  {
+   "node": "Block_b17_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b17_1F.tscn",
+   "rect": [
+    2849.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b17_1f_in",
+    "b17_1f_up_foot"
+   ],
+   "next": [
+    "Block_b17_2F"
+   ]
+  },
+  {
+   "node": "Block_b17_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b17_2F.tscn",
+   "rect": [
+    2905.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b17_2f_up_foot",
+    "b17_2f_up_foot",
+    "b17_2f_down_foot"
+   ],
+   "next": [
+    "Block_b17_3F",
+    "Block_b17_1F"
+   ]
+  },
+  {
+   "node": "Block_b17_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b17_3F.tscn",
+   "rect": [
+    2961.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b17_3f_down_foot",
+    "b17_3f_down_foot"
+   ],
+   "next": [
+    "Block_b17_2F"
+   ]
+  },
+  {
+   "node": "Block_b18_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b18_1F.tscn",
+   "rect": [
+    3017.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b18_1f_in",
+    "b18_1f_up_foot"
+   ],
+   "next": [
+    "Block_b18_2F"
+   ]
+  },
+  {
+   "node": "Block_b18_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b18_2F.tscn",
+   "rect": [
+    3073.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b18_2f_up_foot",
+    "b18_2f_up_foot",
+    "b18_2f_down_foot"
+   ],
+   "next": [
+    "Block_b18_3F",
+    "Block_b18_1F"
+   ]
+  },
+  {
+   "node": "Block_b18_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_b18_3F.tscn",
+   "rect": [
+    3129.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "b18_3f_down_foot",
+    "b18_3f_down_foot"
+   ],
+   "next": [
+    "Block_b18_2F"
+   ]
+  },
+  {
+   "node": "Block_club_1F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_club_1F.tscn",
+   "rect": [
+    3185.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "club_1f_in",
+    "club_1f_up_foot"
+   ],
+   "next": [
+    "Block_club_2F"
+   ]
+  },
+  {
+   "node": "Block_club_2F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_club_2F.tscn",
+   "rect": [
+    3241.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "club_2f_up_foot",
+    "club_2f_up_foot",
+    "club_2f_down_foot"
+   ],
+   "next": [
+    "Block_club_3F",
+    "Block_club_1F"
+   ]
+  },
+  {
+   "node": "Block_club_3F",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_club_3F.tscn",
+   "rect": [
+    3297.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "club_3f_up_foot",
+    "club_3f_up_foot",
+    "club_3f_down_foot"
+   ],
+   "next": [
+    "Block_club_Roof",
+    "Block_club_2F"
+   ]
+  },
+  {
+   "node": "Block_club_Roof",
+   "scene": "res://scenes/interiors/celadon_blocks/Block_club_Roof.tscn",
+   "rect": [
+    3353.125,
+    -4.375,
+    13.75,
+    8.75
+   ],
+   "spawns": [
+    "club_roof_down_foot",
+    "club_roof_down_foot"
+   ],
+   "next": [
+    "Block_club_3F"
+   ]
+  }
+ ]
+}

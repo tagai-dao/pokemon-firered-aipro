@@ -67,6 +67,7 @@ var _pitch_near_rect: = Rect2()
 
 
 var _far: = 220.0
+var _hold_zoom := 0.0
 var _base_fov := 35.0
 var _trail_shot := 0.0
 var _mounted_shot := 0.0
@@ -298,7 +299,7 @@ func _process(delta: float) -> void :
 	elif is_instance_valid(clearing_owner):
 		focus = clearing_at
 	elif is_instance_valid(target):
-		focus = _drawn(target)
+		focus = _bounded(_drawn(target))
 	global_position = global_position.lerp(focus, 1.0 - exp( - follow_sharpness * delta))
 	var dist_rate: = 3.0
 	if zooming:
@@ -621,7 +622,7 @@ func _apply(delta: = 1.0 / 60.0) -> void :
 	_house_shot = lerpf(_house_shot, behind_house, 1.0 - exp(-4.0 * delta))
 	var p := deg_to_rad(lerpf(lerpf(lerpf(elevation, 20.0, _trail_shot), 58.0, _house_shot), 24.0, _flight_shot))
 	rotation.y = deg_to_rad(_yaw_off)
-	var d: = lerpf(_dist, minf(_dist, 8.8), _trail_shot) * (1.0 - _punch_cur)
+	var d: = lerpf(_dist, minf(_dist, 8.8), _trail_shot) * (1.0 - _punch_cur - _hold_zoom)
 	d = lerpf(d, 12.5, _flight_shot)
 	var side := maxf(2.1 * _mounted_shot, 3.5 * _flight_shot) + 1.6 * _gym_shot
 	camera.position = Vector3(side, sin(p) * d + 0.65 * _trail_shot + maxf(0.45 * _mounted_shot, 1.25 * _flight_shot), cos(p) * d)
@@ -633,3 +634,34 @@ func _apply(delta: = 1.0 / 60.0) -> void :
 	if attr:
 		attr.dof_blur_far_distance = _dist + dof_band
 		attr.dof_blur_near_distance = maxf(_dist - dof_band, 0.5)
+
+
+
+
+
+
+
+func _cast_k() -> float:
+	var b: = get_node_or_null("/root/Battle")
+	return float(b.cast_scale) if b != null and b.in_battle else 1.0
+
+
+
+
+func _bounded(p: Vector3) -> Vector3:
+	for b in get_tree().get_nodes_in_group("cam_bounds"):
+		if b.covers(p):
+			return b.clamp_point(p)
+	return p
+
+
+
+
+func _holding_clearing() -> bool:
+	return is_instance_valid(clearing_owner) and not _in_battle()
+
+
+
+
+func hold_zoom(zoom: float) -> void :
+	_hold_zoom = zoom

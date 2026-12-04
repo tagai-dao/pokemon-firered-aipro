@@ -9,6 +9,7 @@ const LEAF_SIZE: = 0.22
 
 var _mesh: QuadMesh
 var _base_mat: StandardMaterial3D
+var _tex: Array = []
 var _live: Array = []
 var _rig: Node3D
 var _wind_node: Node
@@ -27,7 +28,10 @@ func _ready() -> void :
 	_base_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	_base_mat.billboard_keep_scale = true
 	_base_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_base_mat.albedo_color = Color(0.5, 0.7, 0.28)
+	_base_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	_base_mat.albedo_color = Color.WHITE
+	for i in 3:
+		_tex.append(load("res://assets/textures/fx/leaf_green_%d.png" % i))
 
 
 func _process(delta: float) -> void :
@@ -59,7 +63,10 @@ func _spawn() -> void :
 	var mi: = MeshInstance3D.new()
 	mi.mesh = _mesh
 	var mat: = _base_mat.duplicate()
-	mat.albedo_color = Color(0.5, 0.7, 0.28).lerp(Color(0.75, 0.78, 0.35), _rng.randf())
+	mat.albedo_texture = _tex[_rng.randi() % _tex.size()]
+
+	mat.uv1_scale = Vector3(0.5, 1.0, 1.0)
+	mat.uv1_offset = Vector3(0.5 if _rng.randf() < 0.5 else 0.0, 0.0, 0.0)
 	mi.material_override = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)

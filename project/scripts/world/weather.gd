@@ -682,6 +682,16 @@ func start_move_rain(at: Vector2, radius: float, seconds: = 300.0) -> void :
 
 
 
+func clear_move_weather() -> void :
+	move_rain.clear()
+	sun.clear()
+	move_water.clear()
+	refresh()
+	_write_state()
+
+
+
+
 
 func start_sunny(at: Vector2, radius: float, seconds: = 300.0) -> void :
 	move_rain.clear()

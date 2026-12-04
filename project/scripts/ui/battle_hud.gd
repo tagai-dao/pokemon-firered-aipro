@@ -49,10 +49,24 @@ const PLATE_TELEPORT: = 160.0
 const MOVE_W: = 128.0
 const MOVE_H: = 46.0
 const MOVE_GAP: = 6.0
-const TOUCH_MOVE: = 128.0
-const TOUCH_ACTION: = 96.0
+
+
+
+const TOUCH_MOVE: = 92.0
+const TOUCH_DODGE: = 112.0
+
+
+const TOUCH_ROUND_FRAC: = 0.55
+
+const TOUCH_ROUND_LIFT: = 1.0
+const TOUCH_SWAP_W: = 72.0
 const TOUCH_GAP: = 12.0
 const TOUCH_MARGIN: = 26.0
+
+
+
+const TOUCH_DIAMOND_X: = 0.56
+const TOUCH_DIAMOND_Y_GAP: = 0.6
 const ACTION_W: = 70.0
 const ACTION_H: = 46.0
 const ACTION_GAP: = 6.0
@@ -346,36 +360,46 @@ func _kb_layout() -> void :
 func _touch_layout() -> void :
 	var k: = _ui_scale()
 	var ms: = Controls.touch_target_scale(TOUCH_MOVE)
-	var az: = Controls.touch_target_scale(TOUCH_ACTION)
+	var ds: = Controls.touch_target_scale(TOUCH_DODGE)
 	var s: = TOUCH_MOVE * ms
-	var a: = TOUCH_ACTION * az
+	var d: = TOUCH_DODGE * ds
+	var r: = d * TOUCH_ROUND_FRAC
 	var gap: = TOUCH_GAP * ms
 	var margin: = TOUCH_MARGIN * k
-	var grid: = 2.0 * s + gap
-	var gx: = - margin - grid
-	var gy: = - margin - grid
+
+	var dodge: = Rect2( - margin - d, - margin - d, d, d)
+	_put(_sprint_btn, Vector2(1, 1), dodge)
+
+	var dy: = s + gap * TOUCH_DIAMOND_Y_GAP
+	var dx: = (s + gap) * TOUCH_DIAMOND_X
+	var cx: = dodge.position.x - gap * 1.5 - s * 0.5 - dx
+	var cy: = - margin - s * 0.5 - dy
+	var spots: = [Vector2(0, dy), Vector2(dx, 0), Vector2( - dx, 0), Vector2(0, - dy)]
 	var toff: = Vector2(10.0, -10.0) * ms
 	for i in 4:
-		var col: = i % 2
-		var row: = i / 2
-		var cp: = Vector2(gx + col * (s + gap), gy + row * (s + gap))
+		var cp: = Vector2(cx, cy) + (spots[i] as Vector2) - Vector2(s, s) * 0.5
 		_put(_moves[i], Vector2(1, 1), Rect2(cp, Vector2(s, s)))
 		_put(_back[i], Vector2(1, 1), Rect2(cp + toff, Vector2(s, s)))
-	var col_x: = gx - gap - a
-	var col_top: = gy + (grid - (2.0 * a + gap))
-	_put(_jump_btn, Vector2(1, 1), Rect2(col_x, col_top, a, a))
-	_put(_sprint_btn, Vector2(1, 1), Rect2(col_x, col_top + a + gap, a, a))
-	_jump_btn.set("touch_style", true)
-	_sprint_btn.set("touch_style", true)
-	var pill_w: = TOUCH_ACTION * az
-	var pill_h: = 44.0 * k
-	var py: = gy - gap - pill_h
-	_put(_items_btn, Vector2(1, 1), Rect2(gx + grid - pill_w, py, pill_w, pill_h))
-	_put(_party_btn, Vector2(1, 1), Rect2(gx + grid - 2.0 * pill_w - gap, py, pill_w, pill_h))
-	_put(_swap_btn, Vector2(1, 1), Rect2(gx + grid - 3.0 * pill_w - 2.0 * gap, py, pill_w, pill_h))
-	_party_btn.set("touch_style", true)
-	_items_btn.set("touch_style", true)
-	_swap_btn.set("touch_style", true)
+
+	var rx: = dodge.get_center().x - r * 0.5
+	var up_gap: = r * TOUCH_ROUND_LIFT
+	var party_y: = dodge.position.y - up_gap - r
+	_put(_party_btn, Vector2(1, 1), Rect2(rx, party_y, r, r))
+	_put(_items_btn, Vector2(1, 1), Rect2(rx, party_y - gap * 1.5 - r, r, r))
+
+	var bottom: = Vector2(cx, cy) + (spots[0] as Vector2)
+	var sw: = TOUCH_SWAP_W * ms
+	var sh: = 44.0 * k
+	_put(_swap_btn, Vector2(1, 1), Rect2(bottom.x - s * 0.5 - gap - sw, bottom.y - sh * 0.5, sw, sh))
+
+	_put(_jump_btn, Vector2(1, 1), Rect2(0, 0, 0, 0))
+	for b: Control in [_party_btn, _items_btn, _swap_btn, _sprint_btn, _jump_btn]:
+		b.set("touch_style", true)
+
+
+
+func loadout_available() -> bool:
+	return _loadouts != null and _loadouts.shown()
 
 
 
@@ -395,6 +419,8 @@ func cluster_rect() -> Rect2:
 	if not Controls.is_touch():
 		bots.append(_items_btn)
 		bots.append(_party_btn)
+	else:
+		bots.append_array([_items_btn, _party_btn, _swap_btn])
 	for b: Control in bots:
 		if b != null and b.visible:
 			rects.append(Rect2(b.position, b.size))
@@ -863,6 +889,8 @@ class TrainerPanel extends Control:
 	func slot_state(i: int) -> String:
 		if i < 0 or i >= Game.party.size():
 			return "empty"
+		if Game.party[i].egg:
+			return "locked"
 		if float(Game.party[i].hp) <= 0.0:
 			return "fainted"
 		if Battle.in_battle and Game.is_out(i):
@@ -902,14 +930,19 @@ class TrainerPanel extends Control:
 	func _draw() -> void :
 		var r: = Rect2(Vector2.ZERO, size)
 		UI.rounded(self, Rect2(r.position + Vector2(0, 3), r.size), Color(0, 0, 0, 0.4), 7)
-		UI.rounded(self, r, Color("#10282e"), 12, 1.0, Color("#50746e"))
+		UI.rounded(self, r, Color(UiKit.SLATE_900, 0.9), 7, 2.0, UiKit.SLATE_700)
 		var bar: = Rect2(size.x - 6.0, 8.0, 6.0, size.y - 16.0) if foe else Rect2(0, 8.0, 6.0, size.y - 16.0)
 		UI.rounded(self, bar, UiKit.accent_border() if not foe else FOE_BLUE, 3)
 		var nm: = foe_name() if foe else player_name()
 		drawn_name = nm
 		var tx: = PANEL_PAD
 		var tw: = size.x - PANEL_PAD * 2.0
-		UI.text(self, Vector2(tx, 26.0), nm, 20, UI.COL_WHITE, 4, 
+
+		var fs: = 20
+		var tf: Font = UiKit.title_font()
+		while fs > 13 and tf and tf.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > tw:
+			fs -= 1
+		UI.text(self, Vector2(tx, 26.0), nm, fs, UI.COL_WHITE, 4,
 			HORIZONTAL_ALIGNMENT_RIGHT if foe else HORIZONTAL_ALIGNMENT_LEFT, tw, UiKit.title_font())
 		var cap: = int(Battle.trainer_battle.get("roster", 0))
 		if cap > 0 and not foe:
@@ -928,7 +961,7 @@ class TrainerPanel extends Control:
 		if st == "empty":
 			_dashed(r, Color(1, 1, 1, 0.3))
 			return
-		UI.rounded(self, r, Color("#203b43"), 6, 1.0, Color("#50746e"))
+		UI.rounded(self, r, Color(UiKit.SLATE_800, 0.95), 5, 2.0, UiKit.SLATE_700)
 		UI.rounded(self, Rect2(p + Vector2(1, 1), Vector2(SLOT_S - 2, (SLOT_S - 2) * 0.5)), 
 			Color(UiKit.SLATE_700, 0.55), 4)
 		var c: = r.get_center()
@@ -980,7 +1013,7 @@ class PortraitChip extends Control:
 	func _draw() -> void :
 		var r: = Rect2(Vector2.ZERO, size)
 		UI.rounded(self, Rect2(r.position + Vector2(0, 3), r.size), Color(0, 0, 0, 0.4), 7)
-		UI.rounded(self, r, Color("#10282e"), 12, 1.0, Color("#50746e"))
+		UI.rounded(self, r, Color(UiKit.SLATE_900, 0.9), 7, 2.0, UiKit.SLATE_700)
 		if _tex != null:
 
 			var w: = float(_tex.get_width())
@@ -1420,8 +1453,16 @@ class MoveButton extends Control:
 	func pp_cost() -> int:
 		return int(round(Dex.pp_cost(_move()))) if move_id() != "" else 0
 
+
+
+	func struggling() -> bool:
+		var p: Node = Battle.partner
+		return Battle.safari == null and move_id() != "" and is_instance_valid(p) and p.combat.out_of_pp()
+
 	func pp_text() -> String:
 		var p: Node = Battle.partner
+		if struggling():
+			return "STRUGGLE"
 		if is_instance_valid(p) and int(p.pp_max) <= 0:
 			return "0 PP"
 		return "−%d PP" % pp_cost()
@@ -1442,8 +1483,16 @@ class MoveButton extends Control:
 		var p: = _touch_held()
 		return Vector3(TOUCH_A_PRESSED if p else TOUCH_A, 1.0 if p else 0.86, 1.0 if p else 0.95)
 
+
 	func _name_fs() -> int:
-		return 21 if touch() else 14
+		if not touch():
+			return 14
+		var nm: = _name()
+		var maxw: = size.x - 16.0
+		var fs: = 21
+		while fs > 14 and nm != "" and UI.text_width(nm, fs, UiKit.title_font()) > maxw:
+			fs -= 1
+		return fs
 
 	func _fit_name(nm: String) -> String:
 		var fs: = _name_fs()
@@ -1482,7 +1531,23 @@ class MoveButton extends Control:
 		var id: = move_id()
 		if Battle.safari != null:
 			return String(Battle.safari.slot(index).get("name", "")) if id != "" else ""
+		if id in GRAB_IDS and _holding():
+			return _moves().grip_action_name(Battle.partner)
 		return tr(String(Dex.move(id).get("name", id))) if id != "" else ""
+
+
+	const GRAB_IDS: = ["bind", "wrap", "clamp"]
+	func _moves() -> Node:
+		return get_node("/root/Moves")
+
+	func _holding() -> bool:
+		return Battle.safari == null and is_instance_valid(Battle.partner) and _moves().grip_of(Battle.partner) != null
+
+
+	func _hold_locked() -> bool:
+		var id: = move_id()
+		return id != "" and id not in GRAB_IDS and _holding()\
+		and not _moves().usable_while_holding(Battle.partner, Dex.move_for(id, Battle.partner.species))
 
 
 	static func _tick(t: float, delta: float, secs: float) -> float:
@@ -1497,6 +1562,8 @@ class MoveButton extends Control:
 		var p: Node = Battle.partner
 		var id: = move_id()
 		if not is_instance_valid(p) or id == "":
+			return [0.0, -1.0]
+		if id in GRAB_IDS and _holding():
 			return [0.0, -1.0]
 		var cd: = float(p.move_cd.get(id, 0.0))
 		var use_gcd: = float(p.gcd_t) > cd
@@ -1546,7 +1613,7 @@ class MoveButton extends Control:
 	func _disabled() -> float:
 		if _press_t >= 0.0:
 			return _ease_out(clampf(_press_t / PRESS_SECS, 0.0, 1.0))
-		return 1.0 if _cooling else 0.0
+		return 1.0 if _cooling or _hold_locked() else 0.0
 
 	func press_snap(with_sfx: = true) -> void :
 		_press_t = 0.0
@@ -1611,7 +1678,7 @@ class MoveButton extends Control:
 		var tcol: = Dex.type_color(ty)
 		var style: = type_style(ty)
 		var p: Node = Battle.partner
-		var afford: bool = p.pp_max >= pp_cost()
+		var afford: bool = p.pp_max >= pp_cost() or struggling()
 		var tired: bool = p.stamina < Dex.fatigue(mv)
 		var selected: bool = p.selected_move == id and not back
 		if touch() and _ready_t >= 0.0:
@@ -1855,7 +1922,9 @@ class MoveButton extends Control:
 		var y: = size.y - h - 4.0 if touch() else size.y - h - 4.0
 		UI.rounded(self, Rect2(x, y, w, h), Color(UiKit.SLATE_900, 0.82 * alpha), 3)
 		var col: = Color(0.85, 0.9, 1.0)
-		if not afford:
+		if struggling():
+			col = Color(1, 0.6, 0.3)
+		elif not afford:
 			col = Color(1, 0.4, 0.35)
 		elif tired:
 			col = Color(1, 0.7, 0.3)
@@ -1934,7 +2003,14 @@ class MoveButton extends Control:
 			UI.text_center(self, Vector2(size.x * 0.5, size.y * 0.5 + 6.0), "—", 16, Color(1, 1, 1, 0.3), 0)
 			return
 		var n: int = Game.item_count(id)
-		var dim: = n <= 0
+		var ic: Array = Progression.item_cooldown()
+		var cooling: = float(ic[0]) > 0.0
+		var dim: = n <= 0 or cooling
+		if cooling:
+
+			var w: = size.x * clampf(1.0 - float(ic[1]), 0.0, 1.0)
+			if w > 0.5:
+				UI.rounded(self, Rect2(0, 0, w, size.y), Color(UiKit.AMBER, 0.38 * a.x), minf(rad, w * 0.5))
 		var icon_r: = minf(size.x, size.y) * (0.34 if touch() else 0.3)
 		UI.item_icon(self, id, Rect2(Vector2(size.x * 0.5 - icon_r, size.y * 0.5 - icon_r - 4.0), Vector2(icon_r, icon_r) * 2.0), dim)
 		var nm: = tr(ItemsData.item_name(id))
@@ -1942,7 +2018,9 @@ class MoveButton extends Control:
 		while nm.length() > 1 and UI.text_width(nm + "…", fs) > size.x - 30.0:
 			nm = nm.substr(0, nm.length() - 1)
 		UI.text_center(self, Vector2(size.x * 0.5, size.y - 14.0), nm, fs, Color(1, 1, 1, 0.85 if not dim else 0.4), 3)
-		UI.text_center(self, Vector2(size.x - 14.0, 12.0), "×%d" % n, 10, Color(1, 0.6, 0.6) if dim else Color.WHITE, 2)
+		UI.text_center(self, Vector2(size.x - 14.0, 12.0), "×%d" % n, 10, Color(1, 0.6, 0.6) if n <= 0 else Color.WHITE, 2)
+		if cooling:
+			UI.text_center(self, Vector2(size.x * 0.5, size.y * 0.5 + 2.0), "%.1f" % float(ic[0]), 16 if touch() else 14, Color.WHITE, 4)
 
 
 
@@ -2033,16 +2111,29 @@ class ItemsButton extends ActionPill:
 	func glyph() -> String:
 		return Controls.key_label("items_page")
 
+
+	func cooldown_state() -> Array:
+		return Progression.item_cooldown()
+
+	func _process(_d: float) -> void :
+		ring = UiKit.AMBER if float(cooldown_state()[0]) > 0.0 else Color.WHITE
+
 	func _draw() -> void :
 		if Controls.is_touch() and touch_style:
 			var p: bool = Controls.items_page_held()
 			var h: = get_parent()
 			var held: bool = h != null and h.has_method("touch_held") and bool(h.touch_held("items_page"))
 			var a: = TOUCH_A_PRESSED if (p or held) else TOUCH_A
-			var r: = Rect2(Vector2.ZERO, size)
-			UI.rounded(self, Rect2(r.position + Vector2(0, 3), r.size), Color(0, 0, 0, 0.4), 7)
-			UI.rounded(self, r, Color(UiKit.SLATE_800, a), 7, 2.0, Color(UiKit.AMBER, 0.9))
-			UI.text_center(self, Vector2(size.x * 0.5, size.y * 0.5 + 6.0), "ITEMS", 13, Color(1, 1, 1, 1.0), 3)
+			UI.round_button(self, size, Color(UiKit.SLATE_800, a), Color(UiKit.AMBER, 0.9))
+			var st: = cooldown_state()
+			var cooling: = float(st[0]) > 0.0
+			UI.item_icon(self, "potion", Rect2(size * 0.2, size * 0.6), cooling)
+			if cooling:
+
+				var c: = size * 0.5
+				var rr: = minf(size.x, size.y) * 0.5 - 3.0
+				draw_arc(c, rr, - PI * 0.5, - PI * 0.5 + TAU * (1.0 - float(st[1])), 48, Color(UiKit.AMBER, 0.95), 4.0, true)
+				UI.text_center(self, Vector2(size.x * 0.5, size.y * 0.5 + 6.0), "%.1f" % float(st[0]), 14, Color.WHITE, 3)
 			return
 		super._draw()
 
@@ -2057,14 +2148,25 @@ class PartyButton extends ActionPill:
 	func glyph() -> String:
 		return Controls.key_label("party_ring")
 
+
+	func cooldown_state() -> Array:
+		var t: float = Battle.free_switch_t
+		if t <= 0.0:
+			return [0.0, -1.0]
+		return [t, 1.0 - clampf(t / Battle.FREE_SWITCH_WINDOW, 0.0, 1.0)]
+
+	func _process(_d: float) -> void :
+		ring = Color(0.35, 0.85, 0.45, 0.95) if Battle.free_switch_t > 0.0 else Color.WHITE
+
 	func _draw() -> void :
 		var touch: = Controls.is_touch() and touch_style
 		var r: = Rect2(Vector2.ZERO, size)
+		var free: float = Battle.free_switch_t
 		if touch:
-			UI.rounded(self, Rect2(r.position + Vector2(0, 3), r.size), Color(0, 0, 0, 0.4), 7)
-			UI.rounded(self, r, Color(UiKit.SLATE_800, TOUCH_A), 7, 2.0, Color(ring, 0.9))
-			UI.ball_icon(self, Rect2(8, size.y * 0.5 - 11.0, 22, 22))
-			UI.text_center(self, Vector2(size.x * 0.5 + 12.0, size.y * 0.5 + 5.0), "POKéMON", 12, Color.WHITE, 3)
+			UI.round_button(self, size, Color(UiKit.SLATE_800, TOUCH_A), Color(Color(0.35, 0.85, 0.45) if free > 0.0 else ring, 0.9))
+			UI.ball_icon(self, Rect2(size * 0.2, size * 0.6))
+			if free > 0.0:
+				UI.text_center(self, Vector2(size.x * 0.5, size.y * 0.5 + 24.0), "%.1f" % free, 14, Color.WHITE, 3)
 			return
 		super._draw()
 		UI.ball_icon(self, Rect2(size.x - 24.0, 2, 22, 22))

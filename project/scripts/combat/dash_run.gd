@@ -10,8 +10,10 @@ const BASE_RUN: = 4.5
 const DEFAULT_RUN: = 1.5
 
 
+
+
 const DEFAULT_LUNGE: = 1.0
-const DEFAULT_LUNGE_T: = 0.14
+const LUNGE_PEAK: = 2.0
 
 const ANIM_X: = 2.2
 
@@ -24,19 +26,17 @@ static func uses_run(mv: Dictionary) -> bool:
 
 
 
-static func build(mv: Dictionary, plan: float, speed_factor: float) -> Dictionary:
+
+
+static func build(mv: Dictionary, plan: float, speed_factor: float, scale: = 1.0) -> Dictionary:
 	var sf: = maxf(speed_factor, 0.001)
-	var v: = BASE_RUN * float(mv.get("run", DEFAULT_RUN)) * sf
-	var l: = clampf(float(mv.get("lunge", DEFAULT_LUNGE)), 0.01, maxf(plan, 0.01))
-	var t_l: = maxf(float(mv.get("lunge_t", DEFAULT_LUNGE_T)), 0.01) / sf
+	var v: = BASE_RUN * float(mv.get("run", DEFAULT_RUN)) * sf * scale
+	var l: = clampf(DEFAULT_LUNGE * scale, 0.01, maxf(plan, 0.01))
 
 
-
-
-	t_l = minf(t_l, l / maxf(v, 0.001))
+	var t_l: = 2.0 * l / ((1.0 + LUNGE_PEAK) * maxf(v, 0.001))
 	var run_d: = maxf(plan - l, 0.0)
 	var t_run: = run_d / maxf(v, 0.001)
-
 	var a: = minf(v * t_l / l, 1.0)
 	return {"v": v, "run_d": run_d, "t_run": t_run, "l": l, "t_l": t_l, "a": a, 
 		"total": t_run + t_l, "peak": l * (2.0 - a) / t_l, "plan": maxf(plan, 0.01)}

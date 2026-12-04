@@ -100,7 +100,7 @@ func render_scale(short_edge: float) -> float:
 	if mobile_web:
 		# Only the 3D viewport is downsampled. Preserve the old scene pixel
 		# budget independently of the sharper HUD and the phone orientation.
-		var compact := bool(JavaScriptBridge.eval("!!(window.aiproCompactScene?.())"))
+		var compact := OS.has_feature("web") and bool(JavaScriptBridge.eval("!!(window.aiproCompactScene?.())"))
 		var pixels := maxf(1.0, float(get_window().size.x) * get_window().size.y)
 		return minf(LOW_RENDER_SCALE, LOW_RENDER_SCALE * sqrt((320000.0 if compact else 650000.0) / pixels))
 	if resolution > 0 and not OS.has_feature("mobile"):

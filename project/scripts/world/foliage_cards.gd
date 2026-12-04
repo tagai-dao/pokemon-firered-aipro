@@ -58,7 +58,6 @@ static func _sort(data: Dictionary) -> Dictionary:
 		if plant.get("wall_cover", false): stats.bushes += 1
 	for key in groups:
 		groups[key]["buffer"] = PackedFloat32Array(groups[key].rows)
-		groups[key].erase("rows")
 	return {"groups": groups, "stats": stats}
 
 
@@ -104,7 +103,7 @@ func build(prop_root: Node3D, data: Dictionary, tick: = Callable(), off_thread: 
 		if not old.has_meta("geoms"): continue
 		var is_bush: = false
 		for geom in old.get_meta("geoms"):
-			is_bush = is_bush or (geom.mesh != null and geom.mesh.resource_path.contains("berry_bush_full.glb"))
+			is_bush = is_bush or (geom is MeshInstance3D and geom.mesh != null and geom.mesh.resource_path.contains("berry_bush_full.glb"))
 		if not is_bush: continue
 		for geom in old.get_meta("geoms"):
 			geom.visible = false

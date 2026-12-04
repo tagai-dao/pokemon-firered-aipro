@@ -14,8 +14,10 @@ var generation: = 0
 var turn: = false
 var water: = false
 var _frame_time: = 0.025
-var _source_top: = 280.0
-var _source_height: = 220.0
+
+
+var _source_top: = 0.0
+var _source_height: = 110.0
 var size_mult: = 1.0
 var _t: = 0.0
 var anchor: = Vector3.ZERO

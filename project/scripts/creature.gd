@@ -13,6 +13,8 @@ enum Behaviour{PASSIVE, FLEE, AGGRESSIVE}
 
 enum Mode{WANDER, BATTLE_AI, PLAYER, FAINTED, IDLE, FOLLOW, DUMMY, REMOTE, PUPPET}
 
+const FIGHT_MODES: = [Mode.BATTLE_AI, Mode.PLAYER, Mode.DUMMY, Mode.REMOTE, Mode.PUPPET]
+
 
 
 
@@ -26,6 +28,7 @@ const ROLE_COLORS: = {"auto": Color(0.9, 0.9, 0.9), "brawler": Color(1.0, 0.45, 
 	"caster": Color(0.45, 0.7, 1.0), "flyer": Color(0.5, 0.95, 0.6)}
 
 const Dex: = preload("res://scripts/dex.gd")
+const ItemsData: = preload("res://scripts/items.gd")
 const StatCalc: = preload("res://scripts/stats/stat_calc.gd")
 const DashRun: = preload("res://scripts/combat/dash_run.gd")
 const PokemonSprites: = preload("res://scripts/pokemon_sprites.gd")
@@ -43,6 +46,7 @@ const PmdFx: = preload("res://scripts/vfx_pmd.gd")
 const Flail: = preload("res://scripts/flail.gd")
 const BodySize: = preload("res://scripts/combat/body_size.gd")
 const GRAVITY: = 20.0
+const TRAMPOLINE_MIN_FALL: = 2.5
 
 const SQUASH_RECOVER: = 2.6
 
@@ -91,6 +95,13 @@ var static_uid: = ""
 var static_arena_center: = Vector3.INF
 var static_arena_size: = Vector2.ZERO
 
+var static_arena_lead: = Vector3.INF
+
+var static_wide_camera: = false
+
+var boss_adds: Array = []
+var boss_ai_tier: = ""
+
 
 
 var mon: RefCounted
@@ -103,6 +114,8 @@ var mode: Mode = Mode.WANDER:
 		if value != Mode.WANDER:
 			_amb_end()
 			_asleep = false
+		if value in FIGHT_MODES and is_inside_tree():
+			PokemonSprites.want_full(look_species(), is_shiny())
 		mode = value
 		_refresh_draw_mode()
 var facing: = Vector3(0, 0, 1)
@@ -553,6 +566,8 @@ func _ready() -> void :
 	refresh_label()
 	Creatures.add(self)
 	_refresh_draw_mode()
+	if mode in FIGHT_MODES:
+		PokemonSprites.want_full(look_species(), is_shiny())
 
 
 
@@ -640,16 +655,45 @@ func apply_look() -> void :
 	_pmd_hop_t = -1.0
 	_pmd_hop_was_air = false
 	_pmd_anchor = Vector2(0.0, float(_look.get("offset_y", 0.0)))
+	_look_base = _look
+	if combat != null:
+		combat.locomotion = Dex.locomotion(look_species())
+		combat.weight_kg = Dex.weight_kg(look_species())
+	_apply_cast_scale()
+
+
+
+
+
+var cast_scale: = 1.0
+var _look_base: = {}
+
+
+func set_cast_scale(k: float) -> void :
+	if is_equal_approx(k, cast_scale):
+		return
+	cast_scale = k
+	if not _look_base.is_empty():
+		_apply_cast_scale()
+
+
+func _apply_cast_scale() -> void :
+	_look = _look_base
+	if not is_equal_approx(cast_scale, 1.0):
+		_look = _look_base.duplicate()
+		_look["pixel_size"] = float(_look_base.get("pixel_size", 0.045)) * cast_scale
+		_look["visible_m"] = float(_look_base.get("visible_m", 1.0)) * cast_scale
+	if sprite != null:
+		sprite.pixel_size = float(_look.get("pixel_size", sprite.pixel_size))
 	_fit_look()
 	_refresh_model_visual()
 	if combat != null:
+
 		combat.jump_height = Dex.jump_height(look_species())
 		combat.jump_time = Combatant.jump_time_for(combat.jump_height)
-		combat.locomotion = Dex.locomotion(look_species())
-		combat.weight_kg = Dex.weight_kg(look_species())
 		var fh: = Dex.fly_height(look_species())
 		if fh > 0.0:
-			combat.fly_height = fh
+			combat.fly_height = fh * cast_scale
 
 
 
@@ -665,7 +709,7 @@ func _fit_look() -> void :
 
 
 func _fit_body(vis: float) -> void :
-	_body_radius = BodySize.radius(look_species())
+	_body_radius = BodySize.radius(look_species()) * cast_scale
 	var cs: = get_node_or_null("CollisionShape3D") as CollisionShape3D
 	if cs == null:
 		return
@@ -1252,7 +1296,7 @@ func style_a_attack(dir: Vector3, stop: float) -> void :
 func _play_pin_pose(pin: Dictionary) -> void :
 	var name: = String(pin.get("atk_pose", ""))
 	var a: Dictionary = _pmd().get(name, {})
-	if name == "" or a.is_empty():
+	if name == "" or a.is_empty() or a.texture == null:
 		return
 	var frames: = maxi(int(a.get("frames", 1)), 1)
 	var frame: = clampi(int(float(pin.get("atk_phase", 0.55)) * float(frames)), 0, frames - 1)
@@ -1966,9 +2010,13 @@ func _physics_body(delta: float) -> void :
 			combat.remote_intent.slot = -1
 		Mode.FOLLOW:
 
-			want = _act_logic(delta) if act != Act.NONE else _follow_logic(delta)
 
-			if _bump_t > 0.0:
+			if piloted:
+				want = _pilot_logic()
+			else:
+				want = _act_logic(delta) if act != Act.NONE else _follow_logic(delta)
+
+			if _bump_t > 0.0 and not piloted:
 				want += _bump_vel * (_bump_t / BUMP_TIME)
 				_bump_t = maxf(0.0, _bump_t - delta)
 
@@ -1992,11 +2040,15 @@ func _physics_body(delta: float) -> void :
 		_update_water_platform()
 
 
-	if _trampoline != null and _was_airborne and _trampoline.has_method("bounce"):
+
+	if _trampoline != null and _was_airborne and fall > TRAMPOLINE_MIN_FALL and _trampoline.has_method("bounce"):
 		_trampoline.bounce(self)
 	elif _on_water_platform and _was_airborne and _water_platform != null\
 	and _water_platform.has_method("landed"):
-		_water_platform.landed(clampf(fall / 5.0, 0.35, 1.1))
+
+
+		var heft: = clampf(sqrt(combat.weight_kg / 120.0), 0.2, 1.0) if combat != null else 1.0
+		_water_platform.landed(clampf(fall / 5.0, 0.35, 1.1) * heft)
 
 
 
@@ -2445,6 +2497,11 @@ func _zone_wild_pois() -> Array:
 			_wild_pois_cache = (w.get("data") as Dictionary).get("wild_pois", [])
 			_wild_pois_ready = true
 			break
+
+		if n.has_meta("wild_pois"):
+			_wild_pois_cache = n.get_meta("wild_pois")
+			_wild_pois_ready = true
+			break
 		n = n.get_parent()
 	return _wild_pois_cache
 
@@ -2594,6 +2651,8 @@ func make_wounded(cond: String) -> void :
 	if not WildWoundedScript.is_condition(cond):
 		return
 	wounded = cond
+	if mon != null:
+		mon.make_good_specimen()
 	is_wild = false
 	remove_from_group("wild")
 	add_to_group("wounded")
@@ -2883,6 +2942,48 @@ const BUMP_TIME: = 0.1
 const NIGHT_SPEED: = 0.5
 
 const BUBBLE_REPEAT: = 0.9
+
+
+
+
+
+
+var piloted: = false:
+	set(v):
+		piloted = v
+		var cs: = get_node_or_null("CollisionShape3D") as CollisionShape3D
+		if cs != null and cs.shape is CapsuleShape3D:
+			(cs.shape as CapsuleShape3D).radius = minf(_body_radius, PILOT_RADIUS) if v else _body_radius
+const PILOT_RADIUS: = 0.34
+
+
+var pilot_push: = Vector3.ZERO
+
+
+
+
+const PILOT_LEASH: = 10.0
+
+
+func _pilot_logic() -> Vector3:
+	if pilot_push != Vector3.ZERO:
+		return pilot_push
+	var p = get_tree().get_first_node_in_group("player")
+	if p == null or not p.controls_enabled or _game().is_busy():
+		return Vector3.ZERO
+	var input: = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var yaw: float = p._camera_yaw()
+	if yaw != 0.0:
+		input = input.rotated( - deg_to_rad(yaw))
+	var speed: float = p.run_speed if Input.is_action_pressed("run") else p.walk_speed
+	var want: = Vector3(input.x, 0.0, input.y) * speed
+
+
+	var away: = Vector3(global_position.x - p.global_position.x, 0.0, global_position.z - p.global_position.z)
+	if away.length() >= PILOT_LEASH and want.dot(away) > 0.0:
+		var out: = away.normalized()
+		want -= out * want.dot(out)
+	return want
 
 
 func _follow_logic(delta: float) -> Vector3:
@@ -3399,23 +3500,42 @@ func take_damage(amount: int, dir: Vector3, knock: = 8.0, opts: = {}) -> float:
 				src.enter_impact(imp, "attacker")
 
 
+
 	var hp_hit: = amount
-	var grip_hit: = -1
-	var bind: Node = combat.binding
-	if amount > 0 and is_instance_valid(bind) and bind.user == self and src != null and (src == bind.foe or combat.is_held_foe(src)):
-		hp_hit = maxi(1, int(ceil(float(amount) * 0.5)))
-		grip_hit = mini(amount, hp_before)
+	var grab: Node = null
+	var grab_mv: Dictionary = {}
+	if amount > 0 and is_instance_valid(src):
+		var grabs: Array = []
+		if is_instance_valid(combat.binding):
+			grabs.append(combat.binding)
+		grabs.append_array(combat.extra_bindings)
+		for h in grabs:
+			if is_instance_valid(h) and h.user == self and h.foe == src and not h.reaching:
+				grab = h
+				break
+		if grab != null:
+			grab_mv = Dex.move_for(String(opts.get("move", "")) if opts is Dictionary else "", String(src.species))
+
+			if grab.ranged and String(grab_mv.get("kind", "")) in ["dash", "arc", "multi_arc"]:
+				hp_hit = maxi(1, int(ceil(float(amount) * 0.5)))
 
 	var endure: = combat.endure_t > 0.0 and not (opts is Dictionary and String(opts.get("kind", "")) == "destiny_bond")
+
+	if not endure and mon != null and String(mon.held) == "focus_band" and hp_hit >= hp and hp > 1\
+	and randf() < ItemsData.FOCUS_BAND_CHANCE and not (opts is Dictionary and String(opts.get("kind", "")) == "destiny_bond"):
+		endure = true
 	hp = maxi(hp - hp_hit, mini(hp, maxi(hp_floor, 1 if endure else 0)))
 	if endure and hp == 1 and hp_before > 1 and hp_hit >= hp_before:
 		_vfx().popup(head_pos(0.9), "ENDURED!", Color("ffe890"), 1.0, "status")
 		_vfx().timed_aura(self, "_gold", 0.6)
+	if grab != null and is_instance_valid(grab):
+		grab.foe_hit(src, grab_mv)
 	if is_instance_valid(combat.binding):
-		combat.binding.damaged(self, grip_hit if grip_hit >= 0 else maxi(0, hp_before - hp))
+		combat.binding.damaged(self)
 	if mon:
 		mon.hp = hp
-	var k: = dir * knock * Combatant.KNOCKBACK_SCALE
+
+	var k: = dir * knock * Combatant.KNOCKBACK_SCALE * sqrt(cast_scale)
 	if hp < hp_before:
 		damage_applied.emit(hp_before - hp, opts if opts is Dictionary else {})
 	combat.check_held_berry()
@@ -3425,7 +3545,7 @@ func take_damage(amount: int, dir: Vector3, knock: = 8.0, opts: = {}) -> float:
 		combat._knock = k
 
 
-	if amount > 0:
+	if amount > 0 and not (opts is Dictionary and bool(opts.get("grip", false))):
 
 
 		_vfx().flash_white(self, maxf(imp, 0.12))
@@ -3492,10 +3612,17 @@ func hide_label_for(secs: float) -> void :
 	refresh_label()
 
 
-func refresh_label() -> void :
+
+
+
+func hide_nameplate_now() -> void :
 	if _wild_nameplate != null:
 		_wild_nameplate.requested = false
 		_wild_nameplate.visible = false
+
+
+func refresh_label() -> void :
+	hide_nameplate_now()
 	if label == null:
 		return
 	if _callout_hide_until > Time.get_ticks_msec():
@@ -3516,7 +3643,7 @@ func refresh_label() -> void :
 	and friend < 0 and wounded == ""
 
 	var g: Node = _battle()
-	if g and g.in_battle and (g.allies.has(self) or self == g.wild):
+	if g and g.in_battle and (g.allies.has(self) or self == g.wild or g.extra_foes.has(self) or g.guest_allies.has(self)):
 		label.visible = false
 	var st: = ("  [%s]" % combat.status.to_upper()) if combat.status != "" else ""
 	if combat.wet:
@@ -4178,6 +4305,9 @@ func _pmd_play(name: String, oneshot: bool, hold: = -1, hold_dash: = false, hold
 		return
 	var a: Dictionary = _pmd().get(name, {})
 	if a.is_empty():
+		return
+	if a.texture == null:
+		PokemonSprites.want_full(look_species(), is_shiny())
 		return
 	_pmd_anim = name
 	_pmd_t = 0.0

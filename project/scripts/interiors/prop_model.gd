@@ -136,7 +136,19 @@ const PALETTE: = {
 
 @export var arena_clear: = false
 
+
+
+@export var collider_size: = Vector3.ZERO
+
 var arena_hidden: = false
+
+
+
+@export var water_disc: = Vector3.ZERO:
+	set(v):
+		water_disc = v
+		_rebuild()
+const WATER_MAT: = preload("res://resources/look/water.tres")
 
 
 func _ready() -> void :
@@ -166,6 +178,9 @@ func _flags_allow() -> bool:
 
 
 func arena_rect() -> Rect2:
+	if collider_size != Vector3.ZERO:
+		return Rect2(global_position.x - collider_size.x / 2.0, global_position.z - collider_size.z / 2.0,
+			collider_size.x, collider_size.z)
 	var inst: = get_node_or_null("_gen_model")
 	if inst == null:
 		return Rect2(global_position.x, global_position.z, 0.0, 0.0)
@@ -221,7 +236,7 @@ func _build() -> void :
 		"palette": pal, 
 		"billboard": billboard, 
 		"sway": 0.0, 
-		"collide": "box" if collide else "", 
+		"collide": "box" if collide and collider_size == Vector3.ZERO else "",
 
 
 		"stylize": not base.ends_with("gym_kit/"), 
@@ -229,6 +244,15 @@ func _build() -> void :
 	if model_stretch != Vector3.ONE:
 		inst.scale = Vector3.ONE * model_scale * model_stretch
 	inst.name = "_gen_model"
+	if collide and collider_size != Vector3.ZERO:
+		var sb: = StaticBody3D.new()
+		var cs: = CollisionShape3D.new()
+		var sh: = BoxShape3D.new()
+		sh.size = collider_size
+		cs.shape = sh
+		sb.add_child(cs)
+		add_child(sb)
+		sb.position = Vector3(0.0, collider_size.y / 2.0, 0.0)
 	if model_uv_scale != Vector2.ONE:
 		_uv_scale(inst)
 	if emission > 0.0:

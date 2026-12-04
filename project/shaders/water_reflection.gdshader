@@ -99,15 +99,16 @@ void fragment() {
 	// Crossing mask: where does the camera -> fragment ray meet the water plane? The mirror is
 	// only seen through water, so a ray that lands on land is clipped away. Use the unwarped
 	// footprint: the noise-warped shoreline would let a bank-foot mirror leak onto the bank.
-	float denom = world_pos.y - CAMERA_POSITION_WORLD.y;
+	vec3 cam_pos = INV_VIEW_MATRIX[3].xyz;   // not CAMERA_POSITION_WORLD: it fails to link on the S23's Adreno 740
+	float denom = world_pos.y - cam_pos.y;
 	if (denom > -0.0001) {
 		discard;
 	}
-	float t = (water_y - CAMERA_POSITION_WORLD.y) / denom;
+	float t = (water_y - cam_pos.y) / denom;
 	if (t <= 0.0 || t >= 1.0) {
 		discard;
 	}
-	vec3 cross = CAMERA_POSITION_WORLD + (world_pos - CAMERA_POSITION_WORLD) * t;
+	vec3 cross = cam_pos + (world_pos - cam_pos) * t;
 	vec2 p = cross.xz - water_centre;
 	if (sd_box(p, water_half) > 0.0) {
 		discard;

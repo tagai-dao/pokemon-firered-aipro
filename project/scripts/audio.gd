@@ -28,9 +28,9 @@ extends Node
 const ROOT: = "res://assets/audio/"
 const EXTS: = ["ogg", "mp3", "wav"]
 
-const LOOP_SLOTS: = ["music/mew_night", "music/tower_lounge", "music/tower_pulse", "music/pallet_town", "music/route_1", "music/indoors", "music/lab", "music/battle_wild", "music/evolution", "music/oak", "music/rival", "music/battle_trainer", 
+const LOOP_SLOTS: = ["music/league_entrance", "music/battle_champion", "music/hall_of_fame", "music/mew_night", "music/tower_lounge", "music/tower_pulse", "music/pallet_town", "music/route_1", "music/indoors", "music/lab", "music/battle_wild", "music/evolution", "music/oak", "music/rival", "music/battle_trainer",
 	"music/viridian", "music/viridian_forest", "music/route_3", "music/cave", "music/pewter_gym", "music/battle_gym_leader", "music/title", "music/pelago", "music/lavender_town", "sfx/weather/rain", 
-	"music/cerulean", "music/vermilion", "music/route_11", "music/route_24", "music/celadon", "music/game_corner", "music/rocket_hideout", "music/cinnabar", "music/silph_co", "music/silph_finale_approach", "music/silph_finale_boss", 
+	"music/cerulean", "music/vermilion", "music/route_11", "music/route_24", "music/celadon", "music/game_corner", "music/rocket_hideout", "music/cinnabar", "music/silph_co", "music/silph_finale_approach", "music/silph_finale_boss", "music/victory_road",
 	"sfx/gym/hum"]
 
 
@@ -105,6 +105,7 @@ var _jingle_slot: = ""
 var _paused_player: AudioStreamPlayer
 var _pending_fade: = 0.6
 var _jingle_gen: = 0
+var _hold_slots: = {}
 var _jingle_audible: = {}
 
 
@@ -385,7 +386,11 @@ func _music_stop(p: AudioStreamPlayer, slot: String, area: bool) -> void :
 
 
 
-func jingle(slot: String, interrupt: = false) -> void :
+
+
+func jingle(slot: String, interrupt: = false, hold: = false) -> void :
+	if hold:
+		_hold_slots[slot] = true
 	if interrupt:
 		_jingle_queue.push_front(slot)
 		if _jingle_active:
@@ -430,10 +435,12 @@ func _play_next_jingle() -> void :
 	_jingle.volume_db = 0.0
 	_jingle.play()
 
-	var secs: = 120.0 if slot in SUSTAIN_JINGLES\
+	var held: = _hold_slots.has(slot)
+	_hold_slots.erase(slot)
+	var secs: = 120.0 if slot in SUSTAIN_JINGLES or held\
 	else minf(float(JINGLE_CAPS.get(slot, JINGLE_MAX_SECS)), JINGLE_MAX_SECS)
 	var len_s: = st.get_length()
-	if _jingle_audible.has(slot):
+	if _jingle_audible.has(slot) and not held:
 		len_s = minf(float(_jingle_audible[slot]) + JINGLE_TAIL, len_s if len_s > 0.0 else INF)
 	if len_s > 0.0 and len_s < secs:
 		secs = len_s
@@ -695,3 +702,12 @@ func state() -> Dictionary:
 func _log(msg: String) -> void :
 	if debug_log:
 		print("[audio] %.2f %s" % [Time.get_ticks_msec() / 1000.0, msg])
+
+
+
+
+func _wav_frames(w: AudioStreamWAV) -> int:
+
+	var bytes_per_sample: = 1 if w.format == AudioStreamWAV.FORMAT_8_BITS else 2
+	var channels: = 2 if w.stereo else 1
+	return w.data.size() / (bytes_per_sample * channels)

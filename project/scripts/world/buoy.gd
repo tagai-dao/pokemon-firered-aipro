@@ -37,6 +37,9 @@ extends AnimatableBody3D
 
 @export var rock: = false
 
+
+@export var model: = ""
+
 const LAYERS: = 1 | 4
 const ORANGE: = Color(1.0, 0.52, 0.14)
 const WHITE: = Color(0.96, 0.97, 0.95)
@@ -227,6 +230,9 @@ func _build() -> void :
 func _build_rock(top: float) -> void :
 	wave_amp = 0.0
 	capacity_kg = 1000.0
+	if model != "" and ResourceLoader.exists(model):
+		_build_rock_model(top)
+		return
 	var stone: = StandardMaterial3D.new()
 	stone.albedo_color = Color(0.46, 0.43, 0.4)
 	stone.roughness = 0.95
@@ -269,6 +275,39 @@ func _build_rock(top: float) -> void :
 		var tm: = TorusMesh.new()
 		tm.inner_radius = radius * 1.12
 		tm.outer_radius = radius * 1.28
+		tm.rings = 32
+		tm.ring_segments = 6
+		var fm: = StandardMaterial3D.new()
+		fm.albedo_color = Color(0.9, 0.98, 1.0, 0.45)
+		fm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		fm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		tm.material = fm
+		_foam.mesh = tm
+		_foam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_foam)
+
+
+
+
+func _build_rock_model(top: float) -> void :
+	var inst: Node3D = (load(model) as PackedScene).instantiate()
+	add_child(inst)
+	var box: = AABB()
+	var first: = true
+	for mi in inst.find_children("*", "MeshInstance3D", true, false):
+		var a: AABB = (mi as MeshInstance3D).transform * (mi as MeshInstance3D).get_aabb()
+		box = a if first else box.merge(a)
+		first = false
+	var width: = maxf(maxf(box.size.x, box.size.z), 0.01)
+	var k: = radius * 2.0 / width
+	inst.scale = Vector3.ONE * k
+	inst.rotation.y = phase
+	inst.position = Vector3( - (box.position.x + box.size.x * 0.5) * k, top - box.end.y * k, - (box.position.z + box.size.z * 0.5) * k)
+	if foam:
+		_foam = MeshInstance3D.new()
+		var tm: = TorusMesh.new()
+		tm.inner_radius = radius * 1.0
+		tm.outer_radius = radius * 1.14
 		tm.rings = 32
 		tm.ring_segments = 6
 		var fm: = StandardMaterial3D.new()
@@ -414,6 +453,8 @@ func set_raised(on: bool, secs: = 0.9) -> Tween:
 
 
 func landed(impact: float) -> void :
+	if rock:
+		return
 	_vy -= impact
 	Audio.play_at("sfx/world/buoy", global_position, -5.0, 1.0 - clampf(impact, 0.0, 2.0) * 0.1)
 
@@ -421,6 +462,16 @@ func landed(impact: float) -> void :
 
 func add_load(kg: float) -> void :
 	_pending_kg += kg
+
+
+
+func _footprint_kg() -> float:
+	var kg: = 0.0
+	for b in get_tree().get_nodes_in_group("combatant"):
+		if b is Node3D and b.get("combat") != null and covers(b.global_position.x, b.global_position.z)\
+		and absf(b.global_position.y - global_position.y) < 2.0:
+			kg += float(b.combat.weight_kg)
+	return kg
 
 
 
@@ -442,11 +493,20 @@ func _physics_process(delta: float) -> void :
 	_y += _vy * delta
 
 
-	var want: = - sink_max if load_kg > capacity_kg else 0.0
+	var over: = load_kg > capacity_kg
+
+
+
+	if submerged and not over:
+		over = _footprint_kg() > capacity_kg
+	var want: = - sink_max if over else 0.0
 	_sink = lerpf(_sink, want, 1.0 - exp(-8.0 * delta))
 	global_position = _base + Vector3(0.0, _y + _sink - (1.0 - raised) * HIDE_DEPTH, 0.0)
 	collision_layer = LAYERS if raised > 0.02 else 0
-	var under: = global_position.y + thickness * 0.5 < water_y
+
+
+
+	var under: = _base.y + _sink - (1.0 - raised) * HIDE_DEPTH + thickness * 0.5 < water_y
 	if under != submerged:
 		submerged = under
 		if under:

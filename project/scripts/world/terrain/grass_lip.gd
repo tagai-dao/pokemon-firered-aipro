@@ -157,6 +157,7 @@ static func build(points: PackedVector2Array, normals: PackedVector2Array, top_a
 	var mm: = _multimesh(q, xs, cols)
 	var mmi: = MultiMeshInstance3D.new()
 	mmi.name = "GrassLip"
+	mmi.set_meta("grass_lip", true)
 	mmi.multimesh = mm
 	mmi.material_override = material()
 	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

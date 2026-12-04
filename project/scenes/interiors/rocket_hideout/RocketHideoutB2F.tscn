@@ -1,28 +1,28 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://m7wldfr8fec3" path="res://scripts/room.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://bpx1ckyte6svi" path="res://assets/textures/interior/floor_lab.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://v721ufpnetbw" path="res://assets/textures/interior/wall_steel.png" id="3"]
-[ext_resource type="Script" uid="uid://bb4cnwqjekehv" path="res://scripts/prop.gd" id="4"]
-[ext_resource type="Script" uid="uid://d1l5p7hown3so" path="res://scripts/interiors/prop_model.gd" id="5"]
-[ext_resource type="Texture2D" uid="uid://cakqddw413bpf" path="res://assets/textures/hideout/rocket_r.png" id="6"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/floor_lab.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/wall_steel.png" id="3"]
+[ext_resource type="Script" path="res://scripts/prop.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/interiors/prop_model.gd" id="5"]
+[ext_resource type="Texture2D" path="res://assets/textures/hideout/rocket_r.png" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="7"]
-[ext_resource type="Texture2D" uid="uid://cerermfgsa1w8" path="res://assets/sprites/npc_scientist.png" id="8"]
-[ext_resource type="Script" uid="uid://cg51640j4full" path="res://scripts/trainer.gd" id="9"]
-[ext_resource type="Texture2D" uid="uid://voyoq2xgwg3k" path="res://assets/sprites/npc_rocket_m.png" id="10"]
-[ext_resource type="Texture2D" uid="uid://drnj6yjmoiyij" path="res://assets/sprites/npc_ariana.png" id="11"]
-[ext_resource type="Script" uid="uid://cq5o0taun2ekv" path="res://scripts/world/static_mon.gd" id="12"]
-[ext_resource type="Script" uid="uid://cfra8s1cw4euk" path="res://scripts/world/sign_post.gd" id="13"]
-[ext_resource type="Script" uid="uid://duiuago7coixe" path="res://scripts/world/item_pickup.gd" id="14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_scientist.png" id="8"]
+[ext_resource type="Script" path="res://scripts/trainer.gd" id="9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_rocket_m.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_ariana.png" id="11"]
+[ext_resource type="Script" path="res://scripts/world/static_mon.gd" id="12"]
+[ext_resource type="Script" path="res://scripts/world/sign_post.gd" id="13"]
+[ext_resource type="Script" path="res://scripts/world/item_pickup.gd" id="14"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="15"]
-[ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="16"]
+[ext_resource type="Script" path="res://scripts/spawn_point.gd" id="16"]
 
-[node name="RocketHideoutB2F" type="Node3D" unique_id=2008923772]
+[node name="RocketHideoutB2F" type="Node3D" unique_id=50982756]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 0)
 metadata/music = "music/cave"
 metadata/env = "res://resources/look/rocket_hideout_env.tres"
 
-[node name="Room" type="Node3D" parent="." unique_id=1841459641]
+[node name="Room" type="Node3D" parent="." unique_id=1103621115]
 script = ExtResource("1")
 size = Vector2(42, 42)
 floor_texture = ExtResource("2")
@@ -32,9 +32,9 @@ exit_width = 0.0
 wainscot_height = 0.5
 wainscot_color = Color(0.18, 0.18, 0.24, 1)
 
-[node name="Props" type="Node3D" parent="." unique_id=717765851]
+[node name="Props" type="Node3D" parent="." unique_id=1782684246]
 
-[node name="HWall0" type="Node3D" parent="Props" unique_id=1180970316]
+[node name="HWall0" type="Node3D" parent="Props" unique_id=564188151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.75, 0, -9)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -43,7 +43,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap0" type="Node3D" parent="Props" unique_id=1663649757]
+[node name="HWallCap0" type="Node3D" parent="Props" unique_id=409237450]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.75, 1.3, -9)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -51,7 +51,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall1" type="Node3D" parent="Props" unique_id=529401190]
+[node name="HWall1" type="Node3D" parent="Props" unique_id=668743284]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 0, -9)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -60,7 +60,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap1" type="Node3D" parent="Props" unique_id=131343845]
+[node name="HWallCap1" type="Node3D" parent="Props" unique_id=1462923022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 1.3, -9)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -68,7 +68,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall2" type="Node3D" parent="Props" unique_id=438615581]
+[node name="HWall2" type="Node3D" parent="Props" unique_id=1816183375]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -18.75)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -77,7 +77,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap2" type="Node3D" parent="Props" unique_id=160189905]
+[node name="HWallCap2" type="Node3D" parent="Props" unique_id=1680666940]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.3, -18.75)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -85,7 +85,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall3" type="Node3D" parent="Props" unique_id=1068321060]
+[node name="HWall3" type="Node3D" parent="Props" unique_id=239483274]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -11.25)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -94,7 +94,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap3" type="Node3D" parent="Props" unique_id=1861881249]
+[node name="HWallCap3" type="Node3D" parent="Props" unique_id=25029012]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.3, -11.25)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -102,7 +102,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall4" type="Node3D" parent="Props" unique_id=622132388]
+[node name="HWall4" type="Node3D" parent="Props" unique_id=2099371872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 0, -9)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -111,7 +111,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap4" type="Node3D" parent="Props" unique_id=2130684192]
+[node name="HWallCap4" type="Node3D" parent="Props" unique_id=705336842]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 1.3, -9)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -119,7 +119,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall5" type="Node3D" parent="Props" unique_id=226301155]
+[node name="HWall5" type="Node3D" parent="Props" unique_id=1898600197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, -9)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -128,7 +128,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap5" type="Node3D" parent="Props" unique_id=744885477]
+[node name="HWallCap5" type="Node3D" parent="Props" unique_id=1449010876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 1.3, -9)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -136,7 +136,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall6" type="Node3D" parent="Props" unique_id=1853674996]
+[node name="HWall6" type="Node3D" parent="Props" unique_id=612792389]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -18.75)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -145,7 +145,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap6" type="Node3D" parent="Props" unique_id=2124524048]
+[node name="HWallCap6" type="Node3D" parent="Props" unique_id=1978142381]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.3, -18.75)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -153,7 +153,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall7" type="Node3D" parent="Props" unique_id=865485827]
+[node name="HWall7" type="Node3D" parent="Props" unique_id=1860955882]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -11.25)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -162,7 +162,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap7" type="Node3D" parent="Props" unique_id=1859476971]
+[node name="HWallCap7" type="Node3D" parent="Props" unique_id=599974807]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.3, -11.25)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -170,7 +170,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall8" type="Node3D" parent="Props" unique_id=860416905]
+[node name="HWall8" type="Node3D" parent="Props" unique_id=106471228]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -18.75)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -179,7 +179,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap8" type="Node3D" parent="Props" unique_id=1681055684]
+[node name="HWallCap8" type="Node3D" parent="Props" unique_id=1927693082]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.3, -18.75)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -187,7 +187,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall9" type="Node3D" parent="Props" unique_id=1769214]
+[node name="HWall9" type="Node3D" parent="Props" unique_id=50971361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -11.25)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -196,7 +196,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap9" type="Node3D" parent="Props" unique_id=431366629]
+[node name="HWallCap9" type="Node3D" parent="Props" unique_id=1652643125]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.3, -11.25)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -204,7 +204,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall10" type="Node3D" parent="Props" unique_id=1474218420]
+[node name="HWall10" type="Node3D" parent="Props" unique_id=1700306823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0, -9)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -213,7 +213,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap10" type="Node3D" parent="Props" unique_id=1373491456]
+[node name="HWallCap10" type="Node3D" parent="Props" unique_id=1103374985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 1.3, -9)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -221,7 +221,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall11" type="Node3D" parent="Props" unique_id=1279494674]
+[node name="HWall11" type="Node3D" parent="Props" unique_id=646729900]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.75, 0, -9)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -230,7 +230,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap11" type="Node3D" parent="Props" unique_id=1916986618]
+[node name="HWallCap11" type="Node3D" parent="Props" unique_id=1059495108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.75, 1.3, -9)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -238,7 +238,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall12" type="Node3D" parent="Props" unique_id=1295410407]
+[node name="HWall12" type="Node3D" parent="Props" unique_id=2099911924]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -18.75)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -247,7 +247,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap12" type="Node3D" parent="Props" unique_id=975507471]
+[node name="HWallCap12" type="Node3D" parent="Props" unique_id=579057016]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.3, -18.75)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -255,7 +255,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall13" type="Node3D" parent="Props" unique_id=1132780848]
+[node name="HWall13" type="Node3D" parent="Props" unique_id=1467153583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -11.25)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -264,7 +264,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap13" type="Node3D" parent="Props" unique_id=875744362]
+[node name="HWallCap13" type="Node3D" parent="Props" unique_id=139718916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.3, -11.25)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -272,7 +272,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall14" type="Node3D" parent="Props" unique_id=1936545514]
+[node name="HWall14" type="Node3D" parent="Props" unique_id=29245388]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.75, 0, -6)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -281,7 +281,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap14" type="Node3D" parent="Props" unique_id=1530433284]
+[node name="HWallCap14" type="Node3D" parent="Props" unique_id=2033791112]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.75, 1.3, -6)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -289,7 +289,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall15" type="Node3D" parent="Props" unique_id=411099645]
+[node name="HWall15" type="Node3D" parent="Props" unique_id=1461370025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 0, -6)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -298,7 +298,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap15" type="Node3D" parent="Props" unique_id=1720785474]
+[node name="HWallCap15" type="Node3D" parent="Props" unique_id=1653531162]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 1.3, -6)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -306,7 +306,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall16" type="Node3D" parent="Props" unique_id=472751827]
+[node name="HWall16" type="Node3D" parent="Props" unique_id=2043913081]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.75, 0, 6)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -315,7 +315,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap16" type="Node3D" parent="Props" unique_id=1706851732]
+[node name="HWallCap16" type="Node3D" parent="Props" unique_id=547403940]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.75, 1.3, 6)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -323,7 +323,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall17" type="Node3D" parent="Props" unique_id=477996041]
+[node name="HWall17" type="Node3D" parent="Props" unique_id=1444452306]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 0, 6)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -332,7 +332,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap17" type="Node3D" parent="Props" unique_id=1909438675]
+[node name="HWallCap17" type="Node3D" parent="Props" unique_id=525389103]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 1.3, 6)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -340,7 +340,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall18" type="Node3D" parent="Props" unique_id=524580812]
+[node name="HWall18" type="Node3D" parent="Props" unique_id=333416124]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -3.75)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -349,7 +349,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap18" type="Node3D" parent="Props" unique_id=788569426]
+[node name="HWallCap18" type="Node3D" parent="Props" unique_id=1216156944]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.3, -3.75)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -357,7 +357,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall19" type="Node3D" parent="Props" unique_id=1603766508]
+[node name="HWall19" type="Node3D" parent="Props" unique_id=27796663]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 3.75)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -366,7 +366,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap19" type="Node3D" parent="Props" unique_id=1162773319]
+[node name="HWallCap19" type="Node3D" parent="Props" unique_id=1194401443]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.3, 3.75)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -374,7 +374,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall20" type="Node3D" parent="Props" unique_id=306681980]
+[node name="HWall20" type="Node3D" parent="Props" unique_id=1622496754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 0, -6)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -383,7 +383,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap20" type="Node3D" parent="Props" unique_id=1859049455]
+[node name="HWallCap20" type="Node3D" parent="Props" unique_id=1525718438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 1.3, -6)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -391,7 +391,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall21" type="Node3D" parent="Props" unique_id=645637114]
+[node name="HWall21" type="Node3D" parent="Props" unique_id=471185953]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, -6)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -400,7 +400,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap21" type="Node3D" parent="Props" unique_id=812834147]
+[node name="HWallCap21" type="Node3D" parent="Props" unique_id=50279985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 1.3, -6)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -408,7 +408,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall22" type="Node3D" parent="Props" unique_id=1254181974]
+[node name="HWall22" type="Node3D" parent="Props" unique_id=974188934]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 0, 6)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -417,7 +417,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap22" type="Node3D" parent="Props" unique_id=1679639069]
+[node name="HWallCap22" type="Node3D" parent="Props" unique_id=1675287912]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 1.3, 6)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -425,7 +425,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall23" type="Node3D" parent="Props" unique_id=1988933089]
+[node name="HWall23" type="Node3D" parent="Props" unique_id=1993299430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, 6)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -434,7 +434,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap23" type="Node3D" parent="Props" unique_id=1461606719]
+[node name="HWallCap23" type="Node3D" parent="Props" unique_id=900884126]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 1.3, 6)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -442,7 +442,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall24" type="Node3D" parent="Props" unique_id=1793688166]
+[node name="HWall24" type="Node3D" parent="Props" unique_id=1804664529]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -3.75)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -451,7 +451,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap24" type="Node3D" parent="Props" unique_id=1686283324]
+[node name="HWallCap24" type="Node3D" parent="Props" unique_id=1684715763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.3, -3.75)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -459,7 +459,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall25" type="Node3D" parent="Props" unique_id=280329947]
+[node name="HWall25" type="Node3D" parent="Props" unique_id=2035866415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 3.75)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -468,7 +468,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap25" type="Node3D" parent="Props" unique_id=358675384]
+[node name="HWallCap25" type="Node3D" parent="Props" unique_id=1292680042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.3, 3.75)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -476,7 +476,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall26" type="Node3D" parent="Props" unique_id=446788331]
+[node name="HWall26" type="Node3D" parent="Props" unique_id=109177525]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -3.75)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -485,7 +485,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap26" type="Node3D" parent="Props" unique_id=88717843]
+[node name="HWallCap26" type="Node3D" parent="Props" unique_id=1130741448]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.3, -3.75)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -493,7 +493,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall27" type="Node3D" parent="Props" unique_id=1333253519]
+[node name="HWall27" type="Node3D" parent="Props" unique_id=327305931]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 3.75)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -502,7 +502,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap27" type="Node3D" parent="Props" unique_id=221682085]
+[node name="HWallCap27" type="Node3D" parent="Props" unique_id=725597434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.3, 3.75)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -510,7 +510,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall28" type="Node3D" parent="Props" unique_id=1100926995]
+[node name="HWall28" type="Node3D" parent="Props" unique_id=1831093592]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0, -6)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -519,7 +519,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap28" type="Node3D" parent="Props" unique_id=242787913]
+[node name="HWallCap28" type="Node3D" parent="Props" unique_id=839315198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 1.3, -6)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -527,7 +527,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall29" type="Node3D" parent="Props" unique_id=2071970720]
+[node name="HWall29" type="Node3D" parent="Props" unique_id=1197495768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.75, 0, -6)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -536,7 +536,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap29" type="Node3D" parent="Props" unique_id=1391119984]
+[node name="HWallCap29" type="Node3D" parent="Props" unique_id=98674615]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.75, 1.3, -6)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -544,7 +544,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall30" type="Node3D" parent="Props" unique_id=1357394298]
+[node name="HWall30" type="Node3D" parent="Props" unique_id=1542834924]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0, 6)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -553,7 +553,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap30" type="Node3D" parent="Props" unique_id=1233636975]
+[node name="HWallCap30" type="Node3D" parent="Props" unique_id=500924419]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 1.3, 6)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -561,7 +561,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall31" type="Node3D" parent="Props" unique_id=2116380365]
+[node name="HWall31" type="Node3D" parent="Props" unique_id=1937494917]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.75, 0, 6)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -570,7 +570,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap31" type="Node3D" parent="Props" unique_id=1318467735]
+[node name="HWallCap31" type="Node3D" parent="Props" unique_id=1254353698]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.75, 1.3, 6)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -578,7 +578,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall32" type="Node3D" parent="Props" unique_id=1958215272]
+[node name="HWall32" type="Node3D" parent="Props" unique_id=380937183]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -3.75)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -587,7 +587,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap32" type="Node3D" parent="Props" unique_id=1089842060]
+[node name="HWallCap32" type="Node3D" parent="Props" unique_id=1962792141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.3, -3.75)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -595,7 +595,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall33" type="Node3D" parent="Props" unique_id=516472500]
+[node name="HWall33" type="Node3D" parent="Props" unique_id=1987957917]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 3.75)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -604,7 +604,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap33" type="Node3D" parent="Props" unique_id=1968051018]
+[node name="HWallCap33" type="Node3D" parent="Props" unique_id=51158115]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.3, 3.75)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -612,7 +612,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall34" type="Node3D" parent="Props" unique_id=1586110806]
+[node name="HWall34" type="Node3D" parent="Props" unique_id=964964347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.75, 0, 9)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -621,7 +621,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap34" type="Node3D" parent="Props" unique_id=1724018846]
+[node name="HWallCap34" type="Node3D" parent="Props" unique_id=1537336476]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.75, 1.3, 9)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -629,7 +629,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall35" type="Node3D" parent="Props" unique_id=1718252444]
+[node name="HWall35" type="Node3D" parent="Props" unique_id=696838995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 0, 9)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -638,7 +638,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap35" type="Node3D" parent="Props" unique_id=400904061]
+[node name="HWallCap35" type="Node3D" parent="Props" unique_id=1453212456]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 1.3, 9)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -646,7 +646,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall36" type="Node3D" parent="Props" unique_id=103441318]
+[node name="HWall36" type="Node3D" parent="Props" unique_id=92644823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 11.25)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -655,7 +655,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap36" type="Node3D" parent="Props" unique_id=1498394685]
+[node name="HWallCap36" type="Node3D" parent="Props" unique_id=554682684]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.3, 11.25)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -663,7 +663,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall37" type="Node3D" parent="Props" unique_id=1433110016]
+[node name="HWall37" type="Node3D" parent="Props" unique_id=1690922496]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 18.75)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -672,7 +672,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap37" type="Node3D" parent="Props" unique_id=1145860369]
+[node name="HWallCap37" type="Node3D" parent="Props" unique_id=687992989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.3, 18.75)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -680,7 +680,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall38" type="Node3D" parent="Props" unique_id=1999638139]
+[node name="HWall38" type="Node3D" parent="Props" unique_id=1610815567]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 0, 9)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -689,7 +689,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap38" type="Node3D" parent="Props" unique_id=2102275060]
+[node name="HWallCap38" type="Node3D" parent="Props" unique_id=1553780973]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 1.3, 9)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -697,7 +697,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall39" type="Node3D" parent="Props" unique_id=552649832]
+[node name="HWall39" type="Node3D" parent="Props" unique_id=1328464983]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, 9)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -706,7 +706,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap39" type="Node3D" parent="Props" unique_id=1780354602]
+[node name="HWallCap39" type="Node3D" parent="Props" unique_id=1725891023]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 1.3, 9)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -714,7 +714,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall40" type="Node3D" parent="Props" unique_id=324271983]
+[node name="HWall40" type="Node3D" parent="Props" unique_id=1948954872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 11.25)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -723,7 +723,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap40" type="Node3D" parent="Props" unique_id=666017090]
+[node name="HWallCap40" type="Node3D" parent="Props" unique_id=8500580]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.3, 11.25)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -731,7 +731,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall41" type="Node3D" parent="Props" unique_id=886668483]
+[node name="HWall41" type="Node3D" parent="Props" unique_id=215724687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 18.75)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -740,7 +740,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap41" type="Node3D" parent="Props" unique_id=1608749387]
+[node name="HWallCap41" type="Node3D" parent="Props" unique_id=286227706]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.3, 18.75)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -748,7 +748,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall42" type="Node3D" parent="Props" unique_id=1433205333]
+[node name="HWall42" type="Node3D" parent="Props" unique_id=1837994142]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 11.25)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -757,7 +757,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap42" type="Node3D" parent="Props" unique_id=860661580]
+[node name="HWallCap42" type="Node3D" parent="Props" unique_id=375781802]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.3, 11.25)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -765,7 +765,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall43" type="Node3D" parent="Props" unique_id=2136877127]
+[node name="HWall43" type="Node3D" parent="Props" unique_id=1312938428]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 18.75)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -774,7 +774,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap43" type="Node3D" parent="Props" unique_id=2056995342]
+[node name="HWallCap43" type="Node3D" parent="Props" unique_id=2065831283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.3, 18.75)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -782,7 +782,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall44" type="Node3D" parent="Props" unique_id=219057226]
+[node name="HWall44" type="Node3D" parent="Props" unique_id=1973552377]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0, 9)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -791,7 +791,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap44" type="Node3D" parent="Props" unique_id=434995914]
+[node name="HWallCap44" type="Node3D" parent="Props" unique_id=2050515883]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 1.3, 9)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -799,7 +799,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall45" type="Node3D" parent="Props" unique_id=1258391577]
+[node name="HWall45" type="Node3D" parent="Props" unique_id=933277000]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.75, 0, 9)
 script = ExtResource("4")
 size = Vector3(4.5, 1.3, 0.8)
@@ -808,7 +808,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap45" type="Node3D" parent="Props" unique_id=156816828]
+[node name="HWallCap45" type="Node3D" parent="Props" unique_id=1592505359]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.75, 1.3, 9)
 script = ExtResource("4")
 size = Vector3(4.54, 0.1, 0.84)
@@ -816,7 +816,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall46" type="Node3D" parent="Props" unique_id=1299677794]
+[node name="HWall46" type="Node3D" parent="Props" unique_id=1176297401]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 11.25)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -825,7 +825,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap46" type="Node3D" parent="Props" unique_id=280035101]
+[node name="HWallCap46" type="Node3D" parent="Props" unique_id=1142052585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.3, 11.25)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -833,7 +833,7 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="HWall47" type="Node3D" parent="Props" unique_id=1289479694]
+[node name="HWall47" type="Node3D" parent="Props" unique_id=742821707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 18.75)
 script = ExtResource("4")
 size = Vector3(0.8, 1.3, 4.5)
@@ -842,7 +842,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="HWallCap47" type="Node3D" parent="Props" unique_id=1293740825]
+[node name="HWallCap47" type="Node3D" parent="Props" unique_id=1521095996]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.3, 18.75)
 script = ExtResource("4")
 size = Vector3(0.84, 0.1, 4.54)
@@ -850,102 +850,102 @@ color = Color(0.6, 0.64, 0.74, 1)
 collide = false
 fade_when_blocking = true
 
-[node name="Console00" type="Node3D" parent="Props" unique_id=74105742]
+[node name="Console00" type="Node3D" parent="Props" unique_id=1752924600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.3, 0, -19.65)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "dp_control_panel"
 model_scale = 0.7
 
-[node name="Console22" type="Node3D" parent="Props" unique_id=939952570]
+[node name="Console22" type="Node3D" parent="Props" unique_id=967384570]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.7, 0, 10.35)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "dp_control_panel"
 model_scale = 0.7
 
-[node name="TubeTb2f10_0" type="Node3D" parent="Props" unique_id=319090462]
+[node name="TubeTb2f10_0" type="Node3D" parent="Props" unique_id=1223718632]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 0, -19.6)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "lab_tank"
 model_scale = 0.9
 
-[node name="TermTb2f10_0" type="Node3D" parent="Props" unique_id=1231142720]
+[node name="TermTb2f10_0" type="Node3D" parent="Props" unique_id=1031581741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -19.7)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "bw2_machine02"
 
-[node name="TubeTb2f10_1" type="Node3D" parent="Props" unique_id=1216137590]
+[node name="TubeTb2f10_1" type="Node3D" parent="Props" unique_id=1287088899]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, -10.7)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "lab_tank"
 model_scale = 0.9
 
-[node name="TermTb2f10_1" type="Node3D" parent="Props" unique_id=623307067]
+[node name="TermTb2f10_1" type="Node3D" parent="Props" unique_id=212294002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 0, -12.5)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "bw2_machine02"
 rot = 90.0
 
-[node name="TubeTb2f10_2" type="Node3D" parent="Props" unique_id=1396519010]
+[node name="TubeTb2f10_2" type="Node3D" parent="Props" unique_id=1396132415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, -10.7)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "lab_tank"
 model_scale = 0.9
 
-[node name="TermTb2f10_2" type="Node3D" parent="Props" unique_id=269773279]
+[node name="TermTb2f10_2" type="Node3D" parent="Props" unique_id=1836845606]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 0, -12.5)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "bw2_machine02"
 rot = -90.0
 
-[node name="TubeTb2f20_0" type="Node3D" parent="Props" unique_id=552969751]
+[node name="TubeTb2f20_0" type="Node3D" parent="Props" unique_id=1150614688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7, 0, -19.6)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "lab_tank"
 model_scale = 0.9
 
-[node name="TermTb2f20_0" type="Node3D" parent="Props" unique_id=2037189386]
+[node name="TermTb2f20_0" type="Node3D" parent="Props" unique_id=252138305]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -19.7)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "bw2_machine02"
 
-[node name="TubeTb2f20_1" type="Node3D" parent="Props" unique_id=2074371042]
+[node name="TubeTb2f20_1" type="Node3D" parent="Props" unique_id=429610328]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.3, 0, -19.6)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "lab_tank"
 model_scale = 0.9
 
-[node name="TermTb2f20_1" type="Node3D" parent="Props" unique_id=1765243946]
+[node name="TermTb2f20_1" type="Node3D" parent="Props" unique_id=337198300]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 0, -19.7)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "bw2_machine02"
 
-[node name="MewtwoTank" type="Node3D" parent="Props" unique_id=1546795821]
+[node name="MewtwoTank" type="Node3D" parent="Props" unique_id=1574998537]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.6)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "lab_tank_broken"
 model_scale = 1.5
 
-[node name="MewtwoPuddle" type="Node3D" parent="Props" unique_id=1745102656]
+[node name="MewtwoPuddle" type="Node3D" parent="Props" unique_id=1661519411]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.7)
 script = ExtResource("4")
 size = Vector3(3.4, 0.02, 2.8)
 color = Color(0.34, 0.54, 0.66, 1)
 collide = false
 
-[node name="MewtwoShard0" type="Node3D" parent="Props" unique_id=998236871]
+[node name="MewtwoShard0" type="Node3D" parent="Props" unique_id=1265553403]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0.02, -1.2)
 script = ExtResource("4")
 size = Vector3(0.5, 0.06, 0.3)
@@ -953,7 +953,7 @@ color = Color(0.72, 0.92, 1, 1)
 emission = 0.5
 collide = false
 
-[node name="MewtwoShard1" type="Node3D" parent="Props" unique_id=1042890206]
+[node name="MewtwoShard1" type="Node3D" parent="Props" unique_id=2047204639]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.02, -0.5)
 script = ExtResource("4")
 size = Vector3(0.3, 0.06, 0.4)
@@ -961,7 +961,7 @@ color = Color(0.72, 0.92, 1, 1)
 emission = 0.5
 collide = false
 
-[node name="MewtwoShard2" type="Node3D" parent="Props" unique_id=1204821642]
+[node name="MewtwoShard2" type="Node3D" parent="Props" unique_id=1007145076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.02, -0.2)
 script = ExtResource("4")
 size = Vector3(0.45, 0.06, 0.25)
@@ -969,7 +969,7 @@ color = Color(0.72, 0.92, 1, 1)
 emission = 0.5
 collide = false
 
-[node name="MewtwoShard3" type="Node3D" parent="Props" unique_id=1236267934]
+[node name="MewtwoShard3" type="Node3D" parent="Props" unique_id=338351961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.02, -0.6)
 script = ExtResource("4")
 size = Vector3(0.35, 0.06, 0.35)
@@ -977,7 +977,7 @@ color = Color(0.72, 0.92, 1, 1)
 emission = 0.5
 collide = false
 
-[node name="MewtwoShard4" type="Node3D" parent="Props" unique_id=1741146611]
+[node name="MewtwoShard4" type="Node3D" parent="Props" unique_id=1085417893]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.02, -1.7)
 script = ExtResource("4")
 size = Vector3(0.5, 0.06, 0.3)
@@ -985,7 +985,7 @@ color = Color(0.72, 0.92, 1, 1)
 emission = 0.5
 collide = false
 
-[node name="MewtwoShard5" type="Node3D" parent="Props" unique_id=1942903272]
+[node name="MewtwoShard5" type="Node3D" parent="Props" unique_id=1238176793]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.02, -2.4)
 script = ExtResource("4")
 size = Vector3(0.3, 0.06, 0.45)
@@ -993,7 +993,7 @@ color = Color(0.72, 0.92, 1, 1)
 emission = 0.5
 collide = false
 
-[node name="MewtwoShard6" type="Node3D" parent="Props" unique_id=1903190343]
+[node name="MewtwoShard6" type="Node3D" parent="Props" unique_id=1583929989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.02, -1.2)
 script = ExtResource("4")
 size = Vector3(0.25, 0.06, 0.3)
@@ -1001,7 +1001,7 @@ color = Color(0.72, 0.92, 1, 1)
 emission = 0.5
 collide = false
 
-[node name="MewtwoShard7" type="Node3D" parent="Props" unique_id=2146848310]
+[node name="MewtwoShard7" type="Node3D" parent="Props" unique_id=731257699]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.02, -1)
 script = ExtResource("4")
 size = Vector3(0.35, 0.06, 0.2)
@@ -1009,408 +1009,408 @@ color = Color(0.72, 0.92, 1, 1)
 emission = 0.5
 collide = false
 
-[node name="TubeTb2f12_0" type="Node3D" parent="Props" unique_id=1903353603]
+[node name="TubeTb2f12_0" type="Node3D" parent="Props" unique_id=39243426]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 0, 10.4)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "lab_tank"
 model_scale = 0.9
 
-[node name="TermTb2f12_0" type="Node3D" parent="Props" unique_id=1108356025]
+[node name="TermTb2f12_0" type="Node3D" parent="Props" unique_id=194837328]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 10.3)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "bw2_machine02"
 
-[node name="TubeTb2f12_1" type="Node3D" parent="Props" unique_id=161247415]
+[node name="TubeTb2f12_1" type="Node3D" parent="Props" unique_id=293676724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0, 10.4)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "lab_tank"
 model_scale = 0.9
 
-[node name="TermTb2f12_1" type="Node3D" parent="Props" unique_id=332561923]
+[node name="TermTb2f12_1" type="Node3D" parent="Props" unique_id=1567497977]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 10.3)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "bw2_machine02"
 
-[node name="Dec0" type="Node3D" parent="Props" unique_id=116501336]
+[node name="Dec0" type="Node3D" parent="Props" unique_id=1739920455]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, 0, -9.915)
 script = ExtResource("5")
 base = "res://assets/models/center_kit/"
 model = "pc"
 rot = 180.0
 
-[node name="Dec1" type="Node3D" parent="Props" unique_id=1620768905]
+[node name="Dec1" type="Node3D" parent="Props" unique_id=1327551927]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.89, 0, -19.2)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "server2"
 rot = -90.0
 
-[node name="Dec2" type="Node3D" parent="Props" unique_id=28692884]
+[node name="Dec2" type="Node3D" parent="Props" unique_id=326274346]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -10.3)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "bw2_machine02"
 rot = 180.0
 
-[node name="Dec3" type="Node3D" parent="Props" unique_id=1042984092]
+[node name="Dec3" type="Node3D" parent="Props" unique_id=501759041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.11, 0, -12)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "server2"
 rot = 90.0
 
-[node name="Dec4" type="Node3D" parent="Props" unique_id=2126499152]
+[node name="Dec4" type="Node3D" parent="Props" unique_id=1121894365]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0, -20.11)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "server2"
 
-[node name="Dec5" type="Node3D" parent="Props" unique_id=1878844068]
+[node name="Dec5" type="Node3D" parent="Props" unique_id=1835607297]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0, -10.3)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "bw2_machine02"
 rot = 180.0
 
-[node name="Dec6" type="Node3D" parent="Props" unique_id=2056654684]
+[node name="Dec6" type="Node3D" parent="Props" unique_id=1116039354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -9.7)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "locker"
 rot = 180.0
 
-[node name="Dec7" type="Node3D" parent="Props" unique_id=1838699308]
+[node name="Dec7" type="Node3D" parent="Props" unique_id=259947119]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 0, -10.3)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "bw2_machine02"
 rot = 180.0
 
-[node name="Dec8" type="Node3D" parent="Props" unique_id=1523863667]
+[node name="Dec8" type="Node3D" parent="Props" unique_id=904732653]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, 0, -12)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "locker"
 rot = 90.0
 
-[node name="Dec9" type="Node3D" parent="Props" unique_id=1580459493]
+[node name="Dec9" type="Node3D" parent="Props" unique_id=2020440283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.7, 0, -12)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "bw2_machine02"
 rot = -90.0
 
-[node name="Dec10" type="Node3D" parent="Props" unique_id=1826391734]
+[node name="Dec10" type="Node3D" parent="Props" unique_id=73470542]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.89, 0, -10.2)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "server2"
 rot = 90.0
 
-[node name="Dec11" type="Node3D" parent="Props" unique_id=73660035]
+[node name="Dec11" type="Node3D" parent="Props" unique_id=2141404583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.3, 0, -10.2)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "locker"
 rot = -90.0
 
-[node name="Dec12" type="Node3D" parent="Props" unique_id=1095351273]
+[node name="Dec12" type="Node3D" parent="Props" unique_id=754191407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, 0, -5.3)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "locker"
 
-[node name="Dec13" type="Node3D" parent="Props" unique_id=1472092967]
+[node name="Dec13" type="Node3D" parent="Props" unique_id=1011147418]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.89, 0, -4.2)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "server1"
 rot = -90.0
 
-[node name="Dec14" type="Node3D" parent="Props" unique_id=401518141]
+[node name="Dec14" type="Node3D" parent="Props" unique_id=1576589722]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -4.7)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "bw2_machine02"
 
-[node name="Dec15" type="Node3D" parent="Props" unique_id=1630431822]
+[node name="Dec15" type="Node3D" parent="Props" unique_id=1596284796]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 5.08)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "monitor"
 rot = 180.0
 
-[node name="Dec16" type="Node3D" parent="Props" unique_id=601620429]
+[node name="Dec16" type="Node3D" parent="Props" unique_id=1821441154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0, -5.235)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "dp_machine1"
 
-[node name="Dec17" type="Node3D" parent="Props" unique_id=973450686]
+[node name="Dec17" type="Node3D" parent="Props" unique_id=222636285]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.105, 0, 4.8)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "desk03"
 rot = -90.0
 
-[node name="Dec18" type="Node3D" parent="Props" unique_id=872147483]
+[node name="Dec18" type="Node3D" parent="Props" unique_id=572832621]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.36, 0, 4.8)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "chair04"
 rot = 90.0
 
-[node name="Dec19" type="Node3D" parent="Props" unique_id=1574961727]
+[node name="Dec19" type="Node3D" parent="Props" unique_id=1549473386]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, -5.235)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "dp_machine1"
 
-[node name="Dec20" type="Node3D" parent="Props" unique_id=1507965301]
+[node name="Dec20" type="Node3D" parent="Props" unique_id=875190187]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.11, 0, -4.2)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "server2"
 rot = 90.0
 
-[node name="Dec21" type="Node3D" parent="Props" unique_id=409002002]
+[node name="Dec21" type="Node3D" parent="Props" unique_id=332292828]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -5.085)
 script = ExtResource("5")
 base = "res://assets/models/center_kit/"
 model = "pc"
 
-[node name="Dec22" type="Node3D" parent="Props" unique_id=1009897118]
+[node name="Dec22" type="Node3D" parent="Props" unique_id=1279462765]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 5.08)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "monitor"
 rot = 180.0
 
-[node name="Dec23" type="Node3D" parent="Props" unique_id=1786242080]
+[node name="Dec23" type="Node3D" parent="Props" unique_id=670961506]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.11, 0, 3)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "server2"
 rot = -90.0
 
-[node name="Dec24" type="Node3D" parent="Props" unique_id=2015426572]
+[node name="Dec24" type="Node3D" parent="Props" unique_id=2635879]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, 4.7)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "bw2_machine02"
 rot = 180.0
 
-[node name="Dec25" type="Node3D" parent="Props" unique_id=1409162086]
+[node name="Dec25" type="Node3D" parent="Props" unique_id=602040596]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.085, 0, 4.8)
 script = ExtResource("5")
 base = "res://assets/models/center_kit/"
 model = "pc"
 rot = 90.0
 
-[node name="Dec26" type="Node3D" parent="Props" unique_id=1050615966]
+[node name="Dec26" type="Node3D" parent="Props" unique_id=376322527]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 0, -5.235)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "dp_machine1"
 
-[node name="Dec27" type="Node3D" parent="Props" unique_id=1224402085]
+[node name="Dec27" type="Node3D" parent="Props" unique_id=540837015]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 0, 5.235)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "dp_machine1"
 rot = 180.0
 
-[node name="Dec28" type="Node3D" parent="Props" unique_id=2112839487]
+[node name="Dec28" type="Node3D" parent="Props" unique_id=2121917069]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.89, 0, -4.2)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "server1"
 rot = 90.0
 
-[node name="Dec29" type="Node3D" parent="Props" unique_id=812954020]
+[node name="Dec29" type="Node3D" parent="Props" unique_id=990870540]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.7, 0, -4.2)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "bw2_machine02"
 rot = -90.0
 
-[node name="Dec30" type="Node3D" parent="Props" unique_id=1751848931]
+[node name="Dec30" type="Node3D" parent="Props" unique_id=1538994251]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.765, 0, 3)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "dp_machine1"
 rot = 90.0
 
-[node name="Dec31" type="Node3D" parent="Props" unique_id=1725541973]
+[node name="Dec31" type="Node3D" parent="Props" unique_id=2061294765]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.7, 0, 3)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "bw2_machine02"
 rot = -90.0
 
-[node name="Dec32" type="Node3D" parent="Props" unique_id=1703106227]
+[node name="Dec32" type="Node3D" parent="Props" unique_id=120626831]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 0, -4.895)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "desk03"
 
-[node name="Dec33" type="Node3D" parent="Props" unique_id=1597783973]
+[node name="Dec33" type="Node3D" parent="Props" unique_id=1809148289]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 0, -3.64)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "chair04"
 rot = 180.0
 
-[node name="Dec34" type="Node3D" parent="Props" unique_id=1111442436]
+[node name="Dec34" type="Node3D" parent="Props" unique_id=1943097102]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 0, 4.895)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "desk03"
 rot = 180.0
 
-[node name="Dec35" type="Node3D" parent="Props" unique_id=437698054]
+[node name="Dec35" type="Node3D" parent="Props" unique_id=1727869720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 0, 3.64)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "chair04"
 rot = 360.0
 
-[node name="Dec36" type="Node3D" parent="Props" unique_id=2078109520]
+[node name="Dec36" type="Node3D" parent="Props" unique_id=458377596]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.765, 0, 4.8)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "dp_machine1"
 rot = 90.0
 
-[node name="Dec37" type="Node3D" parent="Props" unique_id=811704815]
+[node name="Dec37" type="Node3D" parent="Props" unique_id=1969236025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.3, 0, 4.8)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "locker"
 rot = -90.0
 
-[node name="Dec38" type="Node3D" parent="Props" unique_id=1541304105]
+[node name="Dec38" type="Node3D" parent="Props" unique_id=979794433]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, 0, 9.7)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "shelf01"
 
-[node name="Dec39" type="Node3D" parent="Props" unique_id=719668382]
+[node name="Dec39" type="Node3D" parent="Props" unique_id=147141720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, 0, 19.8)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "box02"
 rot = 180.0
 
-[node name="Dec40" type="Node3D" parent="Props" unique_id=890540149]
+[node name="Dec40" type="Node3D" parent="Props" unique_id=1845437719]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.3, 0, 10.8)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "locker"
 rot = 90.0
 
-[node name="Dec41" type="Node3D" parent="Props" unique_id=779632193]
+[node name="Dec41" type="Node3D" parent="Props" unique_id=52741037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.7, 0, 10.8)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "locker"
 rot = -90.0
 
-[node name="Dec42" type="Node3D" parent="Props" unique_id=887036608]
+[node name="Dec42" type="Node3D" parent="Props" unique_id=1215690468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.795, 0, 18)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "box01"
 rot = -90.0
 
-[node name="Dec43" type="Node3D" parent="Props" unique_id=748330300]
+[node name="Dec43" type="Node3D" parent="Props" unique_id=1768358718]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0, 10.2)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "box02"
 
-[node name="Dec44" type="Node3D" parent="Props" unique_id=752393141]
+[node name="Dec44" type="Node3D" parent="Props" unique_id=451846931]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0, 19.8)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "box02"
 rot = 180.0
 
-[node name="Dec45" type="Node3D" parent="Props" unique_id=1628607975]
+[node name="Dec45" type="Node3D" parent="Props" unique_id=767586332]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.3, 0, 19.8)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "locker"
 rot = 90.0
 
-[node name="Dec46" type="Node3D" parent="Props" unique_id=1236475100]
+[node name="Dec46" type="Node3D" parent="Props" unique_id=594586961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.7, 0, 19.8)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
 model = "locker"
 rot = -90.0
 
-[node name="Dec47" type="Node3D" parent="Props" unique_id=1082777776]
+[node name="Dec47" type="Node3D" parent="Props" unique_id=184522800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, 20.085)
 script = ExtResource("5")
 base = "res://assets/models/center_kit/"
 model = "pc"
 rot = 180.0
 
-[node name="Dec48" type="Node3D" parent="Props" unique_id=590547149]
+[node name="Dec48" type="Node3D" parent="Props" unique_id=62770826]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 19.7)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "bw2_machine02"
 rot = 180.0
 
-[node name="Dec49" type="Node3D" parent="Props" unique_id=1170479300]
+[node name="Dec49" type="Node3D" parent="Props" unique_id=141105398]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.11, 0, 18)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "server1"
 rot = 90.0
 
-[node name="Dec50" type="Node3D" parent="Props" unique_id=1884566092]
+[node name="Dec50" type="Node3D" parent="Props" unique_id=1244296776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.235, 0, 19.8)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "dp_machine1"
 rot = 90.0
 
-[node name="Dec51" type="Node3D" parent="Props" unique_id=1599277753]
+[node name="Dec51" type="Node3D" parent="Props" unique_id=1444136591]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 0, 19.8)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "bw2_machine02"
 rot = -90.0
 
-[node name="Dec52" type="Node3D" parent="Props" unique_id=1423104350]
+[node name="Dec52" type="Node3D" parent="Props" unique_id=416485451]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.235, 0, 18)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "dp_machine1"
 rot = -90.0
 
-[node name="Dec53" type="Node3D" parent="Props" unique_id=1491458472]
+[node name="Dec53" type="Node3D" parent="Props" unique_id=1822670401]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 0, 20.085)
 script = ExtResource("5")
 base = "res://assets/models/center_kit/"
 model = "pc"
 rot = 180.0
 
-[node name="Dec54" type="Node3D" parent="Props" unique_id=931196394]
+[node name="Dec54" type="Node3D" parent="Props" unique_id=1851097170]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.08, 0, 19.8)
 script = ExtResource("5")
 base = "res://assets/models/gym_kit/"
 model = "monitor"
 rot = -90.0
 
-[node name="RDecal0" type="Node3D" parent="Props" unique_id=262738375]
+[node name="RDecal0" type="Node3D" parent="Props" unique_id=485870013]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, -7.5)
 script = ExtResource("4")
 size = Vector3(2, 0.02, 2.4)
@@ -1419,7 +1419,7 @@ texture = ExtResource("6")
 uv_fit = true
 collide = false
 
-[node name="RDecal1" type="Node3D" parent="Props" unique_id=316598777]
+[node name="RDecal1" type="Node3D" parent="Props" unique_id=939738712]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -7.5)
 script = ExtResource("4")
 size = Vector3(2, 0.02, 2.4)
@@ -1428,7 +1428,7 @@ texture = ExtResource("6")
 uv_fit = true
 collide = false
 
-[node name="RDecal2" type="Node3D" parent="Props" unique_id=139412091]
+[node name="RDecal2" type="Node3D" parent="Props" unique_id=1298429903]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 7.5)
 script = ExtResource("4")
 size = Vector3(2, 0.02, 2.4)
@@ -1437,7 +1437,7 @@ texture = ExtResource("6")
 uv_fit = true
 collide = false
 
-[node name="RDecal3" type="Node3D" parent="Props" unique_id=477378064]
+[node name="RDecal3" type="Node3D" parent="Props" unique_id=2068803085]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 7.5)
 script = ExtResource("4")
 size = Vector3(2, 0.02, 2.4)
@@ -1446,7 +1446,7 @@ texture = ExtResource("6")
 uv_fit = true
 collide = false
 
-[node name="StairsUp" type="Node3D" parent="Props" unique_id=858480872]
+[node name="StairsUp" type="Node3D" parent="Props" unique_id=583781490]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 0, 10.5)
 script = ExtResource("5")
 base = "res://assets/models/ship_kit/"
@@ -1454,99 +1454,99 @@ model = "stairs_up"
 rot = -90.0
 collide = false
 
-[node name="Lamp0" type="OmniLight3D" parent="." unique_id=2074497554]
+[node name="Lamp0" type="OmniLight3D" parent="." unique_id=1125827890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2.6, -15)
 light_color = Color(0.86, 0.92, 1, 1)
 light_energy = 1.3
 omni_range = 13.0
 
-[node name="Lamp1" type="OmniLight3D" parent="." unique_id=1151181634]
+[node name="Lamp1" type="OmniLight3D" parent="." unique_id=341044414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2.6, 0)
 light_color = Color(0.86, 0.92, 1, 1)
 light_energy = 1.3
 omni_range = 13.0
 
-[node name="Lamp2" type="OmniLight3D" parent="." unique_id=1147305102]
+[node name="Lamp2" type="OmniLight3D" parent="." unique_id=1891927800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2.6, 15)
 light_color = Color(0.86, 0.92, 1, 1)
 light_energy = 1.3
 omni_range = 13.0
 
-[node name="Lamp3" type="OmniLight3D" parent="." unique_id=1831990606]
+[node name="Lamp3" type="OmniLight3D" parent="." unique_id=23780636]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -15)
 light_color = Color(0.86, 0.92, 1, 1)
 light_energy = 1.3
 omni_range = 13.0
 
-[node name="Lamp4" type="OmniLight3D" parent="." unique_id=447228383]
+[node name="Lamp4" type="OmniLight3D" parent="." unique_id=1756546161]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 light_color = Color(0.86, 0.92, 1, 1)
 light_energy = 1.3
 omni_range = 13.0
 
-[node name="Lamp5" type="OmniLight3D" parent="." unique_id=302346736]
+[node name="Lamp5" type="OmniLight3D" parent="." unique_id=730913792]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 15)
 light_color = Color(0.86, 0.92, 1, 1)
 light_energy = 1.3
 omni_range = 13.0
 
-[node name="Lamp6" type="OmniLight3D" parent="." unique_id=201037161]
+[node name="Lamp6" type="OmniLight3D" parent="." unique_id=1019215560]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2.6, -15)
 light_color = Color(0.86, 0.92, 1, 1)
 light_energy = 1.3
 omni_range = 13.0
 
-[node name="Lamp7" type="OmniLight3D" parent="." unique_id=126476665]
+[node name="Lamp7" type="OmniLight3D" parent="." unique_id=1418865583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2.6, 0)
 light_color = Color(0.86, 0.92, 1, 1)
 light_energy = 1.3
 omni_range = 13.0
 
-[node name="Lamp8" type="OmniLight3D" parent="." unique_id=535209451]
+[node name="Lamp8" type="OmniLight3D" parent="." unique_id=664705699]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2.6, 15)
 light_color = Color(0.86, 0.92, 1, 1)
 light_energy = 1.3
 omni_range = 13.0
 
-[node name="Lamp9" type="OmniLight3D" parent="." unique_id=275006753]
+[node name="Lamp9" type="OmniLight3D" parent="." unique_id=212169256]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 2.6, -7.5)
 light_color = Color(1, 0.45, 0.4, 1)
 light_energy = 0.8
 omni_range = 9.0
 
-[node name="Lamp10" type="OmniLight3D" parent="." unique_id=784616174]
+[node name="Lamp10" type="OmniLight3D" parent="." unique_id=1911853594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 2.6, 7.5)
 light_color = Color(1, 0.45, 0.4, 1)
 light_energy = 0.8
 omni_range = 9.0
 
-[node name="Lamp11" type="OmniLight3D" parent="." unique_id=2016663230]
+[node name="Lamp11" type="OmniLight3D" parent="." unique_id=947049571]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 2.6, -7.5)
 light_color = Color(1, 0.45, 0.4, 1)
 light_energy = 0.8
 omni_range = 9.0
 
-[node name="Lamp12" type="OmniLight3D" parent="." unique_id=1195023686]
+[node name="Lamp12" type="OmniLight3D" parent="." unique_id=1802602057]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 2.6, 7.5)
 light_color = Color(1, 0.45, 0.4, 1)
 light_energy = 0.8
 omni_range = 9.0
 
-[node name="NPC_Tech1" parent="." unique_id=170843796 instance=ExtResource("7")]
+[node name="NPC_Tech1" parent="." unique_id=36760563 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 0.5, -12)
 npc_name = "Lab Tech"
 sprite_sheet = ExtResource("8")
 lines = PackedStringArray("Project MEWTWO was the boss\'s pride.", "The tank... it just walked out.\nDon\'t ask me how.")
 start_facing = 1
 
-[node name="NPC_Tech2" parent="." unique_id=875395975 instance=ExtResource("7")]
+[node name="NPC_Tech2" parent="." unique_id=1029996539 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.5, 18)
 npc_name = "Lab Tech"
 sprite_sheet = ExtResource("8")
 lines = PackedStringArray("The SILPH SCOPE? The boss took it\nfrom SILPH CO. It\'s with ARIANA.", "She\'s in the north-west lab.\nI\'m staying far away from her.")
 start_facing = 3
 
-[node name="Trainer_Grunt1" parent="." unique_id=1320847851 instance=ExtResource("7")]
+[node name="Trainer_Grunt1" parent="." unique_id=1071411271 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.5, 0)
 script = ExtResource("9")
 trainer_id = "rh_b2_grunt1"
@@ -1554,35 +1554,35 @@ sight = 6.0
 sprite_sheet = ExtResource("10")
 start_facing = 1
 
-[node name="Trainer_Grunt2" parent="." unique_id=1586724650 instance=ExtResource("7")]
+[node name="Trainer_Grunt2" parent="." unique_id=1064950784 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 16.5)
 script = ExtResource("9")
 trainer_id = "rh_b2_grunt2"
 sight = 6.0
 sprite_sheet = ExtResource("10")
 
-[node name="Trainer_Scientist1" parent="." unique_id=577599288 instance=ExtResource("7")]
+[node name="Trainer_Scientist1" parent="." unique_id=708256967 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.5, 0)
 script = ExtResource("9")
 trainer_id = "rh_b2_sci1"
 sight = 6.0
 sprite_sheet = ExtResource("8")
 
-[node name="Trainer_Scientist2" parent="." unique_id=113146299 instance=ExtResource("7")]
+[node name="Trainer_Scientist2" parent="." unique_id=110477434 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -12)
 script = ExtResource("9")
 trainer_id = "rh_b2_sci2"
 sight = 6.0
 sprite_sheet = ExtResource("8")
 
-[node name="Trainer_Ariana" parent="." unique_id=1767645803 instance=ExtResource("7")]
+[node name="Trainer_Ariana" parent="." unique_id=1472771564 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.5, -16)
 script = ExtResource("9")
 trainer_id = "rh_b2_ariana"
 sight = 7.0
 sprite_sheet = ExtResource("11")
 
-[node name="SpecTb2f10_0" type="Node3D" parent="." unique_id=1344732538]
+[node name="SpecTb2f10_0" type="Node3D" parent="." unique_id=758745936]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 1, -19.6)
 script = ExtResource("12")
 uid = "spec_Tb2f10_0"
@@ -1593,7 +1593,7 @@ hidden_by_flag = "rh_free_Tb2f10_0"
 caged = true
 cage_height = 1.15
 
-[node name="SpecTb2f10_1" type="Node3D" parent="." unique_id=1291620996]
+[node name="SpecTb2f10_1" type="Node3D" parent="." unique_id=820628082]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1, -10.7)
 script = ExtResource("12")
 uid = "spec_Tb2f10_1"
@@ -1604,7 +1604,7 @@ hidden_by_flag = "rh_free_Tb2f10_1"
 caged = true
 cage_height = 1.15
 
-[node name="SpecTb2f10_2" type="Node3D" parent="." unique_id=24539224]
+[node name="SpecTb2f10_2" type="Node3D" parent="." unique_id=1426038908]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1, -10.7)
 script = ExtResource("12")
 uid = "spec_Tb2f10_2"
@@ -1615,7 +1615,7 @@ hidden_by_flag = "rh_free_Tb2f10_2"
 caged = true
 cage_height = 1.15
 
-[node name="SpecTb2f20_0" type="Node3D" parent="." unique_id=1494087344]
+[node name="SpecTb2f20_0" type="Node3D" parent="." unique_id=1761613090]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7, 1, -19.6)
 script = ExtResource("12")
 uid = "spec_Tb2f20_0"
@@ -1626,7 +1626,7 @@ hidden_by_flag = "rh_free_Tb2f20_0"
 caged = true
 cage_height = 1.15
 
-[node name="SpecTb2f20_1" type="Node3D" parent="." unique_id=70351043]
+[node name="SpecTb2f20_1" type="Node3D" parent="." unique_id=827129219]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.3, 1, -19.6)
 script = ExtResource("12")
 uid = "spec_Tb2f20_1"
@@ -1637,7 +1637,7 @@ hidden_by_flag = "rh_free_Tb2f20_1"
 caged = true
 cage_height = 1.15
 
-[node name="SpecTb2f12_0" type="Node3D" parent="." unique_id=1699826368]
+[node name="SpecTb2f12_0" type="Node3D" parent="." unique_id=1680684875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 1, 10.4)
 script = ExtResource("12")
 uid = "spec_Tb2f12_0"
@@ -1648,7 +1648,7 @@ hidden_by_flag = "rh_free_Tb2f12_0"
 caged = true
 cage_height = 1.15
 
-[node name="SpecTb2f12_1" type="Node3D" parent="." unique_id=689365977]
+[node name="SpecTb2f12_1" type="Node3D" parent="." unique_id=1331418307]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 1, 10.4)
 script = ExtResource("12")
 uid = "spec_Tb2f12_1"
@@ -1659,7 +1659,7 @@ hidden_by_flag = "rh_free_Tb2f12_1"
 caged = true
 cage_height = 1.15
 
-[node name="SignTb2f10_0" type="Node3D" parent="." unique_id=811222631]
+[node name="SignTb2f10_0" type="Node3D" parent="." unique_id=1147158583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -18.05)
 script = ExtResource("13")
 title = "TERMINAL"
@@ -1670,7 +1670,7 @@ sets_flag = "rh_free_Tb2f10_0"
 verb = "Free"
 done_lines = PackedStringArray("The tube is empty.\nThe terminal reads: SPECIMEN RELEASED.")
 
-[node name="SignTb2f10_1" type="Node3D" parent="." unique_id=1676149085]
+[node name="SignTb2f10_1" type="Node3D" parent="." unique_id=1153057597]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0, -12.5)
 script = ExtResource("13")
 title = "TERMINAL"
@@ -1681,7 +1681,7 @@ sets_flag = "rh_free_Tb2f10_1"
 verb = "Free"
 done_lines = PackedStringArray("The tube is empty.\nThe terminal reads: SPECIMEN RELEASED.")
 
-[node name="SignTb2f10_2" type="Node3D" parent="." unique_id=302021190]
+[node name="SignTb2f10_2" type="Node3D" parent="." unique_id=918694058]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.05, 0, -12.5)
 script = ExtResource("13")
 title = "TERMINAL"
@@ -1692,7 +1692,7 @@ sets_flag = "rh_free_Tb2f10_2"
 verb = "Free"
 done_lines = PackedStringArray("The tube is empty.\nThe terminal reads: SPECIMEN RELEASED.")
 
-[node name="SignTb2f20_0" type="Node3D" parent="." unique_id=1370686543]
+[node name="SignTb2f20_0" type="Node3D" parent="." unique_id=1746973916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -18.05)
 script = ExtResource("13")
 title = "TERMINAL"
@@ -1703,7 +1703,7 @@ sets_flag = "rh_free_Tb2f20_0"
 verb = "Free"
 done_lines = PackedStringArray("The tube is empty.\nThe terminal reads: SPECIMEN RELEASED.")
 
-[node name="SignTb2f20_1" type="Node3D" parent="." unique_id=1726129347]
+[node name="SignTb2f20_1" type="Node3D" parent="." unique_id=669111051]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 0, -18.05)
 script = ExtResource("13")
 title = "TERMINAL"
@@ -1714,7 +1714,7 @@ sets_flag = "rh_free_Tb2f20_1"
 verb = "Free"
 done_lines = PackedStringArray("The tube is empty.\nThe terminal reads: SPECIMEN RELEASED.")
 
-[node name="SignMewtwo" type="Node3D" parent="." unique_id=27041529]
+[node name="SignMewtwo" type="Node3D" parent="." unique_id=1274659970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
 script = ExtResource("13")
 title = "MEWTWO's tank"
@@ -1722,7 +1722,7 @@ lines = PackedStringArray("The giant tank is smashed from the inside.\nThe glass
 model = ""
 model_scale = 0.8
 
-[node name="SignTb2f12_0" type="Node3D" parent="." unique_id=2098740591]
+[node name="SignTb2f12_0" type="Node3D" parent="." unique_id=737091828]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 11.95)
 script = ExtResource("13")
 title = "TERMINAL"
@@ -1733,7 +1733,7 @@ sets_flag = "rh_free_Tb2f12_0"
 verb = "Free"
 done_lines = PackedStringArray("The tube is empty.\nThe terminal reads: SPECIMEN RELEASED.")
 
-[node name="SignTb2f12_1" type="Node3D" parent="." unique_id=1220446934]
+[node name="SignTb2f12_1" type="Node3D" parent="." unique_id=1696018554]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 11.95)
 script = ExtResource("13")
 title = "TERMINAL"
@@ -1744,67 +1744,67 @@ sets_flag = "rh_free_Tb2f12_1"
 verb = "Free"
 done_lines = PackedStringArray("The tube is empty.\nThe terminal reads: SPECIMEN RELEASED.")
 
-[node name="ItemXSpeed" type="Node3D" parent="." unique_id=1992697249]
+[node name="ItemXSpeed" type="Node3D" parent="." unique_id=251163431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, -11.5)
 script = ExtResource("14")
 uid = "rh_b2f_x_speed"
 item_id = "x_speed"
 
-[node name="ItemFullRestore" type="Node3D" parent="." unique_id=798141201]
+[node name="ItemFullRestore" type="Node3D" parent="." unique_id=1667887423]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0, 11.5)
 script = ExtResource("14")
 uid = "rh_b2f_full_restore"
 item_id = "full_restore"
 
-[node name="ItemRareCandy" type="Node3D" parent="." unique_id=451076915]
+[node name="ItemRareCandy" type="Node3D" parent="." unique_id=910130595]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0, 18.5)
 script = ExtResource("14")
 uid = "rh_b2f_rare_candy"
 item_id = "rare_candy"
 
-[node name="ItemSuperPotion" type="Node3D" parent="." unique_id=652990128]
+[node name="ItemSuperPotion" type="Node3D" parent="." unique_id=594081455]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, 3.5)
 script = ExtResource("14")
 uid = "rh_b2f_super_potion"
 item_id = "super_potion"
 
-[node name="ItemMaxEther" type="Node3D" parent="." unique_id=984725768]
+[node name="ItemMaxEther" type="Node3D" parent="." unique_id=145210422]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0, 3.5)
 script = ExtResource("14")
 uid = "rh_b2f_max_ether"
 item_id = "max_ether"
 
-[node name="HiddenNugget" type="Node3D" parent="." unique_id=1591855324]
+[node name="HiddenNugget" type="Node3D" parent="." unique_id=1888075979]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -18.5)
 script = ExtResource("14")
 uid = "rh_b2f_nugget"
 item_id = "nugget"
 hidden = true
 
-[node name="DoorUp" parent="." unique_id=1042576643 instance=ExtResource("15")]
+[node name="DoorUp" parent="." unique_id=637458701 instance=ExtResource("15")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 0, 9.8)
 target_scene = "res://scenes/interiors/rocket_hideout_interiors.tscn"
 target_spawn = "rh_b1f_from_below"
 
-[node name="rh_b2f_in" type="Marker3D" parent="." unique_id=2124520654]
+[node name="rh_b2f_in" type="Marker3D" parent="." unique_id=1453761120]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 0, 13.05)
 script = ExtResource("16")
 
-[node name="Arena21" type="Marker3D" parent="." unique_id=797146603]
+[node name="Arena21" type="Marker3D" parent="." unique_id=1134507218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
 
-[node name="Arena12" type="Marker3D" parent="." unique_id=1288166052]
+[node name="Arena12" type="Marker3D" parent="." unique_id=379092258]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
 
-[node name="Arena01" type="Marker3D" parent="." unique_id=1962366800]
+[node name="Arena01" type="Marker3D" parent="." unique_id=25056270]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 0)
 
-[node name="Arena10" type="Marker3D" parent="." unique_id=79188745]
+[node name="Arena10" type="Marker3D" parent="." unique_id=805617287]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
 
-[node name="Arena00" type="Marker3D" parent="." unique_id=639761224]
+[node name="Arena00" type="Marker3D" parent="." unique_id=1922243686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -15)
 
-[node name="rh_b2f_from_above" type="Marker3D" parent="." unique_id=317452286]
+[node name="rh_b2f_from_above" type="Marker3D" parent="." unique_id=1032964459]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 0, 13.05)
 script = ExtResource("16")

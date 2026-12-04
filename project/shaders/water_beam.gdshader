@@ -25,9 +25,10 @@ void vertex() {
 
 void fragment() {
 	float d = abs(v_uv.y - 0.5) * 2.0;                 // 0 centre .. 1 edge
-	float core = smoothstep(0.5, 0.0, d);
-	float body = smoothstep(1.05, 0.35, d);
-	float halo = smoothstep(1.3, 0.0, d) * (1.0 - core);
+	// smoothstep with edge0 > edge1 is undefined in GLSL: written as 1 - smoothstep(lo, hi).
+	float core = 1.0 - smoothstep(0.0, 0.5, d);
+	float body = 1.0 - smoothstep(0.35, 1.05, d);
+	float halo = (1.0 - smoothstep(0.0, 1.3, d)) * (1.0 - core);
 	float ripple = 0.85 + 0.15 * sin(v_uv.x * length_m * 7.0 - TIME * 12.0);
 	vec3 col = mix(edge_color, core_color, core);
 	col = mix(col, glow_color, halo * 0.6);

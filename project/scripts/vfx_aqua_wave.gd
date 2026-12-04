@@ -76,6 +76,9 @@ func _process(delta: float) -> void :
 			_wave_on = true
 			if bool(combat.get("_leap_hit")):
 				_post = 0.0
+		elif combat.has_method("water_leap_busy") and combat.water_leap_busy():
+			_started = true
+			_wave_on = true
 		elif float(combat.dash_t) > 0.0:
 			_started = true
 			_travel_t += delta

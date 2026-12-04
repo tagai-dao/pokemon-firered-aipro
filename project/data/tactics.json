@@ -246,6 +246,92 @@
     }
    ]
   },
+  "r4_boss_goldeen": {
+   "params": {
+    "orbit": 0.85
+   }
+  },
+  "r25_staryu": {
+   "_doc": "The Sea Cliff Cove boss: Recover only under half HP (play-test: it opened with it at full HP).",
+   "rules": [
+    {
+     "name": "no_early_recover",
+     "when": {
+      "hp_gt": 0.5
+     },
+     "do": {
+      "avoid": [
+       "recover"
+      ]
+     }
+    }
+   ]
+  },
+  "r25_gyarados": {
+   "_doc": "The cape's Rocket-maddened Gyarados: Hyper Beam is its finisher (a foe under half HP), never an opener. Play-test: 17 staggers in one fight. never_exhaust: no gambling a move into an empty bar; evade_reserve 0: no dodging into it either (caster_mid dodges at -1, each dodge costs 20% of the pool).",
+   "params": {
+    "never_exhaust": true,
+    "evade_reserve": 0.0
+   },
+   "rules": [
+    {
+     "name": "beam_to_finish",
+     "when": {
+      "foe_hp_gt": 0.3
+     },
+     "do": {
+      "avoid": [
+       "hyper_beam"
+      ]
+     }
+    },
+    {
+     "name": "no_beam_opener",
+     "when": {
+      "fight_time_lt": 10
+     },
+     "do": {
+      "avoid": [
+       "hyper_beam"
+      ]
+     }
+    }
+   ]
+  },
+  "cape/Misty": {
+   "_doc": "MISTY's team beside you on the cape (guest allies: STARMIE, then STARYU, GOLDEEN): no Recover while above half HP, no Water move into a Water foe (resisted), never move or dodge into a stagger.",
+   "params": {
+    "never_exhaust": true,
+    "evade_reserve": 0.0
+   },
+   "rules": [
+    {
+     "name": "no_early_recover",
+     "when": {
+      "hp_gt": 0.5
+     },
+     "do": {
+      "avoid": [
+       "recover"
+      ]
+     }
+    },
+    {
+     "name": "no_resisted_water",
+     "when": {
+      "foe_type": "water"
+     },
+     "do": {
+      "avoid": [
+       "water_gun",
+       "water_pulse",
+       "bubble_beam",
+       "bubble"
+      ]
+     }
+    }
+   ]
+  },
   "r1_raticate": {
    "rules": [
     {
@@ -384,6 +470,89 @@
       "prefer": [
        "water_pulse",
        "rapid_spin"
+      ]
+     }
+    }
+   ]
+  },
+  "rocket_pocket_boss/Zubat": {
+   "rules": [
+    {
+     "name": "confuse_first",
+     "when": {
+      "fight_time_lt": 5,
+      "ready": "supersonic"
+     },
+     "do": {
+      "use": "supersonic"
+     }
+    },
+    {
+     "name": "bite_default",
+     "when": {},
+     "do": {
+      "prefer": [
+       "bite",
+       "astonish"
+      ]
+     }
+    }
+   ]
+  },
+  "rocket_pocket_boss/Machop": {
+   "rules": [
+    {
+     "name": "pump_then_chop",
+     "when": {
+      "fight_time_lt": 4,
+      "ready": "focus_energy"
+     },
+     "do": {
+      "use": "focus_energy"
+     }
+    },
+    {
+     "name": "chop_default",
+     "when": {},
+     "do": {
+      "prefer": [
+       "karate_chop",
+       "seismic_toss"
+      ]
+     }
+    }
+   ]
+  },
+  "rocket_pocket_boss/Drowzee": {
+   "rules": [
+    {
+     "name": "sleep_first",
+     "when": {
+      "foe_status": "none",
+      "ready": "hypnosis",
+      "fight_time_lt": 8
+     },
+     "do": {
+      "use": "hypnosis"
+     }
+    },
+    {
+     "name": "headbutt_the_sleeper",
+     "when": {
+      "foe_status": "sleep",
+      "ready": "headbutt"
+     },
+     "do": {
+      "use": "headbutt"
+     }
+    },
+    {
+     "name": "confusion_default",
+     "when": {},
+     "do": {
+      "prefer": [
+       "confusion",
+       "headbutt"
       ]
      }
     }

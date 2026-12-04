@@ -126,8 +126,11 @@ static func swim_sink(name: String) -> float:
 
 
 static func whip_reach(species_name: String, mv: Dictionary) -> float:
+	if String(mv.get("id", "")) in ["bind", "wrap"]:
+		return float(mv.get("range", 4.0))
 	var w: Dictionary = species(species_name).get("whip", {})
-	return float(w.get("reach", mv.get("range", 4.0)))
+
+	return float(w["reach"]) * dist_scale if w.has("reach") else float(mv.get("range", 4.0))
 
 
 
@@ -170,9 +173,32 @@ static func all_species() -> Array:
 	return _species.keys()
 
 
+
+
+
+static var dist_scale: = 1.0
+static var _scaled: = {}
+const DIST_KEYS: = ["range", "radius", "tip_radius"]
+
+
+static func set_dist_scale(k: float) -> void :
+	if not is_equal_approx(k, dist_scale):
+		dist_scale = k
+		_scaled.clear()
+
+
 static func move(id: String) -> Dictionary:
 	_ensure()
-	return _moves.get(id, {})
+	var m: Dictionary = _moves.get(id, {})
+	if m.is_empty() or is_equal_approx(dist_scale, 1.0):
+		return m
+	if not _scaled.has(id):
+		var c: = m.duplicate(true)
+		for key in DIST_KEYS:
+			if c.has(key) and (c[key] is float or c[key] is int):
+				c[key] = float(c[key]) * dist_scale
+		_scaled[id] = c
+	return _scaled[id]
 
 
 
@@ -248,7 +274,19 @@ static func _uses_formula(mv: Dictionary) -> bool:
 	return kind in MELEE_KINDS or (kind in FORMULA_KINDS and float(mv.get("power", 0)) > 0.0)
 
 
+
+
+
+
+const PP_COST_MULT: = 0.5
+
+
 static func pp_cost(mv: Dictionary) -> float:
+	return _pp_cost_base(mv) * PP_COST_MULT
+
+
+
+static func _pp_cost_base(mv: Dictionary) -> float:
 	var kind: = String(mv.get("kind", ""))
 	var c: float
 	if mv.has("pp_cost"):
@@ -312,7 +350,7 @@ static func fatigue(mv: Dictionary) -> float:
 		return floorf(float(mv.fatigue))
 	if mv.has("uses"):
 		return floorf(fatigue_for_uses(float(mv.uses)))
-	return floorf(pp_cost(mv) * 10.0)
+	return floorf(_pp_cost_base(mv) * 10.0)
 
 
 
@@ -384,7 +422,8 @@ const CD_ANCHOR_MIN: = 0.6
 static func _dash_arc_cooldown(mv: Dictionary) -> float:
 	var melee: = String(mv.get("kind", "")) in MELEE_KINDS_CD
 	var power: = maxf(float(mv.get("cost_power", mv.get("power", 0.0))), 1.0)
-	var reach: = maxf(float(mv.get("range", mv.get("radius", CD_ANCHOR_RANGE))), 0.1)
+
+	var reach: = maxf(float(mv.get("range", mv.get("radius", CD_ANCHOR_RANGE))) / maxf(dist_scale, 0.01), 0.1)
 	var spd: = float(mv.get("speed", CD_ANCHOR_SPEED))
 	var acc: = float(mv.get("accuracy", 100.0))
 	var cd: = (CD_ANCHOR_CD if melee else CD_ANCHOR_CD_LONG) * pow(power / CD_ANCHOR_POWER, 0.5)\
@@ -396,7 +435,8 @@ static func _dash_arc_cooldown(mv: Dictionary) -> float:
 
 
 static func front_speed(mv: Dictionary, default: = 25.0) -> float:
-	return float(mv.get("front_speed", mv.get("speed", default)))
+
+	return float(mv.get("front_speed", mv.get("speed", default))) * dist_scale
 
 
 
@@ -410,10 +450,13 @@ static func stream_active_time(mv: Dictionary) -> float:
 
 
 
+const GRIP_COOLDOWN: = 3.0
+
+
 
 static func cooldown(mv: Dictionary) -> float:
 	if String(mv.get("id", "")) in ["bind", "wrap", "clamp"]:
-		return GLOBAL_COOLDOWN
+		return GRIP_COOLDOWN
 	if not mv.has("cooldown") and String(mv.get("kind", "")) == "stream" and not bool(mv.get("once", false))\
 	and float(mv.get("power", 0.0)) > 0.0:
 
@@ -473,13 +516,22 @@ static func is_stat_move(mv: Dictionary) -> bool:
 
 
 
+
+const CLOSE_BINDERS: = ["Onix", "Ekans", "Arbok", "Dratini", "Dragonair", "Pinsir"]
+
+
+const COIL_MAX_SIZE: = 1.25
+static func too_big_to_coil(user: Node, target: Node) -> bool:
+	return String(user.species) in CLOSE_BINDERS and target.look_height() > user.look_height() * COIL_MAX_SIZE
 static func move_for(id: String, species: String) -> Dictionary:
 	var mv: = move(id)
-	if id in ["bind", "wrap"] and species not in ["Onix", "Ekans", "Arbok"]:
+	if id in ["bind", "wrap"] and species not in CLOSE_BINDERS:
 		mv = mv.duplicate(true)
 		mv["kind"] = "whip"
-		mv["range"] = 6.0
-	if id == "spore" or id in ["poison_powder", "sleep_powder", "stun_spore", "sweet_scent"] and (species in ["Bulbasaur", "Ivysaur", "Venusaur", "Paras", "Parasect", "Butterfree"] or (id != "sweet_scent" and species in ["Oddish", "Gloom", "Vileplume", "Venonat", "Venomoth", "Tangela", "Exeggcute", "Exeggutor"])):
+		mv["range"] = 6.0 * dist_scale
+
+
+	if id == "sweet_scent" and species in ["Bulbasaur", "Ivysaur", "Venusaur", "Paras", "Parasect", "Butterfree"]:
 		mv = mv.duplicate(true)
 		mv["spore_bomb"] = true
 		mv["kind"] = "zone"
@@ -487,10 +539,7 @@ static func move_for(id: String, species: String) -> Dictionary:
 		mv["duration"] = 5.0
 		if species in ["Butterfree", "Venomoth"]:
 			mv["spore_flight"] = true
-		if id == "sweet_scent":
-			mv["effect"] = {"stat": "eva", "stages": -1, "chance": 1.0}
-		else:
-			mv["effect"] = {"status": "sleep" if id in ["sleep_powder", "spore"] else "paralysis" if id == "stun_spore" else "poison", "chance": 1.0}
+		mv["effect"] = {"stat": "eva", "stages": -1, "chance": 1.0}
 	var sw: Dictionary = mv.get("species_windup", {})
 	if sw.has(species):
 		mv = mv.duplicate(true)

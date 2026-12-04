@@ -8,6 +8,7 @@ const Controls: = preload("res://scripts/controls.gd")
 const MonScript: = preload("res://scripts/stats/mon.gd")
 const Capture: = preload("res://scripts/stats/capture.gd")
 const CaptureFX: = preload("res://scripts/capture_fx.gd")
+const NicknameFlow: = preload("res://scripts/ui/nickname_flow.gd")
 const Evolution: = preload("res://scripts/evolution.gd")
 const DexData: = preload("res://scripts/dex.gd")
 const ItemsData: = preload("res://scripts/items.gd")
@@ -15,6 +16,9 @@ const ItemsData: = preload("res://scripts/items.gd")
 
 var item_cd: = 0.0
 var _capturing: = false
+
+
+var _side_capture: = false
 
 var _evolving: = {}
 var _evo_check_t: = 0.0
@@ -53,7 +57,14 @@ func usable_ball() -> String:
 
 func throw_capture(ball_id: = "") -> void :
 	if is_instance_valid(Battle.wild) and Battle.wild.get_meta("capture_blocked", false):
-		Game._msg("Break Team Rocket's control before throwing a Poke Ball!", 2.0, "info")
+		var why: = String(Battle.wild.get_meta("capture_block_msg",
+			"Break Team Rocket's control before throwing a Poke Ball!"))
+		Game._msg(why, 2.0, "info")
+
+
+		var hud = Game.get_hud()
+		if hud != null and hud.has_method("show_notice"):
+			hud.show_notice("Can't throw a ball!", why, String(Battle.wild.species), 3.0)
 		return
 	if not Battle.trainer_battle.is_empty():
 		Game._msg("The trainer blocked the ball! Don't be a thief!", 1.5, "trainer")
@@ -64,8 +75,16 @@ func throw_capture(ball_id: = "") -> void :
 	if Battle.training:
 		Game._msg("It's a dummy - Poke Balls won't help!", 1.5, "item")
 		return
-	if not Battle.in_battle or Battle._intro or Battle._ending or _capturing or Battle._switching or not is_instance_valid(Battle.partner) or not is_instance_valid(Battle.wild) or Battle.wild.mode == CreatureDef.Mode.FAINTED:
+	if not Battle.in_battle or Battle._intro or Battle._ending or _capturing or _side_capture or Battle._switching or not is_instance_valid(Battle.partner) or not is_instance_valid(Battle.wild) or Battle.wild.mode == CreatureDef.Mode.FAINTED:
 		return
+
+
+	var tgt = _capture_target()
+	if tgt != Battle.wild:
+		if tgt.get_meta("capture_blocked", false):
+			return
+	var others: Array = Battle.foes().filter( func(f): return f != tgt\
+	and not (tgt == Battle.wild and f.has_meta("boss_add")))
 	if ball_id == "":
 		ball_id = usable_ball()
 		if ball_id == "":
@@ -78,14 +97,17 @@ func throw_capture(ball_id: = "") -> void :
 	var p: = Game.get_player()
 	if p == null:
 		return
-	_capturing = true
 	Game.state.remove_item(ball_id)
-	var w: = Battle.wild
+	var w: CreatureDef = tgt
 	var res: = Capture.throw_ball(w.max_hp, w.hp, w.mon.catch_rate(), ball_id, w.status, w.level)
 	Debug.log("[capture] %s on %s HP %d/%d status '%s' -> a=%.1f shakes=%d caught=%s" % [ball_id, w.species, w.hp, w.max_hp, w.status, res.a, res.shakes, res.caught])
 	Analytics.track("catch_attempt", {"species": w.species, "level": w.level, "ball": ball_id, 
 		"foe_hp_pct": int(roundf(100.0 * float(w.hp) / float(w.max_hp))), "status": w.status, 
 		"success": res.caught, "shakes": res.shakes})
+	if not others.is_empty():
+		await _throw_side(p, w, ball_id, res)
+		return
+	_capturing = true
 
 	var frozen: = {}
 	for a in Battle.allies:
@@ -98,7 +120,7 @@ func throw_capture(ball_id: = "") -> void :
 	Game._msg("You threw a %s!" % Game.state.ball_name(ball_id), 1.5, "item")
 	var spr_pos: Vector3 = w.get_node("Sprite3D").position
 	var foe_mon = w.mon
-	var ball = await CaptureFX.throw_and_wobble(Game, p.get_parent(), p.global_position + Vector3(0, 1.2, 0), w, ball_id, res.shakes)
+	var ball = await CaptureFX.throw_and_wobble(Game, p.get_parent(), p.global_position + Vector3(0, 1.2 * Battle.cast_scale, 0), w, ball_id, res.shakes)
 	if ball == null or not Battle.in_battle:
 		if is_instance_valid(ball):
 			ball.queue_free()
@@ -110,11 +132,16 @@ func throw_capture(ball_id: = "") -> void :
 		return
 	if res.caught:
 		var m = w.mon
+		if String(w.get("static_uid")) != "":
+			for st in m.evs:
+				m.evs[st] = 0
+			m.recalc()
 		m.owner = "player"
 		m.ball = ball_id
 		m.met_level = m.level
 		m.met_zone = SaveGame.location_name()
 		m.set_friend(MonScript.FRIEND_START)
+		var first: bool = not Game.state.dex_caught.has(m.species)
 		Game.state.mark_caught(m.species)
 		var where: = ""
 		if Game.state.party.size() < Game.MAX_PARTY:
@@ -132,9 +159,12 @@ func throw_capture(ball_id: = "") -> void :
 			serum.into_ball(ball.global_position)
 		w.queue_free()
 		await CaptureFX.success(Game, ball)
-		_capturing = false
 		Game.party_changed.emit()
 		Battle.end_battle("caught")
+
+
+		await _after_catches(m, first)
+		_capturing = false
 	else:
 		Game._msg(Capture.fail_line(res.shakes), 2.0, "catch")
 		await CaptureFX.release(Game, ball, w, spr_pos)
@@ -147,8 +177,128 @@ func throw_capture(ball_id: = "") -> void :
 
 
 
+func _capture_target() -> CreatureDef:
+	var o = Battle.partner.opponent if is_instance_valid(Battle.partner) else null
+	if is_instance_valid(o) and Battle.foes().has(o):
+		return o
+	return Battle.wild
+
+
+
+
+
+
+func _throw_side(p: Node3D, w: CreatureDef, ball_id: String, res: Dictionary) -> void :
+	_side_capture = true
+	w.mode = CreatureDef.Mode.IDLE
+	w.velocity = Vector3.ZERO
+	w.recalling = true
+	for a in Battle.allies:
+		if is_instance_valid(a) and a.opponent == w:
+			a.opponent = null
+	_retarget_away(w)
+	Game._msg("You threw a %s!" % Game.state.ball_name(ball_id), 1.5, "item")
+	var spr_pos: Vector3 = w.get_node("Sprite3D").position
+	var ball = await CaptureFX.throw_and_wobble(Game, p.get_parent(), p.global_position + Vector3(0, 1.2 * Battle.cast_scale, 0), w, ball_id, res.shakes)
+	if ball == null or not (res.caught or Battle.in_battle):
+		if is_instance_valid(ball):
+			ball.queue_free()
+		if is_instance_valid(w):
+			w.recalling = false
+			w.visible = true
+		_side_capture = false
+		return
+	if not res.caught:
+		Game._msg(Capture.fail_line(res.shakes), 2.0, "catch")
+		await CaptureFX.release(Game, ball, w, spr_pos)
+		_side_capture = false
+		if is_instance_valid(w):
+			w.recalling = false
+			if Battle.in_battle:
+				w.mode = CreatureDef.Mode.BATTLE_AI
+		return
+	var m = w.mon
+	m.owner = "player"
+	m.ball = ball_id
+	m.met_level = m.level
+	m.met_zone = SaveGame.location_name()
+	m.set_friend(MonScript.FRIEND_START)
+	var first: bool = not Game.state.dex_caught.has(m.species)
+	Game.state.mark_caught(m.species)
+	var where: = ""
+	if Game.state.party.size() < Game.MAX_PARTY:
+		Game.state.party.append(m)
+	else:
+		Game.state.box.append(m)
+		where = "\n%s was sent to the PC box." % m.species
+	Game._msg("Gotcha! %s was caught!%s" % [m.species, where], 3.0, "catch")
+	var hud = Game.get_hud()
+	if hud != null and hud.has_method("show_notice"):
+		hud.show_notice("Gotcha!", "%s was caught!" % m.species, str(m.species))
+	Debug.log("[capture] caught %s Lv%d mid-fight -> %s" % [m.species, m.level, "party" if where == "" else "box"])
+
+
+	if w == Battle.wild:
+		var live: Array = Battle.foes().filter( func(f): return f != w)
+		Battle.wild = live[0] if not live.is_empty() else null
+		Battle.extra_foes.erase(Battle.wild)
+	Battle.extra_foes.erase(w)
+	Battle._combatants.erase(w)
+	if w.fainted.is_connected(Battle._on_fainted):
+		w.fainted.disconnect(Battle._on_fainted)
+	w.queue_free()
+	if Battle.in_battle:
+		Battle._retarget_allies()
+	Game.party_changed.emit()
+
+	_side_capture = false
+	await CaptureFX.success(Game, ball)
+	if Battle.wild == null and Battle.in_battle and not Battle._ending:
+		Battle.end_battle("caught")
+	await _after_catches(m, first)
+
+
+
+
+var _catch_queue: Array = []
+var _catch_flow: = false
+
+
+func _after_catches(m: RefCounted, first: bool) -> void :
+	_catch_queue.append([m, first])
+	if _catch_flow:
+		while _catch_flow:
+			await get_tree().process_frame
+		return
+	_catch_flow = true
+	while Battle.in_battle:
+		await get_tree().process_frame
+	while not _catch_queue.is_empty():
+		var c: Array = _catch_queue.pop_front()
+		await NicknameFlow.after_catch(c[0], c[1])
+	_catch_flow = false
+
+
+
+func _retarget_away(w: CreatureDef) -> void :
+	var live: Array = Battle.foes().filter( func(f): return f != w)
+	if live.is_empty():
+		return
+	for a in Battle.allies:
+		if not is_instance_valid(a) or (is_instance_valid(a.opponent) and live.has(a.opponent)):
+			continue
+		var best = live[0]
+		for f in live:
+			if f.global_position.distance_to(a.global_position) < best.global_position.distance_to(a.global_position):
+				best = f
+		a.opponent = best
+
+
+
 
 func _resolve_foe_gone(foe_mon: RefCounted) -> void :
+	if not is_instance_valid(Battle.wild) or not Battle.wild.alive():
+		Battle._drop_boss_adds()
 	var live: Array = Battle.foes()
 	if not Battle.online and not Battle.challenge and not Battle.is_spar():
 		Battle._exp_results.append_array(award_exp(foe_mon, false, live.is_empty()))
@@ -180,6 +330,8 @@ func award_exp(defeated: RefCounted, trainer: = false, quiet: = false) -> Array:
 		m.ensure_ot_id(Game.state.trainer_id, Game.state.player_name)
 		if m.ot_id != Game.state.trainer_id:
 			gain = maxi(1, int(gain * 1.5))
+		if String(m.held) == "lucky_egg":
+			gain = maxi(1, int(gain * ItemsData.LUCKY_EGG_MULT))
 		var events: Array = m.add_exp(gain)
 		if quiet:
 			_apply_exp(m, events, gain)
@@ -493,7 +645,7 @@ func _use_item(id: String, i: int) -> Dictionary:
 		if not Battle.in_battle or not Battle.trainer_battle.is_empty():
 			return {"ok": false, "text": "There's no running from a trainer battle!"}
 		Game.state.remove_item(id)
-		Battle.end_battle("fled")
+		Battle.flee()
 		return {"ok": true, "text": "Got away safely!"}
 	if i < 0 or i >= Game.state.party.size():
 		return {"ok": false, "text": ""}
@@ -563,16 +715,46 @@ func _use_item(id: String, i: int) -> Dictionary:
 		Audio.play("sfx/battle/cure")
 		Game.party_changed.emit()
 		return {"ok": true, "text": "%s was revived!" % name}
+	if e.has("pp_up"):
+		if m.egg or m.pp_ups >= MonScript.MAX_PP_UPS:
+			return no_effect
+		m.pp_ups += 1
+		if body:
+			body.pp_base = m.pp_base
+			body.pp_max = minf(body.pp_base, body.pp_max + m.pp_base * 0.2)
+			m.pp = body.pp_max
+		else:
+			m.pp = minf(m.pp_base, m.pp + m.pp_base * 0.2)
+		Audio.play("sfx/battle/cure")
+		Game.remove_item(id)
+		return {"ok": true, "text": "%s's PP pool rose!" % name}
 	if e.has("pp"):
 		var cur: float = body.pp_max if body else m.pp
 		if m.hp <= 0 or cur >= m.pp_base:
 			return no_effect
-		m.pp = minf(m.pp_base, cur + float(e.pp))
+		m.pp = m.pp_base if str(e.pp) == "full" else minf(m.pp_base, cur + float(e.pp))
 		if body:
 			body.pp_max = m.pp
 		Audio.play("sfx/battle/berry")
 		Game.remove_item(id)
 		return {"ok": true, "text": "%s's PP was restored." % name}
+	if e.has("restore"):
+		var hp_now: int = body.hp if body else m.hp
+		var st: String = String(body.status) if body else String(m.status)
+		var conf: bool = body != null and body.confusion_t > 0.0
+		if hp_now <= 0 or (hp_now >= m.max_hp and st == "" and not conf):
+			return no_effect
+		if body:
+			body.heal(m.max_hp - hp_now)
+			body.clear_status()
+			body.confusion_t = 0.0
+		else:
+			m.hp = m.max_hp
+			m.status = ""
+		Audio.play("sfx/battle/potion")
+		Game.state.remove_item(id)
+		Game.party_changed.emit()
+		return {"ok": true, "text": "%s was fully restored!" % name}
 	if e.has("hp"):
 		var cur: int = body.hp if body else m.hp
 		if cur <= 0 or cur >= m.max_hp:
@@ -706,6 +888,30 @@ func _teach_release(p: Node) -> void :
 
 
 
+
+func item_cooldown() -> Array:
+	var t: = item_cd
+	var total: = Game.ITEM_CD
+	var c = Battle.partner.combat if is_instance_valid(Battle.partner) else null
+	if c != null and float(c.gcd_t) > t:
+		t = float(c.gcd_t)
+		total = float(c.gcd_duration) / maxf(float(c.recovery_factor()), 0.01)
+	if t <= 0.0:
+		return [0.0, -1.0]
+	return [t, clampf(t / maxf(total, 0.01), 0.0, 1.0)]
+
+
+
+func _item_gcd() -> void :
+	item_cd = Game.ITEM_CD
+	var c = Battle.partner.combat if is_instance_valid(Battle.partner) else null
+	if c != null:
+		c.gcd_duration = Game.ITEM_CD
+		c.gcd_t = maxf(c.gcd_t, Game.ITEM_CD)
+
+
+
+
 func use_quick_item(k: int) -> void :
 	if Battle.online or Battle.online_guest or Battle.challenge or Battle.is_spar():
 		return
@@ -720,18 +926,24 @@ func use_quick_item(k: int) -> void :
 		else:
 			Game._msg("You don't have any %ss left!" % ItemsData.item_name(id), 1.2, "item")
 		return
+	var gcd: float = Battle.partner.combat.gcd_t if is_instance_valid(Battle.partner) and Battle.partner.combat != null else 0.0
+	if item_cd > 0.0 or gcd > 0.0:
+		return
 	if ItemsData.pocket_of(id) == "balls":
 		Controls.close_items_page()
 		Game.item_used.emit(k)
+		var had: = Game.state.item_count(id)
 		throw_capture(id)
+		if Game.state.item_count(id) < had:
+			_item_gcd()
 		return
-	if item_cd > 0.0 or not is_instance_valid(Battle.partner) or Battle.partner.evolving:
+	if not is_instance_valid(Battle.partner) or Battle.partner.evolving:
 		return
 	var i: = Game.state.party.find(Battle.partner.mon)
 	var r: = use_item(id, i, k)
 	if r.ok:
 		Controls.close_items_page()
-		item_cd = Game.ITEM_CD
+		_item_gcd()
 		Game.item_used.emit(k)
 		get_node("/root/Vfx").burst(Battle.partner.global_position + Vector3(0, 0.6, 0), Color(0.6, 1.0, 0.65), 20, 0.7, 2.0, 0.1)
 		Debug.log("[item] battle: %s on %s" % [id, Battle.partner.species])

@@ -46,6 +46,10 @@
     "vine_whip"
    ],
    [
+    13,
+    "wrap"
+   ],
+   [
     15,
     "poison_powder"
    ],
@@ -162,6 +166,10 @@
    [
     10,
     "vine_whip"
+   ],
+   [
+    13,
+    "wrap"
    ],
    [
     15,
@@ -281,6 +289,10 @@
    [
     1,
     "vine_whip"
+   ],
+   [
+    1,
+    "wrap"
    ],
    [
     15,
@@ -7433,6 +7445,10 @@
    ],
    [
     1,
+    "wrap"
+   ],
+   [
+    1,
     "sleep_powder"
    ],
    [
@@ -8492,6 +8508,7 @@
   "abilities": [
    "swift_swim"
   ],
+  "fish": true,
   "swimmer": true,
   "swim_sink": 0.2,
   "locomotion": "ground",
@@ -8711,6 +8728,7 @@
   "abilities": [
    "poison_point"
   ],
+  "fish": true,
   "swimmer": true,
   "swim_sink": 0.25,
   "locomotion": "ground",
@@ -8821,6 +8839,7 @@
   "abilities": [
    "swift_swim"
   ],
+  "fish": true,
   "swimmer": true,
   "swim_sink": 0.3,
   "locomotion": "ground",
@@ -12857,10 +12876,13 @@
   "base_exp": 218,
   "growth": "slow",
   "moves": [
-   "wrap",
+   "slam",
    "thunder_wave",
    "twister",
    "dragon_rage"
+  ],
+  "forgets": [
+   "wrap"
   ],
   "learnset": [
    [
@@ -12874,10 +12896,6 @@
    [
     1,
     "twister"
-   ],
-   [
-    1,
-    "wrap"
    ],
    [
     22,
@@ -13335,8 +13353,8 @@
   "abilities": [
    "levitate"
   ],
-  "locomotion": "ground",
-  "jump_height": 0.0,
+  "locomotion": "hover",
+  "jump_height": 1.2,
   "evo_moves": [],
   "tm_todo": [
    "skill_swap"

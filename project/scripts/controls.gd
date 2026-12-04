@@ -42,6 +42,9 @@ const ACTIONS: = {
 	"ride": {"kb": [KEY_W], "pad": [{"btn": JOY_BUTTON_Y}], "touch": "", "mode": "overworld", "deadzone": 0.25}, 
 
 
+	"pilot": {"kb": [KEY_E], "pad": [{"btn": JOY_BUTTON_RIGHT_SHOULDER}], "touch": "", "mode": "overworld", "deadzone": 0.25},
+
+
 	"inspect": {"kb": [KEY_A], "pad": [{"btn": JOY_BUTTON_B}], "touch": "inspect", "mode": "overworld", "deadzone": 0.25}, 
 
 
@@ -73,7 +76,10 @@ const ACTIONS: = {
 	"confirm": {"kb": [KEY_S], "pad": [{"btn": JOY_BUTTON_A}], "touch": "tap", "mode": "battle", "deadzone": 0.25}, 
 
 
-	"control_other": {"kb": [KEY_TAB], "pad": [{"btn": JOY_BUTTON_DPAD_DOWN}], "touch": "swap", "mode": "battle", "deadzone": 0.25}, 
+
+
+	"control_other": {"kb": [KEY_X], "pad": [{"btn": JOY_BUTTON_DPAD_DOWN}], "touch": "swap", "mode": "battle", "deadzone": 0.25},
+	"target_next": {"kb": [KEY_TAB], "pad": [{"btn": JOY_BUTTON_LEFT_STICK}], "touch": "", "mode": "battle", "deadzone": 0.25},
 
 	"pk_up": {"kb": [KEY_UP], "pad": [{"btn": JOY_BUTTON_DPAD_UP}, {"axis": JOY_AXIS_LEFT_Y, "value": -1.0}], "touch": "stick", "mode": "menu", "deadzone": 0.5}, 
 	"pk_down": {"kb": [KEY_DOWN], "pad": [{"btn": JOY_BUTTON_DPAD_DOWN}, {"axis": JOY_AXIS_LEFT_Y, "value": 1.0}], "touch": "stick", "mode": "menu", "deadzone": 0.5}, 
@@ -851,3 +857,6 @@ static func handle_input(game) -> void :
 
 	if Battle.in_battle and not Battle.tut_locked and Input.is_action_just_pressed("control_other"):
 		Battle.swap_control()
+
+	if Battle.in_battle and not Battle.tut_locked and Input.is_action_just_pressed("target_next"):
+		Battle.cycle_target()

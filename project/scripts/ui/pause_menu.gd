@@ -16,6 +16,7 @@ var _card: TrainerCard
 var _dialog: PkDialogBox
 var _options: OptionsScreen
 var _watching: Control
+var _map: TownMapPanel
 
 
 func _init() -> void :
@@ -97,6 +98,8 @@ func open() -> void :
 	else:
 		if Game.flags.get("has_pokedex", false):
 			items.append({"id": "pokedex", "label": "POKéDEX"})
+		if Game.item_count("town_map") > 0:
+			items.append({"id": "map", "label": "TOWN MAP"})
 		items.append_array([
 			{"id": "pokemon", "label": "POKéMON", "disabled": Game.party.is_empty()}, 
 			{"id": "bag", "label": "BAG"}, 
@@ -109,8 +112,6 @@ func open() -> void :
 			{"id": "online", "label": "ONLINE", "disabled": not SaveGame.enabled}, 
 			{"id": "title", "label": "TITLE"}, 
 		])
-		if SaveGame.enabled and MewCard.supported():
-			items.insert(items.size()-1, {"id":"mew_card","label":MewCard.label("Claim Mew", "申领梦幻")})
 	_list.set_items(items)
 	_card.visible = false
 	_win.visible = true
@@ -168,6 +169,8 @@ func _on_chosen(id: String) -> void :
 			close()
 		"pokedex":
 			_open_sub("pokedex", Game.get_hud().open_pokedex)
+		"map":
+			_open_map()
 		"pokemon":
 			_open_sub("pokemon", Game.get_hud().open_party)
 		"bag":
@@ -178,12 +181,6 @@ func _on_chosen(id: String) -> void :
 			_list.active = false
 			_win.visible = false
 			_card.open_card()
-		"mew_card":
-			_list.active = false
-			var message := await MewCard.refresh(true)
-			if not message.is_empty():
-				await _dialog.say("", [message])
-			_list.active = true
 		"save":
 			await _save()
 		"online":
@@ -215,6 +212,9 @@ func _can_picnic() -> bool:
 		return false
 	var p: = Game.get_player()
 	if p == null:
+		return false
+
+	if Game._indoors(p):
 		return false
 	for mon in Game.party:
 		if mon.hp > 0:
@@ -261,7 +261,7 @@ func _run() -> void :
 		Game._msg("No! There's no running from a trainer battle!", 1.5)
 		return
 	close(false)
-	Battle.end_battle("fled")
+	Battle.flee()
 
 
 
@@ -286,7 +286,6 @@ func _save() -> void :
 		return
 	_list.active = false
 	if await _dialog.ask_yes_no("", "Would you like to save the game?"):
-		await MewCard.sync_on_save()
 		var ok: = SaveGame.save_now()
 		if ok:
 			SaveGame.enabled = true
@@ -308,6 +307,37 @@ func _open_sub(id: String, open_fn: Callable) -> void :
 	_watching = Game.get_hud().sub_panel(id)
 	if _watching == null:
 		_list.active = true
+
+
+
+
+func _open_map() -> void :
+	if _map == null:
+		_map = TownMapPanel.new()
+
+		var layer: = CanvasLayer.new()
+		layer.layer = 10
+		Game.get_hud().add_child(layer)
+		layer.add_child(_map)
+		_map.travel_requested.connect(_on_map_travel)
+		_map.closed.connect( func(): Game.menu_open = false)
+	_list.active = false
+	_win.visible = false
+	var streamer: = get_tree().get_first_node_in_group("zone_streamer")
+	var here: String = String(streamer.active) if streamer != null else ""
+	if here != "":
+		Game.flags["visited_" + here] = true
+	_map.open(TownMapPanel.visited_from(Game.flags, _map.places), here)
+	_watching = _map
+
+
+
+
+func _on_map_travel(place: Dictionary) -> void :
+	_watching = null
+	_map.close()
+	close(false)
+	Transitions.go_to(Game.WORLD_SCENE, String(place.spawn), true)
 
 
 

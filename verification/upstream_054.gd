@@ -34,7 +34,7 @@ func _run() -> void:
 		record.state.player_name = "Trainer%d" % i
 		check(saves.write(record), "write distinct save slot")
 		var restored: Dictionary = saves.peek()
-		check(restored.aipro_slot == i and restored.game_version == "0.1.1", "store slot and release")
+		check(restored.aipro_slot == i and restored.game_version == ProjectSettings.get_setting("application/config/version"), "store slot and release")
 	check(saves.peek_all().map(func(d): return d.state.player_name) == ["Original", "Trainer1", "Trainer2"], "slot isolation")
 	for i in 3:
 		DirAccess.remove_absolute(saves.slot_path(i))
