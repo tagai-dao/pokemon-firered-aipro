@@ -265,39 +265,97 @@ func _on_menu(id: String, slot: int = 0) -> void :
 			Analytics.quit_game()
 
 
+func _cloud_digest(snapshot: Dictionary) -> String:
+	var content := snapshot.duplicate()
+	for key in ["saved_at", "saved_at_ms", "game_version", "aipro_slot", "save_schema"]:
+		content.erase(key)
+	return JSON.stringify(content).sha256_text()
+
+
+func _cloud_summary(snapshot: Dictionary) -> String:
+	if snapshot.is_empty():
+		return "Empty"
+	var st: Dictionary = snapshot.get("state", {})
+	return "%s / %s / %d badges / %s / %s UTC" % [st.get("player_name", "?"), snapshot.get("location", "?"),
+		st.get("badges", []).size(), GameState.format_time(float(st.get("play_time", 0))),
+		Time.get_datetime_string_from_unix_time(int(snapshot.get("saved_at", 0)), true)]
+
+
 func _cloud_slot(slot: int) -> void:
 	state = S.BUSY
 	_menu.close()
 	_hints.hide()
 	var url := "/api/saves?slot=" + str(slot)
 	var reply: Dictionary = await Net.api.call(HTTPClient.METHOD_GET, url, {})
+	if reply.code != 200:
+		await _dialog.say("", ["Cloud save unavailable. Please sign in and try again."])
+		_open_menu()
+		return
 	var local := SaveGame.peek_slot(slot)
 	var remote: Dictionary = reply.body.get("snapshot", {})
-	var options := [{"id":"cancel","label":"CANCEL"}]
+	var revision := int(reply.body.revision)
+	var previous := int(reply.body.get("previous_revision", 0))
+	var meta := ConfigFile.new()
+	var meta_path := SaveGame.slot_path(slot) + ".sync.cfg"
+	meta.load(meta_path)
+	var base := int(meta.get_value("cloud", "revision", -1))
+	var changed := _cloud_digest(local) != str(meta.get_value("cloud", "digest", ""))
+	var info := "Slot %d" % (slot+1)
+	if revision > 0 and revision != base:
+		if base < 0:
+			info += ": No sync history on this device."
+		elif changed:
+			info += ": Both devices changed this save."
+		else:
+			info += ": A newer cloud save is available."
+	await _dialog.say("", [info, "Local: " + _cloud_summary(local), "Cloud: " + _cloud_summary(remote)])
+	var options := [{"id":"cancel","label":"KEEP BOTH / CLOSE"}]
 	if not local.is_empty():
 		options.append({"id":"upload","label":"BACK UP LOCAL SAVE"})
 	if not remote.is_empty():
 		options.append({"id":"restore","label":"RESTORE CLOUD SAVE"})
+	if previous > 0:
+		options.append({"id":"undo","label":"UNDO LAST CLOUD CHANGE"})
+	var action: String = await _dialog.ask_choice("", "Choose an action.", options)
+	if action == "cancel" or action == "":
+		_open_menu()
+		return
+	var prompts := {"upload":"Replace cloud revision %d with this local save?" % revision,
+		"restore":"Replace this local slot with the displayed cloud save?", "undo":"Restore cloud revision %d as a new revision? Your local slot will stay as it is." % previous}
+	var yes: String = await _dialog.ask_choice("", prompts[action], [{"id":"no","label":"CANCEL"},{"id":"yes","label":"CONFIRM"}])
+	if yes != "yes":
+		_open_menu()
+		return
 	var status := ""
-	if reply.code != 200:
-		status = "Cloud save unavailable. Please sign in and try again."
+	var synced := -1
+	if action == "restore":
+		SaveGame.set_slot(slot)
+		if SaveGame.compatible(remote) and ResourceLoader.exists(str(remote.get("scene",""))) and SaveGame.write(remote):
+			synced = revision
+			status = "Restored."
+		else:
+			status = "Could not restore this save."
 	else:
-		var detail := "Empty" if remote.is_empty() else str(remote.get("location", "?")) + " / " + str(remote.state.get("player_name", "?"))
-		var action: String = await _dialog.ask_choice("", "Slot %d. Cloud: %s" % [slot + 1, detail], options)
-		if action != "cancel":
-			var prompt := "Replace the cloud copy with this local save?" if action == "upload" else "Replace this local slot with the cloud copy?"
-			var yes: String = await _dialog.ask_choice("", prompt, [{"id":"no","label":"NO"},{"id":"yes","label":"YES"}])
-			if yes == "yes" and action == "upload":
-				local["save_schema"] = SaveGame.Compat.SCHEMA_VERSION
-				local["aipro_slot"] = slot
-				var sent: Dictionary = await Net.api.call(HTTPClient.METHOD_POST, url, {"revision":reply.body.revision,"snapshot":local})
-				status = "Backup complete." if sent.code == 200 else "Cloud save changed. Reopen the slot and retry." if sent.code == 409 else "Backup failed."
-			elif yes == "yes":
-				SaveGame.set_slot(slot)
-				var valid := SaveGame.compatible(remote) and ResourceLoader.exists(str(remote.get("scene", "")))
-				status = "Restored." if valid and SaveGame.write(remote) else "Could not restore this save."
-	if status != "":
-		await _dialog.say("", [status])
+		var payload := {"revision":revision}
+		if action == "undo":
+			payload.merge({"restore_previous":true,"previous_revision":previous})
+		else:
+			local["save_schema"] = SaveGame.Compat.SCHEMA_VERSION
+			local["aipro_slot"] = slot
+			payload["snapshot"] = local
+		var sent: Dictionary = await Net.api.call(HTTPClient.METHOD_POST, url, payload)
+		if sent.code == 200:
+			if action == "upload":
+				synced = int(sent.body.revision)
+			status = "Backup complete." if action == "upload" else "Previous cloud save restored."
+		else:
+			status = "Cloud changed. Reopen to compare again." if sent.code == 409 else "Cloud update failed."
+	if synced >= 0:
+		meta.set_value("cloud", "revision", synced)
+		meta.set_value("cloud", "digest", _cloud_digest(SaveGame.peek_slot(slot)))
+		if meta.save(meta_path) != OK:
+			status += " Could not record sync history on this device."
+	await _dialog.say("", [status])
 	_open_menu()
 
 

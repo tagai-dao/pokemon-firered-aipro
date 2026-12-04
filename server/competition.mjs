@@ -250,8 +250,17 @@ async function save(db,q,b,player,read) {
     const slot=Number(q.get('slot'));
     requireValue(q.has('slot') && integer(slot,0,2),400);
     if (read) {
-        const row=await db.prepare('SELECT revision,snapshot FROM saves WHERE player=? AND slot=?').bind(player,slot).first();
-        return row?{revision:row.revision,snapshot:JSON.parse(row.snapshot)}:{revision:0};
+        const row=await db.prepare(`SELECT s.revision,s.snapshot,(SELECT revision FROM previous_saves
+            WHERE player=s.player AND slot=s.slot) AS previous_revision FROM saves s WHERE player=? AND slot=?`).bind(player,slot).first();
+        return row?{revision:row.revision,snapshot:JSON.parse(row.snapshot),previous_revision:row.previous_revision??0}:{revision:0};
+    }
+    if (b.restore_previous===true) {
+        const write=await db.prepare(`UPDATE saves SET snapshot=(SELECT snapshot FROM previous_saves WHERE player=? AND slot=?),
+            revision=revision+1 WHERE player=? AND slot=? AND revision=? AND EXISTS
+            (SELECT 1 FROM previous_saves WHERE player=? AND slot=? AND revision=?)`)
+            .bind(player,slot,player,slot,b.revision,player,slot,b.previous_revision).run();
+        requireValue(write.meta.changes,409,'revision_conflict');
+        return {revision:b.revision+1};
     }
     const s=b.snapshot;
     requireValue(integer(b.revision,0,Number.MAX_SAFE_INTEGER) && s?.save_schema===1 && s.aipro_slot===slot &&
