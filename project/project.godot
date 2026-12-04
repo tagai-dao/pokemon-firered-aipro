@@ -28,7 +28,7 @@ config/custom_user_dir_name.daily_tower_build="PokemonBattleAdvanced-Daily"
 [aipro]
 
 local_preview=true
-league_online_enabled=false
+league_online_enabled=true
 
 [autoload]
 

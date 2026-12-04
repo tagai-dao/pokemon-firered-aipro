@@ -302,6 +302,12 @@ func public_name() -> String:
 	return n if n != "" else "Trainer"
 
 func _identity() -> void :
+	if OS.has_feature("web"):
+		var account := str(JavaScriptBridge.eval("window.aiproPlayer || ''"))
+		if account.length() == 64 and account.is_valid_hex_number(false):
+			player_id = ("aipro-board:" + account).sha256_text().left(24)
+			_credential = ""
+			return
 	var st: GameState = story_state if story_state != null else Game.state
 	var uid: = String(st.flags.get("tower_trainer_uid", ""))
 	if _credential != "" and uid == player_id:
@@ -328,7 +334,6 @@ func request(action: String, body: = {}, query: = "") -> Dictionary:
 	add_child(http)
 	var url: String = String(config.server).trim_suffix("/") + "/api/challenge?action=" + action + query
 	var payload: Dictionary = body.duplicate()
-	payload["credential"] = _credential
 	var err: = http.request(url, PackedStringArray(["Content-Type: application/json"]), 
 		HTTPClient.METHOD_GET if action == "board" else HTTPClient.METHOD_POST, 
 		"" if action == "board" else JSON.stringify(payload))

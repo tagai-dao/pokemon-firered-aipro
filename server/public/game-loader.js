@@ -340,6 +340,17 @@
     }
 
     async function download(build, progress, lanes = 4) {
+        // Local exports serve whole region packs directly from the loopback server.
+        if (build.length === 1 && build[0].localUrl) {
+            const pack = build[0];
+            const started = performance.now();
+            const response = await fetch(pack.localUrl);
+            if (!response.ok) throw new Error('Could not load ' + pack.localUrl);
+            pack.buffer = new Uint8Array(await response.arrayBuffer());
+            if (pack.buffer.byteLength !== pack.size) throw new Error('Incomplete ' + pack.localUrl);
+            progress(pack.size, pack.size, false, {cached: 0, rate: pack.size * 1000 / Math.max(1, performance.now() - started)});
+            return;
+        }
         const jobs = [];
         const abort = new AbortController();
         const cache = await (payloadCache ??= openPayloadCache());
@@ -674,6 +685,16 @@
         };
         return loadWorld;
     }
+
+    window.aiproStartLocalGame = async function (engine, options, packs) {
+        const {boot, world, ...regions} = packs;
+        window.aiproRegions = regions;
+        setupRegions(engine);
+        const loadWorld = setupWorldDownload(engine, world);
+        await engine.startGame({...options, mainPack: boot.localUrl,
+            fileSizes: {...engine.config.fileSizes, [boot.localUrl]: boot.size}});
+        void loadWorld();
+    };
 
     window.aiproStartGame = async function (engine, config, originalOptions) {
         const progress = document.getElementById('status-progress');

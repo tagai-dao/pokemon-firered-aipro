@@ -435,7 +435,7 @@ func _submit(ticket: String, team: Array, result: Dictionary) -> void :
 		result["submission"] = "offline"
 		return
 	var outcome: = String(result.get("result", ""))
-	var payload: = {"credential": credential, "tier": difficulty, "token": ticket, 
+	var payload: = {"tier": difficulty, "token": ticket,
 		"attempt_id": String(result.attempt_id), "time_ms": int(result.get("time_ms", 0)), 
 		"result": "win" if outcome == "won" else ("abandoned" if outcome == "abandoned" else "loss"), 
 		"team": team, "name": Game.state.player_name}
@@ -574,7 +574,6 @@ func _net(action: String, body: = {}, query: = "") -> Dictionary:
 	add_child(http)
 	var url: = daily_server() + "/api/daily?action=" + action + query
 	var payload: = body.duplicate()
-	payload["credential"] = credential
 	var read_only: = action == "board" or action == "streak"
 	var err: = http.request(url, PackedStringArray(["Content-Type: application/json"]), 
 		HTTPClient.METHOD_GET if read_only else HTTPClient.METHOD_POST, 

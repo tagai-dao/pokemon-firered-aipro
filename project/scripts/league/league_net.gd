@@ -49,14 +49,14 @@ static func upload_pending() -> Dictionary:
 	var entry: Dictionary = q[q.size() - 1]
 	var team: Array = entry.get("team", [])
 	if legendary(team) or not (team.size() > 0 and team[0] is Dictionary and team[0].has("stats")):
-		Game.flags["hof_upload_queue"] = []
+		q.erase(entry)
 		return {"_status": 0, "_why": "legendary" if legendary(team) else "old"}
 
 	var dry: = Debug.checkpoint != "" and not Debug.league_live
 	var reply: = await request("score" if dry else "hof", {"name": BattleTower.public_name(), 
-		"rules": int(rules().get("rules_version", 0)), "team": team, "run": entry.get("run", {})})
+		"submission": JSON.stringify(entry).sha256_text(), "rules": int(rules().get("rules_version", 0)), "team": team, "run": entry.get("run", {})})
 	if int(reply.get("_status", 0)) in [200, 422, 426] and not dry:
-		Game.flags["hof_upload_queue"] = []
+		q.erase(entry)
 	if int(reply.get("_status", 0)) not in [0, 200]:
 		push_warning("League: team refused: %s" % JSON.stringify(reply))
 	return reply
@@ -76,7 +76,6 @@ static func request(action: String, body: = {}, query: = "") -> Dictionary:
 	http.timeout = 8.0
 	BattleTower.add_child(http)
 	var payload: Dictionary = body.duplicate()
-	payload["credential"] = BattleTower._credential
 	var url: = String(cfg.get("server", "")).trim_suffix("/") + "/api/league?action=" + action + query
 	if http.request(url, PackedStringArray(["Content-Type: application/json"]), 
 			HTTPClient.METHOD_GET if get else HTTPClient.METHOD_POST, "" if get else JSON.stringify(payload)) != OK:

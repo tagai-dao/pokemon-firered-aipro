@@ -47,14 +47,15 @@ OhMyGame 右侧预览使用根目录的 `npm run dev`。首次启动会用 Godot
 
 ## TagAI 网页版
 
-`https://pokemon.tagai.fun` 由 `server/wrangler.toml` 对应的 Cloudflare Worker 提供。AIPRO 小镇链接和直接访问都先显示网页标题画面，完成菜单操作和登录后才加载 Godot 游戏。按 S 打开菜单，选择开始新游戏或继续游戏，确认后按需转到 TagAI 登录。授权完成后继续执行原来的选择。TagAI 负责 X 或邮箱登录，并通过 `POST /auth/pokemonIdentity` 核对 TagAI 会话和 Privy 身份。授权码只能由发起登录的浏览器兑换一次，游戏站为该浏览器签发自己的会话 Cookie。浏览器存档按游戏账户标识存放；另一浏览器或本机旧版存档需要另外迁移。
+`https://pokemon.tagai.fun` 由 `server/wrangler.toml` 对应的 Cloudflare Worker 提供。AIPRO 小镇链接和直接访问都先显示网页标题画面，完成菜单操作和登录后才加载 Godot 游戏。按 S 打开菜单，选择开始新游戏或继续游戏，确认后按需转到 TagAI 登录。授权完成后继续执行原来的选择。TagAI 负责 X 或邮箱登录，并通过 `POST /auth/pokemonIdentity` 核对 TagAI 会话和 Privy 身份。授权码只能由发起登录的浏览器兑换一次，游戏站为该浏览器签发自己的会话 Cookie。浏览器存档按游戏账户标识存放；已登录的网页版可在存档选择菜单选中槽位，再打开右侧 CLOUD SAVE，手动备份或恢复该槽。
 
 发布顺序：
 
 1. 发布 `tiptag-api` 的 `bsc` 分支并验证 `POST /auth/pokemonIdentity` 已由生产服务处理。无会话时应返回认证错误。
 2. 发布 `tagai-ui` 的 `main`，确认 `https://tagai.fun/pokemon-login.html` 加载登录交接页面。
 3. 使用 Godot 4.7.1 运行 `python3 server/export-web.py <导出目录> --godot <Godot 路径>`。脚本在临时工程中压缩训练家贴图、排除宣传素材，不改动原始资源。运行 `node server/prepare-build.mjs <导出目录> <资源版本>`，并把 `server/wrangler.toml` 的 `ASSET_PREFIX` 设为同一个版本。新版浏览器先下载 Godot 和开场包，后台加载共享资源。游戏按出生点或存档位置挂载区域场景，并按需加载相邻地图、模型和音乐。资源以最多 1 MiB 的原始数据分块，使用内容哈希作为下载地址，更新版本时可复用相同分块。请使用新的空导出目录，避免保留已移除的区域包。较旧的浏览器可用原来的合并下载路径，也可加 `?full=1` 手动使用完整包。
-4. 首次部署时用 `wrangler secret put SESSION_SECRET --config server/wrangler.toml` 配置随机会话密钥，此后按需轮换。运行 `wrangler deploy --config server/wrangler.toml`。发布后验证两个真实 TagAI 账户能建房、加入、交换或对战，并测试不同网络。
+4. 使用 `wrangler d1 migrations apply LEAGUE_DB --remote --config server/wrangler.toml` 更新联盟、挑战、礼物和云存档表。新环境需要先创建独立 D1 并替换配置中的数据库 ID。
+5. 首次部署时用 `wrangler secret put SESSION_SECRET --config server/wrangler.toml` 配置随机会话密钥，此后按需轮换。运行 `wrangler deploy --config server/wrangler.toml`。发布后验证两个真实 TagAI 账户能建房、加入、交换或对战，并测试不同网络。
 5. 生产配对由同源 Worker 的房间 API 和 Durable Objects 保存。默认 STUN 适用于能点对点直连的网络。需要跨严格 NAT 或防火墙时，在 Worker 配置 Cloudflare Realtime 的 `TURN_KEY_ID` 和 `TURN_KEY_TOKEN` 两项 Secret，游戏端会向 Worker 请求临时 TURN 凭据。
 
 运行 `node --test server/worker.test.mjs` 检查登录交接、资源响应及房间协议。本地静态试玩仍使用 `浏览器试玩.command`。
@@ -62,3 +63,11 @@ OhMyGame 右侧预览使用根目录的 `npm run dev`。首次启动会用 Godot
 在 iPhone 或 iPad 上，用 Safari 打开游戏首页，通过「分享 → 添加到主屏幕」安装。如果系统显示「作为网页 App 打开」，请保持开启。游戏需要联网。游戏存档仍按浏览器或主屏幕应用的本地存储保存。主屏幕应用会打开独立的 TagAI 登录窗口，完成登录后回到原来的应用继续。
 
 在线安卓版使用 Trusted Web Activity 打开同一个网站。APK 包名为 `com.aipro.firered`，和原生离线试玩版分别安装。构建需要 JDK 17、Android SDK Platform 35、Build Tools 35.0.1，以及发布签名。运行 `mobile/android/build.sh /path/to/Pokemon-FireRed-AIPRO-Online.apk`，通过环境变量提供 `JAVA_HOME`、`ANDROID_HOME`、`APK_KEYSTORE` 和 `APK_STORE_PASS`。发布时将签名后的 APK 放到 `server/static/download/`。升级 APK 时继续使用相同签名证书。签名证书的 SHA-256 指纹必须与 `server/pwa.mjs` 中的 Digital Asset Links 一致。
+
+### v0.2.0 在线数据
+
+AIPRO Worker 使用 TagAI 游戏会话识别玩家。三槽云存档、联盟队伍、每周大师杯、日榜与周榜、每日挑战回放和礼物码存入 AIPRO 的 D1。原有登录、房间与梦幻活动继续使用各自的 Durable Object。离线玩家仍可本机存档和挑战单人联盟。
+
+大师杯在 UTC 周一换周。每周首次打开时，服务端固定对手名单，优先使用前几周玩家的冠军队伍，空位由本工程内的联盟训练家补齐。每日挑战在 UTC 零点换日。客户端负责战斗模拟，服务端验证会话、票据归属、规则和队伍数据，并计算排名。
+
+礼物码由运营端在 D1 的 `gifts(code,kind)` 中发行。使用游戏输入键盘支持的四个字符，类型可选 `starter` 或 `any`。兑换时原子占用全局唯一码。云存档手动上传使用版本校验，冲突时重新打开该槽查看云端记录。

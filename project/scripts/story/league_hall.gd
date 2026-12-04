@@ -150,7 +150,7 @@ static func cup_rules_lines() -> Array:
 	var c: Dictionary = d["cup"]
 	var sz: Array = d["team_size"]
 	var lv: Array = c["levels"]
-	return ["Your opponents are the HALL OF FAME teams of other CHAMPIONS, the same bracket for everyone this week.", 
+	return ["Everyone faces the same weekly field of Champions and League trainers.",
 		"Their POKéMON are brought to the same strength: Lv %d, %d, %d and %d in the four rounds, fully trained." % [int(lv[0]), int(lv[1]), int(lv[2]), int(lv[3])], 
 		"Your POKéMON fight as they are.", 
 		"The limits are the tournament's: %d POKéMON in the ROUND OF 16, %d in the QUARTER and SEMI-FINAL, %d in the FINAL." % [int(sz[0]), int(sz[1]), int(sz[3])], 
