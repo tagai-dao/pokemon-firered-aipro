@@ -1,5 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import {builds} from './build-manifest.mjs';
+const [release]=Object.keys(builds);
 import worker, {GameState} from './worker.mjs';
 
 test('login binds the redirect to the originating browser, and two players exchange room data', async (t) => {
@@ -19,7 +21,7 @@ test('login binds the redirect to the originating browser, and two players excha
         },
     };
     const env = {GAME_STATE, GAME_ORIGIN:'https://pokemon.tagai.fun', TAGAI_ORIGIN:'https://tagai.fun',
-        TAGAI_API:'https://tagai-api.invalid', SESSION_SECRET:'local test secret only 123456789000', ASSET_PREFIX:'v0.2.0-online',
+        TAGAI_API:'https://tagai-api.invalid', SESSION_SECRET:'local test secret only 123456789000', ASSET_PREFIX:release,
         GAME_ASSETS: {fetch: async request => new URL(request.url).pathname.endsWith('.html')
             ? new Response('<html><head></head><body></body></html>') : new Response(new Uint8Array([1, 2, 3]))}};
     t.mock.method(globalThis, 'fetch', async (url, init) => {
@@ -80,16 +82,16 @@ test('login binds the redirect to the originating browser, and two players excha
 
     const bookmark = await call('/game/v0.1.0-title-login/index.html?source=bookmark');
     assert.equal(bookmark.status, 302);
-    assert.equal(bookmark.headers.get('Location'), '/game/v0.2.0-online/index.html?source=bookmark');
+    assert.equal(bookmark.headers.get('Location'), '/game/' + release + '/index.html?source=bookmark');
     const compactURL = await call('/game/v0.1.0-web-compact/index.html');
     assert.equal(compactURL.status, 302);
-    assert.equal(compactURL.headers.get('Location'), '/game/v0.2.0-online/index.html');
+    assert.equal(compactURL.headers.get('Location'), '/game/' + release + '/index.html');
     const installedURL = await call('/game/v0.1.0-web-staged/index.html?title=1');
     assert.equal(installedURL.status, 302);
-    assert.equal(installedURL.headers.get('Location'), '/game/v0.2.0-online/index.html?title=1');
+    assert.equal(installedURL.headers.get('Location'), '/game/' + release + '/index.html?title=1');
     const previous = await call('/game/v0.1.1-web-touch/index.html?title=1');
-    assert.equal(previous.headers.get('Location'), '/game/v0.2.0-online/index.html?title=1');
-    const title = await call('/game/v0.2.0-online/index.html');
+    assert.equal(previous.headers.get('Location'), '/game/' + release + '/index.html?title=1');
+    const title = await call('/game/' + release + '/index.html');
     assert.equal(title.status, 200);
     const titlePage = await title.text();
     assert.match(titlePage, /window.aiproPlayer=""/);
@@ -116,9 +118,9 @@ test('login binds the redirect to the originating browser, and two players excha
     assert.equal((await call('/api/mew','POST',probe,'https://other.invalid',host)).status,403);
     assert.deepEqual(await (await call('/api/mew','POST',probe,env.GAME_ORIGIN,host)).json(),
         {op:'status',player,wallet:'0x'+'ab'.repeat(20)});
-    const html = await (await call('/game/v0.2.0-online/index.html','GET',null,null,host)).text();
+    const html = await (await call('/game/' + release + '/index.html','GET',null,null,host)).text();
     assert.ok(html.includes(player));
-    const part = await call('/game/v0.2.0-online/index.wasm','GET',null,null,host);
+    const part = await call('/game/' + release + '/index.wasm','GET',null,null,host);
     assert.deepEqual(new Uint8Array(await part.arrayBuffer()), new Uint8Array([1,2,3,1,2,3]));
 
     for (const [kind,v] of [['trade',1],['battle',2]]) {
