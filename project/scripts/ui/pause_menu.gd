@@ -112,6 +112,11 @@ func open() -> void :
 			{"id": "online", "label": "ONLINE", "disabled": not SaveGame.enabled}, 
 			{"id": "title", "label": "TITLE"}, 
 		])
+		if OS.has_feature("web") and str(JavaScriptBridge.eval("window.aiproPlayer || ''")).length() == 64:
+			for index in items.size():
+				if items[index].id == "save":
+					items.insert(index + 1, {"id": "cloud", "label": "CLOUD SAVE", "disabled": not SaveGame.enabled})
+					break
 	_list.set_items(items)
 	_card.visible = false
 	_win.visible = true
@@ -183,6 +188,17 @@ func _on_chosen(id: String) -> void :
 			_card.open_card()
 		"save":
 			await _save()
+		"cloud":
+			_list.active = false
+			if await _dialog.ask_yes_no("", "Save progress and open cloud saves at the title screen?"):
+				if SaveGame.save_now():
+					JavaScriptBridge.eval("window.aiproLaunchAction = 'cloud'")
+					close(false)
+					SaveGame.enabled = false
+					Transitions.go_to(BOOT, "", true)
+					return
+				await _dialog.say("", ["The game could not be saved."])
+			_list.active = true
 		"online":
 			_open_club()
 		"options":

@@ -63,7 +63,7 @@ func _ready() -> void :
 			if SaveGame.web_recovery:
 				Game.bind_web_checkpoint()
 				SaveGame.recover_web_checkpoint()
-				if bool(JavaScriptBridge.eval("!!window.aiproAutoResume")) and SaveGame.exists():
+				if bool(JavaScriptBridge.eval("!!window.aiproAutoResume && window.aiproLaunchAction !== 'cloud'")) and SaveGame.exists():
 					JavaScriptBridge.eval("delete window.aiproLaunchAction")
 					state = S.BUSY
 					await _wait_for_web_world()
@@ -135,7 +135,9 @@ func _ready() -> void :
 		if _has_game_session:
 			var action := str(JavaScriptBridge.eval("window.aiproLaunchAction || ''"))
 			JavaScriptBridge.eval("delete window.aiproLaunchAction")
-			if action in ["new_game", "continue"]:
+			if action == "cloud":
+				_open_cloud_picker()
+			elif action in ["new_game", "continue"]:
 				_open_menu()
 				_on_menu(action, SaveGame.slot)
 		return
@@ -308,6 +310,24 @@ func _cloud_summary(snapshot: Dictionary) -> String:
 	return "%s / %s / %d badges / %s / %s UTC" % [st.get("player_name", "?"), snapshot.get("location", "?"),
 		st.get("badges", []).size(), GameState.format_time(float(st.get("play_time", 0))),
 		Time.get_datetime_string_from_unix_time(int(snapshot.get("saved_at", 0)), true)]
+
+
+func _open_cloud_picker() -> void:
+	state = S.BUSY
+	_title.show_press_start(false)
+	_menu.close()
+	_hints.hide()
+	var options := []
+	for slot in SaveGame.SLOTS:
+		var snapshot := SaveGame.peek_slot(slot)
+		var label := "%d  %s" % [slot + 1, LocalLanguage.text("EMPTY")] if snapshot.is_empty() else SaveSlotsMenu._row_label(slot, snapshot)
+		options.append({"id": str(slot), "label": label})
+	options.append({"id": "cancel", "label": "CANCEL"})
+	var choice: String = await _dialog.ask_choice("", "Choose a cloud save slot.", options)
+	if choice.is_valid_int():
+		await _cloud_slot(int(choice))
+	else:
+		_open_menu()
 
 
 func _cloud_slot(slot: int) -> void:
