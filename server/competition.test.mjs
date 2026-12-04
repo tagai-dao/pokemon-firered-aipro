@@ -136,3 +136,23 @@ test('official duel resumes, settles from moves and grants one practice stamp',a
     assert.equal(loss.outcome,'loss');
     assert.equal(sqlite.prepare('SELECT count(*) n FROM trial_rewards').get().n,1);
 });
+
+test('slot summaries are private and repeat delivery acknowledges only the same write', async()=>{
+    const {call}=fixture();
+    const account='a'.repeat(64);
+    const listing='saves?action=list&account='+account;
+    const path='saves?slot=2&account='+account;
+    const data={revision:0,request_id:'a'.repeat(32),snapshot:{aipro_slot:2,save_schema:1,scene:'res://scenes/world.tscn',
+        state:{player_name:'Red',badges:['Boulder'],play_time:45,party:['private']},location:'Pallet',saved_at:123}};
+    assert.equal((await call(path,data)).revision,1);
+    assert.equal((await call(path,data)).revision,1);
+    assert.equal((await call(path,{...data,snapshot:{...data.snapshot,location:'Lavender'}})).status,409);
+    const [row]=(await call(listing)).slots;
+    assert.ok(row.backed_up_at>0);
+    assert.deepEqual({...row,backed_up_at:0},{slot:2,revision:1,backed_up_at:0,location:'Pallet',saved_at:123,trainer:'Red',badges:1,play_time:45});
+    assert.equal((await call(listing,null,'b')).status,401);
+    assert.deepEqual((await call('saves?action=list',null,'b')).slots,[]);
+    assert.equal((await call(path,{...data,revision:1},'b')).status,401);
+    assert.equal((await call(path,{...data,revision:1,request_id:'b'.repeat(32)})).revision,2);
+    assert.equal((await call(path,data)).status,409);
+});

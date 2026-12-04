@@ -248,16 +248,24 @@ async function gift(db,b,player) {
 }
 
 async function save(db,q,b,player,read) {
+    if (q.has('account')) requireValue(q.get('account')===player,401,'account_changed');
+    if (read && q.get('action')==='list') {
+        const {results}=await db.prepare(`SELECT slot,revision,backed_up_at,
+            json_extract(snapshot,'$.location') AS location,json_extract(snapshot,'$.saved_at') AS saved_at,
+            json_extract(snapshot,'$.state.player_name') AS trainer,json_extract(snapshot,'$.state.play_time') AS play_time,
+            json_array_length(snapshot,'$.state.badges') AS badges FROM saves WHERE player=? ORDER BY slot`).bind(player).all();
+        return {slots:results};
+    }
     const slot=Number(q.get('slot'));
     requireValue(q.has('slot') && integer(slot,0,2),400);
     if (read) {
-        const row=await db.prepare(`SELECT s.revision,s.snapshot,(SELECT revision FROM previous_saves
+        const row=await db.prepare(`SELECT s.revision,s.snapshot,s.backed_up_at,(SELECT revision FROM previous_saves
             WHERE player=s.player AND slot=s.slot) AS previous_revision FROM saves s WHERE player=? AND slot=?`).bind(player,slot).first();
-        return row?{revision:row.revision,snapshot:JSON.parse(row.snapshot),previous_revision:row.previous_revision??0}:{revision:0};
+        return row?{revision:row.revision,backed_up_at:row.backed_up_at??0,snapshot:JSON.parse(row.snapshot),previous_revision:row.previous_revision??0}:{revision:0};
     }
     if (b.restore_previous===true) {
         const write=await db.prepare(`UPDATE saves SET snapshot=(SELECT snapshot FROM previous_saves WHERE player=? AND slot=?),
-            revision=revision+1 WHERE player=? AND slot=? AND revision=? AND EXISTS
+            revision=revision+1,request_id=NULL,backed_up_at=unixepoch() WHERE player=? AND slot=? AND revision=? AND EXISTS
             (SELECT 1 FROM previous_saves WHERE player=? AND slot=? AND revision=?)`)
             .bind(player,slot,player,slot,b.revision,player,slot,b.previous_revision).run();
         requireValue(write.meta.changes,409,'revision_conflict');
@@ -266,10 +274,17 @@ async function save(db,q,b,player,read) {
     const s=b.snapshot;
     requireValue(integer(b.revision,0,Number.MAX_SAFE_INTEGER) && s?.save_schema===1 && s.aipro_slot===slot &&
         s.state && !Array.isArray(s.state) && typeof s.state==='object' && /^res:\/\/scenes\/.*\.tscn$/.test(s.scene));
-    const args=[JSON.stringify(s),player,slot];
+    const requestId=b.request_id??null;
+    requireValue(requestId===null || (typeof requestId==='string' && /^[a-f0-9]{32}$/.test(requestId)));
+    const args=[JSON.stringify(s),requestId,player,slot];
     const write=b.revision===0?
-        await db.prepare('INSERT OR IGNORE INTO saves(snapshot,player,slot,revision) VALUES(?,?,?,1)').bind(...args).run():
-        await db.prepare('UPDATE saves SET snapshot=?,revision=revision+1 WHERE player=? AND slot=? AND revision=?').bind(...args,b.revision).run();
+        await db.prepare('INSERT OR IGNORE INTO saves(snapshot,request_id,player,slot,revision,backed_up_at) VALUES(?,?,?,?,1,unixepoch())').bind(...args).run():
+        await db.prepare('UPDATE saves SET snapshot=?,request_id=?,backed_up_at=unixepoch(),revision=revision+1 WHERE player=? AND slot=? AND revision=?').bind(...args,b.revision).run();
+    if (!write.meta.changes && requestId) {
+        const applied=await db.prepare('SELECT revision FROM saves WHERE player=? AND slot=? AND revision=? AND request_id=? AND snapshot=?')
+            .bind(player,slot,b.revision+1,requestId,args[0]).first();
+        if (applied) return {revision:applied.revision};
+    }
     requireValue(write.meta.changes,409,'revision_conflict');
     return {revision:b.revision+1};
 }
