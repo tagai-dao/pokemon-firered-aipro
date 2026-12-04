@@ -11,6 +11,7 @@ ${installHead}
 <div id="menu" aria-label="游戏菜单" hidden>
 <button type="button" data-action="continue">继续游戏</button>
 <button type="button" data-action="new_game">开始新游戏</button>
+<button type="button" data-action="cloud">云存档</button>
 </div>
 <a id="open-login" target="_blank" rel="noopener noreferrer" hidden>打开 TagAI 登录</a>
 <p id="status" role="status">正在启动…</p>
@@ -98,7 +99,7 @@ function showMenu() {
     choices[0].focus();
 }
 function launch(action) {
-    location.replace(gamePath + '#' + new URLSearchParams({play: action}));
+    location.replace(gamePath + (action === 'cloud' ? '?title=1' : '') + '#' + new URLSearchParams({play: action}));
 }
 async function post(path, body) {
     const res = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
@@ -140,7 +141,9 @@ document.addEventListener('keydown', event => {
         else if (!menu.hidden) (choices.includes(document.activeElement) ? document.activeElement : choices[0]).click();
         else return;
     } else if (!menu.hidden && (key === 'arrowup' || key === 'arrowdown')) {
-        (document.activeElement === choices[0] ? choices[1] : choices[0]).focus();
+        const index = choices.indexOf(document.activeElement);
+        const offset = key === 'arrowdown' ? 1 : -1;
+        choices[(index + offset + choices.length) % choices.length].focus();
     } else return;
     event.preventDefault();
 });
@@ -161,7 +164,7 @@ if (code) {
 
 export const gameLogin = `
 const action = new URLSearchParams(location.hash.slice(1)).get('play');
-if (action === 'new_game' || action === 'continue') {
+if (['new_game', 'continue', 'cloud'].includes(action)) {
     window.aiproLaunchAction = action;
     history.replaceState(null, '', location.pathname + location.search);
 }

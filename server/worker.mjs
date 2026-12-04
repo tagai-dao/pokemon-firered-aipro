@@ -199,7 +199,7 @@ export default {
         if (path === '/auth/start' && req.method === 'POST' && origin === env.GAME_ORIGIN) {
             if (!ready) return json({error: 'login_unavailable'}, 503);
             const {action, installed} = await body(req, 1024).catch(() => ({}));
-            if (!['new_game', 'continue'].includes(action)) return json({error: 'invalid_action'}, 400);
+            if (!['new_game', 'continue', 'cloud'].includes(action)) return json({error: 'invalid_action'}, 400);
             if (session) return json({authenticated: true});
             const flow = crypto.randomUUID();
             const appKey = installed === true ? crypto.randomUUID() : null;

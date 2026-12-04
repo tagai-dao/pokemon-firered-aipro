@@ -56,6 +56,7 @@ test('login binds the redirect to the originating browser, and two players excha
     assert.match(entry, /按 S <\/span>启动游戏/);
     assert.match(entry, /data-action="continue"/);
     assert.match(entry, /data-action="new_game"/);
+    assert.match(entry, /data-action="cloud">云存档/);
     assert.doesNotMatch(entry, /index\.(pck|wasm)/);
     const manifest = await (await call('/manifest.webmanifest')).json();
     assert.equal(manifest.display, 'standalone');
@@ -105,6 +106,7 @@ test('login binds the redirect to the originating browser, and two players excha
     });
     assert.equal((await call('/auth/start', 'POST', {action:'invalid'}, env.GAME_ORIGIN)).status, 400);
     assert.equal((await call('/api/room', 'POST', {pin:'1234'})).status, 401);
+    await login('3', 'cloud');
     const host = await login('1', 'new_game');
     const guest = await login('2', 'continue');
     const existing = await call('/auth/start', 'POST', {action:'continue'}, env.GAME_ORIGIN, host);

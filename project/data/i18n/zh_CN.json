@@ -1579,5 +1579,13 @@
   "GIFT CODE": "礼物兑换码",
   "That save can't be opened.": "无法打开这个存档。",
   "Your party and PC are full.": "队伍和电脑盒子都满了。",
-  "The save could not be written.": "无法写入存档。"
+  "The save could not be written.": "无法写入存档。",
+  "CLOUD SAVE": "云存档",
+  "Choose a cloud save slot.": "选择云存档槽位。",
+  "Save progress and open cloud saves at the title screen?": "保存当前进度并返回标题画面打开云存档？",
+  "BACK UP LOCAL SAVE": "上传本机存档",
+  "RESTORE CLOUD SAVE": "恢复云存档",
+  "KEEP BOTH / CLOSE": "关闭并保留现有存档",
+  "UNDO LAST CLOUD CHANGE": "恢复上一版云存档",
+  "Choose an action.": "请选择操作。"
 }
