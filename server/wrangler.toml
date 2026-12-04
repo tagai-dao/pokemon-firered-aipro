@@ -11,7 +11,7 @@ custom_domain = true
 GAME_ORIGIN = "https://pokemon.tagai.fun"
 TAGAI_ORIGIN = "https://tagai.fun"
 TAGAI_API = "https://bsc-api.tagai.fun"
-ASSET_PREFIX = "v0.1.1-web-touch"
+ASSET_PREFIX = "v0.2.0-online"
 
 [assets]
 directory = "./static"
@@ -37,3 +37,9 @@ new_sqlite_classes = ["MewCard"]
 
 [triggers]
 crons = ["*/2 * * * *"]
+
+[[d1_databases]]
+binding = "LEAGUE_DB"
+database_name = "pokemon-firered-aipro"
+database_id = "2aa9a793-f72a-4c09-bb5b-137474dcf847"
+migrations_dir = "migrations"

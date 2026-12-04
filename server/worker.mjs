@@ -1,3 +1,4 @@
+import {gameData} from './competition.mjs';
 import { GameState, roomRoute } from './rooms.mjs';
 import { home, script, gameLogin, titleCss } from './site.mjs';
 import { androidAssetLinks, installHead, manifest, serviceWorker } from './pwa.mjs';
@@ -178,12 +179,14 @@ export default {
             headers: { ...confidential, 'Content-Type': 'text/javascript; charset=utf-8' },
         });
         if (['GET', 'HEAD'].includes(req.method) &&
-            /^\/game\/(?:v0\.1\.1-web(?:-mobile|-paged)?|v0\.1\.0-(?:title-login|web-compact|web-staged|web-recovery|web-regions|web-lean|web-return))(?:\/index\.html|\/)?$/.test(path) &&
+            /^\/game\/(?:v0\.1\.1-web(?:-mobile|-paged|-touch)?|v0\.1\.0-(?:title-login|web-compact|web-staged|web-recovery|web-regions|web-lean|web-return))(?:\/index\.html|\/)?$/.test(path) &&
             path.split('/')[2] !== env.ASSET_PREFIX) {
             const target = '/game/' + env.ASSET_PREFIX + '/index.html' + url.search;
             return new Response(null, {status: 302, headers: {...confidential, Location: target}});
         }
         if (path.startsWith('/game/')) return gameAsset(req, env, path, session?.player);
+        if (['/api/saves','/api/league','/api/gift','/api/daily','/api/challenge'].includes(path))
+            return gameData(req,env,session,body,json);
         if (path === '/api/mew' && req.method === 'POST') {
             if (!session || !session.wallet) return json({error:'wallet_login_required'},401);
             if (origin !== env.GAME_ORIGIN) return json({},403);

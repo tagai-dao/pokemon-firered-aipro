@@ -1,0 +1,102 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {gameData} from './competition.mjs';
+import {body} from './worker.mjs';
+import league from '../project/data/league.json' with {type:'json'};
+import dex from '../project/data/species.json' with {type:'json'};
+
+function fixture(){
+    const sqlite=new DatabaseSync(':memory:');
+    sqlite.exec(readFileSync(new URL('./migrations/0001_game.sql',import.meta.url),'utf8'));
+    const db={prepare(sql){return {bind(...args){const st=sqlite.prepare(sql);return {
+        first(col){const r=st.get(...args);return col?r?.[col]:r;},
+        all(){return {results:st.all(...args)};},run(){return {meta:st.run(...args)};}
+    };}};}};
+    const origin='https://pokemon.tagai.fun';
+    async function call(path,data,player='a',headers={}) {
+        const req=new Request(origin+'/api/'+path,{method:data?'POST':'GET',
+            headers:{'Content-Type':'application/json',Origin:origin,...headers},body:data?JSON.stringify(data):undefined});
+        const res=await gameData(req,{GAME_ORIGIN:origin,LEAGUE_DB:db},player?{player:player.repeat(64)}:null,body,
+            (d,status=200)=>Response.json(d,{status}));
+        return {status:res.status,...await res.json()};
+    }
+    return {call,sqlite};
+}
+
+test('three private save slots, session, origin and stale revisions',async()=>{
+    const {call}=fixture();
+    for(let slot=0;slot<3;slot++){
+        const path='saves?slot='+slot;
+        const data={revision:0,snapshot:{save_schema:1,aipro_slot:slot,scene:'res://scenes/world.tscn',state:{player_name:'Red'}}};
+        assert.equal((await call(path,data,null)).status,401);
+        assert.equal((await call(path,data,'a',{Origin:'https://invalid.example'})).status,403);
+        assert.equal((await call(path,data)).revision,1);
+        assert.equal((await call(path,data)).status,409);
+        assert.equal((await call(path,{...data,revision:1})).revision,2);
+        assert.deepEqual((await call(path)).snapshot,data.snapshot);
+        assert.equal((await call(path,undefined,'b')).revision,0);
+    }
+});
+
+test('league score preview, single submission on retry, personal best, frozen weekly field',async()=>{
+    const {call,sqlite}=fixture();
+    const stats={};
+    for(const [s,v] of Object.entries(dex.Bulbasaur.base)) stats[s]=v+(s==='hp'?60:5);
+    const zeros=Object.fromEntries(Object.keys(stats).map(k=>[k,0]));
+    const mon={species:'Bulbasaur',nature:'hardy',level:50,ivs:zeros,evs:zeros,stats,moves:['tackle'],moves2:[]};
+    const data={rules:1,submission:'1'.repeat(32),name:'Red',team:Array(6).fill(mon),
+        run:{mode:'league',opponents:[league.tiers.weak[0],league.tiers.mid[0],league.tiers.strong[0],'blue:Squirtle'],time_ms:123000}};
+    const board=()=>call('league?action=board&type=offline');
+    assert.equal((await call('league?action=score',data)).points.length,4);
+    assert.equal((await board()).entries.length,0);
+    assert.equal((await call('league?action=hof',data)).rank,1);
+    assert.equal((await call('league?action=hof',data)).rank,1);
+    assert.equal(sqlite.prepare('select count(*) n from champion_teams').get().n,1);
+    assert.equal((await board()).personal.name,'Red');
+    assert.equal((await call('league?action=hof',{...data,rules:0})).status,426);
+    const cup=await call('league?action=cup');
+    assert.equal(cup.entrants.length,15);
+    assert.deepEqual((await call('league?action=cup',undefined,'b')).entrants,cup.entrants);
+    let line=[{id:'player',bst:Infinity}, ...cup.entrants];
+    const opponents=[];
+    while(line.length>1) {
+        opponents.push(line[1].id);
+        line=line.filter((r,i)=>i%2===0).map((left,i)=>left.bst>=line[i*2+1].bst?left:line[i*2+1]);
+    }
+    const finals={...data,submission:'2'.repeat(32),run:{mode:'cup',week:cup.week,opponents,time_ms:150000}};
+    assert.equal((await call('league?action=hof',finals)).rank,1);
+    assert.equal((await call('league?action=board&type=online')).personal.time_ms,150000);
+    const stale={...finals,run:{...finals.run,week:'2000-01-03'}};
+    assert.equal((await call('league?action=hof',stale)).error,'expired_cup');
+});
+
+test('daily replay and streak, ticket ownership, immutable finish, challenge board',async()=>{
+    const {call}=fixture();
+    const team=['Bulbasaur','Pikachu','Charmander'];
+    const {token}=await call('daily?action=start',{tier:'easy',team});
+    const data={token,tier:'easy',result:'win',name:'Red',attempt_id:'a'.repeat(32),time_ms:500,replay:{events:[]}};
+    assert.equal((await call('daily?action=finish',data,'b')).status,409);
+    assert.equal((await call('daily?action=finish',data)).days,1);
+    assert.equal((await call('daily?action=finish',data)).replay_id,data.attempt_id);
+    assert.equal((await call('daily?action=finish',{...data,time_ms:400})).status,409);
+    assert.deepEqual((await call('daily?action=board&tier=easy')).personal.team,team);
+    const start={difficulty:'medium',challenge_id:'underdog_mankey',revision:2,speed:'fast'};
+    const ticket=await call('challenge?action=start',start);
+    assert.equal((await call('challenge?action=finish',{token:ticket.token,time_ms:600,name:'Red'})).ok,true);
+    const board=await call('challenge?action=board&difficulty=medium&speed=fast&period=week&challenge_id=underdog_mankey');
+    assert.equal(board.personal.time_ms,600);
+});
+
+test('gift species, single redemption, account lookup limit',async()=>{
+    const {call,sqlite}=fixture();
+    sqlite.exec("INSERT INTO gifts(code,kind) VALUES('AB23','starter')");
+    const data={code:'AB23',species:'Bulbasaur',action:'redeem'};
+    assert.equal((await call('gift',{...data,action:'check'})).kind,'starter');
+    assert.equal((await call('gift',{...data,species:'Mew'})).error,'bad_species');
+    assert.equal((await call('gift',data)).ok,true);
+    assert.equal((await call('gift',data,'b')).error,'used');
+    for(let i=0;i<40;i++) await call('gift',{action:'check',code:'AA22'},'c');
+    assert.equal((await call('gift',{action:'check',code:'AA22'},'c')).status,429);
+});

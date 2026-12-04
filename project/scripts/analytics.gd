@@ -22,7 +22,7 @@ extends Node
 signal tracked(event: String, props: Dictionary)
 
 const DATA_PATH: = "res://data/analytics.json"
-const DEFAULT_HOST: = "https://api-eu.mixpanel.com"
+const DEFAULT_HOST: = ""
 
 const BLOCKED_KEYS: = ["name", "player_name", "rival_name", "user_name", "user", "path", "file_path"]
 
@@ -107,7 +107,7 @@ class _ErrLogger extends Logger:
 
 
 func _disabled() -> bool:
-	return OS.has_feature("no_analytics") or ProjectSettings.get_setting("aipro/local_preview", false)
+	return not ProjectSettings.get_setting("aipro/telemetry_enabled", false) or OS.has_feature("no_analytics") or ProjectSettings.get_setting("aipro/local_preview", false)
 
 
 func _ready() -> void :

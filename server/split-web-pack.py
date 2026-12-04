@@ -49,7 +49,7 @@ def write_pack(out, raw, header, base, rows):
         file.write(HEADER.pack(*header[:-1], directory_offset))
 
 
-def split(source):
+def split(source, output_dir=None, local=False):
     raw = source.read_bytes()
     header = HEADER.unpack_from(raw)
     magic, version, major, minor, _, flags, base, directory = header
@@ -65,6 +65,21 @@ def split(source):
     def pack_for(path):
         path = path.removeprefix("res://")
         source = Path(path.removesuffix(".import"))
+        # The local save picker validates scene paths before mounting the world pack.
+        if local and path.removesuffix(".remap").endswith(".tscn"):
+            return "boot"
+        if local and path.startswith("data/zone_foliage/") and source.stem in {
+            "pallet_town", "pallet_woods", "route_1", "route_21"
+        }:
+            return "world"
+        if local and path.startswith("assets/models/indigo_kit/"):
+            return "zone-indigo_plateau"
+        if local and path.startswith(("assets/models/indigo_arena_kit/", "assets/models/indigo_hall_kit/")):
+            return "town-indigo_plateau"
+        if local and path.startswith(("assets/models/cave_kit/",
+                                      "assets/models/cerulean_kit/", "assets/models/celadon_kit/",
+                                      "assets/models/vermilion_kit/", "assets/models/powerplant_kit/")):
+            return "world"
         if path.startswith("data/mobile_foliage/"):
             return "mobile-zone-" + source.stem
         if path.startswith("data/zone_foliage/"):
@@ -125,7 +140,7 @@ def split(source):
     if not groups["world"] or not groups["boot"]:
         raise ValueError("Expected two nonempty packs")
     for suffix, entries in groups.items():
-        target = source.with_name(f"index-{suffix}.pck")
+        target = (output_dir or source.parent) / f"index-{suffix}.pck"
         write_pack(target, raw, header, base, entries)
         print(f"{target}: {len(entries)} entries, {target.stat().st_size / 2**20:.1f} MiB")
 

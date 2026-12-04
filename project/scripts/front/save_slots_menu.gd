@@ -48,8 +48,11 @@ func _init() -> void :
 	add_child(_side_win)
 	side = PkMenuList.new()
 	side.cancellable = false
-	side.set_items(SIDE_ITEMS.filter(func(item): return item.id != "quit" or not OS.has_feature("web")))
-	side.chosen.connect( func(id: String) -> void : picked.emit(id, -1))
+	var items := SIDE_ITEMS.duplicate()
+	if OS.has_feature("web") and str(JavaScriptBridge.eval("window.aiproPlayer || ''")).length() == 64:
+		items.insert(1, {"id": "cloud", "label": "CLOUD SAVE"})
+	side.set_items(items.filter(func(item): return item.id != "quit" or not OS.has_feature("web")))
+	side.chosen.connect( func(id: String) -> void : picked.emit(id, clampi(slots.index, 0, SLOTS - 1) if id == "cloud" else -1))
 	_side_win.add_child(side)
 	visible = false
 

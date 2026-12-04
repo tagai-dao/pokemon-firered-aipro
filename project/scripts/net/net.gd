@@ -50,7 +50,7 @@ var rtt_ms: = -1
 
 var api: Callable = _http_call
 
-var _server: = "https://pokemon-proto-matchmaker.vercel.app"
+var _server: = "https://pokemon.tagai.fun"
 var _stun: Array = ["stun:stun.l.google.com:19302"]
 var _hosted_web := false
 var _link: NetLink

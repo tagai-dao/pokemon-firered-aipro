@@ -255,12 +255,50 @@ func _on_menu(id: String, slot: int = 0) -> void :
 			LocalLanguage.toggle_language()
 			_title._refresh_press()
 			_open_menu()
+		"cloud":
+			_cloud_slot(slot)
 		"options":
 			_open_options()
 		"gift":
 			_open_gift()
 		"quit":
 			Analytics.quit_game()
+
+
+func _cloud_slot(slot: int) -> void:
+	state = S.BUSY
+	_menu.close()
+	_hints.hide()
+	var url := "/api/saves?slot=" + str(slot)
+	var reply: Dictionary = await Net.api.call(HTTPClient.METHOD_GET, url, {})
+	var local := SaveGame.peek_slot(slot)
+	var remote: Dictionary = reply.body.get("snapshot", {})
+	var options := [{"id":"cancel","label":"CANCEL"}]
+	if not local.is_empty():
+		options.append({"id":"upload","label":"BACK UP LOCAL SAVE"})
+	if not remote.is_empty():
+		options.append({"id":"restore","label":"RESTORE CLOUD SAVE"})
+	var status := ""
+	if reply.code != 200:
+		status = "Cloud save unavailable. Please sign in and try again."
+	else:
+		var detail := "Empty" if remote.is_empty() else str(remote.get("location", "?")) + " / " + str(remote.state.get("player_name", "?"))
+		var action: String = await _dialog.ask_choice("", "Slot %d. Cloud: %s" % [slot + 1, detail], options)
+		if action != "cancel":
+			var prompt := "Replace the cloud copy with this local save?" if action == "upload" else "Replace this local slot with the cloud copy?"
+			var yes: String = await _dialog.ask_choice("", prompt, [{"id":"no","label":"NO"},{"id":"yes","label":"YES"}])
+			if yes == "yes" and action == "upload":
+				local["save_schema"] = SaveGame.Compat.SCHEMA_VERSION
+				local["aipro_slot"] = slot
+				var sent: Dictionary = await Net.api.call(HTTPClient.METHOD_POST, url, {"revision":reply.body.revision,"snapshot":local})
+				status = "Backup complete." if sent.code == 200 else "Cloud save changed. Reopen the slot and retry." if sent.code == 409 else "Backup failed."
+			elif yes == "yes":
+				SaveGame.set_slot(slot)
+				var valid := SaveGame.compatible(remote) and ResourceLoader.exists(str(remote.get("scene", "")))
+				status = "Restored." if valid and SaveGame.write(remote) else "Could not restore this save."
+	if status != "":
+		await _dialog.say("", [status])
+	_open_menu()
 
 
 func _on_login_failed(_args: Array) -> void:

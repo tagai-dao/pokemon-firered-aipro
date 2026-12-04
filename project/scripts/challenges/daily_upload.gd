@@ -57,6 +57,12 @@ func _send(path: String) -> Dictionary:
 		DirAccess.rename_absolute(path, path + ".rejected")
 		_busy = false
 		return {}
+	var cfg: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/net.json"))
+	if String(record.server) != String(cfg.daily_server):
+		DirAccess.rename_absolute(path, path + ".rejected")
+		_busy = false
+		return {}
+	record.body.erase("credential")
 	if record.body.has("replay") and Settings.analytics != 1:
 		_busy = false
 		return {}
@@ -65,7 +71,7 @@ func _send(path: String) -> Dictionary:
 	add_child(http)
 	var reply: = {}
 	var status: = 0
-	var err: = http.request(String(record.server).trim_suffix("/") + "/api/daily?action=finish", 
+	var err: = http.request(String(cfg.daily_server).trim_suffix("/") + "/api/daily?action=finish",
 		PackedStringArray(["Content-Type: application/json"]), HTTPClient.METHOD_POST, JSON.stringify(record.body))
 	if err == OK:
 		var response: Array = await http.request_completed
@@ -77,7 +83,7 @@ func _send(path: String) -> Dictionary:
 	http.queue_free()
 	if status == 200 and reply.get("ok", false) and ( not record.body.has("replay") or reply.get("replay_id", "") == record.body.attempt_id):
 		DirAccess.remove_absolute(path)
-	elif status in [400, 401, 403, 409, 413, 422]:
+	elif status in [400, 409, 413, 422]:
 
 		DirAccess.rename_absolute(path, path + ".rejected")
 		if reply.is_empty():
