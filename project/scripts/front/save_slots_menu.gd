@@ -14,6 +14,7 @@ signal picked(id: String, slot: int)
 const SLOTS := SaveGame.SLOTS
 const SIDE_ITEMS: = [
 	{"id": "language", "label": "English / 简体中文"},
+	{"id": "local_backup", "label": "Device backup"},
 	{"id": "options", "label": "OPTIONS"}, 
 	{"id": "gift", "label": "MYSTERY GIFT"}, 
 	{"id": "quit", "label": "QUIT"}, 
@@ -53,7 +54,7 @@ func _init() -> void :
 		items.insert(1, {"id":"trial","label":"OFFICIAL TRIAL"})
 		items.insert(1, {"id": "cloud", "label": "CLOUD SAVE"})
 	side.set_items(items.filter(func(item): return item.id != "quit" or not OS.has_feature("web")))
-	side.chosen.connect( func(id: String) -> void : picked.emit(id, clampi(slots.index, 0, SLOTS - 1) if id == "cloud" else -1))
+	side.chosen.connect( func(id: String) -> void : picked.emit(id, clampi(slots.index, 0, SLOTS - 1) if id in ["cloud","local_backup"] else -1))
 	_side_win.add_child(side)
 	visible = false
 

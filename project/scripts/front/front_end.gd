@@ -268,6 +268,8 @@ func _on_menu(id: String, slot: int = 0) -> void :
 			_open_menu()
 		"trial":
 			_official_trial()
+		"local_backup":
+			_device_backup(slot)
 		"cloud":
 			_cloud_slot(slot)
 		"options":
@@ -334,6 +336,7 @@ func _refresh_slots(panel: CloudPanel) -> void:
 		if not remote.is_empty():
 			cloud = _summary(str(remote.trainer), str(remote.location), float(remote.play_time), int(remote.badges))
 		rows.append({"id":str(slot), "label":label + "\n      " + LocalLanguage.text("Cloud") + "  " + cloud})
+	rows.append({"id":"local_backup","label":"Device backup"})
 	rows.append({"id":"automatic", "label":"Disable backup on manual save" if Cloud.option("automatic", false) else "Enable backup on manual save"})
 	rows.append({"id":"cancel", "label":"CLOSE"})
 	panel.options(rows, panel.list.index)
@@ -372,7 +375,16 @@ func _open_cloud_picker(for_play := false) -> void:
 	panel.list.active = false
 	panel.hide()
 	panel.queue_free()
-	if choice == "automatic":
+	if choice == "local_backup":
+		var slots := []
+		for i in SaveGame.SLOTS:
+			slots.append({"id":str(i),"label":LocalLanguage.text("Slot") + " " + str(i + 1) + "  " + _cloud_summary(SaveGame.peek_slot(i))})
+		slots.append({"id":"cancel","label":"CANCEL"})
+		var selected: String = await _dialog.ask_choice("", "Choose a device backup slot.", slots)
+		if selected.is_valid_int():
+			await _device_backup(int(selected), false)
+		_open_cloud_picker(for_play)
+	elif choice == "automatic":
 		var enabled := not bool(Cloud.option("automatic", false))
 		if not Cloud.set_option("automatic", enabled):
 			await _dialog.say("", ["Could not save device settings."])
@@ -387,6 +399,45 @@ func _open_cloud_picker(for_play := false) -> void:
 		else:
 			_cloud_slot(slot, for_play)
 	else:
+		_open_menu()
+
+
+func _device_backup(slot: int, return_to_menu := true) -> void:
+	state = S.BUSY
+	Cloud.viewing = true
+	_menu.close()
+	_hints.hide()
+	while Cloud.busy.has(Cloud.meta_path(slot)):
+		await get_tree().process_frame
+	var path := SaveGame.slot_path(slot) + ".manual-backup"
+	var current := SaveGame.peek_slot(slot)
+	var backup := SaveGame.peek_file(path)
+	var before := SaveGame.peek_file(SaveGame.slot_path(slot) + ".before-restore")
+	var info := LocalLanguage.text("Device backups stay in this browser or app.") + "\n" + LocalLanguage.text("Current save") + "  " + _dated_summary(current) + "\n" + LocalLanguage.text("Device backup") + "  " + _dated_summary(backup)
+	var options := []
+	if not current.is_empty():
+		options.append({"id":"create","label":"Back up this slot on device"})
+	if not backup.is_empty():
+		options.append({"id":"restore","label":"Restore device backup"})
+	if not before.is_empty():
+		options.append({"id":"undo","label":"Recover previous local save"})
+	options.append({"id":"cancel","label":"CANCEL"})
+	var action := await _cloud_choice(slot, info, options)
+	if action in ["create","restore","undo"]:
+		var prompt := "Replace the device backup with this progress?" if action == "create" else "Replace this local slot? Its current progress will be kept for recovery."
+		if await _dialog.ask_choice("", prompt, [{"id":"no","label":"CANCEL"},{"id":"yes","label":"CONFIRM"}]) == "yes":
+			var ok := false
+			if action == "create":
+				ok = DirAccess.copy_absolute(SaveGame.read_path_for(slot), path + ".tmp") == OK and DirAccess.rename_absolute(path + ".tmp", path) == OK
+			else:
+				ok = Cloud.protected_restore(slot, backup if action == "restore" else before)
+				if ok:
+					var cfg := Cloud.read(Cloud.meta_path(slot))
+					if cfg.has_section("queue"):
+						cfg.erase_section("queue")
+						ok = Cloud.store(Cloud.meta_path(slot), cfg)
+			await _dialog.say("", ["Device backup saved." if ok and action == "create" else "Restored." if ok else "Device backup operation failed. Check the slot before retrying."])
+	if return_to_menu:
 		_open_menu()
 
 
