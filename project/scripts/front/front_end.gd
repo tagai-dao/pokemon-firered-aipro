@@ -255,6 +255,8 @@ func _on_menu(id: String, slot: int = 0) -> void :
 			LocalLanguage.toggle_language()
 			_title._refresh_press()
 			_open_menu()
+		"trial":
+			_official_trial()
 		"cloud":
 			_cloud_slot(slot)
 		"options":
@@ -263,6 +265,33 @@ func _on_menu(id: String, slot: int = 0) -> void :
 			_open_gift()
 		"quit":
 			Analytics.quit_game()
+
+
+func _official_trial() -> void:
+	state = S.BUSY
+	_menu.close()
+	_hints.hide()
+	await _dialog.say("", ["Cerulean practice duel: rental Bulbasaur vs Squirtle. Win within 12 turns for a practice stamp.",
+		"Strike deals 8 damage. Guard takes 1 damage and builds a charge. At 2 charges, Burst deals 18 damage."])
+	var reply: Dictionary = await Net.api.call(HTTPClient.METHOD_POST, "/api/official", {"action":"start"})
+	while reply.code == 200:
+		var run: Dictionary = reply.body
+		if run.outcome != "active":
+			var ending := "Victory! Practice stamp earned. Score %d." % int(run.score) if run.outcome == "win" else "The practice duel ended in defeat."
+			await _dialog.say("", [ending])
+			break
+		var options := [{"id":"strike","label":"STRIKE"},{"id":"guard","label":"GUARD"},
+			{"id":"burst","label":"BURST","disabled":int(run.energy) < 2},{"id":"pause","label":"PAUSE"}]
+		var command: String = await _dialog.ask_choice("", "Turn %d/12. HP %d / Foe %d. Charge %d/2. Incoming damage %d." %
+			[int(run.turn)+1, int(run.hp), int(run.foe), int(run.energy), int(run.incoming)], options)
+		if command in ["pause", ""]:
+			break
+		reply = await Net.api.call(HTTPClient.METHOD_POST, "/api/official", {"action":"move","id":run.id,"turn":run.turn,"move":command})
+		if reply.code != 200:
+			reply = await Net.api.call(HTTPClient.METHOD_POST, "/api/official", {"action":"status","id":run.id})
+	if reply.code != 200:
+		await _dialog.say("", ["Connection interrupted. Reopen Official Trial to resume."])
+	_open_menu()
 
 
 func _cloud_digest(snapshot: Dictionary) -> String:

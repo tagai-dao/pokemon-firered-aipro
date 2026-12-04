@@ -1,3 +1,4 @@
+import {officialTrial} from './official-trial.mjs';
 import league from '../project/data/league.json' with {type:'json'};
 import dex from '../project/data/species.json' with {type:'json'};
 import moves from '../project/data/moves.json' with {type:'json'};
@@ -295,6 +296,7 @@ export async function gameData(req,env,session,parseBody,json) {
         const alias=Array.from(new Uint8Array(player).slice(0,12),v=>v.toString(16).padStart(2,'0')).join('');
         if (kind==='saves') return json(await save(db,url.searchParams,b,session.player,read));
         if (kind==='league') return json(await leagueAction(db,action,url.searchParams,b,alias));
+        if (kind==='official') return json(await officialTrial(db,b,alias,requireValue));
         if (kind==='gift') return json(await gift(db,b,alias));
         return json(await tower(db,kind,action,url.searchParams,b,alias));
     } catch(e) {

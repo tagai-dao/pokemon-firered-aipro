@@ -185,7 +185,7 @@ export default {
             return new Response(null, {status: 302, headers: {...confidential, Location: target}});
         }
         if (path.startsWith('/game/')) return gameAsset(req, env, path, session?.player);
-        if (['/api/saves','/api/league','/api/gift','/api/daily','/api/challenge'].includes(path))
+        if (['/api/official','/api/saves','/api/league','/api/gift','/api/daily','/api/challenge'].includes(path))
             return gameData(req,env,session,body,json);
         if (path === '/api/mew' && req.method === 'POST') {
             if (!session || !session.wallet) return json({error:'wallet_login_required'},401);
