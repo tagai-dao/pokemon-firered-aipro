@@ -23,6 +23,19 @@ var dialog: Node
 
 
 func run() -> void :
+	if not Server.use_fake:
+		var pending := await Server._post({"action":"pending"})
+		var items: Array = pending.get("items", [])
+		if not items.is_empty():
+			var options: Array = [{"id":"new","label":"ENTER ANOTHER CODE"},{"id":"cancel","label":"CANCEL"}]
+			for i in items.size():
+				options.append({"id":str(i),"label":"%s / SLOT %d" % [items[i].species, int(items[i].slot)+1]})
+			var choice: String = await dialog.ask_choice("", "Unfinished gift deliveries", options)
+			if choice.is_valid_int():
+				await _deliver(items[int(choice)])
+				return
+			if choice != "new":
+				return
 	var slot: = await _pick_slot()
 	if slot < 0:
 		return
@@ -32,6 +45,9 @@ func run() -> void :
 	var c: = await Server.check(code)
 	if not c.ok:
 		await dialog.say("", [ERRORS.get(c.error, "Something went wrong.")])
+		return
+	if c.has("delivery"):
+		await _deliver(c.delivery)
 		return
 	var species: = await _pick_species(Species.allowed(String(c.kind)))
 	if species == "":
@@ -43,12 +59,22 @@ func run() -> void :
 	if not Writer.can_write(slot):
 		await dialog.say("", ["That save can't take another Pokémon. The code was not used."])
 		return
-	var r: = await Server.redeem(code, species)
+	var r: = await Server.redeem(code, species, slot, Writer.trainer_key(SaveGameScript.peek_slot(slot)))
 	if not r.ok:
 		await dialog.say("", [ERRORS.get(r.error, "Something went wrong.")])
 		return
+	if r.has("delivery"):
+		await _deliver(r.delivery)
+		return
 	var w: = Writer.add(slot, species)
 	await dialog.say("", [w.text])
+
+
+func _deliver(item: Dictionary) -> void:
+	var result := Writer.add(int(item.slot), str(item.species), str(item.receipt), str(item.trainer))
+	if result.ok:
+		await Server._post({"action":"ack","receipt":item.receipt})
+	await dialog.say("", [result.text])
 
 
 func _pick_slot() -> int:

@@ -24,10 +24,10 @@ static func check(code: String) -> Dictionary:
 
 
 
-static func redeem(code: String, species: String) -> Dictionary:
+static func redeem(code: String, species: String, slot := 0, trainer := "") -> Dictionary:
 	if use_fake:
 		return _fake_redeem(code, species)
-	return await _post({"action": "redeem", "code": code, "species": species})
+	return await _post({"action": "redeem", "code": code, "species": species, "slot":slot, "trainer":trainer})
 
 
 static func _post(body: Dictionary) -> Dictionary:
