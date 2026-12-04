@@ -168,8 +168,9 @@ func _prepare_neighbours(zid: String, spawn: String) -> void :
 				break
 	if not at.is_finite():
 		return
+	# Nearby borders must be ready at arrival. Stream more distant zones during play.
 	for n: String in zones[zid].neighbors:
-		if not zones.has(n) or _rect_dist(n, at) > neighbor_range:
+		if not zones.has(n) or _rect_dist(n, at) > minf(URGENT_RANGE, neighbor_range):
 			continue
 		_prep_keep.append(n)
 		if not loaded.has(n):

@@ -63,4 +63,4 @@ func _on_body_entered(body: Node) -> void :
 	if pass_flag != "":
 		Game.flags[pass_flag] = true
 	Audio.play("sfx/world/door")
-	Transitions.go_to(target_scene, target_spawn)
+	Transitions.go_to(target_scene, target_spawn, false, 0.15)

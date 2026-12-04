@@ -18,13 +18,35 @@ func run() -> void:
 	await create_timer(0.3).timeout
 	player.debug_move = Vector2(0, -1)
 	for i in range(45):
-		if current_scene.scene_file_path.ends_with("pallet_town_interiors.tscn"):
+		if current_scene != null and current_scene.scene_file_path.ends_with("pallet_town_interiors.tscn"):
 			break
 		await create_timer(0.1).timeout
-	if not current_scene.scene_file_path.ends_with("pallet_town_interiors.tscn"):
+	if current_scene == null or not current_scene.scene_file_path.ends_with("pallet_town_interiors.tscn"):
 		printerr("LAB CHECK FAILED: walking into original door did not enter")
 		quit(1)
 		return
-	await create_timer(1.2).timeout
-	print("LAB CHECK scene=",current_scene.scene_file_path, " player=",game.get_player().global_position)
-	quit()
+	var travel = root.get_node("Transitions")
+	while travel.busy():
+		await process_frame
+	player = game.get_player()
+	var exit_door := current_scene.find_child("ExitDoor", true, false) as Area3D
+	if exit_door == null:
+		printerr("LAB CHECK FAILED: exit door missing")
+		quit(1)
+		return
+	player.global_position = exit_door.global_position + Vector3(0, 0.05, -1.4)
+	player.debug_move = Vector2(0, 1)
+	var deadline := Time.get_ticks_msec() + 20000
+	while Time.get_ticks_msec() < deadline:
+		if current_scene != null and current_scene.scene_file_path.ends_with("overworld.tscn") and not travel.busy():
+			game.get_player().debug_move = Vector2.ZERO
+			# Release outstanding zone requests before the headless renderer shuts down.
+			unload_current_scene()
+			await process_frame
+			await load("res://scripts/async_assets.gd").release_abandoned()
+			print("LAB CHECK: walked in and returned to Pallet Town")
+			quit()
+			return
+		await process_frame
+	printerr("LAB CHECK FAILED: walking out did not return control")
+	quit(1)
