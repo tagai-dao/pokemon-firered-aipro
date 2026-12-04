@@ -34,12 +34,16 @@ func run() -> void:
 		printerr("LAB CHECK FAILED: exit door missing")
 		quit(1)
 		return
-	player.global_position = exit_door.global_position - Vector3(0, -0.05, 1.4)
+	player.global_position = exit_door.global_position + Vector3(0, 0.05, -1.4)
 	player.debug_move = Vector2(0, 1)
 	var deadline := Time.get_ticks_msec() + 20000
 	while Time.get_ticks_msec() < deadline:
 		if current_scene != null and current_scene.scene_file_path.ends_with("overworld.tscn") and not travel.busy():
 			game.get_player().debug_move = Vector2.ZERO
+			# Release outstanding zone requests before the headless renderer shuts down.
+			unload_current_scene()
+			await process_frame
+			await load("res://scripts/async_assets.gd").release_abandoned()
 			print("LAB CHECK: walked in and returned to Pallet Town")
 			quit()
 			return
