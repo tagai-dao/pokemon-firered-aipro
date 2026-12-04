@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
-import {readFileSync} from 'node:fs';
+import {readdirSync,readFileSync} from 'node:fs';
 import {gameData} from './competition.mjs';
 import {body} from './worker.mjs';
 import league from '../project/data/league.json' with {type:'json'};
@@ -9,7 +9,8 @@ import dex from '../project/data/species.json' with {type:'json'};
 
 function fixture(){
     const sqlite=new DatabaseSync(':memory:');
-    sqlite.exec(readFileSync(new URL('./migrations/0001_game.sql',import.meta.url),'utf8'));
+    const migrations=new URL('./migrations/',import.meta.url);
+    for(const file of readdirSync(migrations).sort()) sqlite.exec(readFileSync(new URL(file,migrations),'utf8'));
     const db={prepare(sql){return {bind(...args){const st=sqlite.prepare(sql);return {
         first(col){const r=st.get(...args);return col?r?.[col]:r;},
         all(){return {results:st.all(...args)};},run(){return {meta:st.run(...args)};}
@@ -92,10 +93,15 @@ test('daily replay and streak, ticket ownership, immutable finish, challenge boa
 test('gift species, single redemption, account lookup limit',async()=>{
     const {call,sqlite}=fixture();
     sqlite.exec("INSERT INTO gifts(code,kind) VALUES('AB23','starter')");
-    const data={code:'AB23',species:'Bulbasaur',action:'redeem'};
+    const data={code:'AB23',species:'Bulbasaur',slot:1,trainer:'12345:1234567890',action:'redeem'};
     assert.equal((await call('gift',{...data,action:'check'})).kind,'starter');
     assert.equal((await call('gift',{...data,species:'Mew'})).error,'bad_species');
-    assert.equal((await call('gift',data)).ok,true);
+    const {delivery}=await call('gift',data);
+    assert.deepEqual((await call('gift',{...data,slot:2})).delivery,delivery);
+    assert.deepEqual((await call('gift',{action:'pending'})).items,[delivery]);
+    assert.equal((await call('gift',{action:'ack',receipt:delivery.receipt},'b')).status,404);
+    assert.equal((await call('gift',{action:'ack',receipt:delivery.receipt})).ok,true);
+    assert.deepEqual((await call('gift',{action:'pending'})).items,[]);
     assert.equal((await call('gift',data,'b')).error,'used');
     for(let i=0;i<40;i++) await call('gift',{action:'check',code:'AA22'},'c');
     assert.equal((await call('gift',{action:'check',code:'AA22'},'c')).status,429);

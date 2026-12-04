@@ -209,6 +209,17 @@ function streak(db,tier,player,day) {
         [tier,day,day],player,(Date.parse(day)+dayMs)/1000);
 }
 async function gift(db,b,player) {
+    const fields='receipt,slot,trainer,species,delivered';
+    if (b.action==='pending') {
+        const rows=await db.prepare(`SELECT ${fields} FROM gifts WHERE player=? AND receipt IS NOT NULL AND delivered IS NULL ORDER BY redeemed LIMIT 30`).bind(player).all();
+        return {ok:true,items:rows.results};
+    }
+    if (b.action==='ack') {
+        const result=await db.prepare('UPDATE gifts SET delivered=coalesce(delivered,?) WHERE receipt=? AND player=?')
+            .bind(Date.now(),String(b.receipt),player).run();
+        requireValue(result.meta.changes,404,'unknown_receipt');
+        return {ok:true};
+    }
     requireValue(['redeem','check'].includes(b.action) && /^[A-HJ-NP-Z2-9]{4}$/.test(b.code),400,'bad_code');
     const hour=Math.floor(Date.now()/3600000);
     const quota=await db.prepare(`INSERT INTO gift_checks VALUES(?,?,1) ON CONFLICT(player) DO UPDATE
@@ -217,16 +228,22 @@ async function gift(db,b,player) {
     requireValue(quota.meta.changes,429,'rate_limited');
     const row=await db.prepare('SELECT * FROM gifts WHERE code=?').bind(b.code).first();
     requireValue(row,404,'bad_code');
+    if (row.player===player && row.receipt) {
+        return {ok:true,delivery:await db.prepare(`SELECT ${fields} FROM gifts WHERE code=?`).bind(b.code).first()};
+    }
+    requireValue(!row.player,409,'used');
     if (b.action==='check') {
         requireValue(!row.player,409,'used');
         return {ok:true,kind:row.kind};
     }
     requireValue(row.kind==='starter'?starters.includes(b.species):
         base(b.species) && !evolved.has(b.species) && !league.cup.legendary.includes(b.species),422,'bad_species');
-    const write=await db.prepare('UPDATE gifts SET player=?,species=?,redeemed=? WHERE code=? AND player IS NULL')
-        .bind(player,b.species,Date.now(),b.code).run();
-    requireValue(write.meta.changes,409,'used');
-    return {ok:true};
+    requireValue(integer(b.slot,0,2) && typeof b.trainer==='string' && /^\d{5}:\d{1,12}$/.test(b.trainer),426,'update_required');
+    await db.prepare('UPDATE gifts SET player=?,species=?,redeemed=?,receipt=?,slot=?,trainer=? WHERE code=? AND player IS NULL')
+        .bind(player,b.species,Date.now(),crypto.randomUUID(),b.slot,b.trainer,b.code).run();
+    const delivery=await db.prepare(`SELECT ${fields} FROM gifts WHERE code=? AND player=?`).bind(b.code,player).first();
+    requireValue(delivery,409,'used');
+    return {ok:true,delivery};
 }
 
 async function save(db,q,b,player,read) {
