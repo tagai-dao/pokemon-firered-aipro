@@ -213,8 +213,8 @@ func _frame_room() -> void :
 func _teleport_fighters() -> void :
 	if not is_instance_valid(_player) or not is_instance_valid(_surge):
 		return
-	var p_spot: = _marker_pos("PlayerCatwalkSpot", Vector3(-10.5, 0.02, -1.0))
-	var s_spot: = _marker_pos("SurgeCatwalkSpot", Vector3(10.5, 0.02, -1.0))
+	var p_spot: = _marker_pos("PlayerCatwalkSpot", Vector3(-8.0, 0.02, -1.0))
+	var s_spot: = _marker_pos("SurgeCatwalkSpot", Vector3(8.0, 0.02, -1.0))
 	_player.global_position = p_spot
 	Transitions.reset_interp(_player)
 	_surge.global_position = s_spot

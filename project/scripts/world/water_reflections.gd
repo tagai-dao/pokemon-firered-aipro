@@ -23,7 +23,7 @@ const SSR_ON_DIST: = 25.0
 const SSR_OFF_DIST: = 32.0
 
 const WATER_Y: = 0.04
-const GROUPS: = ["player", "npc", "wild"]
+const GROUPS: = ["player", "npc", "wild", "companion"]
 
 
 
@@ -200,7 +200,7 @@ func _sprites_of(body: Node) -> Array:
 	var out: Array = []
 	for c in body.get_children():
 		if c is Sprite3D:
-			if c.visible and c.layers != 0 and c.texture != null:
+			if c.visible and c.texture != null:
 				out.append(c)
 		elif c is Node3D:
 			out.append_array(_sprites_of(c))

@@ -77,10 +77,13 @@ var _prompt: Control
 var _prompt_target: Node3D
 var _prompt_verb: = "�"
 var _prompt_ride: = ""
+var _prompt_pilot: = false
 
 var _saving_tw: Tween
 
 var _riding: = false
+
+var _piloting: = false
 
 var _menu_hint: = false
 var _prompt_inspect: = ""
@@ -407,6 +410,12 @@ func _refresh_hint() -> void :
 	elif Game.menu_open and not Battle.in_battle:
 
 		_hint.set_hints([[["pk_up", "pk_down"], "Move"], ["pk_ok", "Confirm"], ["pk_back", "Back"]])
+	elif _piloting:
+		var hints: Array = [["pk_pause", "Menu"], ["pilot", "Back to trainer"]]
+		var pl: = Game.get_player()
+		if pl != null and pl.pilot != null and MountRig.can_ride(String(pl.pilot.species)):
+			hints.append(["ride", "Ride"])
+		_hint.set_hints(hints)
 	elif _riding:
 
 		_hint.set_hints([["pk_pause", "Menu"], ["ride", "Stop Riding"]])
@@ -461,8 +470,8 @@ func _refresh_dialog() -> void :
 	_dlg.offset_bottom = -24.0
 
 
-func open_dialog(speaker: String, lines: PackedStringArray) -> void :
-	_dlg.say(speaker, Array(lines))
+func open_dialog(speaker: String, lines: PackedStringArray, face: = "") -> void :
+	_dlg.say(speaker, Array(Dialogue.fill_lines(lines)), face)
 
 
 func is_dialog_open() -> bool:
@@ -488,13 +497,13 @@ func dialog_rect() -> Rect2:
 
 
 func ask_yes_no(speaker: String, question: String) -> bool:
-	return await _dlg.ask_yes_no(speaker, question)
+	return await _dlg.ask_yes_no(speaker, Dialogue.fill_text(question))
 
 
 
 
 func ask_choice(speaker: String, question: String, items: Array) -> String:
-	return await _dlg.ask_choice(speaker, question, items)
+	return await _dlg.ask_choice(speaker, Dialogue.fill_text(question), items)
 
 
 
@@ -750,6 +759,16 @@ func open_pokedex() -> bool:
 
 
 
+
+func dex_register(species: String) -> void :
+	if _pokedex == null:
+		_pokedex = PokedexPanel.new()
+		add_child(_pokedex)
+	_pokedex.show_registered(species)
+	await _pokedex.registered_closed
+
+
+
 func sub_panel(id: String) -> Control:
 	match id:
 		"pokedex": return _pokedex
@@ -791,11 +810,13 @@ func show_toast(text: String, secs: = 1.8) -> void :
 	_saving_tw.tween_property(_saving, "modulate:a", 0.0, 0.4)
 
 
-func show_notice(title: String, detail: String, species: String) -> void :
+
+
+func show_notice(title: String, detail: String, species: String, seconds: = 2.6) -> void :
 	if _notice == null:
 		_notice = preload("res://scripts/ui/notice_card.gd").new()
 		add_child(_notice)
-	_notice.show_notice(title, detail, species)
+	_notice.show_notice(title, detail, species, seconds)
 
 
 
@@ -812,19 +833,25 @@ func show_interact_prompt(target: Node3D) -> void :
 		_prompt.visible = false
 	var verb: = String(target.prompt_verb()) if target.has_method("prompt_verb") else ""
 
+
+
 	var ride: = ""
 	if target.is_in_group("companion") and MountRig.can_ride(String(target.species)):
-		ride = Controls.key_label("ride")
+		ride = "1"
+	var pilot: = target.is_in_group("companion")
 
-	var inspect: String = Controls.key_label("inspect")\
-	if target.is_in_group("wild") and BreederLevel.inspect_visible(Game.state.breeder_level()) and verb != "" else ""
-	if verb != _prompt_verb or inspect != _prompt_inspect or ride != _prompt_ride:
+	var inspect: String = "1"\
+	if (target.is_in_group("wild") or target.is_in_group("cornered") or target.is_in_group("wounded") or target.is_in_group("friend")) and BreederLevel.inspect_visible(Game.state.breeder_level()) and verb != "" else ""
+	if verb != _prompt_verb or inspect != _prompt_inspect or ride != _prompt_ride or pilot != _prompt_pilot:
 		_prompt_verb = verb
 		_prompt_inspect = inspect
 		_prompt_ride = ride
+		_prompt_pilot = pilot
 		var hints: Array = [["interact", verb]]
 		if ride != "":
 			hints.append(["ride", "Ride"])
+		if pilot:
+			hints.append(["pilot", "Control"])
 		if inspect != "":
 			hints.append(["inspect", "Inspect"])
 		_prompt.set_hints(hints)
@@ -883,6 +910,16 @@ func inspect_available() -> bool:
 
 
 
+func ride_available() -> bool:
+	return _prompt_ride != "" and _prompt != null and _prompt_shown and not _riding and not _piloting
+
+
+func pilot_available() -> bool:
+	return _prompt_pilot and _prompt != null and _prompt_shown and not _riding and not _piloting
+
+
+
+
 func _update_interact_prompt() -> void :
 	if _prompt == null or not _prompt_shown:
 		return
@@ -908,11 +945,27 @@ func _update_interact_prompt() -> void :
 	_prompt.position = pos
 
 
+
+
 func show_message(text: String, secs: = 2.5, kind: = "info") -> void :
 	text = LocalLanguage.text(text)
 	if battle_log.active():
 		battle_log.push(text, kind)
 		return
+	show_notice(text, "", "", maxf(secs, 2.0))
+
+
+
+func notice_text() -> String:
+	if _notice == null or not _notice.visible:
+		return ""
+	return String(_notice._title.text)
+
+
+
+
+
+func debug_message(text: String, secs: = 2.5) -> void :
 	_msg.text = text
 	_msg_t = secs
 
@@ -926,7 +979,11 @@ func _party_ring_process() -> void :
 
 	var can_open: = not Game.is_busy()\
 	or (Battle.in_battle and not Battle._intro and not Battle._ending and not Battle._switching)
-	if not party_ring.is_open and Input.is_action_just_pressed("party_ring") and can_open:
+
+
+	if party_ring.is_open and Input.is_action_just_pressed("party_ring") and not party_ring.pick_mode:
+		party_ring.close()
+	elif not party_ring.is_open and Input.is_action_just_pressed("party_ring") and can_open:
 		party_ring.open("battle" if Battle.in_battle else "overworld", 
 			Battle.in_battle and Battle.allies.size() >= 2)
 
@@ -973,8 +1030,10 @@ func _process(delta: float) -> void :
 	_hud_corners_process()
 	var pl: = Game.get_player()
 	var riding: bool = pl != null and pl.get("mount") != null
-	if riding != _riding:
+	var piloting: bool = pl != null and pl.get("pilot") != null
+	if riding != _riding or piloting != _piloting:
 		_riding = riding
+		_piloting = piloting
 		_refresh_hint()
 	var menu_hint: bool = Game.menu_open and not Battle.in_battle
 	if menu_hint != _menu_hint:

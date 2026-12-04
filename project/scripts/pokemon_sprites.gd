@@ -40,6 +40,8 @@ const PLACEHOLDER_PIXEL: = 0.05
 
 static var _cache: = {}
 static var _preparing: = {}
+const CORE_ANIMS := ["Idle", "Walk", "Sleep", "Hop", "Fly", "Hover"]
+static var _full_loading := {}
 
 
 static func release_scene_cache() -> void:
@@ -141,11 +143,11 @@ static func prepare_species(species: String, shiny: = false) -> Dictionary:
 static func _texture_paths(species: String, shiny: = false) -> Array[String]:
 	var dir: = ROOT + slug(species) + "/"
 	var paths: Array[String] = []
-	for file in ["overworld.png", "icon.png", "front.png", "back.png", "party_icon.png"]:
+	for file in ["overworld.png", "icon.png", "front_still.png", "party_icon.png"]:
 		if ResourceLoader.exists(dir + file):
 			paths.append(dir + file)
 	if shiny:
-		for file in ["icon_shiny.png", "front_shiny.png", "back_shiny.png", "party_icon_shiny.png"]:
+		for file in ["icon_shiny.png", "front_still_shiny.png", "party_icon_shiny.png"]:
 			if ResourceLoader.exists(dir + file):
 				paths.append(dir + file)
 	if not ResourceLoader.exists(dir + "overworld.png"):
@@ -159,8 +161,10 @@ static func _texture_paths(species: String, shiny: = false) -> Array[String]:
 			continue
 		var raw = JSON.parse_string(FileAccess.get_file_as_string(manifest))
 		if raw is Dictionary:
-			for a in raw.values():
-				var path: String = dir + folder + "/" + String(a.file)
+			for name in raw:
+				if not name in CORE_ANIMS:
+					continue
+				var path: String = dir + folder + "/" + String(raw[name].file)
 				if not paths.has(path) and ResourceLoader.exists(path):
 					paths.append(path)
 		break
@@ -221,13 +225,18 @@ static func _pack_pmd(s: Dictionary, pmd_dir: String) -> void :
 	var pmd: = {}
 	for name in raw:
 		var a: Dictionary = raw[name]
-		var path := pmd_dir + String(a.file)
-		if not ResourceLoader.exists(path):
+		var path: = pmd_dir + String(a.file)
+		var tex: Texture2D = null
+		if name in CORE_ANIMS or ResourceLoader.has_cached(path):
+			tex = load(path)
+			if tex == null:
+				continue
+		elif not ResourceLoader.exists(path):
 			continue
 		var secs: Array = []
 		for t in a.durations:
 			secs.append(float(t) / 60.0)
-		pmd[name] = {"texture": null if Settings.mobile_web else load(path), "path": path, "w": int(a.w), "h": int(a.h), "dirs": int(a.dirs),
+		pmd[name] = {"texture": tex, "path": path, "w": int(a.w), "h": int(a.h), "dirs": int(a.dirs),
 			"frames": secs.size(), "durations": secs, "anchor": a.get("anchor", []), 
 			"rush": int(a.get("rush", -1)), "hit": int(a.get("hit", -1)), "return": int(a.get("return", -1))}
 	if not pmd.has("Idle"):
@@ -266,12 +275,87 @@ static func pmd_anims() -> Dictionary:
 
 
 
+
 static func resolve_chain(species: String, chain: Array, shiny: = false) -> String:
 	var pmd: Dictionary = spec(species, shiny).get("pmd", {})
 	for name in chain:
 		if pmd.has(name):
-			return String(name)
+			if pmd[name].texture != null:
+				return String(name)
+			want_full(species, shiny)
 	return ""
+
+
+
+static func is_full(species: String, shiny: = false) -> bool:
+	for a in spec(species, shiny).get("pmd", {}).values():
+		if a.texture == null:
+			return false
+	return true
+
+
+
+static func want_full(species: String, shiny: = false) -> void :
+	if not _full_loading.has(_key(species, shiny)) and not is_full(species, shiny):
+		load_full(species, shiny)
+
+
+
+
+
+static func load_full(species: String, shiny: = false) -> void :
+	var k: = _key(species, shiny)
+	var tree: = Engine.get_main_loop() as SceneTree
+	while _full_loading.has(k) and tree != null:
+		await tree.process_frame
+	var missing: Array[String] = []
+	for a in spec(species, shiny).get("pmd", {}).values():
+		if a.texture == null and not missing.has(String(a.path)):
+			missing.append(String(a.path))
+	if missing.is_empty():
+		return
+	if tree == null or not OS.has_feature("threads"):
+		full_now(species, shiny)
+		return
+	_full_loading[k] = true
+	for path in missing:
+		ResourceLoader.load_threaded_request(path)
+	var got: = {}
+	for path in missing:
+		while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			await tree.process_frame
+		if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_LOADED:
+			got[path] = ResourceLoader.load_threaded_get(path)
+
+	for a in spec(species, shiny).get("pmd", {}).values():
+		if a.texture == null and got.has(String(a.path)):
+			a.texture = got[String(a.path)]
+	_full_loading.erase(k)
+
+
+
+static func full_now(species: String, shiny: = false) -> Dictionary:
+	var pmd: Dictionary = spec(species, shiny).get("pmd", {})
+	for a in pmd.values():
+		if a.texture == null:
+			a.texture = load(String(a.path))
+	return pmd
+
+
+
+
+
+static func drop_full(keep: Dictionary) -> int:
+	var dropped: = 0
+	for k in _cache:
+		if keep.has(k):
+			continue
+		for name in _cache[k].get("pmd", {}):
+			var a: Dictionary = _cache[k].pmd[name]
+			if a.texture != null and not name in CORE_ANIMS:
+				a.texture = null
+				dropped += 1
+	return dropped
 
 
 static var _footprint_cache: = {}
@@ -325,17 +409,15 @@ static func footprint_m(species: String) -> float:
 
 
 
+
 static func _pack_sprites(s: Dictionary, dir: String, shiny: = false) -> void :
 	var icon: Texture2D = load(_picked(dir, "icon.png", shiny)) if ResourceLoader.exists(_picked(dir, "icon.png", shiny)) else _frame0(s)
-	var front: = _strip(_picked(dir, "front.png", shiny))
-	var back: = _strip(_picked(dir, "back.png", shiny))
 	var party: = _strip(_picked(dir, "party_icon.png", shiny))
+	var still: = _picked(dir, "front_still.png", shiny)
+	s["dir"] = dir
 	s["icon"] = icon
-	s["front"] = front.get("frame", icon)
-	s["back"] = back.get("frame", s["front"])
+	s["front"] = load(still) if ResourceLoader.exists(still) else _strip(_picked(dir, "front.png", shiny)).get("frame", icon)
 	s["party_icon"] = party.get("frame", icon)
-	s["front_frames"] = {"texture": front.get("texture", s["front"]), "frames": front.get("frames", 1)}
-	s["back_frames"] = {"texture": back.get("texture", s["back"]), "frames": back.get("frames", 1)}
 	s["party_icon_frames"] = {"texture": party.get("texture", s["party_icon"]), "frames": party.get("frames", 1)}
 
 
@@ -386,7 +468,7 @@ static func front(species: String, shiny: = false) -> Texture2D:
 
 
 static func back(species: String, shiny: = false) -> Texture2D:
-	return spec(species, shiny).back
+	return back_frames(species, shiny).get("frame")
 
 
 static func party_icon(species: String, shiny: = false) -> Texture2D:
@@ -486,12 +568,21 @@ static func _fit_icon_image(img: Image, size_px: int, fill: float, circle: bool)
 
 
 
+
 static func front_frames(species: String, shiny: = false) -> Dictionary:
-	return spec(species, shiny).front_frames
+	return _strip_or(species, shiny, "front.png", spec(species, shiny).front)
 
 
 static func back_frames(species: String, shiny: = false) -> Dictionary:
-	return spec(species, shiny).back_frames
+	return _strip_or(species, shiny, "back.png", spec(species, shiny).front)
+
+
+static func _strip_or(species: String, shiny: bool, file: String, fallback: Texture2D) -> Dictionary:
+	var s: = spec(species, shiny)
+	var strip: = _strip(_picked(String(s.get("dir", ROOT + slug(species) + "/")), file, shiny))
+	if strip.is_empty():
+		return {"texture": fallback, "frames": 1, "frame": fallback}
+	return strip
 
 
 static func party_icon_frames(species: String, shiny: = false) -> Dictionary:

@@ -578,7 +578,8 @@
     "target_scene": "res://scenes/interiors/safari_interiors.tscn",
     "target_spawn": "sz_rest_center_in",
     "spawn": "sz_rest_center_door"
-   }
+   },
+   "y": 0.0
   },
   {
    "id": "sz_rest_east",
@@ -593,7 +594,8 @@
     "target_scene": "res://scenes/interiors/safari_interiors.tscn",
     "target_spawn": "sz_rest_east_in",
     "spawn": "sz_rest_east_door"
-   }
+   },
+   "y": 0.0
   },
   {
    "id": "sz_rest_north",
@@ -608,7 +610,8 @@
     "target_scene": "res://scenes/interiors/safari_interiors.tscn",
     "target_spawn": "sz_rest_north_in",
     "spawn": "sz_rest_north_door"
-   }
+   },
+   "y": 0.0
   },
   {
    "id": "sz_rest_west",
@@ -623,7 +626,8 @@
     "target_scene": "res://scenes/interiors/safari_interiors.tscn",
     "target_spawn": "sz_rest_west_in",
     "spawn": "sz_rest_west_door"
-   }
+   },
+   "y": 0.0
   },
   {
    "id": "sz_secret",
@@ -638,7 +642,8 @@
     "target_scene": "res://scenes/interiors/safari_interiors.tscn",
     "target_spawn": "sz_secret_in",
     "spawn": "sz_secret_door"
-   }
+   },
+   "y": 0.0
   }
  ],
  "tree_lines": [],
@@ -2569,11 +2574,11 @@
   },
   {
    "pos": [
-    373.5,
+    374.5,
     13.0
    ],
    "size": [
-    10.0,
+    8.0,
     10.0
    ],
    "table": "safari_center",
@@ -2618,11 +2623,11 @@
   {
    "pos": [
     365.5,
-    15.0
+    19.75
    ],
    "size": [
     6.0,
-    10.0
+    0.5
    ],
    "table": "safari_center",
    "y": 0.0
@@ -2654,11 +2659,11 @@
   {
    "pos": [
     361.5,
-    16.0
+    19.75
    ],
    "size": [
     2.0,
-    8.0
+    0.5
    ],
    "table": "safari_center",
    "y": 0.0
@@ -2697,18 +2702,6 @@
     2.0
    ],
    "table": "safari_east",
-   "y": 0.0
-  },
-  {
-   "pos": [
-    359.5,
-    16.0
-   ],
-   "size": [
-    2.0,
-    4.0
-   ],
-   "table": "safari_center",
    "y": 0.0
   },
   {
@@ -3517,11 +3510,11 @@
   },
   {
    "pos": [
-    355.5,
+    353.5,
     14.0
    ],
    "size": [
-    6.0,
+    2.0,
     4.0
    ],
    "table": "safari_center",
@@ -5536,20 +5529,6 @@
    "y": 1.6
   },
   {
-   "name": "SzCenter3",
-   "pos": [
-    364.5,
-    10.0
-   ],
-   "size": [
-    9.0,
-    9.0
-   ],
-   "max": 2,
-   "table": "safari_center",
-   "y": 0.0
-  },
-  {
    "name": "SzCenter4",
    "pos": [
     376.5,
@@ -7008,12 +6987,37 @@
  ],
  "triggers": [],
  "cut_trees": [],
- "trainers": [],
+ "trainers": [
+  {
+   "id": "e4_lance",
+   "node": "Trainer_Lance",
+   "pos": [
+    367.5,
+    18.5
+   ],
+   "facing": 0,
+   "sight": 0.0,
+   "requires_flag": "league_champion",
+   "y": 0.0
+  }
+ ],
  "flag_walls": [],
  "statics": [],
  "sun_shafts": [],
  "doors": [],
- "markers": [],
+ "markers": [
+  {
+   "name": "SafariLanceArena",
+   "pos": [
+    362.5,
+    13.5
+   ],
+   "arena": [
+    16.0,
+    12.0
+   ]
+  }
+ ],
  "regions": [
   [
    318.5,

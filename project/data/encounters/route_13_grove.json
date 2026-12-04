@@ -12,7 +12,8 @@
       "weight": 40,
       "mode": "visible",
       "time": "day",
-      "behaviour": "passive"
+      "behaviour": "passive",
+      "herd": [2, 3]
     },
     {
       "species": "Oddish",
@@ -23,7 +24,8 @@
       "weight": 35,
       "mode": "visible",
       "time": "day",
-      "behaviour": "passive"
+      "behaviour": "passive",
+      "herd": [2, 3]
     },
     {
       "species": "Rattata",

@@ -32,7 +32,8 @@ func _process(delta: float) -> void :
 	queue_redraw()
 
 func _p(x: float, z: float, y: = 0.12) -> Vector2:
-	return _cam.unproject_position(Vector3(x, y, z))
+	var o: Vector3 = terrain.origin if is_instance_valid(terrain) else Vector3.ZERO
+	return _cam.unproject_position(Vector3(x + o.x, y + o.y, z + o.z))
 
 func _random(n: float) -> float:
 	return fposmod(sin(n * 127.1 + 311.7) * 43758.5453, 1.0)
@@ -130,13 +131,15 @@ func _storm(s: float) -> void :
 	var strength: = clampf(progress * 1.5, 0, 1)
 	for j in 16:
 		var x: = fposmod(j * 1.7 + time * 0.1, 30) - 15
-		var p: = _p(x, -5.5, 7.5 + _random(j + 900))
+		var p: = _p(x, - terrain.half.y, 7.5 + _random(j + 900))
 		var extent: = Vector2(150, 100) * s
 		draw_texture_rect(_cloud, Rect2(p - extent * 0.5, extent), false, Color(1, 1, 1, strength))
-	var left: = _p(-11, 0).x
-	var right: = _p(11, 0).x
-	var top: = _p(0, -7, 7).y
-	var bottom: = _p(0, 7).y
+	var hx: float = terrain.half.x + 1.5
+	var hz: float = terrain.half.y + 1.5
+	var left: = _p( - hx, 0).x
+	var right: = _p(hx, 0).x
+	var top: = _p(0, - hz, 7).y
+	var bottom: = _p(0, hz).y
 	for j in 95:
 		var x: = lerpf(left, right, fposmod(_random(j + 1200) - time * 0.17, 1))
 		var y: = lerpf(top, bottom, fposmod(_random(j + 1300) + time * 0.6, 1))
@@ -146,8 +149,8 @@ func _storm(s: float) -> void :
 		var cycle: = fposmod(time - 0.65 + j * 0.41, 1.25)
 		if cycle < 0.27:
 			var seed_value: = floorf((time - 0.65 + j * 0.41) / 1.25)
-			var x: = _random(seed_value * 7 + j + 1500) * 18 - 9
-			var z: = _random(seed_value + j + 1700) * 10 - 5
+			var x: float = (_random(seed_value * 7 + j + 1500) * 2 - 1) * (terrain.half.x - 0.5)
+			var z: float = (_random(seed_value + j + 1700) * 2 - 1) * (terrain.half.y - 0.5)
 			var at: = _p(x, z)
 			_bolt(_p(x + 1, z, 8), at, seed_value + j * 47, 3)
 			_bolt(_p(x + 1, z, 8), _p(x - 1.5, z), seed_value + 22, 1)

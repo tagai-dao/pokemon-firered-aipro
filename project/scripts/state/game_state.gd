@@ -35,6 +35,7 @@ const DEFAULT_QUICK_SLOTS: = ["potion", "super_potion", "poke_ball", "antidote"]
 const TRAINER_PAYOUTS: = {
 	"rival": 35, "youngster": 16, "bug_catcher": 12, "lass": 16, "camper": 20, 
 	"picnicker": 20, "hiker": 36, "jr_trainer": 20, "gym_leader": 99, 
+	"elite_four": 100,
 	"poke_maniac": 24, 
 	"sailor": 32, "fisherman": 36, "gentleman": 72, "engineer": 48, 
 	"channeler": 32, 
@@ -636,6 +637,13 @@ static func base_payout(trainer_class: String) -> int:
 
 
 
+
+
+static func daily_prize(full: int, last_day: String, today: String, rest_share: float) -> int:
+	return full if last_day != today else int(round(full * rest_share))
+
+
+
 func trainer_payout(trainer_class: String, last_level: int) -> int:
 	if reward_override >= 0:
 		return reward_override
@@ -748,10 +756,17 @@ func take_held(i: int) -> Dictionary:
 
 
 
+
+func encounter_blocked() -> bool:
+	if repel_steps > 0:
+		return true
+	return not party.is_empty() and String(party[0].held) == "cleanse_tag" and randf() < ItemsData.CLEANSE_TAG_SKIP
+
+
 func item_targets_party(id: String) -> bool:
 	var it: = ItemsData.item(id)
 	var e: Dictionary = it.get("effect", {})
-	return e.has("hp") or e.has("pp") or e.has("cure") or e.has("level") or e.has("teach") or e.has("stat")\
+	return e.has("hp") or e.has("pp") or e.has("pp_up") or e.has("cure") or e.has("level") or e.has("teach") or e.has("stat")\
 	or e.has("ev") or e.has("revive") or e.has("guard") or e.has("evolve")
 
 

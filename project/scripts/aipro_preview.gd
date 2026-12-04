@@ -1,7 +1,7 @@
 extends Node
 ## Shortcuts for the local browser build using the original checkpoints.
 
-const CHECKPOINTS := {"pallet": "pallet", "oak": "pallet", "viridian": "viridian", "route1": "route1", "ride": "mount", "flight": "route1", "surf": "route19_surf", "gym": "vid_misty", "cape": "cape", "moon": "vid_mtmoon_rocket", "celadon": "celadon_game_corner", "tower": "tower_6f", "cinnabar": "cinnabar_lab", "finale": "silph_finale", "showdown": "viridian_gym", "league": "aipro_league", "evolution": "aipro_evolution", "cycling": "route17", "red": "pallet", "elaine": "pallet", "chase": "pallet"}
+const CHECKPOINTS := {"victory": "victory_road", "indigo": "indigo_plateau", "tournament": "league", "league_final": "league_final", "plant": "power_plant", "pallet": "pallet", "oak": "pallet", "viridian": "viridian", "route1": "route1", "ride": "mount", "flight": "route1", "surf": "route19_surf", "gym": "vid_misty", "cape": "cape", "moon": "vid_mtmoon_rocket", "celadon": "celadon_game_corner", "tower": "tower_6f", "cinnabar": "cinnabar_lab", "finale": "silph_finale", "showdown": "viridian_gym", "league": "aipro_league", "evolution": "aipro_evolution", "cycling": "route17", "red": "pallet", "elaine": "pallet", "chase": "pallet"}
 
 static func requested() -> String:
 	for arg in OS.get_cmdline_user_args():

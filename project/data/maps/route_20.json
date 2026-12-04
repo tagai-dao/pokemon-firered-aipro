@@ -8361,7 +8361,7 @@
   {
    "name": "R20RingTiffany",
    "pos": [
-    196.0,
+    195.0,
     237.0
    ],
    "arena": [
@@ -8373,14 +8373,28 @@
   {
    "name": "R20RingIrene",
    "pos": [
-    249.0,
-    243.8
+    253.0,
+    242.0
    ],
    "arena": [
-    4,
-    4
+    10,
+    6
    ],
    "water_ok": true
+  },
+  {
+   "name": "R20SpotIrenePlayer",
+   "pos": [
+    249.0,
+    240.2
+   ]
+  },
+  {
+   "name": "R20SpotIreneTrainer",
+   "pos": [
+    251.8,
+    241.2
+   ]
   },
   {
    "name": "R20RingRoger",

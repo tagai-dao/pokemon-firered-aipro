@@ -1,6 +1,6 @@
 {
   "area": "Route 16",
-  "_doc": "Day table by the designer's list (2026-10-29), same recipe as Routes 13-15: very rare finds (weight 1-2: Vulpix, Pinsir, Lickitung, Ditto) and rare evolved forms (weight 3-5); Doduo and Fearow stay as FRLG's own species of these roads. Night: Bellsprout / Weepinbell / Venonat. mode both = visible roamers + grass ambushes (N15).",
+  "_doc": "Day table by the designer's list (2026-10-29), same recipe as Routes 13-15: very rare finds (0.7.0: weight 0.2-0.3, ~0.2 % per spawn: Vulpix, Pinsir, Lickitung, Ditto; herds of Spearow, Doduo, Pidgey) and rare evolved forms (weight 3-5); Doduo and Fearow stay as FRLG's own species of these roads. Night: Bellsprout / Weepinbell / Venonat. mode both = visible roamers + grass ambushes (N15).",
   "rate": 21,
   "entries": [
     {
@@ -17,13 +17,14 @@
     {
       "species": "Spearow",
       "level_range": [
-        18,
+        20,
         22
       ],
       "weight": 30,
       "mode": "both",
       "time": "day",
-      "behaviour": "aggressive"
+      "behaviour": "aggressive",
+      "herd": [2, 3]
     },
     {
       "species": "Doduo",
@@ -34,7 +35,8 @@
       "weight": 25,
       "mode": "both",
       "time": "day",
-      "behaviour": "passive"
+      "behaviour": "passive",
+      "herd": [2, 3]
     },
     {
       "species": "Pidgey",
@@ -45,7 +47,8 @@
       "weight": 25,
       "mode": "both",
       "time": "day",
-      "behaviour": "flee"
+      "behaviour": "flee",
+      "herd": [2, 3]
     },
     {
       "species": "Oddish",
@@ -218,7 +221,7 @@
         20,
         22
       ],
-      "weight": 2,
+      "weight": 0.3,
       "mode": "both",
       "time": "day",
       "behaviour": "passive"
@@ -229,7 +232,7 @@
         20,
         22
       ],
-      "weight": 1,
+      "weight": 0.3,
       "mode": "both",
       "time": "day",
       "behaviour": "flee"
@@ -240,7 +243,7 @@
         22,
         24
       ],
-      "weight": 1,
+      "weight": 0.2,
       "mode": "both",
       "time": "day",
       "behaviour": "aggressive"
@@ -251,7 +254,7 @@
         22,
         24
       ],
-      "weight": 1,
+      "weight": 0.2,
       "mode": "both",
       "time": "day",
       "behaviour": "passive"

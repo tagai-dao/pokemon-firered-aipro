@@ -1,460 +1,786 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://cqrhwq541w4b0" path="res://scripts/world/zone.gd" id="1"]
-[ext_resource type="Script" uid="uid://dsrisntadms64" path="res://scripts/world/world_builder.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/world/zone.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/world_builder.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="3"]
-[ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="4"]
-[ext_resource type="Script" uid="uid://clw8juc1sypgx" path="res://scripts/tall_grass.gd" id="5"]
-[ext_resource type="Script" uid="uid://b3thag1pwxb7w" path="res://scripts/spawn_zone.gd" id="6"]
-[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="7"]
-[ext_resource type="Texture2D" uid="uid://fjd1f2xk3goa" path="res://assets/sprites/npc_balding_man.png" id="8"]
-[ext_resource type="Texture2D" uid="uid://dup4crndo4a0y" path="res://assets/sprites/npc_youngster.png" id="9"]
-[ext_resource type="Texture2D" uid="uid://cnqf781ybynr0" path="res://assets/sprites/npc_kid.png" id="10"]
-[ext_resource type="Texture2D" uid="uid://ccsf6wddmu3t3" path="res://assets/sprites/npc_oldman.png" id="11"]
-[ext_resource type="Texture2D" uid="uid://b7n6omo444yle" path="res://assets/sprites/npc_lass.png" id="12"]
-[ext_resource type="Texture2D" uid="uid://duddxie5oglw7" path="res://assets/sprites/npc_bug_catcher.png" id="13"]
-[ext_resource type="Texture2D" uid="uid://8vy80ugtrobf" path="res://assets/sprites/npc_woman.png" id="14"]
-[ext_resource type="Script" uid="uid://cfra8s1cw4euk" path="res://scripts/world/sign_post.gd" id="15"]
-[ext_resource type="Script" uid="uid://duiuago7coixe" path="res://scripts/world/item_pickup.gd" id="16"]
-[ext_resource type="Script" uid="uid://cq5o0taun2ekv" path="res://scripts/world/static_mon.gd" id="17"]
-[ext_resource type="Script" uid="uid://c2emrqjhvd58b" path="res://scripts/world/story_trigger.gd" id="18"]
+[ext_resource type="Script" path="res://scripts/spawn_point.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/spawn_zone.gd" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_clerk.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_gym_guide.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_balding_man.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_youngster.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_kid.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_oldman.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_lass.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_bug_catcher.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_woman.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_little_girl.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_mom.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_super_nerd.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_gentleman.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_camper.png" id="20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_man.png" id="21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_hiker.png" id="22"]
+[ext_resource type="Script" path="res://scripts/world/town_visitor.gd" id="23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_black_belt.png" id="24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_cooltrainer_f.png" id="25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_worker.png" id="26"]
+[ext_resource type="Script" path="res://scripts/world/sign_post.gd" id="27"]
+[ext_resource type="Script" path="res://scripts/world/item_pickup.gd" id="28"]
+[ext_resource type="Script" path="res://scripts/world/zoo_pen.gd" id="29"]
+[ext_resource type="Script" path="res://scripts/world/static_mon.gd" id="30"]
+[ext_resource type="Script" path="res://scripts/world/story_trigger.gd" id="31"]
 
-[node name="Zone_fuchsia_city" type="Node3D" unique_id=2614828]
+[node name="Zone_fuchsia_city" type="Node3D" unique_id=1591004388]
 script = ExtResource("1")
 zone_id = "fuchsia_city"
 display_name = "FUCHSIA CITY"
 
-[node name="World" type="Node3D" parent="." unique_id=1099645420]
+[node name="World" type="Node3D" parent="." unique_id=809815178]
 script = ExtResource("2")
 map_file = "res://data/maps/fuchsia_city.json"
 
-[node name="Doors" type="Node3D" parent="." unique_id=532130007]
+[node name="Doors" type="Node3D" parent="." unique_id=909985488]
 
-[node name="Door_fc_gym" parent="Doors" unique_id=1025059560 instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 326.8, 0, 104)
+[node name="Door_fc_gym" parent="Doors" unique_id=1800145664 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 328.043, 0, 117.15)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_gym_in"
 requires_flag = "tower_koga_done"
 locked_lines = PackedStringArray("FUCHSIA CITY POKéMON GYM", "The door is locked. LEADER KOGA is away on urgent business.")
 
-[node name="fc_gym_door" type="Marker3D" parent="Doors" unique_id=469301528]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 326.8, 0, 105.45)
+[node name="fc_gym_door" type="Marker3D" parent="Doors" unique_id=1415740033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 328.043, 0, 118.6)
 script = ExtResource("4")
 
-[node name="Door_fc_house1" parent="Doors" unique_id=1195640568 instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 335, 0, 104)
+[node name="Door_fc_house1" parent="Doors" unique_id=873364095 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 343.75, 0, 117.65)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_house1_in"
 
-[node name="fc_house1_door" type="Marker3D" parent="Doors" unique_id=1330869725]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 335, 0, 105.45)
+[node name="fc_house1_door" type="Marker3D" parent="Doors" unique_id=501511389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 343.75, 0, 119.1)
 script = ExtResource("4")
 
-[node name="Door_fc_house3" parent="Doors" unique_id=820283462 instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.8, 0, 104)
+[node name="Door_fc_house3" parent="Doors" unique_id=1984169569 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350.75, 0, 117.65)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_house3_in"
 
-[node name="fc_house3_door" type="Marker3D" parent="Doors" unique_id=1911083320]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.8, 0, 105.45)
+[node name="fc_house3_door" type="Marker3D" parent="Doors" unique_id=322724258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350.75, 0, 119.1)
 script = ExtResource("4")
 
-[node name="Door_fc_center" parent="Doors" unique_id=1027492854 instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 349.5, 0, 104)
+[node name="Door_fc_center" parent="Doors" unique_id=2145353647 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 357.85, 0, 117.65)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_center_in"
 
-[node name="fc_center_door" type="Marker3D" parent="Doors" unique_id=877703853]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 349.5, 0, 105.45)
+[node name="fc_center_door" type="Marker3D" parent="Doors" unique_id=186081228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 357.85, 0, 119.1)
 script = ExtResource("4")
 
-[node name="Door_fc_warden" parent="Doors" unique_id=2032944047 instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 360, 0, 104)
+[node name="Door_fc_warden" parent="Doors" unique_id=1772299351 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 372.75, 0, 117.65)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_warden_in"
 
-[node name="fc_warden_door" type="Marker3D" parent="Doors" unique_id=1872827054]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 360, 0, 105.45)
+[node name="fc_warden_door" type="Marker3D" parent="Doors" unique_id=280851560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 372.75, 0, 119.1)
 script = ExtResource("4")
 
-[node name="Door_fc_house2" parent="Doors" unique_id=1177558961 instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 368, 0, 104)
+[node name="Door_fc_house2" parent="Doors" unique_id=1402063251 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 379.5, 0, 117.65)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_house2_in"
 
-[node name="fc_house2_door" type="Marker3D" parent="Doors" unique_id=1491446699]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 368, 0, 105.45)
+[node name="fc_house2_door" type="Marker3D" parent="Doors" unique_id=1030730040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 379.5, 0, 119.1)
 script = ExtResource("4")
 
-[node name="Door_fc_house2_back" parent="Doors" unique_id=1380259199 instance=ExtResource("3")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 368, 0, 100.948)
+[node name="Door_fc_house2_back" parent="Doors" unique_id=399880006 instance=ExtResource("3")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 379.5, 0, 113.294)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_house2_back_in"
 
-[node name="fc_house2_back_door" type="Marker3D" parent="Doors" unique_id=889875125]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 368, 0, 99.498)
+[node name="fc_house2_back_door" type="Marker3D" parent="Doors" unique_id=614046710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 379.5, 0, 111.844)
 script = ExtResource("4")
 
-[node name="Door_fc_mart" parent="Doors" unique_id=1586565510 instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 337, 0, 88)
+[node name="Door_fc_mart" parent="Doors" unique_id=489621810 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 326.502, 0, 85.15)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_mart_in"
 
-[node name="fc_mart_door" type="Marker3D" parent="Doors" unique_id=2052999660]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 337, 0, 89.45)
+[node name="fc_mart_door" type="Marker3D" parent="Doors" unique_id=962954546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 326.502, 0, 86.6)
 script = ExtResource("4")
 
-[node name="Door_fc_office" parent="Doors" unique_id=408933654 instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352, 0, 88)
+[node name="Door_fc_office" parent="Doors" unique_id=1909294873 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 364.302, 0, 92.15)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_safari_office_in"
 
-[node name="fc_safari_office_door" type="Marker3D" parent="Doors" unique_id=92652472]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352, 0, 89.45)
+[node name="fc_safari_office_door" type="Marker3D" parent="Doors" unique_id=606528564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 364.302, 0, 93.6)
 script = ExtResource("4")
 
-[node name="Door_fc_safari_gate" parent="Doors" unique_id=1470169303 instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 359.5, 0, 61.1)
+[node name="Door_fc_safari_gate" parent="Doors" unique_id=2143056498 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 359.5, 0, 60.6)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_safari_in"
 
-[node name="fc_safari_door" type="Marker3D" parent="Doors" unique_id=877488481]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 359.5, 0, 62.55)
+[node name="fc_safari_door" type="Marker3D" parent="Doors" unique_id=759772531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 359.5, 0, 62.05)
 script = ExtResource("4")
 
-[node name="Door_fc_safari_gate_back" parent="Doors" unique_id=290571575 instance=ExtResource("3")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 359.5, 0, 55.3)
+[node name="Door_fc_safari_gate_back" parent="Doors" unique_id=1178561760 instance=ExtResource("3")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 359.5, 0, 52.8)
 target_scene = "res://scenes/interiors/fuchsia_interiors.tscn"
 target_spawn = "fc_safari_back_in"
 
-[node name="sz_gate" type="Marker3D" parent="Doors" unique_id=464098273]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 359.5, 0, 53.85)
+[node name="sz_gate" type="Marker3D" parent="Doors" unique_id=360510444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 359.5, 0, 51.35)
 script = ExtResource("4")
 
-[node name="fc_shore" type="Marker3D" parent="Doors" unique_id=1596016473]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340.5, 0, 117)
+[node name="fc_west" type="Marker3D" parent="Doors" unique_id=1367906992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300, 0, 92)
 script = ExtResource("4")
 
-[node name="fc_west" type="Marker3D" parent="Doors" unique_id=394339089]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 296, 0, 92)
+[node name="fc_center" type="Marker3D" parent="Doors" unique_id=766738123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 357.6, 0, 121)
 script = ExtResource("4")
 
-[node name="fc_center" type="Marker3D" parent="Doors" unique_id=797254521]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352, 0, 92)
+[node name="fc_pens" type="Marker3D" parent="Doors" unique_id=472603777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 0, 78.5)
 script = ExtResource("4")
 
-[node name="fc_pens" type="Marker3D" parent="Doors" unique_id=1282933620]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 0, 76)
+[node name="fc_south" type="Marker3D" parent="Doors" unique_id=2112899764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 363.5, 0, 121)
 script = ExtResource("4")
 
-[node name="fc_south" type="Marker3D" parent="Doors" unique_id=1311402777]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340, 0, 107.5)
+[node name="fc_shore" type="Marker3D" parent="Doors" unique_id=1744528500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 366, 0, 127)
 script = ExtResource("4")
 
-[node name="fc_east" type="Marker3D" parent="Doors" unique_id=386061667]
+[node name="fc_east" type="Marker3D" parent="Doors" unique_id=152696115]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 430, 0, 128.5)
 script = ExtResource("4")
 
-[node name="TallGrass" type="Node3D" parent="." unique_id=517952535]
+[node name="TallGrass" type="Node3D" parent="." unique_id=272100484]
 
-[node name="Grass1" type="Area3D" parent="TallGrass" unique_id=1323053956]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 412, 0, 101)
-script = ExtResource("5")
-size = Vector2(8, 6)
-encounter_table = "res://data/encounters/fuchsia_ring.json"
+[node name="SpawnZones" type="Node3D" parent="." unique_id=1686324148]
 
-[node name="SpawnZones" type="Node3D" parent="." unique_id=874967271]
-
-[node name="FcLake" type="Node3D" parent="SpawnZones" unique_id=1159280616]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 304.5, 0, 73)
-script = ExtResource("6")
-encounter_table = "res://data/encounters/fuchsia_water.json"
-size = Vector2(16, 18)
-max_alive = 2
-mode = "swim"
-
-[node name="FcGrove" type="Node3D" parent="SpawnZones" unique_id=999220721]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 301, 0, 106)
-script = ExtResource("6")
-encounter_table = "res://data/encounters/fuchsia_ring.json"
-size = Vector2(18, 14)
-max_alive = 2
-
-[node name="FcMeadow" type="Node3D" parent="SpawnZones" unique_id=1914844821]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 412, 0, 100)
-script = ExtResource("6")
-encounter_table = "res://data/encounters/fuchsia_ring.json"
-size = Vector2(24, 10)
-
-[node name="FcBayW" type="Node3D" parent="SpawnZones" unique_id=1496106042]
+[node name="FcBayW" type="Node3D" parent="SpawnZones" unique_id=1769736341]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340, 0, 131.8)
-script = ExtResource("6")
+script = ExtResource("5")
 encounter_table = "res://data/encounters/fuchsia_water.json"
 size = Vector2(20, 2.5)
 max_alive = 1
 mode = "swim"
 
-[node name="FcBayE" type="Node3D" parent="SpawnZones" unique_id=1948314276]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 399, 0, 131.8)
-script = ExtResource("6")
+[node name="FcBayE" type="Node3D" parent="SpawnZones" unique_id=525706344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 389, 0, 131.8)
+script = ExtResource("5")
 encounter_table = "res://data/encounters/fuchsia_water.json"
-size = Vector2(34, 2.5)
-max_alive = 2
+size = Vector2(14, 2.5)
+max_alive = 1
 mode = "swim"
 
-[node name="FcMainStreet" type="Node3D" parent="SpawnZones" unique_id=870001736]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340, 0, 92)
-script = ExtResource("6")
-encounter_table = "res://data/encounters/fuchsia_ring.json"
-size = Vector2(90, 3)
-max_alive = 2
+[node name="NPCs" type="Node3D" parent="." unique_id=533820013]
 
-[node name="FcPromenade" type="Node3D" parent="SpawnZones" unique_id=808678052]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 358, 0, 76)
-script = ExtResource("6")
-encounter_table = "res://data/encounters/fuchsia_ring.json"
-size = Vector2(78, 2.5)
-max_alive = 2
+[node name="NPC_FcGuideWest" parent="NPCs" unique_id=804461542 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 309, 0, 93.2)
+npc_name = "Town Guide"
+sprite_sheet = ExtResource("7")
+lines = PackedStringArray("Welcome to FUCHSIA CITY!", "The ZOO is straight ahead. The middle path up through it ends at the SAFARI ZONE gate.", "KOGA\'s GYM and the POKéMON CENTER are on SOUTH STREET: take the west walk down past the flower bank.")
 
-[node name="FcSouthStreet" type="Node3D" parent="SpawnZones" unique_id=65259920]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 366, 0, 107.5)
-script = ExtResource("6")
-encounter_table = "res://data/encounters/fuchsia_ring.json"
-size = Vector2(96, 2.5)
-max_alive = 2
+[node name="NPC_FcGuideEast" parent="NPCs" unique_id=1022346028 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 421, 0, 129.4)
+npc_name = "Town Guide"
+sprite_sheet = ExtResource("7")
+lines = PackedStringArray("Welcome to FUCHSIA CITY!", "Follow this road west onto SOUTH STREET: the POKéMON CENTER, and KOGA\'s GYM at the far end.", "The ZOO and the SAFARI ZONE are north, up the east walk.")
 
-[node name="FcGarden" type="Node3D" parent="SpawnZones" unique_id=382148355]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 366, 0, 115)
-script = ExtResource("6")
-encounter_table = "res://data/encounters/fuchsia_ring.json"
-size = Vector2(60, 3)
-max_alive = 2
-
-[node name="FcBeach" type="Node3D" parent="SpawnZones" unique_id=1197854664]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 362, 0, 123)
-script = ExtResource("6")
-encounter_table = "res://data/encounters/fuchsia_beach.json"
-size = Vector2(60, 3.5)
-
-[node name="NPCs" type="Node3D" parent="." unique_id=1534230328]
-
-[node name="NPC_FcErik" parent="NPCs" unique_id=926929085 instance=ExtResource("7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 384, 0, 95.2)
-npc_name = "Fat Man"
+[node name="NPC_FcGuideGym" parent="NPCs" unique_id=673099159 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 356.4, 0, 102.4)
+npc_name = "Gym Guide"
 sprite_sheet = ExtResource("8")
+lines = PackedStringArray("Looking for the GYM? Head west along MAIN STREET, then down the west walk to SOUTH STREET.", "It\'s the dark wooden hall at the west end. KOGA\'s ninja tricks await!")
+
+[node name="NPC_FcErik" parent="NPCs" unique_id=538990709 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 355.6, 0, 92.6)
+npc_name = "Fat Man"
+sprite_sheet = ExtResource("9")
 lines = PackedStringArray("ERIK: Where\'s SARA?", "I said I\'d meet her here.")
 
-[node name="NPC_FcYoungster" parent="NPCs" unique_id=1336045441 instance=ExtResource("7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 370.5, 0, 78.8)
+[node name="NPC_FcYoungster" parent="NPCs" unique_id=465905041 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 375, 0, 77.6)
 npc_name = "Youngster"
-sprite_sheet = ExtResource("9")
+sprite_sheet = ExtResource("10")
 lines = PackedStringArray("That item ball in there…", "Were you wanting that?", "Me, too!", "…Huh? That\'s a POKéMON?")
 start_facing = 3
 
-[node name="NPC_FcLittleBoy" parent="NPCs" unique_id=1472991864 instance=ExtResource("7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 334.5, 0, 95.2)
+[node name="NPC_FcLittleBoy" parent="NPCs" unique_id=860038234 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 321, 0, 98)
 npc_name = "Little Boy"
-sprite_sheet = ExtResource("10")
+sprite_sheet = ExtResource("11")
 lines = PackedStringArray("Did you try the SAFARI GAME?", "There are some rare POKéMON that can only be caught there.")
 
-[node name="NPC_FcOldMan" parent="NPCs" unique_id=557370481 instance=ExtResource("7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 388, 0, 94.8)
+[node name="NPC_FcOldMan" parent="NPCs" unique_id=1252021917 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 354.6, 0, 97.6)
 npc_name = "Old Man"
-sprite_sheet = ExtResource("11")
+sprite_sheet = ExtResource("12")
 lines = PackedStringArray("The SAFARI ZONE has a zoo in front of the entrance.", "Out back is the SAFARI GAME for catching POKéMON.")
 
-[node name="NPC_FcLass" parent="NPCs" unique_id=1130700964 instance=ExtResource("7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 395, 0, 78.8)
+[node name="NPC_FcLass" parent="NPCs" unique_id=1548312467 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 392, 0, 79.4)
 npc_name = "Lass"
-sprite_sheet = ExtResource("12")
+sprite_sheet = ExtResource("13")
 lines = PackedStringArray("My father is the GYM LEADER of this town.", "I\'m training to use POISON POKéMON as well as my father.")
 
-[node name="NPC_FcMoveTutor" parent="NPCs" unique_id=1114440445 instance=ExtResource("7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 343, 0, 76.2)
+[node name="NPC_FcMoveTutor" parent="NPCs" unique_id=1610950618 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 343, 0, 76.6)
 npc_name = "Bug Catcher"
-sprite_sheet = ExtResource("13")
+sprite_sheet = ExtResource("14")
 lines = PackedStringArray("Aww, I wish I was a KANGASKHAN baby.")
+start_facing = 3
 story_event = "substitute_tutor"
 
-[node name="NPC_MarketBerries" parent="NPCs" unique_id=1949950929 instance=ExtResource("7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 345, 0, 117.6)
+[node name="NPC_MarketBerries" parent="NPCs" unique_id=1438395078 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346.6, 0, 63.6)
 npc_name = "Berry Merchant"
-sprite_sheet = ExtResource("14")
+sprite_sheet = ExtResource("15")
 lines = PackedStringArray("Hi there! May I help you?")
 action = 2
 shop_id = "fuchsia_berries"
 
-[node name="NPC_MarketIngredients" parent="NPCs" unique_id=1414595754 instance=ExtResource("7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 355, 0, 117.6)
+[node name="NPC_MarketIngredients" parent="NPCs" unique_id=1772195441 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 351, 0, 63.6)
 npc_name = "Ingredient Merchant"
-sprite_sheet = ExtResource("8")
+sprite_sheet = ExtResource("9")
 lines = PackedStringArray("Hi there! May I help you?")
 action = 2
 shop_id = "fuchsia_ingredients"
 
-[node name="Signs" type="Node3D" parent="." unique_id=2038620639]
+[node name="NPC_FcTicket" parent="NPCs" unique_id=298973755 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 371.6, 0, 64)
+npc_name = "Ticket Clerk"
+sprite_sheet = ExtResource("7")
+lines = PackedStringArray("The SAFARI GAME\'s counter is inside the gate.", "The zoo out here is free. Enjoy!")
 
-[node name="SignKabuto" type="Node3D" parent="Signs" unique_id=1791972647]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 325.6, 0, 73)
-script = ExtResource("15")
+[node name="NPC_FcZooKabutoKid" parent="NPCs" unique_id=1126456720 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 327, 0, 77.5)
+npc_name = "Little Girl"
+sprite_sheet = ExtResource("16")
+lines = PackedStringArray("The shells are so shiny!", "Do you think they remember being fossils?")
+start_facing = 3
+
+[node name="NPC_FcZooKabutoMom" parent="NPCs" unique_id=988586564 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 328.6, 0, 77.6)
+npc_name = "Mom"
+sprite_sheet = ExtResource("17")
+lines = PackedStringArray("Don\'t lean over the wall, sweetie.")
+start_facing = 3
+
+[node name="NPC_FcZooKangaKid" parent="NPCs" unique_id=262838781 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.6, 0, 77.5)
+npc_name = "Kid"
+sprite_sheet = ExtResource("11")
+lines = PackedStringArray("Look, the baby\'s peeking out of the pouch!")
+start_facing = 3
+
+[node name="NPC_FcZooVoltorbNerd" parent="NPCs" unique_id=687651335 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 378.4, 0, 77.6)
+npc_name = "Super Nerd"
+sprite_sheet = ExtResource("18")
+lines = PackedStringArray("VOLTORB look just like POKé BALLS.", "I counted four. Or was one a real ball?")
+start_facing = 3
+
+[node name="NPC_FcZooChanseyGirl" parent="NPCs" unique_id=82417281 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 389, 0, 77.5)
+npc_name = "Lass"
+sprite_sheet = ExtResource("13")
+lines = PackedStringArray("CHANSEY are so lucky to live here.", "Or are WE lucky?")
+start_facing = 3
+
+[node name="NPC_FcZooChanseyGent" parent="NPCs" unique_id=1612154669 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 393.2, 0, 77.6)
+npc_name = "Gentleman"
+sprite_sheet = ExtResource("19")
+lines = PackedStringArray("Such gentle creatures. They bring luck, you know.")
+start_facing = 3
+
+[node name="NPC_FcZooLaprasDeck1" parent="NPCs" unique_id=156322610 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 333.4, 0, 90.8)
+npc_name = "Girl"
+lines = PackedStringArray("LAPRAS is singing! Can you hear it?")
+start_facing = 3
+
+[node name="NPC_FcZooLaprasDeck2" parent="NPCs" unique_id=1091074818 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 336.6, 0, 90.8)
+npc_name = "Camper"
+sprite_sheet = ExtResource("20")
+lines = PackedStringArray("It ferries people across the sea in the old stories.")
+start_facing = 3
+
+[node name="NPC_FcZooLaprasMain" parent="NPCs" unique_id=1080298079 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340.6, 0, 100.8)
+npc_name = "Woman"
+sprite_sheet = ExtResource("15")
+lines = PackedStringArray("The little LAPRAS hatched here last spring.")
+start_facing = 3
+
+[node name="NPC_FcZooSlowpokeMan" parent="NPCs" unique_id=1293178551 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 381.6, 0, 93.4)
+npc_name = "Man"
+sprite_sheet = ExtResource("21")
+lines = PackedStringArray("I\'ve been watching that SLOWPOKE for an hour.", "It hasn\'t moved.")
+start_facing = 3
+
+[node name="NPC_FcZooPhotographer" parent="NPCs" unique_id=1362512559 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 386.6, 0, 93.4)
+npc_name = "Photographer"
+sprite_sheet = ExtResource("22")
+lines = PackedStringArray("Shh! The SLOWPOKE yawned once this morning. I\'m waiting for the second one.")
+start_facing = 3
+
+[node name="NPC_FcWalkPromW" parent="NPCs" unique_id=734442905 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 323.5, 0, 78.6)
+script = ExtResource("23")
+routine_stops = [{
+"facing": 3,
+"pos": [323.5, 78.6],
+"wait": 3.0
+}, {
+"facing": 3,
+"pos": [356.0, 78.6],
+"wait": 5.0
+}]
+start_delay = 0.0
+follower_species = "Pikachu"
+follower_level = 8
+npc_name = "Resident"
+sprite_sheet = ExtResource("15")
+lines = PackedStringArray("I walk past the pens every morning. The KANGASKHAN know me by now.")
+
+[node name="NPC_FcWalkPromE" parent="NPCs" unique_id=286255362 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 363, 0, 79)
+script = ExtResource("23")
+routine_stops = [{
+"facing": 3,
+"pos": [363.0, 79.0],
+"wait": 5.0
+}, {
+"facing": 3,
+"pos": [396.0, 79.0],
+"wait": 7.0
+}]
+start_delay = 0.8
+follower_species = "Rattata"
+follower_level = 8
+npc_name = "Youngster"
+sprite_sheet = ExtResource("10")
+lines = PackedStringArray("RATTATA wants to go in with the VOLTORB.", "Bad idea, buddy.")
+
+[node name="NPC_FcWalkSpine" parent="NPCs" unique_id=21703807 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 359.5, 0, 67)
+script = ExtResource("23")
+routine_stops = [{
+"facing": 0,
+"pos": [359.5, 67.0],
+"wait": 7.0
+}, {
+"facing": 0,
+"pos": [359.5, 98.0],
+"wait": 3.0
+}]
+start_delay = 1.6
+follower_species = ""
+follower_level = 4
+npc_name = "Hiker"
+sprite_sheet = ExtResource("22")
+lines = PackedStringArray("Off to the SAFARI ZONE! I\'ve got my BALLS and my lunch.")
+
+[node name="NPC_FcWalkLower" parent="NPCs" unique_id=1923878713 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 323.5, 0, 88)
+script = ExtResource("23")
+routine_stops = [{
+"facing": 0,
+"pos": [323.5, 88.0],
+"wait": 3.0
+}, {
+"facing": 0,
+"pos": [330.5, 88.0],
+"wait": 5.0
+}]
+start_delay = 2.4000000000000004
+follower_species = ""
+follower_level = 4
+npc_name = "Old Woman"
+sprite_sheet = ExtResource("17")
+lines = PackedStringArray("The MART sells everything a zoo visit needs. Mostly snacks.")
+
+[node name="NPC_FcWalkMain" parent="NPCs" unique_id=1381966000 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 324, 0, 102)
+script = ExtResource("23")
+routine_stops = [{
+"facing": 0,
+"pos": [324.0, 102.0],
+"wait": 5.0
+}, {
+"facing": 0,
+"pos": [365.0, 102.0],
+"wait": 7.0
+}]
+start_delay = 0.0
+follower_species = "Growlithe"
+follower_level = 8
+npc_name = "Gentleman"
+sprite_sheet = ExtResource("19")
+lines = PackedStringArray("FUCHSIA is the only town with a zoo AND a SAFARI ZONE.", "GROWLITHE prefers the zoo. Fewer bushes.")
+
+[node name="NPC_FcWalkMainE" parent="NPCs" unique_id=988133784 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 370, 0, 96)
+script = ExtResource("23")
+routine_stops = [{
+"facing": 0,
+"pos": [370.0, 96.0],
+"wait": 7.0
+}, {
+"facing": 0,
+"pos": [396.0, 96.0],
+"wait": 3.0
+}]
+start_delay = 0.8
+follower_species = "Oddish"
+follower_level = 8
+npc_name = "Lass"
+sprite_sheet = ExtResource("13")
+lines = PackedStringArray("ODDISH loves the flower pen.", "The CHANSEY let it sit by the wall.")
+
+[node name="NPC_FcWalkSouth" parent="NPCs" unique_id=1515110412 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 324, 0, 121)
+script = ExtResource("23")
+routine_stops = [{
+"facing": 0,
+"pos": [324.0, 121.0],
+"wait": 3.0
+}, {
+"facing": 0,
+"pos": [360.0, 121.0],
+"wait": 5.0
+}]
+start_delay = 1.6
+follower_species = ""
+follower_level = 4
+npc_name = "Black Belt"
+sprite_sheet = ExtResource("24")
+lines = PackedStringArray("I came to challenge KOGA.", "His GYM is full of invisible walls, they say.")
+
+[node name="NPC_FcWalkEast" parent="NPCs" unique_id=360657512 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 399, 0, 82)
+script = ExtResource("23")
+routine_stops = [{
+"facing": 0,
+"pos": [399.0, 82.0],
+"wait": 5.0
+}, {
+"facing": 0,
+"pos": [399.0, 118.0],
+"wait": 7.0
+}]
+start_delay = 2.4000000000000004
+follower_species = "Nidorina"
+follower_level = 8
+npc_name = "Cooltrainer"
+sprite_sheet = ExtResource("25")
+lines = PackedStringArray("The road east goes to ROUTE 15. The cycling road is west.")
+
+[node name="NPC_FcWalkPlaza" parent="NPCs" unique_id=1413419781 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 345.5, 0, 65)
+script = ExtResource("23")
+routine_stops = [{
+"facing": 0,
+"pos": [345.5, 65.0],
+"wait": 7.0
+}, {
+"facing": 0,
+"pos": [373.0, 65.0],
+"wait": 3.0
+}]
+start_delay = 0.0
+follower_species = ""
+follower_level = 4
+npc_name = "Tourist"
+sprite_sheet = ExtResource("21")
+lines = PackedStringArray("The SAFARI tickets are cheap today!", "I\'m buying three.")
+
+[node name="NPC_FcWalkZooSq" parent="NPCs" unique_id=728981528 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 332, 0, 81.2)
+script = ExtResource("23")
+routine_stops = [{
+"facing": 0,
+"pos": [332.0, 81.2],
+"wait": 3.0
+}, {
+"facing": 0,
+"pos": [357.0, 81.2],
+"wait": 5.0
+}]
+start_delay = 0.8
+follower_species = "Poliwag"
+follower_level = 8
+npc_name = "Kid"
+sprite_sheet = ExtResource("11")
+lines = PackedStringArray("POLIWAG wants to swim with LAPRAS!")
+
+[node name="NPC_FcKeeperChansey" parent="NPCs" unique_id=1808006240 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 390, 0, 69.6)
+npc_name = "Zookeeper"
+sprite_sheet = ExtResource("26")
+lines = PackedStringArray("CHANSEY eat better when I sing to them.")
+wander_radius = 2.0
+
+[node name="NPC_FcKeeperKanga" parent="NPCs" unique_id=618361750 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 345.4, 0, 69.2)
+npc_name = "Zookeeper"
+sprite_sheet = ExtResource("26")
+lines = PackedStringArray("The mother lets me close. The baby, not yet.")
+wander_radius = 2.0
+
+[node name="Signs" type="Node3D" parent="." unique_id=711151389]
+
+[node name="SignKabuto" type="Node3D" parent="Signs" unique_id=851353517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 333.6, 0, 76.4)
+script = ExtResource("27")
 lines = PackedStringArray("Name: KABUTO", "An extremely rare POKéMON that was regenerated from a fossil.")
-model = "hgss/fuchsia_city/sign_board"
+model = "cerulean_kit/notice_board_fuchsia"
 model_scale = 0.8
+model_rot = 0
 
-[node name="SignKangaskhan" type="Node3D" parent="Signs" unique_id=520921382]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.6, 0, 73)
-script = ExtResource("15")
+[node name="SignKangaskhan" type="Node3D" parent="Signs" unique_id=455580456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 339, 0, 76.4)
+script = ExtResource("27")
 lines = PackedStringArray("Name: KANGASKHAN", "A maternal POKéMON that raises its young in a pouch on its belly.")
-model = "hgss/fuchsia_city/sign_board"
+model = "cerulean_kit/notice_board_fuchsia"
 model_scale = 0.8
+model_rot = 0
 
-[node name="SignVoltorb" type="Node3D" parent="Signs" unique_id=935636610]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 377.6, 0, 73)
-script = ExtResource("15")
+[node name="SignVoltorb" type="Node3D" parent="Signs" unique_id=1558447410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 370, 0, 76.4)
+script = ExtResource("27")
 lines = PackedStringArray("Name: VOLTORB", "The very image of a POKé BALL.")
-model = "hgss/fuchsia_city/sign_board"
+model = "cerulean_kit/notice_board_fuchsia"
 model_scale = 0.8
+model_rot = 0
 
-[node name="SignChansey" type="Node3D" parent="Signs" unique_id=564543552]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 393.6, 0, 73)
-script = ExtResource("15")
+[node name="SignChansey" type="Node3D" parent="Signs" unique_id=1847818562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 385.5, 0, 76.4)
+script = ExtResource("27")
 lines = PackedStringArray("Name: CHANSEY", "Catching one is all up to chance.")
-model = "hgss/fuchsia_city/sign_board"
+model = "cerulean_kit/notice_board_fuchsia"
 model_scale = 0.8
+model_rot = 0
 
-[node name="SignLapras" type="Node3D" parent="Signs" unique_id=607815522]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 331.6, 0, 89.2)
-script = ExtResource("15")
+[node name="SignLapras" type="Node3D" parent="Signs" unique_id=865768919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 343.6, 0, 89.5)
+script = ExtResource("27")
 lines = PackedStringArray("Name: LAPRAS", "AKA the king of the seas.")
-model = "hgss/fuchsia_city/sign_board"
+model = "cerulean_kit/notice_board_fuchsia"
 model_scale = 0.8
+model_rot = 0
 
-[node name="SignSlowpoke" type="Node3D" parent="Signs" unique_id=2097002515]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 383.6, 0, 89.2)
-script = ExtResource("15")
+[node name="SignSlowpoke" type="Node3D" parent="Signs" unique_id=1594743134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 375.5, 0, 93.2)
+script = ExtResource("27")
 lines = PackedStringArray("Name: SLOWPOKE", "Friendly and very slow moving.")
-model = "hgss/fuchsia_city/sign_board"
+model = "cerulean_kit/notice_board_fuchsia"
 model_scale = 0.8
+model_rot = 0
 
-[node name="FuchsiaCitySign" type="Node3D" parent="Signs" unique_id=674817852]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 363.5, 0, 89)
-script = ExtResource("15")
-lines = PackedStringArray("FUCHSIA CITY", "Behold! It\'s Passion Pink!")
-model = "hgss/fuchsia_city/sign_board"
-model_scale = 0.8
+[node name="FuchsiaZooBoard" type="Node3D" parent="Signs" unique_id=791914232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344.5, 0, 82.4)
+script = ExtResource("27")
+lines = PackedStringArray("FUCHSIA CITY ZOO", "Please don\'t feed the POKéMON!")
+model = "cerulean_kit/notice_board_fuchsia"
+model_scale = 1.15
+model_rot = 0
 
-[node name="SafariParadiseSign" type="Node3D" parent="Signs" unique_id=1669270206]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 356, 0, 89)
-script = ExtResource("15")
+[node name="SafariParadiseSign" type="Node3D" parent="Signs" unique_id=1022804652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352.6, 0, 64.6)
+script = ExtResource("27")
 lines = PackedStringArray("POKéMON PARADISE", "SAFARI ZONE")
-model = "hgss/fuchsia_city/sign_board"
-model_scale = 0.8
+model = "cerulean_kit/notice_board_fuchsia"
+model_scale = 1.15
+model_rot = 0
 
-[node name="SafariGameSign" type="Node3D" parent="Signs" unique_id=2099462254]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 356.4, 0, 66)
-script = ExtResource("15")
+[node name="SafariGameSign" type="Node3D" parent="Signs" unique_id=1987730479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 366.4, 0, 64.6)
+script = ExtResource("27")
 lines = PackedStringArray("SAFARI GAME", "POKéMON-U-CATCH!")
-model = "hgss/fuchsia_city/sign_board"
-model_scale = 0.8
+model = "cerulean_kit/notice_board_fuchsia"
+model_scale = 1.15
+model_rot = 0
 
-[node name="FuchsiaGymSign" type="Node3D" parent="Signs" unique_id=678552416]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 321, 0, 104.4)
-script = ExtResource("15")
+[node name="FuchsiaGymSign" type="Node3D" parent="Signs" unique_id=979661875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 333.6, 0, 116.6)
+script = ExtResource("27")
 lines = PackedStringArray("FUCHSIA CITY POKéMON GYM", "LEADER: KOGA The Poisonous Ninja Master")
-model = "hgss/fuchsia_city/sign_board"
-model_scale = 0.8
+model = "cerulean_kit/notice_board_fuchsia"
+model_scale = 1.15
+model_rot = 0
 
-[node name="WardenHomeSign" type="Node3D" parent="Signs" unique_id=102831587]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 363.5, 0, 104.4)
-script = ExtResource("15")
+[node name="WestSignpost" type="Node3D" parent="Signs" unique_id=80639858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 318.8, 0, 88.4)
+script = ExtResource("27")
+title = "Directions"
+lines = PackedStringArray("WEST — ROUTE 18, the CYCLING ROAD", "EAST — FUCHSIA ZOO, SAFARI ZONE (north)", "SOUTH-EAST — FUCHSIA GYM, POKéMON CENTER (SOUTH STREET)")
+model = "pewter_kit/signpost"
+model_scale = 1.45
+model_rot = 0
+
+[node name="CrossSignpost" type="Node3D" parent="Signs" unique_id=241777402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 361.8, 0, 99.1)
+script = ExtResource("27")
+title = "Directions"
+lines = PackedStringArray("NORTH — SAFARI ZONE, FUCHSIA ZOO", "WEST — POKé MART, then down the west walk to the FUCHSIA GYM", "EAST — SAFARI ZONE OFFICE, then down the east walk to the POKéMON CENTER and ROUTE 15")
+model = "pewter_kit/signpost"
+model_scale = 1.45
+model_rot = 0
+
+[node name="SouthSignpost" type="Node3D" parent="Signs" unique_id=83014114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 318.7, 0, 118.4)
+script = ExtResource("27")
+title = "Directions"
+lines = PackedStringArray("HERE — FUCHSIA CITY GYM, LEADER KOGA", "EAST — POKéMON CENTER, ROUTE 15", "NORTH — ZOO, SAFARI ZONE")
+model = "pewter_kit/signpost"
+model_scale = 1.45
+model_rot = 0
+
+[node name="EastSignpost" type="Node3D" parent="Signs" unique_id=654341531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 419, 0, 125.2)
+script = ExtResource("27")
+title = "Directions"
+lines = PackedStringArray("WEST — SOUTH STREET: POKéMON CENTER, FUCHSIA GYM at its west end", "NORTH-WEST — FUCHSIA ZOO, SAFARI ZONE", "EAST — ROUTE 15")
+model = "pewter_kit/signpost"
+model_scale = 1.45
+model_rot = 0
+
+[node name="ZooSignpost" type="Node3D" parent="Signs" unique_id=1749395414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 356.6, 0, 76.3)
+script = ExtResource("27")
+title = "Directions"
+lines = PackedStringArray("NORTH — SAFARI ZONE", "WEST — KABUTO, KANGASKHAN, LAPRAS, POKé MART", "EAST — VOLTORB, CHANSEY, SLOWPOKE")
+model = "pewter_kit/signpost"
+model_scale = 1.45
+model_rot = 0
+
+[node name="FuchsiaCitySign" type="Node3D" parent="Signs" unique_id=606890859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 364.6, 0, 99.1)
+script = ExtResource("27")
+lines = PackedStringArray("FUCHSIA CITY", "Behold! It\'s Passion Pink!")
+model = "cerulean_kit/notice_board_fuchsia"
+model_scale = 1.15
+model_rot = 0
+
+[node name="WardenHomeSign" type="Node3D" parent="Signs" unique_id=1543200419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 368.4, 0, 118)
+script = ExtResource("27")
 lines = PackedStringArray("SAFARI ZONE", "WARDEN\'S HOME")
-model = "hgss/fuchsia_city/sign_board"
-model_scale = 0.8
+model = "cerulean_kit/notice_board_fuchsia"
+model_scale = 1.15
+model_rot = 0
 
-[node name="Items" type="Node3D" parent="." unique_id=1249577805]
+[node name="Items" type="Node3D" parent="." unique_id=560233228]
 
-[node name="Item_fc_max_revive" type="Node3D" parent="Items" unique_id=1254475304]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 359, 0, 99.5)
-script = ExtResource("16")
+[node name="Item_fc_max_revive" type="Node3D" parent="Items" unique_id=1587516472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 375.5, 0, 106)
+script = ExtResource("28")
 uid = "fc_max_revive"
 item_id = "max_revive"
 hidden = true
 
-[node name="Item_fc_pecha" type="Node3D" parent="Items" unique_id=2038386932]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 294.2, 0, 76)
-script = ExtResource("16")
-uid = "fc_pecha"
-item_id = "pecha_berry"
-hidden = true
+[node name="CutTrees" type="Node3D" parent="." unique_id=1651671304]
 
-[node name="CutTrees" type="Node3D" parent="." unique_id=566950247]
+[node name="Statics" type="Node3D" parent="." unique_id=1111935953]
 
-[node name="Statics" type="Node3D" parent="." unique_id=1402750343]
-
-[node name="Static_fc_zoo_kabuto" type="Node3D" parent="Statics" unique_id=1745382702]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 327, 0, 67.5)
-script = ExtResource("17")
-uid = "fc_zoo_kabuto"
+[node name="Zoo_fc_zoo_kabuto" type="Node3D" parent="Statics" unique_id=1890438596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 328.4, 0, 73)
+script = ExtResource("29")
 species = "Kabuto"
-battle = false
-talk_message = "An extremely rare POKéMON that was regenerated from a fossil."
+level = 30
+count = 3
+radius = 2.6
+lines = PackedStringArray("An extremely rare POKéMON that was regenerated from a fossil.")
 
-[node name="Static_fc_zoo_kangaskhan" type="Node3D" parent="Statics" unique_id=1235642410]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 339, 0, 66.5)
-script = ExtResource("17")
-uid = "fc_zoo_kangaskhan"
+[node name="Zoo_fc_zoo_kangaskhan" type="Node3D" parent="Statics" unique_id=1946121673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344, 0, 71)
+script = ExtResource("29")
 species = "Kangaskhan"
-battle = false
-talk_message = "A maternal POKéMON that raises its young in a pouch on its belly."
+level = 30
+count = 2
+lines = PackedStringArray("A maternal POKéMON that raises its young in a pouch on its belly.")
 
-[node name="Static_fc_zoo_voltorb" type="Node3D" parent="Statics" unique_id=1957128629]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 375, 0, 66.5)
-script = ExtResource("17")
-uid = "fc_zoo_voltorb"
+[node name="Zoo_fc_zoo_voltorb" type="Node3D" parent="Statics" unique_id=632389980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 375, 0, 71.4)
+script = ExtResource("29")
 species = "Voltorb"
-battle = false
-talk_message = "The very image of a POKé BALL."
+level = 30
+count = 4
+lines = PackedStringArray("The very image of a POKé BALL.")
 
-[node name="Static_fc_zoo_chansey" type="Node3D" parent="Statics" unique_id=732791696]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 391, 0, 66.5)
-script = ExtResource("17")
-uid = "fc_zoo_chansey"
+[node name="Zoo_fc_zoo_chansey" type="Node3D" parent="Statics" unique_id=1958069881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 390.5, 0, 71.6)
+script = ExtResource("29")
 species = "Chansey"
-battle = false
-talk_message = "Catching one is all up to chance."
+level = 30
+count = 3
+lines = PackedStringArray("Catching one is all up to chance.")
 
-[node name="Static_fc_zoo_lapras" type="Node3D" parent="Statics" unique_id=1748746192]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 323, 0, 84.5)
-script = ExtResource("17")
+[node name="Static_fc_zoo_lapras" type="Node3D" parent="Statics" unique_id=2131359192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 337, 0, 95.6)
+script = ExtResource("30")
 uid = "fc_zoo_lapras"
 species = "Lapras"
+level = 30
 battle = false
 talk_message = "AKA the king of the seas."
 
-[node name="Static_fc_zoo_slowpoke" type="Node3D" parent="Statics" unique_id=1387072521]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 374, 0, 84)
-script = ExtResource("17")
-uid = "fc_zoo_slowpoke"
-species = "Slowpoke"
+[node name="Static_fc_zoo_lapras_2" type="Node3D" parent="Statics" unique_id=2085496849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 331, 0, 96.6)
+script = ExtResource("30")
+uid = "fc_zoo_lapras_2"
+species = "Lapras"
+level = 12
+facing = 1
 battle = false
-talk_message = "Friendly and very slow moving."
+talk_message = "AKA the king of the seas."
 
-[node name="FlagWalls" type="Node3D" parent="." unique_id=1523619406]
+[node name="Zoo_fc_zoo_slowpoke" type="Node3D" parent="Statics" unique_id=1663742126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 382, 0, 88.6)
+script = ExtResource("29")
+species = "Slowpoke"
+level = 30
+count = 4
+lines = PackedStringArray("Friendly and very slow moving.")
 
-[node name="Triggers" type="Node3D" parent="." unique_id=1878319235]
+[node name="FlagWalls" type="Node3D" parent="." unique_id=125316149]
 
-[node name="FuchsiaGreenWest" type="Area3D" parent="Triggers" unique_id=911695754]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 298, 0, 92)
-script = ExtResource("18")
+[node name="Triggers" type="Node3D" parent="." unique_id=830258631]
+
+[node name="FuchsiaGreenWest" type="Area3D" parent="Triggers" unique_id=1561421878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 306, 0, 92)
+script = ExtResource("31")
 event = "fuchsia_green"
 requires_flags = PackedStringArray("vermilion_green_done")
 blocks_flags = PackedStringArray("fuchsia_green_met")
-size = Vector3(1.2, 3, 7)
+size = Vector3(1.2, 3, 4.5)
 
-[node name="FuchsiaGreenEast" type="Area3D" parent="Triggers" unique_id=752286737]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 432.5, 0, 128.5)
-script = ExtResource("18")
+[node name="FuchsiaGreenEast" type="Area3D" parent="Triggers" unique_id=808267580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 425, 0, 128.5)
+script = ExtResource("31")
 event = "fuchsia_green"
 requires_flags = PackedStringArray("vermilion_green_done")
 blocks_flags = PackedStringArray("fuchsia_green_met")
-size = Vector3(1.2, 3, 6)
+size = Vector3(1.2, 3, 4.5)

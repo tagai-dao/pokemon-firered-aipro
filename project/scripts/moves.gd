@@ -30,6 +30,7 @@ const Fields: = preload("res://scripts/fields.gd")
 const SecretPower: = preload("res://scripts/secret_power.gd")
 const Flail: = preload("res://scripts/flail.gd")
 const ItemsData: = preload("res://scripts/items.gd")
+const Abilities: = preload("res://scripts/abilities.gd")
 const WhipSweep: = preload("res://scripts/combat/whip_sweep.gd")
 const BodySize: = preload("res://scripts/combat/body_size.gd")
 const StreamClash: = preload("res://scripts/stream_clash.gd")
@@ -212,6 +213,19 @@ func use(user: Node, id: String, feedback: = false) -> bool:
 	mv = resolve_dynamic(user, mv)
 
 
+
+	if id in (Dex.species(String(user.species)).get("forgets", []) as Array):
+		return false
+	var held_by_me: = grip_of(user)
+	if held_by_me != null:
+		if id in ["bind", "wrap", "clamp"]:
+			return grip_action(user, held_by_me, feedback)
+		if not usable_while_holding(user, mv):
+			if feedback:
+				Audio.ui("sfx/ui/error")
+			return false
+
+
 	var asleep_only: = bool(mv.get("asleep_only", false))
 	if asleep_only and user.status != "sleep":
 		_status_say(user, "BUT IT FAILED!", Color("c4d5cc"))
@@ -284,6 +298,13 @@ func use(user: Node, id: String, feedback: = false) -> bool:
 		return false
 
 
+	if user.combat.contact_out_of_reach(mv):
+		if feedback:
+			Audio.ui("sfx/ui/error")
+			Vfx.popup(head, "Out of reach!", Color(0.75, 0.88, 1.0))
+		return false
+
+
 	if not Battle.online_guest:
 		if user.status == "paralysis" and StatusRoll.chance(Combatant.PARALYSIS_SKIP):
 			_status_say(user, "%s is Paralyzed!" % _name_of(user), Dex.type_color("electric"))
@@ -295,7 +316,7 @@ func use(user: Node, id: String, feedback: = false) -> bool:
 			user.combat.confuse_self_hit()
 			_status_say(user, "It hit itself!", Dex.type_color("psychic"), 0.3)
 			return false
-	var cost: = Dex.pp_cost(mv)
+	var cost: = Dex.pp_cost(mv) * Abilities.pressure_mult(user)
 	var tired: = Dex.fatigue(mv)
 	if user.pp_max < cost:
 		if feedback:
@@ -424,6 +445,11 @@ func _deliver(user: Node, mv: Dictionary, cooldown_gen: = -1) -> void :
 
 	while is_instance_valid(user) and user.combat.cooldown_clash:
 		await get_tree().physics_frame
+
+
+	while is_instance_valid(user) and String(mv.id) in ["bind", "wrap", "clamp"]\
+	and is_instance_valid(user.combat.binding) and user.combat.binding.user == user:
+		await get_tree().physics_frame
 	if is_instance_valid(user) and cooldown_gen >= 0:
 		user.combat.finish_move_cooldown(cooldown_gen)
 
@@ -467,6 +493,12 @@ func moonlight_fraction(at: Vector3) -> float:
 
 
 func _execute(user: Node, mv: Dictionary) -> void :
+
+	var coiled: = grip_of(user)
+	if coiled != null and not coiled.ranged and String(mv.get("kind", "")) in CONTACT_KINDS:
+		move_released.emit(user, mv)
+		coiled.power_squeeze(mv)
+		return
 	if String(mv.id) == "secret_power":
 		mv = SecretPower.resolve(mv, user)
 	if not (mv.get("hit_counts", []) as Array).is_empty():
@@ -512,7 +544,7 @@ func _execute(user: Node, mv: Dictionary) -> void :
 			mv["accuracy"] = maxf(ohko_accuracy(user, aimed), 1.0)
 			mv["_ohko_fail"] = ohko_accuracy(user, aimed) <= 0.0
 		var acc: = float(mv.get("accuracy", 0.0))
-		var eff_acc: = acc * accuracy_scale * _acc_mult(acc_stage(user))
+		var eff_acc: = acc * accuracy_scale * Abilities.acc_mult(user) * _acc_mult(acc_stage(user))
 		if aimed:
 			eff_acc /= _acc_mult(evasion_stage(aimed))
 
@@ -562,7 +594,8 @@ func _execute(user: Node, mv: Dictionary) -> void :
 		"dash":
 
 			if user.combat.should_water_leap():
-				user.combat.start_water_leap(mv, aimed, dir)
+
+				user.combat.begin_water_dash(mv, dir, miss)
 			else:
 				user.combat.hop_to_reach(aimed)
 				if String(mv.id) == "flame_wheel":
@@ -900,9 +933,9 @@ func _announce_miss(user: Node, target: Node, mv: Dictionary) -> void :
 	var dist: float = user.global_position.distance_to(target.global_position)
 	match String(mv.kind):
 		"projectile":
-			delay = dist / float(mv.get("speed", 12.0))
+			delay = dist / (float(mv.get("speed", 12.0)) * Dex.dist_scale)
 		"dash":
-			delay = minf(dist, float(mv.get("range", 3.0))) / float(mv.get("speed", 12.0))
+			delay = minf(dist, float(mv.get("range", 3.0))) / (float(mv.get("speed", 12.0)) * Dex.dist_scale)
 		"aoe_target":
 			delay = float(mv.get("windup", 0.6)) + 0.1
 	await Battle.fight_wait(delay)
@@ -917,7 +950,7 @@ func _stagger_after(user: Node, mv: Dictionary) -> void :
 	var prep: = Dex.prepare_time(mv)
 	var delay: = prep + float(mv.get("windup", 0.0)) + float(mv.get("duration", 0.0)) + 0.25
 	if mv.get("kind", "") == "dash":
-		delay = prep + float(mv.get("range", 3.0)) / float(mv.get("speed", 12.0)) + 0.1
+		delay = prep + float(mv.get("range", 3.0)) / (float(mv.get("speed", 12.0)) * Dex.dist_scale) + 0.1
 	await Battle.fight_wait(delay)
 	if is_instance_valid(user) and user.alive():
 		user.stagger()
@@ -938,13 +971,13 @@ func expected_damage(user: Node, target: Node, mv: Dictionary) -> float:
 		return 0.0
 	if bool(mv.get("no_rain", false)) and Battle.rain_at(user.global_position):
 		return 0.0
-	if String(mv.get("id", "")) in ["bind", "wrap", "clamp"] and target.look_height() > user.look_height() * 2.0:
+	if String(mv.get("id", "")) in ["bind", "wrap"] and Dex.too_big_to_coil(user, target):
 		return 0.0
 	var power: = move_power(user, mv)
 	if power <= 0.0:
 		return 0.0
 	var eff: = type_effectiveness(mv, target)
-	if eff <= 0.0:
+	if eff <= 0.0 or Abilities.absorbs(target, String(mv.get("type", ""))) or (bool(mv.get("ohko", false)) and Abilities.blocks_ohko(target)):
 		return 0.0
 
 
@@ -983,6 +1016,7 @@ func expected_damage(user: Node, target: Node, mv: Dictionary) -> float:
 	var shots: = float(mv.get("count", 1))
 	var base: float = ((2.0 * float(user.level) / 5.0 + 2.0) * power * a / maxf(d, 1.0)) / 50.0 + 2.0
 	var stab: = 1.5 if mv.get("type") in user.types else 1.0
+	stab *= Abilities.damage_mult(user, target, String(mv.get("type", "")), mv.get("type") in user.types)
 	var t: = String(mv.get("type", ""))
 	var wet: = Fields.wet_mult(Fields.is_wet(user), "out", t) * Fields.wet_in(target, t) * Fields.mud_in(target, t)
 	var score: float = base * shots * stab * eff * 0.925 * hit_chance(user, mv) * user.combat.terrain_damage_mult() * field_mult(mv) * sun_mult(user, String(mv.type)) * wet * target.combat.screen_mult(mv) * minimize_mult(mv, target)
@@ -1004,6 +1038,11 @@ func expected_damage(user: Node, target: Node, mv: Dictionary) -> float:
 
 
 func move_power(user: Node, mv: Dictionary) -> float:
+	var held: = String(user.mon.held) if is_instance_valid(user) and user.get("mon") != null else ""
+	return _base_move_power(user, mv) * ItemsData.power_mult(held, String(mv.get("type", ""))) * Abilities.power_mult(user, String(mv.get("type", "")))
+
+
+func _base_move_power(user: Node, mv: Dictionary) -> float:
 	if String(mv.get("id", "")) in ["flail", "reversal"] and is_instance_valid(user):
 		return float(Flail.power(int(user.hp), int(user.max_hp)))
 	var power: = float(mv.get("power", 0.0))
@@ -1038,7 +1077,7 @@ func hit_chance(user: Node, mv: Dictionary) -> float:
 	if acc <= 0.0 or ( not String(mv.get("kind", "")) in MISSABLE and not bool(mv.get("arena", false)) and String(mv.get("id", "")) not in ["heat_wave", "dragon_breath", "twister"]):
 		return 1.0
 	var side: = Battle.ally_acc_mult if Battle.in_battle and Battle.allies.has(user) else 1.0
-	return clampf(acc * accuracy_scale * side * _acc_mult(acc_stage(user)) / 100.0, 0.0, 1.0)
+	return clampf(acc * accuracy_scale * side * Abilities.acc_mult(user) * _acc_mult(acc_stage(user)) / 100.0, 0.0, 1.0)
 
 
 
@@ -1111,6 +1150,9 @@ func hit(user: Node, target: Node, mv: Dictionary, dir: Vector3, power_scale: = 
 		target = target.combat.substitute
 	if target.combat.is_underground() and not bool(mv.get("hits_underground", false)):
 		return false
+	if bool(mv.get("ohko", false)) and Abilities.blocks_ohko(target):
+		Abilities.show(target, "STURDY!")
+		return false
 	if bool(mv.get("ohko", false)) and not target.has_meta("substitute_decoy") and "level" in target and ohko_accuracy(user, target) <= 0.0:
 
 		Vfx.popup(target.head_pos(0.15), "Unaffected", Color(0.8, 0.8, 0.8))
@@ -1126,7 +1168,12 @@ func hit(user: Node, target: Node, mv: Dictionary, dir: Vector3, power_scale: = 
 		_protect_block(user, target, mv, dir)
 		return false
 	var bind_tick: = bool(mv.get("_bind_tick", false))
-	var tosses: = String(mv.get("id", "")) in ["seismic_toss", "vital_throw"]
+
+
+	var grip_hit: bool = is_instance_valid(user) and user.has_method("alive") and user.combat.grip_binder() == target\
+	and String(mv.get("kind", "")) in ["dash", "arc", "multi_arc"]
+
+	var tosses: = String(mv.get("id", "")) in ["seismic_toss", "vital_throw"] and not bool(mv.get("_clash_draw", false))
 	var seismic_slam: = tosses and bool(mv.get("_seismic_slam", false))
 	var locked: = is_locked(user, target) and float(mv.get("power", 0)) > 0.0
 
@@ -1157,6 +1204,13 @@ func hit(user: Node, target: Node, mv: Dictionary, dir: Vector3, power_scale: = 
 
 	if bool(mv.get("break_screens", false)):
 		target.combat.screens.clear()
+	if float(mv.get("power", 0.0)) > 0.0 and user != target and not bind_tick and Abilities.absorbs(target, String(mv.get("type", ""))):
+		Abilities.absorb(target, String(mv.type))
+		hit_landed.emit(user, target, {"move": mv.id, "damage": 0, "eff": 0.0, "cast_id": int(mv.get("_cast_id", 0))})
+		return true
+	if user != target and Abilities.blocks_sound(target, String(mv.get("id", ""))):
+		Abilities.show(target, "SOUNDPROOF!")
+		return false
 	var eff: = float(mv._seismic_eff) if seismic_slam else type_effectiveness(mv, target)
 
 
@@ -1241,7 +1295,7 @@ func hit(user: Node, target: Node, mv: Dictionary, dir: Vector3, power_scale: = 
 		sa["spark"] = [0.7, 0.9, 1.0][clampi(int(split.get("idx", 0)), 0, 2)]
 	var petal: = bool(sa.get("petal_storm", false)) or not (sa.get("stream_art", {}) as Dictionary).is_empty()\
 	or bool(sa.get("volley", false)) or String(sa.get("aoe_art", "")) != "" or bool(sa.get("thrash", false)) or bool(sa.get("rampage", false))
-	var style_a: = not bind_tick and (moon_hit or kind == "dash" or style_projectile or String(mv.id) == "gust" or live_wire or tomb\
+	var style_a: = not bind_tick and not grip_hit and (moon_hit or kind == "dash" or style_projectile or String(mv.id) == "gust" or live_wire or tomb\
 	or chain_bolt or heat or breath or twister or each or petal or (kind == "multi_arc" and mv.has("style_a")))
 	var stop: = float(sa.stop) if style_a else -1.0
 	if chip or ((combo or barrage) and not final):
@@ -1261,7 +1315,7 @@ func hit(user: Node, target: Node, mv: Dictionary, dir: Vector3, power_scale: = 
 		throw_fx.setup(user, target, mv, dir, eff)
 		(get_tree().current_scene if get_tree().current_scene != null else get_tree().root).add_child(throw_fx)
 		return true
-	if not bind_tick:
+	if not bind_tick and not grip_hit:
 		_play_hit_anim(user, target, mv)
 	if String(mv.get("id", "")) == "endeavor" and not scripted and user.hp >= target.hp:
 
@@ -1274,6 +1328,9 @@ func hit(user: Node, target: Node, mv: Dictionary, dir: Vector3, power_scale: = 
 		var crit: bool = false if String(mv.id) == "dragon_rage" else (bool(split.crit) if reuse_roll else (debug_force_crit or randf() < StatCalc.crit_chance(crit_stage)))
 		if String(mv.id) in ["super_fang", "seismic_toss", "night_shade", "dragon_rage", "endeavor"] or mv.has("_counter_damage") or bool(mv.get("ohko", false)):
 			crit = false
+		if crit and Abilities.blocks_crit(target):
+			crit = false
+			Abilities.show(target, Abilities.ability_name(Abilities.id(target)) + "!")
 		var ak: = "atk" if physical else "spa"
 		var dk: = "def" if physical else "spd"
 		var a: float = user.crit_stat(ak, true) if crit else user.stat(ak)
@@ -1281,6 +1338,8 @@ func hit(user: Node, target: Node, mv: Dictionary, dir: Vector3, power_scale: = 
 		var lv: = float(user.level)
 		var base: float = ((2.0 * lv / 5.0 + 2.0) * power * a / maxf(d, 1.0)) / 50.0 + 2.0
 		var stab: = 1.5 if mv.type in user.types else 1.0
+		stab *= Abilities.damage_mult(user, target, String(mv.type), mv.type in user.types)
+		Abilities.damage_cue(user, target, String(mv.type), mv.type in user.types)
 		var wet_mult: float = Fields.wet_mult(Fields.is_wet(user), "out", String(mv.type))\
 		* Fields.wet_in(target, String(mv.type)) * Fields.mud_in(target, String(mv.type))
 
@@ -1293,7 +1352,8 @@ func hit(user: Node, target: Node, mv: Dictionary, dir: Vector3, power_scale: = 
 
 			dmg = maxi(1, target.hp / 2)
 		if String(mv.id) in ["seismic_toss", "night_shade"]:
-			dmg = maxi(1, int(user.level))
+
+			dmg = maxi(1, int(float(user.level) * (power_scale if bool(mv.get("_clash_draw", false)) else 1.0)))
 		if String(mv.id) == "fury_cutter":
 			user.combat.fury_n = fury_step(user) + 1
 			user.combat.fury_t = Time.get_ticks_msec() / 1000.0
@@ -1366,7 +1426,7 @@ func hit(user: Node, target: Node, mv: Dictionary, dir: Vector3, power_scale: = 
 		var bp: Dictionary = user.combat.brain.p if user.combat != null and user.combat.brain != null else {}
 		if bp.has("knock_mult") and ( not bp.has("knock_moves") or String(mv.id) in bp.knock_moves):
 			kb *= float(bp.knock_mult)
-		if tomb:
+		if tomb or Battle.tut_soft_hits:
 			kb = 0.0
 		elif multi and not final:
 
@@ -1374,7 +1434,7 @@ func hit(user: Node, target: Node, mv: Dictionary, dir: Vector3, power_scale: = 
 
 			kb = 0.0
 
-		var knock_dir: = Vector3.ZERO if bind_tick else ( - dir if String(mv.id) == "aerial_ace" else dir)
+		var knock_dir: = Vector3.ZERO if bind_tick or grip_hit else ( - dir if String(mv.id) == "aerial_ace" else dir)
 		var launch_up: = bool(mv.get("launch_up", false)) and not bind_tick and kb > 0.0
 		if launch_up:
 			knock_dir = Vector3.ZERO
@@ -1384,7 +1444,7 @@ func hit(user: Node, target: Node, mv: Dictionary, dir: Vector3, power_scale: = 
 				Vfx.style_a_revenge_tell(target)
 			target.combat.revenge_bonus = true
 		var imp: float = target.take_damage(dmg, knock_dir, kb, 
-			{"source": user, "move": String(mv.id), "kind": "trap" if bind_tick else "move", "crit": crit, "eff": eff, "final": final, "stop": stop, "stop_base": float(sa.stop)})
+			{"source": user, "move": String(mv.id), "kind": "trap" if bind_tick else "move", "crit": crit, "eff": eff, "final": final, "stop": stop, "stop_base": float(sa.stop), "grip": grip_hit})
 		if launch_up and dmg > 0 and target.alive():
 
 			target.combat.launch_up(kb * Combatant.KNOCKBACK_SCALE * float(mv.get("launch_mult", 1.0)))
@@ -1421,18 +1481,28 @@ func hit(user: Node, target: Node, mv: Dictionary, dir: Vector3, power_scale: = 
 			knocked_out.emit(user, target)
 
 
-		if mv.has("drain") and is_instance_valid(user) and user.alive():
+		if mv.has("drain") and is_instance_valid(user) and user.alive() and Abilities.ooze(target):
+			var ooze: = maxi(1, int(float(dmg) * float(mv.drain)))
+			Abilities.show(target, "LIQUID OOZE!", "poison")
+			user.take_damage(ooze, Vector3.ZERO, 0.0, {"source": target, "move": String(mv.id), "kind": "ability"})
+		elif mv.has("drain") and is_instance_valid(user) and user.alive():
 			_drain_flow(user, target, maxi(1, int(float(dmg) * float(mv.drain))), String(mv.id))
 
-		if bool(mv.get("steal", false)) and dmg > 0 and is_instance_valid(user) and user.alive() and user.get("mon") != null and target.get("mon") != null\
+		if bool(mv.get("steal", false)) and dmg > 0 and Abilities.blocks_theft(target) and String(target.mon.held) != "":
+			Abilities.show(target, "STICKY HOLD!")
+		elif bool(mv.get("steal", false)) and dmg > 0 and is_instance_valid(user) and user.alive() and user.get("mon") != null and target.get("mon") != null\
 		and user.mon != null and target.mon != null and String(user.mon.held) == "" and String(target.mon.held) != "":
 			var stolen: = String(target.mon.held)
 			user.mon.held = stolen
 			target.mon.held = ""
 			Vfx.popup(user.head_pos(0.6), "Stole %s!" % String(preload("res://scripts/items.gd").item(stolen).get("name", stolen)), Color("ffd870"), 1.0, "status")
 			effect_applied.emit(user, target, "covet", "stole_" + stolen, 1)
+		if dmg > 0 and user != target and is_instance_valid(user) and user.alive() and target.alive():
+			Abilities.on_contact(user, target, mv)
 
-		if mv.has("recoil") and dmg > 0 and user != target and is_instance_valid(user) and user.alive():
+		if mv.has("recoil") and dmg > 0 and user != target and is_instance_valid(user) and user.alive() and Abilities.blocks_recoil(user):
+			Abilities.show(user, "ROCK HEAD!")
+		elif mv.has("recoil") and dmg > 0 and user != target and is_instance_valid(user) and user.alive():
 			var back: int = maxi(1, int(round(float(mini(dmg, hp_before)) * float(mv.recoil))))
 			Vfx.popup(user.head_pos(0.6), "-%d recoil" % back, Color(1, 0.6, 0.4))
 			user.take_damage(back, - dir, float(mv.get("recoil_knock", 5.0)), {"source": user, "move": String(mv.id), "kind": "recoil"})
@@ -1441,6 +1511,8 @@ func hit(user: Node, target: Node, mv: Dictionary, dir: Vector3, power_scale: = 
 		if crit:
 			col = Color(1, 0.45, 0.25)
 		Vfx.popup(head, str(dmg), col, 1.5 if crit else 1.0, "damage")
+		if grip_hit:
+			_grip_hit_fx(user, target, mv, dir, crit)
 		if crit:
 			Vfx.popup(head, "CRITICAL!", Color(1, 0.55, 0.3), 1.0, "crit")
 
@@ -1647,7 +1719,10 @@ func hit(user: Node, target: Node, mv: Dictionary, dir: Vector3, power_scale: = 
 	if (breath or twister) and multi:
 		effect_due = not bool(split.get("status_rolled", false))
 		split["status_rolled"] = true
-	if ef is Dictionary and target.alive() and effect_due and (String(mv.id) != "poison_fang" or target.status == "") and randf() < float(ef.get("chance", 0.0)) * status_scale:
+	if ef is Dictionary and target.alive() and effect_due and not ef.get("self", false) and Abilities.blocks_effect(target) and float(mv.get("power", 0.0)) > 0.0:
+		Abilities.show(target, "SHIELD DUST!")
+		ef = null
+	if ef is Dictionary and target.alive() and effect_due and (String(mv.id) != "poison_fang" or target.status == "") and randf() < float(ef.get("chance", 0.0)) * status_scale * Abilities.chance_mult(user):
 		if String(ef.get("stat", "")) == "all":
 
 			var who: Node = user if ef.get("self", false) else target
@@ -1751,6 +1826,9 @@ func _change_stage(c: Node, stat_k: String, delta_s: int, source: = "", user: No
 	if c.has_meta("substitute_decoy"):
 		return
 	if delta_s == 0:
+		return
+	if delta_s < 0 and is_instance_valid(user) and user != c and (Abilities.blocks_drop(c, stat_k) or Abilities.blocks_sound(c, source)):
+		Abilities.show(c, Abilities.ability_name(Abilities.id(c)) + "!")
 		return
 
 	if delta_s < 0 and c.combat.mist_t > 0.0 and is_instance_valid(user) and user != c:
@@ -1976,12 +2054,15 @@ func _aim(target: Node3D) -> Vector3:
 
 
 func _in_cone(user: Node, t: Node, dir: Vector3, r: float, half_angle: float, padding: = 0.4) -> bool:
+	if t == user.combat.holder():
+		return true
 	var to: Vector3 = t.global_position - user.global_position
 	to.y = 0.0
 	var d: = to.length()
-	if d > r + padding:
+
+	if d > r + padding * Dex.dist_scale:
 		return false
-	return d < 0.6 or dir.angle_to(to / d) <= half_angle
+	return d < 0.6 * Dex.dist_scale or dir.angle_to(to / d) <= half_angle
 
 
 
@@ -2108,7 +2189,7 @@ func resolve_dynamic(user: Node, mv: Dictionary) -> Dictionary:
 
 func flight_time(mv: Dictionary, dist: float, fixed_s: float) -> float:
 	if mv.has("speed"):
-		return clampf(dist / maxf(float(mv.speed), 1.0), 0.12, 2.5)
+		return clampf(dist / maxf(float(mv.speed) * Dex.dist_scale, 1.0), 0.12, 2.5)
 	return fixed_s
 
 
@@ -2542,7 +2623,7 @@ const STREAM_RANGE_PAD: = 0.4
 
 func _mouth(user: Node, aim: Vector3, h: = 0.5) -> Vector3:
 	var hh: float = user.look_height() if user.has_method("look_height") else 1.0
-	return user.global_position + Vector3(0, hh * h, 0) + aim * STREAM_MOUTH_AHEAD
+	return user.global_position + Vector3(0, hh * h, 0) + aim * STREAM_MOUTH_AHEAD * Dex.dist_scale
 
 
 
@@ -2563,7 +2644,9 @@ func _stream_lock(user: Node, dir: Vector3, half: float, r: float, padding: = 0.
 
 
 
-const STREAM_TURN_SPEED: = PI / 9.0
+
+
+const STREAM_TURN_SPEED: = 0.0
 var _stream_tracks: = {}
 
 static func _stream_target_live(target: Variant) -> bool:
@@ -2622,14 +2705,14 @@ func _flame_front(user: Node, target: Node, r: float, travel: float, t: float, g
 func _flame_eta(user: Node, target: Node, r: float, travel: float, t: float, front_reach: = -1.0) -> float:
 	var to: Vector3 = target.global_position - user.global_position
 	to.y = 0.0
-	var reach: = front_reach if front_reach >= 0.0 else r + STREAM_RANGE_PAD
-	var arrived: = travel * (to.length() - STREAM_MOUTH_AHEAD) / maxf(reach, 0.001)
+	var reach: = front_reach if front_reach >= 0.0 else r + STREAM_RANGE_PAD * Dex.dist_scale
+	var arrived: = travel * (to.length() - STREAM_MOUTH_AHEAD * Dex.dist_scale) / maxf(reach, 0.001)
 	return arrived - t
 
 
 
 func _breath_mouth(user: Node3D, heading: Vector3) -> Vector3:
-	return user.sprite.global_position + Vector3.UP * user.look_height() * 0.7 + heading * STREAM_MOUTH_AHEAD
+	return user.sprite.global_position + Vector3.UP * user.look_height() * 0.7 + heading * STREAM_MOUTH_AHEAD * Dex.dist_scale
 
 func _breath_point(target: Node3D, heading: Vector3) -> Vector3:
 	return target.sprite.global_position + Vector3.UP * target.look_height() * 0.5 - heading * target.look_height() * 0.1
@@ -2699,7 +2782,7 @@ func _stream(user: Node, mv: Dictionary, dir: Vector3, miss: Node = null) -> voi
 	var beam_art: = VfxBeam.beam_for(String(mv.id)) != ""
 	var sweep: = String(mv.id) in Combatant.SWEEP_MOVES
 	var padding: = 0.0 if sweep else STREAM_RANGE_PAD
-	var front_reach: = r - STREAM_MOUTH_AHEAD if sweep else r + STREAM_RANGE_PAD
+	var front_reach: = r - STREAM_MOUTH_AHEAD * Dex.dist_scale if sweep else r + STREAM_RANGE_PAD * Dex.dist_scale
 	if sweep:
 		dur = travel + 0.001
 
@@ -2747,9 +2830,18 @@ func _stream(user: Node, mv: Dictionary, dir: Vector3, miss: Node = null) -> voi
 
 
 		var art_travel: = travel
-		if is_instance_valid(lock):
+		var art_reach: = front_reach
+
+
+		var through: = String(mv.id) != "flamethrower"
+		if through:
+			art_reach = maxf(front_reach, _arena_edge(user, dir))
+			art_travel = maxf(travel * art_reach / maxf(front_reach, 0.001), 0.05)
+		elif is_instance_valid(lock):
 			art_travel = maxf(travel * minf(front_reach, user.global_position.distance_to(lock.global_position)) / maxf(front_reach, 0.001), 0.05)
-		art_fx = Vfx.style_a_stream_art(user, lock, dir, sart, front_reach, art_travel, dur, tick)
+		art_fx = Vfx.style_a_stream_art(user, lock, dir, sart, art_reach, art_travel, dur, tick)
+		if art_fx != null:
+			art_fx.through = through
 		if art_fx != null and miss == null and float(mv.get("power", 0)) > 0.0:
 			_stream_clash().register(user, mv, art_fx)
 
@@ -2795,7 +2887,7 @@ func _stream(user: Node, mv: Dictionary, dir: Vector3, miss: Node = null) -> voi
 			em.look_at(em.global_position + aim, Vector3.UP)
 		if jet != null and is_instance_valid(jet):
 			var mfrom: = _mouth(user, aim, mh)
-			VfxBeam.place_jet(jet, mfrom, _jet_dir(user, aim, lock, mh), r + STREAM_RANGE_PAD)
+			VfxBeam.place_jet(jet, mfrom, _jet_dir(user, aim, lock, mh), r + STREAM_RANGE_PAD * Dex.dist_scale)
 
 
 		var wake: = minf(tick, dur - t) if heat or breath or counted else tick
@@ -2896,7 +2988,7 @@ func _twister(user: Node, mv: Dictionary, dir: Vector3, miss: Node) -> void :
 	var fx: Control = Vfx.twister(user, lock, dir)
 	fx.duration = duration
 	fx.travel = maxf(reach / Dex.front_speed(mv, STREAM_FRONT_SPEED), 0.05)
-	fx.reach = reach + STREAM_RANGE_PAD
+	fx.reach = reach + STREAM_RANGE_PAD * Dex.dist_scale
 	fx.latch()
 	var m: = mv.duplicate()
 	var count: = maxi(1, int(round(duration / tick)))
@@ -2983,9 +3075,25 @@ func _stream_jet(user: Node, mv: Dictionary, dir: Vector3, r: float, cfg: Dictio
 		travel: float, mh: float) -> Node3D:
 	var aim: = _stream_aim(user, dir, lock)
 	return VfxBeam.flame_jet(_mouth(user, aim, mh), _jet_dir(user, aim, lock, mh), 
-		r + STREAM_RANGE_PAD, cfg, travel, float(mv.get("duration", 1.0)))
+		r + STREAM_RANGE_PAD * Dex.dist_scale, cfg, travel, float(mv.get("duration", 1.0)))
 
 
+
+
+
+func _arena_edge(user: Node, dir: Vector3) -> float:
+	var r: Rect2 = Battle.arena_rect
+	var d: = Vector2(dir.x, dir.z)
+	if r.size.x <= 0.0 or d.length_squared() < 0.0001:
+		return 0.0
+	d = d.normalized()
+	var p: = Vector2(user.global_position.x, user.global_position.z)
+	var t: = INF
+	if d.x > 0.0001: t = minf(t, (r.end.x - p.x) / d.x)
+	elif d.x < -0.0001: t = minf(t, (r.position.x - p.x) / d.x)
+	if d.y > 0.0001: t = minf(t, (r.end.y - p.y) / d.y)
+	elif d.y < -0.0001: t = minf(t, (r.position.y - p.y) / d.y)
+	return maxf(t, 0.0) + 1.0 if t < INF else 0.0
 
 
 func _jet_dir(user: Node, aim: Vector3, lock: Variant, mh: = 0.72) -> Vector3:
@@ -3064,7 +3172,7 @@ func _spawn_puff(user: Node, dir: Vector3, r: float, half: float, spread: float,
 	var puff: Node3D = Vfx.pmd_fx(fx, mouth, d, role)
 	if puff == null:
 		return
-	var reach: = r + STREAM_RANGE_PAD
+	var reach: = r + STREAM_RANGE_PAD * Dex.dist_scale
 	var hh: float = user.look_height() * 0.5 if user.has_method("look_height") else 0.5
 	var spr: = puff.get_node_or_null("Sprite")
 
@@ -3149,6 +3257,12 @@ const SLAM_CROUCH: = 0.28
 const SLAM_SPEED: = 1.5
 
 
+
+const QUAKE_RUMBLE: = 0.015
+const QUAKE_IMPACT: = 0.25
+const QUAKE_IMPACT_S: = 0.22
+
+
 func _aoe_self(user: Node, mv: Dictionary) -> void :
 	if bool(StyleA.params(mv).get("petal_storm", false)):
 		await _petal_storm(user, mv, user.aim_dir() if user.has_method("aim_dir") else Vector3.RIGHT, null)
@@ -3169,6 +3283,8 @@ func _aoe_self(user: Node, mv: Dictionary) -> void :
 	var mag: = int(mv.get("mag_level", 7))
 	if quake:
 		windup = magnitude_windup(mag)
+
+	var ground_quake: = String(mv.id) in ["earthquake", "magnitude"]
 
 
 	var qa: = StyleA.params(mv, user.species)
@@ -3201,7 +3317,10 @@ func _aoe_self(user: Node, mv: Dictionary) -> void :
 			_drop_tell(tell)
 			return
 		var f: = tau / maxf(prep, 0.01)
-		Vfx.shake(0.04 + 0.22 * f)
+		if ground_quake:
+			Vfx.shake(QUAKE_RUMBLE, 0.16)
+		else:
+			Vfx.shake(0.04 + 0.22 * f)
 		if quake:
 			var a: = randf() * TAU
 			Vfx.burst(user.global_position + Vector3(cos(a), 0, sin(a)) * rad * 0.92 + Vector3(0, 0.1, 0), 
@@ -3217,7 +3336,10 @@ func _aoe_self(user: Node, mv: Dictionary) -> void :
 	if slam:
 		if user.combat.start_slam_jump(apex, SLAM_SPEED):
 			while is_instance_valid(user) and user.alive() and user.combat.air_t > 0.0:
-				Vfx.shake(0.14)
+				if ground_quake:
+					Vfx.shake(QUAKE_RUMBLE, 0.06)
+				else:
+					Vfx.shake(0.14)
 				await Battle.fight_wait(0.05)
 		if not is_instance_valid(user) or not user.alive():
 			_drop_tell(tell)
@@ -3227,7 +3349,10 @@ func _aoe_self(user: Node, mv: Dictionary) -> void :
 		await Battle.fight_wait(TAIL_POUND * 0.5)
 		if is_instance_valid(user) and user.alive():
 			Vfx.burst(user.global_position + Vector3(0, 0.1, 0), Color(0.72, 0.66, 0.54), 8, 0.3, 1.2, 0.12, 80.0, Vector3.UP, Vector3(0, -4, 0), 0.4)
-			Vfx.shake(0.2)
+			if ground_quake:
+				Vfx.shake(QUAKE_RUMBLE, 0.16)
+			else:
+				Vfx.shake(0.2)
 		await Battle.fight_wait(TAIL_POUND * 0.5)
 		if not is_instance_valid(user) or not user.alive():
 			_drop_tell(tell)
@@ -3243,7 +3368,10 @@ func _aoe_self(user: Node, mv: Dictionary) -> void :
 		Vfx.style_a_blast(c, user.look_height(), rad)
 	else:
 		Vfx.shockwave(c, rad, col)
-	Vfx.shake(0.5 if not slam else 0.55 + 0.18 * apex)
+	if ground_quake:
+		Vfx.shake(QUAKE_IMPACT, QUAKE_IMPACT_S)
+	else:
+		Vfx.shake(0.5 if not slam else 0.55 + 0.18 * apex)
 	if _legacy_fx(mv):
 		Vfx.burst(c + Vector3(0, 0.1, 0), col, 40, 0.6, 5.0, 0.16, 80.0, Vector3.UP, Vector3(0, -9, 0), rad * 0.6)
 	var ground: = String(mv.get("type", "")) == "ground"
@@ -3466,7 +3594,7 @@ func _psy_grip(user: Node, mv: Dictionary, dir: Vector3, miss: Node = null) -> v
 			continue
 		var p = e.shot
 		if p != null and is_instance_valid(p):
-			var res: = ProjectileClash.verdict(expected_damage(user, t, mv), expected_damage(t, user, p.mv))
+			var res: = ProjectileClash.verdict(expected_damage(user, t, mv), ProjectileClash.shot_damage(self, t, user, p.mv))
 			if res == ProjectileClash.B_WINS:
 				Vfx.aura_restore(t)
 				Vfx.popup(user.head_pos(0.15), "PSYCHIC FAILED", Color("ffc8ff"), 1.0, "miss")
@@ -3487,7 +3615,14 @@ func _psy_grip(user: Node, mv: Dictionary, dir: Vector3, miss: Node = null) -> v
 		_psy_throw(user, t, mv)
 
 
-func _psy_throw(user: Node, t: Node, mv: Dictionary) -> void :
+
+
+func grip_throw(user: Node, t: Node, dmg: int, tint: Color) -> void :
+	_psy_throw(user, t, {"id": "wrap_throw", "name": "Throw", "type": "normal", "category": "physical",
+		"kind": "clash", "power": 1.0, "knockback": 8.0, "_counter_damage": dmg}, tint, false)
+
+
+func _psy_throw(user: Node, t: Node, mv: Dictionary, ghost_tint: = Color(1.0, 0.55, 1.0), aura: = true) -> void :
 	var away: Vector3 = t.global_position - user.global_position
 	away.y = 0.0
 	away = away.normalized() if away.length() > 0.05 else user.aim_dir()
@@ -3500,7 +3635,8 @@ func _psy_throw(user: Node, t: Node, mv: Dictionary) -> void :
 		to.z = clampf(to.z, r.position.y, r.end.y)
 	var hmv: = mv.duplicate()
 	hmv["knockback"] = 0.0
-	Vfx.timed_aura(t, "_psychic_light", PSY_RISE + PSY_HOLD + fly + 0.3)
+	if aura:
+		Vfx.timed_aura(t, "_psychic_light", PSY_RISE + PSY_HOLD + fly + 0.3)
 	t.psy_toss(PSY_LIFT, PSY_RISE, PSY_HOLD, to, fly, func():
 		if is_instance_valid(user):
 			hit(user, t, hmv, away))
@@ -3511,7 +3647,7 @@ func _psy_throw(user: Node, t: Node, mv: Dictionary) -> void :
 	while el < fly and is_instance_valid(t) and t.alive():
 		if t.sprite != null:
 			g += 1
-			Vfx.style_a_afterimage(t.sprite, t.sprite.global_position, 1 + g % 4, {"ghost_tint": Color(1.0, 0.55, 1.0), "ghosts": 4})
+			Vfx.style_a_afterimage(t.sprite, t.sprite.global_position, 1 + g % 4, {"ghost_tint": ghost_tint, "ghosts": 4})
 		await Battle.fight_wait(0.05)
 		el += 0.05
 	if not is_instance_valid(t) or not t.alive():
@@ -3883,6 +4019,9 @@ func _roar(user: Node, mv: Dictionary) -> void :
 			best = d
 			foe = t
 	if foe == null:
+		return
+	if Battle.is_boss_fight():
+		_status_say(foe, "NO EFFECT", Color(0.8, 0.8, 0.8))
 		return
 	if Battle.can_force_switch(foe):
 		foe.play_status_gesture("reaction")
@@ -4415,9 +4554,9 @@ func _decoy_hit(user: Node, decoy: Node, mv: Dictionary) -> void :
 	var delay: = 0.2
 	match String(mv.kind):
 		"projectile":
-			delay = dist / maxf(float(mv.get("speed", 12.0)), 1.0)
+			delay = dist / maxf((float(mv.get("speed", 12.0)) * Dex.dist_scale), 1.0)
 		"dash":
-			delay = minf(dist, float(mv.get("range", 3.0))) / maxf(float(mv.get("speed", 12.0)), 1.0)
+			delay = minf(dist, float(mv.get("range", 3.0))) / maxf((float(mv.get("speed", 12.0)) * Dex.dist_scale), 1.0)
 		"aoe_target":
 			delay = float(mv.get("windup", 0.6)) + 0.1
 		"orbs":
@@ -4430,6 +4569,30 @@ func _decoy_hit(user: Node, decoy: Node, mv: Dictionary) -> void :
 
 
 
+
+
+
+
+
+static func wrap35() -> Dictionary:
+	return {"id": "wrap_clash", "name": "Wrap", "type": "normal", "category": "physical", "kind": "clash",
+		"power": preload("res://scripts/bind_hold.gd").WRAP_POWER}
+
+
+
+
+
+
+func grip_clash(binder: Node, foe: Node, foe_mv: Dictionary) -> int:
+	var wrap: = wrap35()
+	if not foe_mv.is_empty() and float(foe_mv.get("power", 0.0)) > 0.0 and type_effectiveness(foe_mv, binder) > 1.0:
+		return preload("res://scripts/bind_hold.gd").Grip.FREE
+	var theirs: Dictionary = foe_mv.duplicate(true) if not foe_mv.is_empty() else wrap
+	theirs.erase("accuracy")
+	return preload("res://scripts/bind_hold.gd").verdict(
+		expected_damage(binder, foe, wrap), expected_damage(foe, binder, theirs))
+
+
 func _bind_contact(user: Node, target: Node, mv: Dictionary, dir: Vector3) -> bool:
 	if target.combat.protect_t > 0.0:
 		_protect_block(user, target, mv, dir)
@@ -4439,14 +4602,25 @@ func _bind_contact(user: Node, target: Node, mv: Dictionary, dir: Vector3) -> bo
 	var same_cast: bool = is_instance_valid(cur) and cur.ranged and not cur.reaching and String(mv.kind) == "whip"\
 	and int(cur.move.get("_cast_id", -1)) == int(mv.get("_cast_id", -2))
 	if (is_instance_valid(user.combat.binding) and not same_cast) or is_instance_valid(target.combat.binding)\
-	or is_instance_valid(user.combat.seismic_throw) or is_instance_valid(target.combat.seismic_throw)\
-	or target.look_height() > user.look_height() * 2.0:
+	or is_instance_valid(user.combat.seismic_throw) or is_instance_valid(target.combat.seismic_throw):
 		return false
 
-	var grab: = BodySize.contact(user.combat.body_radius(), target.combat.body_radius(), Combatant.HIT_RANGE) + 0.1
-	if user.global_position.distance_to(target.global_position) > (6.0 if String(mv.kind) == "whip" else grab):
+	var grab: = BodySize.contact(user.combat.body_radius(), target.combat.body_radius()) + 0.1
+	if user.global_position.distance_to(target.global_position) > (float(mv.range) if String(mv.kind) == "whip" else grab):
+		return false
+	var BindHold: = preload("res://scripts/bind_hold.gd")
+	if Dex.too_big_to_coil(user, target):
+		BindHold.slip_fx(Vfx, target)
+		return false
+	var foe_mv: Dictionary = mv.get("_foe_move", {})
+	var grip: int = grip_clash(user, target, foe_mv)
+	if not foe_mv.is_empty():
+		_grip_clash_moment(user, target, mv, foe_mv, grip)
+	if grip == BindHold.Grip.FREE:
+		BindHold.broke_free_fx(Vfx, target, Color("#5fd05a") if String(mv.kind) == "whip" else Color("ffe890"))
 		return false
 	var hold: = preload("res://scripts/bind_hold.gd").new()
+	hold.grip = grip
 	hold.setup(user, target, mv, dir)
 	(get_tree().current_scene if get_tree().current_scene != null else get_tree().root).add_child(hold)
 	user.enter_impact(0.07, "attacker")
@@ -4463,10 +4637,94 @@ func _bind_contact(user: Node, target: Node, mv: Dictionary, dir: Vector3) -> bo
 	return true
 
 
+
+func grip_of(user: Node) -> Node:
+	if not is_instance_valid(user) or not is_instance_valid(user.combat.binding):
+		return null
+	var h: Node = user.combat.binding
+	return h if h.user == user and not h.reaching and not h.released else null
+
+
+
+func grip_action_name(user: Node) -> String:
+	var h: = grip_of(user)
+	if h == null:
+		return ""
+	return "Throw" if h.grip == preload("res://scripts/bind_hold.gd").Grip.BLOCKED else "Release"
+
+
+
+
+
+const HOLD_KINDS: = ["projectile", "homing", "stream", "aoe_target", "zone", "orbs", "debuff_aoe", "self_buff"]
+const CONTACT_KINDS: = ["dash", "arc", "multi_arc"]
+func usable_while_holding(user: Node, mv: Dictionary) -> bool:
+	var h: = grip_of(user)
+	if h == null:
+		return true
+	if not h.ranged:
+		return String(mv.get("kind", "")) in CONTACT_KINDS and float(mv.get("power", 0.0)) > 0.0
+	return String(mv.get("kind", "")) in HOLD_KINDS and not bool(mv.get("blink", false))\
+	and not bool(mv.get("spore_flight", false)) and String(mv.get("id", "")) not in ["vine_whip"]
+
+
+
+func grip_action(user: Node, h: Node, feedback: bool) -> bool:
+	if h.grip == preload("res://scripts/bind_hold.gd").Grip.BLOCKED:
+		return h.throw()
+	h.release(true)
+	if feedback:
+		Vfx.popup(user.head_pos(0.9), "Released", Color(0.85, 0.95, 0.85), 0.9, "status")
+	return true
+
+
+
+
+func _grip_hit_fx(foe: Node, binder: Node, mv: Dictionary, dir: Vector3, crit: bool) -> void :
+	var hold: Node = foe.combat.binding
+	var h: float = foe.look_height()
+	var back: = - dir
+	Vfx.style_a_impact(foe.global_position, h, back, 1.3 if crit else 1.0, 8, Color(0, 0, 0, 0), true, Color(0, 0, 0, 0), true, -1.0,
+		BodySize.impact_back(foe.combat.body_radius(), h))
+	Vfx.shake(0.03 * h, 0.16)
+	if is_instance_valid(hold) and hold.has_method("jolt"):
+		hold.jolt()
+
+
+
+
+
+
+func _grip_clash_moment(user: Node, target: Node, mv: Dictionary, foe_mv: Dictionary, grip: int) -> void :
+	var ProjectileClash: = preload("res://scripts/projectile_clash.gd")
+	var lock: = 0.32 if grip == preload("res://scripts/bind_hold.gd").Grip.SLOWED else 0.2
+	var h: float = target.look_height()
+	var at: Vector3 = target.global_position + Vector3.UP * h * 0.5
+	var fx: Control = Vfx.style_a_clash(at, h, Dex.type_color(String(mv.get("type", "normal"))),
+		Dex.type_color(String(foe_mv.get("type", "normal"))), target.ground_y())
+	if fx != null:
+		fx.lock()
+	user.enter_impact(lock, "attacker")
+	target.enter_impact(lock, "target")
+	var t: = 0.0
+	var n: = 0
+	while t < lock:
+		await get_tree().physics_frame
+		if not (is_instance_valid(user) and is_instance_valid(target) and user.alive() and target.alive()):
+			if is_instance_valid(fx):
+				fx.queue_free()
+			return
+		t += get_physics_process_delta_time() * Battle.fight_speed()
+		n += 1
+		if n % 6 == 0:
+			Vfx.shake((0.008 + 0.012 * t / lock) * h)
+	ProjectileClash._blow(fx, Vfx, at, h, 0.9, 2.6, 0.2, "", Color.WHITE)
+
+
 func _bind_reach(user: Node, mv: Dictionary, dir: Vector3, miss: Node) -> void :
 
 
-	var cands: Array = whip_victims(user, mv, dir, 6.0, 0.0, null)
+	var cands: Array = whip_victims(user, mv, dir, float(mv.range), 0.0, null)
 	if cands.is_empty() and is_instance_valid(user.opponent):
 		cands = [user.opponent]
 	var lead: Control = null
@@ -5057,6 +5315,9 @@ func _trick(user: Node, mv: Dictionary) -> void :
 	if target == null or target not in targets_of(user) or target.global_position.distance_to(user.global_position) > float(mv.range)\
 	or user.mon == null or target.mon == null:
 		_status_say(user, "BUT IT FAILED!", Color("c4d5cc"))
+		return
+	if Abilities.blocks_theft(target):
+		Abilities.show(target, "STICKY HOLD!")
 		return
 	var mine: = String(user.mon.held)
 	var theirs: = String(target.mon.held)

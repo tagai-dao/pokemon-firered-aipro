@@ -23,7 +23,8 @@
       "weight": 35,
       "mode": "visible",
       "time": "day",
-      "behaviour": "passive"
+      "behaviour": "passive",
+      "herd": [2, 3]
     },
     {
       "species": "Rattata",
@@ -45,7 +46,8 @@
       "weight": 30,
       "mode": "visible",
       "time": "day",
-      "behaviour": "passive"
+      "behaviour": "passive",
+      "herd": [2, 3]
     },
     {
       "species": "Bellsprout",

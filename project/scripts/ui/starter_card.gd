@@ -52,7 +52,6 @@ func _ready() -> void :
 
 func show_species(species: String) -> void :
 	_species = species
-	_portrait.visible = _portrait.show_model(species)
 	visible = true
 	modulate.a = 0.0
 	scale = Vector2.ONE * 0.85
@@ -88,7 +87,7 @@ func _draw() -> void :
 	draw_circle(c, rad * 0.84, accent.lightened(0.3))
 	draw_arc(c, rad, 0, TAU, 48, accent.darkened(0.5), 3.0, true)
 	var icon: = PokemonSprites.icon(_species)
-	if icon and not _portrait.visible:
+	if icon:
 		draw_texture_rect(icon, Rect2(c - Vector2(rad, rad) * 0.8, Vector2(rad, rad) * 1.6), false, PokemonSprites.tint(_species))
 
 	var x0: = 220.0

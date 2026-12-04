@@ -11,6 +11,7 @@ const GYM_COLORS := {
 	"saffron_city": Color("#855a92"), "cinnabar_island": Color("#ac523d"),
 }
 const LANDMARKS := {
+	"shop": [Color("#d9cbb4"), Color("#607795"), 0.78],
 	"museum": [Color("#cfc0a8"), Color("#77756b"), 0.72],
 	"pokemon_tower": [Color("#aaa5bc"), Color("#584968"), 0.60],
 	"silph": [Color("#93b4b9"), Color("#426774"), 0.86],

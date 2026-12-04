@@ -56,6 +56,9 @@ var _ground: ShaderMaterial
 var _base: = {}
 var _from: = {}
 var _to: = {}
+var _last: = {}
+
+const ZONE_BLEND_SECS: = 5.0
 var _t: = 1.0
 var _blend: = 0.0
 
@@ -121,7 +124,16 @@ func _on_period_changed(name: String) -> void :
 
 func _on_zone_changed(_id: String, _name: String) -> void :
 	_capture_base()
-	apply_period(period, 0.0)
+	if _last.is_empty() or _base.is_empty() or not presets.has(period):
+		apply_period(period, 0.0)
+		return
+
+	var from: = _last
+	_to = _resolve(period)
+	_from = from
+	_blend = ZONE_BLEND_SECS
+	_t = 0.0
+	_write(_from)
 
 
 
@@ -301,6 +313,7 @@ func _lerp(a: Dictionary, b: Dictionary, t: float) -> Dictionary:
 
 
 func _write(d: Dictionary) -> void :
+	_last = d
 	if _sun:
 		_sun.override_angles = true
 		_sun.elevation_override = float(d["sun_elevation"])

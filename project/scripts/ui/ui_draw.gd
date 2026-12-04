@@ -218,6 +218,15 @@ static func herd_pips(ci: CanvasItem, at: Vector2, pips: Array) -> void :
 
 
 
+static func round_button(ci: CanvasItem, size: Vector2, fill: Color, ring: Color) -> void :
+	var c: = size * 0.5
+	var rad: = minf(size.x, size.y) * 0.5 - 2.0
+	ci.draw_circle(c + Vector2(0, 3), rad, Color(0, 0, 0, 0.4))
+	ci.draw_circle(c, rad, fill)
+	ci.draw_arc(c, rad, 0.0, TAU, 40, ring, 2.0, true)
+
+
+
 static func ball_icon(ci: CanvasItem, r: Rect2, dim: = false) -> void :
 	var mod: = Color(1, 1, 1, 0.45) if dim else Color.WHITE
 	_ball(ci, r, Color(0.9, 0.2, 0.2) * mod, Color.TRANSPARENT, mod)

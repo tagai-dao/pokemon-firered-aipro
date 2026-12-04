@@ -8,6 +8,9 @@ global uniform float wind_strength;
 global uniform float wind_gust;
 global uniform vec3 foliage_mult;  // period dimming (time_of_day.gd): white by day, deep blue at night
 global uniform float wind_time;
+// Battle cast scale (scripts/combat/cast_scale.gd): the world's cards shrink into their own base
+// with the cast, so the space between them reads bigger. 1.0 outside battle.
+global uniform float cast_shrink;
 // Camera position is used only to fade plants extremely close to the lens, never for orientation.
 global uniform vec3 main_cam_pos;
 
@@ -65,6 +68,9 @@ uniform float hide_amount = 0.0;
 const float SHAKE_RADIUS = 2.2;
 
 void vertex() {
+	if (!tree_volume_normals) {
+		VERTEX *= cast_shrink;  // trees stay full size
+	}
 	if (blade) {
 		vec3 wp = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
 		world_pos = wp;
@@ -261,5 +267,8 @@ void fragment() {
 		vec4 w = weather_at(world_pos);
 		// Snow on the tuft's upper blades (card height), not the billboard normal.
 		weather_surface(ALBEDO, ROUGHNESS, smoothstep(0.2, 0.8, UV.y), w, 0.5);
+		// Wet leaves stay matte: weather_surface's wet gloss (roughness 0.22) on the tree's volume
+		// normals made pale specular glows on the canopy in the rain.
+		ROUGHNESS = 1.0;
 	}
 }

@@ -45,6 +45,8 @@ const C_FENCE: = Color("f0e7d0")
 const C_LEDGE: = Color("39492b")
 const C_SHADOW: = Color("3a5530")
 const C_DOOR: = Color("2b303c")
+const C_BRIDGE: = Color("a9824f")
+const C_ROCK: = Color("8d8f88")
 const C_FLOWER: = Color("dc7fb0")
 const C_FLOWER_EYE: = Color("f4d870")
 
@@ -295,6 +297,12 @@ func _build_zone(d: Dictionary) -> MeshInstance3D:
 		_quad(st, _grow(r, 0.5), Y_PATH_EDGE, C_PATH_EDGE)
 	for r in d.get("paths", []):
 		_quad(st, r, Y_PATH, C_PATH)
+	for r in d.get("walls", []):
+		_quad(st, _grow(r, 0.4), Y_CLIFF + 0.01, C_CLIFF)
+	for r in d.get("bridges", []):
+		_quad(st, r, Y_PATH_EDGE + 0.01, C_BRIDGE)
+	for q in d.get("rocks", []):
+		_disc(st, q[0], q[1], maxf(0.9, q[2]), Y_LEDGE + 0.01, C_ROCK)
 	for l in d.get("ledges", []):
 		_seg(st, l, 0.8, Y_LEDGE, C_LEDGE)
 	for l in d.get("tree_lines", []):

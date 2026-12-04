@@ -13,7 +13,9 @@ const CookingRules: = preload("res://scripts/world/cooking.gd")
 const Dex: = preload("res://scripts/dex.gd")
 const StatCalc: = preload("res://scripts/stats/stat_calc.gd")
 const DashRun: = preload("res://scripts/combat/dash_run.gd")
+const DashClash: = preload("res://scripts/dash_clash.gd")
 const ItemsData: = preload("res://scripts/items.gd")
+const Abilities: = preload("res://scripts/abilities.gd")
 const BattleArena: = preload("res://scripts/battle_arena.gd")
 const StatusRoll: = preload("res://scripts/status_roll.gd")
 const Flail: = preload("res://scripts/flail.gd")
@@ -29,7 +31,7 @@ const ATTACK_CD: = 0.8
 
 
 
-const HIT_RANGE: = 1.2
+const HIT_RANGE: = 0.5
 
 const PP_REGEN: = 0.1
 
@@ -86,14 +88,14 @@ const AI_FLIGHT_MIN: = 0.35
 const AI_FLIGHT_KEEP: = 0.12
 const AI_FLIGHT_IDLE: = 2.5
 
-
-
-const AI_SWIM_GOAL_T: = 0.4
-
 const AI_SWIM_ARRIVE: = 0.7
 
 
-const AI_PAD_GAP: = 2.6
+
+const AI_SWIM_ORBIT: = 1.6
+const AI_SWIM_ORBIT_MIN: = 2.6
+const AI_SWIM_ORBIT_W: = 0.7
+const AI_SWIM_ORBIT_FLIP: = 0.25
 
 const AI_PAD_EDGE: = 0.6
 
@@ -146,7 +148,18 @@ const PAD_JUMP_BOOST: = 1.8
 
 const PAD_HOP_SPEED: = 1.6
 const PAD_HOP_LAND: = 0.12
+
+
+
+
+const PAD_HOP_GAP: = 3.2
+const PAD_HOP_CONE: = 0.866
+const PAD_HOP_RIM: = 0.3
+const PAD_HOP_INSET: = 0.5
+const PAD_HOP_ARC: = 0.9
+const PAD_HOP_REARM: = 0.35
 const PAD_HOP_DODGE: = Vector2(0.3, 0.7)
+const PAD_STAND_GAP: = 0.3
 
 
 const JUMP_G: = 23.8
@@ -318,6 +331,7 @@ var jump_boost: = 1.0
 
 var jump_speed: = 1.0
 var pad_hop: = false
+var _pad_hop_ready_ms: = 0
 
 var locomotion: = "ground"
 
@@ -456,6 +470,13 @@ var _launch_total: = 0.0
 
 var consumed_item: = ""
 
+var flash_fire: = false
+var ability_aura: = ""
+var _glow_key: = ""
+var ability_entered: = false
+var contact_cast: = 0
+var shed_t: = 0.0
+
 var perish_n: = 0
 var perish_t: = 0.0
 const PERISH_TICK: = 4.0
@@ -543,6 +564,11 @@ var _sa: Dictionary = StyleA.params({})
 var _dash_hop: = false
 var _dash_hop_h: = 0.0
 
+
+
+func _dash_speed_factor() -> float:
+	return speed_factor() * terrain_speed_mult()
+
 var _dash_run: Dictionary = {}
 var _dash_from: = Vector3.ZERO
 var _ghost_n: = 0
@@ -587,10 +613,6 @@ var _ai_jump_at: = 0.0
 var _ai_jump_done: = false
 
 
-var _swim_goal: = Vector3.INF
-var _swim_goal_t: = 0.0
-var _ai_gap_at: = -1.0
-var _ai_gap_pad: Node = null
 
 var _ai_dodge_t: = 0.0
 var _ai_punished: = false
@@ -621,6 +643,16 @@ var _leap_h: = 1.0
 var _leap_from: = Vector3.ZERO
 var _leap_apex: = Vector3.ZERO
 var _leap_land: = Vector3.ZERO
+var _leap_miss_land: = Vector3.ZERO
+var _leap_hit_apex: = Vector3.ZERO
+var _leap_hit_land: = Vector3.ZERO
+var _leap_v: = 1.0
+
+const WATER_LEAP_LUNGES: = 2.0
+const WATER_LEAP_H: = 0.45
+const WATER_LEAP_TELL: = 0.1
+var _leap_charge_t: = 0.0
+const WATER_LEAP_SPEED: = 1.0
 var _leap_mv: Dictionary = {}
 var _leap_hit: = false
 var _leap_hit_possible: = true
@@ -628,6 +660,9 @@ var _leap_target: Node = null
 
 
 var _pad_leaping: = false
+
+
+var _dash_water: = false
 var _pad_leap_t: = 0.0
 var _pad_leap_total: = 0.5
 var _pad_leap_from: = Vector3.ZERO
@@ -786,19 +821,27 @@ func restore_pp() -> void :
 
 
 
+func _held_stat_mult(k: String) -> float:
+	return 1.0 if body.mon == null else ItemsData.stat_mult(String(body.mon.held), String(body.mon.species), k)
+
+
 
 func crit_stat(k: String, attacking: bool) -> float:
 	var st: = int(stages.get(k, 0))
 	st = maxi(st, 0) if attacking else mini(st, 0)
-	var v: = float(stats.get(k, 10)) * StatCalc.stage_mult(st)
-	if k == "atk" and status == "burn":
+	var v: = float(stats.get(k, 10)) * StatCalc.stage_mult(st) * _held_stat_mult(k)
+	if k == "atk":
+		v *= Abilities.atk_mult(body)
+	if k == "atk" and status == "burn" and not Abilities.ignores_burn(body):
 		v *= 0.5
 	return v
 
 
 func stat(k: String) -> float:
-	var v: = float(stats.get(k, 10)) * StatCalc.stage_mult(int(stages.get(k, 0)))
-	if k == "atk" and status == "burn":
+	var v: = float(stats.get(k, 10)) * StatCalc.stage_mult(int(stages.get(k, 0))) * _held_stat_mult(k)
+	if k == "atk":
+		v *= Abilities.atk_mult(body)
+	if k == "atk" and status == "burn" and not Abilities.ignores_burn(body):
 		v *= 0.5
 	return v
 
@@ -809,11 +852,26 @@ var binding: Node = null
 var extra_bindings: Array = []
 
 
-func is_held_foe(src: Node) -> bool:
-	for h in extra_bindings:
-		if is_instance_valid(h) and h.foe == src:
-			return true
-	return false
+
+func grip_binder() -> Node:
+	if is_instance_valid(binding) and binding.foe == body and binding.ranged and not binding.released:
+		return binding.user
+	return null
+
+
+
+func holder() -> Node:
+	if is_instance_valid(binding) and binding.foe == body and not binding.released and not binding.reaching:
+		return binding.user
+	return null
+
+
+const SLOWED_SPEED: = 0.5
+
+
+func held_slowed() -> bool:
+	return is_instance_valid(binding) and binding.foe == body and not binding.released\
+	and binding.grip == preload("res://scripts/bind_hold.gd").Grip.SLOWED
 
 func cancel_binding() -> void :
 	if is_instance_valid(binding):
@@ -825,7 +883,7 @@ func cancel_binding() -> void :
 	extra_bindings.clear()
 	if is_instance_valid(body) and body.is_inside_tree():
 		for fx in body.get_tree().get_nodes_in_group("bind_hold"):
-			if fx.released and (fx.user == body or fx.foe == body):
+			if fx.released and not fx.ranged and (fx.user == body or fx.foe == body):
 				fx.cancel()
 
 var seismic_throw: Node = null
@@ -837,7 +895,8 @@ func cancel_seismic_throw() -> void :
 
 
 func can_act(allow_attacker_hitstop: = false) -> bool:
-	return not (is_instance_valid(binding) and binding.user == body) and not is_instance_valid(seismic_throw) and not body.evolving and body.mode != Creature.Mode.FAINTED and stun_t <= 0.0\
+
+	return not (is_instance_valid(binding) and binding.user == body and binding.reaching) and not is_instance_valid(seismic_throw) and not body.evolving and body.mode != Creature.Mode.FAINTED and stun_t <= 0.0\
 	and stagger_t <= 0.0 and (impact_t <= 0.0 or (allow_attacker_hitstop and impact_role == "attacker")) and (status != "sleep" or sleep_act_t > 0.0) and status != "freeze"
 
 
@@ -876,7 +935,7 @@ const KNOCK_SUPER: = 3.1
 
 static func knock_distance(k: float, eff: float) -> float:
 	var v: = k * type_knockback_mult(eff) * KNOCKBACK_SCALE
-	return v * v / 60.0
+	return v * v / 60.0 * Dex.dist_scale
 
 
 static func type_knockback_mult(eff: float) -> float:
@@ -1009,6 +1068,8 @@ func check_held_berry() -> void :
 func apply_status(s: String, source: Creature = null, restoring: = false) -> bool:
 	if body.mode == Creature.Mode.FAINTED or body.evolving:
 		return false
+	if s == "flinch" and _ability_blocks(s):
+		return false
 	if s == "flinch":
 		stun_t = maxf(stun_t, 0.5)
 		Audio.play_at("sfx/status/" + s, body.global_position)
@@ -1023,12 +1084,17 @@ func apply_status(s: String, source: Creature = null, restoring: = false) -> boo
 				return false
 	if not restoring and _meal_blocks(s):
 		return false
+	if not restoring and _ability_blocks(s):
+		return false
 
 	if not restoring and screens.has("safeguard"):
 		return false
 	status = s
+	Abilities.on_status(body, s, source)
 
-	status_t = 0.0 if s == "freeze" else STATUS_TIME.get(s, 4.0)
+	status_t = 0.0 if s == "freeze" else STATUS_TIME.get(s, 4.0) * (Abilities.sleep_mult(body) if s == "sleep" else 1.0)
+	if s == "sleep" and Abilities.sleep_mult(body) < 1.0:
+		Abilities.show(body, "EARLY BIRD!", "flying")
 	_status_tick = STATUS_TICK
 	if s == "leech":
 		leech_source = source
@@ -1045,7 +1111,7 @@ func apply_status(s: String, source: Creature = null, restoring: = false) -> boo
 func confuse() -> bool:
 	if confusion_t > 0.0 or body.mode == Creature.Mode.FAINTED or body.evolving:
 		return false
-	if _meal_blocks("confusion"):
+	if _meal_blocks("confusion") or _ability_blocks("confusion"):
 		return false
 	if screens.has("safeguard"):
 		return false
@@ -1318,6 +1384,9 @@ func clear_rage() -> void :
 
 
 func can_be_infatuated_by(source: Node) -> bool:
+	if Abilities.blocks_love(body):
+		Abilities.show(body, "OBLIVIOUS!", "normal")
+		return false
 	if not is_instance_valid(source) or source == body or body.has_meta("substitute_decoy") or not source.alive() or not body.alive() or source.mon == null or body.mon == null:
 		return false
 	var a: = String(source.mon.gender)
@@ -1917,6 +1986,8 @@ const KIT_STAT_SLOP: = 0.4
 
 const TRAINER_ITEM_HP: = 0.35
 
+const SELF_DESTRUCT_HP: = 0.25
+
 
 
 
@@ -1926,12 +1997,22 @@ func _ai_pick(avail: Array) -> String:
 	if not live.is_empty():
 		avail = live
 	if _is_ally():
+
+		var no_roar: Array = avail.filter( func(id): return not (Dex.move_for(String(id), body.species).get("effect", {}) as Dictionary).has("force_switch"))
+		if not no_roar.is_empty():
+			avail = no_roar
 		var useful: Array = avail.filter( func(id): return not _stat_move_maxed(id))
 		if not useful.is_empty():
 			avail = useful
 
 	if ai_legacy_pick:
 		return String(avail.pick_random())
+
+
+	if float(body.hp) / maxf(float(body.max_hp), 1.0) > SELF_DESTRUCT_HP:
+		var no_boom: Array = avail.filter( func(id): return not bool(Dex.move_for(String(id), body.species).get("self_destruct", false)))
+		if not no_boom.is_empty():
+			avail = no_boom
 
 
 
@@ -2136,7 +2217,7 @@ const RESTRAINT_MOVES: = ["bind", "wrap", "clamp"]
 
 func restraint_moves(pool: Array) -> Array:
 	var out: Array = []
-	if not is_instance_valid(opponent) or opponent.look_height() > body.look_height() * 2.0:
+	if not is_instance_valid(opponent) or Dex.too_big_to_coil(body, opponent):
 		return out
 	for id in pool:
 		if id in RESTRAINT_MOVES:
@@ -2150,16 +2231,8 @@ func foe_speed_ratio() -> float:
 
 
 
-
 func hold_ticks_estimate() -> float:
-	if not is_instance_valid(opponent) or _seen_foe.is_empty():
-		return 2.0
-	var worst: = 0.0
-	for id in _seen_foe:
-		worst = maxf(worst, body._moves().expected_damage(opponent, body, Dex.move(id)))
-	if worst <= 0.0:
-		return 99.0
-	return (float(body.hp) * 0.5) / (worst / 1.5 * 2.0)
+	return float(preload("res://scripts/bind_hold.gd").MAX_SQUEEZES)
 
 
 
@@ -2331,7 +2404,6 @@ func battle_ai(delta: float) -> Vector3:
 		if _ai_tell_t <= 0.0:
 			evade(_ai_tell_dir)
 		return Vector3.ZERO
-	_swim_goal_t = maxf(_swim_goal_t - delta, 0.0)
 	if Battle.tut_hold_foe:
 		return Vector3.ZERO
 	if body.is_wild:
@@ -2806,16 +2878,6 @@ func _nearest_open_water(p: Vector3) -> Vector3:
 
 
 
-
-func _swim_goal_now() -> Vector3:
-	if _swim_goal_t > 0.0 and _swim_goal.is_finite():
-		return _swim_goal
-	_swim_goal_t = AI_SWIM_GOAL_T
-	_swim_goal = _nearest_open_water(opponent.global_position)
-	return _swim_goal
-
-
-
 func _platform_at(p: Vector3) -> Node:
 	for b in body.get_tree().get_nodes_in_group("water_platform"):
 		if is_instance_valid(b) and b.has_method("covers") and b.covers(p.x, p.z):
@@ -2850,19 +2912,49 @@ func _swim_want(d: float) -> Vector3:
 		return Vector3.INF
 	if not is_instance_valid(opponent) or opponent.combat.surface() != Water.Surface.GROUND:
 		return Vector3.INF
-	var goal: = _swim_goal_now()
+
+
+	var foe_pad: = _platform_at(opponent.global_position)
+	if pad and foe_pad != null and d < 3.0:
+		var at: = Vector3(foe_pad.global_position.x - body.global_position.x, 0.0,
+			foe_pad.global_position.z - body.global_position.z)
+		if try_pad_climb(at):
+			return Vector3.INF
+		return at.normalized()
+	var goal: = _swim_orbit_goal(foe_pad)
 	if not goal.is_finite():
 		return Vector3.INF
 	var to: = Vector3(goal.x - body.global_position.x, 0.0, goal.z - body.global_position.z)
-	var dg: = to.length()
-	if dg > AI_SWIM_ARRIVE:
-		var side: = Vector3( - to.z, 0.0, to.x) / maxf(dg, 0.001)
-		return _around_pads((to.normalized() + side * body._strafe * 0.25).normalized())
+	if to.length() < 0.05:
+		return Vector3.ZERO
+	return _around_pads(to.normalized())
 
 
-	if pad and _platform_at(opponent.global_position) != null and start_pad_leap():
-		return Vector3.INF
-	return Vector3.ZERO
+
+
+var _orbit_a: = INF
+func _swim_orbit_goal(foe_pad: Node) -> Vector3:
+	var o: = opponent.global_position
+	var r: = AI_SWIM_ORBIT_MIN
+	if foe_pad != null:
+		r = maxf(r, _pad_radius(foe_pad) + AI_SWIM_ORBIT)
+	var dt: = body.get_physics_process_delta_time()
+	if not is_finite(_orbit_a):
+		_orbit_a = atan2(body.global_position.z - o.z, body.global_position.x - o.x)
+	if randf() < AI_SWIM_ORBIT_FLIP * dt:
+		body._strafe *= -1.0
+	var lead: = 0.6
+	for attempt in 2:
+		var a: = _orbit_a + body._strafe * (AI_SWIM_ORBIT_W * dt)
+		var aim: = Vector3(o.x + cos(a + body._strafe * lead) * r, body.global_position.y,
+			o.z + sin(a + body._strafe * lead) * r)
+		var q: = _nearest_open_water(aim)
+		if q.is_finite() and Vector2(q.x - aim.x, q.z - aim.z).length() < 1.2:
+
+			_orbit_a = atan2(body.global_position.z - o.z, body.global_position.x - o.x) + body._strafe * AI_SWIM_ORBIT_W * dt
+			return q
+		body._strafe *= -1.0
+	return _nearest_open_water(o)
 
 
 
@@ -2902,7 +2994,7 @@ func _pad_edge(want: Vector3) -> Vector3:
 		return want
 
 	var foe: = opponent.global_position if is_instance_valid(opponent) else body.global_position
-	if _platform_at(foe) != pad and _ai_gap_jump(pad):
+	if _platform_at(foe) != pad and _ai_gap_jump(want):
 		return want
 	var out: = Vector2(body.global_position.x - pad.global_position.x, 
 		body.global_position.z - pad.global_position.z)
@@ -2919,21 +3011,14 @@ func _pad_edge(want: Vector3) -> Vector3:
 
 
 
-func _ai_gap_jump(pad: Node) -> bool:
+func _ai_gap_jump(want: Vector3) -> bool:
+
 	if not can_jump() or not is_instance_valid(opponent):
 		return false
-	var gap: = Vector2(opponent.global_position.x - body.global_position.x, 
-		body.global_position.z - opponent.global_position.z).length()
-	if _ai_gap_pad != pad:
-		_ai_gap_pad = pad
-		_ai_gap_at = AI_PAD_GAP * (1.0 + maxf(randf_range(-1.0, 1.0), 0.0) * _ai_jump_error())
-	if gap > _ai_gap_at:
+	if not pad_hop_landing(want).is_finite():
 		return false
-	if start_jump():
-		_ai_gap_pad = null
-		_ai_gap_at = -1.0
-		return true
-	return false
+	try_pad_hop(want)
+	return true
 
 
 
@@ -2946,22 +3031,34 @@ func can_take_pad() -> bool:
 	and not _pad_leaping and not _leaping
 
 
-func start_pad_leap() -> bool:
-	if not can_take_pad():
+
+
+
+const PAD_CLIMB_RIM: = 0.3
+func try_pad_climb(dir: Vector3) -> bool:
+	dir.y = 0.0
+	if dir.length() < 0.01 or not can_take_pad() or Time.get_ticks_msec() < _pad_hop_ready_ms:
 		return false
-	var foe: = opponent.global_position if is_instance_valid(opponent) else Vector3.INF
-	var pad: = _platform_at(foe) if foe.is_finite() else null
-	if pad == null:
+	var g: Node = body._game()
+	if g == null:
 		return false
-	var out: = Vector2(body.global_position.x - pad.global_position.x, 
-		body.global_position.z - pad.global_position.z)
-	if out.length() < 0.05:
-		out = Vector2(1.0, 0.0)
-	out = out.normalized()
-	var r: = _pad_radius(pad, out) * 0.5
-	var to: = Vector3(pad.global_position.x + out.x * r, pad.global_position.y + 0.45, 
-		pad.global_position.z + out.y * r)
-	return start_climb_leap(to)
+	dir = dir.normalized()
+	var here: = body.global_position
+	for b in body.get_tree().get_nodes_in_group("water_platform"):
+		if not is_instance_valid(b) or not b.has_method("covers") or not _pad_holds(b):
+			continue
+		var to: = Vector3(b.global_position.x - here.x, 0.0, b.global_position.z - here.z)
+		var d: = to.length()
+		if d < 0.01 or dir.dot(to / d) < PAD_HOP_CONE:
+			continue
+		var r: = _pad_radius(b, Vector2( - to.x, - to.z))
+		if d - r > body_radius() + PAD_CLIMB_RIM:
+			continue
+		var land: Vector3 = b.global_position - (to / d) * maxf(r - PAD_HOP_INSET, 0.0)
+		land.y = g.ground_y(land + Vector3.UP * 3.0, body.ground_y())
+		_start_pad_hop_arc(land, to / d)
+		return true
+	return false
 
 
 
@@ -3011,7 +3108,8 @@ func _tick_pad_leap(d: float) -> void :
 	var progress: = smoothstep(0.25, 1.0, u) if _pad_leap_kind == "climb" else u
 	var pos: = _pad_leap_from.lerp(_pad_leap_to, progress)
 	if _pad_leap_kind != "climb":
-		pos.y += (0.22 if _pad_leap_kind == "enter" else LEAP_OUT_H) * sin(PI * u)
+		var apex: = 0.22 if _pad_leap_kind == "enter" else PAD_HOP_ARC if _pad_leap_kind == "hop" else LEAP_OUT_H
+		pos.y += apex * sin(PI * u)
 	body.global_position = pos
 	body.velocity = Vector3.ZERO
 	if u >= 1.0:
@@ -3027,6 +3125,12 @@ func _tick_pad_leap(d: float) -> void :
 			root_t = maxf(root_t, 0.2)
 		elif _pad_leap_kind == "climb":
 			root_t = maxf(root_t, 0.18)
+		elif _pad_leap_kind == "hop":
+			land_t = PAD_HOP_LAND
+			pad_hop = false
+			_pad_hop_thump()
+			_pad_hop_ready_ms = Time.get_ticks_msec() + int(PAD_HOP_REARM * 1000.0)
+			Audio.play_at("sfx/world/land", body.global_position, -7.0)
 		else:
 			Audio.play_at("sfx/world/land", body.global_position, -7.0)
 
@@ -3070,6 +3174,8 @@ func _try_shore_transition(want: Vector3) -> bool:
 
 func _in_range(id: String, d: float) -> bool:
 	var mv: = Dex.move_for(id, body.species)
+	if contact_out_of_reach(mv):
+		return false
 	match mv.get("kind", ""):
 		"dash":
 			return d < float(mv.get("range", 2.0)) + 0.6
@@ -3119,13 +3225,13 @@ func can_substitute() -> bool:
 	return not is_instance_valid(substitute) and body.hp > maxi(1, body.max_hp / 4)\
 	and evade_t <= 0.0 and dash_t <= 0.0 and air_t <= 0.0 and land_t <= 0.0\
 	and not _leaping and not _pad_leaping and not is_instance_valid(binding)\
-	and _evade_clear( - aim_dir(), EVADE_DISTANCE)
+	and _evade_clear( - aim_dir(), EVADE_DISTANCE * Dex.dist_scale)
 
 
 
 func substitute_backstep() -> void :
 	evade_dir = - aim_dir()
-	_evade_dist = EVADE_DISTANCE
+	_evade_dist = EVADE_DISTANCE * Dex.dist_scale
 	evade_t = EVADE_TOTAL
 	_evade_motion_u = 0.0
 	evade_invuln_t = EVADE_INVULN
@@ -3164,7 +3270,7 @@ func evade(want_dir: Vector3) -> bool:
 	if trap_t > 0.0:
 		_break_trap()
 	evade_dir = dir
-	_evade_dist = EVADE_DISTANCE
+	_evade_dist = EVADE_DISTANCE * Dex.dist_scale
 	evade_t = EVADE_TOTAL
 	_evade_motion_u = 0.0
 	evade_invuln_t = clampf(EVADE_INVULN + EVADE_INVULN_STAT * evasion, EVADE_INVULN_MIN, EVADE_INVULN_MAX)
@@ -3196,7 +3302,7 @@ func teleport_blink() -> Vector3:
 	if dir == Vector3.ZERO:
 		return Vector3.INF
 	evade_dir = dir
-	_evade_dist = TELEPORT_DISTANCE
+	_evade_dist = TELEPORT_DISTANCE * Dex.dist_scale
 	evade_t = EVADE_TOTAL
 	_evade_motion_u = 0.0
 	evade_invuln_t = clampf(EVADE_INVULN + EVADE_INVULN_STAT * evasion, EVADE_INVULN_MIN, EVADE_INVULN_MAX)
@@ -3211,7 +3317,9 @@ func teleport_blink() -> Vector3:
 
 
 
-func _evade_auto_dir(dist: = EVADE_DISTANCE) -> Vector3:
+func _evade_auto_dir(dist: = -1.0) -> Vector3:
+	if dist < 0.0:
+		dist = EVADE_DISTANCE * Dex.dist_scale
 	var to_o: = - body.facing
 	if is_instance_valid(opponent):
 		to_o = opponent.global_position - body.global_position
@@ -3298,6 +3406,16 @@ func surface() -> int:
 
 	if body.has_method("on_water_platform") and body.on_water_platform():
 		return Water.Surface.GROUND
+
+
+
+
+	var pad: = _platform_at(body.global_position)
+	if pad != null and not _leaping and not _pad_leaping:
+		var top: = (pad as Node3D).global_position.y + float(pad.get("thickness") if pad.get("thickness") != null else 0.0) * 0.5
+		var dy: float = body.global_position.y - top
+		if dy > -0.15 and dy < PAD_STAND_GAP:
+			return Water.Surface.GROUND
 	return g.surface_at(body.global_position.x, body.global_position.z)
 
 
@@ -3315,7 +3433,8 @@ func water_ok(x: float, z: float) -> bool:
 	if not walks():
 		return true
 
-	if body.has_method("on_water_platform") and body.on_water_platform():
+
+	if _platform_covers(Vector3(x, 0.0, z)):
 		return true
 	if overboard:
 		return true
@@ -3323,13 +3442,17 @@ func water_ok(x: float, z: float) -> bool:
 	if g == null:
 		return true
 	var s: int = g.surface_at(x, z)
-	if fish and body.is_wild:
+
+
+
+
+	if fish and _in_fight() and surface() != Water.Surface.GROUND and s == Water.Surface.GROUND:
+		return false
+	if fish and body.is_wild and not _in_fight():
 		return s != Water.Surface.GROUND\
 		or Water.distance_to_beach(g.water_rects(), g.water_banks(), x, z) <= Water.FISH_LEASH
 	if swimmer:
 		return s != Water.Surface.GROUND or not body.is_wild or _in_fight()
-	if can_fly():
-		return true
 	return s != Water.Surface.DEEP
 
 
@@ -3429,7 +3552,7 @@ func _tick_water(delta: float) -> void :
 	if not overboard:
 		_drown_t = 0.0
 		return
-	if not drowns():
+	if not drowns() or Battle.tut_soft_hits:
 		return
 	_drown_t += delta
 	if _drown_t < Water.DROWN_TICK:
@@ -3451,7 +3574,7 @@ func _water_tick() -> void :
 
 
 func climb_target() -> Vector3:
-	if not overboard:
+	if not can_climb_out():
 		return Vector3.INF
 	var g: Node = body._game()
 	if g == null:
@@ -3483,6 +3606,14 @@ func climb_target() -> Vector3:
 
 
 
+
+
+
+func can_climb_out() -> bool:
+	return overboard or (swimmer and not fish and not body.is_wild and surface() == Water.Surface.DEEP)
+
+
+
 func _toward_climb() -> Vector3:
 	var target: = climb_target()
 	if not target.is_finite():
@@ -3494,7 +3625,7 @@ func _toward_climb() -> Vector3:
 
 
 func _try_climb() -> void :
-	if not overboard or _pad_leaping or _leaping or body.mode == Creature.Mode.FAINTED:
+	if not can_climb_out() or _pad_leaping or _leaping or body.mode == Creature.Mode.FAINTED:
 		return
 
 	if body.has_method("on_sunk_pad") and body.on_sunk_pad():
@@ -3583,7 +3714,13 @@ func floats() -> bool:
 func hover_height() -> float:
 	if body == null:
 		return HOVER_HEIGHT
-	return clampf(body.look_height() * HOVER_SCALE, HOVER_MIN, HOVER_MAX)
+	var k: = _cast_k()
+	return clampf(body.look_height() * HOVER_SCALE, HOVER_MIN * k, HOVER_MAX * k)
+
+
+func _cast_k() -> float:
+	var k = body.get("cast_scale") if body != null else null
+	return float(k) if k != null else 1.0
 
 
 
@@ -3596,7 +3733,7 @@ func float_target_height() -> float:
 		if alt_override_t > 0.0:
 			return alt_override
 		if dash_t > 0.0 or _lunge_t > 0.0:
-			return SWOOP_HEIGHT
+			return SWOOP_HEIGHT * _cast_k()
 		return fly_height
 	if flight == Flight.LANDING:
 		return 0.0
@@ -3669,15 +3806,92 @@ func _pad_hop_thump() -> void :
 
 
 
-func start_pad_hop() -> bool:
-	if not start_slam_jump(PAD_JUMP_BOOST, PAD_HOP_SPEED):
+
+
+func try_pad_hop(dir: Vector3) -> bool:
+	dir.y = 0.0
+	if dir.length() < 0.01 or not can_jump() or _pad_leaping or _leaping\
+	or Time.get_ticks_msec() < _pad_hop_ready_ms or surface() != Water.Surface.GROUND:
 		return false
-	pad_hop = true
+	var g: Node = body._game()
+	if g == null:
+		return false
+	dir = dir.normalized()
+	var rim: = body.global_position + dir * PAD_HOP_RIM
+	if _platform_covers(rim) or g.surface_at(rim.x, rim.z) != Water.Surface.DEEP:
+		return false
+	var to: = pad_hop_landing(dir)
+	if not to.is_finite():
+		return false
+	_start_pad_hop_arc(to, dir)
 	return true
 
 
 
+
+
+func pad_hop_landing(dir: Vector3) -> Vector3:
+	var g: Node = body._game()
+	if g == null:
+		return Vector3.INF
+	dir = Vector3(dir.x, 0.0, dir.z).normalized()
+	var here: = body.global_position
+	var on: = _platform_at(here)
+	var best: = Vector3.INF
+	var best_d: = INF
+	for b in body.get_tree().get_nodes_in_group("water_platform"):
+		if not is_instance_valid(b) or not b.has_method("covers") or b == on:
+			continue
+		var to: = Vector3(b.global_position.x - here.x, 0.0, b.global_position.z - here.z)
+		var d: = to.length()
+		if d < 0.01 or d >= best_d or dir.dot(to / d) < PAD_HOP_CONE:
+			continue
+		var r: = _pad_radius(b, Vector2( - to.x, - to.z))
+		if d - r - PAD_HOP_RIM > PAD_HOP_GAP:
+			continue
+		var land: Vector3 = b.global_position - (to / d) * maxf(r - PAD_HOP_INSET, 0.0)
+		land.y = g.ground_y(land + Vector3.UP * 3.0, body.ground_y())
+		best = land
+		best_d = d
+	if best.is_finite():
+		return best
+	var rim: = here + dir * PAD_HOP_RIM
+	var step: = 0.1
+	while step <= PAD_HOP_GAP + 0.05:
+		var p: = rim + dir * step
+		if g.surface_at(p.x, p.z) != Water.Surface.DEEP and not _platform_covers(p):
+			var land: = p + dir * PAD_HOP_INSET
+			if g.surface_at(land.x, land.z) == Water.Surface.DEEP:
+				return Vector3.INF
+			land.y = g.ground_y(land + Vector3.UP * 3.0, body.ground_y())
+			if absf(land.y - here.y) > 0.75:
+				return Vector3.INF
+			return land
+		step += 0.1
+	return Vector3.INF
+
+
+func _start_pad_hop_arc(to: Vector3, dir: Vector3) -> void :
+	_pad_leap_from = body.global_position
+	_pad_leap_to = to
+	_pad_leap_kind = "hop"
+	var run: = Vector2(to.x - _pad_leap_from.x, to.z - _pad_leap_from.z).length()
+	_pad_leap_total = clampf(0.32 + run * 0.07, 0.35, 0.65)
+	_pad_leap_t = 0.0
+	_pad_leaping = true
+	_pad_leap_mask = body.collision_mask
+	body.collision_mask = 0
+	body.facing = dir
+	pad_hop = true
+	stamina = maxf(stamina - pp_max * JUMP_STAMINA, 0.0)
+	body.squash = JUMP_STRETCH
+	Audio.play_at("sfx/world/jump", body.global_position, -6.0)
+
+
+
 func pad_hop_dodging() -> bool:
+	if _pad_leaping and _pad_leap_kind == "hop":
+		return _pad_leap_t >= PAD_HOP_DODGE.x and _pad_leap_t <= PAD_HOP_DODGE.y
 	if not pad_hop or air_t <= 0.0:
 		return false
 	var total: = jump_time * jump_boost / jump_speed
@@ -3700,6 +3914,15 @@ func dash_reach() -> float:
 
 
 
+
+
+
+
+
+
+func _flat_dist(t: Node) -> float:
+	var d: Vector3 = t.global_position - body.global_position
+	return Vector2(d.x, d.z).length()
 
 
 func passes_under(t: Node) -> bool:
@@ -3826,48 +4049,220 @@ func _swim_terrain_mult() -> float:
 
 
 
-const LEAP_HIT_PAUSE: = 0.14
 
 func start_water_leap(mv: Dictionary, target: Node, dir: Vector3) -> void :
+
+
+
+
+
 	_leap_mv = mv
 	_leap_target = target
 	var base_y: = body.ground_y()
 	_leap_from = Vector3(body.global_position.x, base_y, body.global_position.z)
 	var foe: Vector3 = target.global_position if is_instance_valid(target) else body.global_position + dir * 2.0
-	var power: = float(mv.get("power", 40.0))
-	var look: = body.look_height()
 	_leap_mult = terrain_damage_mult()
 	_sa = StyleA.params(mv, body.species)
 	if String(mv.get("id", "")) in ["flail", "reversal"]:
 		_sa["leap_spin"] = float(Flail.turns(Flail.power(int(body.hp), int(body.max_hp))))
 	_leap_mask = body.collision_mask
 	body.collision_mask = 0
-
-
-
 	var to_foe: = Vector2(foe.x - _leap_from.x, foe.z - _leap_from.z)
 	var dist: = to_foe.length()
-	var max_dist: = float(mv.get("range", 3.0)) * 0.5 + jump_height + look + 0.2
-	_leap_hit_possible = dist <= max_dist + reach_to(opponent) * 0.5
-	var apex_dist: = minf(dist, max_dist)
-	var u2: = to_foe / maxf(dist, 0.001) if dist > 0.001 else Vector2.ZERO
-	_leap_apex = Vector3(_leap_from.x + u2.x * apex_dist, base_y, _leap_from.z + u2.y * apex_dist)
+	var u2: = to_foe / maxf(dist, 0.001) if dist > 0.001 else Vector2(dir.x, dir.z).normalized()
+	var reach: = reach_to(target) if is_instance_valid(target) else 0.0
+	var leap_len: = water_leap_len()
+	_leap_hit_possible = is_instance_valid(target) and dist - reach <= leap_len + 0.05
+
+	var apex_dist: = clampf(dist - reach * 0.5, 0.0, leap_len)
+	_leap_hit_apex = Vector3(_leap_from.x + u2.x * apex_dist, base_y, _leap_from.z + u2.y * apex_dist)
+	_leap_hit_land = _water_beyond(_leap_from, foe, leap_len)
 
 
+	var foe_pad: = _platform_at(foe) if is_instance_valid(target) else null
+	if foe_pad != null:
+		var g: Node = body._game()
+		var far: Vector3 = foe_pad.global_position + Vector3(u2.x, 0.0, u2.y) * (_pad_radius(foe_pad, u2) + 0.7)
+		if g != null and not _platform_covers(far) and g.surface_at(far.x, far.z) != Water.Surface.GROUND:
+			_leap_hit_land = Vector3(far.x, base_y, far.z)
+	if _leap_hit_land == _leap_from and is_instance_valid(target):
+		var near_w: = _nearest_open_water(foe)
+		if near_w.is_finite():
+			_leap_hit_land = Vector3(near_w.x, base_y, near_w.z)
+	_leap_miss_land = _leap_miss_point(u2, maxf(leap_len, apex_dist + 0.6), base_y)
 
-	var reach: = 1.0 + power * 0.01 + jump_height * 0.5 + look * 0.2
-	_leap_land = _water_beyond(_leap_from, _leap_apex, reach)
-	_leap_h = clampf(0.15 + apex_dist * 0.05 + power * 0.002 + jump_height * 0.25 + look * 0.15, 0.35, 0.55)
-	var l1: = Vector2(_leap_from.x - _leap_apex.x, _leap_from.z - _leap_apex.z).length()
-	var l2: = Vector2(_leap_apex.x - _leap_land.x, _leap_apex.z - _leap_land.z).length()
-	_leap_f1 = clampf(l1 / maxf(l1 + l2, 0.001), 0.15, 0.85)
-	_leap_total = clampf(0.2 + (l1 + l2) * 0.04 + _leap_h * 0.1, 0.3, 0.45)
+
+	var gnd: Node = body._game()
+	var top: = base_y
+	if gnd != null and is_instance_valid(target):
+		top = maxf(top, target.global_position.y)
+	_leap_h = WATER_LEAP_H + (top - base_y)
+	_leap_v = maxf(float(_dash_run.get("v", 0.0)), 0.5) if not _dash_run.is_empty()\
+	else DashRun.BASE_RUN * DashRun.DEFAULT_RUN * _dash_speed_factor() * Dex.dist_scale
+	_leap_aim(_leap_hit_possible)
 	_leap_u = 0.0
 	_leap_hold = 0.0
 	_leap_hit = false
 	_leaping = true
 	body.facing = dir
 	body.squash = JUMP_STRETCH
+
+
+
+
+
+func _water_dash_leap_due() -> bool:
+	if not is_instance_valid(opponent) or surface() != Water.Surface.DEEP:
+		return true
+	if _water_dash_rem() <= water_leap_len():
+		return true
+
+	var g: Node = body._game()
+	var ahead: = body.global_position + dash_dir * (body.body_radius() + 0.1)
+	return _platform_covers(ahead) or (g != null and g.surface_at(ahead.x, ahead.z) == Water.Surface.GROUND)
+
+
+
+
+
+func contact_out_of_reach(mv: Dictionary) -> bool:
+	if String(mv.get("kind", "")) not in ["dash", "multi_arc"] or swimmer or floats():
+		return false
+	if not is_instance_valid(opponent) or opponent.combat.floats() or opponent.combat.air_t > 0.0:
+		return false
+	return opponent.combat.surface() == Water.Surface.DEEP and not opponent.on_water_platform()
+
+
+
+func _water_dash_rem() -> float:
+	if not is_instance_valid(opponent):
+		return INF
+	var to: = opponent.global_position - body.global_position
+	to.y = 0.0
+	return to.length() - reach_to(opponent)
+
+
+
+func water_leap_len() -> float:
+	return WATER_LEAP_LUNGES * DashRun.DEFAULT_LUNGE * Dex.dist_scale
+
+
+
+
+func begin_water_dash(mv: Dictionary, dir: Vector3, miss: Node = null) -> void :
+	start_dash(mv, dir, miss)
+	_dash_water = true
+	_dash_running = dash_miss == null
+	_dash_budget = maxf(dash_range - water_leap_len(), 0.0)
+
+
+
+
+func _water_dash_leap() -> void :
+	_dash_water = false
+	_dash_running = false
+	_dash_lunge_u = -1.0
+	_dash_coast = 0.0
+	_dash_coasting = false
+	_dash_fx_done = true
+	dash_t = 0.0
+	body.velocity.x = 0.0
+	body.velocity.z = 0.0
+	if _water_dash_rem() > water_leap_len() + 0.05:
+		_water_dash_fail()
+		return
+
+
+	_leap_charge_t = WATER_LEAP_TELL
+
+	body.squash = JUMP_SQUASH
+	body._vfx().turn_dust(body, 1.0, 0.9, true)
+
+
+
+
+func _tick_leap_tell(d: float) -> void :
+	body.velocity = Vector3.ZERO
+	_leap_charge_t -= d
+	if _leap_charge_t > 0.0:
+		return
+	_leap_charge_t = 0.0
+	if not is_instance_valid(opponent):
+		return
+	var dir: = dash_dir
+	var to: = opponent.global_position - body.global_position
+	to.y = 0.0
+	if to.length() > 0.01:
+		dir = to.normalized()
+	body._vfx().water_splash(body, false, 0.7, 0.9)
+	start_water_leap(dash_move, opponent, dir)
+
+
+
+func water_leap_busy() -> bool:
+	return _leaping or _leap_charge_t > 0.0
+
+
+
+func _water_dash_fail() -> void :
+	var id: = String(dash_move.get("id", ""))
+	var mv: = Dex.move(id)
+	if not mv.is_empty():
+		body.pp_max = body.pp_max + Dex.pp_cost(mv)
+		body.stamina = minf(body.stamina + Dex.fatigue(mv), body.pp_max)
+		if body.mon:
+			body.mon.pp = body.pp_max
+	move_cd.erase(id)
+	gcd_t = 0.0
+	evade_cd_t = 0.0
+	reset_move_cooldown()
+	body._vfx().popup(body.global_position + Vector3(0, 0.8, 0), "Out of reach!", Color(0.75, 0.88, 1.0), 1.0, "status")
+
+
+
+
+
+func _leap_aim(hit: bool) -> void :
+	if hit:
+		_leap_apex = _leap_hit_apex
+		_leap_land = _leap_hit_land
+	else:
+		_leap_apex = _leap_from.lerp(_leap_miss_land, 0.5)
+		_leap_apex.y = _leap_from.y
+		_leap_land = _leap_miss_land
+	var l1: = Vector2(_leap_from.x - _leap_apex.x, _leap_from.z - _leap_apex.z).length()
+	var l2: = Vector2(_leap_apex.x - _leap_land.x, _leap_apex.z - _leap_land.z).length()
+	var spd: = _leap_v * WATER_LEAP_SPEED
+	var t1: = maxf(l1 / spd, 0.08)
+	var t2: = maxf(l2 / spd, 0.08)
+	_leap_total = t1 + t2
+	_leap_f1 = t1 / _leap_total
+
+
+
+func _leap_carry_on() -> void :
+	var t1: = _leap_f1 * _leap_total
+	_leap_land = _leap_miss_land
+	var l2: = Vector2(_leap_apex.x - _leap_land.x, _leap_apex.z - _leap_land.z).length()
+	var t2: = maxf(l2 / (_leap_v * WATER_LEAP_SPEED), 0.08)
+	_leap_total = t1 + t2
+	_leap_f1 = t1 / _leap_total
+	_leap_u = _leap_f1
+
+
+
+
+func _leap_miss_point(dir2: Vector2, length: float, base_y: float) -> Vector3:
+	var p: = Vector3(_leap_from.x + dir2.x * length, base_y, _leap_from.z + dir2.y * length)
+	var r: = _arena()
+	if r.size.x > 0.0:
+		var inner: = r.grow(-0.5)
+		p.x = clampf(p.x, inner.position.x, inner.end.x)
+		p.z = clampf(p.z, inner.position.y, inner.end.y)
+	var g: Node = body._game()
+	if g != null and g.surface_at(p.x, p.z) == Water.Surface.GROUND:
+		p.y = g.ground_y(p + Vector3.UP * 3.0, base_y)
+	return p
 
 
 
@@ -3907,15 +4302,21 @@ func _tick_leap(delta: float) -> void :
 		return
 	if _leap_hold > 0.0:
 		_leap_hold -= delta
+		_apply_leap(_leap_u)
 		return
 	_leap_u = minf(_leap_u + delta / _leap_total, 1.0)
 	_apply_leap(_leap_u)
 	if not _leap_hit and _leap_u >= _leap_f1:
 		_leap_hit = true
+		var landed: = false
 		if _leap_hit_possible and is_instance_valid(_leap_target) and _leap_target.alive():
-			body._moves().hit(body, _leap_target, _leap_mv, body.facing)
-			_leap_hold = LEAP_HIT_PAUSE
-			body._vfx().shake(0.12)
+
+
+			landed = body._moves().hit(body, _leap_target, _leap_mv, body.facing)
+		if not landed and _leap_land != _leap_miss_land:
+
+
+			_leap_carry_on()
 		return
 	if _leap_u >= 1.0:
 		_leaping = false
@@ -3994,7 +4395,10 @@ func start_jump() -> bool:
 	if not can_jump():
 		return false
 	if body.on_water_platform():
-		return start_pad_hop()
+		var aim: Vector3 = body.facing
+		if is_instance_valid(opponent):
+			aim = opponent.global_position - body.global_position
+		return try_pad_hop(aim)
 	jump_boost = 1.0
 	jump_speed = 1.0
 	air_t = jump_time
@@ -4235,55 +4639,12 @@ func _player_pad_hop(step: Vector3) -> Vector3:
 	if surface() == Water.Surface.GROUND:
 		if swimmer:
 			return step
-		var probe: Vector3 = body.global_position + dir * AI_PAD_EDGE
-		if _platform_covers(probe):
-			return step
 
 
-		if g.surface_at(probe.x, probe.z) != Water.Surface.DEEP:
-			return step
-		if _hop_target(dir, pad_hop_carry()).is_finite():
-			start_pad_hop()
-	elif pad and swimmer and surface() == Water.Surface.DEEP and can_leap_out():
-		var out: = body.global_position + dir * LEAP_REACH
-		if _platform_covers(out):
-			start_climb_leap(Vector3(out.x, g.ground_y(out + Vector3.UP * 3.0, body.ground_y()), out.z))
+		try_pad_hop(dir)
+	elif pad and swimmer and surface() == Water.Surface.DEEP:
+		try_pad_climb(dir)
 	return step
-
-
-
-
-
-func pad_hop_carry() -> float:
-	return BATTLE_MOVE_SPEED * jump_time * sqrt(PAD_JUMP_BOOST)
-
-
-
-
-
-func _hop_target(dir: Vector3, reach: float) -> Vector3:
-	var here: = body.global_position
-	var on: = _platform_at(here)
-	var best: = Vector3.INF
-	var best_gap: = INF
-	for b in body.get_tree().get_nodes_in_group("water_platform"):
-		if not is_instance_valid(b) or not b.has_method("covers") or b == on:
-			continue
-		var to: = Vector3(b.global_position.x - here.x, 0.0, b.global_position.z - here.z)
-		var d: = to.length()
-		if d < 0.01 or dir.dot(to / d) < 0.7:
-			continue
-		var gap: = d - _pad_radius(b, Vector2(to.x, to.z))
-		if gap <= reach and gap < best_gap:
-			best_gap = gap
-			best = b.global_position
-	if best.is_finite():
-		return best
-	var g: Node = body._game()
-	var far: = here + dir * reach
-	if g != null and g.surface_at(far.x, far.z) == Water.Surface.GROUND:
-		return far
-	return Vector3.INF
 
 
 
@@ -4297,6 +4658,7 @@ const DIG_RISE_T: = 0.35
 
 func start_dash(mv: Dictionary, dir: Vector3, miss: Node = null) -> void :
 	_finish_ace()
+	_dash_water = false
 	dash_move = mv
 	dash_miss = miss
 	dash_dir = dir
@@ -4335,7 +4697,7 @@ func start_dash(mv: Dictionary, dir: Vector3, miss: Node = null) -> void :
 				dash_plan = maxf(stop - 0.25, 0.3)
 
 
-	_dash_run = DashRun.build(mv, dash_plan, speed_factor()) if DashRun.uses_run(mv) else {}
+	_dash_run = DashRun.build(mv, dash_plan, _dash_speed_factor(), Dex.dist_scale) if DashRun.uses_run(mv) else {}
 	if not _dash_run.is_empty():
 
 		dash_t = float(_dash_run.total)
@@ -4384,7 +4746,9 @@ func start_dash(mv: Dictionary, dir: Vector3, miss: Node = null) -> void :
 
 
 	var hop_h: = float(_sa.hop_h)
-	_dash_hop_h = hop_h * body.look_height() if hop_h > 0.0 else float(_sa.hop) * jump_height
+
+
+	_dash_hop_h = hop_h * body.look_height() if hop_h > 0.0 else float(_sa.hop) * jump_height * _cast_k()
 	_dash_from = body.global_position
 	body.facing = dir
 
@@ -4408,8 +4772,8 @@ func body_radius() -> float:
 
 func reach_to(t: Node) -> float:
 	if is_instance_valid(t) and t.has_method("body_radius"):
-		return BodySize.contact(body_radius(), t.body_radius(), HIT_RANGE)
-	return BodySize.contact(body_radius(), BodySize.REF_SUM * 0.5, HIT_RANGE)
+		return BodySize.contact(body_radius(), t.body_radius())
+	return BodySize.contact(body_radius(), BodySize.REF_SUM * 0.5)
 
 
 
@@ -4438,7 +4802,7 @@ func _dig_travel(bsp: float) -> void :
 		_dig_goal = opponent.global_position
 	var to: = _dig_goal - body.global_position
 	to.y = 0.0
-	var step: = dash_speed * bsp
+	var step: = dash_speed * Dex.dist_scale * bsp
 	body.velocity.y = 0.0
 	body.global_position.y = body.ground_y()
 	if to.length() > 0.3:
@@ -4594,22 +4958,25 @@ func _dash_pursue(d: float, delta: float, bsp: float) -> float:
 
 			_dash_running = false
 			_dash_lunge_u = 0.0
-			_dash_run = DashRun.build(dash_move, maxf(rem, 0.05), speed_factor())
+			_dash_run = DashRun.build(dash_move, maxf(rem, 0.05), _dash_speed_factor(), Dex.dist_scale)
 			l = float(_dash_run.l)
 			t_l = maxf(float(_dash_run.t_l), 0.001)
 			dash_t = t_l
 		else:
-			var step: = minf(float(_dash_run.v) * d * bsp, _dash_budget)
+
+
+			var step: = minf(float(_dash_run.v) * d, _dash_budget)
 			_dash_budget = maxf(_dash_budget - step, 0.0)
 
 
 
 			dash_t = maxf(dash_t, t_l + 0.01)
 			if _dash_budget <= 0.0001:
+
+
 				_dash_running = false
-				if rem < 0.0 or rem > l:
-					dash_t = 0.0
-					_dash_coast = 0.0
+				_dash_lunge_u = 0.0
+				dash_t = t_l
 			return step
 
 	var a: = float(_dash_run.a)
@@ -4687,9 +5054,10 @@ func _check_dash_hit() -> void :
 	for t in body._moves().targets_of(body):
 		if t == dash_miss:
 			continue
-		if body.global_position.distance_to(t.global_position) < reach_to(t):
+		var grip: bool = t == holder()
+		if grip or _flat_dist(t) < reach_to(t):
 
-			if passes_under(t):
+			if not grip and passes_under(t):
 
 
 
@@ -4698,6 +5066,9 @@ func _check_dash_hit() -> void :
 				if not _dash_dodged.has(t.get_instance_id()):
 					_dash_dodged[t.get_instance_id()] = true
 					dodge_tell(t, dash_move.get("id", ""))
+				continue
+
+			if not grip and DashClash.head_on(body, t):
 				continue
 			_dash_hit = true
 			dash_contact_p = dash_progress()
@@ -4996,6 +5367,52 @@ func interrupt_prepare() -> void :
 
 
 
+
+
+func _tick_ability(_delta: float) -> void :
+	if body.mon == null or not Battle.in_battle:
+		flash_fire = false
+		ability_entered = false
+		if _glow_key != "":
+			_glow_key = ""
+			ability_aura = ""
+			if body != null and body.is_inside_tree():
+				body._vfx().ability_aura_changed(body)
+		return
+	Abilities.shed_skin(body, _delta)
+	if not ability_entered and not Battle._intro and body.alive():
+		ability_entered = true
+		Abilities.on_enter(body)
+	var g: Dictionary = Abilities.glow(body)
+	var key: = String(g.get("key", ""))
+	if key == _glow_key:
+		return
+	_glow_key = key
+	if key == "":
+		ability_aura = ""
+	else:
+		ability_aura = String(g.type)
+		body._vfx().popup(body.head_pos(0.7), String(g.text), Dex.type_color(String(g.type)), 1.0, "status")
+	body._vfx().ability_aura_changed(body)
+
+
+
+var _leftovers_t: = 0.0
+
+func _tick_leftovers(delta: float) -> void :
+	if body.mon == null or String(body.mon.held) != "leftovers" or not Battle.in_battle or Battle.online_guest\
+	or not body.alive() or body.hp >= body.max_hp:
+		_leftovers_t = 0.0
+		return
+	_leftovers_t += delta
+	if _leftovers_t < ItemsData.LEFTOVERS_EVERY:
+		return
+	_leftovers_t = 0.0
+	var gained: = maxi(1, int(float(body.max_hp) * ItemsData.LEFTOVERS_FRAC))
+	body.heal(mini(gained, body.max_hp - body.hp), {"kind": "held_item", "item": "leftovers", "popup_text": "+%d Leftovers" % gained})
+
+
+
 func entry_cooldown() -> void :
 	gcd_duration = ENTRY_COOLDOWN
 	gcd_t = gcd_duration / recovery_factor()
@@ -5004,8 +5421,9 @@ func entry_cooldown() -> void :
 func begin_move_cooldown(id: String, mv: Dictionary) -> int:
 	cooldown_gen += 1
 	cooldown_move = id
-	move_cd[id] = Dex.cooldown(mv) / recovery_factor()
-	gcd_duration = Dex.GLOBAL_COOLDOWN
+	var claw: float = ItemsData.QUICK_CLAW_CD if body.mon != null and String(body.mon.held) == "quick_claw" else 1.0
+	move_cd[id] = Dex.cooldown(mv) * claw / recovery_factor()
+	gcd_duration = Dex.GLOBAL_COOLDOWN * claw
 	gcd_t = gcd_duration / recovery_factor()
 	evade_cd_t = EVADE_COOLDOWN / recovery_factor()
 	return cooldown_gen
@@ -5114,7 +5532,7 @@ func wait_arc_step() -> void :
 func _check_hit() -> void :
 	if _hit_done or not is_instance_valid(opponent) or opponent.mode == Creature.Mode.FAINTED:
 		return
-	if body.global_position.distance_to(opponent.global_position) < reach_to(opponent):
+	if _flat_dist(opponent) < reach_to(opponent):
 		if passes_under(opponent):
 			_hit_done = true
 			_lunge_t = 0.0
@@ -5172,6 +5590,8 @@ func tick(delta: float) -> void :
 	evasion_t = maxf(evasion_t - delta, 0.0)
 	lock_t = maxf(lock_t - delta, 0.0)
 	endure_t = maxf(endure_t - delta, 0.0)
+	_tick_leftovers(delta)
+	_tick_ability(delta)
 	if lock_t <= 0.0:
 		lock_target = null
 	if evasion_t <= 0.0:
@@ -5202,15 +5622,19 @@ func tick(delta: float) -> void :
 
 
 		body._vfx().status_cure_attempt(body, "confusion", true)
+
+	var holding: bool = is_instance_valid(binding) and binding.user == body
 	for k in move_cd.keys():
-		if k != cooldown_move:
+		if k != cooldown_move and not (holding and k == String(binding.move.get("id", ""))):
 			move_cd[k] = maxf(move_cd[k] - wall, 0.0)
-	if cooldown_move == "":
+
+
+	if cooldown_move == "" or cooldown_move in ["bind", "wrap", "clamp"]:
 		gcd_t = maxf(gcd_t - wall, 0.0)
 		evade_cd_t = maxf(evade_cd_t - wall, 0.0)
 	_tick_status(delta)
 	_tick_water(delta)
-	if overboard:
+	if overboard or (swimmer and not body.is_wild):
 		_try_climb()
 	if flight != Flight.GROUNDED:
 		flight_t += delta
@@ -5248,7 +5672,7 @@ func drive_velocity(delta: float, want: Vector3, speed: float, fighting: bool) -
 	or not can_act() or root_t > 0.0 or trap_t > 0.0 or impact_t > 0.0\
 	or dash_t > 0.0 or _dash_coasting or _dash_settle or _lunge_t > 0.0\
 	or _arc_step_t > 0.0 or evade_t > 0.0 or _ace_active or _leaping\
-	or _pad_leaping or is_instance_valid(binding) or _knock.length() > 0.01:
+	or _pad_leaping or (is_instance_valid(binding) and not held_slowed()) or _knock.length() > 0.01:
 		_ground_run_t = 0.0
 		_ground_direction = Vector3.ZERO
 	if is_instance_valid(binding):
@@ -5258,8 +5682,11 @@ func drive_velocity(delta: float, want: Vector3, speed: float, fighting: bool) -
 		dash_t = 0.0
 		_lunge_t = 0.0
 		cancel_knock()
-		body.velocity = Vector3.ZERO
-		return
+
+		if not held_slowed():
+			body.velocity = Vector3.ZERO
+			return
+		speed *= SLOWED_SPEED
 
 
 
@@ -5284,6 +5711,9 @@ func drive_velocity(delta: float, want: Vector3, speed: float, fighting: bool) -
 		return
 	var bsp: = move_speed()
 	var d: = delta * bsp
+	if _leap_charge_t > 0.0:
+		_tick_leap_tell(d)
+		return
 	if _leaping:
 		_tick_leap(d)
 		return
@@ -5327,6 +5757,11 @@ func drive_velocity(delta: float, want: Vector3, speed: float, fighting: bool) -
 			jv = _launch_v
 			jg = JUMP_G
 			t = _launch_total - air_t
+
+
+		var ck: = _cast_k()
+		jv *= ck
+		jg *= ck
 		air_h = maxf(jv * t - 0.5 * jg * t * t, 0.0)
 		body.velocity.y = (jv - jg * t) * bsp
 		if air_t <= 0.0:
@@ -5350,7 +5785,7 @@ func drive_velocity(delta: float, want: Vector3, speed: float, fighting: bool) -
 		var ev: = (evade_progress(u1) - evade_progress(u)) * _evade_dist / maxf(d, 0.0001)
 
 		var walk_fraction: = clampf((u1 - maxf(u, EVADE_BURST)) / maxf(d, 0.0001), 0.0, 1.0)
-		var walk: = want * (speed / SPRINT_MULT) * walk_fraction
+		var walk: = want * (speed / SPRINT_MULT) * walk_fraction * Dex.dist_scale
 		body.velocity.x = (evade_dir.x * ev + walk.x) * bsp
 		body.velocity.z = (evade_dir.z * ev + walk.z) * bsp
 		if is_instance_valid(opponent):
@@ -5409,8 +5844,16 @@ func drive_velocity(delta: float, want: Vector3, speed: float, fighting: bool) -
 				body.velocity.z = 0.0
 				return
 			var step: = 0.0
+			if _dash_water and _water_dash_leap_due():
+				_water_dash_leap()
+				return
 			if _dash_running or _dash_lunge_u >= 0.0:
 				step = _dash_pursue(d, delta, bsp)
+				if _dash_water and (_dash_lunge_u >= 0.0 or not _dash_running):
+
+
+					_water_dash_leap()
+					return
 			elif t_left > 0.0 and not settling:
 
 
@@ -5426,7 +5869,7 @@ func drive_velocity(delta: float, want: Vector3, speed: float, fighting: bool) -
 
 
 				var coast_v: float = float(_dash_run.peak) if not _dash_run.is_empty() else SA_TRAVEL_EXP * dash_speed
-				step = minf(coast_v * bsp * delta, _dash_coast)
+				step = minf(coast_v * (1.0 if not _dash_run.is_empty() else Dex.dist_scale) * bsp * delta, _dash_coast)
 				_dash_coast = maxf(_dash_coast - step, 0.0)
 				if _dash_coast > 0.0:
 					_dash_coasting = true
@@ -5450,13 +5893,13 @@ func drive_velocity(delta: float, want: Vector3, speed: float, fighting: bool) -
 			_dig_surface()
 	elif _lunge_t > 0.0:
 		_lunge_t -= d
-		body.velocity.x = _lunge_dir.x * LUNGE_SPEED * bsp
-		body.velocity.z = _lunge_dir.z * LUNGE_SPEED * bsp
+		body.velocity.x = _lunge_dir.x * LUNGE_SPEED * Dex.dist_scale * bsp
+		body.velocity.z = _lunge_dir.z * LUNGE_SPEED * Dex.dist_scale * bsp
 		_check_hit()
 	elif _arc_step_t > 0.0:
 
 		_arc_step_t -= d
-		var step: = ARC_STEP_SPEED
+		var step: = ARC_STEP_SPEED * Dex.dist_scale
 		if is_instance_valid(opponent):
 			var to_t: = opponent.global_position - body.global_position
 			to_t.y = 0.0
@@ -5470,14 +5913,16 @@ func drive_velocity(delta: float, want: Vector3, speed: float, fighting: bool) -
 		if _try_shore_transition(want):
 			_tick_pad_leap(d)
 			return
-		var travel: = want * speed
+
+
+		var travel: = want * speed * Dex.dist_scale
 		if fighting and walks() and not floats() and air_t <= 0.0 and body.is_on_floor()\
 		and can_act() and root_t <= 0.0 and trap_t <= 0.0 and _knock.length() <= 0.01:
 			var direction: = want.normalized()
 
 			if direction != Vector3.ZERO and _ground_direction != Vector3.ZERO\
 			and direction.dot(_ground_direction) <= 0.707107 and _turn_dust_cd <= 0.0\
-			and body._battle_ground_speed > speed * 0.5 and land_t <= 0.0:
+			and body._battle_ground_speed > speed * 0.5 * Dex.dist_scale and land_t <= 0.0:
 				body.squash = minf(body.squash, -0.18)
 				_turn_dust_cd = 0.18
 				body._vfx().turn_dust(body)
@@ -5518,6 +5963,13 @@ func _expire_meal() -> void :
 	for stat in _meal_seed:
 		stages[stat] = clampi(int(stages.get(stat, 0)) - int(_meal_seed[stat]), -6, 6)
 	_meal_seed.clear()
+
+func _ability_blocks(s: String) -> bool:
+	if not Abilities.blocks_status(body, s):
+		return false
+	Abilities.show(body, Abilities.ability_name(Abilities.id(body)) + "!", "normal")
+	return true
+
 
 func _meal_blocks(s: String) -> bool:
 	if body.mon == null or not body.mon.meal_blocks(s, Clock.minutes):

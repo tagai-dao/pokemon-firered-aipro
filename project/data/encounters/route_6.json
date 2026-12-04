@@ -31,7 +31,7 @@
     15,
     17
    ],
-   "weight": 10,
+   "weight": 0.3,
    "mode": "both",
    "time": "day",
    "behaviour": "passive"
@@ -76,7 +76,7 @@
     15,
     17
    ],
-   "weight": 12,
+   "weight": 0.3,
    "mode": "both",
    "time": "night",
    "behaviour": "passive"

@@ -7,10 +7,10 @@
    "node": "CeruleanGym",
    "scene": "res://scenes/interiors/cerulean/CeruleanGym.tscn",
    "rect": [
-    -13.0,
-    -11.0,
-    26.0,
-    22.0
+    -12.0,
+    -8.5,
+    24.0,
+    17.0
    ],
    "spawns": [
     "pw_gym_in"
@@ -21,10 +21,10 @@
    "node": "CeruleanHouse1",
    "scene": "res://scenes/interiors/cerulean/CeruleanHouse1.tscn",
    "rect": [
-    50.0,
-    -3.5,
-    12,
-    7
+    49.75,
+    -4.375,
+    12.5,
+    8.75
    ],
    "spawns": [
     "ce_house1_in"
@@ -32,27 +32,13 @@
    "next": []
   },
   {
-   "node": "CeruleanHouse5",
-   "scene": "res://scenes/interiors/cerulean/CeruleanHouse5.tscn",
-   "rect": [
-    106.0,
-    -3.5,
-    12,
-    7
-   ],
-   "spawns": [
-    "ce_house5_in"
-   ],
-   "next": []
-  },
-  {
    "node": "CeruleanHouse2",
    "scene": "res://scenes/interiors/cerulean/CeruleanHouse2.tscn",
    "rect": [
-    162.0,
-    -3.5,
-    12,
-    7
+    105.75,
+    -3.75,
+    12.5,
+    7.5
    ],
    "spawns": [
     "ce_house2_in"
@@ -63,10 +49,10 @@
    "node": "CeruleanHouse3",
    "scene": "res://scenes/interiors/cerulean/CeruleanHouse3.tscn",
    "rect": [
-    218.0,
-    -3.5,
-    12,
-    7
+    161.125,
+    -3.75,
+    13.75,
+    7.5
    ],
    "spawns": [
     "ce_house3_in"
@@ -77,10 +63,10 @@
    "node": "CeruleanHouse4",
    "scene": "res://scenes/interiors/cerulean/CeruleanHouse4.tscn",
    "rect": [
-    274.0,
-    -3.5,
-    12,
-    7
+    217.125,
+    -3.75,
+    13.75,
+    7.5
    ],
    "spawns": [
     "ce_house4_in"
@@ -88,13 +74,27 @@
    "next": []
   },
   {
+   "node": "CeruleanHouse5",
+   "scene": "res://scenes/interiors/cerulean/CeruleanHouse5.tscn",
+   "rect": [
+    273.125,
+    -3.75,
+    13.75,
+    7.5
+   ],
+   "spawns": [
+    "ce_house5_in"
+   ],
+   "next": []
+  },
+  {
    "node": "CeruleanHouse6",
    "scene": "res://scenes/interiors/cerulean/CeruleanHouse6.tscn",
    "rect": [
-    330.0,
-    -3.5,
-    12,
-    7
+    329.125,
+    -3.75,
+    13.75,
+    7.5
    ],
    "spawns": [
     "ce_house6_in"
@@ -105,10 +105,10 @@
    "node": "CeruleanHouse7",
    "scene": "res://scenes/interiors/cerulean/CeruleanHouse7.tscn",
    "rect": [
-    386.0,
-    -3.5,
-    12,
-    7
+    385.125,
+    -3.75,
+    13.75,
+    7.5
    ],
    "spawns": [
     "ce_house7_in"
@@ -147,10 +147,10 @@
    "node": "CeruleanBikeShop",
    "scene": "res://scenes/interiors/cerulean/CeruleanBikeShop.tscn",
    "rect": [
-    554.0,
-    -3.5,
-    12,
-    7
+    553.125,
+    -4.375,
+    13.75,
+    8.75
    ],
    "spawns": [
     "ce_bike_in"

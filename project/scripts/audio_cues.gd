@@ -52,6 +52,8 @@ const ZONE_MUSIC: = {
 	"route_16": "music/route_3", 
 	"route_17": "music/route_3", 
 	"route_18": "music/route_3", 
+
+	"route_23": "music/victory_road",
 }
 const ZONE_AMBIENCE: = {
 	"pallet_town": "sfx/ambience/amb_town", 
@@ -89,6 +91,7 @@ const ZONE_AMBIENCE: = {
 	"route_16": "sfx/ambience/amb_route", 
 	"route_17": "sfx/ambience/amb_route", 
 	"route_18": "sfx/ambience/amb_route", 
+	"route_23": "sfx/ambience/amb_route",
 }
 
 
@@ -132,6 +135,11 @@ const INTERIOR_MUSIC: = {
 	"MtMoonB1F": ["music/cave"], 
 	"MtMoonB2F": ["music/cave"], 
 	"MtMoonGrove": ["music/cave"], 
+
+
+	"VictoryRoad1F": ["music/cave"],
+	"VictoryRoad2F": ["music/cave"],
+	"VictoryRoad3F": ["music/cave"],
 
 
 	"PowerPlant": ["music/cave"], 
@@ -391,7 +399,14 @@ func _interior_slot(b: Node) -> String:
 	var chain = INTERIOR_MUSIC.get(String(b.name))
 	if chain is Array:
 		return Audio.resolve(chain)
-	return String(b.get_meta("music", "music/indoors"))
+
+	var slot: String = Audio.resolve(Array(String(b.get_meta("music", "music/indoors")).split("|")))
+
+
+
+	if slot == "music/indoors" and _outdoor_music != "":
+		return _outdoor_music
+	return slot
 
 
 
@@ -408,6 +423,7 @@ func _poll_interior(scene: Node) -> void :
 		return
 	var pos: = Vector2(p.global_position.x, p.global_position.z)
 	var area: = ""
+	var amb: = "sfx/ambience/amb_indoors"
 	for b in scene.get_children():
 		var room: = b.get_node_or_null("Room") as Node3D
 		if room == null:
@@ -418,9 +434,10 @@ func _poll_interior(scene: Node) -> void :
 		var r: = Rect2(Vector2(room.global_position.x, room.global_position.z) - size * 0.5, size)
 		if r.has_point(pos):
 			area = _interior_slot(b)
+			amb = String(b.get_meta("ambience", amb))
 			break
 	if area == "" or area == _interior_area:
 		return
 	_interior_area = area
 	Audio.set_area_music(area)
-	Audio.set_ambience("sfx/ambience/amb_indoors")
+	Audio.set_ambience(amb)

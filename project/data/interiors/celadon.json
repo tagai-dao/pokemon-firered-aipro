@@ -21,10 +21,10 @@
    "node": "CeladonPrizeRoom",
    "scene": "res://scenes/interiors/celadon/CeladonPrizeRoom.tscn",
    "rect": [
-    51.5,
-    -3.5,
-    9,
-    7
+    50.375,
+    -4.375,
+    11.25,
+    8.75
    ],
    "spawns": [
     "cl_prize_in"
@@ -35,10 +35,10 @@
    "node": "CeladonRestaurant",
    "scene": "res://scenes/interiors/celadon/CeladonRestaurant.tscn",
    "rect": [
-    104.5,
-    -4.0,
-    15,
-    8
+    105.125,
+    -3.75,
+    13.75,
+    7.5
    ],
    "spawns": [
     "cl_restaurant_in"
@@ -49,10 +49,10 @@
    "node": "CeladonHotel",
    "scene": "res://scenes/interiors/celadon/CeladonHotel.tscn",
    "rect": [
-    159.5,
-    -4.0,
-    17,
-    8
+    157.375,
+    -5.0,
+    21.25,
+    10.0
    ],
    "spawns": [
     "cl_hotel_in"
@@ -63,10 +63,10 @@
    "node": "CeladonRocketHouse",
    "scene": "res://scenes/interiors/celadon/CeladonRocketHouse.tscn",
    "rect": [
-    218.0,
-    -3.5,
-    12,
-    7
+    217.125,
+    -3.75,
+    13.75,
+    7.5
    ],
    "spawns": [
     "cl_house_in"

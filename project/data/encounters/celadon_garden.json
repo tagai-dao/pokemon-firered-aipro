@@ -6,8 +6,8 @@
   {
    "species": "Oddish",
    "level_range": [
-    14,
-    18
+    21,
+    25
    ],
    "weight": 40,
    "mode": "both",
@@ -17,8 +17,8 @@
   {
    "species": "Bellsprout",
    "level_range": [
-    14,
-    18
+    21,
+    25
    ],
    "weight": 40,
    "mode": "both",
@@ -28,8 +28,8 @@
   {
    "species": "Gloom",
    "level_range": [
-    18,
-    22
+    25,
+    29
    ],
    "weight": 15,
    "mode": "both",
@@ -39,8 +39,8 @@
   {
    "species": "Weepinbell",
    "level_range": [
-    18,
-    22
+    25,
+    29
    ],
    "weight": 15,
    "mode": "both",
@@ -50,8 +50,8 @@
   {
    "species": "Paras",
    "level_range": [
-    16,
-    20
+    23,
+    27
    ],
    "weight": 15,
    "mode": "both",
@@ -61,8 +61,8 @@
   {
    "species": "Exeggcute",
    "level_range": [
-    20,
-    24
+    27,
+    31
    ],
    "weight": 6,
    "mode": "both",
@@ -72,8 +72,8 @@
   {
    "species": "Tangela",
    "level_range": [
-    20,
-    24
+    27,
+    31
    ],
    "weight": 3,
    "mode": "both",

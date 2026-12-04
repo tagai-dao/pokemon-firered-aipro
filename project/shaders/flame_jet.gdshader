@@ -104,7 +104,7 @@ void fragment() {
 	float yy = clamp(y / max(r1, 0.01), -1.0, 1.0);
 	float spine = 1.0 - smoothstep(0.0, 0.55, abs(yy));
 	col *= 0.62 + 0.5 * smoothstep(-0.3, 1.0, yy);
-	col = mix(col, col * vec3(0.78, 0.32, 0.18), smoothstep(0.0, -1.0, yy) * 0.5);
+	col = mix(col, col * vec3(0.78, 0.32, 0.18), (1.0 - smoothstep(-1.0, 0.0, yy)) * 0.5);
 	col = mix(col, vec3(1.0, 0.95, 0.7), spine * 0.16);
 	col *= 1.0 + 0.3 * flick * tip;  // the far tip breathes hotter/cooler
 	col = mix(col, vec3(1.0, 1.0, 0.85), core);

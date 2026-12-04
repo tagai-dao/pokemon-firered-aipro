@@ -36,6 +36,8 @@ extends AiBrain
 
 
 
+
+
 var _idle_t: = 0.0
 var _ready_t: = 0.0
 var _ready_wait: = -1.0
@@ -90,7 +92,23 @@ func steer(_c, d: float, dir: Vector3, side_v: Vector3, b: Vector2, _low_hp: boo
 		return side_v.normalized() * 0.6
 	if d > b.x * 1.15:
 		return (dir + side_v * 0.3).normalized()
-	return want
+	return _orbit(side_v, want, delta)
+
+
+var _orbit_sign: = 1.0
+var _orbit_t: = 0.0
+
+
+
+func _orbit(side_v: Vector3, want: Vector3, delta: float) -> Vector3:
+	var o: = float(p.get("orbit", 0.0))
+	if o <= 0.0 or side_v.length_squared() < 0.0001:
+		return want
+	_orbit_t -= delta
+	if _orbit_t <= 0.0:
+		_orbit_t = randf_range(2.0, 4.0)
+		_orbit_sign = - _orbit_sign if randf() < 0.6 else _orbit_sign
+	return (side_v.normalized() * _orbit_sign * o + want * (1.0 - o)).limit_length(1.0)
 
 
 

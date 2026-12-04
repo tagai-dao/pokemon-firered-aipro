@@ -26,7 +26,7 @@ def strings(tree):
 
 
 catalog = {}
-for name in ('zh_CN_draft', 'zh_CN_dialogue', 'zh_CN'):
+for name in ('zh_CN_draft', 'zh_CN_dialogue', 'zh_CN', 'zh_CN_upstream_072'):
     catalog.update({canonical(k): v for k, v in json.loads((data / 'i18n' / (name + '.json')).read_text()).items()})
 lines = set()
 for path in data.rglob('*.json'):

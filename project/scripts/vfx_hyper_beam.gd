@@ -120,7 +120,7 @@ func _process(_delta: float) -> void :
 	var len: = maxf(axis.length(), 0.2)
 	var ax: = axis / len
 	var travel: float = maxf(art.travel, 0.05)
-	var head: = clampf(fl / travel, 0.0, 1.0)
+	var head: float = art._front_t()
 	var tail: = clampf((fl - art.dur) / art.RETRACT, 0.0, 1.0) if fl > art.dur else 0.0
 	var bw: = 0.4 * maxf(h, 0.6)
 	if head > tail + 0.002:

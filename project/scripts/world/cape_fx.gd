@@ -9,6 +9,7 @@ const TransitionVisual := preload("res://scripts/aipro_model_visual.gd")
 
 const SerumAura: = preload("res://scripts/world/serum_aura.gd")
 const MonScript: = preload("res://scripts/stats/mon.gd")
+const CaptureFX: = preload("res://scripts/capture_fx.gd")
 const SERUM_NAME: = "SerumAura"
 
 
@@ -33,6 +34,23 @@ static func serum_drain(c: Node3D) -> void :
 	if a != null:
 		a.drain(1.6)
 	await Engine.get_main_loop().create_timer(1.8).timeout
+
+
+
+
+
+static func misty_catch(misty: Node3D, gy: Node3D) -> void :
+	if not is_instance_valid(misty) or not is_instance_valid(gy):
+		return
+	if misty.has_method("face"):
+		misty.face(gy.global_position - misty.global_position)
+	Battle.trainer_callout(misty, "Go, POKé BALL!")
+	var ball = await CaptureFX.throw_and_wobble(Game, gy.get_parent(), misty.global_position + Vector3(0, 1.2, 0),
+		gy, "poke_ball", 3)
+	if ball != null:
+		await CaptureFX.success(Game, ball)
+	if is_instance_valid(gy):
+		gy.queue_free()
 
 
 
@@ -85,10 +103,12 @@ static func eruption(gy: Node3D) -> void :
 
 
 
-static func spawn_starmie(misty: Node3D) -> Node3D:
+
+
+static func spawn_starmie(misty: Node3D, offset: = Vector3(3.2, 0, 0.0)) -> Node3D:
 	var m = MonScript.create("Starmie", 21)
 	m.owner = "Misty"
-	var pos: = misty.global_position + Vector3(3.2, 0, 0.0)
+	var pos: = misty.global_position + offset
 	var s = Encounters.spawn_mon(m, misty.get_parent(), pos, false)
 	s.mode = Creature.Mode.IDLE
 	s.facing = Vector3.RIGHT

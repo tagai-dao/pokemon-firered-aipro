@@ -1,8 +1,9 @@
 {
- "_doc": "The CYCLING ROAD (bicycle only): world rects [x, z, w, d] where, with a BICYCLE in the bag, the rider is put on it and cannot get off, ride a Pokemon (no fly, no surf) or walk. Route 16's west corridor and leg, all of Route 17, Route 18 up to its walkers' lot (x 244). Without a bicycle nothing is forced (a checkpoint or old save inside must never soft-lock).",
+ "_doc": "The CYCLING ROAD (bicycle only): world rects [x, z, w, d] where, with a BICYCLE in the bag, the rider is put on it and cannot get off, ride a Pokemon (no fly, no surf) or walk. Route 16's bikers' road (fence to forest), its leg and lot, all of Route 17, Route 18 west of its gate (FRLG's sand road: the field, Drowsy Hollow, the sea road up to the gate's west door at x 255.4, but not the Bird Keepers' lot south of it). Without a bicycle nothing is forced (a checkpoint or old save inside must never soft-lock).",
  "rects": [
-  [168.0, -262.5, 45.0, 16.5],
+  [168.0, -264.5, 45.0, 18.5],
   [168.0, -246.0, 48.0, 320.0],
-  [168.0, 74.0, 76.0, 40.0]
+  [168.0, 74.0, 64.0, 40.0],
+  [232.0, 74.0, 23.4, 22.8]
  ]
 }

@@ -56,9 +56,9 @@
    "scene": "res://scenes/interiors/pallet/Lab.tscn",
    "rect": [
     113.4,
-    -8.0,
+    -7.0,
     13.2,
-    16
+    14
    ],
    "spawns": [
     "lab"

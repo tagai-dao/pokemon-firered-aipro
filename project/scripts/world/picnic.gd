@@ -431,8 +431,10 @@ func _find_wild() -> Node3D:
 
 
 
-func _is_sociable(w: Node) -> bool:
-	return int(w.get("behaviour")) == 0
+
+
+static func _is_sociable(w: Object) -> bool:
+	return int(w.get("behaviour")) == 0 and String(w.get("static_uid")) == ""
 
 
 

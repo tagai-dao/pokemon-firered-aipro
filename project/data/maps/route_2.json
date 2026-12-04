@@ -101303,6 +101303,12 @@
  "statics": [
   {
    "uid": "r2_pidgeotto",
+   "moves": [
+    "tackle",
+    "gust",
+    "quick_attack",
+    "air_slash"
+   ],
    "species": "Pidgeotto",
    "level": 15.0,
    "pos": [

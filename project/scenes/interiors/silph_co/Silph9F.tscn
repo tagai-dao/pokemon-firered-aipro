@@ -1,32 +1,32 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://m7wldfr8fec3" path="res://scripts/room.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://bpx1ckyte6svi" path="res://assets/textures/interior/floor_lab.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://bhopn6ufrfh6w" path="res://assets/textures/interior/wall_lab.png" id="3"]
-[ext_resource type="Script" uid="uid://bb4cnwqjekehv" path="res://scripts/prop.gd" id="4"]
-[ext_resource type="Texture2D" uid="uid://v721ufpnetbw" path="res://assets/textures/interior/wall_steel.png" id="5"]
-[ext_resource type="Script" uid="uid://d1l5p7hown3so" path="res://scripts/interiors/prop_model.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/floor_lab.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/wall_lab.png" id="3"]
+[ext_resource type="Script" path="res://scripts/prop.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/wall_steel.png" id="5"]
+[ext_resource type="Script" path="res://scripts/interiors/prop_model.gd" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="7"]
-[ext_resource type="Texture2D" uid="uid://cerermfgsa1w8" path="res://assets/sprites/npc_scientist.png" id="8"]
-[ext_resource type="Texture2D" uid="uid://8vy80ugtrobf" path="res://assets/sprites/npc_woman.png" id="9"]
-[ext_resource type="Script" uid="uid://cg51640j4full" path="res://scripts/trainer.gd" id="10"]
-[ext_resource type="Texture2D" uid="uid://voyoq2xgwg3k" path="res://assets/sprites/npc_rocket_m.png" id="11"]
-[ext_resource type="Texture2D" uid="uid://d0qiiymb47f5t" path="res://assets/sprites/npc_archer.png" id="12"]
-[ext_resource type="Script" uid="uid://b56bfhjgn1v0s" path="res://scripts/interiors/silph_lift.gd" id="13"]
-[ext_resource type="Script" uid="uid://da5c71fhy1ps8" path="res://scripts/interiors/silph_security_door.gd" id="14"]
-[ext_resource type="Script" uid="uid://bn1xelel27n1b" path="res://scripts/interiors/silph_materials.gd" id="15"]
-[ext_resource type="Script" uid="uid://cfra8s1cw4euk" path="res://scripts/world/sign_post.gd" id="16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_scientist.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_woman.png" id="9"]
+[ext_resource type="Script" path="res://scripts/trainer.gd" id="10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_rocket_m.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_archer.png" id="12"]
+[ext_resource type="Script" path="res://scripts/interiors/silph_lift.gd" id="13"]
+[ext_resource type="Script" path="res://scripts/interiors/silph_security_door.gd" id="14"]
+[ext_resource type="Script" path="res://scripts/interiors/silph_materials.gd" id="15"]
+[ext_resource type="Script" path="res://scripts/world/sign_post.gd" id="16"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="17"]
-[ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="18"]
+[ext_resource type="Script" path="res://scripts/spawn_point.gd" id="18"]
 
-[node name="Silph9F" type="Node3D" unique_id=203424761]
+[node name="Silph9F" type="Node3D" unique_id=34178970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 448, 0, 0)
 metadata/music = "music/silph_co"
 metadata/env = "res://resources/look/silph_co_env.tres"
 metadata/location_name = "SILPH CO. / 9F"
 metadata/sun_scale = 0.2
 
-[node name="Room" type="Node3D" parent="." unique_id=1638650511]
+[node name="Room" type="Node3D" parent="." unique_id=454630056]
 script = ExtResource("1")
 size = Vector2(32, 32)
 floor_texture = ExtResource("2")
@@ -40,9 +40,9 @@ stairwell_open_south = true
 wainscot_height = 0.6
 wainscot_color = Color(0.34, 0.47, 0.59, 1)
 
-[node name="Props" type="Node3D" parent="." unique_id=1247161670]
+[node name="Props" type="Node3D" parent="." unique_id=1372493672]
 
-[node name="CoreWall0" type="Node3D" parent="Props" unique_id=58499126]
+[node name="CoreWall0" type="Node3D" parent="Props" unique_id=209208890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.35, 0, -9.2)
 script = ExtResource("4")
 size = Vector3(15.3, 2, 0.22)
@@ -51,7 +51,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="CoreWall1" type="Node3D" parent="Props" unique_id=1681861028]
+[node name="CoreWall1" type="Node3D" parent="Props" unique_id=1823046954]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0, -9.2)
 script = ExtResource("4")
 size = Vector3(2.7, 2, 0.22)
@@ -60,7 +60,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="CoreWall2" type="Node3D" parent="Props" unique_id=385460079]
+[node name="CoreWall2" type="Node3D" parent="Props" unique_id=333128824]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, -9.2)
 script = ExtResource("4")
 size = Vector3(9, 2, 0.22)
@@ -69,7 +69,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="Partition3" type="Node3D" parent="Props" unique_id=1214036517]
+[node name="Partition3" type="Node3D" parent="Props" unique_id=294358500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 0, -9)
 script = ExtResource("4")
 size = Vector3(13.6, 1.25, 0.18)
@@ -78,7 +78,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="PartitionCap3" type="Node3D" parent="Props" unique_id=1831948501]
+[node name="PartitionCap3" type="Node3D" parent="Props" unique_id=978187731]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 1.25, -9)
 script = ExtResource("4")
 size = Vector3(13.64, 0.08, 0.22)
@@ -87,7 +87,7 @@ texture = ExtResource("5")
 collide = false
 fade_when_blocking = true
 
-[node name="Partition5" type="Node3D" parent="Props" unique_id=290225124]
+[node name="Partition5" type="Node3D" parent="Props" unique_id=992237584]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 0, 1.4)
 script = ExtResource("4")
 size = Vector3(13.6, 1.25, 0.18)
@@ -96,7 +96,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="PartitionCap5" type="Node3D" parent="Props" unique_id=1820695362]
+[node name="PartitionCap5" type="Node3D" parent="Props" unique_id=64591202]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 1.25, 1.4)
 script = ExtResource("4")
 size = Vector3(13.64, 0.08, 0.22)
@@ -105,7 +105,7 @@ texture = ExtResource("5")
 collide = false
 fade_when_blocking = true
 
-[node name="Partition7" type="Node3D" parent="Props" unique_id=1535542784]
+[node name="Partition7" type="Node3D" parent="Props" unique_id=457582357]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.2, 0, -3.8)
 script = ExtResource("4")
 size = Vector3(0.18, 1.25, 10.4)
@@ -114,7 +114,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="PartitionCap7" type="Node3D" parent="Props" unique_id=249535041]
+[node name="PartitionCap7" type="Node3D" parent="Props" unique_id=298444846]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.2, 1.25, -3.8)
 script = ExtResource("4")
 size = Vector3(0.22, 0.08, 10.44)
@@ -123,7 +123,7 @@ texture = ExtResource("5")
 collide = false
 fade_when_blocking = true
 
-[node name="Partition9" type="Node3D" parent="Props" unique_id=1124304273]
+[node name="Partition9" type="Node3D" parent="Props" unique_id=1720695759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -6.15)
 script = ExtResource("4")
 size = Vector3(0.18, 1.25, 5.7)
@@ -132,7 +132,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="PartitionCap9" type="Node3D" parent="Props" unique_id=933816406]
+[node name="PartitionCap9" type="Node3D" parent="Props" unique_id=1542008010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.25, -6.15)
 script = ExtResource("4")
 size = Vector3(0.22, 0.08, 5.74)
@@ -141,7 +141,7 @@ texture = ExtResource("5")
 collide = false
 fade_when_blocking = true
 
-[node name="Partition11" type="Node3D" parent="Props" unique_id=746737646]
+[node name="Partition11" type="Node3D" parent="Props" unique_id=197188080]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 0.15)
 script = ExtResource("4")
 size = Vector3(0.18, 1.25, 2.5)
@@ -150,7 +150,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="PartitionCap11" type="Node3D" parent="Props" unique_id=1940089919]
+[node name="PartitionCap11" type="Node3D" parent="Props" unique_id=398554466]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.25, 0.15)
 script = ExtResource("4")
 size = Vector3(0.22, 0.08, 2.54)
@@ -159,7 +159,7 @@ texture = ExtResource("5")
 collide = false
 fade_when_blocking = true
 
-[node name="Partition13" type="Node3D" parent="Props" unique_id=718869764]
+[node name="Partition13" type="Node3D" parent="Props" unique_id=742344991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -9)
 script = ExtResource("4")
 size = Vector3(1.8, 1.25, 0.18)
@@ -168,7 +168,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="PartitionCap13" type="Node3D" parent="Props" unique_id=1454917012]
+[node name="PartitionCap13" type="Node3D" parent="Props" unique_id=124393068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.25, -9)
 script = ExtResource("4")
 size = Vector3(1.84, 0.08, 0.22)
@@ -177,7 +177,7 @@ texture = ExtResource("5")
 collide = false
 fade_when_blocking = true
 
-[node name="Partition15" type="Node3D" parent="Props" unique_id=1664691505]
+[node name="Partition15" type="Node3D" parent="Props" unique_id=1402665114]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 0, -9)
 script = ExtResource("4")
 size = Vector3(8.2, 1.25, 0.18)
@@ -186,7 +186,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="PartitionCap15" type="Node3D" parent="Props" unique_id=572588815]
+[node name="PartitionCap15" type="Node3D" parent="Props" unique_id=562606502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 1.25, -9)
 script = ExtResource("4")
 size = Vector3(8.24, 0.08, 0.22)
@@ -195,7 +195,7 @@ texture = ExtResource("5")
 collide = false
 fade_when_blocking = true
 
-[node name="Partition17" type="Node3D" parent="Props" unique_id=809956532]
+[node name="Partition17" type="Node3D" parent="Props" unique_id=1555682815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, 1.4)
 script = ExtResource("4")
 size = Vector3(13.6, 1.25, 0.18)
@@ -204,7 +204,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="PartitionCap17" type="Node3D" parent="Props" unique_id=659899964]
+[node name="PartitionCap17" type="Node3D" parent="Props" unique_id=1265593365]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 1.25, 1.4)
 script = ExtResource("4")
 size = Vector3(13.64, 0.08, 0.22)
@@ -213,7 +213,7 @@ texture = ExtResource("5")
 collide = false
 fade_when_blocking = true
 
-[node name="Partition19" type="Node3D" parent="Props" unique_id=412155449]
+[node name="Partition19" type="Node3D" parent="Props" unique_id=132726267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -8.8)
 script = ExtResource("4")
 size = Vector3(0.18, 1.25, 0.4)
@@ -222,7 +222,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="PartitionCap19" type="Node3D" parent="Props" unique_id=576735299]
+[node name="PartitionCap19" type="Node3D" parent="Props" unique_id=2087813598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.25, -8.8)
 script = ExtResource("4")
 size = Vector3(0.22, 0.08, 0.44)
@@ -231,7 +231,7 @@ texture = ExtResource("5")
 collide = false
 fade_when_blocking = true
 
-[node name="Partition21" type="Node3D" parent="Props" unique_id=1993863289]
+[node name="Partition21" type="Node3D" parent="Props" unique_id=1609632429]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -4.85)
 script = ExtResource("4")
 size = Vector3(0.18, 1.25, 3.1)
@@ -240,7 +240,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="PartitionCap21" type="Node3D" parent="Props" unique_id=1834018964]
+[node name="PartitionCap21" type="Node3D" parent="Props" unique_id=369836815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.25, -4.85)
 script = ExtResource("4")
 size = Vector3(0.22, 0.08, 3.14)
@@ -249,7 +249,7 @@ texture = ExtResource("5")
 collide = false
 fade_when_blocking = true
 
-[node name="Partition23" type="Node3D" parent="Props" unique_id=1105449211]
+[node name="Partition23" type="Node3D" parent="Props" unique_id=1282325841]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 0.15)
 script = ExtResource("4")
 size = Vector3(0.18, 1.25, 2.5)
@@ -258,7 +258,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="PartitionCap23" type="Node3D" parent="Props" unique_id=2119781398]
+[node name="PartitionCap23" type="Node3D" parent="Props" unique_id=551567264]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.25, 0.15)
 script = ExtResource("4")
 size = Vector3(0.22, 0.08, 2.54)
@@ -267,7 +267,7 @@ texture = ExtResource("5")
 collide = false
 fade_when_blocking = true
 
-[node name="Partition25" type="Node3D" parent="Props" unique_id=474414501]
+[node name="Partition25" type="Node3D" parent="Props" unique_id=1104788057]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2, 0, -3.8)
 script = ExtResource("4")
 size = Vector3(0.18, 1.25, 10.4)
@@ -276,7 +276,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="PartitionCap25" type="Node3D" parent="Props" unique_id=1598317158]
+[node name="PartitionCap25" type="Node3D" parent="Props" unique_id=368552893]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2, 1.25, -3.8)
 script = ExtResource("4")
 size = Vector3(0.22, 0.08, 10.44)
@@ -285,7 +285,7 @@ texture = ExtResource("5")
 collide = false
 fade_when_blocking = true
 
-[node name="Partition27" type="Node3D" parent="Props" unique_id=600976491]
+[node name="Partition27" type="Node3D" parent="Props" unique_id=554593196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.15, 0, 4.6)
 script = ExtResource("4")
 size = Vector3(14.1, 1.25, 0.18)
@@ -294,7 +294,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="PartitionCap27" type="Node3D" parent="Props" unique_id=2053810254]
+[node name="PartitionCap27" type="Node3D" parent="Props" unique_id=266620070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.15, 1.25, 4.6)
 script = ExtResource("4")
 size = Vector3(14.14, 0.08, 0.22)
@@ -303,7 +303,7 @@ texture = ExtResource("5")
 collide = false
 fade_when_blocking = true
 
-[node name="Partition29" type="Node3D" parent="Props" unique_id=982264913]
+[node name="Partition29" type="Node3D" parent="Props" unique_id=2014176413]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.15, 0, 4.6)
 script = ExtResource("4")
 size = Vector3(14.1, 1.25, 0.18)
@@ -312,7 +312,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="PartitionCap29" type="Node3D" parent="Props" unique_id=766588168]
+[node name="PartitionCap29" type="Node3D" parent="Props" unique_id=2039738412]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.15, 1.25, 4.6)
 script = ExtResource("4")
 size = Vector3(14.14, 0.08, 0.22)
@@ -321,7 +321,7 @@ texture = ExtResource("5")
 collide = false
 fade_when_blocking = true
 
-[node name="Partition31" type="Node3D" parent="Props" unique_id=1745245019]
+[node name="Partition31" type="Node3D" parent="Props" unique_id=713606844]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15.2)
 script = ExtResource("4")
 size = Vector3(30.4, 1.25, 0.18)
@@ -330,7 +330,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="PartitionCap31" type="Node3D" parent="Props" unique_id=1568568112]
+[node name="PartitionCap31" type="Node3D" parent="Props" unique_id=1043038565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 15.2)
 script = ExtResource("4")
 size = Vector3(30.44, 0.08, 0.22)
@@ -339,7 +339,7 @@ texture = ExtResource("5")
 collide = false
 fade_when_blocking = true
 
-[node name="Partition33" type="Node3D" parent="Props" unique_id=1773446962]
+[node name="Partition33" type="Node3D" parent="Props" unique_id=105253452]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.2, 0, 9.9)
 script = ExtResource("4")
 size = Vector3(0.18, 1.25, 10.6)
@@ -348,7 +348,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="PartitionCap33" type="Node3D" parent="Props" unique_id=1473360682]
+[node name="PartitionCap33" type="Node3D" parent="Props" unique_id=2097959839]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.2, 1.25, 9.9)
 script = ExtResource("4")
 size = Vector3(0.22, 0.08, 10.64)
@@ -357,7 +357,7 @@ texture = ExtResource("5")
 collide = false
 fade_when_blocking = true
 
-[node name="Partition35" type="Node3D" parent="Props" unique_id=319091945]
+[node name="Partition35" type="Node3D" parent="Props" unique_id=583567863]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2, 0, 9.9)
 script = ExtResource("4")
 size = Vector3(0.18, 1.25, 10.6)
@@ -366,7 +366,7 @@ texture = ExtResource("3")
 tex_scale = 0.5
 fade_when_blocking = true
 
-[node name="PartitionCap35" type="Node3D" parent="Props" unique_id=1596977239]
+[node name="PartitionCap35" type="Node3D" parent="Props" unique_id=1520112404]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2, 1.25, 9.9)
 script = ExtResource("4")
 size = Vector3(0.22, 0.08, 10.64)
@@ -375,7 +375,7 @@ texture = ExtResource("5")
 collide = false
 fade_when_blocking = true
 
-[node name="Furniture0" type="Node3D" parent="Props" unique_id=785352195]
+[node name="Furniture0" type="Node3D" parent="Props" unique_id=1735443648]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.52, 0, -8.27)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -383,14 +383,14 @@ model = "ship_kit/table01"
 model_stretch = Vector3(1.04, 1.0472727, 0.44)
 collide = false
 
-[node name="FurnitureCollision0" type="Node3D" parent="Props" unique_id=1963642960]
+[node name="FurnitureCollision0" type="Node3D" parent="Props" unique_id=1893121596]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.52, 0, -8.27)
 visible = false
 script = ExtResource("4")
 size = Vector3(2.6, 0.72, 1.1)
 color = Color(0, 0, 0, 1)
 
-[node name="Furniture1" type="Node3D" parent="Props" unique_id=2000555397]
+[node name="Furniture1" type="Node3D" parent="Props" unique_id=364736764]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.72, 0, -8.27)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -398,14 +398,14 @@ model = "ship_kit/table01"
 model_stretch = Vector3(1.04, 1.0472727, 0.44)
 collide = false
 
-[node name="FurnitureCollision1" type="Node3D" parent="Props" unique_id=1025865737]
+[node name="FurnitureCollision1" type="Node3D" parent="Props" unique_id=62046526]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.72, 0, -8.27)
 visible = false
 script = ExtResource("4")
 size = Vector3(2.6, 0.72, 1.1)
 color = Color(0, 0, 0, 1)
 
-[node name="Furniture2" type="Node3D" parent="Props" unique_id=262641241]
+[node name="Furniture2" type="Node3D" parent="Props" unique_id=934013873]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.27, 0, -4.47)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -414,14 +414,14 @@ rot = 90.0
 model_stretch = Vector3(1.0496184, 0.9126984, 1.2585813)
 collide = false
 
-[node name="FurnitureCollision2" type="Node3D" parent="Props" unique_id=200280123]
+[node name="FurnitureCollision2" type="Node3D" parent="Props" unique_id=631215678]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.27, 0, -4.47)
 visible = false
 script = ExtResource("4")
 size = Vector3(1.1, 1.15, 1.1)
 color = Color(0, 0, 0, 1)
 
-[node name="Furniture3" type="Node3D" parent="Props" unique_id=1634763022]
+[node name="Furniture3" type="Node3D" parent="Props" unique_id=1486771168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.87, 0, 0.33)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -429,14 +429,14 @@ model = "ship_kit/plant01"
 model_stretch = Vector3(0.7, 0.9734513, 0.35)
 collide = false
 
-[node name="FurnitureCollision3" type="Node3D" parent="Props" unique_id=1729288662]
+[node name="FurnitureCollision3" type="Node3D" parent="Props" unique_id=905780707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.87, 0, 0.33)
 visible = false
 script = ExtResource("4")
 size = Vector3(0.7, 1.1, 0.7)
 color = Color(0, 0, 0, 1)
 
-[node name="Furniture4" type="Node3D" parent="Props" unique_id=1028599157]
+[node name="Furniture4" type="Node3D" parent="Props" unique_id=895427471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.87, 0, 0.33)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -444,14 +444,14 @@ model = "ship_kit/plant01"
 model_stretch = Vector3(0.7, 0.9734513, 0.35)
 collide = false
 
-[node name="FurnitureCollision4" type="Node3D" parent="Props" unique_id=333317015]
+[node name="FurnitureCollision4" type="Node3D" parent="Props" unique_id=946858440]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.87, 0, 0.33)
 visible = false
 script = ExtResource("4")
 size = Vector3(0.7, 1.1, 0.7)
 color = Color(0, 0, 0, 1)
 
-[node name="Furniture5" type="Node3D" parent="Props" unique_id=452595722]
+[node name="Furniture5" type="Node3D" parent="Props" unique_id=1956522410]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.33, 0, -4.47)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -460,14 +460,14 @@ rot = 90.0
 model_stretch = Vector3(1.0496184, 0.9126984, 1.2585813)
 collide = false
 
-[node name="FurnitureCollision5" type="Node3D" parent="Props" unique_id=1761100406]
+[node name="FurnitureCollision5" type="Node3D" parent="Props" unique_id=1620996559]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.33, 0, -4.47)
 visible = false
 script = ExtResource("4")
 size = Vector3(1.1, 1.15, 1.1)
 color = Color(0, 0, 0, 1)
 
-[node name="Furniture6" type="Node3D" parent="Props" unique_id=647376641]
+[node name="Furniture6" type="Node3D" parent="Props" unique_id=729511491]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.33, 0, -2.07)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -476,14 +476,14 @@ rot = 90.0
 model_stretch = Vector3(1.0496184, 0.9126984, 1.2585813)
 collide = false
 
-[node name="FurnitureCollision6" type="Node3D" parent="Props" unique_id=1772083972]
+[node name="FurnitureCollision6" type="Node3D" parent="Props" unique_id=1411348446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.33, 0, -2.07)
 visible = false
 script = ExtResource("4")
 size = Vector3(1.1, 1.15, 1.1)
 color = Color(0, 0, 0, 1)
 
-[node name="Furniture7" type="Node3D" parent="Props" unique_id=646106613]
+[node name="Furniture7" type="Node3D" parent="Props" unique_id=1661012788]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.33, 0, -5.87)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -492,14 +492,14 @@ rot = 90.0
 model_stretch = Vector3(1.0496184, 0.9126984, 1.2585813)
 collide = false
 
-[node name="FurnitureCollision7" type="Node3D" parent="Props" unique_id=839295767]
+[node name="FurnitureCollision7" type="Node3D" parent="Props" unique_id=678130589]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.33, 0, -5.87)
 visible = false
 script = ExtResource("4")
 size = Vector3(1.1, 1.15, 1.1)
 color = Color(0, 0, 0, 1)
 
-[node name="Furniture8" type="Node3D" parent="Props" unique_id=1674110022]
+[node name="Furniture8" type="Node3D" parent="Props" unique_id=694615713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.53, 0, -4.47)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -508,14 +508,14 @@ rot = 90.0
 model_stretch = Vector3(1.0496184, 0.9126984, 1.2585813)
 collide = false
 
-[node name="FurnitureCollision8" type="Node3D" parent="Props" unique_id=41337135]
+[node name="FurnitureCollision8" type="Node3D" parent="Props" unique_id=497359865]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.53, 0, -4.47)
 visible = false
 script = ExtResource("4")
 size = Vector3(1.1, 1.15, 1.1)
 color = Color(0, 0, 0, 1)
 
-[node name="Furniture9" type="Node3D" parent="Props" unique_id=1142677549]
+[node name="Furniture9" type="Node3D" parent="Props" unique_id=876112861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.93, 0, -3.07)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -524,14 +524,14 @@ rot = 90.0
 model_stretch = Vector3(1.0496184, 0.9126984, 1.2585813)
 collide = false
 
-[node name="FurnitureCollision9" type="Node3D" parent="Props" unique_id=782662723]
+[node name="FurnitureCollision9" type="Node3D" parent="Props" unique_id=1655485274]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.93, 0, -3.07)
 visible = false
 script = ExtResource("4")
 size = Vector3(1.1, 1.15, 1.1)
 color = Color(0, 0, 0, 1)
 
-[node name="Furniture10" type="Node3D" parent="Props" unique_id=1292348346]
+[node name="Furniture10" type="Node3D" parent="Props" unique_id=1665971901]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.08, 0, -8.27)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -540,14 +540,14 @@ rot = 90.0
 model_stretch = Vector3(1.4666667, 1.4222223, 0.94545454)
 collide = false
 
-[node name="FurnitureCollision10" type="Node3D" parent="Props" unique_id=1104363285]
+[node name="FurnitureCollision10" type="Node3D" parent="Props" unique_id=1775504636]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.08, 0, -8.27)
 visible = false
 script = ExtResource("4")
 size = Vector3(2.6, 0.8, 1.1)
 color = Color(0, 0, 0, 1)
 
-[node name="Furniture11" type="Node3D" parent="Props" unique_id=2058950468]
+[node name="Furniture11" type="Node3D" parent="Props" unique_id=1219769805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.93, 0, 0.33)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -555,14 +555,14 @@ model = "ship_kit/plant01"
 model_stretch = Vector3(0.7, 0.9734513, 0.35)
 collide = false
 
-[node name="FurnitureCollision11" type="Node3D" parent="Props" unique_id=2108405832]
+[node name="FurnitureCollision11" type="Node3D" parent="Props" unique_id=1882990267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.93, 0, 0.33)
 visible = false
 script = ExtResource("4")
 size = Vector3(0.7, 1.1, 0.7)
 color = Color(0, 0, 0, 1)
 
-[node name="Furniture12" type="Node3D" parent="Props" unique_id=1497074828]
+[node name="Furniture12" type="Node3D" parent="Props" unique_id=553895176]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.93, 0, 0.33)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -570,14 +570,14 @@ model = "ship_kit/plant01"
 model_stretch = Vector3(0.7, 0.9734513, 0.35)
 collide = false
 
-[node name="FurnitureCollision12" type="Node3D" parent="Props" unique_id=1757058549]
+[node name="FurnitureCollision12" type="Node3D" parent="Props" unique_id=343516982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.93, 0, 0.33)
 visible = false
 script = ExtResource("4")
 size = Vector3(0.7, 1.1, 0.7)
 color = Color(0, 0, 0, 1)
 
-[node name="Furniture13" type="Node3D" parent="Props" unique_id=513859634]
+[node name="Furniture13" type="Node3D" parent="Props" unique_id=18269075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.52, 0, 5.93)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -585,14 +585,14 @@ model = "ship_kit/table01"
 model_stretch = Vector3(1.04, 1.0472727, 0.44)
 collide = false
 
-[node name="FurnitureCollision13" type="Node3D" parent="Props" unique_id=1804577355]
+[node name="FurnitureCollision13" type="Node3D" parent="Props" unique_id=640414591]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.52, 0, 5.93)
 visible = false
 script = ExtResource("4")
 size = Vector3(2.6, 0.72, 1.1)
 color = Color(0, 0, 0, 1)
 
-[node name="Furniture14" type="Node3D" parent="Props" unique_id=1524756865]
+[node name="Furniture14" type="Node3D" parent="Props" unique_id=1649255381]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.72, 0, 5.93)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -600,14 +600,14 @@ model = "ship_kit/table01"
 model_stretch = Vector3(1.04, 1.0472727, 0.44)
 collide = false
 
-[node name="FurnitureCollision14" type="Node3D" parent="Props" unique_id=1852686531]
+[node name="FurnitureCollision14" type="Node3D" parent="Props" unique_id=1709457579]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.72, 0, 5.93)
 visible = false
 script = ExtResource("4")
 size = Vector3(2.6, 0.72, 1.1)
 color = Color(0, 0, 0, 1)
 
-[node name="Furniture15" type="Node3D" parent="Props" unique_id=2089488880]
+[node name="Furniture15" type="Node3D" parent="Props" unique_id=1775476023]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.33, 0, 5.93)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -616,14 +616,14 @@ rot = 90.0
 model_stretch = Vector3(1.0496184, 0.9126984, 1.2585813)
 collide = false
 
-[node name="FurnitureCollision15" type="Node3D" parent="Props" unique_id=2124185807]
+[node name="FurnitureCollision15" type="Node3D" parent="Props" unique_id=962018880]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.33, 0, 5.93)
 visible = false
 script = ExtResource("4")
 size = Vector3(1.1, 1.15, 1.1)
 color = Color(0, 0, 0, 1)
 
-[node name="Furniture16" type="Node3D" parent="Props" unique_id=245258149]
+[node name="Furniture16" type="Node3D" parent="Props" unique_id=1588654942]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.87, 0, 11.13)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -631,14 +631,14 @@ model = "ship_kit/plant01"
 model_stretch = Vector3(0.7, 0.9734513, 0.35)
 collide = false
 
-[node name="FurnitureCollision16" type="Node3D" parent="Props" unique_id=993601976]
+[node name="FurnitureCollision16" type="Node3D" parent="Props" unique_id=1679650851]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.87, 0, 11.13)
 visible = false
 script = ExtResource("4")
 size = Vector3(0.7, 1.1, 0.7)
 color = Color(0, 0, 0, 1)
 
-[node name="Furniture17" type="Node3D" parent="Props" unique_id=1503298144]
+[node name="Furniture17" type="Node3D" parent="Props" unique_id=920926510]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.93, 0, 11.13)
 script = ExtResource("6")
 base = "res://assets/models/"
@@ -646,14 +646,14 @@ model = "ship_kit/plant01"
 model_stretch = Vector3(0.7, 0.9734513, 0.35)
 collide = false
 
-[node name="FurnitureCollision17" type="Node3D" parent="Props" unique_id=2142408025]
+[node name="FurnitureCollision17" type="Node3D" parent="Props" unique_id=306740023]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.93, 0, 11.13)
 visible = false
 script = ExtResource("4")
 size = Vector3(0.7, 1.1, 0.7)
 color = Color(0, 0, 0, 1)
 
-[node name="StepDown0" type="Node3D" parent="Props" unique_id=1764644726]
+[node name="StepDown0" type="Node3D" parent="Props" unique_id=322132968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, -0.24, -9.55)
 script = ExtResource("4")
 size = Vector3(1.45, 0.12, 0.48)
@@ -661,7 +661,7 @@ color = Color(0.6, 0.69, 0.76, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="StepDown1" type="Node3D" parent="Props" unique_id=2003618353]
+[node name="StepDown1" type="Node3D" parent="Props" unique_id=1571160156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, -0.36, -10.01)
 script = ExtResource("4")
 size = Vector3(1.45, 0.12, 0.48)
@@ -669,7 +669,7 @@ color = Color(0.6, 0.69, 0.76, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="StepDown2" type="Node3D" parent="Props" unique_id=1604526786]
+[node name="StepDown2" type="Node3D" parent="Props" unique_id=895819563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, -0.48, -10.47)
 script = ExtResource("4")
 size = Vector3(1.45, 0.12, 0.48)
@@ -677,7 +677,7 @@ color = Color(0.6, 0.69, 0.76, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="StepDown3" type="Node3D" parent="Props" unique_id=1933246109]
+[node name="StepDown3" type="Node3D" parent="Props" unique_id=1798803224]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, -0.6, -10.93)
 script = ExtResource("4")
 size = Vector3(1.45, 0.12, 0.48)
@@ -685,7 +685,7 @@ color = Color(0.6, 0.69, 0.76, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="StepDown4" type="Node3D" parent="Props" unique_id=2108861520]
+[node name="StepDown4" type="Node3D" parent="Props" unique_id=1373488567]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, -0.72, -11.39)
 script = ExtResource("4")
 size = Vector3(1.45, 0.12, 0.48)
@@ -693,7 +693,7 @@ color = Color(0.6, 0.69, 0.76, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="StepDown5" type="Node3D" parent="Props" unique_id=670858302]
+[node name="StepDown5" type="Node3D" parent="Props" unique_id=1160948531]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, -0.84, -11.85)
 script = ExtResource("4")
 size = Vector3(1.45, 0.12, 0.48)
@@ -701,21 +701,21 @@ color = Color(0.6, 0.69, 0.76, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="StairRailDown-1" type="Node3D" parent="Props" unique_id=216678886]
+[node name="StairRailDown-1" type="Node3D" parent="Props" unique_id=482771916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -10.8)
 script = ExtResource("4")
 size = Vector3(0.08, 0.85, 3)
 color = Color(0.35, 0.45, 0.55, 1)
 texture = ExtResource("5")
 
-[node name="StairRailDown1" type="Node3D" parent="Props" unique_id=986660517]
+[node name="StairRailDown1" type="Node3D" parent="Props" unique_id=1840604301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -10.8)
 script = ExtResource("4")
 size = Vector3(0.08, 0.85, 3)
 color = Color(0.35, 0.45, 0.55, 1)
 texture = ExtResource("5")
 
-[node name="StepUp0" type="Node3D" parent="Props" unique_id=1092764798]
+[node name="StepUp0" type="Node3D" parent="Props" unique_id=492510398]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.06, -9.55)
 script = ExtResource("4")
 size = Vector3(1.45, 0.12, 0.48)
@@ -723,7 +723,7 @@ color = Color(0.6, 0.69, 0.76, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="StepUp1" type="Node3D" parent="Props" unique_id=378360673]
+[node name="StepUp1" type="Node3D" parent="Props" unique_id=627445913]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.24, -10.01)
 script = ExtResource("4")
 size = Vector3(1.45, 0.12, 0.48)
@@ -731,7 +731,7 @@ color = Color(0.6, 0.69, 0.76, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="StepUp2" type="Node3D" parent="Props" unique_id=1246683544]
+[node name="StepUp2" type="Node3D" parent="Props" unique_id=1431322025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.42, -10.47)
 script = ExtResource("4")
 size = Vector3(1.45, 0.12, 0.48)
@@ -739,7 +739,7 @@ color = Color(0.6, 0.69, 0.76, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="StepUp3" type="Node3D" parent="Props" unique_id=2053315732]
+[node name="StepUp3" type="Node3D" parent="Props" unique_id=89643476]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.6, -10.93)
 script = ExtResource("4")
 size = Vector3(1.45, 0.12, 0.48)
@@ -747,7 +747,7 @@ color = Color(0.6, 0.69, 0.76, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="StepUp4" type="Node3D" parent="Props" unique_id=89761999]
+[node name="StepUp4" type="Node3D" parent="Props" unique_id=907362164]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.78, -11.39)
 script = ExtResource("4")
 size = Vector3(1.45, 0.12, 0.48)
@@ -755,7 +755,7 @@ color = Color(0.6, 0.69, 0.76, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="StepUp5" type="Node3D" parent="Props" unique_id=845748714]
+[node name="StepUp5" type="Node3D" parent="Props" unique_id=60152354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.96, -11.85)
 script = ExtResource("4")
 size = Vector3(1.45, 0.12, 0.48)
@@ -763,63 +763,63 @@ color = Color(0.6, 0.69, 0.76, 1)
 texture = ExtResource("5")
 collide = false
 
-[node name="StairRailUp-1" type="Node3D" parent="Props" unique_id=391487527]
+[node name="StairRailUp-1" type="Node3D" parent="Props" unique_id=275852938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -10.8)
 script = ExtResource("4")
 size = Vector3(0.08, 0.85, 3)
 color = Color(0.35, 0.45, 0.55, 1)
 texture = ExtResource("5")
 
-[node name="StairRailUp1" type="Node3D" parent="Props" unique_id=1502678893]
+[node name="StairRailUp1" type="Node3D" parent="Props" unique_id=1725326683]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -10.8)
 script = ExtResource("4")
 size = Vector3(0.08, 0.85, 3)
 color = Color(0.35, 0.45, 0.55, 1)
 texture = ExtResource("5")
 
-[node name="Lamp0" type="OmniLight3D" parent="." unique_id=594226167]
+[node name="Lamp0" type="OmniLight3D" parent="." unique_id=1621276225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 3, -5)
 light_color = Color(0.86, 0.93, 1, 1)
 light_energy = 1.2
 omni_range = 15.0
 
-[node name="Lamp1" type="OmniLight3D" parent="." unique_id=1296818013]
+[node name="Lamp1" type="OmniLight3D" parent="." unique_id=679706919]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 3, 7)
 light_color = Color(0.86, 0.93, 1, 1)
 light_energy = 1.2
 omni_range = 15.0
 
-[node name="Lamp2" type="OmniLight3D" parent="." unique_id=435468905]
+[node name="Lamp2" type="OmniLight3D" parent="." unique_id=949917873]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3, -5)
 light_color = Color(0.86, 0.93, 1, 1)
 light_energy = 1.2
 omni_range = 15.0
 
-[node name="Lamp3" type="OmniLight3D" parent="." unique_id=973650708]
+[node name="Lamp3" type="OmniLight3D" parent="." unique_id=1932504438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3, 7)
 light_color = Color(0.86, 0.93, 1, 1)
 light_energy = 1.2
 omni_range = 15.0
 
-[node name="NPC_S1" parent="." unique_id=861391747 instance=ExtResource("7")]
+[node name="NPC_S1" parent="." unique_id=1472758663 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.85, 0, -1.9)
 npc_name = "Scientist"
 sprite_sheet = ExtResource("8")
 lines = PackedStringArray("Team Rocket has taken over our workplace.", "The research must never be used to control Pokemon.")
 
-[node name="NPC_S2" parent="." unique_id=556139405 instance=ExtResource("7")]
+[node name="NPC_S2" parent="." unique_id=1183148643 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 0, -0.9)
 npc_name = "Scientist"
 sprite_sheet = ExtResource("8")
 lines = PackedStringArray("Team Rocket has taken over our workplace.", "The research must never be used to control Pokemon.")
 
-[node name="NPC_C1" parent="." unique_id=1224375359 instance=ExtResource("7")]
+[node name="NPC_C1" parent="." unique_id=410555728 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.65, 0, 9.45)
 npc_name = "Silph employee"
 sprite_sheet = ExtResource("9")
 lines = PackedStringArray("Please stop Team Rocket.", "Find the Rocket executives on 3F, 5F and 9F. Their three keys open the executive elevator on 10F.")
 
-[node name="Trainer_R1" parent="." unique_id=1265891227 instance=ExtResource("7")]
+[node name="Trainer_R1" parent="." unique_id=75911639 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.85, 0, -0.9)
 script = ExtResource("10")
 trainer_id = "silph_9f_r1"
@@ -827,7 +827,7 @@ sight = 4.0
 sprite_sheet = ExtResource("11")
 hidden_by_flag = "silph_finale_won"
 
-[node name="Trainer_R2" parent="." unique_id=188801265 instance=ExtResource("7")]
+[node name="Trainer_R2" parent="." unique_id=1506759166 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.95, 0, -0.9)
 script = ExtResource("10")
 trainer_id = "silph_9f_r2"
@@ -835,7 +835,7 @@ sight = 4.0
 sprite_sheet = ExtResource("11")
 hidden_by_flag = "silph_finale_won"
 
-[node name="Trainer_R3" parent="." unique_id=1888190698 instance=ExtResource("7")]
+[node name="Trainer_R3" parent="." unique_id=201550296 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 9)
 script = ExtResource("10")
 trainer_id = "silph_9f_r3"
@@ -843,7 +843,7 @@ sight = 4.0
 sprite_sheet = ExtResource("11")
 hidden_by_flag = "silph_finale_won"
 
-[node name="Trainer_R4" parent="." unique_id=636471290 instance=ExtResource("7")]
+[node name="Trainer_R4" parent="." unique_id=1300075778 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 8)
 script = ExtResource("10")
 trainer_id = "silph_9f_r4"
@@ -851,7 +851,7 @@ sight = 4.0
 sprite_sheet = ExtResource("11")
 hidden_by_flag = "silph_finale_won"
 
-[node name="Trainer_E1" parent="." unique_id=993902239 instance=ExtResource("7")]
+[node name="Trainer_E1" parent="." unique_id=995197026 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 10.5)
 script = ExtResource("10")
 trainer_id = "silph_9f_e1"
@@ -859,20 +859,20 @@ sight = 4.0
 sprite_sheet = ExtResource("12")
 hidden_by_flag = "silph_finale_won"
 
-[node name="MainLift" type="Node3D" parent="." unique_id=381419022]
+[node name="MainLift" type="Node3D" parent="." unique_id=891504683]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.2)
 script = ExtResource("13")
 floor_number = 9
 
-[node name="SecurityDoor" type="Node3D" parent="." unique_id=653024320]
+[node name="SecurityDoor" type="Node3D" parent="." unique_id=45378687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.6)
 script = ExtResource("14")
 guard_flags = PackedStringArray("trainer_silph_9f_r1", "trainer_silph_9f_r2")
 
-[node name="SilphMaterials" type="Node3D" parent="." unique_id=555095850]
+[node name="SilphMaterials" type="Node3D" parent="." unique_id=1698708158]
 script = ExtResource("15")
 
-[node name="FloorDirectory" type="Node3D" parent="." unique_id=1937291878]
+[node name="FloorDirectory" type="Node3D" parent="." unique_id=1283919416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -8.7)
 script = ExtResource("16")
 title = "SILPH CO. / 9F"
@@ -880,39 +880,39 @@ lines = PackedStringArray("Prototipi e preparazione del progetto", "Main elevato
 model = ""
 model_scale = 0.8
 
-[node name="StairsDown" parent="." unique_id=540658005 instance=ExtResource("17")]
+[node name="StairsDown" parent="." unique_id=1835729039 instance=ExtResource("17")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -10.15)
 target_scene = "res://scenes/interiors/silph_co_interiors.tscn"
 target_spawn = "silph_8f_stairs"
 
-[node name="StairsUp" parent="." unique_id=465101244 instance=ExtResource("17")]
+[node name="StairsUp" parent="." unique_id=464855161 instance=ExtResource("17")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, -10.15)
 target_scene = "res://scenes/interiors/silph_co_interiors.tscn"
 target_spawn = "silph_10f_stairs"
 
-[node name="silph_9f_in" type="Marker3D" parent="." unique_id=988214942]
+[node name="silph_9f_in" type="Marker3D" parent="." unique_id=44696434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -7.5)
 script = ExtResource("18")
 
-[node name="Arena_silph_9f_r1" type="Marker3D" parent="." unique_id=2055491925]
+[node name="Arena_silph_9f_r1" type="Marker3D" parent="." unique_id=1477042903]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 0, -3.2)
 
-[node name="Arena_silph_9f_r2" type="Marker3D" parent="." unique_id=94901414]
+[node name="Arena_silph_9f_r2" type="Marker3D" parent="." unique_id=1749838631]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, -3.2)
 
-[node name="Arena_silph_9f_r3" type="Marker3D" parent="." unique_id=1082384450]
+[node name="Arena_silph_9f_r3" type="Marker3D" parent="." unique_id=1150015669]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.6)
 
-[node name="Arena_silph_9f_r4" type="Marker3D" parent="." unique_id=1054114950]
+[node name="Arena_silph_9f_r4" type="Marker3D" parent="." unique_id=2000934928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.6)
 
-[node name="Arena_silph_9f_e1" type="Marker3D" parent="." unique_id=1400856853]
+[node name="Arena_silph_9f_e1" type="Marker3D" parent="." unique_id=1192323237]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.6)
 
-[node name="silph_9f_stairs" type="Marker3D" parent="." unique_id=1124299079]
+[node name="silph_9f_stairs" type="Marker3D" parent="." unique_id=471097549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -7.5)
 script = ExtResource("18")
 
-[node name="silph_9f_lift" type="Marker3D" parent="." unique_id=1732065419]
+[node name="silph_9f_lift" type="Marker3D" parent="." unique_id=1670998506]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.6)
 script = ExtResource("18")

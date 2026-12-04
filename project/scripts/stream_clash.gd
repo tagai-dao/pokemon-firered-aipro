@@ -9,6 +9,7 @@ extends Node
 
 
 
+
 const ProjectileClash: = preload("res://scripts/projectile_clash.gd")
 const Dex: = preload("res://scripts/dex.gd")
 const KINDS: = ["jet", "mega", "tube", "cyclone", "flame", "vortex"]
@@ -20,6 +21,8 @@ const SURGE_AT: = 0.857
 const SHOVE_T: = 0.157
 const SPAN_MAX: = 0.7
 const SPAN_MIN: = 0.35
+const CAM_HOLD: = 0.16
+const AFTER_HIT: = 0.3
 const LANE_R: = 1.0
 
 var _recs: = {}
@@ -120,6 +123,9 @@ func _start(a: Dictionary, b: Dictionary, s0: float) -> void :
 	_fire_dry(c.fx, a.mv, b.mv)
 	if c.fx != null:
 		c.fx.lock()
+	vfx.camera_hold(CAM_HOLD)
+	vfx.camera_punch(0.12)
+	vfx.shake(0.05 * h, 0.25)
 	a.blocked = true
 	b.blocked = true
 	a.clash = c
@@ -130,13 +136,10 @@ func _start(a: Dictionary, b: Dictionary, s0: float) -> void :
 	_clashes.append(c)
 	if result != ProjectileClash.DRAW:
 		vfx.popup(seam + Vector3(0, 0.6 * h, 0), "OVERPOWERED!", Color(0.75, 0.9, 1.0), 1.4, "clash")
-		vfx.camera_punch(0.05)
 
 
 
-func _seam_s(c: Dictionary) -> float:
-	if c.result == ProjectileClash.DRAW:
-		return c.s0
+func _progress(c: Dictionary) -> float:
 	var p: float = c.t / c.span
 	var pos: = 0.0
 	for sh in SHOVES:
@@ -144,8 +147,12 @@ func _seam_s(c: Dictionary) -> float:
 	if p >= SURGE_AT:
 		var q: = clampf((p - SURGE_AT) / (1.0 - SURGE_AT), 0.0, 1.0)
 		pos = 0.7 + 0.3 * q * q
-	var end: = 1.0 if c.result == ProjectileClash.A_WINS else 0.0
-	return lerpf(c.s0, end, pos)
+	return pos
+
+
+
+func _centre(r: Dictionary) -> Vector3:
+	return r.user.global_position + Vector3.UP * r.user.look_height() * 0.5
 
 
 static func ease_out(p: float) -> float:
@@ -160,14 +167,17 @@ func _tick(c: Dictionary, d: float) -> void :
 		_finish(c, false)
 		return
 	c.t += d
-	var seam: Vector3 = _mouth(a).lerp(_mouth(b), _seam_s(c))
+
+	var seam: Vector3 = _mouth(a).lerp(_mouth(b), c.s0)
+	if c.result != ProjectileClash.DRAW:
+		seam = seam.lerp(_centre(b if c.result == ProjectileClash.A_WINS else a), _progress(c))
 	a.art.clash_point = seam
 	b.art.clash_point = seam
 	if c.fx != null:
 		c.fx.anchor = seam
 	c.n += 1
-	if c.n % 6 == 0:
-		vfx.shake((0.008 + 0.012 * clampf(c.t / c.span, 0.0, 1.0)) * c.h)
+	if c.n % 4 == 0:
+		vfx.shake((0.014 + 0.03 * clampf(c.t / c.span, 0.0, 1.0)) * c.h)
 	var live_a: bool = a.art._fl <= a.art.dur and _recs.has(a.user.get_instance_id())
 	var live_b: bool = b.art._fl <= b.art.dur and _recs.has(b.user.get_instance_id())
 	if c.result == ProjectileClash.DRAW:
@@ -186,17 +196,23 @@ func _tick(c: Dictionary, d: float) -> void :
 
 
 
+
 func _arrive(c: Dictionary, winner: Dictionary, loser: Dictionary) -> void :
 	var vfx: = get_node("/root/Vfx")
-	var at: Vector3 = _mouth(loser)
-	ProjectileClash._blow(c.fx, vfx, at, c.h, 0.85, 2.4, 0.18, "", Color.WHITE)
+	var at: Vector3 = _centre(loser)
+	ProjectileClash._blow(c.fx, vfx, at, c.h, 1.0, 3.0, 0.24, "", Color.WHITE)
+	vfx.camera_hold(0.0)
 	loser.art.clash_hide = true
-	winner.art.clash_point = Vector3.INF
+	winner.art.clash_point = at
+	winner.art.dur = minf(winner.art.dur, winner.art._fl + AFTER_HIT)
 	_clashes.erase(c)
 	for r in [winner, loser]:
 		r.clash = null
 		r.done = true
-	_deliver(winner, loser)
+	if is_instance_valid(winner.user) and is_instance_valid(loser.user) and loser.user.alive():
+		var dir: Vector3 = loser.user.global_position - winner.user.global_position
+		dir.y = 0.0
+		get_node("/root/Moves").hit(winner.user, loser.user, winner.mv, dir.normalized(), WINNER_KEEPS, true)
 
 
 
@@ -360,7 +376,7 @@ func _intercept_shot(r: Dictionary, p: Node) -> void :
 	r.art.dur += jump
 	r.art.clash_point = p.global_position
 	var result: = ProjectileClash.verdict(moves.expected_damage(r.user, p.user, r.mv), 
-		moves.expected_damage(p.user, r.user, p.mv))
+		ProjectileClash.shot_damage(moves, p.user, r.user, p.mv))
 	var h: float = maxf(r.user.look_height(), p.user.look_height())
 	var at: Vector3 = p.global_position
 	var fx: Control = vfx.style_a_clash(at, h, Dex.type_color(String(r.mv.get("type", "normal"))), 
@@ -433,6 +449,9 @@ func _finish(c: Dictionary, blow: bool) -> void :
 		var draw: bool = c.result == ProjectileClash.DRAW
 		ProjectileClash._blow(c.fx, vfx, seam, c.h, 1.0 if draw else 0.8, 3.0 if draw else 2.4, 0.28 if draw else 0.18, 
 			"CLASH!" if draw else "", Color(1.0, 0.91, 0.63))
+	vfx.camera_hold(0.0)
+	if blow:
+		vfx.camera_punch(0.14)
 	if not blow and c.fx != null and is_instance_valid(c.fx):
 		c.fx.queue_free()
 	for r in [a, b]:

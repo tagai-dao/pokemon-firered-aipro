@@ -15,6 +15,8 @@ signal answered(yes: bool)
 signal chose(id: String)
 
 var auto_advance: = 0.0
+const FACE_SIZE: = Vector2(170, 200)
+const FACE_TUCK: = 34.0
 
 var _label: Label
 var _lines: PackedStringArray = []
@@ -29,6 +31,7 @@ var _t: = 0.0
 var _choice_win: PkWindow
 var _choice: PkMenuList
 var _yesno: = false
+var _face: TextureRect
 
 
 func _init() -> void :
@@ -57,13 +60,50 @@ func _init() -> void :
 	_choice.chosen.connect(_pick)
 	_choice.cancelled.connect(_cancel)
 	_choice_win.add_child(_choice)
+	_face = TextureRect.new()
+	_face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_face.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_face.stretch_mode = TextureRect.STRETCH_SCALE
+	_face.size = FACE_SIZE
+	_face.visible = false
 	visible = false
 	UiKit.setup_input()
 
 
-func say(speaker: String, lines: Array) -> void :
+
+func say(speaker: String, lines: Array, face: = "") -> void :
 	_open(speaker, lines)
+	_set_face(face)
 	await finished
+
+
+func _set_face(path: String) -> void :
+	var tex: Texture2D = load(path) if path != "" and ResourceLoader.exists(path) else null
+	_face.visible = tex != null
+	if tex == null:
+		_face.texture = null
+		return
+	var at: = AtlasTexture.new()
+	at.atlas = tex
+	var w: = float(tex.get_width())
+	at.region = Rect2(0, 0, w, minf(float(tex.get_height()), w * FACE_SIZE.y / FACE_SIZE.x))
+	_face.texture = at
+
+	var host: = get_parent()
+	if host != null and _face.get_parent() != host:
+		if _face.get_parent() != null:
+			_face.get_parent().remove_child(_face)
+		host.add_child(_face)
+
+	if host != null and _face.get_index() > get_index():
+		host.move_child(_face, get_index())
+	_place_face()
+
+
+func _place_face() -> void :
+
+	_face.global_position = global_position + Vector2(28, FACE_TUCK - FACE_SIZE.y)
 
 
 func ask_yes_no(speaker: String, question: String) -> bool:
@@ -116,8 +156,6 @@ func line_complete() -> bool:
 
 func _open(speaker: String, lines: Array) -> void :
 	_lines = PackedStringArray(lines) if not lines.is_empty() else PackedStringArray(["..."])
-	for i in _lines.size():
-		_lines[i] = Dialogue.fill_text(_lines[i])
 	_i = 0
 	_asking = false
 	_choice_win.visible = false
@@ -202,6 +240,7 @@ func advance() -> void :
 
 func close() -> void :
 	visible = false
+	_face.visible = false
 	_choice_win.visible = false
 	_asking = false
 
@@ -221,7 +260,11 @@ func skip() -> void :
 func _process(delta: float) -> void :
 	_t += delta
 	if not visible:
+		if _face.visible:
+			_face.visible = false
 		return
+	if _face.visible:
+		_place_face()
 	if not _complete:
 		_chars += delta * Settings.text_cps()
 		_label.visible_characters = int(_chars)

@@ -2,6 +2,7 @@
 *.blend1
 project/.godot/
 web/
+/dist/
 /android/
 node_modules/
 .env
@@ -10,3 +11,6 @@ node_modules/
 *.sqlite*
 .wrangler/
 server/static/
+
+# Local upstream installers and recovered reference projects.
+/PokemonBattleAdvanced-0.7.2/

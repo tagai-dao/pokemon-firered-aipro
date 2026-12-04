@@ -7,6 +7,6 @@
     {"species": "Rattata", "level_range": [3, 5], "weight": 50, "mode": "visible", "time": "day", "behaviour": "passive"},
     {"species": "Oddish",  "level_range": [3, 5], "weight": 50, "mode": "visible", "time": "night", "behaviour": "passive"},
     {"species": "Meowth", "level_range": [3, 5], "weight": 50, "mode": "visible", "time": "night", "behaviour": "passive"},
-    {"species": "Tangela", "level_range": [3, 5], "weight": 10, "mode": "visible", "time": "night", "behaviour": "passive"}
+    {"species": "Tangela", "level_range": [3, 5], "weight": 0.2, "mode": "visible", "time": "night", "behaviour": "passive"}
   ]
 }

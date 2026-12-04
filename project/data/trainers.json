@@ -562,6 +562,10 @@
   }
  },
  "misty": {
+  "roster": 2,
+  "type_bonus": [
+   "water"
+  ],
   "class": "gym_leader",
   "ai_tier": "high",
   "name": "Misty",
@@ -569,7 +573,13 @@
   "party": [
    [
     "Staryu",
-    18
+    18,
+    [],
+    {
+     "nature": "timid",
+     "ivs": {"hp": 24, "atk": 12, "def": 22, "spa": 28, "spd": 24, "spe": 30},
+     "evs": {"spe": 100, "spa": 60}
+    }
    ],
    [
     "Starmie",
@@ -579,15 +589,20 @@
      "rapid_spin",
      "swift",
      "bubble_beam"
-    ]
+    ],
+    {
+     "nature": "timid",
+     "ivs": {"hp": 28, "atk": 14, "def": 26, "spa": 31, "spd": 26, "spe": 30},
+     "evs": {"spa": 100, "spe": 80, "hp": 60}
+    }
    ]
   ],
   "sight": 0.0,
   "reward": 2100,
   "center": "GymArenaCenter",
   "arena": [
-   16.0,
-   10.0
+   12.0,
+   7.5
   ],
   "arena_color": "#8fd0e0b3",
   "ai_think_scale": 0.8,
@@ -595,9 +610,9 @@
   "gift": "tm03",
   "gift_speech": ["TM03 teaches WATER PULSE.", "Use it on an aquatic POK\u00e9MON!"],
   "pre_lines": [
-   "Hi, you're a new face!",
-   "Only those TRAINERS who have a\npolicy about POK\u00e9MON can turn pro.",
-   "What is your approach when you\ncatch and train POK\u00e9MON?"
+   "A favour is a favour, but a GYM\nbattle is a GYM battle.",
+   "In my own pool, I don't hold\nanything back!",
+   "Ready? Keep your eyes on the\nwater!"
   ],
   "sequence_intro": "My policy is an all-out offensive\nwith WATER-type POK\u00e9MON!",
   "pool_sequence": true,
@@ -610,10 +625,8 @@
    "Beat BOTH of my trainers first,\nthen come back and show me what\nyou've got."
   ],
   "intro": [
-   "Hi, you're a new face!",
-   "Only those TRAINERS who have a\npolicy about POK\u00e9MON can turn pro.",
-   "What is your approach when you\ncatch and train POK\u00e9MON?",
-   "My policy is an all-out offensive\nwith WATER-type POK\u00e9MON!"
+   "Oh, it's you! The TRAINER from\nthe cape on ROUTE 25!",
+   "Thanks again for helping me with\nthat raging GYARADOS."
   ],
   "defeat": [
    "Wow!\nYou're too much!",
@@ -625,11 +638,46 @@
    "Keep at it \u2014 you've got real\ntalent."
   ],
   "badge_speech": [
-   "The CASCADEBADGE makes all\nPOK\u00e9MON up to Lv. 30 obey.",
-   "That includes even outsiders you\ngot in trades.",
-   "There's more. You can now use CUT\nanytime, even out of battle.",
-   "You can CUT down small trees to\nopen new pathways."
-  ]
+   "The CASCADEBADGE proves you can\nhold your own on the water.",
+   "Keep your POKéMON moving, and no\nwave will ever knock you down!"
+  ],
+  "rematch": {
+   "max": 3,
+   "hold": ["Staryu"],
+   "add": [
+    {"from": 2, "mon": ["Gyarados", 20, [], {
+     "nature": "adamant",
+     "ivs": {"hp": 30, "atk": 31, "def": 26, "spa": 10, "spd": 28, "spe": 26},
+     "evs": {"atk": 60, "hp": 40}
+    }]}
+   ],
+   "offer": [
+    "You're back! The pool's been too\nquiet without a real challenger."
+   ],
+   "ask": "Want to make some waves again?",
+   "intro": [
+    "No BADGE on the line this time.\nJust you, me and the water!"
+   ],
+   "intro_tier": {
+    "2": [
+     "Remember the GYARADOS from the\ncape? It's all better now…",
+     "…and it's been dying to thank\nyou. Properly!"
+    ],
+    "2@cape_gyarados_kept": [
+     "After the cape, I raised a\nGYARADOS of my own!",
+     "Let's see how yours measures up!"
+    ]
+   },
+   "intro_final": [
+    "This is my all-out offensive, for\nreal this time. Don't sink!"
+   ],
+   "defeat": [
+    "Wow… you're still too much for me!"
+   ],
+   "after": [
+    "Every time you visit, my POKéMON\nswim a little faster."
+   ]
+  }
  },
  "rival_blue_route22": {
  "class": "rival",
@@ -1198,8 +1246,8 @@
   "reward": 288,
   "center": "CeruleanRivalArena",
   "arena": [
-   16.0,
-   5.6
+   10.0,
+   7.0
   ],
   "axis": [
    1.0,
@@ -1381,8 +1429,8 @@
    ]
   },
   "axis": [
-   -1.0,
-   0.0
+   -1,
+   0
   ]
  },
  "lass_janice": {
@@ -1763,8 +1811,31 @@
   }
  },
  "lass_iris": {
+  "arena": [
+   9.0,
+   9.0
+  ],
   "class": "lass",
   "ai_tier": "low",
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "You're back! My friends never showed\nup, so I trained instead."
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "CLEFAIRY and I are tougher now!"
+   ],
+   "intro_final": [
+    "No more waiting around.\nThis is our best!"
+   ],
+   "defeat": [
+    "I lost... again?"
+   ],
+   "after": [
+    "Next time we'll be even stronger."
+   ]
+  },
   "name": "Iris",
   "sprite": "npc_lass.png",
   "party": [
@@ -1787,8 +1858,31 @@
   "ai_think_scale": 1.3
  },
  "bug_catcher_robby": {
+  "arena": [
+   9.0,
+   9.0
+  ],
   "class": "bug_catcher",
   "ai_tier": "low",
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "Hey! My bugs left the cocoon behind.\nWant to see?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "They fly now. You can't tell me\nZUBAT is tougher!"
+   ],
+   "intro_final": [
+    "I've been training in this cave\nevery day!"
+   ],
+   "defeat": [
+    "I lost... again."
+   ],
+   "after": [
+    "I'll keep training. Come back later."
+   ]
+  },
   "name": "Robby",
   "sprite": "npc_bug_catcher.png",
   "party": [
@@ -1819,8 +1913,31 @@
   "ai_think_scale": 1.3
  },
  "super_nerd_jovan": {
+  "arena": [
+   9.0,
+   9.0
+  ],
   "class": "super_nerd",
   "ai_tier": "low",
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "You! I've found stronger POK\u00e9MON\nsince last time. Interested?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Don't sneak up on me this time!"
+   ],
+   "intro_final": [
+    "Final test of my theory.\nDon't lose!"
+   ],
+   "defeat": [
+    "My POK\u00e9MON still won't do!"
+   ],
+   "after": [
+    "I need to study more."
+   ]
+  },
   "name": "Jovan",
   "sprite": "npc_super_nerd.png",
   "party": [
@@ -1847,8 +1964,31 @@
   "ai_think_scale": 1.1
  },
  "lass_miriam": {
+  "arena": [
+   9.0,
+   9.0
+  ],
   "class": "lass",
   "ai_tier": "low",
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "I found my way out and back in again!\nWant a rematch?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "It's even bigger now that I know it!"
+   ],
+   "intro_final": [
+    "I trained in the dark, so I'm\nnot scared!"
+   ],
+   "defeat": [
+    "Oh! I lost again!"
+   ],
+   "after": [
+    "I'll still get lost here, though."
+   ]
+  },
   "name": "Miriam",
   "sprite": "npc_lass.png",
   "party": [
@@ -1876,6 +2016,29 @@
  "bug_catcher_kent": {
   "class": "bug_catcher",
   "ai_tier": "low",
+  "arena": [
+   9.0,
+   9.0
+  ],
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "I'm still watching for TEAM ROCKET.\nFancy a battle while I wait?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My bugs got stronger watching\nthe cave!"
+   ],
+   "intro_final": [
+    "I won't miss anything this time!"
+   ],
+   "defeat": [
+    "You got me again!"
+   ],
+   "after": [
+    "Those suspicious men are gone,\nI hope."
+   ]
+  },
   "name": "Kent",
   "sprite": "npc_bug_catcher.png",
   "party": [
@@ -1902,8 +2065,31 @@
   "ai_think_scale": 1.3
  },
  "youngster_josh": {
+  "arena": [
+   9.0,
+   9.0
+  ],
   "class": "youngster",
   "ai_tier": "low",
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "Hey, it's you! I trained more to\nimpress the girls. Fight me?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "This time I'll look cool!"
+   ],
+   "intro_final": [
+    "No more losing!\nNot in front of everyone!"
+   ],
+   "defeat": [
+    "Losing is still uncool..."
+   ],
+   "after": [
+    "I'll just come back stronger."
+   ]
+  },
   "name": "Josh",
   "sprite": "npc_youngster.png",
   "party": [
@@ -1933,8 +2119,34 @@
   ]
  },
  "hiker_marcos": {
+  "arena": [
+   9.0,
+   9.0
+  ],
   "class": "hiker",
   "ai_tier": "mid",
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "Kid! I haven't been shocked since you.\nCare for another round?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My ROCK POK\u00e9MON are way\nharder now."
+   ],
+   "intro_final": [
+    "I trained for this in the darkest\npart of the cave!"
+   ],
+   "defeat": [
+    "Shocked again!"
+   ],
+   "after": [
+    "You're strong, kid. Keep going."
+   ],
+   "hold": [
+    "Graveler"
+   ]
+  },
   "name": "Marcos",
   "sprite": "npc_hiker.png",
   "party": [
@@ -1965,6 +2177,10 @@
   "ai_think_scale": 0.9
  },
  "rocket_1": {
+  "arena": [
+   9.0,
+   9.0
+  ],
   "class": "team_rocket",
   "ai_tier": "mid",
   "name": "Grunt",
@@ -1972,11 +2188,43 @@
   "party": [
    [
     "Rattata",
-    13
+    16,
+    [],
+    {
+     "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+     },
+     "evs": {
+        "spe": 252,
+        "atk": 252,
+        "hp": 6
+     }
+    }
    ],
    [
     "Zubat",
-    14
+    17,
+    [],
+    {
+     "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+     },
+     "evs": {
+        "spe": 252,
+        "atk": 252,
+        "hp": 6
+     }
+    }
    ]
   ],
   "sight": 5.0,
@@ -1996,6 +2244,10 @@
   "ai_think_scale": 1.1
  },
  "rocket_2": {
+  "arena": [
+   9.0,
+   9.0
+  ],
   "class": "team_rocket",
   "ai_tier": "mid",
   "name": "Grunt",
@@ -2003,15 +2255,63 @@
   "party": [
    [
     "Sandshrew",
-    12
+    16,
+    [],
+    {
+     "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+     },
+     "evs": {
+        "def": 252,
+        "atk": 252,
+        "hp": 6
+     }
+    }
    ],
    [
     "Rattata",
-    12
+    16,
+    [],
+    {
+     "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+     },
+     "evs": {
+        "spe": 252,
+        "atk": 252,
+        "hp": 6
+     }
+    }
    ],
    [
     "Zubat",
-    12
+    16,
+    [],
+    {
+     "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+     },
+     "evs": {
+        "spe": 252,
+        "atk": 252,
+        "hp": 6
+     }
+    }
    ]
   ],
   "sight": 5.0,
@@ -2029,6 +2329,10 @@
   "ai_think_scale": 1.1
  },
  "rocket_3": {
+  "arena": [
+   9.0,
+   8.0
+  ],
   "class": "team_rocket",
   "ai_tier": "mid",
   "name": "Grunt",
@@ -2036,11 +2340,43 @@
   "party": [
    [
     "Zubat",
-    12
+    16,
+    [],
+    {
+     "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+     },
+     "evs": {
+        "spe": 252,
+        "atk": 252,
+        "hp": 6
+     }
+    }
    ],
    [
     "Ekans",
-    13
+    17,
+    [],
+    {
+     "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+     },
+     "evs": {
+        "atk": 252,
+        "spe": 252,
+        "hp": 6
+     }
+    }
    ]
   ],
   "sight": 5.0,
@@ -2059,6 +2395,10 @@
   "ai_think_scale": 1.1
  },
  "rocket_4": {
+  "arena": [
+   9.0,
+   9.0
+  ],
   "class": "team_rocket",
   "ai_tier": "mid",
   "name": "Grunt",
@@ -2066,11 +2406,43 @@
   "party": [
    [
     "Rattata",
-    14
+    18,
+    [],
+    {
+     "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+     },
+     "evs": {
+        "spe": 252,
+        "atk": 252,
+        "hp": 6
+     }
+    }
    ],
    [
     "Sandshrew",
-    14
+    18,
+    [],
+    {
+     "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+     },
+     "evs": {
+        "def": 252,
+        "atk": 252,
+        "hp": 6
+     }
+    }
    ]
   ],
   "sight": 5.0,
@@ -2138,11 +2510,11 @@
   "party": [
    [
     "Raticate",
-    20
+    29
    ],
    [
     "Zubat",
-    20
+    29
    ]
   ],
   "sight": 0.0,
@@ -2184,11 +2556,11 @@
   "party": [
    [
     "Drowzee",
-    21
+    26
    ],
    [
     "Machop",
-    21
+    26
    ]
   ],
   "sight": 6.0,
@@ -2216,11 +2588,11 @@
   "party": [
    [
     "Raticate",
-    21
+    26
    ],
    [
     "Raticate",
-    21
+    26
    ]
   ],
   "sight": 6.0,
@@ -2248,15 +2620,15 @@
   "party": [
    [
     "Grimer",
-    20
+    25
    ],
    [
     "Koffing",
-    20
+    25
    ],
    [
     "Koffing",
-    20
+    25
    ]
   ],
   "sight": 6.0,
@@ -2284,11 +2656,11 @@
   "party": [
    [
     "Magnemite",
-    22
+    27
    ],
    [
     "Voltorb",
-    22
+    27
    ]
   ],
   "sight": 6.0,
@@ -2316,15 +2688,15 @@
   "party": [
    [
     "Zubat",
-    24
+    29
    ],
    [
     "Koffing",
-    24
+    29
    ],
    [
     "Raticate",
-    24
+    29
    ]
   ],
   "sight": 6.0,
@@ -2352,11 +2724,11 @@
   "party": [
    [
     "Grimer",
-    24
+    29
    ],
    [
     "Machop",
-    24
+    29
    ]
   ],
   "sight": 6.0,
@@ -2384,15 +2756,15 @@
   "party": [
    [
     "Koffing",
-    25
+    30
    ],
    [
     "Grimer",
-    25
+    30
    ],
    [
     "Porygon",
-    25
+    30
    ]
   ],
   "sight": 6.0,
@@ -2420,15 +2792,15 @@
   "party": [
    [
     "Magnemite",
-    25
+    30
    ],
    [
     "Voltorb",
-    25
+    30
    ],
    [
     "Magnemite",
-    25
+    30
    ]
   ],
   "sight": 6.0,
@@ -2456,15 +2828,15 @@
   "party": [
    [
     "Arbok",
-    27
+    32
    ],
    [
     "Gloom",
-    27
+    32
    ],
    [
     "Weezing",
-    29
+    34
    ]
   ],
   "sight": 7.0,
@@ -2508,15 +2880,66 @@
   "party": [
    [
     "Zubat",
-    15
+    21,
+    [],
+    {
+     "nature": "jolly",
+     "ivs": {
+      "hp": 24,
+      "atk": 26,
+      "def": 20,
+      "spa": 14,
+      "spd": 22,
+      "spe": 30
+     },
+     "evs": {
+      "spe": 100,
+      "atk": 80,
+      "hp": 60
+     }
+    }
    ],
    [
     "Koffing",
-    15
+    21,
+    [],
+    {
+     "nature": "bold",
+     "ivs": {
+      "hp": 28,
+      "atk": 16,
+      "def": 30,
+      "spa": 26,
+      "spd": 24,
+      "spe": 18
+     },
+     "evs": {
+      "def": 100,
+      "hp": 80,
+      "spa": 60
+     }
+    }
    ],
    [
     "Raticate",
-    16
+    22,
+    [],
+    {
+     "nature": "adamant",
+     "ivs": {
+      "hp": 26,
+      "atk": 30,
+      "def": 20,
+      "spa": 12,
+      "spd": 22,
+      "spe": 28
+     },
+     "evs": {
+      "atk": 100,
+      "spe": 80,
+      "hp": 60
+     }
+    }
    ]
   ],
   "sight": 0.0,
@@ -2539,7 +2962,8 @@
    "You haven't won anything, kid.\nYou've only made an enemy."
   ],
   "after": [
-   "Fine. The boys in CERULEAN are\nhaving more fun anyway."
+   "CERULEAN, then. I've got business\nthere.",
+   "Don't follow me, kid. You won't\nlike what you find."
   ],
   "ai_think_scale": 0.8
  },
@@ -2577,6 +3001,7 @@
   "ai_think_scale": 1.0
  },
  "swimmer_luis": {
+  "roster": 2,
   "class": "swimmer",
   "ai_tier": "mid",
   "name": "Luis",
@@ -2590,7 +3015,12 @@
       "bubble",
       "smokescreen",
       "leer"
-     ]
+     ],
+     {
+      "nature": "modest",
+      "ivs": {"hp": 18, "atk": 12, "def": 20, "spa": 22, "spd": 16, "spe": 20},
+      "evs": {"spa": 32, "spe": 24}
+     }
     ],
     [
      "Shellder",
@@ -2600,19 +3030,23 @@
       "tackle",
       "supersonic",
       "withdraw"
-     ]
+     ],
+     {
+      "nature": "impish",
+      "ivs": {"hp": 20, "atk": 22, "def": 22, "spa": 12, "spd": 16, "spe": 14},
+      "evs": {"def": 32, "hp": 24}
+     }
     ]
   ],
   "sight": 0.0,
   "reward": 64,
-  "center": "ShoreCenter",
+  "center": "GymArenaCenter",
   "arena": [
-   16.0,
-   9.0
+   12.0,
+   7.5
   ],
-  "foe_offset": [
-   0.0,
-   0.5
+  "type_bonus": [
+   "water"
   ],
   "arena_color": "#6fb6d9b3",
   "intro": [
@@ -2623,9 +3057,30 @@
   ],
   "after": [
    "MISTY is a TRAINER who's going to\nkeep improving.\nShe won't lose to someone like you!"
-  ]
+  ],
+  "rematch": {
+   "max": 3,
+   "hold": ["Seadra"],
+   "offer": [
+    "Splash! You came back to swim\nwith us?"
+   ],
+   "ask": "Ready for another round?",
+   "intro": [
+    "Round two!\nLet's do it!"
+   ],
+   "intro_final": [
+    "Last lap, full speed!"
+   ],
+   "defeat": [
+    "Out-swum again!"
+   ],
+   "after": [
+    "I'm doing extra laps every\nmorning now."
+   ]
+  }
  },
  "picnicker_diana": {
+  "roster": 1,
   "class": "picnicker",
   "ai_tier": "mid",
   "name": "Diana",
@@ -2639,19 +3094,23 @@
       "horn_attack",
       "supersonic",
       "tail_whip"
-     ]
+     ],
+     {
+      "nature": "adamant",
+      "ivs": {"hp": 20, "atk": 24, "def": 18, "spa": 12, "spd": 18, "spe": 22},
+      "evs": {"atk": 32, "spe": 32}
+     }
     ]
   ],
   "sight": 0.0,
   "reward": 380,
-  "center": "ShoreCenter",
+  "center": "GymArenaCenter",
   "arena": [
-   16.0,
-   9.0
+   12.0,
+   7.5
   ],
-  "foe_offset": [
-   0.0,
-   0.5
+  "type_bonus": [
+   "water"
   ],
   "arena_color": "#c9a7d6b3",
   "intro": [
@@ -2663,16 +3122,42 @@
   ],
   "after": [
    "You have to face other TRAINERS\nto see how good you really are."
-  ]
+  ],
+  "rematch": {
+   "max": 3,
+   "roster": {"2": 2},
+   "add": [
+    {"from": 1, "hold_to": 2, "mon": ["Goldeen", 18, [], {
+     "nature": "jolly",
+     "ivs": {"hp": 18, "atk": 22, "def": 20, "spa": 12, "spd": 18, "spe": 24},
+     "evs": {"spe": 32, "atk": 24}
+    }]}
+   ],
+   "offer": [
+    "You again? I've trained a lot\nsince then."
+   ],
+   "ask": "Want to battle again?",
+   "intro": [
+    "MISTY still won't have to be\nbothered!"
+   ],
+   "intro_final": [
+    "This time I'm REALLY good enough!"
+   ],
+   "defeat": [
+    "You overwhelmed me… again!"
+   ],
+   "after": [
+    "Facing you is the best training\nthere is."
+   ]
+  }
  },
  "route24_cale": {
   "class": "bug_catcher",
   "ai_tier": "low",
   "name": "Cale",
-  "center": "R24RingCale",
   "arena": [
    6,
-   6
+   8
   ],
   "axis": [
    0,
@@ -2707,16 +3192,34 @@
   ],
   "after": [
    "CATERPIE and WEEDLE\nare the best there is!"
-  ]
+  ],
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "My bugs all grew wings\nand stingers! Battle?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "They're not CATERPIE and\nWEEDLE any more!"
+   ],
+   "intro_final": [
+    "The whole swarm is here.\nGet ready!"
+   ],
+   "defeat": [
+    "Squashed again!"
+   ],
+   "after": [
+    "I'll catch more bugs in\nVIRIDIAN FOREST."
+   ]
+  }
  },
  "route24_ali": {
   "class": "lass",
   "ai_tier": "low",
   "name": "Ali",
-  "center": "R24RingAli",
   "arena": [
    6,
-   6
+   8
   ],
   "axis": [
    0,
@@ -2747,16 +3250,34 @@
   ],
   "after": [
    "This bridge is a great\nplace to train."
-  ]
+  ],
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "I've trained on this bridge\nevery day since. Battle?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Look how much they've\ngrown!"
+   ],
+   "intro_final": [
+    "All that training, for\nthis one battle!"
+   ],
+   "defeat": [
+    "You're still ahead of me!"
+   ],
+   "after": [
+    "The bridge is still the best\nplace to train."
+   ]
+  }
  },
  "route24_timmy": {
   "class": "youngster",
   "ai_tier": "low",
   "name": "Timmy",
-  "center": "R24RingTimmy",
   "arena": [
    6,
-   6
+   8
   ],
   "axis": [
    0,
@@ -2783,16 +3304,34 @@
   ],
   "after": [
    "My POK\u00e9MON are tired\nout."
-  ]
+  ],
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "Still the third of the five!\nOne more round?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Third doesn't mean weak!"
+   ],
+   "intro_final": [
+    "This time I'm number one!"
+   ],
+   "defeat": [
+    "Third again\u2026"
+   ],
+   "after": [
+    "Maybe I'll be fourth\nnext time."
+   ]
+  }
  },
  "route24_reli": {
   "class": "lass",
   "ai_tier": "low",
   "name": "Reli",
-  "center": "R24RingReli",
   "arena": [
    6,
-   6
+   8
   ],
   "axis": [
    0,
@@ -2819,16 +3358,40 @@
   ],
   "after": [
    "The grunt up ahead\nhanded out the NUGGET."
-  ]
+  ],
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "Four down, one to go\u2026\nThat's me again! Battle?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "I've got a new bird\non my team!"
+   ],
+   "intro_final": [
+    "You won't get past me\nthis time!"
+   ],
+   "defeat": [
+    "You got past me again!"
+   ],
+   "after": [
+    "That NUGGET was yours\nfair and square."
+   ],
+   "party": [
+    [
+     "Pidgey"
+    ],
+    []
+   ]
+  }
  },
  "route24_ethan": {
   "class": "camper",
   "ai_tier": "mid",
   "name": "Ethan",
-  "center": "R24RingEthan",
   "arena": [
    6,
-   6
+   8
   ],
   "axis": [
    0,
@@ -2851,7 +3414,26 @@
   ],
   "after": [
    "Beat the grunt and the\nNUGGET is yours."
-  ]
+  ],
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "The last of the five wants\na rematch!"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My MANKEY got angry.\nReally angry!"
+   ],
+   "intro_final": [
+    "This is the fight of\nmy life!"
+   ],
+   "defeat": [
+    "Last again!"
+   ],
+   "after": [
+    "I'll be first of the five\none day."
+   ]
+  }
  },
  "route24_shane": {
   "class": "camper",
@@ -2879,16 +3461,34 @@
   "after": [
    "The tall grass hides\nplenty of POK\u00e9MON."
   ],
-  "avoidable": true
+  "avoidable": true,
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "I'm still waiting in the\ngrass. Battle me again?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "The grass made us\ntough!"
+   ],
+   "intro_final": [
+    "We've waited long\nenough!"
+   ],
+   "defeat": [
+    "Back into the grass\nfor me\u2026"
+   ],
+   "after": [
+    "The tall grass hides\nstrong POK\u00e9MON, too."
+   ]
+  }
  },
  "route24_rocket": {
   "class": "team_rocket",
   "ai_tier": "mid",
   "name": "Grunt",
-  "center": "R24RingRocket",
   "arena": [
-   6,
-   6
+   8,
+   8
   ],
   "axis": [
    0,
@@ -2935,7 +3535,8 @@
   "after": [
    "TEAM ROCKET will remember\nyour face."
   ],
-  "gift": "nugget"
+  "gift": "nugget",
+  "hidden_by_flag": "cerulean_tm_recovered"
  },
  "route25_franklin": {
   "class": "hiker",
@@ -2962,7 +3563,30 @@
   ],
   "after": [
    "BILL's cottage is just\nahead along the cape."
-  ]
+  ],
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "You've come a long way\nagain! Rematch?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My POK\u00e9MON got stronger\nhauling rocks!"
+   ],
+   "intro_final": [
+    "Solid as the mountain!"
+   ],
+   "defeat": [
+    "Crumbled!"
+   ],
+   "after": [
+    "BILL's cottage is still\nat the end of the cape."
+   ],
+   "hold": [
+    "Machoke",
+    "Graveler"
+   ]
+  }
  },
  "route25_wayne": {
   "class": "hiker",
@@ -2985,7 +3609,26 @@
   ],
   "after": [
    "The sea air feels good\nup here, doesn't it?"
-  ]
+  ],
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "Who goes there? Oh, you!\nRocks again?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "ONIX has grown even\nlonger!"
+   ],
+   "intro_final": [
+    "ONIX and I have trained\nfor this!"
+   ],
+   "defeat": [
+    "Rockslide of defeat!"
+   ],
+   "after": [
+    "The sea air is good for\na rock, too."
+   ]
+  }
  },
  "route25_joey": {
   "class": "youngster",
@@ -3012,7 +3655,26 @@
   ],
   "after": [
    "My RATTATA never gives\nup. Not to anyone!"
-  ]
+  ],
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "I'm not losing today!\nRematch?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My RATTATA never gave up.\nNow it's a RATICATE!"
+   ],
+   "intro_final": [
+    "We never give up!"
+   ],
+   "defeat": [
+    "Not today either\u2026"
+   ],
+   "after": [
+    "Never give up, never\nsurrender!"
+   ]
+  }
  },
  "route25_dan": {
   "class": "youngster",
@@ -3035,7 +3697,26 @@
   ],
   "after": [
    "Sitting here is the whole\npoint of the trip."
-  ]
+  ],
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "You noticed me again.\nBattle?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "SLOWPOKE has been sitting\nhere and thinking."
+   ],
+   "intro_final": [
+    "All that thinking is\nabout to pay off!"
+   ],
+   "defeat": [
+    "Slow and steady didn't\nwin this time."
+   ],
+   "after": [
+    "Sitting here is still the\nwhole point."
+   ]
+  }
  },
  "route25_kelsey": {
   "class": "picnicker",
@@ -3062,7 +3743,30 @@
   ],
   "after": [
    "The view from the cottage\nis the best in KANTO."
-  ]
+  ],
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "Picnic's on again!\nWant to battle?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "We packed a stronger\nlunch!"
+   ],
+   "intro_final": [
+    "Our best picnic battle!"
+   ],
+   "defeat": [
+    "Picnic's over\u2026"
+   ],
+   "after": [
+    "The view from the cape is\nstill the best."
+   ],
+   "hold": [
+    "Nidorino",
+    "Nidorina"
+   ]
+  }
  },
  "route25_nob": {
   "class": "hiker",
@@ -3096,8 +3800,31 @@
    "Four on one and I still\nlost!"
   ],
   "after": [
-   "A CUT tree blocks the\nshort cut through here."
-  ]
+   "Rocks, rocks and more rocks.\nThat's a HIKER's life!"
+  ],
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "Four POK\u00e9MON again!\nThink you can handle them?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My rocks got harder!"
+   ],
+   "intro_final": [
+    "Four rocks, full power!"
+   ],
+   "defeat": [
+    "Ground to gravel!"
+   ],
+   "after": [
+    "Hauling rocks is good\ntraining."
+   ],
+   "hold": [
+    "Graveler",
+    "Machoke"
+   ]
+  }
  },
  "route25_flint": {
   "class": "camper",
@@ -3124,7 +3851,26 @@
   ],
   "after": [
    "The sea is calm today."
-  ]
+  ],
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "Back at my favourite spot!\nBattle?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "This cape made us\nstrong!"
+   ],
+   "intro_final": [
+    "Best spot, best battle!"
+   ],
+   "defeat": [
+    "Calm seas, rough loss."
+   ],
+   "after": [
+    "The sea is calm today,\ntoo."
+   ]
+  }
  },
  "route25_chad": {
   "class": "youngster",
@@ -3151,7 +3897,26 @@
   ],
   "after": [
    "BILL lives down there,\nby the sea."
-  ]
+  ],
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "I walked this path every\nday since! Rematch?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Every step made us\nstronger!"
+   ],
+   "intro_final": [
+    "All those steps,\nfor this!"
+   ],
+   "defeat": [
+    "More walking for me\u2026"
+   ],
+   "after": [
+    "BILL still lives down\nthere, by the sea."
+   ]
+  }
  },
  "route25_haley": {
   "class": "lass",
@@ -3182,7 +3947,26 @@
   ],
   "after": [
    "Roses and seaside air.\nWhat could be better?"
-  ]
+  ],
+  "rematch": {
+   "max": 3,
+   "offer": [
+    "The flowers bloomed again!\nBattle me?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My POK\u00e9MON bloomed,\ntoo!"
+   ],
+   "intro_final": [
+    "In full bloom!"
+   ],
+   "defeat": [
+    "My flowers wilted\u2026"
+   ],
+   "after": [
+    "Roses and seaside air.\nStill the best."
+   ]
+  }
  },
  "lass_crissy": {
   "class": "lass",
@@ -3214,7 +3998,16 @@
   "after": [
    "There might not be any more\nmushrooms here.\n\nI think I got them all."
   ],
-  "ai_think_scale": 1.3
+  "ai_think_scale": 1.3,
+  "rematch": {
+   "max": 3,
+   "offer": ["I found more mushroom POKéMON!\nWant to see them?"],
+   "ask": "Rematch?",
+   "intro": ["My PARAS grew big on\nMT. MOON's mushrooms!"],
+   "intro_final": ["Every mushroom I own is\nin this battle!"],
+   "defeat": ["My mushrooms… wilted again!"],
+   "after": ["I'll go back into MT. MOON\nand find stronger ones."]
+  }
  },
  "hiker_narrows": {
   "class": "hiker",
@@ -3242,7 +4035,16 @@
   "after": [
    "Beyond the pass it's grass the whole\nway. You'll not dodge it."
   ],
-  "ai_think_scale": 1.3
+  "ai_think_scale": 1.3,
+  "rematch": {
+   "max": 3,
+   "offer": ["Back through the gap, eh?\nAnother round?"],
+   "ask": "Rematch?",
+   "intro": ["My rocks have been training\nin the pass!"],
+   "intro_final": ["Solid as the mountain itself!\nNo holding back!"],
+   "defeat": ["Crumbled like gravel…"],
+   "after": ["Nobody's beaten me twice here.\nUntil now."]
+  }
  },
  "bug_catcher_drew": {
   "class": "bug_catcher",
@@ -3466,10 +4268,29 @@
   "after": [
    "I like bugs, so I'm going back to\nVIRIDIAN FOREST."
   ],
-  "center": "R6RingKeigo",
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "My bugs came back from VIRIDIAN\nFOREST all grown up. Battle?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "They're not tiny bugs any more!"
+   ],
+   "intro_final": [
+    "Every bug I own, wings and\nstingers. Ready?"
+   ],
+   "defeat": [
+    "Squashed again!"
+   ],
+   "after": [
+    "Next time I'll catch even\nbigger ones."
+   ]
+  },
   "arena": [
-   10,
-   6
+   8,
+   8
   ],
   "axis": [
    0,
@@ -3498,10 +4319,29 @@
   "after": [
    "Whisper\u2026\nWhisper\u2026"
   ],
-  "center": "R6RingPicnic",
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Whisper\u2026 oh, it's you.\nWant a rematch?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Nancy and I trained all week!"
+   ],
+   "intro_final": [
+    "No more whispering.\nThis is my best team!"
+   ],
+   "defeat": [
+    "I just can't win!"
+   ],
+   "after": [
+    "Whisper\u2026\nWhisper\u2026"
+   ]
+  },
   "arena": [
-   10,
-   6
+   8,
+   8
   ],
   "axis": [
    0,
@@ -3535,10 +4375,29 @@
   "after": [
    "Whisper\u2026\nWhisper\u2026"
   ],
-  "center": "R6RingPicnic",
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Excuse me! Care for another\nround?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Private conversation? Not any\nmore!"
+   ],
+   "intro_final": [
+    "My PIKACHU and I are ready!"
+   ],
+   "defeat": [
+    "Ugh!\nI hate losing."
+   ],
+   "after": [
+    "Whisper\u2026\nWhisper\u2026"
+   ]
+  },
   "arena": [
-   10,
-   6
+   8,
+   8
   ],
   "axis": [
    0,
@@ -3574,10 +4433,29 @@
   "after": [
    "Are my POK\u00e9MON weak?\nOr, am I just bad? Which do you think?"
   ],
-  "center": "R6RingElijah",
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Are my POK\u00e9MON weak? Let's\nfind out again."
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "They've been training in the wind!"
+   ],
+   "intro_final": [
+    "This is everything my BUTTERFREE\nhas!"
+   ],
+   "defeat": [
+    "You're too good!"
+   ],
+   "after": [
+    "Maybe I'm just bad.\nMaybe not."
+   ]
+  },
   "arena": [
-   10,
-   6
+   6,
+   8
   ],
   "axis": [
    0,
@@ -3614,10 +4492,29 @@
   "after": [
    "I want to get stronger.\nWhat's your secret?"
   ],
-  "center": "R6RingIsabelle",
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "I want to get stronger.\nPlay again?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My PIDGEY have been flying laps!"
+   ],
+   "intro_final": [
+    "Now they're a real flock!"
+   ],
+   "defeat": [
+    "Things just didn't work…"
+   ],
+   "after": [
+    "Show me your secret next time."
+   ]
+  },
   "arena": [
-   10,
-   6
+   8,
+   8
   ],
   "axis": [
    0,
@@ -3650,17 +4547,36 @@
   "after": [
    "I should bring more POK\u00e9MON with\nme. I'll feel safer that way."
   ],
-  "center": "R6RingJeff",
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Huh? You want to battle again?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "I brought more POK\u00e9MON this\ntime."
+   ],
+   "intro_final": [
+    "I feel safe now. Let's go!"
+   ],
+   "defeat": [
+    "This stinks\u2026\nI couldn't beat you."
+   ],
+   "after": [
+    "Maybe I should bring even more."
+   ]
+  },
   "arena": [
-   10,
-   6
+   8,
+   8
   ],
   "axis": [
    0,
    1
   ]
  },
- "route11_eddie": {
+ "route11_eddie": {"arena": [8, 8], "axis": [1, 0], "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["You again!\nNo cheating this time either. Rematch?"], "ask": "Rematch?", "intro": ["My EKANS grew up! Let's go!"], "intro_final": ["ARBOK, show them everything!"], "defeat": ["Huh?\nNot right again!"], "after": ["I did my best. Still no regrets."]},
   "class": "youngster",
   "ai_tier": "mid",
   "name": "Eddie",
@@ -3685,7 +4601,7 @@
    "I have no regrets."
   ]
  },
- "route11_hugo": {
+ "route11_hugo": {"arena": [8, 8], "axis": [1, 0], "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Double or nothing?\nRematch!"], "ask": "Rematch?", "intro": ["Win, lose, or draw! Again!"], "intro_final": ["All in! Everything on this round!"], "defeat": ["Atcha!\nThe dice hate me!"], "after": ["POKéMON is life! Even when I lose."]},
   "class": "gamer",
   "ai_tier": "mid",
   "name": "Hugo",
@@ -3714,7 +4630,7 @@
    "And to live is to play games!"
   ]
  },
- "route11_bernie": {
+ "route11_bernie": {"arena": [8, 8], "axis": [1, 0], "rematch": {"max": 3, "ev_per_tier": 60, "party": [["Magneton"], ["Magneton"], ["Magneton"]], "offer": ["Break time's over.\nWant to test my wiring?"], "ask": "Rematch?", "intro": ["Watch out! Three MAGNETON now!"], "intro_final": ["Full voltage! Stand back!"], "defeat": ["Whoa!\nShorted out again!"], "after": ["Well, better get back to work. Again."]},
   "class": "engineer",
   "ai_tier": "mid",
   "name": "Bernie",
@@ -3746,7 +4662,7 @@
    "Well, better get back to work."
   ]
  },
- "route11_dave": {
+ "route11_dave": {"arena": [8, 8], "axis": [1, 0], "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["I found stronger ones!\nRematch?"], "ask": "Rematch?", "intro": ["I raised them even more carefully!"], "intro_final": ["A MOON STONE did the rest!"], "defeat": ["Bye-bye!\nThank you again!"], "after": ["Tch… I'll find even stronger ones."]},
   "class": "youngster",
   "ai_tier": "mid",
   "name": "Dave",
@@ -3776,7 +4692,7 @@
    "I better go find stronger ones!"
   ]
  },
- "route11_dillon": {
+ "route11_dillon": {"arena": [8, 8], "axis": [0, 1], "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["I'm not a new TRAINER anymore!\nRematch?"], "ask": "Rematch?", "intro": ["They've grown! I know I can win!"], "intro_final": ["This time for sure!"], "defeat": ["Still not enough?"], "after": ["Leave me alone… to train."]},
   "class": "youngster",
   "ai_tier": "mid",
   "name": "Dillon",
@@ -3806,7 +4722,7 @@
    "Leave me alone!"
   ]
  },
- "route11_jasper": {
+ "route11_jasper": {"arena": [8, 8], "axis": [0, -1], "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Competition!\nI still can't get enough!"], "ask": "Rematch?", "intro": ["I've got a chance this time!"], "intro_final": ["No cowards here! Let's go!"], "defeat": ["I had a chance…\nAgain."], "after": ["You can't be a coward in the world of POKéMON."]},
   "class": "gamer",
   "ai_tier": "mid",
   "name": "Jasper",
@@ -3841,7 +4757,7 @@
    "of POK\u00e9MON!"
   ]
  },
- "route11_braxton": {
+ "route11_braxton": {"arena": [8, 8], "axis": [1, 0], "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Cables are laid.\nTime for a rematch?"], "ask": "Rematch?", "intro": ["Careful! High voltage!"], "intro_final": ["Maximum current!"], "defeat": ["That was electric!\nAgain!"], "after": ["Spread the word to save energy!"]},
   "class": "engineer",
   "ai_tier": "mid",
   "name": "Braxton",
@@ -3865,7 +4781,7 @@
    "Spread the word to save energy!"
   ]
  },
- "route11_darian": {
+ "route11_darian": {"arena": [8, 8], "axis": [1, 0], "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Maybe my luck has changed…\nRematch?"], "ask": "Rematch?", "intro": ["I have a good feeling this time!"], "intro_final": ["FIRE STONES! My luck is turning!"], "defeat": ["I saw this coming… again."], "after": ["Unlucky, as always."]},
   "class": "gamer",
   "ai_tier": "mid",
   "name": "Darian",
@@ -3892,7 +4808,7 @@
    "I was unlucky, as always."
   ]
  },
- "route11_yasu": {
+ "route11_yasu": {"arena": [8, 8], "axis": [0, 1], "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Still training every morning!\nRematch?"], "ask": "Rematch?", "intro": ["Best in my class, remember?"], "intro_final": ["Three RATICATE! Morning training pays!"], "defeat": ["Darn!\nStronger, they need to be stronger!"], "after": ["That fat POKéMON on ROUTE 12… did you see it?"]},
   "class": "youngster",
   "ai_tier": "mid",
   "name": "Yasu",
@@ -3928,7 +4844,7 @@
    "catch it."
   ]
  },
- "route11_dirk": {
+ "route11_dirk": {"arena": [8, 8], "axis": [0, -1], "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Fwahaha! That loss was a fluke.\nRematch!"], "ask": "Rematch?", "intro": ["I never lose twice!"], "intro_final": ["Fwahaha! Now I'm unbeatable!"], "defeat": ["My second loss…\nMy third…"], "after": ["You were just lucky. Every time."]},
   "class": "gamer",
   "ai_tier": "mid",
   "name": "Dirk",
@@ -3956,7 +4872,7 @@
    "You were just lucky, that's all."
   ]
  },
- "route10_heidi": {
+ "route10_heidi": {"arena": [8, 8], "axis": [-1, 0], "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Hey, it's you!\nWant a rematch?"], "ask": "Rematch?", "intro": ["I've trained so hard since the GYM. Really!"], "intro_final": ["No more losing. Not today!"], "defeat": ["Ohh!\nStill lost…"], "after": ["Mind the POKéMANIACS in the tunnel."]},
   "class": "picnicker",
   "ai_tier": "mid",
   "name": "Heidi",
@@ -3991,7 +4907,7 @@
    "Up here in the mountains?"
   ]
  },
- "route10_carol": {
+ "route10_carol": {"arena": [8, 8], "axis": [-1, 0], "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["You again!\nI'm rested now. Rematch?"], "ask": "Rematch?", "intro": ["I'm not faint anymore!"], "intro_final": ["Look, my POKéMON grew strong!"], "defeat": ["I'm too tired.\nAgain."], "after": ["Still no pink ones with flowers…"]},
   "class": "picnicker",
   "ai_tier": "mid",
   "name": "Carol",
@@ -4024,7 +4940,7 @@
    "with a floral pattern!"
   ]
  },
- "route10_clark": {
+ "route10_clark": {"arena": [8, 8], "axis": [-1, 0], "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Ha-ha-hah!\nAnother round?"], "ask": "Rematch?", "intro": ["Haha-ha-choo! My nose is better!"], "intro_final": ["My ONIX is huge now. Ha-ha!"], "defeat": ["Ha-choo!\nNot laughing!"], "after": ["Ha-ha-choo! Pollen again!"]},
   "class": "hiker",
   "ai_tier": "mid",
   "name": "Clark",
@@ -4053,7 +4969,7 @@
    "Ha-choo! Snort! Snivel!"
   ]
  },
- "route10_trent": {
+ "route10_trent": {"arena": [8, 8], "axis": [1, 0], "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["The mountain air called you back.\nRematch?"], "ask": "Rematch?", "intro": ["I breathed deep all week!"], "intro_final": ["I'm full of mountain air!"], "defeat": ["That cleared my head again!"], "after": ["Still bloated on fresh air."]},
   "class": "hiker",
   "ai_tier": "mid",
   "name": "Trent",
@@ -4081,7 +4997,7 @@
    "I feel bloated on mountain air!"
   ]
  },
- "route10_mark": {
+ "route10_mark": {"arena": [8, 8], "axis": [-1, 0], "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Back to see my collection?\nHow about a battle?"], "ask": "Rematch?", "intro": ["My collection has grown!"], "intro_final": ["My rarest, finest team yet!"], "defeat": ["Humph.\nStill not angry!"], "after": ["I keep the best ones at home."]},
   "class": "poke_maniac",
   "ai_tier": "mid",
   "name": "Mark",
@@ -4110,7 +5026,7 @@
    "I have more rare POK\u00e9MON at home!"
   ]
  },
- "route10_herman": {
+ "route10_herman": {"arena": [8, 8], "axis": [1, 0], "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Oh, it's you.\nBattle again?"], "ask": "Rematch?", "intro": ["I still don't like you."], "intro_final": ["My best CUBONE, just for you!"], "defeat": ["Oh, no!\nAgain!"], "after": ["I like my POKéMON best."]},
   "class": "poke_maniac",
   "ai_tier": "mid",
   "name": "Herman",
@@ -4145,22 +5061,43 @@
   "ai_tier": "mid",
   "name": "Dwayne",
   "sprite": "hd2d/NPC_033_Sailor.png",
+  "rematch": {
+   "max": 2,
+   "max_level": 50,
+   "ev_per_tier": 60,
+   "offer": [
+    "Back on deck, kid?\nMy PIKACHU have been drilling!"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "All hands, battle stations!"
+   ],
+   "intro_final": [
+    "Full power to the engines!"
+   ],
+   "defeat": [
+    "Man overboard... again!"
+   ],
+   "after": [
+    "The sea and SURGE: both shock you."
+   ]
+  },
   "party": [
    [
     "Pikachu",
-    21
+    24
    ],
    [
     "Pikachu",
-    21
+    24
    ]
   ],
   "sight": 6.0,
-  "reward": 672,
+  "reward": 768,
   "center": "GymArenaCenter",
   "arena": [
-   15.0,
-   10.0
+   11.0,
+   8.0
   ],
   "arena_color": "#ffd400b3",
   "intro": [
@@ -4185,22 +5122,43 @@
   "ai_tier": "mid",
   "name": "Baily",
   "sprite": "hd2d/NPC_080_Worker.png",
+  "rematch": {
+   "max": 2,
+   "max_level": 50,
+   "ev_per_tier": 60,
+   "offer": [
+    "I rewired my POKéMON.\nWant to test the circuit?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Higher voltage this time!"
+   ],
+   "intro_final": [
+    "Maximum current!"
+   ],
+   "defeat": [
+    "Short circuit..."
+   ],
+   "after": [
+    "SURGE's GYM is the best lab in KANTO."
+   ]
+  },
   "party": [
    [
     "Voltorb",
-    21
+    24
    ],
    [
     "Magnemite",
-    21
+    24
    ]
   ],
   "sight": 6.0,
-  "reward": 1008,
+  "reward": 1152,
   "center": "GymArenaCenter",
   "arena": [
-   15.0,
-   10.0
+   11.0,
+   8.0
   ],
   "arena_color": "#ffd400b3",
   "intro": [
@@ -4222,18 +5180,39 @@
   "ai_tier": "mid",
   "name": "Tucker",
   "sprite": "hd2d/NPC_036_Gentleman.png",
+  "rematch": {
+   "max": 2,
+   "max_level": 50,
+   "ev_per_tier": 60,
+   "offer": [
+    "At ease, soldier.\nCare for another drill?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "The LT. trained us twice as hard!"
+   ],
+   "intro_final": [
+    "Full military strength!"
+   ],
+   "defeat": [
+    "Dismissed... by you."
+   ],
+   "after": [
+    "LT. SURGE still calls me 'private'."
+   ]
+  },
   "party": [
    [
     "Pikachu",
-    23
+    25
    ]
   ],
   "sight": 6.0,
-  "reward": 1656,
+  "reward": 1800,
   "center": "GymArenaCenter",
   "arena": [
-   15.0,
-   10.0
+   11.0,
+   8.0
   ],
   "arena_color": "#ffd400b3",
   "intro": [
@@ -4256,14 +5235,35 @@
   "ai_tier": "low",
   "name": "Kay",
   "sprite": "npc_lass.png",
+  "rematch": {
+   "max": 2,
+   "max_level": 50,
+   "ev_per_tier": 60,
+   "offer": [
+    "My BELLSPROUT grew so tall!\nWill you battle me again?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Grass always grows back stronger!"
+   ],
+   "intro_final": [
+    "Full bloom, at last!"
+   ],
+   "defeat": [
+    "Wilted again..."
+   ],
+   "after": [
+    "ERIKA says patience is a gardener's real power."
+   ]
+  },
   "party": [
    [
     "Bellsprout",
-    23
+    30
    ],
    [
     "Weepinbell",
-    23
+    30
    ]
   ],
   "sight": 3.0,
@@ -4294,14 +5294,35 @@
   "ai_tier": "low",
   "name": "Lisa",
   "sprite": "npc_lass.png",
+  "rematch": {
+   "max": 2,
+   "max_level": 50,
+   "ev_per_tier": 60,
+   "offer": [
+    "My ODDISH is all grown up now.\nWant to see?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "We trained in the garden every day!"
+   ],
+   "intro_final": [
+    "This is our whole bouquet!"
+   ],
+   "defeat": [
+    "Oh, petals everywhere..."
+   ],
+   "after": [
+    "I'll water them twice as much tomorrow."
+   ]
+  },
   "party": [
    [
     "Oddish",
-    23
+    30
    ],
    [
     "Gloom",
-    23,
+    30,
     [
      "absorb",
      "poison_powder",
@@ -4338,14 +5359,35 @@
   "ai_tier": "low",
   "name": "Tina",
   "sprite": "hd2d/NPC_016_Picnicker.png",
+  "rematch": {
+   "max": 2,
+   "max_level": 50,
+   "ev_per_tier": 60,
+   "offer": [
+    "I came back to the GYM just for you!\nRematch?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My partner grew up so much!"
+   ],
+   "intro_final": [
+    "No holding back this time!"
+   ],
+   "defeat": [
+    "We'll grow stronger together."
+   ],
+   "after": [
+    "A picnic in ERIKA's garden is the best."
+   ]
+  },
   "party": [
    [
     "Bulbasaur",
-    24
+    31
    ],
    [
     "Ivysaur",
-    24
+    31
    ]
   ],
   "sight": 2.0,
@@ -4375,10 +5417,31 @@
   "ai_tier": "low",
   "name": "Bridget",
   "sprite": "hd2d/NPC_044_Beauty.png",
+  "rematch": {
+   "max": 2,
+   "max_level": 50,
+   "ev_per_tier": 60,
+   "offer": [
+    "Four flowers, all in bloom.\nShall we?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Count them again: they've grown!"
+   ],
+   "intro_final": [
+    "My garden is complete!"
+   ],
+   "defeat": [
+    "My lovely flowers..."
+   ],
+   "after": [
+    "Beauty takes time. So does strength."
+   ]
+  },
   "party": [
    [
     "Oddish",
-    21,
+    28,
     [
      "absorb",
      "poison_powder",
@@ -4388,11 +5451,11 @@
    ],
    [
     "Bellsprout",
-    21
+    28
    ],
    [
     "Oddish",
-    21,
+    28,
     [
      "absorb",
      "poison_powder",
@@ -4402,7 +5465,7 @@
    ],
    [
     "Bellsprout",
-    21
+    28
    ]
   ],
   "sight": 3.0,
@@ -4433,14 +5496,35 @@
   "ai_tier": "low",
   "name": "Tamia",
   "sprite": "hd2d/NPC_044_Beauty.png",
+  "rematch": {
+   "max": 2,
+   "max_level": 50,
+   "ev_per_tier": 60,
+   "offer": [
+    "My BELLSPROUT have a new trick.\nCare to see?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Twin vines, twice the trouble!"
+   ],
+   "intro_final": [
+    "Fully grown, both of them!"
+   ],
+   "defeat": [
+    "Tangled up again..."
+   ],
+   "after": [
+    "I'll keep training them at the pond."
+   ]
+  },
   "party": [
    [
     "Bellsprout",
-    24
+    31
    ],
    [
     "Bellsprout",
-    24
+    31
    ]
   ],
   "sight": 4.0,
@@ -4472,10 +5556,31 @@
   "ai_tier": "low",
   "name": "Lori",
   "sprite": "hd2d/NPC_044_Beauty.png",
+  "rematch": {
+   "max": 2,
+   "max_level": 50,
+   "ev_per_tier": 60,
+   "offer": [
+    "My EXEGGCUTE has hatched into something\nnew. Battle me again?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Crack this, if you can!"
+   ],
+   "intro_final": [
+    "Our final form!"
+   ],
+   "defeat": [
+    "Scrambled..."
+   ],
+   "after": [
+    "ERIKA's garden makes everything grow."
+   ]
+  },
   "party": [
    [
     "Exeggcute",
-    24
+    31
    ]
   ],
   "sight": 3.0,
@@ -4505,10 +5610,31 @@
   "ai_tier": "mid",
   "name": "Mary",
   "sprite": "npc_cooltrainer_f.png",
+  "rematch": {
+   "max": 2,
+   "max_level": 50,
+   "ev_per_tier": 60,
+   "offer": [
+    "My whole team trained under ERIKA.\nAnother match?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Five plants, one strategy!"
+   ],
+   "intro_final": [
+    "This is everything I've learned!"
+   ],
+   "defeat": [
+    "I still have so much to learn."
+   ],
+   "after": [
+    "Grass types reward patience. So does ERIKA."
+   ]
+  },
   "party": [
    [
     "Bellsprout",
-    22,
+    29,
     [
      "wrap",
      "stun_spore",
@@ -4518,7 +5644,7 @@
    ],
    [
     "Oddish",
-    22,
+    29,
     [
      "poison_powder",
      "stun_spore",
@@ -4528,7 +5654,7 @@
    ],
    [
     "Weepinbell",
-    22,
+    29,
     [
      "vine_whip",
      "stun_spore",
@@ -4538,7 +5664,7 @@
    ],
    [
     "Gloom",
-    22,
+    29,
     [
      "absorb",
      "stun_spore",
@@ -4548,7 +5674,7 @@
    ],
    [
     "Ivysaur",
-    22,
+    29,
     [
      "razor_leaf",
      "sleep_powder",
@@ -4585,10 +5711,31 @@
   "ai_tier": "high",
   "name": "Erika",
   "sprite": "hd2d/NPC_151_Gym_Leader_Erika.png",
+  "rematch": {
+   "max": 2,
+   "max_level": 50,
+   "offer": [
+    "Oh, it's you. I was arranging flowers...",
+    "Shall we have another match?"
+   ],
+   "ask": "Will you battle me again?",
+   "intro": [
+    "No BADGE this time.\nOnly the joy of battle."
+   ],
+   "intro_final": [
+    "This is my garden in full bloom.\nPlease, do your very best."
+   ],
+   "defeat": [
+    "Oh my... you are truly wonderful."
+   ],
+   "after": [
+    "Do visit the garden again.\nThe flowers will be waiting."
+   ]
+  },
   "party": [
    [
     "Victreebel",
-    29,
+    34,
     [
      "stun_spore",
      "acid",
@@ -4598,7 +5745,7 @@
    ],
    [
     "Tangela",
-    24,
+    32,
     [
      "poison_powder",
      "giga_drain"
@@ -4606,7 +5753,7 @@
    ],
    [
     "Vileplume",
-    29,
+    34,
     [
      "sleep_powder",
      "acid",
@@ -4696,10 +5843,31 @@
   "ai_tier": "high",
   "name": "Lt. Surge",
   "sprite": "hd2d/NPC_150_Gym_Leader_Lt_Surge.png",
+  "rematch": {
+   "max": 2,
+   "max_level": 50,
+   "offer": [
+    "Hey, kid! Back for more?",
+    "My POK\u00e9MON have been itching for a rematch!"
+   ],
+   "ask": "Want a rematch?",
+   "intro": [
+    "No BADGE this time, just raw voltage!"
+   ],
+   "intro_final": [
+    "This is my full ARMY power!\nBrace yourself!"
+   ],
+   "defeat": [
+    "Whoa! You're still the real deal!"
+   ],
+   "after": [
+    "Electricity never sleeps, kid.\nNeither do I!"
+   ]
+  },
   "party": [
    [
     "Voltorb",
-    21,
+    26,
     [
      "sonic_boom",
      "tackle",
@@ -4709,7 +5877,7 @@
    ],
    [
     "Pikachu",
-    18,
+    25,
     [
      "quick_attack",
      "thunder_wave",
@@ -4719,7 +5887,7 @@
    ],
    [
     "Raichu",
-    24,
+    28,
     [
      "quick_attack",
      "thunder_wave",
@@ -4729,11 +5897,11 @@
    ]
   ],
   "sight": 0.0,
-  "reward": 2400,
+  "reward": 2800,
   "center": "GymArenaCenter",
   "arena": [
-   15.0,
-   10.0
+   11.0,
+   8.0
   ],
   "arena_color": "#ffd400b3",
   "meet": true,
@@ -4777,6 +5945,34 @@
   ]
  },
  "route9_alicia": {
+  "arena": [
+   8,
+   8
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Back for more?\nThen a rematch, please."
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My ODDISH and BELLSPROUT napped all week."
+   ],
+   "intro_final": [
+    "This is our best bloom. Be gentle!"
+   ],
+   "defeat": [
+    "You deceived me again…"
+   ],
+   "after": [
+    "The tunnel ahead is pitch-black.\nBring FLASH."
+   ]
+  },
   "class": "picnicker",
   "ai_tier": "mid",
   "name": "Alicia",
@@ -4828,6 +6024,34 @@
   ]
  },
  "route9_jeremy": {
+  "arena": [
+   8,
+   8
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Rested up?\nThen let's go again, hiker to hiker."
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "MACHOP and ONIX spent a week on the rocks."
+   ],
+   "intro_final": [
+    "This is the hardest we've ever trained!"
+   ],
+   "defeat": [
+    "Rock solid, you are…"
+   ],
+   "after": [
+    "Mind the dark ahead. A hiker's rule."
+   ]
+  },
   "class": "hiker",
   "ai_tier": "mid",
   "name": "Jeremy",
@@ -4859,6 +6083,34 @@
   ]
  },
  "route9_brent": {
+  "arena": [
+   8,
+   8
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "You again?\nMy bugs are stronger now."
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My BEEDRILL stung nothing but practice dummies."
+   ],
+   "intro_final": [
+    "This swarm is my best!"
+   ],
+   "defeat": [
+    "Buzz off…"
+   ],
+   "after": [
+    "I'll catch a bigger swarm next time."
+   ]
+  },
   "class": "bug_catcher",
   "ai_tier": "mid",
   "name": "Brent",
@@ -4889,6 +6141,34 @@
   ]
  },
  "route9_chris": {
+  "arena": [
+   8,
+   8
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Cooled off?\nI'm ready for round two."
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My GROWLITHE kept the campfire lit all week."
+   ],
+   "intro_final": [
+    "This blaze is my best!"
+   ],
+   "defeat": [
+    "Burned out…"
+   ],
+   "after": [
+    "The fire never dies if you feed it."
+   ]
+  },
   "class": "camper",
   "ai_tier": "mid",
   "name": "Chris",
@@ -4917,6 +6197,34 @@
   ]
  },
  "route9_drew": {
+  "arena": [
+   8,
+   8
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Back on my road?\nOne more match."
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My little pack trained in the dust."
+   ],
+   "intro_final": [
+    "We're through playing around!"
+   ],
+   "defeat": [
+    "Dust in my eyes…"
+   ],
+   "after": [
+    "Dusty roads make tough POKéMON."
+   ]
+  },
   "class": "camper",
   "ai_tier": "mid",
   "name": "Drew",
@@ -4953,6 +6261,34 @@
   ]
  },
  "route9_conner": {
+  "arena": [
+   8,
+   8
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Remember me? I caught more bugs."
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My bugs grew up while you were away!"
+   ],
+   "intro_final": [
+    "This is my full collection!"
+   ],
+   "defeat": [
+    "Squashed again…"
+   ],
+   "after": [
+    "One day I'll have all of them."
+   ]
+  },
   "class": "bug_catcher",
   "ai_tier": "mid",
   "name": "Conner",
@@ -4985,6 +6321,34 @@
   ]
  },
  "route9_brice": {
+  "arena": [
+   8,
+   8
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Hiker to hiker: another round?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My GEODUDE and MACHOP lifted rocks all week."
+   ],
+   "intro_final": [
+    "This is solid!"
+   ],
+   "defeat": [
+    "Crumbled…"
+   ],
+   "after": [
+    "Rocks never lie."
+   ]
+  },
   "class": "hiker",
   "ai_tier": "mid",
   "name": "Brice",
@@ -5018,6 +6382,34 @@
   ]
  },
  "route9_caitlin": {
+  "arena": [
+   8,
+   8
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Ready for another round?\nMy MEOWTH is sharper."
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "MEOWTH learned a trick or two!"
+   ],
+   "intro_final": [
+    "Not a single coin lost this time!"
+   ],
+   "defeat": [
+    "Cat-astrophe…"
+   ],
+   "after": [
+    "I'll put my winnings in a picnic basket."
+   ]
+  },
   "class": "picnicker",
   "ai_tier": "mid",
   "name": "Caitlin",
@@ -5043,6 +6435,34 @@
   ]
  },
  "route9_alan": {
+  "arena": [
+   8,
+   8
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Rested your legs?\nLet's trade blows."
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My GEODUDE and ONIX hardened on the cliffs."
+   ],
+   "intro_final": [
+    "I stand on solid ground!"
+   ],
+   "defeat": [
+    "Cracked…"
+   ],
+   "after": [
+    "Hike on. Roads are long."
+   ]
+  },
   "class": "hiker",
   "ai_tier": "mid",
   "name": "Alan",
@@ -5080,16 +6500,49 @@
   "party": [
    [
     "Zubat",
-    17
+    19,
+    [],
+    {
+     "nature": "jolly",
+     "ivs": {
+      "hp": 20,
+      "atk": 22,
+      "def": 18,
+      "spa": 10,
+      "spd": 18,
+      "spe": 24
+     },
+     "evs": {
+      "spe": 60,
+      "atk": 40
+     }
+    }
    ],
    [
     "Rattata",
-    17
+    19,
+    [],
+    {
+     "nature": "adamant",
+     "ivs": {
+      "hp": 18,
+      "atk": 24,
+      "def": 16,
+      "spa": 8,
+      "spd": 16,
+      "spe": 22
+     },
+     "evs": {
+      "atk": 60,
+      "spe": 40
+     }
+    }
    ]
   ],
   "sight": 4.0,
-  "reward": 612,
+  "reward": 684,
   "center": "AlcoveArena",
+  "walk_in": true,
   "arena": [
    8.0,
    6.0
@@ -5121,16 +6574,49 @@
   "party": [
    [
     "Ekans",
-    18
+    20,
+    [],
+    {
+     "nature": "adamant",
+     "ivs": {
+      "hp": 22,
+      "atk": 24,
+      "def": 20,
+      "spa": 10,
+      "spd": 20,
+      "spe": 22
+     },
+     "evs": {
+      "atk": 60,
+      "hp": 40
+     }
+    }
    ],
    [
     "Drowzee",
-    18
+    20,
+    [],
+    {
+     "nature": "calm",
+     "ivs": {
+      "hp": 24,
+      "atk": 14,
+      "def": 20,
+      "spa": 22,
+      "spd": 26,
+      "spe": 16
+     },
+     "evs": {
+      "spd": 60,
+      "hp": 60
+     }
+    }
    ]
   ],
   "sight": 4.0,
-  "reward": 648,
+  "reward": 720,
   "center": "AlcoveArena",
+  "walk_in": true,
   "arena": [
    8.0,
    6.0
@@ -5155,40 +6641,108 @@
   ]
  },
  "rocket_pocket_boss": {
-  "class": "team_rocket",
+  "class": "rocket_executive",
   "ai_tier": "high",
-  "name": "Rocket Boss",
+  "name": "Proton",
   "sprite": "npc_proton.png",
   "party": [
    [
     "Zubat",
-    19
+    20,
+    [
+     "bite",
+     "supersonic",
+     "astonish",
+     "leech_life"
+    ],
+    {
+     "nature": "jolly",
+     "ivs": {
+      "hp": 24,
+      "atk": 28,
+      "def": 22,
+      "spa": 12,
+      "spd": 22,
+      "spe": 30
+     },
+     "evs": {
+      "spe": 100,
+      "atk": 80
+     }
+    }
    ],
    [
     "Machop",
-    19
+    21,
+    [
+     "karate_chop",
+     "seismic_toss",
+     "low_kick",
+     "focus_energy"
+    ],
+    {
+     "nature": "adamant",
+     "ivs": {
+      "hp": 28,
+      "atk": 30,
+      "def": 24,
+      "spa": 10,
+      "spd": 22,
+      "spe": 20
+     },
+     "evs": {
+      "atk": 100,
+      "hp": 80,
+      "def": 40
+     }
+    }
    ],
    [
     "Drowzee",
-    20
+    22,
+    [
+     "hypnosis",
+     "confusion",
+     "headbutt",
+     "disable"
+    ],
+    {
+     "nature": "modest",
+     "ivs": {
+      "hp": 30,
+      "atk": 16,
+      "def": 26,
+      "spa": 30,
+      "spd": 30,
+      "spe": 20
+     },
+     "evs": {
+      "spa": 100,
+      "hp": 80,
+      "spd": 60
+     }
+    }
    ]
   ],
   "sight": 4.0,
-  "reward": 1080,
+  "reward": 1188,
   "center": "AlcoveArena",
+  "walk_in": true,
   "arena": [
    8.0,
    6.0
   ],
   "intro": [
-   "So the little hero followed us\nall the way out here.",
+   "You again. The brat from MT. MOON.",
+   "I told you not to follow me.\nYou cost me the fossils...",
    "That GYARADOS we juiced up? A fine\ndiversion. Even the gym leader ran.",
    "DIG. That's what this TM is worth.\nIt opens roofs, walls, whole roads.",
-   "Get it back off me, then."
+   "You're not costing me this one.\nCome and take it."
   ],
   "defeat": [
-   "...Tch. Take it, then.",
-   "We'll dig our way through somewhere\nelse."
+   "...Tch. Twice now.",
+   "Take it, then. We'll dig our way\nthrough somewhere else.",
+   "Remember the name PROTON, kid.\nTEAM ROCKET doesn't forget."
   ],
   "after": [
    "..."
@@ -5199,6 +6753,7 @@
    "The TM they took is back in your\nhand: TM28 DIG."
   ],
   "won_flag": "cerulean_tm_recovered",
+  "after_event": "cerulean_misty_thanks",
   "hidden_by_flag": "cerulean_tm_recovered",
   "requires_flag": "cerulean_pocket_2",
   "leave_after": true,
@@ -5222,11 +6777,11 @@
     17
    ]
   ],
-  "sight": 0.0,
+  "sight": 4.0,
   "reward": 544,
   "arena": [
-   8.0,
-   3.6
+   8.5,
+   6.4
   ],
   "intro": [
    "Ahoy, there!",
@@ -5238,7 +6793,11 @@
   "after": [
    "My pa said there are 100 kinds of\nPOK\u00e9MON. I think there are more."
   ],
-  "center": "ArenaCenter"
+  "axis": [
+   -1,
+   0
+  ],
+  "center": "SailorArenaE"
  },
  "ss_anne_edmond": {
   "class": "sailor",
@@ -5261,11 +6820,11 @@
     ]
    ]
   ],
-  "sight": 0.0,
+  "sight": 4.0,
   "reward": 576,
   "arena": [
-   8.0,
-   3.6
+   8.5,
+   6.4
   ],
   "intro": [
    "Hey, matey!",
@@ -5277,7 +6836,11 @@
   "after": [
    "How many kinds of POK\u00e9MON do you\nthink there are in this big world?"
   ],
-  "center": "ArenaCenter"
+  "axis": [
+   -1,
+   0
+  ],
+  "center": "SailorArenaW"
  },
  "ss_anne_barny": {
   "class": "fisherman",
@@ -5307,9 +6870,10 @@
   "sight": 0.0,
   "reward": 612,
   "arena": [
-   3.8,
-   2.4
+   9.0,
+   9.0
   ],
+  "keep_spots": true,
   "intro": [
    "Hello, stranger!",
    "I can't tell if you're from the seas\nor mountains, but stop and chat.",
@@ -5338,9 +6902,10 @@
   "sight": 0.0,
   "reward": 640,
   "arena": [
-   3.8,
-   2.4
+   9.0,
+   9.0
   ],
+  "keep_spots": true,
   "intro": [
    "Matey, you're walking the plank if\nyou lose!"
   ],
@@ -5371,9 +6936,10 @@
   "sight": 0.0,
   "reward": 576,
   "arena": [
-   3.8,
-   2.4
+   9.0,
+   9.0
   ],
+  "keep_spots": true,
   "intro": [
    "Even us sailors have POK\u00e9MON, too!"
   ],
@@ -5407,9 +6973,10 @@
   "sight": 0.0,
   "reward": 544,
   "arena": [
-   3.8,
-   2.4
+   9.0,
+   9.0
   ],
+  "keep_spots": true,
   "intro": [
    "I like feisty kids like you!"
   ],
@@ -5451,9 +7018,10 @@
   "sight": 0.0,
   "reward": 544,
   "arena": [
-   3.8,
-   2.4
+   9.0,
+   9.0
   ],
+  "keep_spots": true,
   "intro": [
    "Come on, then!",
    "My sailor's pride is at stake!"
@@ -5486,9 +7054,10 @@
   "sight": 0.0,
   "reward": 672,
   "arena": [
-   3.8,
-   2.4
+   9.0,
+   9.0
   ],
+  "keep_spots": true,
   "intro": [
    "You know what they say about\nsailors and battling!"
   ],
@@ -5520,9 +7089,10 @@
   "sight": 0.0,
   "reward": 1296,
   "arena": [
-   3.8,
-   2.4
+   9.0,
+   9.0
   ],
+  "keep_spots": true,
   "intro": [
    "I am but a solitary traveler\u2026",
    "My sole companions and friends are\nPOK\u00e9MON I caught on my journeys\u2026"
@@ -5553,9 +7123,10 @@
   "sight": 0.0,
   "reward": 1368,
   "arena": [
-   3.8,
-   2.4
+   9.0,
+   9.0
   ],
+  "keep_spots": true,
   "intro": [
    "You insolent pup!",
    "How dare you barge in!"
@@ -5588,9 +7159,10 @@
   "sight": 0.0,
   "reward": 288,
   "arena": [
-   3.8,
-   2.4
+   9.0,
+   9.0
   ],
+  "keep_spots": true,
   "intro": [
    "I collected these POK\u00e9MON\nfrom all around the world!"
   ],
@@ -5618,9 +7190,10 @@
   "sight": 0.0,
   "reward": 336,
   "arena": [
-   3.8,
-   2.4
+   9.0,
+   9.0
   ],
+  "keep_spots": true,
   "intro": [
    "I love POK\u00e9MON!",
    "Do you?"
@@ -5670,9 +7243,10 @@
   "sight": 0.0,
   "reward": 612,
   "arena": [
-   3.8,
-   2.4
+   9.0,
+   9.0
   ],
+  "keep_spots": true,
   "intro": [
    "Check out what I fished up!"
   ],
@@ -5699,9 +7273,10 @@
   "sight": 0.0,
   "reward": 1656,
   "arena": [
-   3.8,
-   2.4
+   9.0,
+   9.0
   ],
+  "keep_spots": true,
   "intro": [
    "Competing against the young keeps\nme youthful."
   ],
@@ -5732,9 +7307,10 @@
   "sight": 0.0,
   "reward": 288,
   "arena": [
-   3.8,
-   2.4
+   9.0,
+   9.0
   ],
+  "keep_spots": true,
   "intro": [
    "I don't believe I saw you at the\nparty?"
   ],
@@ -5765,9 +7341,10 @@
   "sight": 0.0,
   "reward": 1224,
   "arena": [
-   3.8,
-   2.4
+   9.0,
+   9.0
   ],
+  "keep_spots": true,
   "intro": [
    "Which do you find more worthy,\na strong or a rare POK\u00e9MON?"
   ],
@@ -5805,9 +7382,10 @@
   "sight": 0.0,
   "reward": 720,
   "arena": [
-   6.0,
-   2.6
+   7.5,
+   10.5
   ],
+  "keep_spots": true,
   "done_flag": "ss_anne_blue_done",
   "won_flag": "ss_anne_blue_won",
   "intro": [
@@ -5818,19 +7396,20 @@
    "So how's your POK\u00e9DEX coming?",
    "I already caught 40 kinds, pal.",
    "Different kinds are everywhere.",
-   "Crawl around in grassy areas, and\nlook hard for them."
+   "Crawl around in grassy areas, and\nlook hard for them.",
+   "Oh, and keep your eyes open. I saw\nTEAM ROCKET goons sneaking around\nthis ship."
   ],
   "defeat": [
    "Humph!",
    "At least you're raising your\nPOK\u00e9MON!",
    "Smell that? Something's off on this\nship. I heard crates thumping in the\ncargo hold down on B1F.",
-   "Guys in black coats were guarding\nthem. Not my problem. Be the hero if\nyou like. I'm going to beat the GYM."
+   "TEAM ROCKET goons were guarding\nthem. Not my problem. Be the hero if\nyou like. I'm going to beat the GYM."
   ],
   "after": [
    "{RIVAL}: Humph. I'm going to beat the GYM\nfirst."
   ],
   "ai_think_scale": 0.9,
-  "center": "ArenaCenter"
+  "center": "SSAnneRivalArena"
  },
  "channeler_patricia": {
   "class": "channeler",
@@ -5853,15 +7432,37 @@
   "after": [
    "The others above\u2026\nThey must have been possessed."
   ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "The spirits are restless again\u2026\nWill you help me calm them?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Spirits of the tower,\nlend me your strength!"
+   ],
+   "intro_final": [
+    "My strongest spirit answers me.\nThis is my final rite!"
+   ],
+   "defeat": [
+    "The spirits are at peace\u2026\nThank you."
+   ],
+   "after": [
+    "Come back when you are stronger.\nThe spirits will call again."
+   ]
+  },
   "center": "Tower3FArenaPatricia",
   "arena": [
-   4.5,
-   9.9
+   17.1,
+   14.4
   ],
   "axis": [
-   0,
-   1
-  ]
+   1,
+   0
+  ],
+  "frame_pad": 2.0,
+  "keep_spots": true
  },
  "channeler_carly": {
   "class": "channeler",
@@ -5884,15 +7485,37 @@
   "after": [
    "Sorry!\nI was possessed!"
   ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "I can feel it\u2026 something stirs!\nBattle me so I stay myself?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Spirits of the tower,\nlend me your strength!"
+   ],
+   "intro_final": [
+    "My strongest spirit answers me.\nThis is my final rite!"
+   ],
+   "defeat": [
+    "The spirits are at peace\u2026\nThank you."
+   ],
+   "after": [
+    "Come back when you are stronger.\nThe spirits will call again."
+   ]
+  },
   "center": "Tower3FArenaCarly",
   "arena": [
-   11.7,
-   9.9
+   17.1,
+   14.4
   ],
   "axis": [
    1,
    0
-  ]
+  ],
+  "frame_pad": 2.0,
+  "keep_spots": true
  },
  "channeler_hope": {
   "class": "channeler",
@@ -5915,15 +7538,37 @@
   "after": [
    "The ghosts can be identified by\nthe SILPH SCOPE."
   ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "My ghost has grown strong in\nthe tower's gloom. Shall we?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Spirits of the tower,\nlend me your strength!"
+   ],
+   "intro_final": [
+    "My strongest spirit answers me.\nThis is my final rite!"
+   ],
+   "defeat": [
+    "The spirits are at peace\u2026\nThank you."
+   ],
+   "after": [
+    "Come back when you are stronger.\nThe spirits will call again."
+   ]
+  },
   "center": "Tower3FArenaHope",
   "arena": [
-   9.0,
-   9.9
+   17.1,
+   14.4
   ],
   "axis": [
-   0,
-   1
-  ]
+   1,
+   0
+  ],
+  "frame_pad": 2.0,
+  "keep_spots": true
  },
  "channeler_laurel": {
   "class": "channeler",
@@ -5950,15 +7595,37 @@
   "after": [
    "We can't determine the identity of\nthe ghosts\u2026"
   ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Two spirits walk with me now.\nWill you face them both?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Spirits of the tower,\nlend me your strength!"
+   ],
+   "intro_final": [
+    "My strongest spirits answer me.\nThis is my final rite!"
+   ],
+   "defeat": [
+    "The spirits are at peace\u2026\nThank you."
+   ],
+   "after": [
+    "Come back when you are stronger.\nThe spirits will call again."
+   ]
+  },
   "center": "Tower4FArenaLaurel",
   "arena": [
-   11.7,
-   9.9
+   16.2,
+   14.4
   ],
   "axis": [
    1,
    0
-  ]
+  ],
+  "frame_pad": 2.0,
+  "keep_spots": true
  },
  "channeler_jody": {
   "class": "channeler",
@@ -5981,15 +7648,37 @@
   "after": [
    "May the departed POK\u00e9MON rest in\npeace\u2026"
   ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "I've trained my spirit at the\ngraves below. A battle?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Spirits of the tower,\nlend me your strength!"
+   ],
+   "intro_final": [
+    "My strongest spirit answers me.\nThis is my final rite!"
+   ],
+   "defeat": [
+    "The spirits are at peace\u2026\nThank you."
+   ],
+   "after": [
+    "Come back when you are stronger.\nThe spirits will call again."
+   ]
+  },
   "center": "Tower4FArenaJody",
   "arena": [
-   11.7,
-   9.9
+   16.2,
+   14.4
   ],
   "axis": [
    1,
    0
-  ]
+  ],
+  "frame_pad": 2.0,
+  "keep_spots": true
  },
  "channeler_paula": {
   "class": "channeler",
@@ -6012,16 +7701,37 @@
   "after": [
    "I must have been dreaming\u2026"
   ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "The candles flicker when you\npass\u2026 Battle me?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Spirits of the tower,\nlend me your strength!"
+   ],
+   "intro_final": [
+    "My strongest spirit answers me.\nThis is my final rite!"
+   ],
+   "defeat": [
+    "The spirits are at peace\u2026\nThank you."
+   ],
+   "after": [
+    "Come back when you are stronger.\nThe spirits will call again."
+   ]
+  },
   "center": "Tower4FArenaPaula",
   "arena": [
-   12.6,
-   4.5
+   16.2,
+   14.4
   ],
   "axis": [
    1,
    0
   ],
-  "frame_pad": 2.0
+  "frame_pad": 2.0,
+  "keep_spots": true
  },
  "channeler_ruth": {
   "class": "channeler",
@@ -6044,15 +7754,37 @@
   "after": [
    "I was possessed."
   ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "The purified zone keeps me calm,\nbut my ghost wants a fight."
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Spirits of the tower,\nlend me your strength!"
+   ],
+   "intro_final": [
+    "My strongest spirit answers me.\nThis is my final rite!"
+   ],
+   "defeat": [
+    "The spirits are at peace\u2026\nThank you."
+   ],
+   "after": [
+    "Come back when you are stronger.\nThe spirits will call again."
+   ]
+  },
   "center": "Tower5FArenaRuth",
   "arena": [
-   9.0,
-   9.9
+   17.1,
+   14.4
   ],
   "axis": [
-   0,
-   1
-  ]
+   1,
+   0
+  ],
+  "frame_pad": 2.0,
+  "keep_spots": true
  },
  "channeler_tammy": {
   "class": "channeler",
@@ -6075,16 +7807,37 @@
   "after": [
    "I was under possession."
   ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "My ghost keeps whispering\nyour name. It wants a rematch."
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Spirits of the tower,\nlend me your strength!"
+   ],
+   "intro_final": [
+    "My strongest spirit answers me.\nThis is my final rite!"
+   ],
+   "defeat": [
+    "The spirits are at peace\u2026\nThank you."
+   ],
+   "after": [
+    "Come back when you are stronger.\nThe spirits will call again."
+   ]
+  },
   "center": "Tower5FArenaTammy",
   "arena": [
-   15.3,
-   2.7
+   17.1,
+   14.4
   ],
   "axis": [
    1,
    0
   ],
-  "frame_pad": 2.0
+  "frame_pad": 2.0,
+  "keep_spots": true
  },
  "channeler_karina": {
   "class": "channeler",
@@ -6107,15 +7860,37 @@
   "after": [
    "I regained my senses."
   ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "The spirits of this floor gather\nto watch. Will you battle?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Spirits of the tower,\nlend me your strength!"
+   ],
+   "intro_final": [
+    "My strongest spirit answers me.\nThis is my final rite!"
+   ],
+   "defeat": [
+    "The spirits are at peace\u2026\nThank you."
+   ],
+   "after": [
+    "Come back when you are stronger.\nThe spirits will call again."
+   ]
+  },
   "center": "Tower5FArenaKarina",
   "arena": [
-   11.7,
-   9.9
+   17.1,
+   14.4
   ],
   "axis": [
    1,
    0
-  ]
+  ],
+  "frame_pad": 2.0,
+  "keep_spots": true
  },
  "channeler_janae": {
   "class": "channeler",
@@ -6138,15 +7913,37 @@
   "after": [
    "I fell to evil spirits despite my\ntraining in the mountains\u2026"
   ],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "I pray here every night\u2026\nand train every day. Battle?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Spirits of the tower,\nlend me your strength!"
+   ],
+   "intro_final": [
+    "My strongest spirit answers me.\nThis is my final rite!"
+   ],
+   "defeat": [
+    "The spirits are at peace\u2026\nThank you."
+   ],
+   "after": [
+    "Come back when you are stronger.\nThe spirits will call again."
+   ]
+  },
   "center": "Tower5FArenaJanae",
   "arena": [
-   4.5,
-   9.9
+   17.1,
+   14.4
   ],
   "axis": [
-   0,
-   1
-  ]
+   1,
+   0
+  ],
+  "frame_pad": 2.0,
+  "keep_spots": true
  },
  "rocket_grunt_tower_1": {
   "class": "team_rocket",
@@ -6286,6 +8083,81 @@
   ],
   "frame_pad": 2.0
  },
+ "rocket_ship_lookout_1": {
+  "class": "team_rocket",
+  "ai_tier": "mid",
+  "name": "Grunt",
+  "sprite": "npc_rocket_m.png",
+  "party": [
+   [
+    "Zubat",
+    22
+   ],
+   [
+    "Ekans",
+    22
+   ]
+  ],
+  "sight": 0.0,
+  "reward": 792,
+  "center": "LookoutArena",
+  "arena": [
+   10.0,
+   6.4
+  ],
+  "axis": [
+   -1.0,
+   0.0
+  ],
+  "double": "rocket_ship_lookout_2",
+  "intro": [
+   "Hey! This is TEAM ROCKET business,\nkid.",
+   "The cargo hold is off limits!"
+  ],
+  "defeat": [
+   "Tch! You got lucky."
+  ],
+  "after": [
+   "The boys in the hold will deal\nwith you."
+  ]
+ },
+ "rocket_ship_lookout_2": {
+  "class": "team_rocket",
+  "ai_tier": "mid",
+  "name": "Grunt",
+  "sprite": "npc_rocket_m.png",
+  "party": [
+   [
+    "Rattata",
+    22
+   ],
+   [
+    "Koffing",
+    22
+   ]
+  ],
+  "sight": 0.0,
+  "reward": 792,
+  "center": "LookoutArena",
+  "arena": [
+   10.0,
+   6.4
+  ],
+  "axis": [
+   -1.0,
+   0.0
+  ],
+  "double": "rocket_ship_lookout_1",
+  "intro": [
+   "Two of us, one of you.\nLet's teach this kid a lesson!"
+  ],
+  "defeat": [
+   "No way\u2026!"
+  ],
+  "after": [
+   "Let's get below and warn the others!"
+  ]
+ },
  "rocket_ship_1": {
   "class": "team_rocket",
   "ai_tier": "mid",
@@ -6294,19 +8166,23 @@
   "party": [
    [
     "Rattata",
-    19
+    23
    ],
    [
     "Rattata",
-    19
+    23
    ]
   ],
-  "sight": 4.0,
-  "reward": 684,
+  "sight": 0.0,
+  "reward": 828,
   "center": "HoldArena1",
   "arena": [
    10.0,
    6.0
+  ],
+  "axis": [
+   1.0,
+   0.0
   ],
   "intro": [
    "Hey! This hold is off limits.",
@@ -6328,19 +8204,23 @@
   "party": [
    [
     "Rattata",
-    20
+    24
    ],
    [
     "Machop",
-    20
+    24
    ]
   ],
-  "sight": 4.0,
-  "reward": 720,
+  "sight": 0.0,
+  "reward": 864,
   "center": "HoldArena2",
   "arena": [
    10.0,
    6.0
+  ],
+  "axis": [
+   -1.0,
+   0.0
   ],
   "requires_flag": "rocket_ship_1",
   "intro": [
@@ -6363,19 +8243,23 @@
   "party": [
    [
     "Machop",
-    20
+    25
    ],
    [
     "Raticate",
-    21
+    25
    ]
   ],
-  "sight": 4.0,
-  "reward": 756,
+  "sight": 0.0,
+  "reward": 900,
   "center": "HoldArena3",
   "arena": [
    10.0,
    6.0
+  ],
+  "axis": [
+   1.0,
+   0.0
   ],
   "requires_flag": "rocket_ship_2",
   "intro": [
@@ -6398,23 +8282,27 @@
   "party": [
    [
     "Raticate",
-    22
+    26
    ],
    [
     "Machop",
-    22
+    26
    ],
    [
     "Rattata",
-    21
+    25
    ]
   ],
-  "sight": 4.0,
-  "reward": 792,
+  "sight": 0.0,
+  "reward": 936,
   "center": "HoldArena4",
   "arena": [
-   5.0,
-   4.0
+   9.0,
+   5.0
+  ],
+  "axis": [
+   1.0,
+   0.0
   ],
   "requires_flag": "rocket_ship_3",
   "intro": [
@@ -6431,6 +8319,8 @@
   "won_flag": "ss_anne_hold_cleared"
  },
  "rock_tunnel_lenny": {
+  "arena": [9, 9],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Back in the tunnel, kid?\nIt still goes a long way!"], "ask": "Rematch?", "intro": ["My rocks got heavier!"], "intro_final": ["This is as heavy as it gets!"], "defeat": ["Doh!\nStill lighter than you!"], "after": ["Watch for ONIX. And for me!"]},
   "class": "hiker",
   "ai_tier": "mid",
   "name": "Lenny",
@@ -6471,6 +8361,8 @@
   "ai_think_scale": 1.0
  },
  "rock_tunnel_oliver": {
+  "arena": [9, 9],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Hmm… lost again.\nMight as well battle!"], "ask": "Rematch?", "intro": ["I found my way… to you!"], "intro_final": ["I know this tunnel by heart now!"], "defeat": ["Lost again…"], "after": ["That ROUTE 12 POKéMON still hasn't moved."]},
   "class": "hiker",
   "ai_tier": "mid",
   "name": "Oliver",
@@ -6507,6 +8399,8 @@
   "ai_think_scale": 1.0
  },
  "rock_tunnel_lucas": {
+  "arena": [9, 9],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["You again!\nShow me some respect this time!"], "ask": "Rematch?", "intro": ["Respect the mountain!"], "intro_final": ["My GOLEM respects no one!"], "defeat": ["Respect… earned."], "after": ["You hike better than me now."]},
   "class": "hiker",
   "ai_tier": "mid",
   "name": "Lucas",
@@ -6536,6 +8430,8 @@
   "ai_think_scale": 1.0
  },
  "rock_tunnel_ashton": {
+  "arena": [9, 9],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["POKéMON fight!\nAgain, again!"], "ask": "Rematch?", "intro": ["Ready, go! Again!"], "intro_final": ["Last round! Ready, GO!"], "defeat": ["Oh well…"], "after": ["I still haven't caught that ZUBAT."]},
   "class": "poke_maniac",
   "ai_tier": "mid",
   "name": "Ashton",
@@ -6565,6 +8461,8 @@
   "ai_think_scale": 1.0
  },
  "rock_tunnel_dana": {
+  "arena": [9, 9],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["I'm still looking for wild POKéMON.\nWant to battle meanwhile?"], "ask": "Rematch?", "intro": ["Harmless? Not this time!"], "intro_final": ["I've caught so many since!"], "defeat": ["Wrong again!"], "after": ["You still look harmless. You aren't."]},
   "class": "picnicker",
   "ai_tier": "mid",
   "name": "Dana",
@@ -6605,6 +8503,8 @@
   "ai_think_scale": 1.0
  },
  "rock_tunnel_ariana": {
+  "arena": [9, 9],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["You have POKéMON!\nStill! Let's start again!"], "ask": "Rematch?", "intro": ["Round two, let's start!"], "intro_final": ["Last start!"], "defeat": ["Whew!\nSweaty again."], "after": ["I need a bath after every battle."]},
   "class": "picnicker",
   "ai_tier": "mid",
   "name": "Ariana",
@@ -6643,6 +8543,8 @@
   "ai_think_scale": 1.0
  },
  "rock_tunnel_leah": {
+  "arena": [7, 9],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Eek! Oh, it's you.\nBattle me, but nothing funny!"], "ask": "Rematch?", "intro": ["No funny stuff in the dark!"], "intro_final": ["I'm not scared of the dark any more!"], "defeat": ["Eek!"], "after": ["I saw a MACHAMP down there. A big one."]},
   "class": "picnicker",
   "ai_tier": "mid",
   "name": "Leah",
@@ -6673,6 +8575,8 @@
   "ai_think_scale": 1.0
  },
  "rock_tunnel_cooper": {
+  "arena": [9, 9],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Did you finish your POKéDEX yet?\nBattle me for a peek!"], "ask": "Rematch?", "intro": ["My SLOWPOKE are ready… slowly."], "intro_final": ["Behold, three SLOWBRO!"], "defeat": ["Slow and beaten."], "after": ["Can I have your POKéDEX now?"]},
   "class": "poke_maniac",
   "ai_tier": "mid",
   "name": "Cooper",
@@ -6708,6 +8612,8 @@
   "ai_think_scale": 1.0
  },
  "rock_tunnel_dudley": {
+  "arena": [9, 9],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Hahaha!\nMore power, more battles!"], "ask": "Rematch?", "intro": ["Can you beat MORE power?"], "intro_final": ["This is ALL my power!"], "defeat": ["Hahaha… ha."], "after": ["I still hate thinking."]},
   "class": "hiker",
   "ai_tier": "mid",
   "name": "Dudley",
@@ -6743,6 +8649,8 @@
   "ai_think_scale": 1.0
  },
  "rock_tunnel_sofia": {
+  "arena": [9, 9],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["I bent twigs all the way back here.\nBattle?"], "ask": "Rematch?", "intro": ["I won't get lost this time!"], "intro_final": ["Follow my trail markers to defeat!"], "defeat": ["I'm lost again…"], "after": ["I still want to go home!"]},
   "class": "picnicker",
   "ai_tier": "mid",
   "name": "Sofia",
@@ -6779,6 +8687,8 @@
   "ai_think_scale": 1.0
  },
  "rock_tunnel_allen": {
+  "arena": [9, 9],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["My techniques got better.\nWant to cry?"], "ask": "Rematch?", "intro": ["Get ready to cry!"], "intro_final": ["My GOLEM will make you weep!"], "defeat": ["I'm the one crying…"], "after": ["ROCK types love mountains. So do I."]},
   "class": "hiker",
   "ai_tier": "mid",
   "name": "Allen",
@@ -6806,6 +8716,8 @@
   "ai_think_scale": 1.0
  },
  "rock_tunnel_eric": {
+  "arena": [9, 9],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Hit me again!\nYour best shot!"], "ask": "Rematch?", "intro": ["Best shot, kid!"], "intro_final": ["I raised them to beat yours!"], "defeat": ["Ouch!"], "after": ["I'll raise them even more."]},
   "class": "hiker",
   "ai_tier": "mid",
   "name": "Eric",
@@ -6835,6 +8747,8 @@
   "ai_think_scale": 1.0
  },
  "rock_tunnel_steve": {
+  "arena": [9, 9],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Want to see my new cosplay?\nBattle me!"], "ask": "Rematch?", "intro": ["Cosplay power, go!"], "intro_final": ["My CHARIZARD costume is complete!"], "defeat": ["My costume ripped…"], "after": ["POKéMON cosplay is serious art."]},
   "class": "poke_maniac",
   "ai_tier": "mid",
   "name": "Steve",
@@ -6866,6 +8780,8 @@
   "ai_think_scale": 1.0
  },
  "rock_tunnel_martha": {
+  "arena": [8, 6],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["I came back to battle you.\nJust once more?"], "ask": "Rematch?", "intro": ["My POKéMON are still small!"], "intro_final": ["Small but strong!"], "defeat": ["Oh!\nI lost again!"], "after": ["My IVYSAUR stays tiny. I like it."], "hold": ["Ivysaur"]},
   "class": "picnicker",
   "ai_tier": "mid",
   "name": "Martha",
@@ -6903,6 +8819,8 @@
   "ai_think_scale": 1.0
  },
  "rock_tunnel_winston": {
+  "arena": [9, 9],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["I drew you after our battle!\nOne more for the next drawing?"], "ask": "Rematch?", "intro": ["Pose for me!"], "intro_final": ["My masterpiece: SLOWBRO!"], "defeat": ["Not my best work…"], "after": ["I'll draw this one too."]},
   "class": "poke_maniac",
   "ai_tier": "mid",
   "name": "Winston",
@@ -6930,6 +8848,28 @@
   "ai_think_scale": 1.0
  },
  "route8_julia": {
+  "arena": [8, 8],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Stop being mean?\nThen a rematch, please."
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My CLEFAIRY and I practised all week!"
+   ],
+   "intro_final": [
+    "This is my CLEFAIRY's best. Be nice!"
+   ],
+   "defeat": [
+    "Waaah! Not my CLEFAIRY again!"
+   ],
+   "after": [
+    "I still haven't found a MOON STONE.\nMaybe next week!"
+   ]
+  },
   "class": "lass",
   "ai_tier": "mid",
   "name": "Julia",
@@ -6963,6 +8903,28 @@
   ]
  },
  "route8_rich": {
+  "arena": [8, 8],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Hey, game's not over.\nPlay another round?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "I levelled up on the road, dude!"
+   ],
+   "intro_final": [
+    "Last round. I'm playing for keeps!"
+   ],
+   "defeat": [
+    "Missed the big chance again!"
+   ],
+   "after": [
+    "Games and POKéMON, peanuts. Can't stop!"
+   ]
+  },
   "class": "gamer",
   "ai_tier": "mid",
   "name": "Rich",
@@ -6990,6 +8952,28 @@
   ]
  },
  "route8_glenn": {
+  "arena": [8, 8],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Your strategy was illogical.\nI have a better one now."
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "I studied. This time it's logical!"
+   ],
+   "intro_final": [
+    "Final data. This is my strongest team!"
+   ],
+   "defeat": [
+    "It's still not logical!"
+   ],
+   "after": [
+    "I'll write this one down in my notes."
+   ]
+  },
   "class": "super_nerd",
   "ai_tier": "mid",
   "name": "Glenn",
@@ -7022,6 +9006,28 @@
   ]
  },
  "route8_paige": {
+  "arena": [8, 8],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "My NIDORAN grew up…\nugly, but strong. Fight again?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "They evolved, and I got used to it!"
+   ],
+   "intro_final": [
+    "Okay, okay. This is my best collection!"
+   ],
+   "defeat": [
+    "Why?! Why again?!"
+   ],
+   "after": [
+    "Maybe evolving isn't so bad…"
+   ]
+  },
   "class": "lass",
   "ai_tier": "mid",
   "name": "Paige",
@@ -7050,6 +9056,28 @@
   ]
  },
  "route8_leslie": {
+  "arena": [8, 8],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Fresh air didn't help me.\nBattle again?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "School is fun. Training is more fun!"
+   ],
+   "intro_final": [
+    "I studied every move. Ready?"
+   ],
+   "defeat": [
+    "I should stick with school…"
+   ],
+   "after": [
+    "The gates at SAFFRON still keep us stuck here."
+   ]
+  },
   "class": "super_nerd",
   "ai_tier": "mid",
   "name": "Leslie",
@@ -7077,6 +9105,28 @@
   ]
  },
  "route8_andrea": {
+  "arena": [8, 8],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Meow, meow! Do you want to play again?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My MEOWTH learned new tricks!"
+   ],
+   "intro_final": [
+    "Meow-ver! This is my favourite team!"
+   ],
+   "defeat": [
+    "Meeeeyow!"
+   ],
+   "after": [
+    "PIDGEY and RATTATA are cute, too!"
+   ]
+  },
   "class": "lass",
   "ai_tier": "mid",
   "name": "Andrea",
@@ -7109,6 +9159,28 @@
   ]
  },
  "route8_megan": {
+  "arena": [8, 8],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "We are still standing here.\nWant a rematch?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "We got less silly. More strong!"
+   ],
+   "intro_final": [
+    "All my friends are here. Ready?"
+   ],
+   "defeat": [
+    "Look at my poor, cute POKéMON!"
+   ],
+   "after": [
+    "I still think the gatekeeper is mean."
+   ]
+  },
   "class": "lass",
   "ai_tier": "mid",
   "name": "Megan",
@@ -7153,6 +9225,28 @@
   ]
  },
  "route8_stan": {
+  "arena": [8, 8],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Let's play a game.\nAnother round?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "I levelled up my team!"
+   ],
+   "intro_final": [
+    "Final round. No game over this time!"
+   ],
+   "defeat": [
+    "Drat! Came up short again!"
+   ],
+   "after": [
+    "Things worked a little better today."
+   ]
+  },
   "class": "gamer",
   "ai_tier": "mid",
   "name": "Stan",
@@ -7185,6 +9279,28 @@
   ]
  },
  "route8_aidan": {
+  "arena": [8, 8],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "My chemistry grade went up.\nCare for a test?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "I did my homework: new compounds!"
+   ],
+   "intro_final": [
+    "The ultimate experiment. Ready?"
+   ],
+   "defeat": [
+    "Ow! Meltdown again!"
+   ],
+   "after": [
+    "School is still easier than this."
+   ]
+  },
   "class": "super_nerd",
   "ai_tier": "mid",
   "name": "Aidan",
@@ -7221,6 +9337,28 @@
   ]
  },
  "route8_eli_anne": {
+  "arena": [8, 8],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "ELI: Twin power is back!\nWanna see it again?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "ANNE: We trained our twin power!"
+   ],
+   "intro_final": [
+    "ELI: This is our full twin power!"
+   ],
+   "defeat": [
+    "ANNE: Our twin power…\nstill not enough!"
+   ],
+   "after": [
+    "ELI: We'll find the MOON STONE someday."
+   ]
+  },
   "class": "twins",
   "ai_tier": "mid",
   "name": "Eli & Anne",
@@ -7250,6 +9388,28 @@
   ]
  },
  "route8_ricardo": {
+  "arena": [8, 8],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "My bike's fixed, man.\nWanna race again?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Cleaned the spokes, man. All good."
+   ],
+   "intro_final": [
+    "Last lap, man. Full gas!"
+   ],
+   "defeat": [
+    "Aww, man. Still not into this."
+   ],
+   "after": [
+    "Grass in the spokes… again."
+   ]
+  },
   "class": "biker",
   "ai_tier": "mid",
   "name": "Ricardo",
@@ -7282,6 +9442,28 @@
   ]
  },
  "route8_jaren": {
+  "arena": [8, 8],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": [
+    "Clear the way again?\nOr you want a rematch?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My ride and my team are tuned up!"
+   ],
+   "intro_final": [
+    "Last warning, kid. Move or lose!"
+   ],
+   "defeat": [
+    "You for real again, kid?"
+   ],
+   "after": [
+    "Don't think you're so special."
+   ]
+  },
   "class": "biker",
   "ai_tier": "mid",
   "name": "Jaren",
@@ -7313,15 +9495,26 @@
   "class": "fisherman",
   "ai_tier": "mid",
   "name": "Ned",
-  "sprite": "npc_hiker.png",
+  "sprite": "hd2d/NPC_068_Fisherman.png",
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["Hey, you again!\nThe fish are biting. Rematch?"],
+   "ask": "Rematch?",
+   "intro": ["Yeah!\nAnother bite!"],
+   "intro_final": ["This is the big one!\nReel it in!"],
+   "defeat": ["Tch!\nIt slipped the hook…"],
+   "after": ["The deep water off the pier\nhides bigger fish."]
+  },
   "center": "R12RingNed",
+  "keep_spots": true,
   "arena": [
    8,
    8
   ],
   "axis": [
-   1,
-   0
+   0,
+   1
   ],
   "party": [
    [
@@ -7368,15 +9561,26 @@
   "class": "fisherman",
   "ai_tier": "mid",
   "name": "Chip",
-  "sprite": "npc_hiker.png",
+  "sprite": "hd2d/NPC_068_Fisherman.png",
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["Patience paid off.\nMy POKéMON grew. Rematch?"],
+   "ask": "Rematch?",
+   "intro": ["Fishing is a waiting game.\nSo is training!"],
+   "intro_final": ["I waited a long time\nfor this one!"],
+   "defeat": ["Got away again!"],
+   "after": ["A better ROD, a better catch…\nand a better team."]
+  },
   "center": "R12RingChip",
+  "keep_spots": true,
   "arena": [
    8,
    8
   ],
   "axis": [
-   0,
-   1
+   1,
+   0
   ],
   "party": [
    [
@@ -7412,15 +9616,26 @@
   "class": "fisherman",
   "ai_tier": "mid",
   "name": "Hank",
-  "sprite": "npc_hiker.png",
+  "sprite": "hd2d/NPC_068_Fisherman.png",
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["The FISHING FOOL is back!\nRematch, KID?"],
+   "ask": "Rematch?",
+   "intro": ["Round two!\nFISHING FOOL versus POKéMON KID!"],
+   "intro_final": ["My finest catch ever!\nTake this!"],
+   "defeat": ["Touch too much…\nagain!"],
+   "after": ["You still can't top me\nat fishing, though."]
+  },
   "center": "R12RingHank",
+  "keep_spots": true,
   "arena": [
    8,
    8
   ],
   "axis": [
    0,
-   1
+   -1
   ],
   "party": [
    [
@@ -7455,8 +9670,19 @@
   "class": "fisherman",
   "ai_tier": "mid",
   "name": "Elliot",
-  "sprite": "npc_hiker.png",
+  "sprite": "hd2d/NPC_068_Fisherman.png",
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["Still no work…\nbut plenty of training. Rematch?"],
+   "ask": "Rematch?",
+   "intro": ["At least my POKéMON\nkeep busy!"],
+   "intro_final": ["My whole crew,\nfully grown!"],
+   "defeat": ["It's still not easy…"],
+   "after": ["Losing doesn't bug me.\nMuch."]
+  },
   "center": "R12RingElliot",
+  "keep_spots": true,
   "arena": [
    8,
    8
@@ -7516,6 +9742,16 @@
   "ai_tier": "mid",
   "name": "Gia & Jes",
   "sprite": "npc_lass.png",
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["GIA: We're training for the wedding!\nRematch?"],
+   "ask": "Rematch?",
+   "intro": ["JES: This time we win,\nand then we marry!"],
+   "intro_final": ["GIA: Our final vow!\nTogether!"],
+   "defeat": ["JES: Oh, GIA, not again…"],
+   "after": ["GIA: We'll marry anyway!\nJES, you silly!"]
+  },
   "center": "R12RingGiaJes",
   "arena": [
    8,
@@ -7555,6 +9791,16 @@
   "ai_tier": "mid",
   "name": "Luca",
   "sprite": "npc_super_nerd.png",
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["My circuits are charged.\nRematch?"],
+   "ask": "Rematch?",
+   "intro": ["Full voltage!"],
+   "intro_final": ["Maximum overload!"],
+   "defeat": ["Short-circuited!"],
+   "after": ["Zap the sea POKéMON.\nYou know the rule."]
+  },
   "center": "R12RingLuca",
   "arena": [
    8,
@@ -7595,6 +9841,16 @@
   "ai_tier": "mid",
   "name": "Justin",
   "sprite": "npc_camper.png",
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["I found a MOON STONE!\nWant a rematch?"],
+   "ask": "Rematch?",
+   "intro": ["Now my POKéMON are tougher!"],
+   "intro_final": ["MOON STONE power!\nI'll win this time, I bet!"],
+   "defeat": ["Oww! Again!"],
+   "after": ["Maybe a MOON STONE\nwasn't what I needed."]
+  },
   "center": "R12RingJustin",
   "arena": [
    6,
@@ -7634,15 +9890,26 @@
   "class": "fisherman",
   "ai_tier": "mid",
   "name": "Andrew",
-  "sprite": "npc_hiker.png",
+  "sprite": "hd2d/NPC_068_Fisherman.png",
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["Guess what I caught!\nRematch?"],
+   "ask": "Rematch?",
+   "intro": ["Remember my MAGIKARP?\nLook at them now!"],
+   "intro_final": ["My GYARADOS are raging!"],
+   "defeat": ["Lost it again!"],
+   "after": ["Wimpy MAGIKARP?\nNot any more, boy!"]
+  },
   "center": "R12RingAndrew",
+  "keep_spots": true,
   "arena": [
    8,
    8
   ],
   "axis": [
-   0,
-   1
+   1,
+   0
   ],
   "party": [
    [
@@ -7676,16 +9943,12 @@
   "class": "picnicker",
   "ai_tier": "mid",
   "name": "Alma",
-  "sprite": "npc_lass.png",
+  "sprite": "hd2d/NPC_016_Picnicker.png",
   "center": "R13RingAlma",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "keep_spots": true,
+  "arena": [8, 8],
+  "axis": [1, 0],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["My water POKéMON love the sea air.\nWant to battle by the waves again?"], "ask": "Rematch?", "intro": ["They've been swimming laps round the pier!"], "intro_final": ["SEAKING, show them how deep the sea goes!"], "defeat": ["Oh, too bad!\nThe tide turned on me!"], "after": ["I'll look for more CARBOS.\nSpeed is everything out here."]},
   "party": [
    [
     "Goldeen",
@@ -7722,19 +9985,14 @@
   ]
  },
  "route13_sebastian": {
-  "class": "camper",
+  "class": "bird_keeper",
   "ai_tier": "mid",
   "name": "Sebastian",
-  "sprite": "npc_camper.png",
+  "sprite": "hd2d/NPC_089.png",
   "center": "R13RingSebastian",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [3.6, 8.0],
+  "axis": [0, 1],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["My birds have been practising over the sea.\nWill you battle them again?"], "ask": "Rematch?", "intro": ["Wings out! The sea wind is ours!"], "intro_final": ["My PIDGEOT pair, as one!"], "defeat": ["My combo lost again?"], "after": ["They still look happy.\nThat's what counts."]},
   "party": [
    [
     "Pidgey",
@@ -7764,16 +10022,11 @@
   "class": "picnicker",
   "ai_tier": "mid",
   "name": "Susie",
-  "sprite": "npc_lass.png",
+  "sprite": "hd2d/NPC_016_Picnicker.png",
   "center": "R13RingSusie",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   1,
-   0
-  ],
+  "arena": [8.0, 3.6],
+  "axis": [1, 0],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["I trained hard, just like I said!\nBattle me again?"], "ask": "Rematch?", "intro": ["Watch me now! I'm not just good for a kid!"], "intro_final": ["Everyone's grown up! Let's go!"], "defeat": ["Ohh!\nI lost again!"], "after": ["I'll keep training.\nOne day I'll beat you, just watch."]},
   "party": [
    [
     "Pidgey",
@@ -7811,19 +10064,15 @@
   ]
  },
  "route13_lola": {
-  "class": "lass",
+  "class": "beauty",
   "ai_tier": "mid",
   "name": "Lola",
-  "sprite": "npc_cooltrainer_f.png",
+  "sprite": "hd2d/NPC_044_Beauty.png",
   "center": "R13RingLola",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   1,
-   0
-  ],
+  "arena": [10, 4.4],
+  "axis": [1, 0],
+  "double": "route13_sheila",
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Back for more, sweetie?\nShall we play again?"], "ask": "Rematch?", "intro": ["Sure, I'll play with you again, sweetie."], "intro_final": ["No more playing. RAICHU, darling, go!"], "defeat": ["Oh!\nYou little beast, again!"], "after": ["Male or female POKéMON...\nI still can't decide which is stronger."]},
   "party": [
    [
     "Rattata",
@@ -7853,19 +10102,15 @@
   ]
  },
  "route13_sheila": {
-  "class": "lass",
+  "class": "beauty",
   "ai_tier": "mid",
   "name": "Sheila",
-  "sprite": "npc_cooltrainer_f.png",
+  "sprite": "hd2d/NPC_044_Beauty.png",
   "center": "R13RingSheila",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   1,
-   0
-  ],
+  "arena": [10, 4.4],
+  "axis": [1, 0],
+  "double": "route13_lola",
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["My POKéMON got even cuter!\nDo you want to battle again?"], "ask": "Rematch?", "intro": ["Look how pretty they are now!"], "intro_final": ["CLEFABLE, show them your moonlight charm!"], "defeat": ["It's over already?\nAgain?"], "after": ["I still pick them for their looks.\nBut they're strong too, aren't they?"]},
   "party": [
    [
     "Clefairy",
@@ -7898,16 +10143,11 @@
   "class": "picnicker",
   "ai_tier": "mid",
   "name": "Valerie",
-  "sprite": "npc_lass.png",
+  "sprite": "hd2d/NPC_016_Picnicker.png",
   "center": "R13RingValerie",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [4.0, 9.0],
+  "axis": [0, 1],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["You've got even more BADGES now!\nBattle me again?"], "ask": "Rematch?", "intro": ["Wow! Let me see those BADGES up close!"], "intro_final": ["My POLIWRATH twins want your BADGES too!"], "defeat": ["Still not enough!"], "after": ["Someday I'll get BADGES from GYM\nLEADERS too. You'll see!"]},
   "party": [
    [
     "Poliwag",
@@ -7936,16 +10176,11 @@
   "class": "picnicker",
   "ai_tier": "mid",
   "name": "Gwen",
-  "sprite": "npc_lass.png",
+  "sprite": "hd2d/NPC_016_Picnicker.png",
   "center": "R13RingGwen",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   1,
-   0
-  ],
+  "arena": [10, 4.4],
+  "axis": [1, 0],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["My cute POKéMON missed you!\nWill you battle them again?"], "ask": "Rematch?", "intro": ["They toughened up, just like you said!"], "intro_final": ["Cute AND tough! Here we go!"], "defeat": ["Good going!\nYou totally won again!"], "after": ["Battles really do toughen them up.\nThank you!"]},
   "party": [
    [
     "Pidgey",
@@ -7980,19 +10215,14 @@
   ]
  },
  "route13_robert": {
-  "class": "camper",
+  "class": "bird_keeper",
   "ai_tier": "mid",
   "name": "Robert",
-  "sprite": "npc_camper.png",
+  "sprite": "hd2d/NPC_089.png",
   "center": "R13RingRobert",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [10, 4.4],
+  "axis": [1, 0],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["I've given my birds everything.\nCare to see what they've become?"], "ask": "Rematch?", "intro": ["Bird POKéMON only. Always!"], "intro_final": ["PIDGEOT and FEAROW, the best of the sky!"], "defeat": ["Out of power again!"], "after": ["I still wish I could fly\nlike them..."]},
   "party": [
    [
     "Pidgey",
@@ -8026,19 +10256,14 @@
   ]
  },
  "route13_perry": {
-  "class": "camper",
+  "class": "bird_keeper",
   "ai_tier": "mid",
   "name": "Perry",
-  "sprite": "npc_camper.png",
+  "sprite": "hd2d/NPC_089.png",
   "center": "R13RingPerry",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   1,
-   0
-  ],
+  "arena": [10, 4.4],
+  "axis": [1, 0],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["The wind's blowing my way again.\nOne more battle?"], "ask": "Rematch?", "intro": ["Feel that breeze? It's on my side!"], "intro_final": ["All five of them, riding the wind!"], "defeat": ["The wind turned again!"], "after": ["I'm beat.\nGuess I'll FLY home again."]},
   "party": [
    [
     "Spearow",
@@ -8081,14 +10306,9 @@
   "name": "Jared",
   "sprite": "hd2d/NPC_018_Biker.png",
   "center": "R13RingJared",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [4.0, 9.0],
+  "axis": [0, 1],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["You again?\nFine. Wanna go another round?"], "ask": "Rematch?", "intro": ["What're you lookin' at? Again?"], "intro_final": ["WEEZING! Smoke 'em out!"], "defeat": ["Dang!\nStripped gears again!"], "after": ["Get lost!\n...And come back stronger."]},
   "party": [
    [
     "Koffing",
@@ -8117,19 +10337,14 @@
   ]
  },
  "route14_carter": {
-  "class": "camper",
+  "class": "bird_keeper",
   "ai_tier": "mid",
   "name": "Carter",
-  "sprite": "npc_camper.png",
+  "sprite": "hd2d/NPC_089.png",
   "center": "R14RingCarter",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   1,
-   0
-  ],
+  "arena": [4.0, 7.0],
+  "axis": [0, 1],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Found any new TMs since last time?\nLet's battle again!"], "ask": "Rematch?", "intro": ["My birds learned new moves too!"], "intro_final": ["PIDGEOT, show them our best TM!"], "defeat": ["Still not good enough..."], "after": ["One good TM can change a whole\nbattle. Keep looking for them."]},
   "party": [
    [
     "Pidgey",
@@ -8159,19 +10374,14 @@
   ]
  },
  "route14_mitch": {
-  "class": "camper",
+  "class": "bird_keeper",
   "ai_tier": "mid",
   "name": "Mitch",
-  "sprite": "npc_camper.png",
+  "sprite": "hd2d/NPC_089.png",
   "center": "R14RingMitch",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   1,
-   0
-  ],
+  "arena": [10, 4.4],
+  "axis": [1, 0],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["My birds are finally ready.\nBattle me again?"], "ask": "Rematch?", "intro": ["Ready this time! Go!"], "intro_final": ["Every one of them is fully grown now!"], "defeat": ["Not ready... again!"], "after": ["Better moves, better birds.\nI'll keep at it."]},
   "party": [
    [
     "Pidgey",
@@ -8205,19 +10415,14 @@
   ]
  },
  "route14_marlon": {
-  "class": "camper",
+  "class": "bird_keeper",
   "ai_tier": "mid",
   "name": "Marlon",
-  "sprite": "npc_camper.png",
+  "sprite": "hd2d/NPC_089.png",
   "center": "R14RingMarlon",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [5.0, 9.0],
+  "axis": [0, 1],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Have you learned to FLY yet?\nLet's take to the sky again!"], "ask": "Rematch?", "intro": ["Up, up and away!"], "intro_final": ["My FEAROW rule this sky!"], "defeat": ["Shot down again!"], "after": ["Bird POKéMON are still my one\ntrue love."]},
   "party": [
    [
     "Spearow",
@@ -8250,19 +10455,14 @@
   ]
  },
  "route14_beck": {
-  "class": "camper",
+  "class": "bird_keeper",
   "ai_tier": "mid",
   "name": "Beck",
-  "sprite": "npc_camper.png",
+  "sprite": "hd2d/NPC_089.png",
   "center": "R14RingBeck",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   1,
-   0
-  ],
+  "arena": [9.0, 6.0],
+  "axis": [1, 0],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["I bought more TMs in CELADON.\nWant to see them in action?"], "ask": "Rematch?", "intro": ["Same-type moves hit harder. Watch!"], "intro_final": ["Same type, full power, all in!"], "defeat": ["Aww, bummer! Again!"], "after": ["Type match-ups...\nI'm still learning them."]},
   "party": [
    [
     "Pidgeotto",
@@ -8294,19 +10494,14 @@
   ]
  },
  "route14_donald": {
-  "class": "camper",
+  "class": "bird_keeper",
   "ai_tier": "mid",
   "name": "Donald",
-  "sprite": "npc_camper.png",
+  "sprite": "hd2d/NPC_089.png",
   "center": "R14RingDonald",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [10.0, 5.0],
+  "axis": [1, 0],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Still no sign of the winged mirages.\nBattle me while I wait?"], "ask": "Rematch?", "intro": ["My FARFETCH'D has grown sharper!"], "intro_final": ["Its leek is a legend of its own now!"], "defeat": ["Why do I always lose?"], "after": ["ARTICUNO, ZAPDOS, MOLTRES...\nSomeday I'll see one."]},
   "party": [
    [
     "Farfetch'd",
@@ -8332,19 +10527,14 @@
   ]
  },
  "route14_benny": {
-  "class": "camper",
+  "class": "bird_keeper",
   "ai_tier": "mid",
   "name": "Benny",
-  "sprite": "npc_camper.png",
+  "sprite": "hd2d/NPC_089.png",
   "center": "R14RingBenny",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [10.0, 5.0],
+  "axis": [1, 0],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Win or lose, the sky's still huge.\nOne more battle?"], "ask": "Rematch?", "intro": ["Okay, okay. Let's go!"], "intro_final": ["Fine, I'm into it this time!"], "defeat": ["I knew it!"], "after": ["Insignificant, all of it.\nStill fun, though."]},
   "party": [
    [
     "Spearow",
@@ -8369,46 +10559,63 @@
    "under this huge sky."
   ]
  },
- "route14_kiri_jan": {
+ "route14_kiri": {
   "class": "twins",
   "ai_tier": "mid",
-  "name": "Kiri & Jan",
+  "name": "Kiri",
   "sprite": "npc_lass.png",
-  "center": "R14RingKiriJan",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   1,
-   0
-  ],
+  "center": "R14RingKiri",
+  "arena": [10, 4.4],
+  "axis": [1, 0],
+  "double": "route14_jan",
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["KIRI: JAN and I trained really hard!\nWill you battle us again?"], "ask": "Rematch?", "intro": ["KIRI: Really, really hard this time!"], "intro_final": ["KIRI: This time we win together!"], "defeat": ["KIRI: Whimper\u2026 again?"], "after": ["KIRI: We'll keep trying.\nRight, JAN?"]},
   "party": [
    [
     "Charmander",
     29
-   ],
+   ]
+  ],
+  "sight": 5.0,
+  "reward": 348,
+  "intro": [
+   "KIRI: JAN, let's try really,",
+   "really hard together."
+  ],
+  "defeat": [
+   "KIRI: Whimper\u2026",
+   "We lost, didn't we?"
+  ],
+  "after": [
+   "KIRI: Did we lose because of me?"
+  ]
+ },
+ "route14_jan": {
+  "class": "twins",
+  "ai_tier": "mid",
+  "name": "Jan",
+  "sprite": "npc_lass.png",
+  "center": "R14RingJan",
+  "arena": [10, 4.4],
+  "axis": [1, 0],
+  "double": "route14_kiri",
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["JAN: We got stronger!\nBattle us again!"], "ask": "Rematch?", "intro": ["JAN: KIRI, here we go!"], "intro_final": ["JAN: Together, KIRI!"], "defeat": ["JAN: Eeeeh! No fair!"], "after": ["JAN: KIRI, don't cry!\nWe'll win next time."]},
+  "party": [
    [
     "Squirtle",
     29
    ]
   ],
   "sight": 5.0,
-  "reward": 696,
+  "reward": 348,
   "intro": [
-   "KIRI: JAN, let's try really,",
-   "really hard together.",
    "JAN: KIRI, here we go!",
    "We have to try hard!"
   ],
   "defeat": [
-   "KIRI: Whimper\u2026",
-   "We lost, didn't we?",
    "JAN: Eeeeh!",
    "No fair!"
   ],
   "after": [
-   "KIRI: Did we lose because of me?",
    "JAN: KIRI, don't cry!",
    "We'll just try harder next time."
   ]
@@ -8419,14 +10626,9 @@
   "name": "Gerald",
   "sprite": "hd2d/NPC_018_Biker.png",
   "center": "R14RingGerald",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [5.0, 9.0],
+  "axis": [0, 1],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Wide-open spaces, wide-open rematch.\nYou in?"], "ask": "Rematch?", "intro": ["Let's ride!"], "intro_final": ["Full throttle, no brakes!"], "defeat": ["Wipeout! Again!"], "after": ["Might is right.\nYou proved it twice."]},
   "party": [
    [
     "Koffing",
@@ -8460,14 +10662,9 @@
   "name": "Malik",
   "sprite": "hd2d/NPC_018_Biker.png",
   "center": "R14RingMalik",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [5.0, 9.0],
+  "axis": [0, 1],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["One-on-one again?\nCool! Rumble!"], "ask": "Rematch?", "intro": ["Rumble round two!"], "intro_final": ["This one's for the whole gang!"], "defeat": ["Blown away again!"], "after": ["Okay, okay.\nYou'd win one-on-one."]},
   "party": [
    [
     "Koffing",
@@ -8498,14 +10695,9 @@
   "name": "Isaac",
   "sprite": "hd2d/NPC_018_Biker.png",
   "center": "R14RingIsaac",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [5.0, 9.0],
+  "axis": [0, 1],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["Still burning time out here.\nBattle again?"], "ask": "Rematch?", "intro": ["Shut up and battle. Again."], "intro_final": ["No more drag. Let's go!"], "defeat": ["What? You again!?"], "after": ["Raising them is a drag...\nbut they did grow."]},
   "party": [
    [
     "Grimer",
@@ -8540,14 +10732,9 @@
   "name": "Lukas",
   "sprite": "hd2d/NPC_018_Biker.png",
   "center": "R14RingLukas",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [5.0, 9.0],
+  "axis": [0, 1],
+  "rematch": {"max": 3, "ev_per_tier": 60, "offer": ["C'mon, c'mon!\nAnother round?"], "ask": "Rematch?", "intro": ["Let's go, let's go, let's go!"], "intro_final": ["All of you, go go go!"], "defeat": ["Arrg! Lost again!"], "after": ["What, what, what?\nStill here?"]},
   "party": [
    [
     "Koffing",
@@ -8587,10 +10774,17 @@
   "name": "Ernest",
   "sprite": "hd2d/NPC_018_Biker.png",
   "center": "R15RingErnest",
-  "arena": [
-   8,
-   4
-  ],
+  "arena": [10, 4.4],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["Hey, kid! Got more stuff off\nanother loser. Wanna see?"],
+   "ask": "Rematch?",
+   "intro": ["These ones don't go down easy!"],
+   "intro_final": ["Smell that? That's the whole gang!"],
+   "defeat": ["Why not? Why NOT?!"],
+   "after": ["Outlaw life's tough, kid."]
+  },
   "axis": [
    1,
    0
@@ -8637,10 +10831,17 @@
   "name": "Alex",
   "sprite": "hd2d/NPC_018_Biker.png",
   "center": "R15RingAlex",
-  "arena": [
-   8,
-   4
-  ],
+  "arena": [10, 4.4],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["Back for more? This time you\nfork over the cash!"],
+   "ask": "Rematch?",
+   "intro": ["No jokes this time!"],
+   "intro_final": ["My gang's all grown up now!"],
+   "defeat": ["That can't be true... again!"],
+   "after": ["Okay, okay. Keep your money."]
+  },
   "axis": [
    1,
    0
@@ -8674,15 +10875,22 @@
   ]
  },
  "route15_grace": {
-  "class": "lass",
+  "class": "beauty",
   "ai_tier": "mid",
   "name": "Grace",
-  "sprite": "npc_cooltrainer_f.png",
+  "sprite": "hd2d/NPC_044_Beauty.png",
   "center": "R15RingGrace",
-  "arena": [
-   8,
-   4
-  ],
+  "arena": [10, 4.4],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["Oh, it's the little cutie!\nShall we battle again?"],
+   "ask": "Rematch?",
+   "intro": ["Don't make that cute face at me!"],
+   "intro_final": ["My PIDGEOT and I are all grown up!"],
+   "defeat": ["Still so cute... and so strong!"],
+   "after": ["I can take it. I really can!"]
+  },
   "axis": [
    1,
    0
@@ -8712,15 +10920,22 @@
   ]
  },
  "route15_olivia": {
-  "class": "lass",
+  "class": "beauty",
   "ai_tier": "mid",
   "name": "Olivia",
-  "sprite": "npc_cooltrainer_f.png",
+  "sprite": "hd2d/NPC_045_Beauty.png",
   "center": "R15RingOlivia",
-  "arena": [
-   8,
-   4
-  ],
+  "arena": [10, 4.4],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["My POKéMON have grown so much.\nWill you battle them?"],
+   "ask": "Rematch?",
+   "intro": ["They protect me every day!"],
+   "intro_final": ["Now they guard the whole house!"],
+   "defeat": ["Winning or losing... it's all fine."],
+   "after": ["Coming home to them is the best part."]
+  },
   "axis": [
    1,
    0
@@ -8757,10 +10972,17 @@
   "name": "Kindra",
   "sprite": "npc_lass.png",
   "center": "R15RingKindra",
-  "arena": [
-   8,
-   4
-  ],
+  "arena": [10, 4.4],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["I traded for some new POKéMON!\nCan I try them out on you?"],
+   "ask": "Rematch?",
+   "intro": ["Traded and trained!"],
+   "intro_final": ["They're all fully grown now!"],
+   "defeat": ["Still not good enough!"],
+   "after": ["Traded POKéMON grow fast, you know."]
+  },
   "axis": [
    1,
    0
@@ -8796,15 +11018,22 @@
   ]
  },
  "route15_chester": {
-  "class": "camper",
+  "class": "bird_keeper",
   "ai_tier": "mid",
   "name": "Chester",
-  "sprite": "npc_camper.png",
+  "sprite": "hd2d/NPC_089.png",
   "center": "R15RingChester",
-  "arena": [
-   8,
-   4
-  ],
+  "arena": [10, 4.4],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["My birds are shivering again...\nIs that you?"],
+   "ask": "Rematch?",
+   "intro": ["Let's see if they've toughened up!"],
+   "intro_final": ["Three DODRIO, nine heads!"],
+   "defeat": ["Just as I feared!"],
+   "after": ["Remember: ground moves can't\ntouch my birds."]
+  },
   "axis": [
    1,
    0
@@ -8840,15 +11069,22 @@
   ]
  },
  "route15_edwin": {
-  "class": "camper",
+  "class": "bird_keeper",
   "ai_tier": "mid",
   "name": "Edwin",
-  "sprite": "npc_camper.png",
+  "sprite": "hd2d/NPC_089.png",
   "center": "R15RingEdwin",
-  "arena": [
-   8,
-   4
-  ],
+  "arena": [10, 4.4],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["I whistled, and my birds came\nback stronger. Battle?"],
+   "ask": "Rematch?",
+   "intro": ["Hear that? That's my whistle!"],
+   "intro_final": ["The whole flock answers now!"],
+   "defeat": ["Ow! Tragic again!"],
+   "after": ["Maybe I'm the right type after all."]
+  },
   "axis": [
    1,
    0
@@ -8892,10 +11128,17 @@
   "name": "Yazmin",
   "sprite": "npc_lass.png",
   "center": "R15RingYazmin",
-  "arena": [
-   8,
-   4
-  ],
+  "arena": [10, 4.4],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["Want to play with my POKéMON\nagain?"],
+   "ask": "Rematch?",
+   "intro": ["I'm not impatient any more!"],
+   "intro_final": ["My garden's in full bloom!"],
+   "defeat": ["Too impatient, again!"],
+   "after": ["I'll go train with... you, maybe?"]
+  },
   "axis": [
    1,
    0
@@ -8932,10 +11175,17 @@
   "name": "Becky",
   "sprite": "npc_lass.png",
   "center": "R15RingBecky",
-  "arena": [
-   8,
-   4
-  ],
+  "arena": [10, 4.0],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["I'm still afraid of BIKERS...\nBut not of you! Battle?"],
+   "ask": "Rematch?",
+   "intro": ["I'll give it another go!"],
+   "intro_final": ["Two RAICHU, double the sparks!"],
+   "defeat": ["No, wrong again!"],
+   "after": ["Maybe BIKERS aren't so scary."]
+  },
   "axis": [
    1,
    0
@@ -8971,10 +11221,17 @@
   "name": "Celia",
   "sprite": "npc_lass.png",
   "center": "R15RingCelia",
-  "arena": [
-   8,
-   4
-  ],
+  "arena": [10, 4.0],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["What's cool and happening?\nA rematch!"],
+   "ask": "Rematch?",
+   "intro": ["My CLEFAIRY's been training!"],
+   "intro_final": ["Straight from the moon!"],
+   "defeat": ["I said trade, not lose!"],
+   "after": ["Want to trade? No? Okay."]
+  },
   "axis": [
    1,
    0
@@ -9000,47 +11257,82 @@
    "all the time."
   ]
  },
- "route15_ron_mya": {
-  "class": "twins",
+ "route15_ron": {
+  "class": "black_belt",
   "ai_tier": "mid",
-  "name": "Ron & Mya",
-  "sprite": "npc_lass.png",
-  "center": "R15RingRonMya",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   1,
-   0
-  ],
+  "name": "Ron",
+  "sprite": "hd2d/NPC_007_Black_Belt.png",
+  "center": "R15RingRon",
+  "arena": [10, 4.0],
+  "axis": [1, 0],
+  "double": "route15_mya",
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["RON: Sis says we train again.\nWill you battle us?"],
+   "ask": "Rematch?",
+   "intro": ["RON: I've been focusing!"],
+   "intro_final": ["RON: Sis's new menu is brutal!"],
+   "defeat": ["RON: Sorry, Sis\u2026"],
+   "after": ["RON: Back to training, I guess\u2026"]
+  },
   "party": [
    [
     "Hitmonchan",
     29
-   ],
+   ]
+  ],
+  "sight": 5.0,
+  "reward": 696,
+  "intro": [
+   "RON: My sister gets scary when we",
+   "lose."
+  ],
+  "defeat": [
+   "RON: Oh, no, no\u2026",
+   "Sis, I'm sorry!"
+  ],
+  "after": [
+   "RON: Oh, bleah\u2026",
+   "I wish I had a nice sister\u2026"
+  ]
+ },
+ "route15_mya": {
+  "class": "crush_girl",
+  "ai_tier": "mid",
+  "name": "Mya",
+  "sprite": "hd2d/NPC_009_Battle_Girl.png",
+  "center": "R15RingMya",
+  "arena": [10, 4.0],
+  "axis": [1, 0],
+  "double": "route15_ron",
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["MYA: Our new training menu is done.\nHelp us test it?"],
+   "ask": "Rematch?",
+   "intro": ["MYA: Focus, RON!"],
+   "intro_final": ["MYA: This is our full menu!"],
+   "defeat": ["MYA: RON! We double the menu!"],
+   "after": ["MYA: More push-ups for both of us."]
+  },
+  "party": [
    [
     "Hitmonlee",
     29
    ]
   ],
   "sight": 5.0,
-  "reward": 1392,
+  "reward": 696,
   "intro": [
    "MYA: You're perfect.",
-   "Help me train my little brother?",
-   "RON: My sister gets scary when we",
-   "lose."
+   "Help me train my little brother?"
   ],
   "defeat": [
-   "RON: Oh, no, no\u2026",
-   "Sis, I'm sorry!",
    "MYA: RON, you have to focus!",
    "Concentrate on what you're doing!"
   ],
   "after": [
-   "RON: Oh, bleah\u2026",
-   "I wish I had a nice sister\u2026",
    "MYA: Okay, we'll turn it up.",
    "I'll add to our training menu!"
   ]
@@ -9051,14 +11343,18 @@
   "name": "Lao",
   "sprite": "hd2d/NPC_018_Biker.png",
   "center": "R16RingLao",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   1,
-   0
-  ],
+  "arena": [8, 4.4],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["You again? Fine.\nThe gang wants a word."],
+   "ask": "Rematch?",
+   "intro": ["Still hanging here. Got a problem?"],
+   "intro_final": ["This is the whole road's muscle!"],
+   "defeat": ["Don't you dare laugh. Again."],
+   "after": ["We're still hanging here.\nStill none of your business."]
+  },
   "party": [
    [
     "Grimer",
@@ -9083,19 +11379,23 @@
   ]
  },
  "route16_koji": {
-  "class": "biker",
+  "class": "cue_ball",
   "ai_tier": "mid",
   "name": "Koji",
-  "sprite": "hd2d/NPC_019_Cyclist_M.png",
+  "sprite": "hd2d/NPC_018b_CueBall_Biker.png",
   "center": "R16RingKoji",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   1,
-   0
-  ],
+  "arena": [8, 4.4],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["Still riding that BIKE?\nLet's go again!"],
+   "ask": "Rematch?",
+   "intro": ["This time the BIKE is mine!"],
+   "intro_final": ["My fists are fully grown now!"],
+   "defeat": ["Knockout... again!"],
+   "after": ["Keep your BIKE.\nI'll run on my own two feet."]
+  },
   "party": [
    [
     "Machop",
@@ -9124,19 +11424,23 @@
   ]
  },
  "route16_luke": {
-  "class": "biker",
+  "class": "cue_ball",
   "ai_tier": "mid",
   "name": "Luke",
-  "sprite": "hd2d/NPC_019_Cyclist_M.png",
+  "sprite": "hd2d/NPC_018b_CueBall_Biker.png",
   "center": "R16RingLuke",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   1,
-   0
-  ],
+  "arena": [8, 4.4],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["The little mouse is back!\nCome out and play again!"],
+   "ask": "Rematch?",
+   "intro": ["No running this time, mouse!"],
+   "intro_final": ["My boys hit twice as hard now!"],
+   "defeat": ["You little rat... again!"],
+   "after": ["I still hate losing.\nGet out of my face!"]
+  },
   "party": [
    [
     "Mankey",
@@ -9166,14 +11470,18 @@
   "name": "Hideo",
   "sprite": "hd2d/NPC_018_Biker.png",
   "center": "R16RingHideo",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   1,
-   0
-  ],
+  "arena": [8, 4.4],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["You bumped me AGAIN!\nNow we settle it."],
+   "ask": "Rematch?",
+   "intro": ["Watch where you ride!"],
+   "intro_final": ["Last time I hold back. KABOOM!"],
+   "defeat": ["Kaboom... on me."],
+   "after": ["We'll still be hanging around here.\nGet used to it."]
+  },
   "party": [
    [
     "Weezing",
@@ -9201,14 +11509,18 @@
   "name": "Ruben",
   "sprite": "hd2d/NPC_018_Biker.png",
   "center": "R16RingRuben",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [4.4, 4.4],
+  "axis": [0, 1],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["Hey, there! My POKéMON\nstink even worse now. Wanna smell?"],
+   "ask": "Rematch?",
+   "intro": ["Let's have ourselves a good time!"],
+   "intro_final": ["The whole stinking crew, kid!"],
+   "defeat": ["Don't make me mad... again!"],
+   "after": ["They still bite, too."]
+  },
   "party": [
    [
     "Weezing",
@@ -9240,19 +11552,23 @@
   ]
  },
  "route16_camron": {
-  "class": "biker",
+  "class": "cue_ball",
   "ai_tier": "mid",
   "name": "Camron",
-  "sprite": "hd2d/NPC_019_Cyclist_M.png",
+  "sprite": "hd2d/NPC_018b_CueBall_Biker.png",
   "center": "R16RingCamron",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [4.4, 4.4],
+  "axis": [0, 1],
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["Hungry and mean again!\nStill my punching bag?"],
+   "ask": "Rematch?",
+   "intro": ["I need a punching bag!"],
+   "intro_final": ["Now they're truly ferocious!"],
+   "defeat": ["Bad, bad, BAD!"],
+   "after": ["I'm still hungry.\nAnd still mean."]
+  },
   "party": [
    [
     "Mankey",
@@ -9279,65 +11595,104 @@
    "in tatters."
   ]
  },
- "route16_lea_jed": {
+ "route16_lea": {
   "class": "young_couple",
   "ai_tier": "mid",
-  "name": "Lea & Jed",
-  "sprite": "npc_lass.png",
-  "center": "R16RingLeaJed",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   1,
-   0
-  ],
+  "name": "Lea",
+  "sprite": "hd2d/NPC_026_Lass.png",
+  "center": "R16RingLea",
+  "arena": [10, 4.4],
+  "axis": [1, 0],
+  "double": "route16_jed",
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["LEA: JED and I trained together!\nWill you battle us again?"],
+   "ask": "Rematch?",
+   "intro": ["LEA: Our love is even stronger now!"],
+   "intro_final": ["LEA: Nothing can come between us!"],
+   "defeat": ["LEA: JED still looks cool, though!"],
+   "after": ["LEA: Ehehe. Win or lose,\nJED is so cool."]
+  },
   "party": [
    [
     "Rapidash",
     29
-   ],
+   ]
+  ],
+  "sight": 5.0,
+  "reward": 812,
+  "intro": [
+   "LEA: Sometimes, the intensity of",
+   "our love scares me."
+  ],
+  "defeat": [
+   "LEA: Ohh! But JED looks cool",
+   "even in a loss!"
+  ],
+  "after": [
+   "LEA: Ehehe, I'm sorry.",
+   "JED is so cool."
+  ]
+ },
+ "route16_jed": {
+  "class": "young_couple",
+  "ai_tier": "mid",
+  "name": "Jed",
+  "sprite": "hd2d/NPC_015_Camper.png",
+  "center": "R16RingJed",
+  "arena": [10, 4.4],
+  "axis": [1, 0],
+  "double": "route16_lea",
+  "rematch": {
+   "max": 3,
+   "ev_per_tier": 60,
+   "offer": ["JED: LEA wants to show off again.\nYou in?"],
+   "ask": "Rematch?",
+   "intro": ["JED: Our love knows no bounds!"],
+   "intro_final": ["JED: Together we're unbeatable!"],
+   "defeat": ["JED: Not in front of LEA again!"],
+   "after": ["JED: LEA, please.\nFocus on the battle, not on me."]
+  },
+  "party": [
    [
     "Ninetales",
     29
    ]
   ],
   "sight": 5.0,
-  "reward": 1624,
+  "reward": 812,
   "intro": [
-   "LEA: Sometimes, the intensity of",
-   "our love scares me.",
    "JED: Our love knows no bounds.",
    "We're in love and we show it!"
   ],
   "defeat": [
-   "LEA: Ohh! But JED looks cool",
-   "even in a loss!",
    "JED: Oh, no!",
    "My love has seen me as a loser!"
   ],
   "after": [
-   "LEA: Ehehe, I'm sorry.",
-   "JED is so cool.",
    "JED: Listen, LEA.",
    "You need to focus less on me."
   ]
  },
  "route17_isaiah": {
-  "class": "biker",
+  "class": "cue_ball",
   "ai_tier": "mid",
   "name": "Isaiah",
-  "sprite": "hd2d/NPC_019_Cyclist_M.png",
+  "sprite": "hd2d/NPC_018b_CueBall_Biker.png",
   "center": "R17RingIsaiah",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [12, 10],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": ["Back for another belly-bump?"],
+   "ask": "Rematch?",
+   "intro": ["My bod's even bigger now!"],
+   "intro_final": ["Peak muscle! Come on, kiddo!"],
+   "defeat": ["Whoo... again!"],
+   "after": ["I'll keep training on the slope."]
+  },
   "party": [
    [
     "Machop",
@@ -9368,14 +11723,18 @@
   "name": "Virgil",
   "sprite": "hd2d/NPC_018_Biker.png",
   "center": "R17RingVirgil",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [11, 10],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": ["Heading to FUCHSIA again?\nRace you!"],
+   "ask": "Rematch?",
+   "intro": ["I tuned up my ride!"],
+   "intro_final": ["Full throttle, all the way down!"],
+   "defeat": ["Crash and burn... again!"],
+   "after": ["Still love racing downhill."]
+  },
   "party": [
    [
     "Weezing",
@@ -9403,19 +11762,23 @@
   ]
  },
  "route17_raul": {
-  "class": "biker",
+  "class": "cue_ball",
   "ai_tier": "mid",
   "name": "Raul",
-  "sprite": "hd2d/NPC_019_Cyclist_M.png",
+  "sprite": "hd2d/NPC_018b_CueBall_Biker.png",
   "center": "R17RingRaul",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [13, 10],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": ["Still picking stuff up off the road?\nFight me for it!"],
+   "ask": "Rematch?",
+   "intro": ["No getting rich quick... but I'll try!"],
+   "intro_final": ["This team is my whole fortune!"],
+   "defeat": ["Burned out again!"],
+   "after": ["Keep your eyes on the ground.\nGood stuff lies around here."]
+  },
   "party": [
    [
     "Mankey",
@@ -9448,14 +11811,18 @@
   "name": "Billy",
   "sprite": "hd2d/NPC_018_Biker.png",
   "center": "R17RingBilly",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   1,
-   0
-  ],
+  "arena": [14, 10],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": ["BIKERS rule the roads!\nWant another go?"],
+   "ask": "Rematch?",
+   "intro": ["We still rule this road, man!"],
+   "intro_final": ["The whole gang's behind me!"],
+   "defeat": ["Smoked again!"],
+   "after": ["Still looking for adventure?"]
+  },
   "party": [
    [
     "Muk",
@@ -9476,19 +11843,23 @@
   ]
  },
  "route17_jamal": {
-  "class": "biker",
+  "class": "cue_ball",
   "ai_tier": "mid",
   "name": "Jamal",
-  "sprite": "hd2d/NPC_019_Cyclist_M.png",
+  "sprite": "hd2d/NPC_018b_CueBall_Biker.png",
   "center": "R17RingJamal",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [7.6, 14],
+  "axis": [0, 1],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": ["I need more exercise!\nSpar with me?"],
+   "ask": "Rematch?",
+   "intro": ["Workout time, round two!"],
+   "intro_final": ["Final set! No breaks!"],
+   "defeat": ["Whew! Great workout!"],
+   "after": ["I'm sure I lost even more weight!"]
+  },
   "party": [
    [
     "Mankey",
@@ -9526,14 +11897,18 @@
   "name": "Nikolas",
   "sprite": "hd2d/NPC_018_Biker.png",
   "center": "R17RingNikolas",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [9.4, 14],
+  "axis": [0, 1],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": ["My VOLTORB are fully charged.\nWant a jolt?"],
+   "ask": "Rematch?",
+   "intro": ["Let VOLTORB electrify you again!"],
+   "intro_final": ["Maximum voltage!"],
+   "defeat": ["Grounded out... again!"],
+   "after": ["The POWER PLANT is full of them, you know."]
+  },
   "party": [
    [
     "Voltorb",
@@ -9558,19 +11933,23 @@
   ]
  },
  "route17_zeek": {
-  "class": "biker",
+  "class": "cue_ball",
   "ai_tier": "mid",
   "name": "Zeek",
-  "sprite": "hd2d/NPC_019_Cyclist_M.png",
+  "sprite": "hd2d/NPC_018b_CueBall_Biker.png",
   "center": "R17RingZeek",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [9.4, 14],
+  "axis": [0, 1],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": ["My MACHOKE keeps getting stronger.\nWant to test it?"],
+   "ask": "Rematch?",
+   "intro": ["Leveled up even more!"],
+   "intro_final": ["Now see what real strength is!"],
+   "defeat": ["Why, you! Again!"],
+   "after": ["Some POKéMON need more than levels to evolve."]
+  },
   "party": [
    [
     "Machoke",
@@ -9592,19 +11971,23 @@
   ]
  },
  "route17_corey": {
-  "class": "biker",
+  "class": "cue_ball",
   "ai_tier": "mid",
   "name": "Corey",
-  "sprite": "hd2d/NPC_019_Cyclist_M.png",
+  "sprite": "hd2d/NPC_018b_CueBall_Biker.png",
   "center": "R17RingCorey",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [9.4, 14],
+  "axis": [0, 1],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": ["Still fighting for your beliefs?\nProve it!"],
+   "ask": "Rematch?",
+   "intro": ["Rebel rematch!"],
+   "intro_final": ["The ultimate rebellion!"],
+   "defeat": ["Aaaargh! Not again!"],
+   "after": ["Stay ready. Always."]
+  },
   "party": [
    [
     "Primeape",
@@ -9633,14 +12016,18 @@
   "name": "Jaxon",
   "sprite": "hd2d/NPC_018_Biker.png",
   "center": "R17RingJaxon",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [11, 14],
+  "axis": [0, 1],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": ["How's that BIKE handle now?\nRace me!"],
+   "ask": "Rematch?",
+   "intro": ["Nice BIKE! Mine's faster now!"],
+   "intro_final": ["Top speed, all the way down!"],
+   "defeat": ["Shoot! Again!"],
+   "after": ["The slope still makes it hard to steer."]
+  },
   "party": [
    [
     "Weezing",
@@ -9670,14 +12057,18 @@
   "name": "William",
   "sprite": "hd2d/NPC_018_Biker.png",
   "center": "R17RingWilliam",
-  "arena": [
-   8,
-   4
-  ],
-  "axis": [
-   0,
-   1
-  ],
+  "arena": [14, 6],
+  "axis": [1, 0],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": ["You again? I'm still bushed...\nFine, one more."],
+   "ask": "Rematch?",
+   "intro": ["Get lost, kid! ...No? Then fight!"],
+   "intro_final": ["Wide awake now. Bring it!"],
+   "defeat": ["Are you satisfied now?"],
+   "after": ["I really need to catch a few z's."]
+  },
   "party": [
    [
     "Koffing",
@@ -9720,13 +12111,23 @@
   "sprite": "hd2d/NPC_089.png",
   "center": "R18RingJacob",
   "arena": [
-   8,
-   4
+   9.4,
+   12
   ],
   "axis": [
    0,
    1
   ],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": ["This is still my turf!\nAgain?"],
+   "ask": "Rematch?",
+   "intro": ["Get out of here... after I win!"],
+   "intro_final": ["My whole flock is FEAROW now!"],
+   "defeat": ["Darn! Not again!"],
+   "after": ["Still my fave area for catching POKéMON."]
+  },
   "party": [
    [
     "Spearow",
@@ -9766,13 +12167,23 @@
   "sprite": "hd2d/NPC_089.png",
   "center": "R18RingWilton",
   "arena": [
-   8,
-   4
+   7.6,
+   12
   ],
   "axis": [
    0,
    1
   ],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": ["I've checked every patch since.\nBattle?"],
+   "ask": "Rematch?",
+   "intro": ["I found stronger birds in the grass!"],
+   "intro_final": ["Still no BIKE, but look at these two!"],
+   "defeat": ["Tch! Again!"],
+   "after": ["I really wish I had a BIKE."]
+  },
   "party": [
    [
     "Spearow",
@@ -9803,13 +12214,23 @@
   "sprite": "hd2d/NPC_089.png",
   "center": "R18RingRamiro",
   "arena": [
-   8,
-   4
+   7.6,
+   12
   ],
   "axis": [
-   1,
-   0
+   0,
+   1
   ],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": ["Kurukkoo!\nWant to hear it again?"],
+   "ask": "Rematch?",
+   "intro": ["My DODRIO learned a new call!"],
+   "intro_final": ["Kurukkoo-kurukkoo! Full volume!"],
+   "defeat": ["I had to bug you again!"],
+   "after": ["The sea POKéMON can wait till the weekend."]
+  },
   "party": [
    [
     "Dodrio",
@@ -10532,14 +12953,8 @@
   "name": "Tiffany",
   "sprite": "npc_swimmer_f.png",
   "center": "R20RingTiffany",
-  "arena": [
-   8,
-   8
-  ],
-  "axis": [
-   1,
-   0
-  ],
+  "arena": [6, 4],
+  "axis": [0, 1],
   "party": [
    [
     "Seaking",
@@ -10571,14 +12986,12 @@
   "name": "Irene",
   "sprite": "npc_lass.png",
   "center": "R20RingIrene",
-  "arena": [
-   8,
-   4
+  "human_spots": [
+   "R20SpotIrenePlayer",
+   "R20SpotIreneTrainer"
   ],
-  "axis": [
-   1,
-   0
-  ],
+  "arena": [10, 6],
+  "axis": [1, 0],
   "party": [
    [
     "Tentacool",
@@ -11443,23 +13856,23 @@
   "class": "juggler",
   "ai_tier": "mid",
   "name": "Kirk",
-  "sprite": "npc_rocker.png",
+  "sprite": "hd2d/NPC_086_Juggler.png",
   "party": [
    [
     "Drowzee",
-    31
+    35
    ],
    [
     "Drowzee",
-    31
+    35
    ],
    [
     "Kadabra",
-    31
+    35
    ],
    [
     "Drowzee",
-    31
+    35
    ]
   ],
   "sight": 6.5,
@@ -11491,15 +13904,15 @@
   "class": "tamer",
   "ai_tier": "mid",
   "name": "Phil",
-  "sprite": "npc_man.png",
+  "sprite": "hd2d/NPC_047_Clown.png",
   "party": [
    [
     "Sandslash",
-    34
+    37
    ],
    [
     "Arbok",
-    34
+    37
    ]
   ],
   "sight": 6.5,
@@ -11533,19 +13946,19 @@
   "class": "tamer",
   "ai_tier": "mid",
   "name": "Edgar",
-  "sprite": "npc_man.png",
+  "sprite": "hd2d/NPC_047_Clown.png",
   "party": [
    [
     "Arbok",
-    33
+    36
    ],
    [
     "Sandslash",
-    33
+    36
    ],
    [
     "Arbok",
-    33
+    36
    ]
   ],
   "sight": 6.5,
@@ -11577,11 +13990,11 @@
   "class": "juggler",
   "ai_tier": "mid",
   "name": "Kayden",
-  "sprite": "npc_rocker.png",
+  "sprite": "hd2d/NPC_086_Juggler.png",
   "party": [
    [
     "Hypno",
-    38
+    39
    ]
   ],
   "sight": 6.5,
@@ -11988,7 +14401,7 @@
   "party": [
    [
     "Arbok",
-    37,
+    39,
     [
      "wrap",
      "bite",
@@ -11998,7 +14411,7 @@
    ],
    [
     "Golbat",
-    38,
+    40,
     [
      "wing_attack",
      "confuse_ray",
@@ -12008,7 +14421,7 @@
    ],
    [
     "Muk",
-    39,
+    41,
     [
      "minimize",
      "sludge",
@@ -13873,5 +16286,1783 @@
     "Go on. VICTORY ROAD is yours."
    ]
   }
+ },
+ "pokemaniac_dawson": {
+  "class": "pokemaniac",
+  "ai_tier": "high",
+  "name": "Dawson",
+  "sprite": "npc_super_nerd.png",
+  "party": [
+   [
+    "Charizard",
+    52,
+    [],
+    {
+     "nature": "modest",
+     "ivs": {
+      "hp": 27,
+      "atk": 18,
+      "def": 24,
+      "spa": 31,
+      "spd": 26,
+      "spe": 29
+     },
+     "evs": {
+      "spa": 85,
+      "spe": 85
+     }
+    }
+   ],
+   [
+    "Lapras",
+    53,
+    [],
+    {
+     "nature": "modest",
+     "ivs": {
+      "hp": 30,
+      "atk": 20,
+      "def": 26,
+      "spa": 30,
+      "spd": 27,
+      "spe": 22
+     },
+     "evs": {
+      "hp": 85,
+      "spa": 85
+     }
+    }
+   ],
+   [
+    "Lickitung",
+    52,
+    [],
+    {
+     "nature": "careful",
+     "ivs": {
+      "hp": 29,
+      "atk": 26,
+      "def": 28,
+      "spa": 16,
+      "spd": 31,
+      "spe": 18
+     },
+     "evs": {
+      "hp": 85,
+      "spd": 85
+     }
+    }
+   ]
+  ],
+  "sight": 5.0,
+  "intro": [
+   "If you can get through here,\nyou can go meet the ELITE FOUR."
+  ],
+  "defeat": [
+   "No!\nUnbelievable!"
+  ],
+  "after": [
+   "I can beat you when it comes to\nknowledge about POKéMON!"
+  ],
+  "arena": [
+   7,
+   7
+  ],
+  "rematch": {
+   "max": 1,
+   "offer": [
+    "I studied every POKéMON you used.\nEvery single one."
+   ],
+   "ask": "Battle me again?",
+   "intro": [
+    "Knowledge is power. Watch!"
+   ],
+   "intro_final": [
+    "Knowledge is power. Watch!"
+   ],
+   "defeat": [
+    "I knew everything…\nand it still wasn't enough."
+   ],
+   "after": [
+    "Go on. The ELITE FOUR are waiting."
+   ]
+  }
+ },
+ "juggler_nelson": {
+  "class": "juggler",
+  "ai_tier": "high",
+  "name": "Nelson",
+  "sprite": "npc_rocker.png",
+  "party": [
+   [
+    "Hypno",
+    51,
+    [],
+    {
+     "nature": "calm",
+     "ivs": {
+      "hp": 28,
+      "atk": 16,
+      "def": 25,
+      "spa": 29,
+      "spd": 31,
+      "spe": 22
+     },
+     "evs": {
+      "spa": 85,
+      "spd": 85
+     }
+    }
+   ],
+   [
+    "Hypno",
+    52,
+    [],
+    {
+     "nature": "modest",
+     "ivs": {
+      "hp": 26,
+      "atk": 18,
+      "def": 24,
+      "spa": 31,
+      "spd": 27,
+      "spe": 24
+     },
+     "evs": {
+      "spa": 85,
+      "spe": 85
+     }
+    }
+   ],
+   [
+    "Kadabra",
+    52,
+    [],
+    {
+     "nature": "timid",
+     "ivs": {
+      "hp": 24,
+      "atk": 14,
+      "def": 22,
+      "spa": 31,
+      "spd": 26,
+      "spe": 31
+     },
+     "evs": {
+      "spa": 85,
+      "spe": 85
+     }
+    }
+   ],
+   [
+    "Kadabra",
+    53,
+    [],
+    {
+     "nature": "timid",
+     "ivs": {
+      "hp": 27,
+      "atk": 16,
+      "def": 23,
+      "spa": 30,
+      "spd": 25,
+      "spe": 30
+     },
+     "evs": {
+      "spa": 85,
+      "spe": 85
+     }
+    }
+   ]
+  ],
+  "sight": 5.0,
+  "intro": [
+   "Ah, so you wish to challenge the\nELITE FOUR?"
+  ],
+  "defeat": [
+   "You got me!"
+  ],
+  "after": [
+   "Your rival also came through here."
+  ],
+  "arena": [
+   9,
+   9
+  ],
+  "rematch": {
+   "max": 1,
+   "offer": [
+    "New tricks, new routine.\nCare to watch?"
+   ],
+   "ask": "Battle me again?",
+   "intro": [
+    "Keep your eyes on the spoons!"
+   ],
+   "intro_final": [
+    "Keep your eyes on the spoons!"
+   ],
+   "defeat": [
+    "Dropped them all…"
+   ],
+   "after": [
+    "The LEAGUE is just beyond.\nGood luck."
+   ]
+  }
+ },
+ "juggler_gregory": {
+  "class": "juggler",
+  "ai_tier": "high",
+  "name": "Gregory",
+  "sprite": "npc_rocker.png",
+  "party": [
+   [
+    "Mr. Mime",
+    56,
+    [],
+    {
+     "nature": "timid",
+     "ivs": {
+      "hp": 28,
+      "atk": 14,
+      "def": 26,
+      "spa": 31,
+      "spd": 30,
+      "spe": 31
+     },
+     "evs": {
+      "spa": 85,
+      "spe": 85
+     }
+    }
+   ]
+  ],
+  "sight": 5.0,
+  "intro": [
+   "Is VICTORY ROAD too tough?"
+  ],
+  "defeat": [
+   "Well done!"
+  ],
+  "after": [
+   "Many TRAINERS give up their\nchallenge here and go home."
+  ],
+  "arena": [
+   9,
+   9
+  ],
+  "rematch": {
+   "max": 1,
+   "offer": [
+    "You didn't go home. Good.\nOne more act?"
+   ],
+   "ask": "Battle me again?",
+   "intro": [
+    "My MR. MIME's walls are higher now!"
+   ],
+   "intro_final": [
+    "My MR. MIME's walls are higher now!"
+   ],
+   "defeat": [
+    "Walls can't hold you, it seems."
+   ],
+   "after": [
+    "Off you go. Don't give up now."
+   ]
+  }
+ },
+ "cooltrainer_george": {
+  "class": "cooltrainer",
+  "ai_tier": "high",
+  "name": "George",
+  "sprite": "npc_cooltrainer_m.png",
+  "party": [
+   [
+    "Exeggutor",
+    53,
+    [],
+    {
+     "nature": "modest",
+     "ivs": {
+      "hp": 28,
+      "atk": 20,
+      "def": 25,
+      "spa": 31,
+      "spd": 27,
+      "spe": 18
+     },
+     "evs": {
+      "hp": 85,
+      "spa": 85
+     }
+    }
+   ],
+   [
+    "Cloyster",
+    53,
+    [],
+    {
+     "nature": "impish",
+     "ivs": {
+      "hp": 27,
+      "atk": 29,
+      "def": 31,
+      "spa": 20,
+      "spd": 24,
+      "spe": 24
+     },
+     "evs": {
+      "hp": 85,
+      "def": 85
+     }
+    }
+   ],
+   [
+    "Electrode",
+    52,
+    [],
+    {
+     "nature": "timid",
+     "ivs": {
+      "hp": 24,
+      "atk": 16,
+      "def": 22,
+      "spa": 30,
+      "spd": 25,
+      "spe": 31
+     },
+     "evs": {
+      "spa": 85,
+      "spe": 85
+     }
+    }
+   ],
+   [
+    "Arcanine",
+    54,
+    [],
+    {
+     "nature": "adamant",
+     "ivs": {
+      "hp": 29,
+      "atk": 31,
+      "def": 26,
+      "spa": 20,
+      "spd": 25,
+      "spe": 28
+     },
+     "evs": {
+      "atk": 85,
+      "spe": 85
+     }
+    }
+   ]
+  ],
+  "sight": 5.0,
+  "intro": [
+   "I heard rumors of a child prodigy."
+  ],
+  "defeat": [
+   "The rumors were true!"
+  ],
+  "after": [
+   "So, it was you who beat GIOVANNI\nof TEAM ROCKET?"
+  ],
+  "arena": [
+   10,
+   6
+  ],
+  "rematch": {
+   "max": 1,
+   "offer": [
+    "The rumors keep growing.\nLet me check them again."
+   ],
+   "ask": "Battle me again?",
+   "intro": [
+    "Prodigy or not, I'm ready this time!"
+   ],
+   "intro_final": [
+    "Prodigy or not, I'm ready this time!"
+   ],
+   "defeat": [
+    "The rumors were an understatement."
+   ],
+   "after": [
+    "The LEAGUE is lucky to have you coming."
+   ]
+  }
+ },
+ "cooltrainer_alexa": {
+  "class": "cooltrainer",
+  "ai_tier": "high",
+  "name": "Alexa",
+  "sprite": "npc_cooltrainer_f.png",
+  "party": [
+   [
+    "Clefairy",
+    52,
+    [],
+    {
+     "nature": "bold",
+     "ivs": {
+      "hp": 30,
+      "atk": 16,
+      "def": 29,
+      "spa": 26,
+      "spd": 28,
+      "spe": 20
+     },
+     "evs": {
+      "hp": 85,
+      "def": 85
+     }
+    }
+   ],
+   [
+    "Persian",
+    53,
+    [],
+    {
+     "nature": "jolly",
+     "ivs": {
+      "hp": 26,
+      "atk": 30,
+      "def": 24,
+      "spa": 18,
+      "spd": 25,
+      "spe": 31
+     },
+     "evs": {
+      "atk": 85,
+      "spe": 85
+     }
+    }
+   ],
+   [
+    "Dewgong",
+    53,
+    [],
+    {
+     "nature": "calm",
+     "ivs": {
+      "hp": 29,
+      "atk": 18,
+      "def": 26,
+      "spa": 28,
+      "spd": 31,
+      "spe": 22
+     },
+     "evs": {
+      "hp": 85,
+      "spd": 85
+     }
+    }
+   ],
+   [
+    "Chansey",
+    54,
+    [],
+    {
+     "nature": "bold",
+     "ivs": {
+      "hp": 31,
+      "atk": 12,
+      "def": 30,
+      "spa": 24,
+      "spd": 29,
+      "spe": 20
+     },
+     "evs": {
+      "hp": 85,
+      "def": 85
+     }
+    }
+   ]
+  ],
+  "sight": 5.0,
+  "intro": [
+   "TRAINERS live to seek stronger\nopponents."
+  ],
+  "defeat": [
+   "Oh!\nSo strong!"
+  ],
+  "after": [
+   "By fighting tough battles, you get\nstronger."
+  ],
+  "arena": [
+   11,
+   6
+  ],
+  "rematch": {
+   "max": 1,
+   "offer": [
+    "I found a stronger opponent:\nyou. Again?"
+   ],
+   "ask": "Battle me again?",
+   "intro": [
+    "Let's see who grew more!"
+   ],
+   "intro_final": [
+    "Let's see who grew more!"
+   ],
+   "defeat": [
+    "Still so strong…"
+   ],
+   "after": [
+    "Keep seeking. That's what TRAINERS do."
+   ]
+  }
+ },
+ "cooltrainer_colby": {
+  "class": "cooltrainer",
+  "ai_tier": "high",
+  "name": "Colby",
+  "sprite": "npc_cooltrainer_m.png",
+  "party": [
+   [
+    "Kingler",
+    52,
+    [],
+    {
+     "nature": "adamant",
+     "ivs": {
+      "hp": 27,
+      "atk": 31,
+      "def": 28,
+      "spa": 16,
+      "spd": 22,
+      "spe": 26
+     },
+     "evs": {
+      "atk": 85,
+      "spe": 85
+     }
+    }
+   ],
+   [
+    "Tentacruel",
+    52,
+    [],
+    {
+     "nature": "calm",
+     "ivs": {
+      "hp": 28,
+      "atk": 18,
+      "def": 24,
+      "spa": 27,
+      "spd": 31,
+      "spe": 28
+     },
+     "evs": {
+      "hp": 85,
+      "spd": 85
+     }
+    }
+   ],
+   [
+    "Seadra",
+    53,
+    [],
+    {
+     "nature": "modest",
+     "ivs": {
+      "hp": 25,
+      "atk": 16,
+      "def": 24,
+      "spa": 31,
+      "spd": 24,
+      "spe": 29
+     },
+     "evs": {
+      "spa": 85,
+      "spe": 85
+     }
+    }
+   ],
+   [
+    "Blastoise",
+    55,
+    ["hydro_pump", "ice_beam", "bite", "rapid_spin"],
+    {
+     "nature": "modest",
+     "ivs": {
+      "hp": 30,
+      "atk": 20,
+      "def": 28,
+      "spa": 31,
+      "spd": 28,
+      "spe": 24
+     },
+     "evs": {
+      "hp": 85,
+      "spa": 85
+     }
+    }
+   ]
+  ],
+  "sight": 5.0,
+  "intro": [
+   "Only the chosen can pass here!"
+  ],
+  "defeat": [
+   "I don't believe it!"
+  ],
+  "after": [
+   "All TRAINERS here are headed to\nthe POKéMON LEAGUE.",
+   "Don't let down your guard."
+  ],
+  "arena": [
+   11,
+   6
+  ],
+  "rematch": {
+   "max": 1,
+   "offer": [
+    "Were you really chosen?\nProve it once more."
+   ],
+   "ask": "Battle me again?",
+   "intro": [
+    "The tide is turning!"
+   ],
+   "intro_final": [
+    "The tide is turning!"
+   ],
+   "defeat": [
+    "Chosen, after all."
+   ],
+   "after": [
+    "Don't let down your guard up there."
+   ]
+  }
+ },
+ "cooltrainer_ray_tyra": {
+  "class": "cooltrainer",
+  "ai_tier": "high",
+  "name": "Ray & Tyra",
+  "sprite": "npc_cooltrainer_m.png",
+  "party": [
+   [
+    "Nidoqueen",
+    55,
+    [],
+    {
+     "nature": "careful",
+     "ivs": {
+      "hp": 31,
+      "atk": 26,
+      "def": 28,
+      "spa": 18,
+      "spd": 30,
+      "spe": 22
+     },
+     "evs": {
+      "hp": 85,
+      "spd": 85
+     }
+    }
+   ],
+   [
+    "Nidoking",
+    55,
+    [],
+    {
+     "nature": "adamant",
+     "ivs": {
+      "hp": 28,
+      "atk": 31,
+      "def": 25,
+      "spa": 20,
+      "spd": 24,
+      "spe": 29
+     },
+     "evs": {
+      "atk": 85,
+      "spe": 85
+     }
+    }
+   ]
+  ],
+  "sight": 5.0,
+  "intro": [
+   "RAY: Together, the two of us are\ndestined for greatness!",
+   "TYRA: We're trying to become\nchampions together."
+  ],
+  "defeat": [
+   "RAY: Ludicrous!\nThis can't be!",
+   "TYRA: Oh, but…"
+  ],
+  "after": [
+   "RAY: You've beaten us.\nGreatness remains elusive…",
+   "TYRA: You've taught me that power\ncan be infinite in shape and form."
+  ],
+  "arena": [
+   9,
+   9
+  ],
+  "rematch": {
+   "max": 1,
+   "offer": [
+    "RAY: We trained as one.\nTYRA: Battle us again?"
+   ],
+   "ask": "Battle me again?",
+   "intro": [
+    "RAY & TYRA: Together!"
+   ],
+   "intro_final": [
+    "RAY & TYRA: Together!"
+   ],
+   "defeat": [
+    "TYRA: Infinite in shape and form…\nRAY: Indeed."
+   ],
+   "after": [
+    "RAY: Greatness is up ahead for you."
+   ]
+  }
+ },
+ "e4_lorelei": {
+  "_doc": "Elite Four on the map (post-League, requires the league_champion node flag). pret sParty_EliteFourLorelei, levels +15 (user 2026-11-23); Surf/Dive -> Water Pulse, Lapras's Surf -> Hydro Pump (not in moves.json); held Sitrus Berry dropped (trainer parties carry no items). Seafoam B1F ice strip.",
+  "class": "elite_four",
+  "ai_tier": "high",
+  "ai_think_scale": 0.8,
+  "name": "Lorelei",
+  "sprite": "npc_lorelei.png",
+  "party": [
+   ["Dewgong", 67, ["ice_beam", "water_pulse", "hail", "safeguard"], {"nature": "modest", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"hp": 252, "spa": 252, "spd": 4}}],
+   ["Cloyster", 66, ["spikes", "protect", "hail", "water_pulse"], {"nature": "bold", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"hp": 252, "def": 252, "spd": 4}}],
+   ["Slowbro", 67, ["ice_beam", "water_pulse", "amnesia", "yawn"], {"nature": "modest", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"hp": 252, "spa": 252, "def": 4}}],
+   ["Jynx", 69, ["ice_punch", "double_slap", "lovely_kiss", "attract"], {"nature": "timid", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"spa": 252, "spe": 252, "hp": 4}}],
+   ["Lapras", 69, ["confuse_ray", "ice_beam", "hydro_pump", "body_slam"], {"nature": "modest", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"hp": 252, "spa": 252, "spd": 4}}]
+  ],
+  "sight": 0.0,
+  "center": "SeafoamLoreleiArena",
+  "arena": [14.8, 9.3],
+  "axis": [1, 0],
+  "frame_pad": 2.0,
+  "arena_color": "#8fd8ffb3",
+  "field": "frozen_lake",
+  "daily_prize": 0.1,
+  "intro": [
+   "I am LORELEI of the ELITE FOUR.",
+   "No one can best me when it comes\nto icy POKéMON.",
+   "Freezing moves are powerful.",
+   "Your POKéMON will be at my mercy\nwhen they are frozen solid.",
+   "Hahaha!\nAre you ready?"
+  ],
+  "defeat": ["…Things shouldn't be this way!"],
+  "after": [
+   "You're better than I thought.",
+   "You only got a taste of the\nELITE FOUR's power."
+  ],
+  "rematch": {
+   "repeat": true,
+   "offer": ["You're back, {PLAYER}.\nThe ice is ready for you."],
+   "ask": "Battle LORELEI again?",
+   "intro": [
+    "I, LORELEI of the ELITE FOUR,\nhave returned!",
+    "You know how it goes.",
+    "Hahaha!\nAre you ready?"
+   ],
+   "defeat": ["…Things shouldn't be this way!"],
+   "after": ["You're better than I thought.\nCome back any time."]
+  }
+ },
+ "e4_bruno": {
+  "_doc": "Elite Four on the map (post-League). pret sParty_EliteFourBruno, levels +15; held Sitrus Berry dropped. Rock Tunnel B1F, the quarry he dug east of the Foreman's chamber.",
+  "class": "elite_four",
+  "ai_tier": "high",
+  "ai_think_scale": 0.8,
+  "name": "Bruno",
+  "sprite": "npc_bruno.png",
+  "party": [
+   ["Onix", 66, ["earthquake", "rock_tomb", "iron_tail", "roar"], {"nature": "impish", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"hp": 252, "def": 252, "atk": 4}}],
+   ["Hitmonchan", 68, ["sky_uppercut", "mach_punch", "rock_tomb", "counter"], {"nature": "adamant", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"atk": 252, "spe": 252, "hp": 4}}],
+   ["Hitmonlee", 68, ["mega_kick", "foresight", "brick_break", "facade"], {"nature": "jolly", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"atk": 252, "spe": 252, "hp": 4}}],
+   ["Onix", 69, ["double_edge", "earthquake", "iron_tail", "sand_tomb"], {"nature": "adamant", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"hp": 252, "atk": 252, "def": 4}}],
+   ["Machamp", 71, ["cross_chop", "bulk_up", "scary_face", "rock_tomb"], {"nature": "adamant", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"hp": 252, "atk": 252, "spd": 4}}]
+  ],
+  "sight": 0.0,
+  "center": "RockTunnelBrunoArena",
+  "arena": [12.1, 12.0],
+  "axis": [1, 0],
+  "arena_color": "#c0583cb3",
+  "field": "training_pit",
+  "daily_prize": 0.1,
+  "intro": [
+   "I am BRUNO of the ELITE FOUR!",
+   "Through rigorous training, people\nand POKéMON can become stronger\nwithout limit.",
+   "I've lived and trained with my\nfighting POKéMON!\nAnd that will never change!",
+   "{PLAYER}!",
+   "We will grind you down with our\nsuperior power!",
+   "Hoo hah!"
+  ],
+  "defeat": ["Why?\nHow could I lose?"],
+  "after": ["My job is done.\nGo face your next challenge."],
+  "rematch": {
+   "repeat": true,
+   "offer": ["Hoo hah! {PLAYER}!\nOur training never stops."],
+   "ask": "Battle BRUNO again?",
+   "intro": [
+    "We will grind you down with our\nsuperior power!",
+    "Hoo hah!"
+   ],
+   "defeat": ["Why?\nHow could I lose?"],
+   "after": ["My job is done.\nGo face your next challenge."]
+  }
+ },
+ "e4_agatha": {
+  "_doc": "Elite Four on the map (post-League). pret sParty_EliteFourAgatha, levels +15; held Sitrus Berry dropped. Pokémon Tower 7F, at the altar on Mr. Fuji's tile; Koga's hall ring.",
+  "class": "elite_four",
+  "ai_tier": "high",
+  "ai_think_scale": 0.8,
+  "name": "Agatha",
+  "sprite": "npc_agatha.png",
+  "party": [
+   ["Gengar", 69, ["shadow_punch", "confuse_ray", "toxic", "double_team"], {"nature": "timid", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"hp": 252, "spe": 252, "spa": 4}}],
+   ["Golbat", 69, ["confuse_ray", "poison_fang", "air_cutter", "bite"], {"nature": "jolly", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"atk": 252, "spe": 252, "hp": 4}}],
+   ["Haunter", 68, ["hypnosis", "dream_eater", "curse", "mean_look"], {"nature": "timid", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"spa": 252, "spe": 252, "hp": 4}}],
+   ["Arbok", 71, ["sludge_bomb", "screech", "iron_tail", "bite"], {"nature": "adamant", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"atk": 252, "spe": 252, "hp": 4}}],
+   ["Gengar", 73, ["shadow_ball", "sludge_bomb", "hypnosis", "nightmare"], {"nature": "hasty", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"atk": 252, "spe": 252, "hp": 4}}]
+  ],
+  "sight": 0.0,
+  "center": "Tower7FArenaGrunt3",
+  "arena": [14.4, 9.0],
+  "axis": [1, 0],
+  "frame_pad": 2.0,
+  "arena_color": "#7a4ab3b3",
+  "field": "haunted_altar",
+  "daily_prize": 0.1,
+  "intro": [
+   "I am AGATHA of the ELITE FOUR.",
+   "I hear OAK's taken a lot of\ninterest in you, child.",
+   "That old duff was once tough and\nhandsome.",
+   "But that was decades ago.\nHe's a shadow of his former self.",
+   "Now he just wants to fiddle with\nhis POKéDEX.",
+   "He's wrong.\nPOKéMON are for battling!",
+   "{PLAYER}! I'll show you how a real\nTRAINER battles!"
+  ],
+  "defeat": ["Oh, my!\nYou're something special, child!"],
+  "after": [
+   "You win!",
+   "I see what the old duff sees in\nyou now.",
+   "I have nothing else to say.\nRun along now, child!"
+  ],
+  "rematch": {
+   "repeat": true,
+   "offer": ["You again, child?\nThe spirits here like you."],
+   "ask": "Battle AGATHA again?",
+   "intro": [
+    "{PLAYER}! I'll show you how a real\nTRAINER battles!"
+   ],
+   "defeat": ["Oh, my!\nYou're something special, child!"],
+   "after": ["Run along now, child!"]
+  }
+ },
+ "e4_lance": {
+  "_doc": "Elite Four on the map (post-League). pret sParty_EliteFourLance, levels +15; held Sitrus Berry dropped. Safari Zone Center, the Dratini pond's north shore.",
+  "class": "elite_four",
+  "ai_tier": "high",
+  "ai_think_scale": 0.8,
+  "name": "Lance",
+  "sprite": "npc_lance.png",
+  "party": [
+   ["Gyarados", 71, ["hyper_beam", "dragon_rage", "twister", "bite"], {"nature": "adamant", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"atk": 252, "spe": 252, "hp": 4}}],
+   ["Dragonair", 69, ["hyper_beam", "safeguard", "dragon_rage", "outrage"], {"nature": "adamant", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"atk": 252, "spe": 252, "hp": 4}}],
+   ["Dragonair", 69, ["hyper_beam", "safeguard", "thunder_wave", "outrage"], {"nature": "adamant", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"atk": 252, "spe": 252, "hp": 4}}],
+   ["Aerodactyl", 73, ["hyper_beam", "ancient_power", "wing_attack", "scary_face"], {"nature": "jolly", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"atk": 252, "spe": 252, "hp": 4}}],
+   ["Dragonite", 75, ["hyper_beam", "safeguard", "outrage", "wing_attack"], {"nature": "adamant", "ivs": {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, "evs": {"atk": 252, "spe": 252, "hp": 4}}]
+  ],
+  "sight": 0.0,
+  "center": "SafariLanceArena",
+  "arena": [16.0, 12.0],
+  "axis": [1, 0],
+  "frame_pad": 2.0,
+  "arena_color": "#5a4ad8b3",
+  "field": "dragon_pond",
+  "daily_prize": 0.1,
+  "intro": [
+   "Ah! I've heard about you,\n{PLAYER}!",
+   "I lead the ELITE FOUR.",
+   "You can call me LANCE the dragon\nTRAINER.",
+   "You know that dragons are\nmythical POKéMON.",
+   "They're hard to catch and raise,\nbut their powers are superior.",
+   "They're virtually indestructible.\nThere's no being clever with them.",
+   "Well, are you ready to lose?"
+  ],
+  "defeat": ["That's it!", "I hate to admit it, but you are a\nPOKéMON master!"],
+  "after": ["I still can't believe my dragons\nlost to you, {PLAYER}."],
+  "rematch": {
+   "repeat": true,
+   "offer": ["Ah!\nSo, you've returned, {PLAYER}!"],
+   "ask": "Battle LANCE again?",
+   "intro": [
+    "I lead the ELITE FOUR.",
+    "Well, are you ready to lose?"
+   ],
+   "defeat": ["That's it!", "I hate to admit it, but you are a\nPOKéMON master!"],
+   "after": ["I still can't believe my dragons\nlost to you, {PLAYER}."]
+  }
+ },
+ "cb_ben": {
+  "class": "youngster",
+  "ai_tier": "mid",
+  "name": "Ben",
+  "sprite": "npc_youngster.png",
+  "center": "ArenaCenter",
+  "arena": [
+   8.5,
+   6.0
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": [
+    "I trained in my room all week!\nBattle again?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "My room, my rules!"
+   ],
+   "intro_final": [
+    "Okay, this is my real team!"
+   ],
+   "defeat": [
+    "Not again…"
+   ],
+   "after": [
+    "I need a bigger room to train."
+   ]
+  },
+  "party": [
+   [
+    "Rattata",
+    28
+   ],
+   [
+    "Sandshrew",
+    29
+   ]
+  ],
+  "sight": 0.0,
+  "reward": 464,
+  "intro": [
+   "Hey! This is MY room!",
+   "You wanna battle? Fine!"
+  ],
+  "defeat": [
+   "Aww, my mom's gonna hear me cry…"
+  ],
+  "after": [
+   "I'll beat you next time. In my room!"
+  ]
+ },
+ "cb_olivia": {
+  "class": "beauty",
+  "ai_tier": "mid",
+  "name": "Olivia",
+  "sprite": "hd2d/NPC_044_Beauty.png",
+  "center": "ArenaCenter",
+  "arena": [
+   8.5,
+   6.0
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": [
+    "New season, new outfits!\nBattle me again?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Cuter AND stronger now!"
+   ],
+   "intro_final": [
+    "The final collection!"
+   ],
+   "defeat": [
+    "Not my colour…"
+   ],
+   "after": [
+    "I'll design something tougher."
+   ]
+  },
+  "party": [
+   [
+    "Clefairy",
+    29,
+    [
+     "double_slap",
+     "metronome",
+     "sing",
+     "minimize"
+    ]
+   ],
+   [
+    "Jigglypuff",
+    29
+   ]
+  ],
+  "sight": 0.0,
+  "reward": 2030,
+  "intro": [
+   "You walked into a fitting!",
+   "Let's see if your POKéMON are as cute as mine."
+  ],
+  "defeat": [
+   "Oh! My hem came loose…"
+  ],
+  "after": [
+   "Cute POKéMON can still lose, I suppose."
+  ]
+ },
+ "cb_hugo": {
+  "class": "gamer",
+  "ai_tier": "mid",
+  "name": "Hugo",
+  "sprite": "npc_super_nerd.png",
+  "center": "ArenaCenter",
+  "arena": [
+   8.5,
+   6.0
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": [
+    "New high score attempt!\nPlay again?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Level up time!"
+   ],
+   "intro_final": [
+    "Final boss mode!"
+   ],
+   "defeat": [
+    "Continue? No…"
+   ],
+   "after": [
+    "Still no cheat code for you."
+   ]
+  },
+  "party": [
+   [
+    "Voltorb",
+    29
+   ],
+   [
+    "Magnemite",
+    29
+   ]
+  ],
+  "sight": 0.0,
+  "reward": 2088,
+  "intro": [
+   "I've played every game in this city.",
+   "Now let's play a real one!"
+  ],
+  "defeat": [
+   "Game over… for me."
+  ],
+  "after": [
+   "I'll find a cheat code for you."
+  ]
+ },
+ "cb_leon": {
+  "class": "super_nerd",
+  "ai_tier": "mid",
+  "name": "Leon",
+  "sprite": "npc_super_nerd.png",
+  "center": "ArenaCenter",
+  "arena": [
+   8.5,
+   6.0
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": [
+    "I've read three more books!\nBattle again?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Chapter two!"
+   ],
+   "intro_final": [
+    "The final chapter!"
+   ],
+   "defeat": [
+    "Plot twist… I lost."
+   ],
+   "after": [
+    "I'll need a sequel."
+   ]
+  },
+  "party": [
+   [
+    "Grimer",
+    28
+   ],
+   [
+    "Koffing",
+    28
+   ],
+   [
+    "Magnemite",
+    29
+   ]
+  ],
+  "sight": 0.0,
+  "reward": 696,
+  "intro": [
+   "Shh! This is a library!",
+   "…Fine. A quiet battle."
+  ],
+  "defeat": [
+   "I should have read more."
+  ],
+  "after": [
+   "I'm writing a book about you now."
+  ]
+ },
+ "cb_amy": {
+  "class": "twins",
+  "ai_tier": "mid",
+  "name": "Amy",
+  "sprite": "npc_lass.png",
+  "center": "ArenaCenter",
+  "arena": [
+   8.5,
+   6.0
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "double": "cb_may",
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": [
+    "AMY: We ran laps all week!\nAgain?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "AMY: Warm-up's over!"
+   ],
+   "intro_final": [
+    "AMY: Our final match!"
+   ],
+   "defeat": [
+    "AMY: Penalty…"
+   ],
+   "after": [
+    "AMY: Back to training!"
+   ]
+  },
+  "party": [
+   [
+    "Machop",
+    28
+   ]
+  ],
+  "sight": 0.0,
+  "reward": 336,
+  "intro": [
+   "AMY: MAY and I do sports together!",
+   "Ready, set, battle!"
+  ],
+  "defeat": [
+   "AMY: We tripped!"
+  ],
+  "after": [
+   "AMY: We'll train at the gym tomorrow!"
+  ]
+ },
+ "cb_may": {
+  "class": "twins",
+  "ai_tier": "mid",
+  "name": "May",
+  "sprite": "npc_lass.png",
+  "center": "ArenaCenter",
+  "arena": [
+   8.5,
+   6.0
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "double": "cb_amy",
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": [
+    "MAY: Rematch!\nAMY's ready!"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "MAY: Second half!"
+   ],
+   "intro_final": [
+    "MAY: Overtime!"
+   ],
+   "defeat": [
+    "MAY: We lost…"
+   ],
+   "after": [
+    "MAY: Good game again!"
+   ]
+  },
+  "party": [
+   [
+    "Mankey",
+    28
+   ]
+  ],
+  "sight": 0.0,
+  "reward": 336,
+  "intro": [
+   "MAY: Let's go, AMY!"
+  ],
+  "defeat": [
+   "MAY: Time out!"
+  ],
+  "after": [
+   "MAY: Good game!"
+  ]
+ },
+ "cb_greg": {
+  "class": "rocker",
+  "ai_tier": "mid",
+  "name": "Greg",
+  "sprite": "npc_rocker.png",
+  "center": "ArenaCenter",
+  "arena": [
+   8.5,
+   6.0
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": [
+    "New song! It's a banger!\nBattle?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Encore!"
+   ],
+   "intro_final": [
+    "The big finale!"
+   ],
+   "defeat": [
+    "Off key…"
+   ],
+   "after": [
+    "The band's on tour soon."
+   ]
+  },
+  "party": [
+   [
+    "Voltorb",
+    28
+   ],
+   [
+    "Electabuzz",
+    30
+   ]
+  ],
+  "sight": 0.0,
+  "reward": 720,
+  "intro": [
+   "Band practice is LOUD.",
+   "Let's make some noise!"
+  ],
+  "defeat": [
+   "My amp blew out!"
+  ],
+  "after": [
+   "Come to our gig sometime."
+  ]
+ },
+ "cb_nate": {
+  "class": "juggler",
+  "ai_tier": "mid",
+  "name": "Nate",
+  "sprite": "npc_rocker.png",
+  "center": "ArenaCenter",
+  "arena": [
+   8.5,
+   6.0
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 60,
+   "offer": [
+    "I learned a new trick!\nWatch?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Ta-da!"
+   ],
+   "intro_final": [
+    "My greatest trick!"
+   ],
+   "defeat": [
+    "The trick failed…"
+   ],
+   "after": [
+    "Practice, practice."
+   ]
+  },
+  "party": [
+   [
+    "Drowzee",
+    29
+   ],
+   [
+    "Kadabra",
+    30
+   ]
+  ],
+  "sight": 0.0,
+  "reward": 1200,
+  "intro": [
+   "Watch closely… now you see it!"
+  ],
+  "defeat": [
+   "Now you don't…"
+  ],
+  "after": [
+   "The trick is to never drop anything. I drop everything."
+  ]
+ },
+ "cb_kenji": {
+  "class": "black_belt",
+  "ai_tier": "mid",
+  "name": "Kenji",
+  "sprite": "npc_black_belt.png",
+  "center": "ArenaCenter",
+  "arena": [
+   8.5,
+   6.0
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 170,
+   "offer": [
+    "My kicks are faster now!\nSpar again?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "Hiyah!"
+   ],
+   "intro_final": [
+    "My final form!"
+   ],
+   "defeat": [
+    "Oof!"
+   ],
+   "after": [
+    "I'll train till dawn."
+   ]
+  },
+  "party": [
+   [
+    "Machop",
+    30
+   ],
+   [
+    "Hitmonlee",
+    32
+   ]
+  ],
+  "sight": 0.0,
+  "reward": 768,
+  "intro": [
+   "The CLUB's second floor is for training!",
+   "Show me your fighting spirit!"
+  ],
+  "defeat": [
+   "Hwaa! I'm beaten!"
+  ],
+  "after": [
+   "Climb on. ALICE trains upstairs."
+  ]
+ },
+ "cb_alice": {
+  "class": "cooltrainer",
+  "ai_tier": "mid",
+  "name": "Alice",
+  "sprite": "npc_cooltrainer_f.png",
+  "center": "ArenaCenter",
+  "arena": [
+   8.5,
+   6.0
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 170,
+   "offer": [
+    "I've been waiting for you.\nOne more?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "I raised them well."
+   ],
+   "intro_final": [
+    "My strongest team!"
+   ],
+   "defeat": [
+    "Again… impressive."
+   ],
+   "after": [
+    "The CLUB is proud of you."
+   ]
+  },
+  "party": [
+   [
+    "Ponyta",
+    33
+   ],
+   [
+    "Gloom",
+    33
+   ],
+   [
+    "Pidgeotto",
+    33
+   ]
+  ],
+  "sight": 0.0,
+  "reward": 1188,
+  "intro": [
+   "You beat KENJI? Then you're ready for me.",
+   "The CLUB's best, on this floor!"
+  ],
+  "defeat": [
+   "Impressive. Truly."
+  ],
+  "after": [
+   "VICTOR waits on the roof court.",
+   "He's the CLUB's champion. Good luck!"
+  ]
+ },
+ "rb_guard_m": {
+  "class": "team_rocket",
+  "ai_tier": "mid",
+  "name": "Grunt",
+  "sprite": "npc_rocket_m.png",
+  "double": "rb_guard_f",
+  "hidden_by_flag": "trainer_rb_guard_m",
+  "leave_after": true,
+  "leave_to": [
+   371.5,
+   -259.6
+  ],
+  "party": [
+   [
+    "Zubat",
+    29
+   ],
+   [
+    "Ekans",
+    29
+   ]
+  ],
+  "sight": 0.0,
+  "reward": 928,
+  "intro": [
+   "Nobody goes in. Nobody.",
+   "...You still here? Then we'll make you leave!"
+  ],
+  "defeat": [
+   "Tch! Fine, fine..."
+  ],
+  "after": [
+   "The boss upstairs will deal with you."
+  ]
+ },
+ "rb_guard_f": {
+  "class": "team_rocket",
+  "ai_tier": "mid",
+  "name": "Grunt",
+  "sprite": "npc_rocket_f.png",
+  "double": "rb_guard_m",
+  "hidden_by_flag": "trainer_rb_guard_m",
+  "party": [
+   [
+    "Koffing",
+    29
+   ],
+   [
+    "Rattata",
+    29
+   ]
+  ],
+  "sight": 0.0,
+  "reward": 928,
+  "intro": [
+   "These apartments are under renovation.\nGet lost!"
+  ],
+  "defeat": [
+   "Ugh! Go on, then!"
+  ],
+  "after": [
+   "You'll regret going up there."
+  ]
+ },
+ "rb_1f_grunt": {
+  "class": "team_rocket",
+  "ai_tier": "mid",
+  "name": "Grunt",
+  "sprite": "npc_rocket_m.png",
+  "center": "ArenaCenter",
+  "arena": [
+   8.5,
+   6.0
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "sight": 3.0,
+  "party": [
+   [
+    "Raticate",
+    30
+   ],
+   [
+    "Zubat",
+    30
+   ]
+  ],
+  "reward": 960,
+  "intro": [
+   "Hey! Who let you in?",
+   "Nobody climbs these stairs!"
+  ],
+  "defeat": [
+   "The stairs... are yours."
+  ],
+  "after": [
+   "Don't tell the boss I let you by."
+  ]
+ },
+ "rb_2f_grunt_a": {
+  "class": "team_rocket",
+  "ai_tier": "mid",
+  "name": "Grunt",
+  "sprite": "npc_rocket_m.png",
+  "center": "ArenaCenter",
+  "arena": [
+   8.5,
+   6.0
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "sight": 3.0,
+  "party": [
+   [
+    "Grimer",
+    30
+   ],
+   [
+    "Koffing",
+    31
+   ]
+  ],
+  "reward": 992,
+  "intro": [
+   "This is TEAM ROCKET's stockroom!",
+   "Hands off the merchandise!"
+  ],
+  "defeat": [
+   "My stock!"
+  ],
+  "after": [
+   "We ship it all through the GAME CORNER."
+  ]
+ },
+ "rb_2f_grunt_b": {
+  "class": "team_rocket",
+  "ai_tier": "mid",
+  "name": "Grunt",
+  "sprite": "npc_rocket_f.png",
+  "center": "ArenaCenter",
+  "arena": [
+   8.5,
+   6.0
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "sight": 3.0,
+  "party": [
+   [
+    "Machop",
+    30
+   ],
+   [
+    "Drowzee",
+    31
+   ]
+  ],
+  "reward": 992,
+  "intro": [
+   "You made it past the first floor?",
+   "Then I'll stop you here!"
+  ],
+  "defeat": [
+   "What a pain..."
+  ],
+  "after": [
+   "The lookout's upstairs. Good luck with him."
+  ]
+ },
+ "rb_3f_boss": {
+  "class": "team_rocket",
+  "ai_tier": "mid",
+  "name": "Grunt",
+  "sprite": "npc_rocket_m.png",
+  "center": "ArenaCenter",
+  "arena": [
+   8.5,
+   6.0
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "party": [
+   [
+    "Arbok",
+    32
+   ],
+   [
+    "Golbat",
+    32
+   ],
+   [
+    "Raticate",
+    32
+   ]
+  ],
+  "sight": 0.0,
+  "reward": 1024,
+  "intro": [
+   "So you're the brat crashing through our block.",
+   "From this window I watch the whole GAME CORNER.",
+   "I'll show you why the boss trusts me!"
+  ],
+  "defeat": [
+   "Argh! The boss won't like this..."
+  ],
+  "after": [
+   "...Hmph. You'll never find our base.",
+   "Not unless you know about the POSTER in the GAME CORNER.",
+   "...Wait. Forget I said that!"
+  ]
+ },
+ "cb_victor": {
+  "class": "cooltrainer",
+  "ai_tier": "high",
+  "name": "Victor",
+  "sprite": "npc_cooltrainer_m.png",
+  "center": "ArenaCenter",
+  "arena": [
+   8.5,
+   6.0
+  ],
+  "axis": [
+   1,
+   0
+  ],
+  "rematch": {
+   "max": 2,
+   "ev_per_tier": 170,
+   "offer": [
+    "The court is always open for you.\nAnother match?"
+   ],
+   "ask": "Rematch?",
+   "intro": [
+    "The CLUB's champion doesn't lose twice!"
+   ],
+   "intro_final": [
+    "My strongest team. Everything I have!"
+   ],
+   "defeat": [
+    "Again... you're the real champion."
+   ],
+   "after": [
+    "The view up here is better with a worthy rival."
+   ]
+  },
+  "party": [
+   [
+    "Dodrio",
+    35
+   ],
+   [
+    "Dewgong",
+    35
+   ],
+   [
+    "Kadabra",
+    35
+   ],
+   [
+    "Persian",
+    36
+   ]
+  ],
+  "sight": 0.0,
+  "reward": 1296,
+  "gift": "tm40",
+  "intro": [
+   "So you climbed every floor of the CLUB.",
+   "KENJI, ALICE... and now me.",
+   "Welcome to the roof court. Let's see what you've got!"
+  ],
+  "defeat": [
+   "Incredible! The roof is yours."
+  ],
+  "after": [
+   "Take that TM. AERIAL ACE never misses.",
+   "Come back any time. The court is always open."
+  ]
  }
 }

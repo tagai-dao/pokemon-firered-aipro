@@ -7,10 +7,10 @@
    "node": "Route5DayCare",
    "scene": "res://scenes/interiors/route_5/Route5DayCare.tscn",
    "rect": [
-    -6.0,
-    -3.5,
-    12,
-    7
+    -7.5,
+    -3.75,
+    15.0,
+    7.5
    ],
    "spawns": [
     "r5_daycare_in"

@@ -73,6 +73,8 @@ func _process(delta: float) -> void :
 				_takeoff = body.global_position
 				_takeoff_t = 0.0
 			_travel_t += delta
+		elif combat.has_method("water_leap_busy") and combat.water_leap_busy():
+			_started = true
 		elif float(combat.dash_t) > 0.0:
 			_started = true
 			_travel_t += delta

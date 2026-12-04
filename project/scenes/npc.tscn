@@ -1,21 +1,21 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://dsdi8q0n3bx5t" path="res://scripts/npc.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://37wud1jgewf1" path="res://assets/sprites/npc_girl.png" id="2"]
+[ext_resource type="Script" path="res://scripts/npc.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_girl.png" id="2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n"]
 radius = 0.35
 height = 1.4
 
-[node name="NPC" type="CharacterBody3D" unique_id=441539199]
+[node name="NPC" type="CharacterBody3D" unique_id=507605463]
 script = ExtResource("1")
 sprite_sheet = ExtResource("2")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=955704975]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2006378714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("CapsuleShape3D_n")
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1952216228]
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1603122073]
 offset = Vector2(0, 16)
 pixel_size = 0.05
 billboard = 2

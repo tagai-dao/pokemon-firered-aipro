@@ -39,6 +39,9 @@ var trainer_level: = 0
 
 var breeder_level: = 0
 
+
+var wounded: = ""
+
 var mon_level: = 0
 
 
@@ -55,6 +58,13 @@ var no_encounters: = false
 
 
 var no_trainers: = false
+
+
+
+var save_slot: = 0
+
+
+var league_live: = false
 var flat_camera: = false
 var autoplay_sturdy: = true
 var autoplay_force_lose: = false
@@ -118,6 +128,8 @@ var _f7_held: = false
 var _f4_held: = false
 var _f4_at_evening: = false
 var _f8_held: = false
+var _f3_held: = false
+var _hitboxes: Node = null
 var _scene_checked: = false
 
 
@@ -255,6 +267,8 @@ func _parse_start_arg() -> void :
 			checkpoint = a.substr("--start=".length())
 		elif a.begins_with("--trainer-level="):
 			trainer_level = int(a.substr("--trainer-level=".length()))
+		elif a == "--wounded" or a.begins_with("--wounded="):
+			wounded = a.substr("--wounded=".length()) if a.contains("=") else "poison"
 		elif a.begins_with("--breeder-level="):
 			breeder_level = int(a.substr("--breeder-level=".length()))
 		elif a.begins_with("--mon-level="):
@@ -267,6 +281,15 @@ func _parse_start_arg() -> void :
 			shiny = true
 		elif a == "--no-trainers":
 			no_trainers = true
+		elif a == "--league-live":
+			league_live = true
+		elif a == "--save" or a.begins_with("--save="):
+			save_slot = clampi(int(a.substr(7)) if a.contains("=") else 3, 1, 3)
+		elif a.begins_with("--cast-scale="):
+			Battle.cast_scale_override = float(a.substr("--cast-scale=".length()))
+		elif a == "--hitboxes":
+			_hitboxes = preload("res://scripts/debug_hitboxes.gd").new()
+			add_child.call_deferred(_hitboxes)
 
 
 
@@ -364,6 +387,10 @@ func _process(delta: float) -> void :
 				int(Performance.get_monitor(Performance.OBJECT_COUNT)), 
 				int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)), 
 				Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0]
+
+			var pl: = get_tree().get_first_node_in_group("player") as Node3D
+			if pl != null:
+				_fps_label.text += "\nx %.1f  z %.1f" % [pl.global_position.x, pl.global_position.z]
 	var f11: = Input.is_physical_key_pressed(KEY_BRACKETRIGHT)
 	if f11 and not _f11_held:
 		_kill_set((_kill_idx + 1) % KILL_GROUPS.size())
@@ -372,6 +399,19 @@ func _process(delta: float) -> void :
 	if f12 and not _f12_held:
 		_kill_set(-1)
 	_f12_held = f12
+
+	if Input.is_physical_key_pressed(KEY_F3):
+		if not _f3_held:
+			_f3_held = true
+			if is_instance_valid(_hitboxes):
+				_hitboxes.queue_free()
+				_hitboxes = null
+			else:
+				_hitboxes = preload("res://scripts/debug_hitboxes.gd").new()
+				add_child(_hitboxes)
+			Dialogue.debug_msg("Debug: hitboxes %s" % ("on" if _hitboxes else "off"), 1.5)
+	else:
+		_f3_held = false
 
 	if Input.is_physical_key_pressed(KEY_F8):
 		if not _f8_held:
@@ -383,26 +423,26 @@ func _process(delta: float) -> void :
 		_f8_held = false
 	if Input.is_physical_key_pressed(KEY_F9) and Game.party.is_empty():
 		party = true
-		Dialogue.msg("Debug: test party given.", 1.5)
+		Dialogue.debug_msg("Debug: test party given.", 1.5)
 
 	if Input.is_physical_key_pressed(KEY_F5):
 		if not _f5_held:
 			_f5_held = true
-			Dialogue.msg("Debug: time -> %s" % Clock.next_period().to_upper(), 1.5)
+			Dialogue.debug_msg("Debug: time -> %s" % Clock.next_period().to_upper(), 1.5)
 	else:
 		_f5_held = false
 	if Input.is_physical_key_pressed(KEY_F6):
 		if not _f6_held:
 			_f6_held = true
 			Clock.toggle_fast()
-			Dialogue.msg("Debug: time x%d" % int(Clock.scale), 1.5)
+			Dialogue.debug_msg("Debug: time x%d" % int(Clock.scale), 1.5)
 	else:
 		_f6_held = false
 	if Input.is_physical_key_pressed(KEY_F7):
 		if not _f7_held:
 			_f7_held = true
 			Clock.set_time(0, 9, 0)
-			Dialogue.msg("Debug: time -> MON 9:00", 1.5)
+			Dialogue.debug_msg("Debug: time -> MON 9:00", 1.5)
 	else:
 		_f7_held = false
 
@@ -413,7 +453,7 @@ func _process(delta: float) -> void :
 			Clock.fast = false
 			Clock.scale = 60.0
 			Clock.set_time(Clock.day_index(), 17 if _f4_at_evening else 5, 25)
-			Dialogue.msg("Debug: swap window -> %s" % ("17:25" if _f4_at_evening else "05:25"), 1.5)
+			Dialogue.debug_msg("Debug: swap window -> %s" % ("17:25" if _f4_at_evening else "05:25"), 1.5)
 	else:
 		_f4_held = false
 	if exp > 0 and not Game.party.is_empty():

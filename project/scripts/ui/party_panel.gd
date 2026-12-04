@@ -417,7 +417,7 @@ func _stamina(i: int) -> float:
 func _status_key(i: int) -> String:
 	if i >= Game.party.size():
 		return ""
-	if Game.party[i].hp <= 0:
+	if Game.party[i].hp <= 0 and not Game.party[i].egg:
 		return "faint"
 	if not Game.is_out(i):
 		return ""

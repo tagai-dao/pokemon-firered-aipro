@@ -19,16 +19,22 @@ const WATER_WALL: = 8
 
 const CAVE_LEVEL: = -0.5
 const CAVE_SHORES: = {"n": "bank", "e": "bank", "s": "bank", "w": "bank"}
+
+
+
+const FLOOR_LAYER: = 1 | 4
 const WaterShore: = preload("res://scripts/world/water_shore.gd")
 
 @export var floor_holes: Array[Rect2] = []:
 	set(v):
 		floor_holes = v
 		_rebuild()
+var _swap_water: = false
 @export var water: Array[Rect2] = []:
 	set(v):
 		water = v
-		_rebuild()
+		if not _swap_water:
+			_rebuild()
 
 
 
@@ -42,6 +48,11 @@ const WaterShore: = preload("res://scripts/world/water_shore.gd")
 	set(v):
 		water_style = v
 		_rebuild()
+
+
+
+@export var water_flag: = ""
+@export var water_after: Array[Rect2] = []
 
 
 @export var sea_outside: = false:
@@ -105,6 +116,22 @@ func _layout_size() -> Vector2:
 @export var cave_exit: = false:
 	set(v):
 		cave_exit = v
+		_rebuild()
+
+
+
+
+@export var cave_exit_light: = false:
+	set(v):
+		cave_exit_light = v
+		_rebuild()
+
+
+
+
+@export var inner_exits: Array = []:
+	set(v):
+		inner_exits = v
 		_rebuild()
 
 
@@ -189,6 +216,12 @@ var _window_material: StandardMaterial3D
 
 func _ready() -> void :
 	var _p1: = Time.get_ticks_usec()
+	if not Engine.is_editor_hint() and water_flag != "":
+		var g: = get_node_or_null("/root/Game")
+		if g and g.flags.get(water_flag, false):
+			_swap_water = true
+			water = water_after
+			_swap_water = false
 	_build()
 	if window_view_night != null:
 		var clock: = get_node_or_null("/root/Clock")
@@ -251,7 +284,7 @@ func _floor_band(root: Node3D) -> void :
 	root.add_child(mi)
 
 
-func _box(root: Node3D, center: Vector3, sz: Vector3, mat: Material, collide: bool, node_name: = "") -> MeshInstance3D:
+func _box(root: Node3D, center: Vector3, sz: Vector3, mat: Material, collide: bool, node_name: = "", layer: = 1) -> MeshInstance3D:
 	var mi: = MeshInstance3D.new()
 	var bm: = BoxMesh.new()
 	bm.size = sz
@@ -262,7 +295,7 @@ func _box(root: Node3D, center: Vector3, sz: Vector3, mat: Material, collide: bo
 	if node_name != "":
 		mi.name = node_name
 	if collide:
-		_collider(root, center, sz)
+		_collider(root, center, sz, layer)
 	return mi
 
 
@@ -413,6 +446,57 @@ func _north_doorway(root: Node3D, oh: float, x: = INF, ow: = -1.0) -> void :
 
 
 
+
+func _daylight_tongue(root: Node3D, edge: Vector3, out: float, width: float) -> void :
+	var sky: = Color(0.86, 0.92, 1.0)
+	var glow: = StandardMaterial3D.new()
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	glow.albedo_color = sky
+	glow.disable_fog = true
+
+
+	if out < 0.0:
+		_box(root, Vector3(edge.x, 0.9, edge.z + out * 2.05), Vector3(width, 1.8, 0.04), glow, false, "TongueDaylight")
+
+	var img: = Image.create(8, 64, false, Image.FORMAT_RGBA8)
+	for y in 64:
+		var k: = float(y) / 63.0
+		var a: = pow(1.0 - k, 1.6) * 0.55
+		for x in 8:
+			var side: = 1.0 - pow(absf(float(x) - 3.5) / 4.0, 3.0)
+			img.set_pixel(x, y, Color(1, 1, 1, a * side))
+	var pm: = StandardMaterial3D.new()
+	pm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	pm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	pm.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	pm.albedo_color = sky
+	pm.albedo_texture = ImageTexture.create_from_image(img)
+	pm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+	pm.disable_fog = true
+	var q: = MeshInstance3D.new()
+	q.name = "TonguePool"
+	var qm: = QuadMesh.new()
+	qm.size = Vector2(width * 1.4, 4.2)
+	qm.orientation = PlaneMesh.FACE_Y
+	q.mesh = qm
+	q.material_override = pm
+	q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+	q.position = Vector3(edge.x, 0.02, edge.z + out * (2.0 - 2.1))
+	if out < 0.0:
+		q.rotation.y = PI
+	root.add_child(q)
+	var lamp: = OmniLight3D.new()
+	lamp.name = "TongueLight"
+	lamp.light_color = sky
+	lamp.light_energy = 1.6
+	lamp.omni_range = 6.5
+	lamp.position = Vector3(edge.x, 1.6, edge.z + out * 1.2)
+	root.add_child(lamp)
+
+
+
+
 func _floor_with_well(root: Node3D, fm: Material) -> void :
 	var w: = _layout_size().x
 	var d: = _layout_size().y
@@ -430,7 +514,7 @@ func _floor_with_well(root: Node3D, fm: Material) -> void :
 	for s: Rect2 in slabs:
 		if s.size.x > 0.01 and s.size.y > 0.01:
 			_box(root, Vector3(s.get_center().x, -0.1, s.get_center().y), Vector3(s.size.x, 0.2, s.size.y), fm, false)
-	_collider(root, Vector3(0, -0.1, 0), Vector3(w, 0.2, d))
+	_collider(root, Vector3(0, -0.1, 0), Vector3(w, 0.2, d), FLOOR_LAYER)
 	var dd: = stairwell_depth
 	var dark: = _mat(null, Color(0.5, 0.38, 0.26))
 	var floor_dark: = _mat(null, Color(0.16, 0.12, 0.09))
@@ -458,7 +542,7 @@ func _floor_with_pools(root: Node3D, fm: Material) -> void :
 		slabs = _subtract(slabs, r)
 	for s: Rect2 in slabs:
 		if s.size.x > 0.01 and s.size.y > 0.01:
-			_box(root, Vector3(s.get_center().x, -0.1, s.get_center().y), Vector3(s.size.x, 0.2, s.size.y), fm, true)
+			_box(root, Vector3(s.get_center().x, -0.1, s.get_center().y), Vector3(s.size.x, 0.2, s.size.y), fm, true, "", FLOOR_LAYER)
 
 
 
@@ -499,6 +583,10 @@ func _pools(root: Node3D, surface_y: = WATER_Y, bed_y: = WATER_BED) -> void :
 	mat.set_shader_parameter("deep_tint", Vector3(0.6, 0.84, 1.05))
 	mat.set_shader_parameter("shallow_band", Vector3(0.6, 0.84, 1.05))
 	mat.set_shader_parameter("shallow_tint", Vector3(0.6, 0.84, 1.05))
+
+
+	mat.set_shader_parameter("water_roughness", 0.55)
+	mat.set_shader_parameter("water_specular", 0.15)
 	var margin: = float(mat.get_shader_parameter("margin"))
 	for r: Rect2 in water:
 		var c: = Vector3(r.get_center().x, 0.0, r.get_center().y)
@@ -545,7 +633,7 @@ func _sea(root: Node3D) -> void :
 
 func _cave_look(shore: Node, bright: = false) -> void :
 	for n in shore.find_children("*", "", true, false):
-		if n.name.begins_with("GrassLip"):
+		if is_instance_valid(n) and n.has_meta("grass_lip"):
 			n.queue_free()
 		elif n is MeshInstance3D and n.material_override is ShaderMaterial\
 		and (n.material_override as ShaderMaterial).shader == (WATER_MAT as ShaderMaterial).shader:
@@ -614,7 +702,7 @@ func _build() -> void :
 	if stairwell.has_area():
 		_floor_with_well(root, fm)
 	elif water.is_empty() and floor_holes.is_empty():
-		_box(root, Vector3(0, -0.1, 0), Vector3(w, 0.2, d), fm, true)
+		_box(root, Vector3(0, -0.1, 0), Vector3(w, 0.2, d), fm, true, "", FLOOR_LAYER)
 	else:
 		_floor_with_pools(root, fm)
 		_pools(root)
@@ -633,7 +721,7 @@ func _build() -> void :
 			_box(root, Vector3(ncx, h / 2, - d / 2 - 0.15), Vector3(nsw, h, 0.3), wm, true)
 
 		_box(root, Vector3(exit_north_x, (h + oh) / 2, - d / 2 - 0.15), Vector3(exit_north_width, h - oh, 0.3), wm, false)
-		if layout_quarter_turns != 2:
+		if layout_quarter_turns != 2 and not cave_exit_light:
 			_north_doorway(root, oh)
 	else:
 		_box(root, Vector3(0, h / 2, - d / 2 - 0.15), Vector3(w + 0.6, h, 0.3), wm, true)
@@ -671,7 +759,10 @@ func _build() -> void :
 		_north_doorway(front_frame, oh, - exit_x, exit_width)
 
 	if exit_width > 0.0:
-		if cave_exit:
+		if cave_exit_light:
+			_box(root, Vector3(exit_x, -0.1, d / 2 + 1.0), Vector3(exit_width, 0.2, 2.0), fm, true)
+			_daylight_tongue(root, Vector3(exit_x, 0, d / 2), 1.0, exit_width)
+		elif cave_exit:
 			var void_mat: = StandardMaterial3D.new()
 			void_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 			void_mat.albedo_color = Color.BLACK
@@ -686,12 +777,17 @@ func _build() -> void :
 		_collider(root, Vector3(exit_x, 1.5, d / 2 + 2.15), Vector3(exit_width, 3, 0.3))
 
 	if exit_north_width > 0.0:
-		var nmat: = _mat(null, Color(0.55, 0.22, 0.2))
-		_box(root, Vector3(exit_north_x, 0.01, - d / 2 + 0.45), Vector3(exit_north_width, 0.02, 0.8), nmat, false)
+		if cave_exit_light:
+			_daylight_tongue(root, Vector3(exit_north_x, 0, - d / 2), -1.0, exit_north_width)
+		else:
+			var nmat: = _mat(null, Color(0.55, 0.22, 0.2))
+			_box(root, Vector3(exit_north_x, 0.01, - d / 2 + 0.45), Vector3(exit_north_width, 0.02, 0.8), nmat, false)
 		_box(root, Vector3(exit_north_x, -0.1, - d / 2 - 1.0), Vector3(exit_north_width, 0.2, 2.0), fm, true)
 		_collider(root, Vector3(exit_north_x - exit_north_width / 2 - 0.15, 1.5, - d / 2 - 1.0), Vector3(0.3, 3, 2))
 		_collider(root, Vector3(exit_north_x + exit_north_width / 2 + 0.15, 1.5, - d / 2 - 1.0), Vector3(0.3, 3, 2))
 		_collider(root, Vector3(exit_north_x, 1.5, - d / 2 - 2.15), Vector3(exit_north_width, 3, 0.3))
+	for ie in inner_exits:
+		_daylight_tongue(root, Vector3(ie.x, 0, ie.y), 1.0, ie.z)
 
 	root.rotation.y = layout_quarter_turns * PI / 2.0
 

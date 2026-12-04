@@ -47,6 +47,8 @@ var _cycling := false
 const WALK_CYCLE: = [0, 1, 0, 2]
 const ROW_VEC: = [Vector3(0, 0, 1), Vector3(-1, 0, 0), Vector3(1, 0, 0), Vector3(0, 0, -1)]
 const SpriteLook: = preload("res://scripts/sprite_look.gd")
+const HD2D_FIT: = 20.0 / 24.0
+static var _hd2d_h: = {}
 
 @export var model_override := ""
 @export var npc_name: = "Villager"
@@ -154,9 +156,27 @@ func _ready() -> void :
 	if (requires_flag != "" and not Game.flags.get(requires_flag, false)) or (hidden_by_flag != "" and Game.flags.get(hidden_by_flag, false)):
 		queue_free()
 		return
+	if hidden_by_flag != "":
+
+
+		var watch: = Timer.new()
+		watch.wait_time = 0.5
+		watch.autostart = true
+		watch.timeout.connect( func():
+
+			if Game.flags.get(hidden_by_flag, false) and not Game.talking and not Game.cutscene:
+				queue_free())
+		add_child(watch)
 	add_to_group("npc")
 	if sprite_sheet:
 		sprite.texture = sprite_sheet
+
+
+
+
+
+		if sprite_sheet.resource_path.contains("/hd2d/"):
+			sprite.scale = Vector3.ONE * hd2d_fit(sprite_sheet.resource_path)
 	sprite.hframes = walk_columns
 	if tint != Color(1, 1, 1, 1):
 		sprite.modulate = tint
@@ -197,9 +217,13 @@ func _refresh_field_visual() -> void:
 			class_model = ClassModels.for_sheet(sheet)
 		if not class_model.is_empty():
 			model = class_model
+	if model.is_empty() and not sheet.is_empty():
+		model = "field_resident"
 	if not model_override.is_empty():
 		model = model_override
 	if not model.is_empty():
+		if sprite.texture.resource_path.contains("/hd2d/"):
+			sprite.scale = Vector3.ONE
 		var short_model := model in ["lets_go_youngster", "lets_go_bug_catcher"]
 		var height := 1.20 if short_model or sheet in ["npc_kid", "npc_little_girl"] else 1.55
 		_field_visual = FieldModel.attach(sprite, model, height)
@@ -253,6 +277,19 @@ func prompt_anchor() -> Vector3:
 	return global_position + Vector3(0, 0.9 if lying else 1.25, 0)
 
 
+var _zone_wait: Node = null
+var _zone_checked: = false
+
+
+func _find_zone() -> Node:
+	var n: = get_parent()
+	while n != null:
+		if n.get("is_built") != null:
+			return n
+		n = n.get_parent()
+	return null
+
+
 func _process(delta: float) -> void :
 	if not debug_physics_move:
 		_advance(delta)
@@ -266,6 +303,14 @@ func _physics_process(delta: float) -> void :
 
 
 func _advance(delta: float) -> void :
+
+
+
+	if not _zone_checked:
+		_zone_checked = true
+		_zone_wait = _find_zone()
+	if _zone_wait != null and not _zone_wait.is_built:
+		return
 	var v: = Vector3.ZERO
 	var spd: = 1.4
 	if _walk_target != null:
@@ -522,8 +567,18 @@ func finish_talk() -> void :
 		if event_story:
 			if story_event in ["mega_punch_tutor", "mega_kick_tutor", "substitute_tutor", "rock_slide_tutor", 
 					"dream_eater_tutor", "seismic_toss_tutor", "counter_tutor", "mimic_tutor", "metronome_tutor", 
-					"soft_boiled_tutor", "thunder_wave_tutor", "lab_fossil", "coin_case", "coin_clerk", "coin_gift_fisher", "coin_gift_scientist", "coin_gift_gentleman", "prize_mons", "prize_clerk_other"]:
+					"soft_boiled_tutor", "thunder_wave_tutor", "lab_fossil", "coin_case", "coin_clerk", "coin_gift_fisher", "coin_gift_scientist", "coin_gift_gentleman", "prize_mons", "prize_clerk_other", "name_rater"]:
 
 				await event_story.trigger(story_event, self)
 			else:
 				event_story.trigger(story_event, self)
+
+
+
+
+static func hd2d_fit(path: String) -> float:
+	if _hd2d_h.is_empty():
+		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/hd2d_heights.json"))
+		_hd2d_h = d if d is Dictionary else {"": 24}
+	var h: = float(_hd2d_h.get(path.get_file(), 0))
+	return minf(1.0, 20.0 / h) if h > 0.0 else HD2D_FIT

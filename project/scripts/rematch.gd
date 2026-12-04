@@ -5,6 +5,10 @@ extends RefCounted
 
 
 
+
+
+
+
 const Dex: = preload("res://scripts/dex.gd")
 
 const STEP: = 10
@@ -16,7 +20,14 @@ const AI_LADDER: = ["low", "lowmid", "mid", "midhigh", "high"]
 
 static func max_tiers(def: Dictionary) -> int:
 	var rm = def.get("rematch")
-	return int(rm.get("max", 3)) if rm is Dictionary else 0
+	if not rm is Dictionary:
+		return 0
+	return 1 if repeats(def) else int(rm.get("max", 3))
+
+
+static func repeats(def: Dictionary) -> bool:
+	var rm = def.get("rematch")
+	return rm is Dictionary and bool(rm.get("repeat", false))
 
 
 
@@ -39,10 +50,21 @@ static func top_level(def: Dictionary) -> int:
 
 
 static func open_tier(def: Dictionary, won: int, avg: int) -> int:
+	if repeats(def):
+		return 1
 	var t: = won + 1
 	if t > max_tiers(def):
 		return 0
-	return t if avg >= top_level(def) + STEP * t - SLACK else 0
+	return t if avg >= tier_level(top_level(def), t, def.get("rematch", {})) - SLACK else 0
+
+
+
+
+static func tier_level(orig: int, tier: int, rm) -> int:
+	var lv: = orig + STEP * tier
+	if rm is Dictionary and rm.has("max_level"):
+		lv = mini(lv, maxi(orig, int(rm["max_level"])))
+	return lv
 
 
 
@@ -64,7 +86,8 @@ static func evolve(species: String, level: int, last: bool, hold: Array = []) ->
 
 
 
-static func evs(species: String, tier: int, base: Dictionary = {}) -> Dictionary:
+
+static func evs(species: String, tier: int, base: Dictionary = {}, per_tier: int = EV_PER_TIER) -> Dictionary:
 	var bs: Dictionary = Dex.species(species).get("base", {})
 	var keys: = ["atk", "def", "spa", "spd", "spe"]
 	keys.sort_custom( func(a, b): return int(bs.get(a, 0)) > int(bs.get(b, 0)))
@@ -72,7 +95,7 @@ static func evs(species: String, tier: int, base: Dictionary = {}) -> Dictionary
 	var out: = {}
 	for s in base:
 		out[String(s)] = int(base[s])
-	var total: = EV_PER_TIER * tier
+	var total: = per_tier * tier
 	for i in picks.size():
 		var share: = total / 3 + (1 if i < total % 3 else 0)
 		out[picks[i]] = mini(int(out.get(picks[i], 0)) + share, EV_CAP)
@@ -89,8 +112,11 @@ static func ai_tier(start: String, tier: int) -> String:
 
 
 static func party(def: Dictionary, tier: int, avg: int) -> Array:
+	if repeats(def):
+		return (def.get("party", []) as Array).duplicate(true)
 	var rm: Dictionary = def.get("rematch", {})
 	var over: Array = rm.get("party", [])
+	var per: = int(rm.get("ev_per_tier", EV_PER_TIER))
 	var last: = tier >= max_tiers(def)
 	var out: Array = []
 	var i: = 0
@@ -98,14 +124,40 @@ static func party(def: Dictionary, tier: int, avg: int) -> Array:
 		if not (e is Array and e.size() >= 2):
 			continue
 		var orig: = String(e[0])
-		var lv: = maxi(int(e[1]), mini(int(e[1]) + STEP * tier, avg))
+		var lv: = maxi(int(e[1]), mini(tier_level(int(e[1]), tier, rm), avg))
 		var sp: = orig
 		if i < over.size() and over[i] is Array and not (over[i] as Array).is_empty():
 			sp = String(over[i][0])
 		if not sp.begins_with("@"):
 			sp = evolve(sp, lv, last, rm.get("hold", []))
 		var spec: Dictionary = (e[3] as Dictionary).duplicate() if e.size() >= 4 and e[3] is Dictionary else {}
-		spec["evs"] = evs(sp, tier, spec.get("evs", {}))
+		spec["evs"] = evs(sp, tier, spec.get("evs", {}), per)
 		out.append([sp, lv, [], spec])
 		i += 1
+
+
+	for a in rm.get("add", []):
+		if not (a is Dictionary) or tier < int(a.get("from", 1)):
+			continue
+		var m: Array = a.get("mon", [])
+		var lv: = maxi(int(m[1]), mini(tier_level(int(m[1]), tier, rm), avg))
+		var sp: = String(m[0])
+		if tier > int(a.get("hold_to", 0)):
+			sp = evolve(sp, lv, last, rm.get("hold", []))
+		var spec: Dictionary = (m[3] as Dictionary).duplicate() if m.size() >= 4 and m[3] is Dictionary else {}
+		spec["evs"] = evs(sp, tier, spec.get("evs", {}), per)
+		out.append([sp, lv, [], spec])
+	return out
+
+
+
+static func by_tier(table, tier: int, fallback):
+	var best: = 0
+	var out = fallback
+	if table is Dictionary:
+		for k in table:
+			var t: = int(k)
+			if t <= tier and t > best:
+				best = t
+				out = table[k]
 	return out

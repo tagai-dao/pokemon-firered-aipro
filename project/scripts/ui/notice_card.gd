@@ -35,6 +35,7 @@ func _ready() -> void :
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(text)
 	_title = Label.new()
+	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_title.add_theme_font_size_override("font_size", 20)
 	_title.add_theme_color_override("font_color", Color("f9b6cf"))
 	text.add_child(_title)
@@ -50,7 +51,10 @@ func show_notice(title: String, detail: String, species: String, seconds: = 2.6)
 		_tween.kill()
 	_title.text = title
 	_detail.text = detail
-	_portrait.texture = Sprites.party_icon(species)
+	_detail.visible = detail != ""
+
+	_portrait.visible = species != ""
+	_portrait.texture = Sprites.party_icon(species) if species != "" else null
 	visible = true
 	modulate.a = 0.0
 	_tween = create_tween()

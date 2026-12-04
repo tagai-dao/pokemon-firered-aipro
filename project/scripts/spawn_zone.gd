@@ -60,6 +60,7 @@ const NEAR_RANGE: = 30.0
 
 
 const ShinyPity: = preload("res://scripts/shiny_pity.gd")
+const WATER: = preload("res://scripts/world/water.gd")
 
 var _alive: Array = []
 var _pending: Array = []
@@ -79,6 +80,10 @@ var _win: = -1.0
 var _events: Array = []
 
 func _ready() -> void :
+	add_to_group("spawn_zone")
+
+	if mode != "swim" and float(get_parent().get_meta("sun_scale", -1.0)) == 0.0:
+		add_to_group("cave_zone")
 	await Encounters.prepare_table(encounter_table)
 	_sprites_ready = true
 
@@ -411,6 +416,15 @@ func _zone_wild_pois() -> Array:
 	if w != null and w.data:
 		_wild_pois = w.data.get("wild_pois", [])
 		_wild_pois_loaded = true
+		return _wild_pois
+
+	var n: = get_parent()
+	while n != null:
+		if n.has_meta("wild_pois"):
+			_wild_pois = n.get_meta("wild_pois")
+			_wild_pois_loaded = true
+			break
+		n = n.get_parent()
 	return _wild_pois
 
 
@@ -696,6 +710,11 @@ func _free_point(hidden_from_player: = false) -> Vector3:
 			p = sample_point(size, radius, global_position)
 		p.y = Game.ground_y(p, global_position.y)
 		if absf(p.y - global_position.y) > 0.6:
+			continue
+
+
+
+		if mode != "swim" and Game.surface_at(p.x, p.z) != WATER.Surface.GROUND:
 			continue
 		if hidden_from_player and player and p.distance_to(player.global_position) < min_player_dist:
 			continue

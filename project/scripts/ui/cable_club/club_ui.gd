@@ -238,9 +238,7 @@ class AnimSprite extends TextureRect:
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	func set_species(sp: String, shiny := false) -> void :
-		_species = sp
-		_shiny = shiny
+	func set_species(sp: String, shiny: = false) -> void :
 		var fr: Dictionary = ClubUi.PokemonSprites.front_frames(sp, shiny)
 		var tex: Texture2D = fr.get("texture")
 		_frames = maxi(1, int(fr.get("frames", 1)))
@@ -250,10 +248,9 @@ class AnimSprite extends TextureRect:
 		_atlas.atlas = tex
 		_atlas.region = Rect2(0, 0, tex.get_width() / float(_frames), tex.get_height())
 		texture = _atlas
-		_refresh_model()
 
 	func _process(delta: float) -> void :
-		if not animate or _atlas == null or _frames < 2 or (_portrait != null and _portrait.visible):
+		if not animate or _atlas == null or _frames < 2:
 			return
 		_t += delta
 		if _t < ClubUi.FRAME_SECS:
@@ -451,7 +448,7 @@ class Notice extends Control:
 		_rect = ClubUi.SAVE_DIALOG
 		_title = "BEFORE YOU CONNECT"
 		_code = "S"
-		_body = Dialogue.fill_text(question)
+		_body = question
 		_asking = true
 		_yes = false
 		_hint = "SAVING NOW KEEPS YOUR PARTY AND PROGRESS SAFE."
@@ -469,7 +466,7 @@ class Notice extends Control:
 		_rect = Rect2(400, 240, 480, 190)
 		_title = "TRADE"
 		_code = "!"
-		_body = "\n".join(Dialogue.fill_lines(lines))
+		_body = "\n".join(PackedStringArray(lines))
 		_asking = false
 		_hint = ""
 		_open()
@@ -485,7 +482,7 @@ class Notice extends Control:
 		_rect = ClubUi.ERROR_DIALOG
 		_title = "CONNECTION ENDED"
 		_code = reason_code(reason)
-		_body = Dialogue.fill_text(text)
+		_body = text
 		_asking = false
 		_hint = "NOTHING CHANGED. YOUR PARTY AND SAVE ARE UNTOUCHED."
 		_open()
@@ -664,7 +661,7 @@ class MonCard extends Control:
 		spr = AnimSprite.new()
 		spr.position = Vector2(12, 26)
 		spr.size = Vector2(ClubUi.SPRITE, ClubUi.SPRITE)
-		spr.set_species(String(mon.species), mon.shiny)
+		spr.set_species(String(mon.species), bool(mon.shiny))
 		add_child(spr)
 		var tx: = 120.0
 		for t in Array(mon.types):
@@ -907,7 +904,7 @@ class OfferCard extends Control:
 		var spr: = AnimSprite.new()
 		spr.position = Vector2(24, 40)
 		spr.size = Vector2(104, 104)
-		spr.set_species(String(mon.species), mon.shiny)
+		spr.set_species(String(mon.species), bool(mon.shiny))
 		add_child(spr)
 		var tx: = 20.0 + ClubUi.OFFER_SPRITE + 12.0
 		for t in Array(mon.types):
@@ -1206,7 +1203,7 @@ class ConfirmPopover extends Control:
 		var spr: = AnimSprite.new()
 		spr.position = Vector2(18, 16)
 		spr.size = Vector2(48, 48)
-		spr.set_species(String(m.species), m.shiny)
+		spr.set_species(String(m.species), bool(m.shiny))
 		add_child(spr)
 		q_box.add_child(ClubUi.part_line([{"t": "OFFER "}, 
 			{"t": String(m.display_name).to_upper(), "b": true}, {"t": "?"}], 20, 24))

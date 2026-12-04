@@ -488,10 +488,15 @@ static func nearest_point_inside(rects: Array, x: float, z: float, margin: = 0.8
 	var best: = Vector2.INF
 	var best_d: = INF
 	for r in rects:
-		if r.size.x <= margin * 2.0 or r.size.y <= margin * 2.0:
+
+
+
+		var fit: = minf(r.size.x, r.size.y) * 0.5 - 0.05
+		if fit <= 0.0:
 			continue
-		var p: = Vector2(clampf(x, r.position.x + margin, r.end.x - margin), 
-			clampf(z, r.position.y + margin, r.end.y - margin))
+		var m: = minf(margin, fit)
+		var p: = Vector2(clampf(x, r.position.x + m, r.end.x - m),
+			clampf(z, r.position.y + m, r.end.y - m))
 		var d: = p.distance_to(Vector2(x, z))
 		if d < best_d:
 			best_d = d

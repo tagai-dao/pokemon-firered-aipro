@@ -538,7 +538,19 @@ func _ground_mat() -> ShaderMaterial:
 func _terrain_transition(mat: ShaderMaterial) -> void :
 	var transition: Dictionary = data.get("look", {}).get("terrain_transition", {})
 	mat.set_shader_parameter("biome_strength", float(transition.get("strength", 0.0)))
-	mat.set_shader_parameter("biome_z", Vector2(float(transition.get("start_z", -350.0)), float(transition.get("end_z", -383.0))))
+
+
+
+	var axis: = Vector2(0.0, 1.0)
+	var se: = Vector2(float(transition.get("start_z", -350.0)), float(transition.get("end_z", -383.0)))
+	if transition.has("start_x"):
+		axis = Vector2(1.0, 0.0)
+		se = Vector2(float(transition.start_x), float(transition.end_x))
+	if se.x < se.y:
+		axis = - axis
+		se = - se
+	mat.set_shader_parameter("biome_axis", axis)
+	mat.set_shader_parameter("biome_z", se)
 
 
 
@@ -1194,7 +1206,7 @@ func _lawn() -> void :
 const PAVE_LIFT: = 0.016
 const PAVE_SHADER: = preload("res://shaders/paving.gdshader")
 
-const PAVE_SCALE: = {"slabs": 1.25, "herringbone": 0.3125, "flagstone": 0.625, "asphalt": 0.625, "sand": 0.625, "pallet_brick": 0.625}
+const PAVE_SCALE: = {"slabs": 1.25, "herringbone": 0.3125, "flagstone": 0.625, "asphalt": 0.625, "sand": 0.625, "pallet_brick": 0.625, "rail_track": 1.0 / 2.4}
 const SAND_SHADER: = preload("res://shaders/sand_floor.gdshader")
 
 
@@ -1251,7 +1263,7 @@ func _paving() -> void :
 		mat.set_shader_parameter("albedo_tex", tex)
 		mat.set_shader_parameter("tex_scale", float(PAVE_SCALE.get(id, 1.25)) * float(data.get("look", {}).get("paving_scale", 1.0)))
 
-		mat.set_shader_parameter("use_paving_tint", has_tint and id != "asphalt")
+		mat.set_shader_parameter("use_paving_tint", has_tint and id not in ["asphalt", "rail_track"])
 		mat.set_shader_parameter("paving_tint", tint_color)
 		var centre: = Vector3(r.get_center().x, float(e.height) + float(e.get("lift", PAVE_LIFT)), r.get_center().y)
 		_plane(g, centre, r.size, mat)
@@ -1373,7 +1385,7 @@ func _raised() -> void :
 		mat.set_shader_parameter("tex_scale", float(PAVE_SCALE.get(tex_id, 1.25)) * float(data.get("look", {}).get("paving_scale", 1.0)))
 		var look: Dictionary = data.get("look", {})
 		var tint: = String(look.get("paving_tint", ""))
-		mat.set_shader_parameter("use_paving_tint", tint != "" and Color.html_is_valid(tint) and tex_id != "asphalt")
+		mat.set_shader_parameter("use_paving_tint", tint != "" and Color.html_is_valid(tint) and tex_id not in ["asphalt", "rail_track"])
 		if tint != "" and Color.html_is_valid(tint):
 			mat.set_shader_parameter("paving_tint", Color.html(tint))
 		var edge: = StandardMaterial3D.new()
@@ -1467,6 +1479,8 @@ func _pads() -> void :
 		b.phase = float(p.get("phase", 0.0))
 		b.water_y = float(p.get("water_y", 0.0))
 		b.rock = bool(p.get("rock", false))
+		if p.has("model"):
+			b.model = "res://assets/models/%s.glb" % String(p.model)
 		b.thickness = float(p.get("thickness", b.thickness))
 		b.position = Vector3(float(pos[0]), float(p.get("y", 0.0)), float(pos[1]))
 		g.add_child(b)
@@ -1512,14 +1526,20 @@ func _water() -> void :
 				if not await _lilies(g, rect, 0.04):
 					return
 			continue
+
+		WaterShore.bank_material = _cliff_mat() if data.get("look", {}).get("bank_palette", false) else null
 		if rects.size() == 1:
 			WaterShore.build(g, rects[0], level, shores[0], 0.0, Vector2.ZERO, false, bridges)
 		else:
 			WaterShore.build_body(g, rects, shores, level, 0.0, Vector2.ZERO, false, bridges, float(body.get("corner_radius", 0.8)), water_sdf, sdf_bounds)
+		WaterShore.bank_material = null
 
 		if data.get("roadside", {}).get("foliage_style", "") == "pallet_2d":
-			for n in g.find_children("GrassLip*", "", true, false):
-				n.free()
+
+
+			for n in g.find_children("*", "MultiMeshInstance3D", true, false):
+				if is_instance_valid(n) and n.has_meta("grass_lip"):
+					n.free()
 
 		var lily_budget: = int(data.get("look", {}).get("water_lily_count", -1))
 		var area: = 0.0
@@ -1555,9 +1575,13 @@ func _plain_water(g: Node3D, rect: Rect2, mat: ShaderMaterial, margin: float) ->
 
 func _lilies(g: Node3D, rect: Rect2, level: float, count: = 10) -> bool:
 	var c: = rect.get_center()
+	var decks: = _bridge_rects()
 	for k in count:
 		var p: = c + Vector2(_rng.randf_range( - rect.size.x, rect.size.x) * 0.5, 
 			_rng.randf_range( - rect.size.y, rect.size.y) * 0.5)
+
+		if decks.any( func(d: Rect2) -> bool: return d.grow(1.0).has_point(p)):
+			continue
 		Props.place(g, "nature/lily_large" if k % 2 == 0 else "nature/lily_small", 
 			Vector3(p.x, level + 0.08, p.y), 
 			{"scale": 2.0, "rot": _rng.randi_range(0, 359), "shadow": false})
@@ -1618,7 +1642,7 @@ func _bridges() -> void :
 
 
 		if b.has("rails"):
-			_bridge_rails_segments(g, b.get("rails", []))
+			_bridge_rails_segments(g, b.get("rails", []), bool(b.get("hide_rails", false)))
 		else:
 			_bridge_rails(g, rect, ns)
 		if not await _tick():
@@ -1754,7 +1778,7 @@ func _bridge_rails(g: Node3D, rect: Rect2, ns: bool) -> void :
 
 
 
-func _bridge_rails_segments(g: Node3D, segs: Array) -> void :
+func _bridge_rails_segments(g: Node3D, segs: Array, hidden: = false) -> void :
 	var t: = 0.2
 	var h: = 1.5
 	var posts: Array = []
@@ -1780,6 +1804,13 @@ func _bridge_rails_segments(g: Node3D, segs: Array) -> void :
 		var c: = Vector3(fixed, h * 0.5, (a + b) * 0.5) if ns else Vector3((a + b) * 0.5, h * 0.5, fixed)
 		var size: = Vector3(t, h, b - a) if ns else Vector3(b - a, h, t)
 		Props.wall(g, c, size).collision_layer = WATER_LAYER
+	if hidden:
+
+
+		for i in posts.size():
+			posts[i] = (posts[i] as Transform3D).translated(Vector3(0, -0.5, 0))
+		_deck_tiles(g, POST_MODEL, posts, "Piles")
+		return
 	_deck_tiles(g, POST_MODEL, posts, "Posts")
 
 
@@ -1879,6 +1910,10 @@ func _buildings() -> void :
 		inst.name = String(b.id).to_pascal_case()
 		if b.has("board"):
 			_board(g, inst, b)
+		if b.has("plaque"):
+			_plaque(g, b)
+		if b.has("decor"):
+			_decor(inst, b.decor)
 
 
 
@@ -1886,6 +1921,11 @@ func _buildings() -> void :
 			Remaster.replace_building(inst, b, map_file)
 		elif String(b.model).begins_with("hgss/") and String(b.model).get_file().begins_with("house"):
 			_close_back(inst)
+
+
+
+		elif b.has("back_door") and String(b.model) == "hgss/route_2/gatehouse":
+			_symmetrize(inst)
 		if not await _tick():
 			return
 
@@ -1894,6 +1934,85 @@ func _buildings() -> void :
 
 
 static var _back_cache: Dictionary = {}
+
+
+
+static var _sym_cache: Dictionary = {}
+
+func _symmetrize(inst: Node3D) -> void :
+	for mi in Props.meshes(inst):
+		var src: = mi.mesh as ArrayMesh
+		if src == null:
+			continue
+		var mats: = []
+		for s in src.get_surface_count():
+			mats.append(mi.get_active_material(s))
+		var sym: ArrayMesh = _sym_cache.get(src.get_rid())
+		if sym == null:
+			sym = _symmetric_mesh(src, mi.get_aabb().get_center().z)
+			_sym_cache[src.get_rid()] = sym
+		mi.mesh = sym
+		for s in mini(sym.get_surface_count(), mats.size()):
+			mi.set_surface_override_material(s, mats[s])
+
+
+func _symmetric_mesh(src: ArrayMesh, zc: float) -> ArrayMesh:
+	var out: = ArrayMesh.new()
+	for s in src.get_surface_count():
+		var a: = src.surface_get_arrays(s)
+		var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var nr: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+		var has_uv: bool = a[Mesh.ARRAY_TEX_UV] != null
+		var uv: PackedVector2Array = a[Mesh.ARRAY_TEX_UV] if has_uv else PackedVector2Array()
+		var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+		if idx.is_empty():
+			idx.resize(v.size())
+			for i in v.size():
+				idx[i] = i
+		var nv: = PackedVector3Array()
+		var nn: = PackedVector3Array()
+		var nuv: = PackedVector2Array()
+		for t in range(0, idx.size() - 2, 3):
+
+			var poly: = []
+			for k in 3:
+				var i0: = idx[t + k]
+				var i1: = idx[t + (k + 1) % 3]
+				var p0: = v[i0]
+				var p1: = v[i1]
+				var in0: = p0.z >= zc - 0.0001
+				var in1: = p1.z >= zc - 0.0001
+				if in0:
+					poly.append([p0, nr[i0], uv[i0] if has_uv else Vector2.ZERO])
+				if in0 != in1:
+					var f: = (zc - p0.z) / (p1.z - p0.z)
+					poly.append([p0.lerp(p1, f), nr[i0].lerp(nr[i1], f).normalized(),
+						(uv[i0].lerp(uv[i1], f)) if has_uv else Vector2.ZERO])
+			for k in range(1, poly.size() - 1):
+				for q in [poly[0], poly[k], poly[k + 1]]:
+					nv.append(q[0]);nn.append(q[1]);nuv.append(q[2])
+				for q in [poly[k + 1], poly[k], poly[0]]:
+					var p: Vector3 = q[0]
+					var n: Vector3 = q[1]
+					nv.append(Vector3(p.x, p.y, 2.0 * zc - p.z));nn.append(Vector3(n.x, n.y, - n.z));nuv.append(q[2])
+		var arrays: = []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = nv
+		arrays[Mesh.ARRAY_NORMAL] = nn
+		if has_uv:
+			arrays[Mesh.ARRAY_TEX_UV] = nuv
+		if nv.is_empty():
+			nv.append(Vector3.ZERO);nv.append(Vector3.ZERO);nv.append(Vector3.ZERO)
+			nn.append(Vector3.UP);nn.append(Vector3.UP);nn.append(Vector3.UP)
+			arrays[Mesh.ARRAY_VERTEX] = nv
+			arrays[Mesh.ARRAY_NORMAL] = nn
+			if has_uv:
+				nuv.append(Vector2.ZERO);nuv.append(Vector2.ZERO);nuv.append(Vector2.ZERO)
+				arrays[Mesh.ARRAY_TEX_UV] = nuv
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		out.surface_set_material(s, src.surface_get_material(s))
+	return out
+
 
 func _close_back(inst: Node3D) -> void :
 	var geoms: Array = inst.get_meta("geoms", [])
@@ -1960,6 +2079,49 @@ func _mirror_back(src: ArrayMesh, zc: float) -> ArrayMesh:
 
 
 
+func _decor(inst: Node3D, items: Array) -> void :
+	for d in items:
+		var at: = Vector3(float(d.at[0]), float(d.at[1]), float(d.at[2]))
+		if d.has("sprite"):
+			var tex: Texture2D = load(String(d.sprite))
+			if tex == null:
+				push_warning("[world_builder] missing decor sprite %s" % d.sprite)
+				continue
+			var spr: = Sprite3D.new()
+			spr.texture = tex
+			spr.pixel_size = float(d.get("size", 0.2)) / maxf(1.0, float(tex.get_width()))
+			spr.shaded = true
+			spr.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+			spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+			spr.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			spr.position = at
+			inst.add_child(spr)
+			_decor_fades(inst, spr)
+		elif d.has("text"):
+			var label: = Label3D.new()
+			label.text = String(d.text)
+			label.font_size = int(d.get("font_size", 64))
+			label.pixel_size = float(d.get("size", 0.001))
+			label.modulate = Color(String(d.get("color", "#2b2a6b")))
+			label.outline_size = int(d.get("outline", 0))
+			label.shaded = true
+			label.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			label.position = at
+			inst.add_child(label)
+			_decor_fades(inst, label)
+
+
+
+func _decor_fades(inst: Node3D, g: GeometryInstance3D) -> void :
+	if inst.has_meta("geoms"):
+		var geoms: Array = inst.get_meta("geoms")
+		geoms.append(g)
+		inst.set_meta("geoms", geoms)
+
+
+
+
+
 
 
 
@@ -1967,6 +2129,32 @@ func _mirror_back(src: ArrayMesh, zc: float) -> ArrayMesh:
 
 
 const BOARD_SCALE_HGSS: = 0.6
+
+
+
+
+func _plaque(parent: Node3D, b: Dictionary) -> void :
+	var pq: Dictionary = b.plaque
+	var quad: = QuadMesh.new()
+	quad.size = Vector2(float(pq.size[0]), float(pq.size[1]))
+	var mat: = StandardMaterial3D.new()
+	mat.albedo_texture = load(String(pq.tex))
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	mat.roughness = 0.9
+	quad.material = mat
+	var mi: = MeshInstance3D.new()
+	mi.mesh = quad
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.name = String(b.id).to_pascal_case() + "Plaque"
+	var a: = deg_to_rad(float(b.get("rot", 0.0)))
+	var lx: = float(pq.pos[0])
+	var lz: = float(pq.pos[2])
+	mi.position = Vector3(float(b.pos[0]) + lx * cos(a) + lz * sin(a), _v(b.pos).y + float(pq.pos[1]),
+		float(b.pos[1]) - lx * sin(a) + lz * cos(a))
+	mi.rotation.y = a
+	parent.add_child(mi)
+
 
 func _board(parent: Node3D, inst: Node3D, b: Dictionary) -> void :
 	var bd: Dictionary = b.board
@@ -1990,6 +2178,11 @@ func _board(parent: Node3D, inst: Node3D, b: Dictionary) -> void :
 	var step: Vector2 = to_world.call(door + Vector2(0.0, 0.6 * bs))
 	parts.append(_slab(parent, Vector3(step.x, ground + 0.03 * bs, step.y), Vector3(2.8, 0.06, 1.2) * bs, col.lightened(0.55), rot))
 	parts.append(_slab(parent, Vector3(step.x, ground + 0.05 * bs, step.y), Vector3(2.4, 0.06, 0.9) * bs, col, rot))
+	if bool(bd.get("doorstep_only", false)):
+		var g0: Array = inst.get_meta("geoms", [])
+		g0.append_array(parts)
+		inst.set_meta("geoms", g0)
+		return
 
 	var text: = String(bd.text)
 	var ball: = bool(bd.get("ball", false))
@@ -2268,10 +2461,8 @@ func _canopy_mesh(parent: Node3D, id: String, xs: Array, base_scale: float) -> v
 		var z: float = xs[i][1]
 		var p: = Vector3(x, height_at(x, z), z)
 		var s: = base_scale * rng.randf_range(0.9, 1.15)
-		var width := maxf(source_bounds.x, source_bounds.z)
-		mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(width, source_bounds.y, width) * s), p))
+		mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(s, s, s)), p))
 		if not await _tick():
-			src.free()
 			return
 	var mmi: = MultiMeshInstance3D.new()
 	mmi.name = "Canopy_" + id.get_file()
@@ -2355,6 +2546,7 @@ func _flower_tiles(_g: Node3D, c: Vector3, radius: float) -> void:
 			_flower_spots[kind].append(Vector3(c.x + i, c.y + HGSS_FLOWER_Y, c.z + j))
 			if not await _tick():
 				return
+
 
 
 func _flush_flower_tiles(g: Node3D) -> void :
@@ -2526,7 +2718,7 @@ func _props() -> void :
 		var opts: = {"scale": p.get("scale", 2.0), "rot": p.get("rot", 0), "collide": p.get("collide", ""), 
 			"light": p.get("light", false), 
 			"lamp_fireflies": preload("res://scripts/world/fireflies.gd").at_lamps(data)}
-		for k in ["collide_layer", "collide_radius", "collide_height", "root", "stock"]:
+		for k in ["collide_layer", "collide_radius", "collide_height", "root", "stock", "town_colour", "fade"]:
 			if p.has(k):
 				opts[k] = p[k]
 
@@ -2543,7 +2735,7 @@ func _props() -> void :
 			opts["collide"] = "box"
 
 
-		if not ResourceLoader.exists((String(p.get("root", "res://assets/models/")) if p.has("root") or mid.begins_with("hgss/") or mid.begins_with("pallet_kit/") or mid.begins_with("viridian_kit/") or mid.begins_with("pewter_kit/") or mid.begins_with("rock_kit/") or mid.begins_with("forest_kit/") else "res://assets/models/kenney/") + mid + ".glb"):
+		if not ResourceLoader.exists((String(p.get("root", "res://assets/models/")) if p.has("root") or mid.begins_with("hgss/") or mid.begins_with("pallet_kit/") or mid.begins_with("viridian_kit/") or mid.begins_with("pewter_kit/") or mid.begins_with("cerulean_kit/") or mid.begins_with("rock_kit/") or mid.begins_with("forest_kit/") or mid.begins_with("indigo_kit/") or mid.begins_with("vermilion_kit/") or mid.begins_with("celadon_kit/") else "res://assets/models/kenney/") + mid + ".glb"):
 			push_warning("[world_builder] missing prop model %s (skipped)" % mid)
 			continue
 		if mid == HGSS_TREE or mid == HGSS_BUSH:
@@ -2572,6 +2764,8 @@ func _props() -> void :
 		if mid in [HGSS_TREE, HGSS_BUSH, HGSS_BOULDER]:
 			var kind := "tree" if mid == HGSS_TREE else ("shrub" if mid == HGSS_BUSH else "rock")
 			Remaster.replace_nature(node, kind, node.global_position)
+		if node != null and p.has("decor"):
+			_decor(node, p.decor)
 		if node != null and p.get("rest", false):
 
 			var seat: Node3D = load("res://scripts/world/bench_seat.gd").new()

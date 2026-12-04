@@ -638,7 +638,7 @@ func _build_go() -> void :
 func _species_list(slots: Array) -> Array:
 	var out: Array = []
 	for i in slots:
-		out.append(String(Game.party[int(i)].species))
+		out.append([String(Game.party[int(i)].species), bool(Game.party[int(i)].shiny)])
 	return out
 
 
@@ -769,7 +769,7 @@ class Tray extends PanelContainer:
 		for s in total:
 			var full: bool = s < species.size()
 			var sl: = Slot.new()
-			sl.setup(s + 1, full, String(species[s]) if full else "", animate)
+			sl.setup(s + 1, full, species[s] if full else ["", false], animate)
 			_slots.add_child(sl)
 		_clear(_btns)
 		if not button.is_empty():
@@ -797,19 +797,19 @@ class Slot extends Control:
 	var full: = false
 	var _animate: = false
 
-	func setup(n: int, is_full: bool, sp: String, animate: = false) -> void :
+	func setup(n: int, is_full: bool, sp: Array, animate: = false) -> void :
 		number = n
 		full = is_full
 		_animate = animate
 		size = Vector2(BattleSetupScreen.SLOT, BattleSetupScreen.SLOT)
 		custom_minimum_size = size
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		if full and sp != "":
+		if full and String(sp[0]) != "":
 			var spr: = ClubUi.AnimSprite.new()
 			spr.animate = _animate
 			spr.position = Vector2(7, 7)
 			spr.size = Vector2(62, 62)
-			spr.set_species(sp)
+			spr.set_species(String(sp[0]), bool(sp[1]))
 			add_child(spr)
 
 	func _draw() -> void :

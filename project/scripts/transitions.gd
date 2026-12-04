@@ -64,11 +64,11 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 	var _p1_tag: String = scene_path.get_file().get_basename()
 	var _p1_all: = Time.get_ticks_usec()
 	P1Prof.note("go_to %s spawn=%s BEGIN" % [_p1_tag, spawn])
-	SaveGame.checkpoint_web()
 	_transitioning = true
 	var p: = Game.get_player()
 	if p:
 		p.controls_enabled = false
+	var ride_slot: int = p.riding_slot() if p != null and p.has_method("riding_slot") else -1
 	while not Game._sending.is_empty():
 		await get_tree().process_frame
 	var out_idx: Array = []
@@ -82,6 +82,10 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 		await fade(1.0, fade_time)
 		P1Prof.span("go_to %s fade-out" % _p1_tag, Time.get_ticks_usec() - _p1_fade)
 		_loading.begin()
+
+
+	if ride_slot >= 0 and p != null and p.has_method("stow_mount"):
+		p.stow_mount()
 	Game.companions.clear()
 	Game._sending.clear()
 	pending_spawn = spawn
@@ -107,6 +111,7 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 		if _fader.modulate.a >= 0.99:
 			await _unload_current()
 		await _change_scene(scene_path)
+		Prewarm.release()
 		P1Prof.span("go_to %s change_scene" % _p1_tag, Time.get_ticks_usec() - _p1_load)
 		var _p1_prev: = Time.get_ticks_usec()
 		await get_tree().process_frame
@@ -143,17 +148,21 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 		snap_arrival_hooks()
 		for i in out_idx:
 			respawn_companion(i, p)
+
+
+		if ride_slot >= 0 and is_instance_valid(Game.companions.get(ride_slot)):
+			var at: Vector3 = p.global_position
+			var row: int = p.row
+			if p.mount_up(ride_slot):
+				p.global_position = at
+				p.row = row
+				p.reset_physics_interpolation()
 		Game.respawn_friends(p)
 		Game.clear_route_event()
 		Game.maybe_spawn_route_event(p)
 	P1Prof.span("go_to %s place_player+companions" % _p1_tag, Time.get_ticks_usec() - _p1_place)
 
 
-	if p and _same_scene(scene_path):
-		SaveGame.checkpoint_web(true)
-	# Keep the arrival covered while models instantiated in the new scene load.
-	while get_tree().has_group("pending_web_model"):
-		await get_tree().process_frame
 	await _warm_black(fade_time > 0.0)
 	await _loading_hold()
 	if fade_time > 0.0:

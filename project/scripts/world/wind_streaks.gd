@@ -334,21 +334,17 @@ func _draw() -> void :
 	if _streaks.is_empty():
 		return
 	var cam: = _camera_pos()
-	var started := false
+	_im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for s in _streaks:
-		var head: float = s.head_t()
-		var tail: float = s.tail_t()
-		if head - tail < 0.0001:
-			continue
-		if not started:
-			_im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
-			started = true
-		_emit(s, cam, head, tail)
-	if started:
-		_im.surface_end()
+		_emit(s, cam)
+	_im.surface_end()
 
 
-func _emit(s: Streak, cam: Vector3, head: float, tail: float) -> void :
+func _emit(s: Streak, cam: Vector3) -> void :
+	var head: = s.head_t()
+	var tail: = s.tail_t()
+	if head - tail < 0.0001:
+		return
 
 	var pos: Array[Vector3] = []
 	var half: Array[float] = []

@@ -16,7 +16,8 @@ const PUSH_SPEED: = 0.6
 const SURGE_SPEED: = 1.6
 const WINNER_KEEPS: = 0.5
 const RATIO: = 1.5
-const SKIP_ART: = ["swift", "magical_leaf", "razor_leaf", "air_slash", "fire_blast", "dragon_rage", "rock_throw"]
+
+const SKIP_ART: = ["swift", "magical_leaf"]
 
 enum {DRAW, A_WINS, B_WINS}
 
@@ -31,14 +32,18 @@ static func verdict(d_a: float, d_b: float) -> int:
 
 
 
+static func shot_damage(moves: Node, user: Node, target: Node, mv: Dictionary) -> float:
+	return moves.expected_damage(user, target, mv) / maxf(float(mv.get("count", 1)), 1.0)
+
+
+
 static func eligible(p: Node) -> bool:
 	if not is_instance_valid(p) or not is_instance_valid(p.user):
 		return false
 	var art: = String(p.style_art)
 	return art != "" and art not in SKIP_ART and not p.clashing and p._started and not p._landing\
 	and not p._grounded and p._delay <= 0.0 and not p.homing and not is_instance_valid(p.miss_target)\
-	and not p.live_wire and not p.chain_bolt and float(p.mv.get("power", 0)) > 0.0\
-	and int(p.mv.get("count", 1)) <= 1
+	and not p.live_wire and not p.chain_bolt and float(p.mv.get("power", 0)) > 0.0
 
 
 static func try_start(a: Node, b: Node) -> void :
@@ -47,8 +52,8 @@ static func try_start(a: Node, b: Node) -> void :
 	a.clashing = true
 	b.clashing = true
 	var moves: = a.get_node("/root/Moves")
-	var d_a: float = moves.expected_damage(a.user, b.user, a.mv)
-	var d_b: float = moves.expected_damage(b.user, a.user, b.mv)
+	var d_a: float = shot_damage(moves, a.user, b.user, a.mv)
+	var d_b: float = shot_damage(moves, b.user, a.user, b.mv)
 	var node: = Node.new()
 	node.set_script(load("res://scripts/projectile_clash.gd"))
 	a.get_tree().current_scene.add_child(node)
@@ -76,7 +81,7 @@ static func clash_dash(p: Node, t: Node) -> void :
 	var vfx: = p.get_node("/root/Vfx")
 	var c = t.combat
 	var dmv: Dictionary = c.dash_move
-	var result: = verdict(moves.expected_damage(p.user, t, p.mv), moves.expected_damage(t, p.user, dmv))
+	var result: = verdict(shot_damage(moves, p.user, t, p.mv), moves.expected_damage(t, p.user, dmv))
 	var dir: Vector3 = p.vel.normalized()
 	var at: Vector3 = p.global_position
 	var h: float = maxf(p.user.look_height(), t.look_height())
@@ -168,6 +173,12 @@ func _win(w: Node, l: Node, fx: Control, vfx: Node, h: float) -> void :
 	var n: = 0
 	while t < PUSH:
 		await get_tree().physics_frame
+		if not _alive(w) and _alive(l) and not _down(l):
+
+
+			_blow(fx, vfx, l.global_position, h, 0.8, 2.4, 0.18, "INTERCEPTED!", Color(0.75, 0.9, 1.0))
+			l.clash_end()
+			return
 		if not _alive(w) or not _alive(l) or _down(w) or _down(l):
 			return _abort(w, l, fx)
 		t += get_physics_process_delta_time() * get_node("/root/Battle").fight_speed()

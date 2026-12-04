@@ -1,6 +1,6 @@
 {
   "area": "Route 17 lanes",
-  "_doc": "Route 17's visible roamers (N19): the lawns and road shoulders.",
+  "_doc": "Route 17's visible roamers (N19): the lawns between the lanes. 0.7.0: FRLG's levels (Rattata 22, Spearow 20-22), Doduo and Spearow in herds.",
   "rate": 14,
   "entries": [
     {
@@ -12,24 +12,26 @@
       "weight": 40,
       "mode": "visible",
       "time": "day",
-      "behaviour": "passive"
+      "behaviour": "passive",
+      "herd": [2, 3]
     },
     {
       "species": "Spearow",
       "level_range": [
-        22,
-        26
+        20,
+        22
       ],
       "weight": 30,
       "mode": "visible",
       "time": "day",
-      "behaviour": "passive"
+      "behaviour": "passive",
+      "herd": [2, 3]
     },
     {
       "species": "Rattata",
       "level_range": [
         22,
-        26
+        22
       ],
       "weight": 30,
       "mode": "visible",

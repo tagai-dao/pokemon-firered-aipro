@@ -11,6 +11,7 @@ extends Node3D
 const WildRescue: = preload("res://scripts/wild_rescue.gd")
 const WildFriendScript: = preload("res://scripts/wild_friend.gd")
 
+const Herd: = preload("res://scripts/world/herd.gd")
 const MonScript: = preload("res://scripts/stats/mon.gd")
 const RING: = 1.4
 const VICTIM_YIELD: = 3.0
@@ -26,11 +27,13 @@ var _mock_next: = 0
 var _resolved: = false
 var _asked: = false
 var scripted: = false
+var _swarm: Node = null
 
 
 
 
-static func spawn(parent: Node, at: Vector3, zone_id: String, player: Node3D) -> Node3D:
+static func spawn(parent: Node, at: Vector3, zone_id: String, player: Node3D,
+		band: = WildRescue.LEVEL_FALLBACK) -> Node3D:
 	var row: = WildRescue.row_for(zone_id)
 	if row.is_empty():
 		return null
@@ -38,7 +41,7 @@ static func spawn(parent: Node, at: Vector3, zone_id: String, player: Node3D) ->
 	ev.zone = zone_id
 	parent.add_child(ev)
 	ev.global_position = at
-	ev._build(row, player)
+	ev._build(row, player, band)
 	return ev
 
 
@@ -54,11 +57,26 @@ static func spawn_scripted(parent: Node, at: Vector3, spec: Dictionary) -> Node3
 
 func _build_scripted(spec: Dictionary) -> void :
 	var lv: = int(spec.get("level", 6))
-	victim = _spawn_mon(String(spec.get("victim", "Caterpie")), lv, Vector3.ZERO, 0)
+	victim = _spawn_mon(String(spec.get("victim", "Caterpie")), lv, Vector3.ZERO, 0, true)
 	var names: Array = [String(spec.get("boss", "Beedrill"))] + (spec.get("others", []) as Array)
-	_place_attackers(names, lv + 2)
+	_place_attackers(names, lv + 1)
+	_make_swarm()
 	Game.rescue_event = self
 	Debug.log("[N17] tutorial rescue: %s cornered by %s" % [str(victim.species), str(names)])
+
+
+
+
+
+func _make_swarm() -> void :
+	if attackers.size() < 2:
+		return
+	var h = Herd.new()
+	_swarm = h
+	h.members = attackers.duplicate()
+	h.leader = boss
+	for a in attackers:
+		a.set_meta("herd", h)
 
 
 func _place_attackers(names: Array, lv: int) -> void :
@@ -85,13 +103,13 @@ func _place_attackers(names: Array, lv: int) -> void :
 			victim.facing = l.normalized()
 
 
-func _build(row: Dictionary, player: Node3D) -> void :
+func _build(row: Dictionary, player: Node3D, band: = WildRescue.LEVEL_FALLBACK) -> void :
 	var species: = WildRescue.pick_victim(row, randf())
 	if species == "":
 		return
 	var bc: = WildRescue.boss_and_count(row, randf())
-	var lv: = randi_range(5, 9)
-	victim = _spawn_mon(species, lv, Vector3.ZERO, 0)
+	var lv: = randi_range(band.x, band.y)
+	victim = _spawn_mon(species, lv, Vector3.ZERO, 0, true)
 
 	var names: Array = [String(bc[0])] + WildRescue.attackers(row, int(bc[1]))
 	_place_attackers(names, lv + 1)
@@ -99,13 +117,16 @@ func _build(row: Dictionary, player: Node3D) -> void :
 	Debug.log("[N17] rescue: %s cornered by %s in %s" % [species, str(names), zone])
 
 
-func _spawn_mon(species: String, lv: int, offset: Vector3, behaviour: int) -> Node3D:
+
+func _spawn_mon(species: String, lv: int, offset: Vector3, behaviour: int, is_victim: = false) -> Node3D:
 	var parent: = get_parent()
 	if parent == null:
 		return null
 	var at: = global_position + offset
 	at.y = Game.ground_y(at)
 	var m = MonScript.create(species, lv)
+	if is_victim:
+		m.make_good_specimen()
 	var c = Encounters.spawn_mon(m, parent, at, true, behaviour)
 	c.set_home_here()
 	return c
@@ -150,6 +171,9 @@ func _process(delta: float) -> void :
 
 
 func begin_fight() -> void :
+	if scripted and attackers.size() > 1:
+		Debug.log("[N17] swarm stays: %d attackers" % attackers.size())
+		return
 	var gone: = 0
 	for a in attackers.duplicate():
 		if a != boss and is_instance_valid(a):
@@ -187,6 +211,8 @@ func resolve(rescued: bool, why: = "battle") -> void :
 	victim = null
 	boss = null
 	attackers.clear()
+	if _swarm != null and is_instance_valid(_swarm):
+		_swarm.free()
 
 
 	if scripted and Game != null:

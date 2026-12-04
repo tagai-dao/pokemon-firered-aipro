@@ -87,9 +87,9 @@ func _build_grid() -> void :
 
 
 
-func ask(title_text: String, default_name: String) -> String:
+func ask(title_text: String, default_name: String, length: int = MAX_LEN) -> String:
 	title = title_text
-	_reset_grid(KEYS, MAX_LEN)
+	_reset_grid(KEYS, length)
 	_default = default_name
 	_value = default_name
 	_col = 0

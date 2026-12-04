@@ -1,23 +1,23 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://m7wldfr8fec3" path="res://scripts/room.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://bph81tmmy68tc" path="res://assets/textures/interior/floor_mart.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://cljtape4sbnaj" path="res://assets/textures/interior/wallpaper_cream.png" id="3"]
-[ext_resource type="Script" uid="uid://bb4cnwqjekehv" path="res://scripts/prop.gd" id="4"]
-[ext_resource type="Script" uid="uid://d1l5p7hown3so" path="res://scripts/interiors/prop_model.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/floor_mart.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/wallpaper_cream.png" id="3"]
+[ext_resource type="Script" path="res://scripts/prop.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/interiors/prop_model.gd" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="6"]
-[ext_resource type="Texture2D" uid="uid://dbyn4wyv00e8i" path="res://assets/sprites/npc_clerk.png" id="7"]
-[ext_resource type="Texture2D" uid="uid://b7n6omo444yle" path="res://assets/sprites/npc_lass.png" id="8"]
-[ext_resource type="Script" uid="uid://cfra8s1cw4euk" path="res://scripts/world/sign_post.gd" id="9"]
-[ext_resource type="Script" uid="uid://cs7rydoagmshp" path="res://scripts/world/dept_lift.gd" id="10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_clerk.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_lass.png" id="8"]
+[ext_resource type="Script" path="res://scripts/world/sign_post.gd" id="9"]
+[ext_resource type="Script" path="res://scripts/world/dept_lift.gd" id="10"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="11"]
-[ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="12"]
+[ext_resource type="Script" path="res://scripts/spawn_point.gd" id="12"]
 
-[node name="CeladonDept2F" type="Node3D" unique_id=1920442194]
+[node name="CeladonDept2F" type="Node3D" unique_id=1548154356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 0)
 metadata/music = "music/indoors"
 
-[node name="Room" type="Node3D" parent="." unique_id=841913158]
+[node name="Room" type="Node3D" parent="." unique_id=872918342]
 script = ExtResource("1")
 size = Vector2(13, 13)
 floor_texture = ExtResource("2")
@@ -27,44 +27,44 @@ stairwell = Rect2(-3.5, -6.5, 1, 2)
 stairwell_depth = 1.6
 stairwell_open_south = true
 wainscot_height = 0.8
-wainscot_color = Color(0.4, 0.56, 0.8, 1)
+wainscot_color = Color(0.42, 0.64, 0.54, 1)
 
-[node name="Props" type="Node3D" parent="." unique_id=1405980546]
+[node name="Props" type="Node3D" parent="." unique_id=443925323]
 
-[node name="Recess0" type="Node3D" parent="Props" unique_id=444728854]
+[node name="Recess0" type="Node3D" parent="Props" unique_id=2122626514]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -5)
 script = ExtResource("4")
 size = Vector3(3, 2.7, 3)
 color = Color(0.9, 0.86, 0.76, 1)
 
-[node name="Recess1" type="Node3D" parent="Props" unique_id=2063408200]
+[node name="Recess1" type="Node3D" parent="Props" unique_id=915563044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -5)
 script = ExtResource("4")
 size = Vector3(3, 2.7, 3)
 color = Color(0.9, 0.86, 0.76, 1)
 
-[node name="LiftFrame" type="Node3D" parent="Props" unique_id=76474834]
+[node name="LiftFrame" type="Node3D" parent="Props" unique_id=67031721]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.46)
 script = ExtResource("4")
 size = Vector3(1.6, 2.2, 0.08)
 color = Color(0.58, 0.6, 0.64, 1)
 collide = false
 
-[node name="LiftLeafW" type="Node3D" parent="Props" unique_id=601562693]
+[node name="LiftLeafW" type="Node3D" parent="Props" unique_id=1994015643]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0, -6.4)
 script = ExtResource("4")
 size = Vector3(0.74, 2.05, 0.06)
 color = Color(0.78, 0.8, 0.84, 1)
 collide = false
 
-[node name="LiftLeafE" type="Node3D" parent="Props" unique_id=1238180245]
+[node name="LiftLeafE" type="Node3D" parent="Props" unique_id=970645857]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0, -6.4)
 script = ExtResource("4")
 size = Vector3(0.74, 2.05, 0.06)
 color = Color(0.78, 0.8, 0.84, 1)
 collide = false
 
-[node name="LiftButton" type="Node3D" parent="Props" unique_id=1997536971]
+[node name="LiftButton" type="Node3D" parent="Props" unique_id=1465024059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.1, -6.42)
 script = ExtResource("4")
 size = Vector3(0.12, 0.2, 0.05)
@@ -72,7 +72,7 @@ color = Color(0.95, 0.78, 0.2, 1)
 emission = 0.6
 collide = false
 
-[node name="DownFlight3" type="Node3D" parent="Props" unique_id=1153685034]
+[node name="DownFlight3" type="Node3D" parent="Props" unique_id=1834054319]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -1.774, -5.5)
 script = ExtResource("5")
 model = "furniture/stairs"
@@ -80,84 +80,84 @@ rot = -90.0
 model_scale = 1.1
 collide = false
 
-[node name="RailBarW3" type="Node3D" parent="Props" unique_id=1882041736]
+[node name="RailBarW3" type="Node3D" parent="Props" unique_id=638582928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.47, 0.85, -5.5)
 script = ExtResource("4")
 size = Vector3(0.05, 0.05, 2)
 color = Color(0.9, 0.91, 0.94, 1)
 collide = false
 
-[node name="RailPostW3_0" type="Node3D" parent="Props" unique_id=1614665257]
+[node name="RailPostW3_0" type="Node3D" parent="Props" unique_id=908730444]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.47, 0, -6.45)
 script = ExtResource("4")
 size = Vector3(0.05, 0.9, 0.05)
 color = Color(0.9, 0.91, 0.94, 1)
 collide = false
 
-[node name="RailPostW3_1" type="Node3D" parent="Props" unique_id=1782421600]
+[node name="RailPostW3_1" type="Node3D" parent="Props" unique_id=2064364890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.47, 0, -5.5)
 script = ExtResource("4")
 size = Vector3(0.05, 0.9, 0.05)
 color = Color(0.9, 0.91, 0.94, 1)
 collide = false
 
-[node name="RailPostW3_2" type="Node3D" parent="Props" unique_id=1240286669]
+[node name="RailPostW3_2" type="Node3D" parent="Props" unique_id=754908795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.47, 0, -4.55)
 script = ExtResource("4")
 size = Vector3(0.05, 0.9, 0.05)
 color = Color(0.9, 0.91, 0.94, 1)
 collide = false
 
-[node name="RailBlockW3" type="Node3D" parent="Props" unique_id=1161205905]
+[node name="RailBlockW3" type="Node3D" parent="Props" unique_id=2071136557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.47, -0.45, -5.5)
 visible = false
 script = ExtResource("4")
 size = Vector3(0.06, 1, 2)
 color = Color(0, 0, 0, 1)
 
-[node name="RailBarE3" type="Node3D" parent="Props" unique_id=1791520036]
+[node name="RailBarE3" type="Node3D" parent="Props" unique_id=1406037938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.53, 0.85, -5.5)
 script = ExtResource("4")
 size = Vector3(0.05, 0.05, 2)
 color = Color(0.9, 0.91, 0.94, 1)
 collide = false
 
-[node name="RailPostE3_0" type="Node3D" parent="Props" unique_id=385455541]
+[node name="RailPostE3_0" type="Node3D" parent="Props" unique_id=1084953132]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.53, 0, -6.45)
 script = ExtResource("4")
 size = Vector3(0.05, 0.9, 0.05)
 color = Color(0.9, 0.91, 0.94, 1)
 collide = false
 
-[node name="RailPostE3_1" type="Node3D" parent="Props" unique_id=1724511687]
+[node name="RailPostE3_1" type="Node3D" parent="Props" unique_id=1612508283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.53, 0, -5.5)
 script = ExtResource("4")
 size = Vector3(0.05, 0.9, 0.05)
 color = Color(0.9, 0.91, 0.94, 1)
 collide = false
 
-[node name="RailPostE3_2" type="Node3D" parent="Props" unique_id=265999066]
+[node name="RailPostE3_2" type="Node3D" parent="Props" unique_id=362423613]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.53, 0, -4.55)
 script = ExtResource("4")
 size = Vector3(0.05, 0.9, 0.05)
 color = Color(0.9, 0.91, 0.94, 1)
 collide = false
 
-[node name="RailBlockE3" type="Node3D" parent="Props" unique_id=714623167]
+[node name="RailBlockE3" type="Node3D" parent="Props" unique_id=1616348855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.53, -0.45, -5.5)
 visible = false
 script = ExtResource("4")
 size = Vector3(0.06, 1, 2)
 color = Color(0, 0, 0, 1)
 
-[node name="DownMat3" type="Node3D" parent="Props" unique_id=1048601823]
+[node name="DownMat3" type="Node3D" parent="Props" unique_id=434443056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.004, -4.3)
 script = ExtResource("5")
 model = "furniture/rugRectangle"
 collide = false
 carpet_color = Color(0.85, 0.46, 0.3, 1)
 
-[node name="UpFlight" type="Node3D" parent="Props" unique_id=280989167]
+[node name="UpFlight" type="Node3D" parent="Props" unique_id=373406659]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -5.5)
 script = ExtResource("5")
 model = "furniture/stairs"
@@ -165,1589 +165,217 @@ rot = 90.0
 model_scale = 1.1
 collide = false
 
-[node name="UpMat" type="Node3D" parent="Props" unique_id=1047357933]
+[node name="UpMat" type="Node3D" parent="Props" unique_id=791162968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.004, -4.3)
 script = ExtResource("5")
 model = "furniture/rugRectangle"
 collide = false
 carpet_color = Color(0.85, 0.46, 0.3, 1)
 
-[node name="BayFloor" type="Node3D" parent="Props" unique_id=1482078563]
+[node name="BayFloor" type="Node3D" parent="Props" unique_id=1207523608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -1.5)
+visible = false
 script = ExtResource("4")
-size = Vector3(2, 0.5, 4)
+size = Vector3(2, 0.01, 4)
 color = Color(0.84, 0.86, 0.9, 1)
+collide = false
 
-[node name="BayCounterE" type="Node3D" parent="Props" unique_id=1482516923]
+[node name="BayCounterE" type="Node3D" parent="Props" unique_id=1176804430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -1.5)
 script = ExtResource("4")
-size = Vector3(1, 0.85, 4)
+size = Vector3(1, 0.5, 4)
 color = Color(0.62, 0.45, 0.3, 1)
 
-[node name="BayCounterETop" type="Node3D" parent="Props" unique_id=738414286]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.85, -1.5)
+[node name="BayCounterETop" type="Node3D" parent="Props" unique_id=1213941550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, -1.5)
 script = ExtResource("4")
 size = Vector3(1.08, 0.07, 4.08)
-color = Color(0.86, 0.3, 0.26, 1)
+color = Color(0.42, 0.64, 0.54, 1)
 collide = false
 
-[node name="BayCounterS" type="Node3D" parent="Props" unique_id=218650357]
+[node name="BayCounterS" type="Node3D" parent="Props" unique_id=609820683]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 1)
 script = ExtResource("4")
-size = Vector3(3, 0.85, 1)
+size = Vector3(3, 0.5, 1)
 color = Color(0.62, 0.45, 0.3, 1)
 
-[node name="BayCounterSTop" type="Node3D" parent="Props" unique_id=2103447840]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.85, 1)
+[node name="BayCounterSTop" type="Node3D" parent="Props" unique_id=1209481246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, 1)
 script = ExtResource("4")
 size = Vector3(3.08, 0.07, 1.08)
-color = Color(0.86, 0.3, 0.26, 1)
-collide = false
-
-[node name="ShelfA0" type="Node3D" parent="Props" unique_id=379718505]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
-script = ExtResource("4")
-size = Vector3(0.86, 1.2, 2.9)
-color = Color(0.94, 0.94, 0.92, 1)
-
-[node name="ShelfA0Shelf0" type="Node3D" parent="Props" unique_id=680330024]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.31, 1)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfA0A00" type="Node3D" parent="Props" unique_id=1130477065]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.34, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfA0A01" type="Node3D" parent="Props" unique_id=1775911786]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.34, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfA0A02" type="Node3D" parent="Props" unique_id=875814250]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.34, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfA0B00" type="Node3D" parent="Props" unique_id=1290020913]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.34, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfA0B01" type="Node3D" parent="Props" unique_id=86255544]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.34, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfA0B02" type="Node3D" parent="Props" unique_id=2007295896]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.34, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfA0Shelf1" type="Node3D" parent="Props" unique_id=311903074]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.69, 1)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfA0A10" type="Node3D" parent="Props" unique_id=663817141]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.72, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfA0A11" type="Node3D" parent="Props" unique_id=878499315]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.72, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfA0A12" type="Node3D" parent="Props" unique_id=1732337175]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.72, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfA0B10" type="Node3D" parent="Props" unique_id=1012188053]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.72, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfA0B11" type="Node3D" parent="Props" unique_id=1398145691]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.72, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfA0B12" type="Node3D" parent="Props" unique_id=490534292]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.72, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfA0Shelf2" type="Node3D" parent="Props" unique_id=1568160160]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.02, 1)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfA0A20" type="Node3D" parent="Props" unique_id=1784149710]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.05, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfA0A21" type="Node3D" parent="Props" unique_id=435833030]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.05, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfA0A22" type="Node3D" parent="Props" unique_id=674712370]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.05, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfA0B20" type="Node3D" parent="Props" unique_id=373522296]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 1.05, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfA0B21" type="Node3D" parent="Props" unique_id=1074428485]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 1.05, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfA0B22" type="Node3D" parent="Props" unique_id=1708064500]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 1.05, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfA1" type="Node3D" parent="Props" unique_id=1099170637]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1)
-script = ExtResource("4")
-size = Vector3(0.86, 1.2, 2.9)
-color = Color(0.94, 0.94, 0.92, 1)
-
-[node name="ShelfA1Shelf0" type="Node3D" parent="Props" unique_id=834693173]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.31, 1)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfA1A00" type="Node3D" parent="Props" unique_id=1307897232]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.34, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfA1A01" type="Node3D" parent="Props" unique_id=2126645435]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.34, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfA1A02" type="Node3D" parent="Props" unique_id=1362789815]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.34, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfA1B00" type="Node3D" parent="Props" unique_id=260041083]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.34, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfA1B01" type="Node3D" parent="Props" unique_id=733238834]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.34, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfA1B02" type="Node3D" parent="Props" unique_id=759108003]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.34, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfA1Shelf1" type="Node3D" parent="Props" unique_id=2043028398]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.69, 1)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfA1A10" type="Node3D" parent="Props" unique_id=1588838537]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.72, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfA1A11" type="Node3D" parent="Props" unique_id=556227748]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.72, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfA1A12" type="Node3D" parent="Props" unique_id=1328385198]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.72, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfA1B10" type="Node3D" parent="Props" unique_id=1962899625]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.72, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfA1B11" type="Node3D" parent="Props" unique_id=1974709013]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.72, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfA1B12" type="Node3D" parent="Props" unique_id=1552824268]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.72, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfA1Shelf2" type="Node3D" parent="Props" unique_id=1030086011]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.02, 1)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfA1A20" type="Node3D" parent="Props" unique_id=2131993675]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.05, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfA1A21" type="Node3D" parent="Props" unique_id=463066174]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.05, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfA1A22" type="Node3D" parent="Props" unique_id=1480920603]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.05, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfA1B20" type="Node3D" parent="Props" unique_id=1878040817]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 1.05, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfA1B21" type="Node3D" parent="Props" unique_id=1354757125]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 1.05, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfA1B22" type="Node3D" parent="Props" unique_id=417028438]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 1.05, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfB0" type="Node3D" parent="Props" unique_id=1642291248]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 1)
-script = ExtResource("4")
-size = Vector3(0.86, 1.2, 2.9)
-color = Color(0.94, 0.94, 0.92, 1)
-
-[node name="ShelfB0Shelf0" type="Node3D" parent="Props" unique_id=898169543]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.31, 1)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfB0A00" type="Node3D" parent="Props" unique_id=497717640]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 0.34, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfB0A01" type="Node3D" parent="Props" unique_id=1897523782]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 0.34, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfB0A02" type="Node3D" parent="Props" unique_id=760823721]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 0.34, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfB0B00" type="Node3D" parent="Props" unique_id=295700564]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 0.34, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfB0B01" type="Node3D" parent="Props" unique_id=1470543567]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 0.34, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfB0B02" type="Node3D" parent="Props" unique_id=1025571228]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 0.34, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfB0Shelf1" type="Node3D" parent="Props" unique_id=973587769]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.69, 1)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfB0A10" type="Node3D" parent="Props" unique_id=438630196]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 0.72, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfB0A11" type="Node3D" parent="Props" unique_id=1630482510]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 0.72, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfB0A12" type="Node3D" parent="Props" unique_id=852662085]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 0.72, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfB0B10" type="Node3D" parent="Props" unique_id=1551723690]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 0.72, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfB0B11" type="Node3D" parent="Props" unique_id=1883953989]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 0.72, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfB0B12" type="Node3D" parent="Props" unique_id=1657039927]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 0.72, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfB0Shelf2" type="Node3D" parent="Props" unique_id=1853425298]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.02, 1)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfB0A20" type="Node3D" parent="Props" unique_id=941378367]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 1.05, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfB0A21" type="Node3D" parent="Props" unique_id=1468991837]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 1.05, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfB0A22" type="Node3D" parent="Props" unique_id=189921129]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 1.05, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfB0B20" type="Node3D" parent="Props" unique_id=1296216324]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 1.05, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfB0B21" type="Node3D" parent="Props" unique_id=1413226406]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 1.05, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfB0B22" type="Node3D" parent="Props" unique_id=1557772779]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 1.05, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfB1" type="Node3D" parent="Props" unique_id=721852595]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 1)
-script = ExtResource("4")
-size = Vector3(0.86, 1.2, 2.9)
-color = Color(0.94, 0.94, 0.92, 1)
-
-[node name="ShelfB1Shelf0" type="Node3D" parent="Props" unique_id=1502796092]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.31, 1)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfB1A00" type="Node3D" parent="Props" unique_id=843511209]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0.34, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfB1A01" type="Node3D" parent="Props" unique_id=1558674283]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0.34, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfB1A02" type="Node3D" parent="Props" unique_id=2100436005]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0.34, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfB1B00" type="Node3D" parent="Props" unique_id=1546733919]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 0.34, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfB1B01" type="Node3D" parent="Props" unique_id=1748652091]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 0.34, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfB1B02" type="Node3D" parent="Props" unique_id=1848566186]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 0.34, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfB1Shelf1" type="Node3D" parent="Props" unique_id=474231190]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.69, 1)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfB1A10" type="Node3D" parent="Props" unique_id=1605273016]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0.72, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfB1A11" type="Node3D" parent="Props" unique_id=221998925]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0.72, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfB1A12" type="Node3D" parent="Props" unique_id=1758282364]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0.72, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfB1B10" type="Node3D" parent="Props" unique_id=553978151]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 0.72, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfB1B11" type="Node3D" parent="Props" unique_id=1853077276]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 0.72, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfB1B12" type="Node3D" parent="Props" unique_id=1423425447]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 0.72, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfB1Shelf2" type="Node3D" parent="Props" unique_id=120485425]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.02, 1)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfB1A20" type="Node3D" parent="Props" unique_id=2068839250]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 1.05, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfB1A21" type="Node3D" parent="Props" unique_id=1743788411]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 1.05, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfB1A22" type="Node3D" parent="Props" unique_id=1530046769]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 1.05, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfB1B20" type="Node3D" parent="Props" unique_id=346964982]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 1.05, 0.033333335)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfB1B21" type="Node3D" parent="Props" unique_id=1950892546]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 1.05, 1)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfB1B22" type="Node3D" parent="Props" unique_id=368801384]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 1.05, 1.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfC0" type="Node3D" parent="Props" unique_id=751733302]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 5)
-script = ExtResource("4")
-size = Vector3(0.86, 1.2, 2.9)
-color = Color(0.94, 0.94, 0.92, 1)
-
-[node name="ShelfC0Shelf0" type="Node3D" parent="Props" unique_id=294939649]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.31, 5)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfC0A00" type="Node3D" parent="Props" unique_id=682786892]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.34, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfC0A01" type="Node3D" parent="Props" unique_id=1984079981]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.34, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfC0A02" type="Node3D" parent="Props" unique_id=1746734558]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.34, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfC0B00" type="Node3D" parent="Props" unique_id=1122250473]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.34, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfC0B01" type="Node3D" parent="Props" unique_id=101681333]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.34, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfC0B02" type="Node3D" parent="Props" unique_id=1191920622]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.34, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfC0Shelf1" type="Node3D" parent="Props" unique_id=1565656300]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.69, 5)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfC0A10" type="Node3D" parent="Props" unique_id=646974084]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.72, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfC0A11" type="Node3D" parent="Props" unique_id=244062609]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.72, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfC0A12" type="Node3D" parent="Props" unique_id=1467070829]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.72, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfC0B10" type="Node3D" parent="Props" unique_id=2023742441]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.72, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfC0B11" type="Node3D" parent="Props" unique_id=1110758530]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.72, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfC0B12" type="Node3D" parent="Props" unique_id=2033216695]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.72, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfC0Shelf2" type="Node3D" parent="Props" unique_id=633226611]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.02, 5)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfC0A20" type="Node3D" parent="Props" unique_id=321761469]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.05, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfC0A21" type="Node3D" parent="Props" unique_id=1805169284]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.05, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfC0A22" type="Node3D" parent="Props" unique_id=1977353353]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.05, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfC0B20" type="Node3D" parent="Props" unique_id=1648843939]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 1.05, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfC0B21" type="Node3D" parent="Props" unique_id=251469855]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 1.05, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfC0B22" type="Node3D" parent="Props" unique_id=1598156983]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 1.05, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfC1" type="Node3D" parent="Props" unique_id=174648812]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 5)
-script = ExtResource("4")
-size = Vector3(0.86, 1.2, 2.9)
-color = Color(0.94, 0.94, 0.92, 1)
-
-[node name="ShelfC1Shelf0" type="Node3D" parent="Props" unique_id=1694383850]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.31, 5)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfC1A00" type="Node3D" parent="Props" unique_id=557788726]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.34, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfC1A01" type="Node3D" parent="Props" unique_id=821114368]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.34, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfC1A02" type="Node3D" parent="Props" unique_id=1953294831]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.34, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfC1B00" type="Node3D" parent="Props" unique_id=930693447]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.34, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfC1B01" type="Node3D" parent="Props" unique_id=1235389997]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.34, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfC1B02" type="Node3D" parent="Props" unique_id=220053854]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.34, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfC1Shelf1" type="Node3D" parent="Props" unique_id=38803727]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.69, 5)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfC1A10" type="Node3D" parent="Props" unique_id=1272495785]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.72, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfC1A11" type="Node3D" parent="Props" unique_id=1184202564]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.72, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfC1A12" type="Node3D" parent="Props" unique_id=1072233491]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.72, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfC1B10" type="Node3D" parent="Props" unique_id=289371050]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.72, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfC1B11" type="Node3D" parent="Props" unique_id=1021440196]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.72, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfC1B12" type="Node3D" parent="Props" unique_id=794897805]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.72, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfC1Shelf2" type="Node3D" parent="Props" unique_id=581001617]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.02, 5)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfC1A20" type="Node3D" parent="Props" unique_id=2080207496]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.05, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfC1A21" type="Node3D" parent="Props" unique_id=143917131]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.05, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfC1A22" type="Node3D" parent="Props" unique_id=505062196]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.05, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfC1B20" type="Node3D" parent="Props" unique_id=1151701373]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 1.05, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfC1B21" type="Node3D" parent="Props" unique_id=1021709185]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 1.05, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfC1B22" type="Node3D" parent="Props" unique_id=1743484017]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 1.05, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfD0" type="Node3D" parent="Props" unique_id=883635664]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 5)
-script = ExtResource("4")
-size = Vector3(0.86, 1.2, 2.9)
-color = Color(0.94, 0.94, 0.92, 1)
-
-[node name="ShelfD0Shelf0" type="Node3D" parent="Props" unique_id=607567801]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.31, 5)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfD0A00" type="Node3D" parent="Props" unique_id=1490354249]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 0.34, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfD0A01" type="Node3D" parent="Props" unique_id=2053266371]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 0.34, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfD0A02" type="Node3D" parent="Props" unique_id=921180038]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 0.34, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfD0B00" type="Node3D" parent="Props" unique_id=1022828614]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 0.34, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfD0B01" type="Node3D" parent="Props" unique_id=123587237]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 0.34, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfD0B02" type="Node3D" parent="Props" unique_id=1060590059]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 0.34, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfD0Shelf1" type="Node3D" parent="Props" unique_id=1848704619]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.69, 5)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfD0A10" type="Node3D" parent="Props" unique_id=1284619492]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 0.72, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfD0A11" type="Node3D" parent="Props" unique_id=1596476423]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 0.72, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfD0A12" type="Node3D" parent="Props" unique_id=2120027710]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 0.72, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfD0B10" type="Node3D" parent="Props" unique_id=1240838894]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 0.72, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfD0B11" type="Node3D" parent="Props" unique_id=1865393264]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 0.72, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfD0B12" type="Node3D" parent="Props" unique_id=107674030]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 0.72, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfD0Shelf2" type="Node3D" parent="Props" unique_id=491276379]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.02, 5)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfD0A20" type="Node3D" parent="Props" unique_id=1115578656]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 1.05, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfD0A21" type="Node3D" parent="Props" unique_id=108079108]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 1.05, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfD0A22" type="Node3D" parent="Props" unique_id=982136896]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 1.05, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfD0B20" type="Node3D" parent="Props" unique_id=1424878459]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 1.05, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfD0B21" type="Node3D" parent="Props" unique_id=288016344]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 1.05, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfD0B22" type="Node3D" parent="Props" unique_id=1918366677]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 1.05, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfD1" type="Node3D" parent="Props" unique_id=36293497]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5)
-script = ExtResource("4")
-size = Vector3(0.86, 1.2, 2.9)
-color = Color(0.94, 0.94, 0.92, 1)
-
-[node name="ShelfD1Shelf0" type="Node3D" parent="Props" unique_id=683827813]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.31, 5)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfD1A00" type="Node3D" parent="Props" unique_id=1061658583]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0.34, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfD1A01" type="Node3D" parent="Props" unique_id=586912902]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0.34, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfD1A02" type="Node3D" parent="Props" unique_id=1355704249]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0.34, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfD1B00" type="Node3D" parent="Props" unique_id=950505721]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 0.34, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfD1B01" type="Node3D" parent="Props" unique_id=676008218]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 0.34, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfD1B02" type="Node3D" parent="Props" unique_id=859795744]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 0.34, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfD1Shelf1" type="Node3D" parent="Props" unique_id=1504344691]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.69, 5)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfD1A10" type="Node3D" parent="Props" unique_id=1499213707]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0.72, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="ShelfD1A11" type="Node3D" parent="Props" unique_id=1320940698]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0.72, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfD1A12" type="Node3D" parent="Props" unique_id=221431609]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0.72, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfD1B10" type="Node3D" parent="Props" unique_id=177932651]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 0.72, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="ShelfD1B11" type="Node3D" parent="Props" unique_id=240551354]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 0.72, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfD1B12" type="Node3D" parent="Props" unique_id=1718302344]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 0.72, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfD1Shelf2" type="Node3D" parent="Props" unique_id=1693597630]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.02, 5)
-script = ExtResource("4")
-size = Vector3(0.92, 0.06, 2.96)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="ShelfD1A20" type="Node3D" parent="Props" unique_id=489728072]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 1.05, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="ShelfD1A21" type="Node3D" parent="Props" unique_id=672708392]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 1.05, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfD1A22" type="Node3D" parent="Props" unique_id=924620184]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 1.05, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfD1B20" type="Node3D" parent="Props" unique_id=1613812340]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 1.05, 4.0333333)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="ShelfD1B21" type="Node3D" parent="Props" unique_id=1267825625]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 1.05, 5)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="ShelfD1B22" type="Node3D" parent="Props" unique_id=626214042]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, 1.05, 5.9666667)
-script = ExtResource("4")
-size = Vector3(0.1, 0.3, 0.6766667)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="DisplayN0" type="Node3D" parent="Props" unique_id=1950171191]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 3)
-script = ExtResource("4")
-size = Vector3(2.9, 1.2, 0.86)
-color = Color(0.94, 0.94, 0.92, 1)
-
-[node name="DisplayN0Shelf0" type="Node3D" parent="Props" unique_id=1878806584]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.31, 3)
-script = ExtResource("4")
-size = Vector3(2.96, 0.06, 0.92)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="DisplayN0A00" type="Node3D" parent="Props" unique_id=65754676]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9666667, 0.34, 2.55)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="DisplayN0A01" type="Node3D" parent="Props" unique_id=1721572448]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.34, 2.55)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="DisplayN0A02" type="Node3D" parent="Props" unique_id=760225966]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0333333, 0.34, 2.55)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="DisplayN0B00" type="Node3D" parent="Props" unique_id=1154671439]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9666667, 0.34, 3.45)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="DisplayN0B01" type="Node3D" parent="Props" unique_id=1279461713]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.34, 3.45)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="DisplayN0B02" type="Node3D" parent="Props" unique_id=993300398]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0333333, 0.34, 3.45)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="DisplayN0Shelf1" type="Node3D" parent="Props" unique_id=587269741]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.69, 3)
-script = ExtResource("4")
-size = Vector3(2.96, 0.06, 0.92)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="DisplayN0A10" type="Node3D" parent="Props" unique_id=360766882]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9666667, 0.72, 2.55)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="DisplayN0A11" type="Node3D" parent="Props" unique_id=69885269]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.72, 2.55)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="DisplayN0A12" type="Node3D" parent="Props" unique_id=1969623697]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0333333, 0.72, 2.55)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="DisplayN0B10" type="Node3D" parent="Props" unique_id=256365580]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9666667, 0.72, 3.45)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="DisplayN0B11" type="Node3D" parent="Props" unique_id=274634092]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.72, 3.45)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="DisplayN0B12" type="Node3D" parent="Props" unique_id=130106032]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0333333, 0.72, 3.45)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="DisplayN0Shelf2" type="Node3D" parent="Props" unique_id=923703598]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.02, 3)
-script = ExtResource("4")
-size = Vector3(2.96, 0.06, 0.92)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="DisplayN0A20" type="Node3D" parent="Props" unique_id=2069607528]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9666667, 1.05, 2.55)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="DisplayN0A21" type="Node3D" parent="Props" unique_id=1290396866]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.05, 2.55)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="DisplayN0A22" type="Node3D" parent="Props" unique_id=2046466869]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0333333, 1.05, 2.55)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="DisplayN0B20" type="Node3D" parent="Props" unique_id=914066713]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9666667, 1.05, 3.45)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="DisplayN0B21" type="Node3D" parent="Props" unique_id=557298925]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.05, 3.45)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="DisplayN0B22" type="Node3D" parent="Props" unique_id=403771733]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0333333, 1.05, 3.45)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="DisplayS0" type="Node3D" parent="Props" unique_id=1131697041]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 5)
-script = ExtResource("4")
-size = Vector3(2.9, 1.2, 0.86)
-color = Color(0.94, 0.94, 0.92, 1)
-
-[node name="DisplayS0Shelf0" type="Node3D" parent="Props" unique_id=58631951]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.31, 5)
-script = ExtResource("4")
-size = Vector3(2.96, 0.06, 0.92)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="DisplayS0A00" type="Node3D" parent="Props" unique_id=472980394]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9666667, 0.34, 4.55)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="DisplayS0A01" type="Node3D" parent="Props" unique_id=67815552]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.34, 4.55)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="DisplayS0A02" type="Node3D" parent="Props" unique_id=2087479612]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0333333, 0.34, 4.55)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="DisplayS0B00" type="Node3D" parent="Props" unique_id=159665792]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9666667, 0.34, 5.45)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="DisplayS0B01" type="Node3D" parent="Props" unique_id=1214388503]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.34, 5.45)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="DisplayS0B02" type="Node3D" parent="Props" unique_id=205924181]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0333333, 0.34, 5.45)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="DisplayS0Shelf1" type="Node3D" parent="Props" unique_id=654262250]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.69, 5)
-script = ExtResource("4")
-size = Vector3(2.96, 0.06, 0.92)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="DisplayS0A10" type="Node3D" parent="Props" unique_id=1522148391]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9666667, 0.72, 4.55)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="DisplayS0A11" type="Node3D" parent="Props" unique_id=2101064179]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.72, 4.55)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="DisplayS0A12" type="Node3D" parent="Props" unique_id=2069233382]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0333333, 0.72, 4.55)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="DisplayS0B10" type="Node3D" parent="Props" unique_id=2112992286]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9666667, 0.72, 5.45)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.36, 0.55, 0.82, 1)
-collide = false
-
-[node name="DisplayS0B11" type="Node3D" parent="Props" unique_id=818413184]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.72, 5.45)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="DisplayS0B12" type="Node3D" parent="Props" unique_id=1373801768]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0333333, 0.72, 5.45)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="DisplayS0Shelf2" type="Node3D" parent="Props" unique_id=594976939]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.02, 5)
-script = ExtResource("4")
-size = Vector3(2.96, 0.06, 0.92)
-color = Color(0.78, 0.78, 0.78, 1)
-collide = false
-
-[node name="DisplayS0A20" type="Node3D" parent="Props" unique_id=1495432305]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9666667, 1.05, 4.55)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.95, 0.94, 0.88, 1)
-collide = false
-
-[node name="DisplayS0A21" type="Node3D" parent="Props" unique_id=685557648]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.05, 4.55)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="DisplayS0A22" type="Node3D" parent="Props" unique_id=1414299186]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0333333, 1.05, 4.55)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="DisplayS0B20" type="Node3D" parent="Props" unique_id=1421431690]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9666667, 1.05, 5.45)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.9, 0.36, 0.28, 1)
-collide = false
-
-[node name="DisplayS0B21" type="Node3D" parent="Props" unique_id=244897230]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.05, 5.45)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.44, 0.76, 0.46, 1)
-collide = false
-
-[node name="DisplayS0B22" type="Node3D" parent="Props" unique_id=1377603459]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0333333, 1.05, 5.45)
-script = ExtResource("4")
-size = Vector3(0.6766667, 0.3, 0.1)
-color = Color(0.93, 0.81, 0.37, 1)
-collide = false
-
-[node name="RecessEast" type="Node3D" parent="Props" unique_id=1579934010]
+color = Color(0.42, 0.64, 0.54, 1)
+collide = false
+
+[node name="ShelfA0_0" type="Node3D" parent="Props" unique_id=826857117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0.25)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+rot = 90.0
+model_scale = 1.483
+
+[node name="ShelfA0_1" type="Node3D" parent="Props" unique_id=31003931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1.75)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+rot = 90.0
+model_scale = 1.483
+
+[node name="ShelfA1_0" type="Node3D" parent="Props" unique_id=1114144357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0.25)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+rot = 90.0
+model_scale = 1.483
+
+[node name="ShelfA1_1" type="Node3D" parent="Props" unique_id=641970818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1.75)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+rot = 90.0
+model_scale = 1.483
+
+[node name="ShelfB0_0" type="Node3D" parent="Props" unique_id=1210200125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0.25)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+rot = 90.0
+model_scale = 1.483
+
+[node name="ShelfB0_1" type="Node3D" parent="Props" unique_id=1934759725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 1.75)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+rot = 90.0
+model_scale = 1.483
+
+[node name="ShelfB1_0" type="Node3D" parent="Props" unique_id=1471236749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0.25)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+rot = 90.0
+model_scale = 1.483
+
+[node name="ShelfB1_1" type="Node3D" parent="Props" unique_id=686785804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 1.75)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+rot = 90.0
+model_scale = 1.483
+
+[node name="ShelfC0_0" type="Node3D" parent="Props" unique_id=635070712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 4.25)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+rot = 90.0
+model_scale = 1.483
+
+[node name="ShelfC0_1" type="Node3D" parent="Props" unique_id=1404731308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 5.75)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+rot = 90.0
+model_scale = 1.483
+
+[node name="ShelfC1_0" type="Node3D" parent="Props" unique_id=681331780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 4.25)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+rot = 90.0
+model_scale = 1.483
+
+[node name="ShelfC1_1" type="Node3D" parent="Props" unique_id=1951106070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 5.75)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+rot = 90.0
+model_scale = 1.483
+
+[node name="ShelfD0_0" type="Node3D" parent="Props" unique_id=780417940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4.25)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+rot = 90.0
+model_scale = 1.483
+
+[node name="ShelfD0_1" type="Node3D" parent="Props" unique_id=288953543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 5.75)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+rot = 90.0
+model_scale = 1.483
+
+[node name="ShelfD1_0" type="Node3D" parent="Props" unique_id=343979661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 4.25)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+rot = 90.0
+model_scale = 1.483
+
+[node name="ShelfD1_1" type="Node3D" parent="Props" unique_id=1736620208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5.75)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+rot = 90.0
+model_scale = 1.483
+
+[node name="DisplayN0_0" type="Node3D" parent="Props" unique_id=69894048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 0, 3)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+model_scale = 1.483
+
+[node name="DisplayN0_1" type="Node3D" parent="Props" unique_id=1803471052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.25, 0, 3)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+model_scale = 1.483
+
+[node name="DisplayS0_0" type="Node3D" parent="Props" unique_id=2044202708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 0, 5)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+model_scale = 1.483
+
+[node name="DisplayS0_1" type="Node3D" parent="Props" unique_id=1996976687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.25, 0, 5)
+script = ExtResource("5")
+base = "res://assets/models/mart_kit/"
+model = "pkmnmart-shelf"
+model_scale = 1.483
+
+[node name="RecessEast" type="Node3D" parent="Props" unique_id=1864416648]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -3)
 script = ExtResource("4")
 size = Vector3(3, 2.7, 1)
 color = Color(0.9, 0.86, 0.76, 1)
 
-[node name="FloorPlaque" type="Node3D" parent="Props" unique_id=1991011602]
+[node name="FloorPlaque" type="Node3D" parent="Props" unique_id=1272029051]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.45, -6.42)
 script = ExtResource("4")
 size = Vector3(1.5, 0.34, 0.05)
 color = Color(0.18, 0.26, 0.46, 1)
 collide = false
 
-[node name="FloorPlaqueTrim" type="Node3D" parent="Props" unique_id=849945502]
+[node name="FloorPlaqueTrim" type="Node3D" parent="Props" unique_id=708022694]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.45, -6.395)
 script = ExtResource("4")
 size = Vector3(1.4, 0.24, 0.03)
@@ -1755,32 +383,36 @@ color = Color(0.92, 0.88, 0.7, 1)
 emission = 0.3
 collide = false
 
-[node name="Lamp0" type="OmniLight3D" parent="." unique_id=1588738207]
+[node name="Lamp0" type="OmniLight3D" parent="." unique_id=1836518597]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.7, -2)
 light_color = Color(1, 0.86, 0.68, 1)
 light_energy = 0.8
+light_size = 0.5
 omni_range = 13.0
 
-[node name="Lamp1" type="OmniLight3D" parent="." unique_id=2036224081]
+[node name="Lamp1" type="OmniLight3D" parent="." unique_id=332936875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.7, -2)
 light_color = Color(1, 0.86, 0.68, 1)
 light_energy = 0.8
+light_size = 0.5
 omni_range = 13.0
 
-[node name="Lamp2" type="OmniLight3D" parent="." unique_id=788365866]
+[node name="Lamp2" type="OmniLight3D" parent="." unique_id=1372808526]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.7, 3)
 light_color = Color(1, 0.86, 0.68, 1)
 light_energy = 0.8
+light_size = 0.5
 omni_range = 13.0
 
-[node name="Lamp3" type="OmniLight3D" parent="." unique_id=1653298727]
+[node name="Lamp3" type="OmniLight3D" parent="." unique_id=413634786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.7, 3)
 light_color = Color(1, 0.86, 0.68, 1)
 light_energy = 0.8
+light_size = 0.5
 omni_range = 13.0
 
-[node name="NPC_ClerkTMs" parent="." unique_id=793436400 instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 0.5, -2)
+[node name="NPC_ClerkTMs" parent="." unique_id=1632319693 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 0, -2)
 npc_name = "Clerk"
 sprite_sheet = ExtResource("7")
 lines = PackedStringArray("Hi, there!\nMay I help you?")
@@ -1788,22 +420,22 @@ action = 2
 start_facing = 2
 metadata/shop = "celadon_2f_tms"
 
-[node name="NPC_ClerkItems" parent="." unique_id=1943721279 instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, 0)
+[node name="NPC_ClerkItems" parent="." unique_id=1492677888 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
 npc_name = "Clerk"
 sprite_sheet = ExtResource("7")
 lines = PackedStringArray("Hi, there!\nMay I help you?")
 action = 2
 metadata/shop = "celadon_2f_items"
 
-[node name="NPC_Lass" parent="." unique_id=527185346 instance=ExtResource("6")]
+[node name="NPC_Lass" parent="." unique_id=557463823 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 2)
 npc_name = "Lass"
 sprite_sheet = ExtResource("8")
 lines = PackedStringArray("For long outings, you should buy\nREVIVE.")
 wander_radius = 0.9
 
-[node name="FloorSign" type="Node3D" parent="." unique_id=479296459]
+[node name="FloorSign" type="Node3D" parent="." unique_id=1098406136]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -6.1)
 script = ExtResource("9")
 title = "Floor sign"
@@ -1811,29 +443,29 @@ lines = PackedStringArray("Top-Grade Items for TRAINERS!", "2F: TRAINER\'S MARKE
 model = ""
 model_scale = 1.0
 
-[node name="LiftDoor" type="Area3D" parent="." unique_id=1409102758]
+[node name="LiftDoor" type="Area3D" parent="." unique_id=1186901040]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.3)
 script = ExtResource("10")
 floor_id = "2f"
 
-[node name="DownStair" parent="." unique_id=1727788872 instance=ExtResource("11")]
+[node name="DownStair" parent="." unique_id=1755856588 instance=ExtResource("11")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -5.2)
 target_scene = "res://scenes/interiors/celadon_dept_interiors.tscn"
 target_spawn = "cd_1f_from_above"
 
-[node name="UpStair" parent="." unique_id=180308883 instance=ExtResource("11")]
+[node name="UpStair" parent="." unique_id=1405370492 instance=ExtResource("11")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -5.2)
 target_scene = "res://scenes/interiors/celadon_dept_interiors.tscn"
 target_spawn = "cd_3f_from_below"
 
-[node name="cd_2f_lift" type="Marker3D" parent="." unique_id=627667111]
+[node name="cd_2f_lift" type="Marker3D" parent="." unique_id=1779136247]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
 script = ExtResource("12")
 
-[node name="cd_2f_from_below" type="Marker3D" parent="." unique_id=1039684357]
+[node name="cd_2f_from_below" type="Marker3D" parent="." unique_id=749739278]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -4)
 script = ExtResource("12")
 
-[node name="cd_2f_from_above" type="Marker3D" parent="." unique_id=318650332]
+[node name="cd_2f_from_above" type="Marker3D" parent="." unique_id=1819050243]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -4)
 script = ExtResource("12")

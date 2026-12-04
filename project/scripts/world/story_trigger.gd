@@ -10,6 +10,9 @@ extends Area3D
 @export var size: = Vector3(4, 3, 1)
 
 
+@export var fire_on_spawn: = false
+
+
 func _ready() -> void :
 	collision_layer = 0
 	collision_mask = 1
@@ -21,6 +24,19 @@ func _ready() -> void :
 	cs.position.y = size.y * 0.5
 	add_child(cs)
 	body_entered.connect(_on_body_entered)
+	if fire_on_spawn:
+		_check_inside.call_deferred()
+
+
+func _check_inside() -> void :
+	for i in 3:
+		if not is_inside_tree():
+			return
+		await get_tree().physics_frame
+	if not is_inside_tree():
+		return
+	for b in get_overlapping_bodies():
+		_on_body_entered(b)
 
 
 func ready_to_fire() -> bool:

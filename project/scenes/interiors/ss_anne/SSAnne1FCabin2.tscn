@@ -1,34 +1,34 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://m7wldfr8fec3" path="res://scripts/room.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://53aud63kbbr3" path="res://assets/textures/interior/floor_wood.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://cljtape4sbnaj" path="res://assets/textures/interior/wallpaper_cream.png" id="3"]
-[ext_resource type="Texture2D" uid="uid://b67vwqwmm27as" path="res://assets/textures/window_mask.png" id="4"]
-[ext_resource type="Texture2D" uid="uid://cthkjov7j0sx8" path="res://assets/textures/interior/window_view.png" id="5"]
-[ext_resource type="Script" uid="uid://d1l5p7hown3so" path="res://scripts/interiors/prop_model.gd" id="6"]
-[ext_resource type="Script" uid="uid://bb4cnwqjekehv" path="res://scripts/prop.gd" id="7"]
-[ext_resource type="Script" uid="uid://bgexylkbqb5a4" path="res://scripts/interiors/window_light.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/floor_wood.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/wallpaper_cream.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/window_mask.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/window_view.png" id="5"]
+[ext_resource type="Script" path="res://scripts/interiors/prop_model.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/prop.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/interiors/window_light.gd" id="8"]
 [ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="9"]
-[ext_resource type="Texture2D" uid="uid://8vy80ugtrobf" path="res://assets/sprites/npc_woman.png" id="10"]
-[ext_resource type="Script" uid="uid://cg51640j4full" path="res://scripts/trainer.gd" id="11"]
-[ext_resource type="Texture2D" uid="uid://cag5hbw3n5hj6" path="res://assets/sprites/hd2d/NPC_025_Lass.png" id="12"]
-[ext_resource type="Texture2D" uid="uid://npa6uidiv5p4" path="res://assets/sprites/hd2d/NPC_023_Youngster.png" id="13"]
-[ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="14"]
-[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_woman.png" id="10"]
+[ext_resource type="Script" path="res://scripts/trainer.gd" id="11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hd2d/NPC_025_Lass.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hd2d/NPC_023_Youngster.png" id="13"]
+[ext_resource type="Script" path="res://scripts/world/item_pickup.gd" id="14"]
+[ext_resource type="Script" path="res://scripts/spawn_point.gd" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="16"]
 
-[node name="SSAnne1FCabin2" type="Node3D" unique_id=1546891725]
+[node name="SSAnne1FCabin2" type="Node3D" unique_id=1730344835]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 0, 0)
 metadata/music = "music/indoors"
 
-[node name="Room" type="Node3D" parent="." unique_id=1784963573]
+[node name="Room" type="Node3D" parent="." unique_id=1994517651]
 script = ExtResource("1")
-size = Vector2(6, 8)
+size = Vector2(9, 9)
 floor_texture = ExtResource("2")
 floor_tint = Color(0.55, 0.86, 0.47, 1)
 wall_texture = ExtResource("3")
 exit_width = 0.0
 window_side = 1
-window_offset = 1.0
 window_size = Vector2(0.8, 0.8)
 window_y = 1.7
 window_mask = ExtResource("4")
@@ -36,53 +36,67 @@ window_view = ExtResource("5")
 wainscot_height = 0.95
 wainscot_color = Color(0.45, 0.34, 0.26, 1)
 
-[node name="Props" type="Node3D" parent="." unique_id=1051104506]
+[node name="Props" type="Node3D" parent="." unique_id=2003797128]
 
-[node name="CabinWindow" type="Node3D" parent="Props" unique_id=678040987]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, -3.91)
+[node name="CabinWindowW" type="Node3D" parent="Props" unique_id=1246234883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -4.41)
 script = ExtResource("6")
 base = "res://assets/models/ship_kit/"
 model = "window03"
-model_scale = 1.2
 collide = false
 
-[node name="CabinArt" type="Node3D" parent="Props" unique_id=1795716794]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.93, 1.3, 0.3)
+[node name="CabinWindowE" type="Node3D" parent="Props" unique_id=181790861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 1, -4.41)
+script = ExtResource("6")
+base = "res://assets/models/ship_kit/"
+model = "window03"
+collide = false
+
+[node name="CabinArt" type="Node3D" parent="Props" unique_id=204369571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.43, 1.3, 0.75)
 script = ExtResource("6")
 base = "res://assets/models/ship_kit/"
 model = "royal_art"
 rot = -90.0
 collide = false
 
-[node name="Bed" type="Node3D" parent="Props" unique_id=1593519582]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 0, 2.25)
+[node name="Bed" type="Node3D" parent="Props" unique_id=1314099704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -3.05)
 script = ExtResource("6")
 base = "res://assets/models/ship_kit/"
 model = "bed01"
+model_scale = 1.45
 
-[node name="Nightstand" type="Node3D" parent="Props" unique_id=1480129344]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -0.35)
+[node name="Nightstand" type="Node3D" parent="Props" unique_id=161849690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 0, -0.6)
 script = ExtResource("6")
 base = "res://assets/models/ship_kit/"
 model = "table04"
 model_scale = 0.8
 
-[node name="Doormat" type="Node3D" parent="Props" unique_id=1307986375]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 3.1)
-script = ExtResource("7")
-size = Vector3(1, 0.03, 0.7)
-color = Color(0.55, 0.24, 0.2, 1)
-collide = false
+[node name="Dresser" type="Node3D" parent="Props" unique_id=69147815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, -1.65)
+script = ExtResource("6")
+base = "res://assets/models/ship_kit/"
+model = "desk01"
+rot = -90.0
 
-[node name="Plant" type="Node3D" parent="Props" unique_id=453082833]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, -3)
+[node name="Plant" type="Node3D" parent="Props" unique_id=1104472409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, 3.75)
 script = ExtResource("6")
 base = "res://assets/models/ship_kit/"
 model = "plant01"
 model_scale = 0.9
 
-[node name="WindowLight" type="Node3D" parent="." unique_id=311616506]
-transform = Transform3D(-0.9486833, 0.1911759, -0.25189635, 0, 0.79656625, 0.60455126, 0.31622776, 0.5735277, -0.7556891, 1, 1.7, -3.75)
+[node name="Doormat" type="Node3D" parent="Props" unique_id=1908412016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 3.6)
+script = ExtResource("7")
+size = Vector3(1.2, 0.03, 0.8)
+color = Color(0.55, 0.24, 0.2, 1)
+collide = false
+
+[node name="WindowLight" type="Node3D" parent="." unique_id=255674367]
+transform = Transform3D(-0.9486833, 0.1911759, -0.25189635, 0, 0.79656625, 0.60455126, 0.31622776, 0.5735277, -0.7556891, 0, 1.7, -4.25)
 script = ExtResource("8")
 cookie = ExtResource("4")
 win_size = Vector2(0.8, 0.8)
@@ -90,43 +104,58 @@ length = 12.0
 energy = 7.0
 spot_angle = 38.0
 
-[node name="Lamp0" type="OmniLight3D" parent="." unique_id=2062209054]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+[node name="Lamp0" type="OmniLight3D" parent="." unique_id=626929243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.6, 0)
 light_color = Color(1, 0.86, 0.68, 1)
 light_energy = 0.6
-omni_range = 9.0
+light_size = 0.5
+omni_range = 10.0
 
-[node name="NPC_Mother" parent="." unique_id=1758764919 instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 1.6)
+[node name="Lamp1" type="OmniLight3D" parent="." unique_id=1982886646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.6, 0)
+light_color = Color(1, 0.86, 0.68, 1)
+light_energy = 0.6
+light_size = 0.5
+omni_range = 10.0
+
+[node name="NPC_Mother" parent="." unique_id=1544221869 instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, -2.25)
 npc_name = "Woman"
 sprite_sheet = ExtResource("10")
-lines = PackedStringArray("We are cruising around the world,\nmy children and I.")
+lines = PackedStringArray("We are cruising around the world,\nmy children and I.", "But my children saw men with a red\nR on their shirts near the stairs.", "TEAM ROCKET, on a cruise ship! I keep\nthe children inside now.")
 start_facing = 1
+done_flag = "vm_pokemon_freed"
+done_lines = PackedStringArray("We are cruising around the world,\nmy children and I.", "They say TEAM ROCKET is gone. We can\nwalk the decks again!")
 
-[node name="Trainer_Ann" parent="." unique_id=1095421578 instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -0.4)
+[node name="Trainer_Ann" parent="." unique_id=452958643 instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, 2.25)
 script = ExtResource("11")
 trainer_id = "ss_anne_ann"
 sight = 0.0
 sprite_sheet = ExtResource("12")
 
-[node name="Trainer_Tyler" parent="." unique_id=1577123561 instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 0.6)
+[node name="Trainer_Tyler" parent="." unique_id=31149248 instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 0, 0.75)
 script = ExtResource("11")
 trainer_id = "ss_anne_tyler"
 sight = 0.0
 sprite_sheet = ExtResource("13")
 start_facing = 2
 
-[node name="ssa_1f_r2_in" type="Marker3D" parent="." unique_id=1424494090]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 2.8)
+[node name="ItemTM31" type="Node3D" parent="." unique_id=1874336869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, -3.75)
 script = ExtResource("14")
+uid = "ssa_1f_r2_tm31"
+item_id = "tm31"
+
+[node name="ssa_1f_r2_in" type="Marker3D" parent="." unique_id=2018183102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 3.2)
+script = ExtResource("15")
 facing = 3
 
-[node name="ArenaCenter" type="Marker3D" parent="." unique_id=879610042]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.1)
+[node name="ArenaCenter" type="Marker3D" parent="." unique_id=421346329]
 
-[node name="ExitDoor" parent="." unique_id=1790728289 instance=ExtResource("15")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 3.7)
+[node name="ExitDoor" parent="." unique_id=1360150468 instance=ExtResource("16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 4.2)
 target_scene = "res://scenes/interiors/ss_anne_interiors.tscn"
 target_spawn = "ssa_1f_r2_back"

@@ -13,7 +13,6 @@ const WaterShore: = preload("res://scripts/world/water_shore.gd")
 const Water: = preload("res://scripts/world/water.gd")
 const PathMask: = preload("res://scripts/world/terrain/path_mask.gd")
 const PLANE_SIZE: = 1200.0
-const HOLE_MAX: = 512
 const GROUND_LAYER: = 1 | 4
 const LAND_THICKNESS: = 1.0
 const SAFETY_Y: = -3.0
@@ -60,8 +59,8 @@ func _scan_maps() -> Array:
 
 
 func set_holes(rects: Array) -> void :
-	_hole_count = mini(rects.size(), HOLE_MAX)
-	holes = rects.slice(0, _hole_count)
+	_hole_count = rects.size()
+	holes = rects.duplicate()
 
 
 	if _plane == null and mesh is PlaneMesh:

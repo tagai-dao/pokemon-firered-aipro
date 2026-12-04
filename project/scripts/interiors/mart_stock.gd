@@ -1,19 +1,23 @@
 extends Node3D
 
-const ITEMS: = ["potion", "super_potion", "antidote", "poke_ball", "paralyze_heal"]
+
+@export var items: PackedStringArray = ["potion", "super_potion", "antidote", "poke_ball", "paralyze_heal"]
 class IconStrip extends Node2D:
 	const UI: = preload("res://scripts/ui/ui_draw.gd")
+	var ids: PackedStringArray
 	func _draw() -> void :
-		for i in 5: UI.item_icon(self, ITEMS[i], Rect2(i * 32, 0, 32, 32))
+		for i in ids.size(): UI.item_icon(self, ids[i], Rect2(i * 32, 0, 32, 32))
 
 func _ready() -> void :
 	var viewport: = SubViewport.new()
-	viewport.size = Vector2i(160, 32)
+	viewport.size = Vector2i(32 * items.size(), 32)
 	viewport.transparent_bg = true
 	viewport.disable_3d = true
 	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(viewport)
-	viewport.add_child(IconStrip.new())
+	var strip: = IconStrip.new()
+	strip.ids = items
+	viewport.add_child(strip)
 
 	await get_tree().process_frame
 	var room: = get_parent()
@@ -45,7 +49,7 @@ func _ready() -> void :
 					var sprite: = Sprite3D.new()
 					var texture: = AtlasTexture.new()
 					texture.atlas = viewport.get_texture()
-					texture.region = Rect2((index % 5) * 32, 0, 32, 32)
+					texture.region = Rect2((index % items.size()) * 32, 0, 32, 32)
 					sprite.texture = texture
 					sprite.pixel_size = 0.006 * factor
 					sprite.centered = false

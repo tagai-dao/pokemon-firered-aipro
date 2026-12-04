@@ -14,6 +14,7 @@ const MAX_DISTANCE: = 22.0
 const GENDER_PAD: = 6.0
 const ICON: = 16.0
 const ICON_PAD: = 6.0
+const GOLD: = Color("f8c838")
 
 
 const POTENTIAL_ICONS: = {
@@ -31,6 +32,7 @@ var _level: = 0
 var _gender: = ""
 var _show_sex: = false
 var _band: = ""
+var _shiny: = false
 var _caught: = false
 var _herd_pips: Array = []
 var _breeder_lv: = -1
@@ -58,8 +60,12 @@ func update_mon(mon: RefCounted) -> void :
 	var gender: String = str(mon.gender) if sex else ""
 	var band: String = BreederLevel.icon_band(BreederLevel.total_ivs(mon.ivs), lv)
 	var caught: bool = Game.state.dex_caught.has(mon.species)
-	if title == _title and level == _level and gender == _gender and sex == _show_sex and band == _band and caught == _caught:
+	var shiny: bool = bool(mon.shiny)
+	if title == _title and level == _level and gender == _gender and sex == _show_sex and band == _band and caught == _caught and shiny == _shiny:
 		return
+	_shiny = shiny
+	_plate.border_color = GOLD if shiny else Color("64748b")
+	_plate.bg_color = Color("2a1f05", 0.96) if shiny else Color("0f172a", 0.96)
 	_caught = caught
 	_title = title
 	_level = level

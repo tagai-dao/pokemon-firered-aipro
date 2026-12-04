@@ -268,3 +268,12 @@ static func _inline_shaders() -> Array:
 		out.append(preload("res://scripts/perf/shader_cache.gd").of(src) if src is String else src)
 	out.append(preload("res://scripts/perf/shader_cache.gd").of((load("res://shaders/heat_volume.gdshader") as Shader).code.replace("render_mode unshaded;", "render_mode unshaded, blend_add;")))
 	return out
+
+
+
+static var _released := false
+
+
+static func release() -> void :
+	_kept.clear()
+	_released = true

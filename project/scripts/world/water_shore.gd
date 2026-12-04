@@ -13,6 +13,9 @@ class_name WaterShore
 
 const WATER_MAT: = preload("res://resources/look/water.tres")
 const CliffWall: = preload("res://scripts/world/terrain/cliff_wall.gd")
+
+
+static var bank_material: Material = null
 const GrassLip: = preload("res://scripts/world/terrain/grass_lip.gd")
 const WaterDef: = preload("res://scripts/world/water.gd")
 const GROUND_SHADER: = preload("res://shaders/ground.gdshader")
@@ -316,7 +319,7 @@ static func _add_bank_run(root: Node3D, line: Dictionary, closed: bool, top: Cal
 		return
 	var mi: = MeshInstance3D.new()
 	mi.mesh = CliffWall.build(pts, nrm, closed, top, base, seed)
-	mi.material_override = CliffWall.material()
+	mi.material_override = bank_material if bank_material != null else CliffWall.material()
 	root.add_child(mi)
 	var lp: = pts.duplicate()
 	var ln: = nrm.duplicate()
@@ -509,19 +512,15 @@ static func _water_body(root: Node3D, rects: Array, level: float, shores: Array,
 	var ns: = mini(segs.size(), 128)
 	var sa: = PackedVector4Array()
 	var sb: = PackedVector4Array()
-	var sbw: = PackedFloat32Array()
 	sa.resize(ns)
 	sb.resize(ns)
-	sbw.resize(ns)
 	for i in ns:
 		var s: Dictionary = segs[i]
-		sa[i] = Vector4((s.a as Vector2).x, (s.a as Vector2).y, 0.0, 0.0)
+		sa[i] = Vector4((s.a as Vector2).x, (s.a as Vector2).y, 0.0 if WaterDef.banklike(s.kind) else 1.0, 0.0)
 		sb[i] = Vector4((s.b as Vector2).x, (s.b as Vector2).y, 0.0, 0.0)
-		sbw[i] = 0.0 if WaterDef.banklike(s.kind) else 1.0
 	mat.set_shader_parameter("body_rects", br)
 	mat.set_shader_parameter("body_seg_a", sa)
 	mat.set_shader_parameter("body_seg_b", sb)
-	mat.set_shader_parameter("body_seg_beach", sbw)
 	mat.set_shader_parameter("body_seg_count", ns)
 	mat.set_shader_parameter("body_count", n)
 	if sdf != null:
@@ -708,7 +707,7 @@ static func _bank(root: Node3D, line: Dictionary, top: Callable, base_y: float, 
 	var base: = func(_x: float, _z: float) -> float: return base_y
 	var mi: = MeshInstance3D.new()
 	mi.mesh = CliffWall.build(pts, nrm, bool(line.closed), top, base, seed)
-	mi.material_override = CliffWall.material()
+	mi.material_override = bank_material if bank_material != null else CliffWall.material()
 	root.add_child(mi)
 	root.add_child(GrassLip.build(pts, nrm, top, seed + 100))
 
@@ -774,7 +773,7 @@ static func _ramp_cheek(root: Node3D, end: Vector2, out: Vector2, side_dir: Vect
 	var base: = func(_x: float, _z: float) -> float: return base_y
 	var mi: = MeshInstance3D.new()
 	mi.mesh = CliffWall.build(pts, nrm, false, top, base, seed)
-	mi.material_override = CliffWall.material()
+	mi.material_override = bank_material if bank_material != null else CliffWall.material()
 	root.add_child(mi)
 
 

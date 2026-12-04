@@ -79,6 +79,35 @@ static func random_nature(rng: RandomNumberGenerator = null) -> String:
 	return keys[(rng.randi() if rng else randi()) % keys.size()]
 
 
+
+
+static func perfect_nature(base: Dictionary) -> String:
+	var atk: = int(base.get("atk", 0))
+	var spa: = int(base.get("spa", 0))
+	var spe: = int(base.get("spe", 0))
+	var up: = "atk" if atk >= spa else "spa"
+	if spe > maxi(atk, spa):
+		up = "spe"
+	var down: = "spa" if atk >= spa else "atk"
+	if up == "atk":
+		down = "spa"
+	elif up == "spa":
+		down = "atk"
+	for k in NATURES:
+		var n: Array = NATURES[k]
+		if n.size() == 2 and n[0] == up and n[1] == down:
+			return k
+	return "hardy"
+
+
+
+static func good_ivs(rng: RandomNumberGenerator = null) -> Dictionary:
+	var d: = {}
+	for s in STATS:
+		d[s] = (rng.randi_range(16, IV_MAX) if rng else randi_range(16, IV_MAX))
+	return d
+
+
 static func random_ivs(rng: RandomNumberGenerator = null) -> Dictionary:
 	var d: = {}
 	for s in STATS:

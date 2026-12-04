@@ -14,6 +14,23 @@ const CRY_EVERY: = 20.0
 const CRY_DB: = -16.0
 const ATTACKERS: = [2, 3]
 
+const LEVEL_FALLBACK: = Vector2i(5, 9)
+
+
+
+
+static func level_band(entries: Array) -> Vector2i:
+	var lo: = 999
+	var hi: = 0
+	for e in entries:
+		var m: = String(e.get("mode", "both"))
+		var lr: Array = e.get("level_range", [])
+		if m == "water" or m == "swim" or lr.size() < 2:
+			continue
+		lo = mini(lo, int(lr[0]))
+		hi = maxi(hi, int(lr[1]))
+	return LEVEL_FALLBACK if hi == 0 else Vector2i(lo, hi)
+
 
 
 static func row_for(zone: String) -> Dictionary:

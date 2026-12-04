@@ -1,0 +1,176 @@
+{
+ "north": [
+  {
+   "id": "north_mouth",
+   "kind": "exit",
+   "rect": [
+    -35.55,
+    -29.7,
+    -32.85,
+    -28.8
+   ],
+   "trainer": "",
+   "poi": ""
+  }
+ ],
+ "south": [
+  {
+   "id": "south_mouth",
+   "kind": "exit",
+   "rect": [
+    -35.55,
+    -29.7,
+    -32.85,
+    -28.8
+   ],
+   "trainer": "",
+   "poi": ""
+  }
+ ],
+ "b1f": [
+  {
+   "id": "b1f_north",
+   "kind": "battle",
+   "rect": [
+    -37.35,
+    -29.7,
+    -28.35,
+    -20.7
+   ],
+   "trainer": "",
+   "poi": "stalagmite"
+  },
+  {
+   "id": "b1f_west",
+   "kind": "battle",
+   "rect": [
+    -26.55,
+    -19.8,
+    -17.55,
+    -10.8
+   ],
+   "trainer": "",
+   "poi": "mushroom"
+  },
+  {
+   "id": "b1f_bend",
+   "kind": "battle",
+   "rect": [
+    -13.95,
+    -16.2,
+    -4.95,
+    -7.2
+   ],
+   "trainer": "",
+   "poi": "crystal"
+  },
+  {
+   "id": "b1f_middle",
+   "kind": "battle",
+   "rect": [
+    3.15,
+    -1.8,
+    12.15,
+    7.2
+   ],
+   "trainer": "",
+   "poi": "fossil"
+  },
+  {
+   "id": "b1f_east",
+   "kind": "battle",
+   "rect": [
+    14.85,
+    3.6,
+    23.85,
+    12.6
+   ],
+   "trainer": "",
+   "poi": "pool"
+  },
+  {
+   "id": "b1f_south",
+   "kind": "battle",
+   "rect": [
+    26.55,
+    20.7,
+    35.55,
+    29.7
+   ],
+   "trainer": "",
+   "poi": "stalagmite"
+  },
+  {
+   "id": "b1f_paras",
+   "kind": "boss",
+   "rect": [
+    4.95,
+    -23.4,
+    16.65,
+    -15.3
+   ],
+   "trainer": "",
+   "poi": ""
+  },
+  {
+   "id": "b1f_roost",
+   "kind": "boss",
+   "rect": [
+    -23.85,
+    5.4,
+    -10.35,
+    17.1
+   ],
+   "trainer": "",
+   "poi": ""
+  },
+  {
+   "id": "b1f_barrow",
+   "kind": "boss",
+   "rect": [
+    6.75,
+    14.4,
+    18.45,
+    22.5
+   ],
+   "trainer": "",
+   "poi": ""
+  },
+  {
+   "id": "b1f_spore",
+   "kind": "pocket",
+   "rect": [
+    -26.55,
+    -27.0,
+    -22.05,
+    -23.4
+   ],
+   "trainer": "",
+   "poi": ""
+  },
+  {
+   "id": "b1f_blind",
+   "kind": "pocket",
+   "rect": [
+    3.15,
+    -9.0,
+    7.65,
+    -4.5
+   ],
+   "trainer": "",
+   "poi": ""
+  },
+  {
+   "id": "b1f_gallery",
+   "kind": "pocket",
+   "rect": [
+    21.15,
+    14.4,
+    25.65,
+    18.9
+   ],
+   "trainer": "",
+   "poi": ""
+  }
+ ]
+}

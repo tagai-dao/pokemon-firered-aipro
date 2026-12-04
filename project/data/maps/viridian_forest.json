@@ -41647,13 +41647,13 @@
    "node": "RescueTutorialTrigger",
    "event": "rescue_tutorial",
    "pos": [
-    2.5,
-    -278.5
+    3.0,
+    -280.5
    ],
    "size": [
-    5.0,
     3.0,
-    5.0
+    3.0,
+    8.0
    ],
    "requires": [],
    "blocks": [
@@ -41774,8 +41774,21 @@
  "statics": [
   {
    "uid": "vf_butterfree",
+   "moves": [
+    "confusion",
+    "bug_buzz",
+    "stun_spore",
+    "sleep_powder"
+   ],
    "species": "Butterfree",
    "level": 15.0,
+   "adds": [
+    {
+     "species": "Caterpie",
+     "level": 10,
+     "at_hp": 0.5
+    }
+   ],
    "pos": [
     -52.0,
     -260.0
@@ -41808,8 +41821,20 @@
   },
   {
    "uid": "vf_beedrill",
+   "moves": [
+    "fury_attack",
+    "focus_energy",
+    "pin_missile"
+   ],
    "species": "Beedrill",
    "level": 15.0,
+   "adds": [
+    {
+     "species": "Weedle",
+     "level": 10,
+     "at_hp": 0.5
+    }
+   ],
    "pos": [
     -52.5,
     -303.0

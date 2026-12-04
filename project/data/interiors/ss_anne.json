@@ -7,10 +7,10 @@
    "node": "SSAnne1F",
    "scene": "res://scenes/interiors/ss_anne/SSAnne1F.tscn",
    "rect": [
-    -15.5,
-    -10.5,
-    31.0,
-    21.0
+    -21.75,
+    -13.5,
+    43.5,
+    27.0
    ],
    "spawns": [
     "ssa_1f_in",
@@ -42,10 +42,10 @@
    "node": "SSAnne1FCabin1",
    "scene": "res://scenes/interiors/ss_anne/SSAnne1FCabin1.tscn",
    "rect": [
-    53.0,
-    -4.0,
-    6,
-    8
+    51.5,
+    -4.5,
+    9.0,
+    9.0
    ],
    "spawns": [
     "ssa_1f_r1_in"
@@ -58,10 +58,10 @@
    "node": "SSAnne1FCabin2",
    "scene": "res://scenes/interiors/ss_anne/SSAnne1FCabin2.tscn",
    "rect": [
-    109.0,
-    -4.0,
-    6,
-    8
+    107.5,
+    -4.5,
+    9.0,
+    9.0
    ],
    "spawns": [
     "ssa_1f_r2_in"
@@ -74,10 +74,10 @@
    "node": "SSAnne1FCabin3",
    "scene": "res://scenes/interiors/ss_anne/SSAnne1FCabin3.tscn",
    "rect": [
-    165.0,
-    -4.0,
-    6,
-    8
+    163.5,
+    -4.5,
+    9.0,
+    9.0
    ],
    "spawns": [
     "ssa_1f_r3_in"
@@ -90,10 +90,10 @@
    "node": "SSAnne1FCabin4",
    "scene": "res://scenes/interiors/ss_anne/SSAnne1FCabin4.tscn",
    "rect": [
-    221.0,
-    -4.0,
-    6,
-    8
+    219.5,
+    -4.5,
+    9.0,
+    9.0
    ],
    "spawns": [
     "ssa_1f_r4_in"
@@ -106,10 +106,10 @@
    "node": "SSAnne1FCabin5",
    "scene": "res://scenes/interiors/ss_anne/SSAnne1FCabin5.tscn",
    "rect": [
-    277.0,
-    -4.0,
-    6,
-    8
+    275.5,
+    -4.5,
+    9.0,
+    9.0
    ],
    "spawns": [
     "ssa_1f_r5_in"
@@ -122,10 +122,10 @@
    "node": "SSAnne1FCabin6",
    "scene": "res://scenes/interiors/ss_anne/SSAnne1FCabin6.tscn",
    "rect": [
-    333.0,
-    -4.0,
-    6,
-    8
+    331.5,
+    -4.5,
+    9.0,
+    9.0
    ],
    "spawns": [
     "ssa_1f_r6_in"
@@ -138,10 +138,10 @@
    "node": "SSAnne1FCabin7",
    "scene": "res://scenes/interiors/ss_anne/SSAnne1FCabin7.tscn",
    "rect": [
-    389.0,
-    -4.0,
-    6,
-    8
+    387.5,
+    -4.5,
+    9.0,
+    9.0
    ],
    "spawns": [
     "ssa_1f_r7_in"
@@ -154,10 +154,10 @@
    "node": "SSAnne2F",
    "scene": "res://scenes/interiors/ss_anne/SSAnne2F.tscn",
    "rect": [
-    431.0,
-    -8.0,
-    34.0,
-    16.0
+    424.0,
+    -9.75,
+    48.0,
+    19.5
    ],
    "spawns": [
     "ssa_2f_in",
@@ -186,10 +186,10 @@
    "node": "SSAnne2FCabin1",
    "scene": "res://scenes/interiors/ss_anne/SSAnne2FCabin1.tscn",
    "rect": [
-    501.0,
+    499.5,
     -4.5,
-    6,
-    9
+    9.0,
+    9.0
    ],
    "spawns": [
     "ssa_2f_r1_in"
@@ -202,10 +202,10 @@
    "node": "SSAnne2FCabin2",
    "scene": "res://scenes/interiors/ss_anne/SSAnne2FCabin2.tscn",
    "rect": [
-    557.0,
+    555.5,
     -4.5,
-    6,
-    9
+    9.0,
+    9.0
    ],
    "spawns": [
     "ssa_2f_r2_in"
@@ -218,10 +218,10 @@
    "node": "SSAnne2FCabin3",
    "scene": "res://scenes/interiors/ss_anne/SSAnne2FCabin3.tscn",
    "rect": [
-    613.0,
+    611.5,
     -4.5,
-    6,
-    9
+    9.0,
+    9.0
    ],
    "spawns": [
     "ssa_2f_r3_in"
@@ -234,10 +234,10 @@
    "node": "SSAnne2FCabin4",
    "scene": "res://scenes/interiors/ss_anne/SSAnne2FCabin4.tscn",
    "rect": [
-    669.0,
+    667.5,
     -4.5,
-    6,
-    9
+    9.0,
+    9.0
    ],
    "spawns": [
     "ssa_2f_r4_in"
@@ -250,10 +250,10 @@
    "node": "SSAnne2FCabin5",
    "scene": "res://scenes/interiors/ss_anne/SSAnne2FCabin5.tscn",
    "rect": [
-    725.0,
+    723.5,
     -4.5,
-    6,
-    9
+    9.0,
+    9.0
    ],
    "spawns": [
     "ssa_2f_r5_in"
@@ -266,10 +266,10 @@
    "node": "SSAnne2FCabin6",
    "scene": "res://scenes/interiors/ss_anne/SSAnne2FCabin6.tscn",
    "rect": [
-    781.0,
+    779.5,
     -4.5,
-    6,
-    9
+    9.0,
+    9.0
    ],
    "spawns": [
     "ssa_2f_r6_in"
@@ -288,35 +288,17 @@
     7.0
    ],
    "spawns": [
-    "ssa_3f_in",
-    "ssa_3f_fromdeck"
+    "ssa_3f_in"
    ],
    "next": [
-    "SSAnneDeck",
     "SSAnne2F"
-   ]
-  },
-  {
-   "node": "SSAnneDeck",
-   "scene": "res://scenes/interiors/ss_anne/SSAnneDeck.tscn",
-   "rect": [
-    884.0,
-    -9.5,
-    24.0,
-    19.0
-   ],
-   "spawns": [
-    "ssa_deck_in"
-   ],
-   "next": [
-    "SSAnne3F"
    ]
   },
   {
    "node": "SSAnneB1F",
    "scene": "res://scenes/interiors/ss_anne/SSAnneB1F.tscn",
    "rect": [
-    940.5,
+    884.5,
     -3.5,
     23.0,
     7.0
@@ -344,24 +326,26 @@
    "node": "SSAnneB1FCabin1",
    "scene": "res://scenes/interiors/ss_anne/SSAnneB1FCabin1.tscn",
    "rect": [
-    1005.0,
+    947.5,
     -4.5,
-    6,
-    9
+    9.0,
+    9.0
    ],
    "spawns": [
     "ssa_b1f_r1_in"
    ],
-   "next": []
+   "next": [
+    "SSAnneB1F"
+   ]
   },
   {
    "node": "SSAnneB1FCabin2",
    "scene": "res://scenes/interiors/ss_anne/SSAnneB1FCabin2.tscn",
    "rect": [
-    1061.0,
+    1003.5,
     -4.5,
-    6,
-    9
+    9.0,
+    9.0
    ],
    "spawns": [
     "ssa_b1f_r2_in"
@@ -374,10 +358,10 @@
    "node": "SSAnneB1FCabin3",
    "scene": "res://scenes/interiors/ss_anne/SSAnneB1FCabin3.tscn",
    "rect": [
-    1117.0,
+    1059.5,
     -4.5,
-    6,
-    9
+    9.0,
+    9.0
    ],
    "spawns": [
     "ssa_b1f_r3_in"
@@ -390,35 +374,39 @@
    "node": "SSAnneB1FCabin4",
    "scene": "res://scenes/interiors/ss_anne/SSAnneB1FCabin4.tscn",
    "rect": [
-    1173.0,
+    1115.5,
     -4.5,
-    6,
-    9
+    9.0,
+    9.0
    ],
    "spawns": [
     "ssa_b1f_r4_in"
    ],
-   "next": []
+   "next": [
+    "SSAnneB1F"
+   ]
   },
   {
    "node": "SSAnneB1FCabin5",
    "scene": "res://scenes/interiors/ss_anne/SSAnneB1FCabin5.tscn",
    "rect": [
-    1229.0,
+    1171.5,
     -4.5,
-    6,
-    9
+    9.0,
+    9.0
    ],
    "spawns": [
     "ssa_b1f_r5_in"
    ],
-   "next": []
+   "next": [
+    "SSAnneB1F"
+   ]
   },
   {
    "node": "SSAnneKitchen",
    "scene": "res://scenes/interiors/ss_anne/SSAnneKitchen.tscn",
    "rect": [
-    1280.0,
+    1224.0,
     -7.0,
     16.0,
     14.0
@@ -434,7 +422,7 @@
    "node": "SSAnneCaptain",
    "scene": "res://scenes/interiors/ss_anne/SSAnneCaptain.tscn",
    "rect": [
-    1339.5,
+    1283.5,
     -5.0,
     9.0,
     10.0
@@ -450,10 +438,10 @@
    "node": "SSAnneCargoHold",
    "scene": "res://scenes/interiors/ss_anne/SSAnneCargoHold.tscn",
    "rect": [
-    1387.0,
-    -11.5,
-    26.0,
-    23.0
+    1335.5,
+    -10.75,
+    17.0,
+    21.5
    ],
    "spawns": [
     "ssa_cargo_in"

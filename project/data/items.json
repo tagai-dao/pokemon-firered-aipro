@@ -265,8 +265,10 @@
    "name": "Ether",
    "category": "medicine",
    "price": 400,
-   "effect": {},
-   "description": "Restores the PP of one move. (PP restoring is not implemented yet.)",
+   "effect": {
+    "pp": 25
+   },
+   "description": "Restores 25 PP of one Pok\u00e9mon's shared PP pool.",
    "icon": {
     "shape": "vial",
     "color": "#7fd0e8"
@@ -344,6 +346,18 @@
    "icon": {
     "shape": "device",
     "color": "#3f76b5"
+   }
+  },
+  {
+   "id": "indigo_ticket",
+   "name": "Indigo Ticket",
+   "category": "key",
+   "price": 0,
+   "effect": {},
+   "description": "A rail pass for the express between INDIGO PLATEAU and VIRIDIAN CITY. Good for any number of rides.",
+   "icon": {
+    "shape": "device",
+    "color": "#4a3f9e"
    }
   },
   {
@@ -594,7 +608,7 @@
    "category": "key",
    "price": 0,
    "effect": {},
-   "description": "A piece of amber that contains the genetic material of an ancient flying Pokémon. The Resurrection Machine at the CINNABAR LAB can bring it back.",
+   "description": "A piece of amber that contains the genetic material of an ancient flying Pok\u00e9mon. The Resurrection Machine at the CINNABAR LAB can bring it back.",
    "icon": {
     "shape": "device",
     "color": "#e0a030"
@@ -642,8 +656,10 @@
    "name": "Elixir",
    "category": "medicine",
    "price": 600,
-   "effect": {},
-   "description": "Restores the PP of all moves a little. (PP restoring is not implemented yet.)",
+   "effect": {
+    "pp": 50
+   },
+   "description": "Restores 50 PP of one Pok\u00e9mon's shared PP pool.",
    "icon": {
     "shape": "vial",
     "color": "#9fd0e8"
@@ -851,8 +867,10 @@
    "name": "Max Ether",
    "category": "medicine",
    "price": 1250,
-   "effect": {},
-   "description": "Fully restores the PP of one move. (PP restoring is not implemented yet.)",
+   "effect": {
+    "pp": "full"
+   },
+   "description": "Fully restores one Pok\u00e9mon's shared PP pool.",
    "icon": {
     "shape": "vial",
     "color": "#5fb8e8"
@@ -876,7 +894,7 @@
    "category": "medicine",
    "price": 200,
    "effect": {},
-   "description": "An item to be held by a Pok\u00e9mon. It repels wild Pok\u00e9mon if the holder is first in the party. (Held-item repel is not implemented yet.)",
+   "description": "An item to be held by a Pok\u00e9mon. Wild encounters are 1/3 rarer if the holder is first in the party.",
    "icon": {
     "shape": "candy",
     "color": "#d8d0b8"
@@ -888,7 +906,7 @@
    "category": "medicine",
    "price": 100,
    "effect": {},
-   "description": "An item to be held by a Pok\u00e9mon. A bell with a comforting chime that makes the holder calm and friendly. (Friendship is not implemented yet.)",
+   "description": "An item to be held by a Pok\u00e9mon. A bell with a comforting chime: the holder's bond grows 50% faster.",
    "icon": {
     "shape": "candy",
     "color": "#e8d98a"
@@ -1003,8 +1021,10 @@
    "name": "PP Up",
    "category": "medicine",
    "price": 9800,
-   "effect": {},
-   "description": "A medicine that raises the PP of one move. (PP boosts are not implemented yet.)",
+   "effect": {
+    "pp_up": 1
+   },
+   "description": "Permanently raises a Pok\u00e9mon's shared PP pool by 20% of its base (up to 3 times).",
    "icon": {
     "shape": "spray",
     "color": "#7a8fa8"
@@ -1047,8 +1067,12 @@
    "name": "Full Restore",
    "category": "medicine",
    "price": 3000,
-   "effect": {},
-   "description": "Fully restores a Pok\u00e9mon's HP and cures its status. (Healing is not implemented yet.)",
+   "effect": {
+    "hp": "full",
+    "cure": "all",
+    "restore": true
+   },
+   "description": "Fully restores a Pok\u00e9mon's HP and cures all its status problems.",
    "icon": {
     "shape": "spray",
     "color": "#e8e0a0"
@@ -1073,8 +1097,10 @@
    "name": "Max Elixir",
    "category": "medicine",
    "price": 4500,
-   "effect": {},
-   "description": "Fully restores the PP of all of a Pok\u00e9mon's moves. (PP restoring is not implemented yet.)",
+   "effect": {
+    "pp": "full"
+   },
+   "description": "Fully restores one Pok\u00e9mon's shared PP pool.",
    "icon": {
     "shape": "vial",
     "color": "#e87ab8"
@@ -1113,7 +1139,7 @@
    "category": "medicine",
    "price": 0,
    "effect": {},
-   "description": "An item to be held by a Pok\u00e9mon. It slowly restores HP in battle. (Held items are not implemented yet.)",
+   "description": "An item to be held by a Pok\u00e9mon. It restores 1/16 of max HP every 2 seconds in battle.",
    "icon": {
     "shape": "berry",
     "color": "#b08a5a"
@@ -1577,7 +1603,7 @@
    "effect": {
     "teach": "submission"
    },
-   "description": "A Technical Machine that teaches a Pokémon the move Submission.",
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Submission.",
    "icon": {
     "shape": "device",
     "color": "#c2410c"
@@ -1591,7 +1617,7 @@
    "effect": {
     "teach": "thunder"
    },
-   "description": "A Technical Machine that teaches a Pokémon the move Thunder.",
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Thunder.",
    "icon": {
     "shape": "device",
     "color": "#facc15"
@@ -1605,7 +1631,7 @@
    "effect": {
     "teach": "fire_blast"
    },
-   "description": "A Technical Machine that teaches a Pokémon the move Fire Blast.",
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Fire Blast.",
    "icon": {
     "shape": "device",
     "color": "#ef4444"
@@ -1787,7 +1813,7 @@
    "effect": {
     "teach": "earthquake"
    },
-   "description": "A Technical Machine that teaches a Pokémon the move Earthquake.",
+   "description": "A Technical Machine that teaches a Pok\u00e9mon the move Earthquake.",
    "icon": {
     "shape": "device",
     "color": "#b8873a"
@@ -1798,8 +1824,10 @@
    "name": "Max Potion",
    "category": "medicine",
    "price": 2500,
-   "effect": {},
-   "description": "Fully restores the HP of one Pok\u00e9mon. (Healing is not implemented yet.)",
+   "effect": {
+    "hp": "full"
+   },
+   "description": "Fully restores a Pok\u00e9mon's HP.",
    "icon": {
     "shape": "spray",
     "color": "#e8b02c"
@@ -1811,7 +1839,7 @@
    "category": "medicine",
    "price": 0,
    "effect": {},
-   "description": "An item to be held by a Pok\u00e9mon. It may let it strike first. (Held items are not implemented yet.)",
+   "description": "An item to be held by a Pok\u00e9mon. Its moves recover 20% faster.",
    "icon": {
     "shape": "berry",
     "color": "#c8c0b0"
@@ -1941,20 +1969,88 @@
    "description": "Fresh milk for gratin and feasts.",
    "texture": "res://assets/ui/cooking/ingredients/milk.png"
   },
-  {"id": "coin_case", "name": "Coin Case", "category": "key", "price": 0, "effect": {}, "description": "A case that holds up to 9,999 COINS. It is needed to play the slots and to use the Prize Exchange at the CELADON GAME CORNER.", "icon": {"shape": "device", "color": "#d8a63a"}},
-  {"id": "bike_voucher", "name": "Bike Voucher", "category": "key", "price": 0, "effect": {}, "_doc": "N78: the FAN CLUB PRESIDENT's thanks for the S.S. ANNE rescue. Show it to the clerk at the CERULEAN BIKE SHOP and he trades it for the BICYCLE (data/shops.json _meta.bike_shop.exchange).",
-   "description": "A voucher that can be exchanged for a BICYCLE at the BIKE SHOP.", "icon": {"shape": "parcel", "color": "#e8d27a"}},
-  {"id": "bicycle", "name": "Bicycle", "category": "key", "price": 1000000, "effect": {}, "register": true, "_doc": "N77: shown on the Cerulean BIKE SHOP's counter at FRLG's price -\u20bd1,000,000, which no wallet in the game can reach. Buying it always fails ('Sorry! You can't afford it!'); the bike itself has no gameplay yet (R16/R17/R18 gate their Cycling Roads on a bicycle the game does not have).", "description": "A folding BICYCLE that fits in a bag.", "icon": {"shape": "device", "color": "#3a86d8"}},
-  {"id": "silph_key_red", "name": "Silph Red Key", "category": "key", "price": 0, "effect": {}, "description": "One of three security keys needed for the executive elevator on SILPH CO. 10F.", "icon": {"shape": "device", "color": "#e64646"}},
-  {"id": "silph_key_blue", "name": "Silph Blue Key", "category": "key", "price": 0, "effect": {}, "description": "One of three security keys needed for the executive elevator on SILPH CO. 10F.", "icon": {"shape": "device", "color": "#4b9bea"}},
-  {"id": "silph_key_gold", "name": "Silph Gold Key", "category": "key", "price": 0, "effect": {}, "description": "One of three security keys needed for the executive elevator on SILPH CO. 10F.", "icon": {"shape": "device", "color": "#e6bd4b"}},
+  {
+   "id": "coin_case",
+   "name": "Coin Case",
+   "category": "key",
+   "price": 0,
+   "effect": {},
+   "description": "A case that holds up to 9,999 COINS. It is needed to play the slots and to use the Prize Exchange at the CELADON GAME CORNER.",
+   "icon": {
+    "shape": "device",
+    "color": "#d8a63a"
+   }
+  },
+  {
+   "id": "bike_voucher",
+   "name": "Bike Voucher",
+   "category": "key",
+   "price": 0,
+   "effect": {},
+   "_doc": "N78: the FAN CLUB PRESIDENT's thanks for the S.S. ANNE rescue. Show it to the clerk at the CERULEAN BIKE SHOP and he trades it for the BICYCLE (data/shops.json _meta.bike_shop.exchange).",
+   "description": "A voucher that can be exchanged for a BICYCLE at the BIKE SHOP.",
+   "icon": {
+    "shape": "parcel",
+    "color": "#e8d27a"
+   }
+  },
+  {
+   "id": "bicycle",
+   "name": "Bicycle",
+   "category": "key",
+   "price": 1000000,
+   "effect": {},
+   "register": true,
+   "_doc": "N77: shown on the Cerulean BIKE SHOP's counter at FRLG's price -\u20bd1,000,000, which no wallet in the game can reach. Buying it always fails ('Sorry! You can't afford it!'); the bike itself has no gameplay yet (R16/R17/R18 gate their Cycling Roads on a bicycle the game does not have).",
+   "description": "A folding BICYCLE that fits in a bag.",
+   "icon": {
+    "shape": "device",
+    "color": "#3a86d8"
+   }
+  },
+  {
+   "id": "silph_key_red",
+   "name": "Silph Red Key",
+   "category": "key",
+   "price": 0,
+   "effect": {},
+   "description": "One of three security keys needed for the executive elevator on SILPH CO. 10F.",
+   "icon": {
+    "shape": "device",
+    "color": "#e64646"
+   }
+  },
+  {
+   "id": "silph_key_blue",
+   "name": "Silph Blue Key",
+   "category": "key",
+   "price": 0,
+   "effect": {},
+   "description": "One of three security keys needed for the executive elevator on SILPH CO. 10F.",
+   "icon": {
+    "shape": "device",
+    "color": "#4b9bea"
+   }
+  },
+  {
+   "id": "silph_key_gold",
+   "name": "Silph Gold Key",
+   "category": "key",
+   "price": 0,
+   "effect": {},
+   "description": "One of three security keys needed for the executive elevator on SILPH CO. 10F.",
+   "icon": {
+    "shape": "device",
+    "color": "#e6bd4b"
+   }
+  },
   {
    "id": "silver_powder",
    "name": "Silver Powder",
    "category": "battle",
    "price": 100,
    "effect": {},
-   "description": "A fine silver powder that raises the power of Bug-type moves. (No held effect yet.)",
+   "description": "A fine silver powder that raises the power of Bug-type moves. (Held: +10% power.)",
    "icon": {
     "shape": "device",
     "color": "#c8ccd4"
@@ -1966,7 +2062,7 @@
    "category": "battle",
    "price": 100,
    "effect": {},
-   "description": "A small, poisonous barb that raises the power of Poison-type moves. (No held effect yet.)",
+   "description": "A small, poisonous barb that raises the power of Poison-type moves. (Held: +10% power.)",
    "icon": {
     "shape": "device",
     "color": "#a05ac8"
@@ -1978,7 +2074,7 @@
    "category": "battle",
    "price": 100,
    "effect": {},
-   "description": "A sharply pointed beak that raises the power of Flying-type moves. (No held effect yet.)",
+   "description": "A sharply pointed beak that raises the power of Flying-type moves. (Held: +10% power.)",
    "icon": {
     "shape": "device",
     "color": "#e0b04a"
@@ -1990,7 +2086,7 @@
    "category": "battle",
    "price": 100,
    "effect": {},
-   "description": "Loose, soft sand that raises the power of Ground-type moves. (No held effect yet.)",
+   "description": "Loose, soft sand that raises the power of Ground-type moves. (Held: +10% power.)",
    "icon": {
     "shape": "device",
     "color": "#d8b06a"
@@ -2002,7 +2098,7 @@
    "category": "battle",
    "price": 100,
    "effect": {},
-   "description": "A spoon with a twisted shape that raises the power of Psychic-type moves. (No held effect yet.)",
+   "description": "A spoon with a twisted shape that raises the power of Psychic-type moves. (Held: +10% power.)",
    "icon": {
     "shape": "device",
     "color": "#c87ad8"
@@ -2014,7 +2110,7 @@
    "category": "battle",
    "price": 200,
    "effect": {},
-   "description": "A headband that may let the holder endure a hit with 1 HP left. (No held effect yet.)",
+   "description": "A headband that gives the holder a 10% chance to endure a lethal hit with 1 HP left.",
    "icon": {
     "shape": "device",
     "color": "#d8503c"
@@ -2026,7 +2122,7 @@
    "category": "battle",
    "price": 100,
    "effect": {},
-   "description": "A hard stone that raises the power of Rock-type moves. (No held effect yet.)",
+   "description": "A hard stone that raises the power of Rock-type moves. (Held: +10% power.)",
    "icon": {
     "shape": "device",
     "color": "#8c7a5a"
@@ -2038,7 +2134,7 @@
    "category": "battle",
    "price": 100,
    "effect": {},
-   "description": "An item that raises the power of Electric-type moves. (No held effect yet.)",
+   "description": "An item that raises the power of Electric-type moves. (Held: +10% power.)",
    "icon": {
     "shape": "device",
     "color": "#e8c23f"
@@ -2050,7 +2146,7 @@
    "category": "battle",
    "price": 100,
    "effect": {},
-   "description": "A tag with a scary curse on it that raises the power of Ghost-type moves. (No held effect yet.)",
+   "description": "A tag with a scary curse on it that raises the power of Ghost-type moves. (Held: +10% power.)",
    "icon": {
     "shape": "device",
     "color": "#7a5ac8"
@@ -2062,7 +2158,7 @@
    "category": "battle",
    "price": 100,
    "effect": {},
-   "description": "A piece of ice that raises the power of Ice-type moves. (No held effect yet.)",
+   "description": "A piece of ice that raises the power of Ice-type moves. (Held: +10% power.)",
    "icon": {
     "shape": "device",
     "color": "#9ad8e8"
@@ -2074,7 +2170,7 @@
    "category": "battle",
    "price": 500,
    "effect": {},
-   "description": "A thick bone that doubles the Attack of the Cubone line. (No held effect yet.)",
+   "description": "A thick bone that doubles the Attack of the Cubone line.",
    "icon": {
     "shape": "device",
     "color": "#d8ccb0"
@@ -2086,7 +2182,7 @@
    "category": "battle",
    "price": 200,
    "effect": {},
-   "description": "An egg filled with joy that raises the experience the holder earns. (No held effect yet.)",
+   "description": "An egg filled with joy. The holder earns 50% more experience.",
    "icon": {
     "shape": "device",
     "color": "#f0e0b0"
@@ -2098,7 +2194,7 @@
    "category": "battle",
    "price": 10,
    "effect": {},
-   "description": "A fine powder that raises Ditto's Defense. (No held effect yet.)",
+   "description": "A fine powder that doubles Ditto's Defense.",
    "icon": {
     "shape": "device",
     "color": "#b8bcc4"
@@ -2110,7 +2206,7 @@
    "category": "battle",
    "price": 100,
    "effect": {},
-   "description": "A fang that raises the power of Dragon-type moves. (No held effect yet.)",
+   "description": "A fang that raises the power of Dragon-type moves. (Held: +10% power.)",
    "icon": {
     "shape": "device",
     "color": "#c86a3a"
@@ -2136,7 +2232,7 @@
    "effect": {
     "cure": "freeze"
    },
-   "description": "If held by a Pokémon, it defrosts it.",
+   "description": "If held by a Pok\u00e9mon, it defrosts it.",
    "icon": {
     "shape": "berry",
     "color": "#7ec8e0"

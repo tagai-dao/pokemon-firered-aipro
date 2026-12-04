@@ -50,6 +50,7 @@ func _ready() -> void :
 	super._ready()
 	if not is_inside_tree():
 		return
+	_def = Trainers.get_def(trainer_id)
 	if not _def.is_empty():
 
 
@@ -178,6 +179,17 @@ func _gate_open() -> bool:
 
 
 
+
+func challenge(walk: = true) -> void :
+	if not _beaten() and _gate_open():
+		_no_walk = not walk
+		await _spot_sequence()
+		_no_walk = false
+
+
+var _no_walk: = false
+
+
 func _spot_sequence() -> void :
 	if _spotting:
 		return
@@ -200,7 +212,7 @@ func _spot_sequence() -> void :
 	_alert.visible = false
 	var to: Vector3 = p.global_position - global_position
 	to.y = 0.0
-	if to.length() > STOP_SHORT:
+	if not _no_walk and to.length() > STOP_SHORT:
 		await walk_to(global_position + to.normalized() * (to.length() - STOP_SHORT), 6.0)
 	face(p.global_position - global_position)
 	await _battle_sequence(true)
@@ -241,6 +253,8 @@ func _battle_sequence(show_intro: bool) -> String:
 		return "aborted"
 	Game.cutscene = true
 	p.controls_enabled = false
+	if bool(_def.get("walk_in", false)):
+		await _walk_in(p)
 	var hud: = Game.get_hud()
 	if _rm_tier > 0:
 		return await _rematch_battle(p, hud)
@@ -252,7 +266,7 @@ func _battle_sequence(show_intro: bool) -> String:
 	var cflag: = String(ch.get("done_flag", ""))
 	var in_challenge: bool = cflag != "" and not bool(Game.flags.get(cflag, false))
 	if in_challenge:
-		await _say(hud, ch.get("start", []))
+		await _say(hud, ch.get("start", []), "", _face())
 		for tid in ch.get("order", []):
 			var other: = _find_trainer(String(tid))
 			if other != null and not other._beaten():
@@ -282,10 +296,12 @@ func _battle_sequence(show_intro: bool) -> String:
 	if sequenced:
 		show_intro = false
 		if _def.has("pre_lines"):
-			await _say(hud, _def["pre_lines"])
-		await seq.pre_battle(self, _def)
+			await _say(hud, _def["pre_lines"], "", _face())
+		if not _def.has("pool_sequence"):
+			await seq.pre_battle(self, _def)
+
 	if show_intro and hud:
-		hud.open_dialog(npc_name, lines)
+		hud.open_dialog(npc_name, lines, _face())
 		await hud.dialog_closed
 	var roster: = int(_def.get("roster", 0))
 	if roster > 0 and hud and not Battle.autopilot:
@@ -299,8 +315,21 @@ func _battle_sequence(show_intro: bool) -> String:
 	var opts: = _battle_opts(p)
 	if sequenced and is_instance_valid(seq):
 		opts = seq.battle_opts(opts)
+	var duo: = _double_partner(0)
+	if duo != null:
+		if show_intro and hud:
+			hud.open_dialog(duo.npc_name, duo.lines, duo._face())
+			await hud.dialog_closed
+		opts["double"] = duo._double_line(0)
+		if _def.has("reward") and duo._def.has("reward"):
+			Game.state.reward_override = int(_def["reward"]) + int(duo._def["reward"])
 	var result: String = await Battle.start_trainer_battle(self, npc_name, _mons(), opts)
 	Game.state.reward_override = -1
+	if duo != null and is_instance_valid(duo):
+		duo._spotting = false
+		if result == "won":
+			Game.flags["trainer_%s" % duo.trainer_id] = true
+			duo._return_home()
 	if sequenced and is_instance_valid(seq):
 
 
@@ -317,8 +346,7 @@ func _battle_sequence(show_intro: bool) -> String:
 		var meet: = _meet_targets()
 		if not meet.is_empty():
 			_start_meet(meet[0], meet[1])
-		if not _def.get("defeat", []).is_empty():
-			await _say(hud, _def.get("defeat", []))
+
 		if not meet.is_empty():
 			await _meet_arrive(meet[0], meet[1])
 		if _def.has("badge"):
@@ -369,11 +397,13 @@ func _battle_opts(_p: Node3D) -> Dictionary:
 	if not vs.is_empty():
 		opts["versus"] = vs
 
+	opts["defeat"] = _def.get("defeat", [])
+	opts["face"] = _face()
+
 
 	var marker: = String(_def.get("center", ""))
 	if marker != "":
-		var sc: = get_tree().current_scene
-		var m: Node = sc.find_child(marker, true, false) if sc else null
+		var m: Node = _center_marker()
 		if m is Node3D:
 			opts["center"] = (m as Node3D).global_position
 
@@ -401,6 +431,10 @@ func _battle_opts(_p: Node3D) -> Dictionary:
 	var ar = _def.get("arena")
 	if ar is Array and ar.size() >= 2:
 		opts["arena"] = Vector2(float(ar[0]), float(ar[1]))
+
+
+	if bool(_def.get("keep_spots", false)):
+		opts["keep_spots"] = true
 
 
 	var ax = _def.get("axis")
@@ -506,21 +540,63 @@ func _rematch_battle(p: Node3D, hud) -> String:
 	var intro: Array = rm.get("intro_final", []) if tier >= Rematch.max_tiers(_def) else []
 	if intro.is_empty():
 		intro = rm.get("intro", [])
+
+
+	var it: Dictionary = rm.get("intro_tier", {})
+	for k in it:
+		var parts: = String(k).split("@")
+		if int(parts[0]) == tier and (parts.size() == 1 or bool(Game.flags.get(parts[1], false))):
+			intro = it[k]
+			if parts.size() > 1:
+				break
 	if not intro.is_empty():
-		await _say(hud, intro)
-	var roster: = int(_def.get("roster", 0))
+		await _say(hud, intro, "", _face())
+
+	var roster: = int(Rematch.by_tier(rm.get("roster", {}), tier, _def.get("roster", 0)))
 	if roster > 0 and hud and not Battle.autopilot:
 		await _say(hud, ["GYM RULE: only %d of your POKéMON may fight here." % roster])
-	var result: String = await Battle.start_trainer_battle(self, npc_name, _mons(), _battle_opts(p))
+	var ropts: = _battle_opts(p)
+	ropts["defeat"] = rm.get("defeat", _def.get("defeat", []))
+	if roster > 0:
+		ropts["roster"] = roster
+
+	var seq: = _gym_sequence() if _def.has("pool_sequence") else null
+	if seq != null:
+		ropts = seq.battle_opts(ropts)
+
+	var duo: = _double_partner(-1)
+	var duo_tier: = 0
+	if duo != null:
+		duo_tier = duo._rematch_open()
+		if duo_tier <= 0:
+			duo._spotting = false
+			duo = null
+		else:
+			var drm: Dictionary = duo._def.get("rematch", {})
+			var dintro: Array = drm.get("intro_final", []) if duo_tier >= Rematch.max_tiers(duo._def) else []
+			if dintro.is_empty():
+				dintro = drm.get("intro", [])
+			if not dintro.is_empty():
+				await _say(hud, dintro, duo.npc_name, duo._face())
+			ropts["double"] = duo._double_line(duo_tier)
+	var result: String = await Battle.start_trainer_battle(self, npc_name, _mons(), ropts)
+	if seq != null and is_instance_valid(seq):
+		await seq.post_battle(result)
+	if duo != null and is_instance_valid(duo):
+		duo._spotting = false
+		duo._rm_tier = 0
+		if result == "won":
+			Game.flags["rematch_%s" % duo.trainer_id] = duo_tier
+		duo._refresh_rematch_icon()
+		duo._return_home()
 	_rm_tier = 0
 	if result == "lost" and not bool(_def.get("scripted", false)) and not Battle.roster_lost:
 		return result
 	if result == "won":
 		Game.flags["rematch_%s" % trainer_id] = tier
-		await _say(hud, rm.get("defeat", _def.get("defeat", [])))
 	elif result == "lost" and Battle.roster_lost and hud:
-		await _say(hud, ["Both of your POKéMON were knocked out!", 
-			"The prize money is forfeit. Heal up, pick\nyour %d fighters wisely and try again." % int(_def.get("roster", 0))])
+		await _say(hud, ["Your %d POKéMON were knocked out!" % roster if roster > 1 else "Your POKéMON was knocked out!",
+			"The prize money is forfeit. Heal up, pick\nyour fighters wisely and try again."])
 	_spotting = false
 	Game.cutscene = false
 	var np: = Dialogue.player()
@@ -536,6 +612,34 @@ func _gym_sequence() -> Node:
 	if get_tree() == null:
 		return null
 	return get_tree().get_first_node_in_group("gym_sequence")
+
+
+
+
+
+func _double_partner(rematch: int) -> Node:
+	var tid: = String(_def.get("double", ""))
+	if tid == "":
+		return null
+	var o: = _find_trainer(tid)
+	if o == null or not o.has_method("_double_line"):
+		return null
+	if (rematch == 0) == bool(o._beaten()):
+		return null
+	o._spotting = true
+	return o
+
+
+
+func _double_line(tier: int) -> Dictionary:
+	_rm_tier = tier
+	var rm: Dictionary = _def.get("rematch", {})
+	var ai: = String(_def.get("ai_tier", ""))
+	if tier > 0 and ai != "":
+		ai = Rematch.ai_tier(ai, tier)
+	return {"node": self, "name": npc_name, "mons": _mons(), "trainer_id": trainer_id,
+		"class": String(_def.get("class", "")), "ai_tier": ai, "item": String(_def.get("item", "")),
+		"face": _face(), "defeat": rm.get("defeat", _def.get("defeat", [])) if tier > 0 else _def.get("defeat", [])}
 
 
 
@@ -612,8 +716,7 @@ func _meet_targets() -> Array:
 	if not _def.has("meet"):
 		return []
 	var p: = Dialogue.player()
-	var sc: = get_tree().current_scene
-	var m: Node = sc.find_child(String(_def.get("center", "")), true, false) if sc else null
+	var m: Node = _center_marker()
 	if p == null or not m is Node3D:
 		return []
 	var c: Vector3 = (m as Node3D).global_position
@@ -669,10 +772,16 @@ func _turn_and_change(hud) -> void :
 
 
 
-func _say(hud, lines, speaker: = "") -> void :
+
+
+func _face() -> String:
+	return String(Trainers.versus_opts(trainer_id).get("foe", ""))
+
+
+func _say(hud, lines, speaker: = "", face: = "") -> void :
 	if hud == null:
 		return
-	hud.open_dialog(speaker if speaker != "" else npc_name, PackedStringArray(lines))
+	hud.open_dialog(speaker if speaker != "" else npc_name, PackedStringArray(lines), face)
 	await hud.dialog_closed
 
 
@@ -834,14 +943,27 @@ func _mons() -> Array:
 		party = Rematch.party(_def, _rm_tier, _team_avg())
 	elif not by_flag.is_empty():
 		party = by_flag.get(String(Game.flags.get(String(_def.get("party_flag", "")), "")), party)
+	var slot: = -1
 	for e in party:
+		slot += 1
 		if e is Array and e.size() >= 2:
 			var sp: = String(e[0])
 			if sp.begins_with("@"):
 				sp = String(Game.flags.get(sp.substr(1), ""))
 			if sp == "":
 				continue
-			var m = MonScript.create(sp, int(e[1]))
+
+
+
+
+
+
+			var rng: = RandomNumberGenerator.new()
+			rng.seed = hash("%s:%d" % [trainer_id, slot])
+			var m = MonScript.create(sp, int(e[1]), rng)
+			var rng2: = RandomNumberGenerator.new()
+			rng2.seed = hash("%s:%d:ability" % [trainer_id, slot])
+			m.ability_slot = 1 if rng2.randf() < 0.5 and m._sp().get("abilities", []).size() >= 2 else 0
 
 
 			if e.size() >= 3 and e[2] is Array and not (e[2] as Array).is_empty():
@@ -853,3 +975,31 @@ func _mons() -> Array:
 			m.owner = npc_name
 			out.append(m)
 	return out
+
+
+
+
+
+func _center_marker() -> Node:
+	var marker: = String(_def.get("center", ""))
+	if marker == "":
+		return null
+	var room: = get_parent()
+	var m: Node = room.find_child(marker, true, false) if room else null
+	if m == null:
+		var sc: = get_tree().current_scene
+		m = sc.find_child(marker, true, false) if sc else null
+	return m
+
+
+
+
+func _walk_in(p: Node3D) -> void :
+	var m: Node = _center_marker()
+	if not m is Node3D:
+		return
+	var c: Vector3 = (m as Node3D).global_position
+	await p.walk_to(Vector3(c.x, p.global_position.y, c.z), 4.0)
+	if is_inside_tree():
+		p.face_toward(global_position)
+		face(p.global_position - global_position)

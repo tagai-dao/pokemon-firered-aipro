@@ -53,6 +53,8 @@ enum Shape{BOX, CYLINDER, SPHERE, CONE}
 
 @export var hidden_by_flag: = ""
 
+@export var requires_flag: = ""
+
 
 
 @export var fade_when_blocking: = false
@@ -61,6 +63,11 @@ const Props: = preload("res://scripts/world/props.gd")
 
 
 func _ready() -> void :
+	if not Engine.is_editor_hint() and requires_flag != "":
+		var rg: = get_node_or_null("/root/Game")
+		if rg and not rg.flags.get(requires_flag, false):
+			queue_free()
+			return
 	if not Engine.is_editor_hint() and hidden_by_flag != "":
 		var g: = get_node_or_null("/root/Game")
 		if g and g.flags.get(hidden_by_flag, false):

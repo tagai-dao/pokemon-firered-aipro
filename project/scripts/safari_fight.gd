@@ -13,6 +13,7 @@ const SafariGame: = preload("res://scripts/safari_game.gd")
 const Capture: = preload("res://scripts/stats/capture.gd")
 const CaptureFX: = preload("res://scripts/capture_fx.gd")
 const MonScript: = preload("res://scripts/stats/mon.gd")
+const NicknameFlow: = preload("res://scripts/ui/nickname_flow.gd")
 const DexData: = preload("res://scripts/dex.gd")
 const UiKit: = preload("res://scripts/ui/kit/ui_kit.gd")
 const CreatureDef: = preload("res://scripts/creature.gd")
@@ -33,6 +34,8 @@ var _dir: = Vector3(0, 0, -1)
 var _dist: = 3.0
 var _busy: = false
 var _ended: = false
+var _caught: Array = []
+
 var _slot_cd: = [0.0, 0.0, 0.0]
 var _slot_total: = [Safari.CD_SWITCH, Safari.CD_SWITCH, Safari.CD_BALL]
 
@@ -246,6 +249,7 @@ func _throw_ball() -> void :
 		m.met_level = m.level
 		m.met_zone = SaveGame.location_name()
 		m.set_friend(MonScript.FRIEND_START)
+		_caught = [m, not Game.state.dex_caught.has(m.species)]
 		Game.state.mark_caught(m.species)
 		var where: = ""
 		if Game.state.party.size() < Game.MAX_PARTY:
@@ -288,6 +292,27 @@ func _check_end() -> void :
 			_w.mode = CreatureDef.Mode.WANDER
 			_w.peace_timer = 6.0
 	await get_tree().create_timer(1.4).timeout
+	if not _caught.is_empty():
+		while _busy:
+			await get_tree().process_frame
+		await NicknameFlow.after_catch(_caught[0], _caught[1])
+		_caught = []
+	_finish()
+
+
+
+
+
+func player_ran() -> void :
+	if _ended:
+		return
+	_ended = true
+	set_process(false)
+	_say_you("Got away safely!")
+	if is_instance_valid(_w):
+		_w.mode = CreatureDef.Mode.WANDER
+		_w.peace_timer = 6.0
+	await get_tree().create_timer(0.8).timeout
 	_finish()
 
 

@@ -17,6 +17,7 @@ func _ready() -> void :
 	if _lifted():
 		queue_free()
 		return
+	_layer = collision_layer
 	var cs: = CollisionShape3D.new()
 	var sh: = BoxShape3D.new()
 	sh.size = size
@@ -46,6 +47,15 @@ func _ready() -> void :
 func _process(_delta: float) -> void :
 	if _lifted():
 		queue_free()
+		return
+
+
+	var fighting: = until_flag.begins_with("static_") and Battle.in_battle\
+	and "static_" + String(Battle.get("_static_uid")) == until_flag
+	collision_layer = 0 if fighting else _layer
+
+
+var _layer: = 1
 
 
 func _lifted() -> bool:

@@ -16467,6 +16467,12 @@
  "statics": [
   {
    "uid": "pw_nidorino",
+   "moves": [
+    "leer",
+    "peck",
+    "double_kick",
+    "poison_jab"
+   ],
    "species": "Nidorino",
    "level": 15.0,
    "pos": [

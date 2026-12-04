@@ -14,23 +14,35 @@ const PokemonSprites: = preload("res://scripts/pokemon_sprites.gd")
 
 
 
-const REF_SUM: = 0.4
+const BODY_SCALE: = 0.65
+
+const REF_SUM: = 0.3
 
 
-const R_MIN: = 0.2
-const R_MAX: = 1.1
+const REACH_SMALL: = 0.2
+const REACH_BIG: = 0.3
+const REACH_BIG_R: = 0.55
+
+
+const R_MIN: = 0.15
+const R_MAX: = 0.75
 
 const IMPACT_BACK_MIN: = 0.3
 
 
 
 static func radius(species: String) -> float:
-	return clampf(PokemonSprites.footprint_m(species) * 0.5, R_MIN, R_MAX)
+	return clampf(PokemonSprites.footprint_m(species) * 0.5 * BODY_SCALE, R_MIN, R_MAX)
 
 
 
-static func contact(a_radius: float, b_radius: float, base: = 1.2) -> float:
-	return base + maxf(a_radius + b_radius - REF_SUM, 0.0)
+static func reach(a_radius: float) -> float:
+	return lerpf(REACH_SMALL, REACH_BIG, clampf((a_radius - R_MIN) / (REACH_BIG_R - R_MIN), 0.0, 1.0))
+
+
+
+static func contact(a_radius: float, b_radius: float) -> float:
+	return a_radius + b_radius + reach(a_radius)
 
 
 

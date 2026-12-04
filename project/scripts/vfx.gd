@@ -2567,11 +2567,27 @@ func aura_base(body: Node3D) -> void :
 	if not is_instance_valid(body) or body.sprite == null:
 		return
 	var n: int = int(body.combat.stockpile) if body.get("combat") != null else 0
-	LegendaryAuraFx.setup(body.sprite, "_stockpile" if n > 0 else String(body.species))
+	var lit: String = String(body.combat.ability_aura) if body.get("combat") != null else ""
+	LegendaryAuraFx.setup(body.sprite, "_stockpile" if n > 0 else ("_normal" if lit != "" else String(body.species)))
 	var aura: Node = body.sprite.get_node_or_null("LegendaryAura")
 	if n > 0 and aura != null:
 		aura.power = STOCKPILE_GLOW[clampi(n, 1, 3) - 1]
 		aura.pulse = 0.35
+	elif lit != "" and aura != null:
+
+		var col: = Dex.type_color(lit)
+		(aura.aura_material as ShaderMaterial).set_shader_parameter("aura_color", Color(col.r, col.g, col.b, 0.9))
+		aura.power = 0.9
+		aura.pulse = 0.3
+
+
+
+
+func ability_aura_changed(body: Node3D) -> void :
+	if not is_instance_valid(body) or body.sprite == null:
+		return
+	if int(body.get_meta("fire_aura_gen", 0)) <= 0:
+		aura_base(body)
 
 
 
@@ -3044,7 +3060,7 @@ func _ensure_style_a_layer() -> void :
 		_sa_layer = CanvasLayer.new()
 		_sa_layer.layer = 4
 		add_child(_sa_layer)
-		_sa_root = Control.new()
+		_sa_root = preload("res://scripts/vfx_screen_gate.gd").new()
 		_sa_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_sa_layer.add_child(_sa_root)
 		_sa_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -3204,6 +3220,13 @@ func camera_punch(zoom: = 0.09) -> void :
 	var cam: = get_tree().get_first_node_in_group("camera_rig")
 	if cam and cam.has_method("punch"):
 		cam.punch(zoom)
+
+
+
+func camera_hold(zoom: float) -> void :
+	var cam: = get_tree().get_first_node_in_group("camera_rig")
+	if cam and cam.has_method("hold_zoom"):
+		cam.hold_zoom(zoom)
 
 
 

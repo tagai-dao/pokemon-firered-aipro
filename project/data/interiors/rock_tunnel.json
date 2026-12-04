@@ -29,9 +29,9 @@
    "node": "RockTunnelB1F",
    "scene": "res://scenes/interiors/rock_tunnel/RockTunnelB1F.tscn",
    "rect": [
-    28.1,
+    19.55,
     -18.0,
-    55.800000000000004,
+    72.9,
     36.0
    ],
    "spawns": [
@@ -39,7 +39,8 @@
     "rt_b1f_from_1f_1",
     "rt_b1f_from_1f_2",
     "rt_b1f_from_1f_3",
-    "rt_b1f_from_1f_4"
+    "rt_b1f_from_1f_4",
+    "rt_bruno_quarry"
    ],
    "next": [
     "RockTunnel1F"

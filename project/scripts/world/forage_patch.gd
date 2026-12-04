@@ -10,7 +10,7 @@ const PicnicScript: = preload("res://scripts/world/picnic.gd")
 
 
 const CAP: = 4
-const MINUTES_PER_WEEK: = 10080.0
+const MINUTES_PER_DAY: = 1440.0
 const TILE: = 0.9
 const ITEM_TINY: = "tiny_mushroom"
 const ITEM_BIG: = "big_mushroom"
@@ -24,6 +24,9 @@ const BIG_HEIGHT: = 0.75
 
 @export var spots: = PackedVector3Array()
 
+
+@export var pickup_only: = false
+
 var _alive: Array = []
 var _due: = -1.0
 var _rng: = RandomNumberGenerator.new()
@@ -32,8 +35,9 @@ var _rng: = RandomNumberGenerator.new()
 
 
 
-static func next_week_due(now_minutes: float) -> float:
-	return (floorf(now_minutes / MINUTES_PER_WEEK) + 1.0) * MINUTES_PER_WEEK
+
+static func next_day_due(now_minutes: float) -> float:
+	return (floorf(now_minutes / MINUTES_PER_DAY) + 1.0) * MINUTES_PER_DAY
 
 
 
@@ -133,7 +137,7 @@ func notify_collected(node: Node) -> void :
 			_alive.remove_at(i)
 			break
 	if _due < 0.0:
-		_due = next_week_due(Clock.minutes)
+		_due = next_day_due(Clock.minutes)
 	_save()
 
 
@@ -141,6 +145,12 @@ func _spawn(pos: Vector3) -> void :
 	var big: = _rng.randi() % BIG_ODDS == 0
 	var node = ForageNodeScript.new()
 	node.position = pos
+	if pickup_only:
+		node.item_id = ITEM_BIG if big else ITEM_TINY
+		node.patch = self
+		add_child(node)
+		_alive.append({"pos": pos, "item": node.item_id, "node": node})
+		return
 	var sprite: = Sprite3D.new()
 	sprite.texture = load(PicnicScript.mushroom_for_slot(_rng.randi(), big))
 	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED

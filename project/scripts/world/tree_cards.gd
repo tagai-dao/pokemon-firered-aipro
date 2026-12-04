@@ -69,8 +69,23 @@ static func place(parent: Node3D, at: Vector3, config: Dictionary, sink: StaticB
 	shadow.mesh = resources.mesh
 	shadow.material_override = resources.material
 	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+
+
+	shadow.extra_cull_margin = height
 	root.add_child(shadow)
 	mesh.set_meta("shadow_twin", shadow)
+
+
+
+	if not resources.has("warm"):
+		resources["warm"] = true
+		var warm: = MeshInstance3D.new()
+		warm.name = "TreeFadeWarm"
+		warm.mesh = resources.mesh
+		warm.material_override = _twin(resources.material)
+		warm.scale = Vector3.ONE * 0.001
+		warm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(warm)
 	var width: float = resources.mesh.size.x
 	var rect: = Rect2(at.x - width / 2, at.z - height * tan(deg_to_rad(32)), width, height * tan(deg_to_rad(32)) + 0.1)
 	root.set_meta("geoms", [mesh])
@@ -82,15 +97,19 @@ static func place(parent: Node3D, at: Vector3, config: Dictionary, sink: StaticB
 	return root
 
 
+static func _twin(original: ShaderMaterial) -> ShaderMaterial:
+	if not _transparent.has(original):
+		var twin: = original.duplicate() as ShaderMaterial
+		twin.shader = TRANSPARENT
+		_transparent[original] = twin
+	return _transparent[original]
+
+
 static func set_fade(mesh: MeshInstance3D, amount: float) -> void :
 	if amount > 0.0 and not mesh.has_meta("tree_opaque_material"):
 		var original: = mesh.material_override as ShaderMaterial
-		if not _transparent.has(original):
-			var twin: = original.duplicate() as ShaderMaterial
-			twin.shader = TRANSPARENT
-			_transparent[original] = twin
 		mesh.set_meta("tree_opaque_material", original)
-		mesh.material_override = _transparent[original]
+		mesh.material_override = _twin(original)
 	elif amount <= 0.0 and mesh.has_meta("tree_opaque_material"):
 		mesh.material_override = mesh.get_meta("tree_opaque_material")
 		mesh.remove_meta("tree_opaque_material")

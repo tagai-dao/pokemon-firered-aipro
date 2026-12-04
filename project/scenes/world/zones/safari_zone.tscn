@@ -1,1606 +1,1602 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://cqrhwq541w4b0" path="res://scripts/world/zone.gd" id="1"]
-[ext_resource type="Script" uid="uid://dsrisntadms64" path="res://scripts/world/world_builder.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/world/zone.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/world_builder.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="3"]
-[ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="4"]
-[ext_resource type="Script" uid="uid://clw8juc1sypgx" path="res://scripts/tall_grass.gd" id="5"]
-[ext_resource type="Script" uid="uid://b3thag1pwxb7w" path="res://scripts/spawn_zone.gd" id="6"]
-[ext_resource type="Script" uid="uid://cfra8s1cw4euk" path="res://scripts/world/sign_post.gd" id="7"]
-[ext_resource type="Script" uid="uid://duiuago7coixe" path="res://scripts/world/item_pickup.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/spawn_point.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/tall_grass.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/spawn_zone.gd" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="7"]
+[ext_resource type="Script" path="res://scripts/trainer.gd" id="8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_lance.png" id="9"]
+[ext_resource type="Script" path="res://scripts/world/sign_post.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/world/item_pickup.gd" id="11"]
 
-[node name="Zone_safari_zone" type="Node3D" unique_id=63006328]
+[node name="Zone_safari_zone" type="Node3D" unique_id=1219757116]
 script = ExtResource("1")
 zone_id = "safari_zone"
 display_name = "SAFARI ZONE"
 
-[node name="World" type="Node3D" parent="." unique_id=1370390031]
+[node name="World" type="Node3D" parent="." unique_id=287718467]
 script = ExtResource("2")
 map_file = "res://data/maps/safari_zone.json"
 
-[node name="Doors" type="Node3D" parent="." unique_id=1603309944]
+[node name="Doors" type="Node3D" parent="." unique_id=871100535]
 
-[node name="Door_sz_rest_center" parent="Doors" unique_id=2111454078 instance=ExtResource("3")]
+[node name="Door_sz_rest_center" parent="Doors" unique_id=246154789 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 365.5, 0, 46.001)
 target_scene = "res://scenes/interiors/safari_interiors.tscn"
 target_spawn = "sz_rest_center_in"
 
-[node name="sz_rest_center_door" type="Marker3D" parent="Doors" unique_id=1189515973]
+[node name="sz_rest_center_door" type="Marker3D" parent="Doors" unique_id=406682133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 365.5, 0, 47.45)
 script = ExtResource("4")
 
-[node name="Door_sz_rest_east" parent="Doors" unique_id=1767887450 instance=ExtResource("3")]
+[node name="Door_sz_rest_east" parent="Doors" unique_id=907441356 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 457.5, 0, 2)
 target_scene = "res://scenes/interiors/safari_interiors.tscn"
 target_spawn = "sz_rest_east_in"
 
-[node name="sz_rest_east_door" type="Marker3D" parent="Doors" unique_id=1943247585]
+[node name="sz_rest_east_door" type="Marker3D" parent="Doors" unique_id=1544950258]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 457.5, 0, 3.45)
 script = ExtResource("4")
 
-[node name="Door_sz_rest_north" parent="Doors" unique_id=1838974225 instance=ExtResource("3")]
+[node name="Door_sz_rest_north" parent="Doors" unique_id=785458603 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 383.5, 0, -45.999)
 target_scene = "res://scenes/interiors/safari_interiors.tscn"
 target_spawn = "sz_rest_north_in"
 
-[node name="sz_rest_north_door" type="Marker3D" parent="Doors" unique_id=1483107074]
+[node name="sz_rest_north_door" type="Marker3D" parent="Doors" unique_id=706938987]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 383.5, 0, -44.55)
 script = ExtResource("4")
 
-[node name="Door_sz_rest_west" parent="Doors" unique_id=583080205 instance=ExtResource("3")]
+[node name="Door_sz_rest_west" parent="Doors" unique_id=1102340975 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 257.5, 0, 14)
 target_scene = "res://scenes/interiors/safari_interiors.tscn"
 target_spawn = "sz_rest_west_in"
 
-[node name="sz_rest_west_door" type="Marker3D" parent="Doors" unique_id=842269696]
+[node name="sz_rest_west_door" type="Marker3D" parent="Doors" unique_id=636024010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 257.5, 0, 15.45)
 script = ExtResource("4")
 
-[node name="Door_sz_secret" parent="Doors" unique_id=460774169 instance=ExtResource("3")]
+[node name="Door_sz_secret" parent="Doors" unique_id=193884899 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 243.5, 0, -8)
 target_scene = "res://scenes/interiors/safari_interiors.tscn"
 target_spawn = "sz_secret_in"
 
-[node name="sz_secret_door" type="Marker3D" parent="Doors" unique_id=559878729]
+[node name="sz_secret_door" type="Marker3D" parent="Doors" unique_id=724385592]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 243.5, 0, -6.55)
 script = ExtResource("4")
 
-[node name="sz_west" type="Marker3D" parent="Doors" unique_id=751106630]
+[node name="sz_west" type="Marker3D" parent="Doors" unique_id=234478693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 267.5, 0, 31)
 script = ExtResource("4")
 
-[node name="sz_north" type="Marker3D" parent="Doors" unique_id=305749104]
+[node name="sz_north" type="Marker3D" parent="Doors" unique_id=1839294423]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 347.5, 0, -5)
 script = ExtResource("4")
 
-[node name="sz_east" type="Marker3D" parent="Doors" unique_id=1345257796]
+[node name="sz_east" type="Marker3D" parent="Doors" unique_id=651099480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 427.5, 0, 11)
 script = ExtResource("4")
 
-[node name="TallGrass" type="Node3D" parent="." unique_id=1754400886]
+[node name="Markers" type="Node3D" parent="." unique_id=1800219975]
 
-[node name="Grass1" type="Area3D" parent="TallGrass" unique_id=486382511]
+[node name="SafariLanceArena" type="Marker3D" parent="Markers" unique_id=924454697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 362.5, 0, 13.5)
+
+[node name="TallGrass" type="Node3D" parent="." unique_id=298474065]
+
+[node name="Grass1" type="Area3D" parent="TallGrass" unique_id=1033105184]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 375.5, 0, -52)
 script = ExtResource("5")
 size = Vector2(10, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass2" type="Area3D" parent="TallGrass" unique_id=201302014]
+[node name="Grass2" type="Area3D" parent="TallGrass" unique_id=158969693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320.5, 0, -45)
 script = ExtResource("5")
 size = Vector2(4, 14)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass3" type="Area3D" parent="TallGrass" unique_id=1525125465]
+[node name="Grass3" type="Area3D" parent="TallGrass" unique_id=1404285795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 328.5, 0, -44)
 script = ExtResource("5")
 size = Vector2(4, 16)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass4" type="Area3D" parent="TallGrass" unique_id=1260357961]
+[node name="Grass4" type="Area3D" parent="TallGrass" unique_id=1679474182]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 369.5, 0, -45)
 script = ExtResource("5")
 size = Vector2(2, 14)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass5" type="Area3D" parent="TallGrass" unique_id=239682029]
+[node name="Grass5" type="Area3D" parent="TallGrass" unique_id=1853148244]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 317.5, 0, -48)
 script = ExtResource("5")
 size = Vector2(2, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass6" type="Area3D" parent="TallGrass" unique_id=888625029]
+[node name="Grass6" type="Area3D" parent="TallGrass" unique_id=651020165]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 324.5, 0, -44)
 script = ExtResource("5")
 size = Vector2(4, 12)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass7" type="Area3D" parent="TallGrass" unique_id=2023172981]
+[node name="Grass7" type="Area3D" parent="TallGrass" unique_id=61921797]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 331.5, 0, -48)
 script = ExtResource("5")
 size = Vector2(2, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass8" type="Area3D" parent="TallGrass" unique_id=1309872369]
+[node name="Grass8" type="Area3D" parent="TallGrass" unique_id=1541037440]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 366.5, 0, -47)
 script = ExtResource("5")
 size = Vector2(4, 6)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass9" type="Area3D" parent="TallGrass" unique_id=702762404]
+[node name="Grass9" type="Area3D" parent="TallGrass" unique_id=946937884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 374.5, 0, -49)
 script = ExtResource("5")
 size = Vector2(8, 2)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass10" type="Area3D" parent="TallGrass" unique_id=1741025222]
+[node name="Grass10" type="Area3D" parent="TallGrass" unique_id=99835293]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 373.5, 0, -42)
 script = ExtResource("5")
 size = Vector2(6, 12)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass11" type="Area3D" parent="TallGrass" unique_id=1788908747]
+[node name="Grass11" type="Area3D" parent="TallGrass" unique_id=1700608055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 367.5, 0, -42)
 script = ExtResource("5")
 size = Vector2(2, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass12" type="Area3D" parent="TallGrass" unique_id=53040749]
+[node name="Grass12" type="Area3D" parent="TallGrass" unique_id=351247257]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 317.5, 0, -40)
 script = ExtResource("5")
 size = Vector2(2, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass13" type="Area3D" parent="TallGrass" unique_id=1934092158]
+[node name="Grass13" type="Area3D" parent="TallGrass" unique_id=1850862338]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 377.5, 0, -38)
 script = ExtResource("5")
 size = Vector2(2, 8)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass14" type="Area3D" parent="TallGrass" unique_id=586484755]
+[node name="Grass14" type="Area3D" parent="TallGrass" unique_id=2010744899]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.5, 0, -33)
 script = ExtResource("5")
 size = Vector2(6, 14)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass15" type="Area3D" parent="TallGrass" unique_id=587938986]
+[node name="Grass15" type="Area3D" parent="TallGrass" unique_id=1004510529]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 379.5, 0, -37)
 script = ExtResource("5")
 size = Vector2(2, 6)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass16" type="Area3D" parent="TallGrass" unique_id=1020332128]
+[node name="Grass16" type="Area3D" parent="TallGrass" unique_id=1000192802]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 321.5, 0, -37)
 script = ExtResource("5")
 size = Vector2(2, 2)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass17" type="Area3D" parent="TallGrass" unique_id=1964436336]
+[node name="Grass17" type="Area3D" parent="TallGrass" unique_id=898284922]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 381.5, 0, -36)
 script = ExtResource("5")
 size = Vector2(2, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass18" type="Area3D" parent="TallGrass" unique_id=815537467]
+[node name="Grass18" type="Area3D" parent="TallGrass" unique_id=515732157]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 345.5, 0, -34)
 script = ExtResource("5")
 size = Vector2(2, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass19" type="Area3D" parent="TallGrass" unique_id=382531358]
+[node name="Grass19" type="Area3D" parent="TallGrass" unique_id=1264457438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 336.5, 0, -27)
 script = ExtResource("5")
 size = Vector2(4, 6)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass20" type="Area3D" parent="TallGrass" unique_id=1291471333]
+[node name="Grass20" type="Area3D" parent="TallGrass" unique_id=1422160300]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 345.5, 0, -29)
 script = ExtResource("5")
 size = Vector2(2, 2)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass21" type="Area3D" parent="TallGrass" unique_id=38446315]
+[node name="Grass21" type="Area3D" parent="TallGrass" unique_id=1905558534]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 332.5, 0, -26)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass22" type="Area3D" parent="TallGrass" unique_id=1763371890]
+[node name="Grass22" type="Area3D" parent="TallGrass" unique_id=2024286749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340.5, 0, -25)
 script = ExtResource("5")
 size = Vector2(4, 2)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass23" type="Area3D" parent="TallGrass" unique_id=1752025799]
+[node name="Grass23" type="Area3D" parent="TallGrass" unique_id=930559072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 334.5, 0, -23)
 script = ExtResource("5")
 size = Vector2(4, 2)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass24" type="Area3D" parent="TallGrass" unique_id=1793356627]
+[node name="Grass24" type="Area3D" parent="TallGrass" unique_id=600257703]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 336.5, 0, -15)
 script = ExtResource("5")
 size = Vector2(8, 6)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass25" type="Area3D" parent="TallGrass" unique_id=1651186751]
+[node name="Grass25" type="Area3D" parent="TallGrass" unique_id=335883255]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 330.5, 0, -14)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass26" type="Area3D" parent="TallGrass" unique_id=343704583]
+[node name="Grass26" type="Area3D" parent="TallGrass" unique_id=38967614]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.5, 0, -12)
 script = ExtResource("5")
 size = Vector2(2, 8)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass27" type="Area3D" parent="TallGrass" unique_id=509141181]
+[node name="Grass27" type="Area3D" parent="TallGrass" unique_id=941369043]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 432.5, 0, -15)
 script = ExtResource("5")
 size = Vector2(32, 2)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass28" type="Area3D" parent="TallGrass" unique_id=641311651]
+[node name="Grass28" type="Area3D" parent="TallGrass" unique_id=1526818573]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 459.5, 0, -11)
 script = ExtResource("5")
 size = Vector2(10, 10)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass29" type="Area3D" parent="TallGrass" unique_id=14703786]
+[node name="Grass29" type="Area3D" parent="TallGrass" unique_id=1726345313]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 327.5, 0, -10)
 script = ExtResource("5")
 size = Vector2(2, 8)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass30" type="Area3D" parent="TallGrass" unique_id=1433838229]
+[node name="Grass30" type="Area3D" parent="TallGrass" unique_id=1913662949]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 359.5, 0, -8)
 script = ExtResource("5")
 size = Vector2(10, 12)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass31" type="Area3D" parent="TallGrass" unique_id=1809217517]
+[node name="Grass31" type="Area3D" parent="TallGrass" unique_id=1361522243]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 430.5, 0, -13)
 script = ExtResource("5")
 size = Vector2(28, 2)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass32" type="Area3D" parent="TallGrass" unique_id=1768254271]
+[node name="Grass32" type="Area3D" parent="TallGrass" unique_id=513187997]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 453.5, 0, -8)
 script = ExtResource("5")
 size = Vector2(2, 12)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass33" type="Area3D" parent="TallGrass" unique_id=1828432391]
+[node name="Grass33" type="Area3D" parent="TallGrass" unique_id=496174367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 465.5, 0, -8)
 script = ExtResource("5")
 size = Vector2(2, 12)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass34" type="Area3D" parent="TallGrass" unique_id=1290120843]
+[node name="Grass34" type="Area3D" parent="TallGrass" unique_id=1925027356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 329.5, 0, -7)
 script = ExtResource("5")
 size = Vector2(2, 10)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass35" type="Area3D" parent="TallGrass" unique_id=52068753]
+[node name="Grass35" type="Area3D" parent="TallGrass" unique_id=440098373]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 339.5, 0, -9)
 script = ExtResource("5")
 size = Vector2(2, 6)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass36" type="Area3D" parent="TallGrass" unique_id=1552329334]
+[node name="Grass36" type="Area3D" parent="TallGrass" unique_id=1303798391]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 429.5, 0, -11)
 script = ExtResource("5")
 size = Vector2(18, 2)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass37" type="Area3D" parent="TallGrass" unique_id=167941480]
+[node name="Grass37" type="Area3D" parent="TallGrass" unique_id=1103773884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 451.5, 0, -6)
 script = ExtResource("5")
 size = Vector2(2, 12)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass38" type="Area3D" parent="TallGrass" unique_id=143310338]
+[node name="Grass38" type="Area3D" parent="TallGrass" unique_id=2139746945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 448.5, 0, -8)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass39" type="Area3D" parent="TallGrass" unique_id=1509563150]
+[node name="Grass39" type="Area3D" parent="TallGrass" unique_id=1822481326]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352.5, 0, -7)
 script = ExtResource("5")
 size = Vector2(4, 2)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass40" type="Area3D" parent="TallGrass" unique_id=910613327]
+[node name="Grass40" type="Area3D" parent="TallGrass" unique_id=533022366]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 353.5, 0, -4)
 script = ExtResource("5")
 size = Vector2(2, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass41" type="Area3D" parent="TallGrass" unique_id=1907349918]
+[node name="Grass41" type="Area3D" parent="TallGrass" unique_id=796402977]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 449.5, 0, -3)
 script = ExtResource("5")
 size = Vector2(2, 6)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass42" type="Area3D" parent="TallGrass" unique_id=1599365683]
+[node name="Grass42" type="Area3D" parent="TallGrass" unique_id=1175822539]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 366.5, 0, -1)
 script = ExtResource("5")
 size = Vector2(4, 6)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass43" type="Area3D" parent="TallGrass" unique_id=198015320]
+[node name="Grass43" type="Area3D" parent="TallGrass" unique_id=1454228476]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 447.5, 0, -3)
 script = ExtResource("5")
 size = Vector2(2, 2)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass44" type="Area3D" parent="TallGrass" unique_id=830278206]
+[node name="Grass44" type="Area3D" parent="TallGrass" unique_id=841277381]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 360.5, 0, 0)
 script = ExtResource("5")
 size = Vector2(8, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass45" type="Area3D" parent="TallGrass" unique_id=761493780]
+[node name="Grass45" type="Area3D" parent="TallGrass" unique_id=451821097]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 369.5, 0, 0)
 script = ExtResource("5")
 size = Vector2(2, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass46" type="Area3D" parent="TallGrass" unique_id=462648232]
+[node name="Grass46" type="Area3D" parent="TallGrass" unique_id=1131949971]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 407.5, 0, 1)
 script = ExtResource("5")
 size = Vector2(2, 6)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass47" type="Area3D" parent="TallGrass" unique_id=420077507]
+[node name="Grass47" type="Area3D" parent="TallGrass" unique_id=1311439289]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 417.5, 0, 1)
 script = ExtResource("5")
 size = Vector2(2, 6)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass48" type="Area3D" parent="TallGrass" unique_id=74926570]
+[node name="Grass48" type="Area3D" parent="TallGrass" unique_id=1539804086]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 405.5, 0, 2)
 script = ExtResource("5")
 size = Vector2(2, 4)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass49" type="Area3D" parent="TallGrass" unique_id=1017966507]
+[node name="Grass49" type="Area3D" parent="TallGrass" unique_id=1860099203]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 419.5, 0, 2)
 script = ExtResource("5")
 size = Vector2(2, 4)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass50" type="Area3D" parent="TallGrass" unique_id=714451424]
+[node name="Grass50" type="Area3D" parent="TallGrass" unique_id=914124377]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 363.5, 0, 3)
 script = ExtResource("5")
 size = Vector2(6, 2)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass51" type="Area3D" parent="TallGrass" unique_id=1158319480]
+[node name="Grass51" type="Area3D" parent="TallGrass" unique_id=809837059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 403.5, 0, 3)
 script = ExtResource("5")
 size = Vector2(2, 2)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass52" type="Area3D" parent="TallGrass" unique_id=989431237]
+[node name="Grass52" type="Area3D" parent="TallGrass" unique_id=102796645]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 412.5, 0, 8)
 script = ExtResource("5")
 size = Vector2(4, 12)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass53" type="Area3D" parent="TallGrass" unique_id=1746917018]
+[node name="Grass53" type="Area3D" parent="TallGrass" unique_id=1333994835]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 421.5, 0, 3)
 script = ExtResource("5")
 size = Vector2(2, 2)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass54" type="Area3D" parent="TallGrass" unique_id=1851337861]
+[node name="Grass54" type="Area3D" parent="TallGrass" unique_id=999009771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 401.5, 0, 8)
 script = ExtResource("5")
 size = Vector2(2, 8)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass55" type="Area3D" parent="TallGrass" unique_id=2107752940]
+[node name="Grass55" type="Area3D" parent="TallGrass" unique_id=1150961678]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 409.5, 0, 8)
 script = ExtResource("5")
 size = Vector2(2, 8)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass56" type="Area3D" parent="TallGrass" unique_id=530690300]
+[node name="Grass56" type="Area3D" parent="TallGrass" unique_id=2113602241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 415.5, 0, 8)
 script = ExtResource("5")
 size = Vector2(2, 8)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass57" type="Area3D" parent="TallGrass" unique_id=51711905]
+[node name="Grass57" type="Area3D" parent="TallGrass" unique_id=2125449015]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 407.5, 0, 8)
 script = ExtResource("5")
 size = Vector2(2, 4)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass58" type="Area3D" parent="TallGrass" unique_id=2005073880]
+[node name="Grass58" type="Area3D" parent="TallGrass" unique_id=1926225928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 417.5, 0, 8)
 script = ExtResource("5")
 size = Vector2(2, 4)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass59" type="Area3D" parent="TallGrass" unique_id=1247528052]
+[node name="Grass59" type="Area3D" parent="TallGrass" unique_id=995907385]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 338.5, 0, 13)
 script = ExtResource("5")
 size = Vector2(8, 10)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass60" type="Area3D" parent="TallGrass" unique_id=787038965]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 373.5, 0, 13)
+[node name="Grass60" type="Area3D" parent="TallGrass" unique_id=24850377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 374.5, 0, 13)
 script = ExtResource("5")
-size = Vector2(10, 10)
+size = Vector2(8, 10)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass61" type="Area3D" parent="TallGrass" unique_id=922125459]
+[node name="Grass61" type="Area3D" parent="TallGrass" unique_id=922222872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 433.5, 0, 10)
 script = ExtResource("5")
 size = Vector2(14, 4)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass62" type="Area3D" parent="TallGrass" unique_id=1603891760]
+[node name="Grass62" type="Area3D" parent="TallGrass" unique_id=1614399130]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 332.5, 0, 16)
 script = ExtResource("5")
 size = Vector2(4, 12)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass63" type="Area3D" parent="TallGrass" unique_id=988407066]
+[node name="Grass63" type="Area3D" parent="TallGrass" unique_id=1390837506]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344.5, 0, 13)
 script = ExtResource("5")
 size = Vector2(4, 6)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass64" type="Area3D" parent="TallGrass" unique_id=1085980873]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 365.5, 0, 15)
+[node name="Grass64" type="Area3D" parent="TallGrass" unique_id=331629927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 365.5, 0, 19.75)
 script = ExtResource("5")
-size = Vector2(6, 10)
+size = Vector2(6, 0.5)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass65" type="Area3D" parent="TallGrass" unique_id=940891765]
+[node name="Grass65" type="Area3D" parent="TallGrass" unique_id=1143601575]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 380.5, 0, 14)
 script = ExtResource("5")
 size = Vector2(4, 8)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass66" type="Area3D" parent="TallGrass" unique_id=1429849335]
+[node name="Grass66" type="Area3D" parent="TallGrass" unique_id=1321586944]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 329.5, 0, 15)
 script = ExtResource("5")
 size = Vector2(2, 6)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass67" type="Area3D" parent="TallGrass" unique_id=1308860661]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 361.5, 0, 16)
+[node name="Grass67" type="Area3D" parent="TallGrass" unique_id=575991550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 361.5, 0, 19.75)
 script = ExtResource("5")
-size = Vector2(2, 8)
+size = Vector2(2, 0.5)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass68" type="Area3D" parent="TallGrass" unique_id=870655418]
+[node name="Grass68" type="Area3D" parent="TallGrass" unique_id=2127246833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 383.5, 0, 14)
 script = ExtResource("5")
 size = Vector2(2, 4)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass69" type="Area3D" parent="TallGrass" unique_id=2125240934]
+[node name="Grass69" type="Area3D" parent="TallGrass" unique_id=1921561995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 405.5, 0, 13)
 script = ExtResource("5")
 size = Vector2(6, 2)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass70" type="Area3D" parent="TallGrass" unique_id=2034779081]
+[node name="Grass70" type="Area3D" parent="TallGrass" unique_id=824422893]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 419.5, 0, 13)
 script = ExtResource("5")
 size = Vector2(6, 2)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass71" type="Area3D" parent="TallGrass" unique_id=1167356510]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 359.5, 0, 16)
-script = ExtResource("5")
-size = Vector2(2, 4)
-encounter_table = "res://data/encounters/safari_center.json"
-
-[node name="Grass72" type="Area3D" parent="TallGrass" unique_id=452580136]
+[node name="Grass71" type="Area3D" parent="TallGrass" unique_id=668223280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 406.5, 0, 15)
 script = ExtResource("5")
 size = Vector2(4, 2)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass73" type="Area3D" parent="TallGrass" unique_id=521396933]
+[node name="Grass72" type="Area3D" parent="TallGrass" unique_id=1692492503]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 418.5, 0, 15)
 script = ExtResource("5")
 size = Vector2(4, 2)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass74" type="Area3D" parent="TallGrass" unique_id=859381939]
+[node name="Grass73" type="Area3D" parent="TallGrass" unique_id=498730450]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 343.5, 0, 17)
 script = ExtResource("5")
 size = Vector2(2, 2)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass75" type="Area3D" parent="TallGrass" unique_id=1714063846]
+[node name="Grass74" type="Area3D" parent="TallGrass" unique_id=1983625554]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 417.5, 0, 17)
 script = ExtResource("5")
 size = Vector2(2, 2)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass76" type="Area3D" parent="TallGrass" unique_id=1913537698]
+[node name="Grass75" type="Area3D" parent="TallGrass" unique_id=643276214]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 337.5, 0, 19)
 script = ExtResource("5")
 size = Vector2(6, 2)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass77" type="Area3D" parent="TallGrass" unique_id=2143762018]
+[node name="Grass76" type="Area3D" parent="TallGrass" unique_id=1867635536]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 377.5, 0, 19)
 script = ExtResource("5")
 size = Vector2(6, 2)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass78" type="Area3D" parent="TallGrass" unique_id=1967181319]
+[node name="Grass77" type="Area3D" parent="TallGrass" unique_id=1046814971]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 335.5, 0, 21)
 script = ExtResource("5")
 size = Vector2(2, 2)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass79" type="Area3D" parent="TallGrass" unique_id=853541124]
+[node name="Grass78" type="Area3D" parent="TallGrass" unique_id=1895537144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.5, 0, 26)
 script = ExtResource("5")
 size = Vector2(2, 12)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass80" type="Area3D" parent="TallGrass" unique_id=1951941787]
+[node name="Grass79" type="Area3D" parent="TallGrass" unique_id=971530432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 459.5, 0, 24)
 script = ExtResource("5")
 size = Vector2(6, 8)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass81" type="Area3D" parent="TallGrass" unique_id=1142913651]
+[node name="Grass80" type="Area3D" parent="TallGrass" unique_id=768272587]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 333.5, 0, 23)
 script = ExtResource("5")
 size = Vector2(2, 2)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass82" type="Area3D" parent="TallGrass" unique_id=60366744]
+[node name="Grass81" type="Area3D" parent="TallGrass" unique_id=652507823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 339.5, 0, 27)
 script = ExtResource("5")
 size = Vector2(2, 10)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass83" type="Area3D" parent="TallGrass" unique_id=2063651292]
+[node name="Grass82" type="Area3D" parent="TallGrass" unique_id=1780713942]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 463.5, 0, 25)
 script = ExtResource("5")
 size = Vector2(2, 6)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass84" type="Area3D" parent="TallGrass" unique_id=350256476]
+[node name="Grass83" type="Area3D" parent="TallGrass" unique_id=806595852]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 238.5, 0, 28)
 script = ExtResource("5")
 size = Vector2(4, 8)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass85" type="Area3D" parent="TallGrass" unique_id=50757764]
+[node name="Grass84" type="Area3D" parent="TallGrass" unique_id=1096674198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 449.5, 0, 28)
 script = ExtResource("5")
 size = Vector2(14, 8)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass86" type="Area3D" parent="TallGrass" unique_id=1477188150]
+[node name="Grass85" type="Area3D" parent="TallGrass" unique_id=441948227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 235.5, 0, 29)
 script = ExtResource("5")
 size = Vector2(2, 6)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass87" type="Area3D" parent="TallGrass" unique_id=1319427898]
+[node name="Grass86" type="Area3D" parent="TallGrass" unique_id=2081957081]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 337.5, 0, 28)
 script = ExtResource("5")
 size = Vector2(2, 4)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass88" type="Area3D" parent="TallGrass" unique_id=180765173]
+[node name="Grass87" type="Area3D" parent="TallGrass" unique_id=721663664]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 376.5, 0, 30)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass89" type="Area3D" parent="TallGrass" unique_id=165569541]
+[node name="Grass88" type="Area3D" parent="TallGrass" unique_id=238566730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 438.5, 0, 29)
 script = ExtResource("5")
 size = Vector2(8, 2)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass90" type="Area3D" parent="TallGrass" unique_id=952809326]
+[node name="Grass89" type="Area3D" parent="TallGrass" unique_id=1966052826]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 458.5, 0, 29)
 script = ExtResource("5")
 size = Vector2(4, 2)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass91" type="Area3D" parent="TallGrass" unique_id=2104365790]
+[node name="Grass90" type="Area3D" parent="TallGrass" unique_id=1738665038]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 257.5, 0, 32)
 script = ExtResource("5")
 size = Vector2(34, 4)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass92" type="Area3D" parent="TallGrass" unique_id=1516211557]
+[node name="Grass91" type="Area3D" parent="TallGrass" unique_id=1119039524]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 380.5, 0, 39)
 script = ExtResource("5")
 size = Vector2(4, 18)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass93" type="Area3D" parent="TallGrass" unique_id=1028047246]
+[node name="Grass92" type="Area3D" parent="TallGrass" unique_id=234821170]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 439.5, 0, 31)
 script = ExtResource("5")
 size = Vector2(6, 2)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass94" type="Area3D" parent="TallGrass" unique_id=365460436]
+[node name="Grass93" type="Area3D" parent="TallGrass" unique_id=1549152616]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 457.5, 0, 31)
 script = ExtResource("5")
 size = Vector2(2, 2)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass95" type="Area3D" parent="TallGrass" unique_id=1820379969]
+[node name="Grass94" type="Area3D" parent="TallGrass" unique_id=1312568685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 239.5, 0, 33)
 script = ExtResource("5")
 size = Vector2(2, 2)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass96" type="Area3D" parent="TallGrass" unique_id=1999361692]
+[node name="Grass95" type="Area3D" parent="TallGrass" unique_id=904459554]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 377.5, 0, 35)
 script = ExtResource("5")
 size = Vector2(2, 6)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass97" type="Area3D" parent="TallGrass" unique_id=268109019]
+[node name="Grass96" type="Area3D" parent="TallGrass" unique_id=36117057]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 384.5, 0, 38)
 script = ExtResource("5")
 size = Vector2(4, 12)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass98" type="Area3D" parent="TallGrass" unique_id=1455681868]
+[node name="Grass97" type="Area3D" parent="TallGrass" unique_id=1764833967]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 255.5, 0, 35)
 script = ExtResource("5")
 size = Vector2(30, 2)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass99" type="Area3D" parent="TallGrass" unique_id=1362064691]
+[node name="Grass98" type="Area3D" parent="TallGrass" unique_id=1133447701]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 388.5, 0, 36)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass100" type="Area3D" parent="TallGrass" unique_id=1937775670]
+[node name="Grass99" type="Area3D" parent="TallGrass" unique_id=334194845]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 249.5, 0, 37)
 script = ExtResource("5")
 size = Vector2(10, 2)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass101" type="Area3D" parent="TallGrass" unique_id=1038022270]
+[node name="Grass100" type="Area3D" parent="TallGrass" unique_id=1580793130]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 265.5, 0, 37)
 script = ExtResource("5")
 size = Vector2(6, 2)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass102" type="Area3D" parent="TallGrass" unique_id=1768096865]
+[node name="Grass101" type="Area3D" parent="TallGrass" unique_id=492940802]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 342.5, 0, 45)
 script = ExtResource("5")
 size = Vector2(16, 10)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass103" type="Area3D" parent="TallGrass" unique_id=1907175764]
+[node name="Grass102" type="Area3D" parent="TallGrass" unique_id=318283911]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 377.5, 0, 46)
 script = ExtResource("5")
 size = Vector2(2, 12)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass104" type="Area3D" parent="TallGrass" unique_id=1919180045]
+[node name="Grass103" type="Area3D" parent="TallGrass" unique_id=1313940039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 388.5, 0, 41)
 script = ExtResource("5")
 size = Vector2(4, 2)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass105" type="Area3D" parent="TallGrass" unique_id=822562881]
+[node name="Grass104" type="Area3D" parent="TallGrass" unique_id=1312999307]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 333.5, 0, 44)
 script = ExtResource("5")
 size = Vector2(2, 4)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass106" type="Area3D" parent="TallGrass" unique_id=2123034853]
+[node name="Grass105" type="Area3D" parent="TallGrass" unique_id=655456229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 351.5, 0, 44)
 script = ExtResource("5")
 size = Vector2(2, 4)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass107" type="Area3D" parent="TallGrass" unique_id=2127856719]
+[node name="Grass106" type="Area3D" parent="TallGrass" unique_id=910055267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 387.5, 0, 43)
 script = ExtResource("5")
 size = Vector2(2, 2)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass108" type="Area3D" parent="TallGrass" unique_id=967590926]
+[node name="Grass107" type="Area3D" parent="TallGrass" unique_id=519071782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 375.5, 0, 48)
 script = ExtResource("5")
 size = Vector2(2, 8)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass109" type="Area3D" parent="TallGrass" unique_id=874479956]
+[node name="Grass108" type="Area3D" parent="TallGrass" unique_id=925035115]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 383.5, 0, 45)
 script = ExtResource("5")
 size = Vector2(2, 2)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass110" type="Area3D" parent="TallGrass" unique_id=187557536]
+[node name="Grass109" type="Area3D" parent="TallGrass" unique_id=322449863]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 353.5, 0, 49)
 script = ExtResource("5")
 size = Vector2(6, 2)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass111" type="Area3D" parent="TallGrass" unique_id=978147677]
+[node name="Grass110" type="Area3D" parent="TallGrass" unique_id=102966452]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 373.5, 0, 50)
 script = ExtResource("5")
 size = Vector2(2, 4)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass112" type="Area3D" parent="TallGrass" unique_id=945754125]
+[node name="Grass111" type="Area3D" parent="TallGrass" unique_id=731429631]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 379.5, 0, 49)
 script = ExtResource("5")
 size = Vector2(2, 2)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass113" type="Area3D" parent="TallGrass" unique_id=262927909]
+[node name="Grass112" type="Area3D" parent="TallGrass" unique_id=1245009244]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 345.5, 0, 51)
 script = ExtResource("5")
 size = Vector2(14, 2)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass114" type="Area3D" parent="TallGrass" unique_id=1796401294]
+[node name="Grass113" type="Area3D" parent="TallGrass" unique_id=1584380952]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 371.5, 0, 51)
 script = ExtResource("5")
 size = Vector2(2, 2)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass115" type="Area3D" parent="TallGrass" unique_id=1726270243]
+[node name="Grass114" type="Area3D" parent="TallGrass" unique_id=1283899411]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 348.5, 0, -50)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass116" type="Area3D" parent="TallGrass" unique_id=1785933157]
+[node name="Grass115" type="Area3D" parent="TallGrass" unique_id=94700491]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 252.5, 0, 24)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass117" type="Area3D" parent="TallGrass" unique_id=2027863542]
+[node name="Grass116" type="Area3D" parent="TallGrass" unique_id=273236282]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 441.5, 0, -10)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass118" type="Area3D" parent="TallGrass" unique_id=40458229]
+[node name="Grass117" type="Area3D" parent="TallGrass" unique_id=1589600249]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 287.5, 0, 36)
 script = ExtResource("5")
 size = Vector2(10, 4)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass119" type="Area3D" parent="TallGrass" unique_id=568007802]
+[node name="Grass118" type="Area3D" parent="TallGrass" unique_id=96728747]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 238.5, 0, 20)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass120" type="Area3D" parent="TallGrass" unique_id=1807489930]
+[node name="Grass119" type="Area3D" parent="TallGrass" unique_id=216804688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 279.5, 0, 12)
 script = ExtResource("5")
 size = Vector2(10, 8)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass121" type="Area3D" parent="TallGrass" unique_id=860879535]
+[node name="Grass120" type="Area3D" parent="TallGrass" unique_id=1614856862]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 294.5, 0, 9)
 script = ExtResource("5")
 size = Vector2(8, 6)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass122" type="Area3D" parent="TallGrass" unique_id=802015462]
+[node name="Grass121" type="Area3D" parent="TallGrass" unique_id=69621557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 380.5, 0, 26)
 script = ExtResource("5")
 size = Vector2(8, 4)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass123" type="Area3D" parent="TallGrass" unique_id=15887733]
+[node name="Grass122" type="Area3D" parent="TallGrass" unique_id=1842531295]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352.5, 0, -40)
 script = ExtResource("5")
 size = Vector2(8, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass124" type="Area3D" parent="TallGrass" unique_id=1294519366]
+[node name="Grass123" type="Area3D" parent="TallGrass" unique_id=976453292]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 339.5, 0, -51)
 script = ExtResource("5")
 size = Vector2(10, 6)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass125" type="Area3D" parent="TallGrass" unique_id=894104814]
+[node name="Grass124" type="Area3D" parent="TallGrass" unique_id=947722471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 317.5, 0, -30)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass126" type="Area3D" parent="TallGrass" unique_id=628075625]
+[node name="Grass125" type="Area3D" parent="TallGrass" unique_id=448029960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 317.5, 0, -14)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass127" type="Area3D" parent="TallGrass" unique_id=465073524]
+[node name="Grass126" type="Area3D" parent="TallGrass" unique_id=1532810545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 327.5, 0, 49)
 script = ExtResource("5")
 size = Vector2(6, 6)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass128" type="Area3D" parent="TallGrass" unique_id=1480129608]
+[node name="Grass127" type="Area3D" parent="TallGrass" unique_id=1027775441]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 263.5, 0, -6)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass129" type="Area3D" parent="TallGrass" unique_id=1385922786]
+[node name="Grass128" type="Area3D" parent="TallGrass" unique_id=388956080]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 461.5, 0, 16)
 script = ExtResource("5")
 size = Vector2(10, 4)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass130" type="Area3D" parent="TallGrass" unique_id=913512484]
+[node name="Grass129" type="Area3D" parent="TallGrass" unique_id=2014327629]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 342.5, 0, -44)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass131" type="Area3D" parent="TallGrass" unique_id=1081477764]
+[node name="Grass130" type="Area3D" parent="TallGrass" unique_id=1686539313]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 380.5, 0, -12)
 script = ExtResource("5")
 size = Vector2(8, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass132" type="Area3D" parent="TallGrass" unique_id=2114619805]
+[node name="Grass131" type="Area3D" parent="TallGrass" unique_id=1737794006]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 327.5, 0, 40)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass133" type="Area3D" parent="TallGrass" unique_id=1294531264]
+[node name="Grass132" type="Area3D" parent="TallGrass" unique_id=583013275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 354.5, 0, 41)
 script = ExtResource("5")
 size = Vector2(4, 6)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass134" type="Area3D" parent="TallGrass" unique_id=221803019]
+[node name="Grass133" type="Area3D" parent="TallGrass" unique_id=2134690976]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 362.5, 0, -29)
 script = ExtResource("5")
 size = Vector2(4, 6)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass135" type="Area3D" parent="TallGrass" unique_id=1949160060]
+[node name="Grass134" type="Area3D" parent="TallGrass" unique_id=1625341656]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 404.5, 0, 8)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass136" type="Area3D" parent="TallGrass" unique_id=250777402]
+[node name="Grass135" type="Area3D" parent="TallGrass" unique_id=336245957]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 360.5, 0, -38)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass137" type="Area3D" parent="TallGrass" unique_id=1807147942]
+[node name="Grass136" type="Area3D" parent="TallGrass" unique_id=800143850]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 278.5, 0, -4)
 script = ExtResource("5")
 size = Vector2(4, 8)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass138" type="Area3D" parent="TallGrass" unique_id=1358689741]
+[node name="Grass137" type="Area3D" parent="TallGrass" unique_id=1788072990]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 244.5, 0, 22)
 script = ExtResource("5")
 size = Vector2(4, 8)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass139" type="Area3D" parent="TallGrass" unique_id=744334952]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 355.5, 0, 14)
+[node name="Grass138" type="Area3D" parent="TallGrass" unique_id=1836631563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 353.5, 0, 14)
 script = ExtResource("5")
+size = Vector2(2, 4)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass140" type="Area3D" parent="TallGrass" unique_id=537030988]
+[node name="Grass139" type="Area3D" parent="TallGrass" unique_id=951118104]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 291.5, 0, 23)
 script = ExtResource("5")
 size = Vector2(6, 6)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass141" type="Area3D" parent="TallGrass" unique_id=1146243296]
+[node name="Grass140" type="Area3D" parent="TallGrass" unique_id=144150605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 317.5, 0, -6)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass142" type="Area3D" parent="TallGrass" unique_id=1954077278]
+[node name="Grass141" type="Area3D" parent="TallGrass" unique_id=1003566184]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 388.5, 0, 15)
 script = ExtResource("5")
 size = Vector2(8, 6)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass143" type="Area3D" parent="TallGrass" unique_id=1706506889]
+[node name="Grass142" type="Area3D" parent="TallGrass" unique_id=812191104]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 284.5, 0, 26)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass144" type="Area3D" parent="TallGrass" unique_id=1253601682]
+[node name="Grass143" type="Area3D" parent="TallGrass" unique_id=266393183]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 419.5, 0, 21)
 script = ExtResource("5")
 size = Vector2(6, 6)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass145" type="Area3D" parent="TallGrass" unique_id=1370845380]
+[node name="Grass144" type="Area3D" parent="TallGrass" unique_id=1763860214]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 390.5, 0, 50)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass146" type="Area3D" parent="TallGrass" unique_id=404310316]
+[node name="Grass145" type="Area3D" parent="TallGrass" unique_id=704239545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 234.5, 0, 1)
 script = ExtResource("5")
 size = Vector2(4, 6)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass147" type="Area3D" parent="TallGrass" unique_id=401244470]
+[node name="Grass146" type="Area3D" parent="TallGrass" unique_id=1423953927]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 318.5, 0, -24)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass148" type="Area3D" parent="TallGrass" unique_id=2097361135]
+[node name="Grass147" type="Area3D" parent="TallGrass" unique_id=428361632]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 404.5, 0, -14)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass149" type="Area3D" parent="TallGrass" unique_id=661478615]
+[node name="Grass148" type="Area3D" parent="TallGrass" unique_id=1477794861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240.5, 0, 4)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass150" type="Area3D" parent="TallGrass" unique_id=1458867387]
+[node name="Grass149" type="Area3D" parent="TallGrass" unique_id=892006414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 420.5, 0, 6)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass151" type="Area3D" parent="TallGrass" unique_id=289306509]
+[node name="Grass150" type="Area3D" parent="TallGrass" unique_id=1839566359]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 388.5, 0, -24)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass152" type="Area3D" parent="TallGrass" unique_id=733734473]
+[node name="Grass151" type="Area3D" parent="TallGrass" unique_id=1776248547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 390.5, 0, -38)
 script = ExtResource("5")
 size = Vector2(4, 8)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass153" type="Area3D" parent="TallGrass" unique_id=2765372]
+[node name="Grass152" type="Area3D" parent="TallGrass" unique_id=906696968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 337.5, 0, -20)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass154" type="Area3D" parent="TallGrass" unique_id=1731617419]
+[node name="Grass153" type="Area3D" parent="TallGrass" unique_id=198931102]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 345.5, 0, 38)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass155" type="Area3D" parent="TallGrass" unique_id=755951133]
+[node name="Grass154" type="Area3D" parent="TallGrass" unique_id=919161190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 336.5, 0, 52)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass156" type="Area3D" parent="TallGrass" unique_id=1650418344]
+[node name="Grass155" type="Area3D" parent="TallGrass" unique_id=672943638]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 356.5, 0, -50)
 script = ExtResource("5")
 size = Vector2(8, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass157" type="Area3D" parent="TallGrass" unique_id=772319852]
+[node name="Grass156" type="Area3D" parent="TallGrass" unique_id=2045124132]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 333.5, 0, 27)
 script = ExtResource("5")
 size = Vector2(6, 6)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass158" type="Area3D" parent="TallGrass" unique_id=655196429]
+[node name="Grass157" type="Area3D" parent="TallGrass" unique_id=1470838652]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 348.5, 0, 10)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass159" type="Area3D" parent="TallGrass" unique_id=825267019]
+[node name="Grass158" type="Area3D" parent="TallGrass" unique_id=1457858395]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 237.5, 0, 36)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass160" type="Area3D" parent="TallGrass" unique_id=1957318405]
+[node name="Grass159" type="Area3D" parent="TallGrass" unique_id=2086468020]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 413.5, 0, -1)
 script = ExtResource("5")
 size = Vector2(6, 6)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass161" type="Area3D" parent="TallGrass" unique_id=32354162]
+[node name="Grass160" type="Area3D" parent="TallGrass" unique_id=832321524]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 388.5, 0, -14)
 script = ExtResource("5")
 size = Vector2(4, 8)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass162" type="Area3D" parent="TallGrass" unique_id=1181632139]
+[node name="Grass161" type="Area3D" parent="TallGrass" unique_id=1992398952]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 381.5, 0, -18)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass163" type="Area3D" parent="TallGrass" unique_id=463598871]
+[node name="Grass162" type="Area3D" parent="TallGrass" unique_id=1342087598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 296.5, 0, 2)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass164" type="Area3D" parent="TallGrass" unique_id=584622246]
+[node name="Grass163" type="Area3D" parent="TallGrass" unique_id=213385917]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350.5, 0, -13)
 script = ExtResource("5")
 size = Vector2(4, 6)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass165" type="Area3D" parent="TallGrass" unique_id=1263103326]
+[node name="Grass164" type="Area3D" parent="TallGrass" unique_id=1511176426]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 333.5, 0, 34)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass166" type="Area3D" parent="TallGrass" unique_id=75829133]
+[node name="Grass165" type="Area3D" parent="TallGrass" unique_id=1087596919]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 357.5, 0, -18)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass167" type="Area3D" parent="TallGrass" unique_id=175720644]
+[node name="Grass166" type="Area3D" parent="TallGrass" unique_id=2012683416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 293.5, 0, 16)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass168" type="Area3D" parent="TallGrass" unique_id=319366980]
+[node name="Grass167" type="Area3D" parent="TallGrass" unique_id=1992730606]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 368.5, 0, -32)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass169" type="Area3D" parent="TallGrass" unique_id=1244535007]
+[node name="Grass168" type="Area3D" parent="TallGrass" unique_id=2053210744]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 382.5, 0, 8)
 script = ExtResource("5")
 size = Vector2(8, 4)
 encounter_table = "res://data/encounters/safari_center.json"
 
-[node name="Grass170" type="Area3D" parent="TallGrass" unique_id=1420944070]
+[node name="Grass169" type="Area3D" parent="TallGrass" unique_id=1649368529]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 278.5, 0, 36)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass171" type="Area3D" parent="TallGrass" unique_id=154938810]
+[node name="Grass170" type="Area3D" parent="TallGrass" unique_id=115377897]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350.5, 0, -29)
 script = ExtResource("5")
 size = Vector2(4, 6)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass172" type="Area3D" parent="TallGrass" unique_id=2121283469]
+[node name="Grass171" type="Area3D" parent="TallGrass" unique_id=2024731237]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 464.5, 0, 30)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass173" type="Area3D" parent="TallGrass" unique_id=1280228797]
+[node name="Grass172" type="Area3D" parent="TallGrass" unique_id=1022246779]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 324.5, 0, -35)
 script = ExtResource("5")
 size = Vector2(4, 6)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass174" type="Area3D" parent="TallGrass" unique_id=576257575]
+[node name="Grass173" type="Area3D" parent="TallGrass" unique_id=131846968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 296.5, 0, -6)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass175" type="Area3D" parent="TallGrass" unique_id=1414982766]
+[node name="Grass174" type="Area3D" parent="TallGrass" unique_id=1667516961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 328.5, 0, 2)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass176" type="Area3D" parent="TallGrass" unique_id=288544417]
+[node name="Grass175" type="Area3D" parent="TallGrass" unique_id=770950749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 247.5, 0, 4)
 script = ExtResource("5")
 encounter_table = "res://data/encounters/safari_west.json"
 
-[node name="Grass177" type="Area3D" parent="TallGrass" unique_id=2118968779]
+[node name="Grass176" type="Area3D" parent="TallGrass" unique_id=1277816617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 448.5, 0, -12)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass178" type="Area3D" parent="TallGrass" unique_id=611236588]
+[node name="Grass177" type="Area3D" parent="TallGrass" unique_id=30524586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 366.5, 0, -38)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass179" type="Area3D" parent="TallGrass" unique_id=2081326281]
+[node name="Grass178" type="Area3D" parent="TallGrass" unique_id=1799684545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 396.5, 0, -14)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_east.json"
 
-[node name="Grass180" type="Area3D" parent="TallGrass" unique_id=139666747]
+[node name="Grass179" type="Area3D" parent="TallGrass" unique_id=815471302]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 362.5, 0, -44)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="Grass181" type="Area3D" parent="TallGrass" unique_id=302741853]
+[node name="Grass180" type="Area3D" parent="TallGrass" unique_id=979490959]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 324.5, 0, -52)
 script = ExtResource("5")
 size = Vector2(4, 4)
 encounter_table = "res://data/encounters/safari_north.json"
 
-[node name="SpawnZones" type="Node3D" parent="." unique_id=1320132991]
+[node name="SpawnZones" type="Node3D" parent="." unique_id=813987467]
 
-[node name="SzCenter1" type="Node3D" parent="SpawnZones" unique_id=1888906532]
+[node name="SzCenter1" type="Node3D" parent="SpawnZones" unique_id=1303139070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340.5, 0, 10)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzCenter2" type="Node3D" parent="SpawnZones" unique_id=1569556014]
+[node name="SzCenter2" type="Node3D" parent="SpawnZones" unique_id=4819609]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352.5, 1.6, 10)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzCenter3" type="Node3D" parent="SpawnZones" unique_id=1331262459]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 364.5, 0, 10)
-script = ExtResource("6")
-encounter_table = "res://data/encounters/safari_center.json"
-size = Vector2(9, 9)
-max_alive = 2
-
-[node name="SzCenter4" type="Node3D" parent="SpawnZones" unique_id=821583558]
+[node name="SzCenter4" type="Node3D" parent="SpawnZones" unique_id=392780480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 376.5, 0, 10)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzCenter5" type="Node3D" parent="SpawnZones" unique_id=247816221]
+[node name="SzCenter5" type="Node3D" parent="SpawnZones" unique_id=1008032134]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 328.5, 0, 22)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzCenter6" type="Node3D" parent="SpawnZones" unique_id=1748716018]
+[node name="SzCenter6" type="Node3D" parent="SpawnZones" unique_id=728150799]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340.5, 0, 22)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzCenter7" type="Node3D" parent="SpawnZones" unique_id=2007839432]
+[node name="SzCenter7" type="Node3D" parent="SpawnZones" unique_id=1628929568]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 388.5, 1.6, 22)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzCenter8" type="Node3D" parent="SpawnZones" unique_id=2006691647]
+[node name="SzCenter8" type="Node3D" parent="SpawnZones" unique_id=66766403]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 328.5, 0, 34)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzCenter9" type="Node3D" parent="SpawnZones" unique_id=543794863]
+[node name="SzCenter9" type="Node3D" parent="SpawnZones" unique_id=933121466]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340.5, 0, 34)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzCenter10" type="Node3D" parent="SpawnZones" unique_id=1086420696]
+[node name="SzCenter10" type="Node3D" parent="SpawnZones" unique_id=138857907]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 376.5, 0, 34)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzCenter11" type="Node3D" parent="SpawnZones" unique_id=1370452866]
+[node name="SzCenter11" type="Node3D" parent="SpawnZones" unique_id=749746043]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 388.5, 0, 34)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzCenter12" type="Node3D" parent="SpawnZones" unique_id=964765394]
+[node name="SzCenter12" type="Node3D" parent="SpawnZones" unique_id=420592633]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 328.5, 0, 46)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzCenter13" type="Node3D" parent="SpawnZones" unique_id=1182274296]
+[node name="SzCenter13" type="Node3D" parent="SpawnZones" unique_id=1567104220]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340.5, 0, 46)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzCenter14" type="Node3D" parent="SpawnZones" unique_id=1645088289]
+[node name="SzCenter14" type="Node3D" parent="SpawnZones" unique_id=375928229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352.5, 0, 46)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzCenter15" type="Node3D" parent="SpawnZones" unique_id=845993271]
+[node name="SzCenter15" type="Node3D" parent="SpawnZones" unique_id=1189232002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 376.5, 0, 46)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzCenter16" type="Node3D" parent="SpawnZones" unique_id=1297117474]
+[node name="SzCenter16" type="Node3D" parent="SpawnZones" unique_id=1233531878]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 388.5, 0, 46)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth17" type="Node3D" parent="SpawnZones" unique_id=1386397945]
+[node name="SzNorth17" type="Node3D" parent="SpawnZones" unique_id=786663944]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320.5, 0, -48)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth18" type="Node3D" parent="SpawnZones" unique_id=187603937]
+[node name="SzNorth18" type="Node3D" parent="SpawnZones" unique_id=13870541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 332.5, 0, -48)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth19" type="Node3D" parent="SpawnZones" unique_id=1653519085]
+[node name="SzNorth19" type="Node3D" parent="SpawnZones" unique_id=325863668]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344.5, 1.6, -48)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth20" type="Node3D" parent="SpawnZones" unique_id=1884513078]
+[node name="SzNorth20" type="Node3D" parent="SpawnZones" unique_id=1083640484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 368.5, 0, -48)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth21" type="Node3D" parent="SpawnZones" unique_id=896022048]
+[node name="SzNorth21" type="Node3D" parent="SpawnZones" unique_id=203706943]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 380.5, 0, -48)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth22" type="Node3D" parent="SpawnZones" unique_id=90826615]
+[node name="SzNorth22" type="Node3D" parent="SpawnZones" unique_id=765619067]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320.5, 1.6, -36)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth23" type="Node3D" parent="SpawnZones" unique_id=1255118492]
+[node name="SzNorth23" type="Node3D" parent="SpawnZones" unique_id=1250257649]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344.5, 0, -36)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth24" type="Node3D" parent="SpawnZones" unique_id=1576327040]
+[node name="SzNorth24" type="Node3D" parent="SpawnZones" unique_id=744938421]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 356.5, 1.6, -36)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth25" type="Node3D" parent="SpawnZones" unique_id=911451343]
+[node name="SzNorth25" type="Node3D" parent="SpawnZones" unique_id=702896631]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 368.5, 1.6, -36)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth26" type="Node3D" parent="SpawnZones" unique_id=1620453868]
+[node name="SzNorth26" type="Node3D" parent="SpawnZones" unique_id=99435061]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 380.5, 0, -36)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth27" type="Node3D" parent="SpawnZones" unique_id=1557452429]
+[node name="SzNorth27" type="Node3D" parent="SpawnZones" unique_id=1518039221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344.5, 0, -24)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth28" type="Node3D" parent="SpawnZones" unique_id=488915345]
+[node name="SzNorth28" type="Node3D" parent="SpawnZones" unique_id=268970814]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 356.5, 0, -24)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth29" type="Node3D" parent="SpawnZones" unique_id=197277919]
+[node name="SzNorth29" type="Node3D" parent="SpawnZones" unique_id=2080219210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 368.5, 0, -24)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth30" type="Node3D" parent="SpawnZones" unique_id=1231686244]
+[node name="SzNorth30" type="Node3D" parent="SpawnZones" unique_id=1275931463]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 380.5, 0, -24)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth31" type="Node3D" parent="SpawnZones" unique_id=1387327853]
+[node name="SzNorth31" type="Node3D" parent="SpawnZones" unique_id=780894907]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320.5, 0, -12)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth32" type="Node3D" parent="SpawnZones" unique_id=799179492]
+[node name="SzNorth32" type="Node3D" parent="SpawnZones" unique_id=1813633005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 344.5, 1.6, -12)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth33" type="Node3D" parent="SpawnZones" unique_id=1078607226]
+[node name="SzNorth33" type="Node3D" parent="SpawnZones" unique_id=182288787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 356.5, 0, -12)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth34" type="Node3D" parent="SpawnZones" unique_id=682125174]
+[node name="SzNorth34" type="Node3D" parent="SpawnZones" unique_id=1297181008]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 368.5, 0, -12)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth35" type="Node3D" parent="SpawnZones" unique_id=217091870]
+[node name="SzNorth35" type="Node3D" parent="SpawnZones" unique_id=1283869683]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 380.5, 0, -12)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth36" type="Node3D" parent="SpawnZones" unique_id=776406980]
+[node name="SzNorth36" type="Node3D" parent="SpawnZones" unique_id=246081243]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 320.5, 0, 0)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth37" type="Node3D" parent="SpawnZones" unique_id=911914790]
+[node name="SzNorth37" type="Node3D" parent="SpawnZones" unique_id=827015522]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 356.5, 0, 0)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth38" type="Node3D" parent="SpawnZones" unique_id=809842980]
+[node name="SzNorth38" type="Node3D" parent="SpawnZones" unique_id=327598387]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 368.5, 0, 0)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzNorth39" type="Node3D" parent="SpawnZones" unique_id=2041020501]
+[node name="SzNorth39" type="Node3D" parent="SpawnZones" unique_id=768259878]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 380.5, 0, 0)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzEast40" type="Node3D" parent="SpawnZones" unique_id=2039825877]
+[node name="SzEast40" type="Node3D" parent="SpawnZones" unique_id=357877785]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 410.5, 1.6, -10)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzEast41" type="Node3D" parent="SpawnZones" unique_id=964999670]
+[node name="SzEast41" type="Node3D" parent="SpawnZones" unique_id=460958328]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 422.5, 1.6, -10)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzEast42" type="Node3D" parent="SpawnZones" unique_id=1577502770]
+[node name="SzEast42" type="Node3D" parent="SpawnZones" unique_id=1344249885]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 434.5, 0, -10)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzEast43" type="Node3D" parent="SpawnZones" unique_id=782142460]
+[node name="SzEast43" type="Node3D" parent="SpawnZones" unique_id=1704266115]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 446.5, 1.6, -10)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzEast44" type="Node3D" parent="SpawnZones" unique_id=527482699]
+[node name="SzEast44" type="Node3D" parent="SpawnZones" unique_id=640624458]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 458.5, 0, -10)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzEast45" type="Node3D" parent="SpawnZones" unique_id=528641291]
+[node name="SzEast45" type="Node3D" parent="SpawnZones" unique_id=1896677807]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 410.5, 0, 2)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzEast46" type="Node3D" parent="SpawnZones" unique_id=1535526390]
+[node name="SzEast46" type="Node3D" parent="SpawnZones" unique_id=1962137963]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 422.5, 0, 2)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzEast47" type="Node3D" parent="SpawnZones" unique_id=1766725742]
+[node name="SzEast47" type="Node3D" parent="SpawnZones" unique_id=1991490293]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 410.5, 0, 14)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzEast48" type="Node3D" parent="SpawnZones" unique_id=1260977783]
+[node name="SzEast48" type="Node3D" parent="SpawnZones" unique_id=426302860]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 422.5, 0, 14)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzEast49" type="Node3D" parent="SpawnZones" unique_id=2096925097]
+[node name="SzEast49" type="Node3D" parent="SpawnZones" unique_id=283496827]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 458.5, 0, 14)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzEast50" type="Node3D" parent="SpawnZones" unique_id=706459653]
+[node name="SzEast50" type="Node3D" parent="SpawnZones" unique_id=729113250]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 422.5, 1.6, 26)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzEast51" type="Node3D" parent="SpawnZones" unique_id=408963411]
+[node name="SzEast51" type="Node3D" parent="SpawnZones" unique_id=1670104710]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 434.5, 1.6, 26)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzEast52" type="Node3D" parent="SpawnZones" unique_id=928733253]
+[node name="SzEast52" type="Node3D" parent="SpawnZones" unique_id=1912625641]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 446.5, 0, 26)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzEast53" type="Node3D" parent="SpawnZones" unique_id=1328748664]
+[node name="SzEast53" type="Node3D" parent="SpawnZones" unique_id=571937420]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 458.5, 0, 26)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzWest54" type="Node3D" parent="SpawnZones" unique_id=579535452]
+[node name="SzWest54" type="Node3D" parent="SpawnZones" unique_id=1319367453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 274.5, 0, -8)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_west.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzWest55" type="Node3D" parent="SpawnZones" unique_id=2080450776]
+[node name="SzWest55" type="Node3D" parent="SpawnZones" unique_id=1897578591]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 238.5, 0, 4)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_west.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzWest56" type="Node3D" parent="SpawnZones" unique_id=1531856073]
+[node name="SzWest56" type="Node3D" parent="SpawnZones" unique_id=1812870283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250.5, 0, 4)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_west.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzWest57" type="Node3D" parent="SpawnZones" unique_id=969935151]
+[node name="SzWest57" type="Node3D" parent="SpawnZones" unique_id=866067327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 262.5, 0, 4)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_west.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzWest58" type="Node3D" parent="SpawnZones" unique_id=1071715640]
+[node name="SzWest58" type="Node3D" parent="SpawnZones" unique_id=749142088]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 274.5, 0, 4)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_west.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzWest59" type="Node3D" parent="SpawnZones" unique_id=274870039]
+[node name="SzWest59" type="Node3D" parent="SpawnZones" unique_id=1297376732]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 274.5, 0, 16)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_west.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzWest60" type="Node3D" parent="SpawnZones" unique_id=1721582500]
+[node name="SzWest60" type="Node3D" parent="SpawnZones" unique_id=301460060]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 238.5, 0, 28)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_west.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzWest61" type="Node3D" parent="SpawnZones" unique_id=32249434]
+[node name="SzWest61" type="Node3D" parent="SpawnZones" unique_id=1960984235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250.5, 1.6, 28)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_west.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzWest62" type="Node3D" parent="SpawnZones" unique_id=174566256]
+[node name="SzWest62" type="Node3D" parent="SpawnZones" unique_id=238540730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 262.5, 1.6, 28)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_west.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzWest63" type="Node3D" parent="SpawnZones" unique_id=195111901]
+[node name="SzWest63" type="Node3D" parent="SpawnZones" unique_id=2133547709]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 274.5, 1.6, 28)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_west.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzWest64" type="Node3D" parent="SpawnZones" unique_id=1543234488]
+[node name="SzWest64" type="Node3D" parent="SpawnZones" unique_id=1424782326]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 286.5, 0, 28)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_west.json"
 size = Vector2(9, 9)
 max_alive = 2
 
-[node name="SzPond1" type="Node3D" parent="SpawnZones" unique_id=181571696]
+[node name="SzPond1" type="Node3D" parent="SpawnZones" unique_id=557419720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 334.5, 0, -36)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
@@ -1608,7 +1604,7 @@ size = Vector2(6, 10)
 max_alive = 2
 mode = "swim"
 
-[node name="SzPond2" type="Node3D" parent="SpawnZones" unique_id=1231332819]
+[node name="SzPond2" type="Node3D" parent="SpawnZones" unique_id=1703612902]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 326.5, 0, -24)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
@@ -1616,7 +1612,7 @@ size = Vector2(6, 10)
 max_alive = 2
 mode = "swim"
 
-[node name="SzPond3" type="Node3D" parent="SpawnZones" unique_id=958274592]
+[node name="SzPond3" type="Node3D" parent="SpawnZones" unique_id=2054746488]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 334.5, 0, -7)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_north.json"
@@ -1624,7 +1620,7 @@ size = Vector2(6, 8)
 max_alive = 2
 mode = "swim"
 
-[node name="SzPond4" type="Node3D" parent="SpawnZones" unique_id=961729726]
+[node name="SzPond4" type="Node3D" parent="SpawnZones" unique_id=1144315577]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 438.5, 0, 4)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
@@ -1632,7 +1628,7 @@ size = Vector2(18, 4)
 max_alive = 2
 mode = "swim"
 
-[node name="SzPond5" type="Node3D" parent="SpawnZones" unique_id=2144583331]
+[node name="SzPond5" type="Node3D" parent="SpawnZones" unique_id=1806559618]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 436.5, 0, 7)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
@@ -1640,7 +1636,7 @@ size = Vector2(14, 4)
 max_alive = 1
 mode = "swim"
 
-[node name="SzPond6" type="Node3D" parent="SpawnZones" unique_id=755126405]
+[node name="SzPond6" type="Node3D" parent="SpawnZones" unique_id=1922101551]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 243.5, 0, 12)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_west.json"
@@ -1648,7 +1644,7 @@ size = Vector2(20, 6)
 max_alive = 2
 mode = "swim"
 
-[node name="SzPond7" type="Node3D" parent="SpawnZones" unique_id=45522889]
+[node name="SzPond7" type="Node3D" parent="SpawnZones" unique_id=1956303001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 442.5, 0, 12)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
@@ -1656,7 +1652,7 @@ size = Vector2(4, 6)
 max_alive = 1
 mode = "swim"
 
-[node name="SzPond8" type="Node3D" parent="SpawnZones" unique_id=518510680]
+[node name="SzPond8" type="Node3D" parent="SpawnZones" unique_id=159980026]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 434.5, 0, 14)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
@@ -1664,7 +1660,7 @@ size = Vector2(10, 4)
 max_alive = 2
 mode = "swim"
 
-[node name="SzPond9" type="Node3D" parent="SpawnZones" unique_id=175933171]
+[node name="SzPond9" type="Node3D" parent="SpawnZones" unique_id=1305754134]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 446.5, 0, 14)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_east.json"
@@ -1672,7 +1668,7 @@ size = Vector2(4, 4)
 max_alive = 1
 mode = "swim"
 
-[node name="SzPond10" type="Node3D" parent="SpawnZones" unique_id=148439484]
+[node name="SzPond10" type="Node3D" parent="SpawnZones" unique_id=1475037981]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 358.5, 0, 22)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
@@ -1680,7 +1676,7 @@ size = Vector2(30, 4)
 max_alive = 2
 mode = "swim"
 
-[node name="SzPond11" type="Node3D" parent="SpawnZones" unique_id=1808730438]
+[node name="SzPond11" type="Node3D" parent="SpawnZones" unique_id=1526348020]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 346.5, 0, 28)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
@@ -1688,7 +1684,7 @@ size = Vector2(6, 6)
 max_alive = 2
 mode = "swim"
 
-[node name="SzPond12" type="Node3D" parent="SpawnZones" unique_id=1076938373]
+[node name="SzPond12" type="Node3D" parent="SpawnZones" unique_id=1939831858]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 370.5, 0, 28)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
@@ -1696,7 +1692,7 @@ size = Vector2(6, 6)
 max_alive = 2
 mode = "swim"
 
-[node name="SzPond13" type="Node3D" parent="SpawnZones" unique_id=412185044]
+[node name="SzPond13" type="Node3D" parent="SpawnZones" unique_id=1159961195]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 358.5, 0, 30)
 script = ExtResource("6")
 encounter_table = "res://data/encounters/safari_center.json"
@@ -1704,207 +1700,215 @@ size = Vector2(14, 4)
 max_alive = 2
 mode = "swim"
 
-[node name="NPCs" type="Node3D" parent="." unique_id=1437137260]
+[node name="NPCs" type="Node3D" parent="." unique_id=678082715]
 
-[node name="Signs" type="Node3D" parent="." unique_id=2095283764]
+[node name="Trainer_Lance" parent="NPCs" unique_id=1581907509 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 367.5, 0, 18.5)
+script = ExtResource("8")
+trainer_id = "e4_lance"
+sight = 0.0
+sprite_sheet = ExtResource("9")
+requires_flag = "league_champion"
 
-[node name="SzCenterRest" type="Node3D" parent="Signs" unique_id=1655655800]
+[node name="Signs" type="Node3D" parent="." unique_id=774709803]
+
+[node name="SzCenterRest" type="Node3D" parent="Signs" unique_id=966765224]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 367.5, 0, 47)
-script = ExtResource("7")
+script = ExtResource("10")
 lines = PackedStringArray("REST HOUSE")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SzCenterTips" type="Node3D" parent="Signs" unique_id=1090413681]
+[node name="SzCenterTips" type="Node3D" parent="Signs" unique_id=1761093055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 357.5, 0, 49)
-script = ExtResource("7")
+script = ExtResource("10")
 lines = PackedStringArray("TRAINER TIPS", "Press START to check remaining time.")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SzCenterArea" type="Node3D" parent="Signs" unique_id=662806584]
+[node name="SzCenterArea" type="Node3D" parent="Signs" unique_id=1396619735]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 373.5, 0, 35)
-script = ExtResource("7")
+script = ExtResource("10")
 lines = PackedStringArray("CENTER AREA")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SzEastArea" type="Node3D" parent="Signs" unique_id=1657510509]
+[node name="SzEastArea" type="Node3D" parent="Signs" unique_id=414492968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 413.5, 0, 27)
-script = ExtResource("7")
+script = ExtResource("10")
 lines = PackedStringArray("AREA 1", "WEST: CENTER AREA")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SzEastRest" type="Node3D" parent="Signs" unique_id=475087526]
+[node name="SzEastRest" type="Node3D" parent="Signs" unique_id=530173872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 463.5, 0, 3)
-script = ExtResource("7")
+script = ExtResource("10")
 lines = PackedStringArray("REST HOUSE")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SzEastTips" type="Node3D" parent="Signs" unique_id=796286493]
+[node name="SzEastTips" type="Node3D" parent="Signs" unique_id=816390336]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 411.5, 0, -11)
-script = ExtResource("7")
+script = ExtResource("10")
 lines = PackedStringArray("TRAINER TIPS", "The remaining time declines only while you walk.")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SzNorthTips1" type="Node3D" parent="Signs" unique_id=423071741]
+[node name="SzNorthTips1" type="Node3D" parent="Signs" unique_id=2065097824]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 323.5, 0, -9)
-script = ExtResource("7")
+script = ExtResource("10")
 lines = PackedStringArray("TRAINER TIPS", "The SECRET HOUSE is still ahead.")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SzNorthArea" type="Node3D" parent="Signs" unique_id=902874106]
+[node name="SzNorthArea" type="Node3D" parent="Signs" unique_id=369469002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 343.5, 0, -1)
-script = ExtResource("7")
+script = ExtResource("10")
 lines = PackedStringArray("AREA 2")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SzNorthTips2" type="Node3D" parent="Signs" unique_id=230021233]
+[node name="SzNorthTips2" type="Node3D" parent="Signs" unique_id=2127758103]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 355.5, 0, 1)
-script = ExtResource("7")
+script = ExtResource("10")
 lines = PackedStringArray("TRAINER TIPS", "POKéMON hide in tall grass.", "Zigzag through grassy areas to flush them out.")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SzNorthTips3" type="Node3D" parent="Signs" unique_id=1613042236]
+[node name="SzNorthTips3" type="Node3D" parent="Signs" unique_id=906287766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 365.5, 0, -7)
-script = ExtResource("7")
+script = ExtResource("10")
 lines = PackedStringArray("TRAINER TIPS", "Win a free prize for finding the SECRET HOUSE.")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SzNorthRest" type="Node3D" parent="Signs" unique_id=332175263]
+[node name="SzNorthRest" type="Node3D" parent="Signs" unique_id=1785122340]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 385.5, 0, -45)
-script = ExtResource("7")
+script = ExtResource("10")
 lines = PackedStringArray("REST HOUSE")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SzWestNotice" type="Node3D" parent="Signs" unique_id=1600515248]
+[node name="SzWestNotice" type="Node3D" parent="Signs" unique_id=998783131]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 273.5, 0, -5)
-script = ExtResource("7")
+script = ExtResource("10")
 lines = PackedStringArray("REQUEST NOTICE", "Please find the SAFARI WARDEN\'s lost GOLD TEETH.", "They\'re around here somewhere.", "Reward offered!\nContact: WARDEN")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SzWestTips" type="Node3D" parent="Signs" unique_id=1838563200]
+[node name="SzWestTips" type="Node3D" parent="Signs" unique_id=66062652]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 291.5, 0, -3)
-script = ExtResource("7")
+script = ExtResource("10")
 lines = PackedStringArray("TRAINER TIPS", "Zone Exploration Campaign!\nThe Search for the SECRET HOUSE!")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SzWestArea" type="Node3D" parent="Signs" unique_id=1813744821]
+[node name="SzWestArea" type="Node3D" parent="Signs" unique_id=793866095]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 289.5, 0, 29)
-script = ExtResource("7")
+script = ExtResource("10")
 lines = PackedStringArray("AREA 3", "EAST: CENTER AREA")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="SzWestRest" type="Node3D" parent="Signs" unique_id=436088489]
+[node name="SzWestRest" type="Node3D" parent="Signs" unique_id=1774164444]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 263.5, 0, 15)
-script = ExtResource("7")
+script = ExtResource("10")
 lines = PackedStringArray("REST HOUSE")
 model = "hgss/fuchsia_city/sign_board"
 model_scale = 0.8
 
-[node name="Items" type="Node3D" parent="." unique_id=511500291]
+[node name="Items" type="Node3D" parent="." unique_id=235223790]
 
-[node name="Item_sz_item_0_nugget" type="Node3D" parent="Items" unique_id=873018505]
+[node name="Item_sz_item_0_nugget" type="Node3D" parent="Items" unique_id=1319297739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 355.5, 0, 25)
-script = ExtResource("8")
+script = ExtResource("11")
 uid = "sz_item_0_nugget"
 item_id = "nugget"
 
-[node name="Item_sz_item_1_leaf_stone" type="Node3D" parent="Items" unique_id=1805576488]
+[node name="Item_sz_item_1_leaf_stone" type="Node3D" parent="Items" unique_id=962235732]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 361.5, 0, 25)
-script = ExtResource("8")
+script = ExtResource("11")
 uid = "sz_item_1_leaf_stone"
 item_id = "leaf_stone"
 hidden = true
 
-[node name="Item_sz_item_2_max_potion" type="Node3D" parent="Items" unique_id=362936587]
+[node name="Item_sz_item_2_max_potion" type="Node3D" parent="Items" unique_id=960376117]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 403.5, 0, -3)
-script = ExtResource("8")
+script = ExtResource("11")
 uid = "sz_item_2_max_potion"
 item_id = "max_potion"
 
-[node name="Item_sz_item_3_full_restore" type="Node3D" parent="Items" unique_id=295052688]
+[node name="Item_sz_item_3_full_restore" type="Node3D" parent="Items" unique_id=371061106]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 451.5, 0, 3)
-script = ExtResource("8")
+script = ExtResource("11")
 uid = "sz_item_3_full_restore"
 item_id = "full_restore"
 
-[node name="Item_sz_item_4_tm11" type="Node3D" parent="Items" unique_id=507030825]
+[node name="Item_sz_item_4_tm11" type="Node3D" parent="Items" unique_id=1825844672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 439.5, 0, 9)
-script = ExtResource("8")
+script = ExtResource("11")
 uid = "sz_item_4_tm11"
 item_id = "tm11"
 
-[node name="Item_sz_item_5_leaf_stone" type="Node3D" parent="Items" unique_id=244834860]
+[node name="Item_sz_item_5_leaf_stone" type="Node3D" parent="Items" unique_id=299303797]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 449.5, 0, 7)
-script = ExtResource("8")
+script = ExtResource("11")
 uid = "sz_item_5_leaf_stone"
 item_id = "leaf_stone"
 
-[node name="Item_sz_item_6_protein" type="Node3D" parent="Items" unique_id=1541850146]
+[node name="Item_sz_item_6_protein" type="Node3D" parent="Items" unique_id=2087664874]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 363.5, 0, -53)
-script = ExtResource("8")
+script = ExtResource("11")
 uid = "sz_item_6_protein"
 item_id = "protein"
 
-[node name="Item_sz_item_7_tm47" type="Node3D" parent="Items" unique_id=1363034318]
+[node name="Item_sz_item_7_tm47" type="Node3D" parent="Items" unique_id=734718805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 353.5, 0, -45)
-script = ExtResource("8")
+script = ExtResource("11")
 uid = "sz_item_7_tm47"
 item_id = "tm47"
 
-[node name="Item_sz_item_8_quick_claw" type="Node3D" parent="Items" unique_id=458533248]
+[node name="Item_sz_item_8_quick_claw" type="Node3D" parent="Items" unique_id=1099711569]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 355.5, 0, -29)
-script = ExtResource("8")
+script = ExtResource("11")
 uid = "sz_item_8_quick_claw"
 item_id = "quick_claw"
 
-[node name="Item_sz_item_9_nugget" type="Node3D" parent="Items" unique_id=2143662430]
+[node name="Item_sz_item_9_nugget" type="Node3D" parent="Items" unique_id=2001015146]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275.5, 0, 5)
-script = ExtResource("8")
+script = ExtResource("11")
 uid = "sz_item_9_nugget"
 item_id = "nugget"
 
-[node name="Item_sz_item_10_tm32" type="Node3D" parent="Items" unique_id=814398755]
+[node name="Item_sz_item_10_tm32" type="Node3D" parent="Items" unique_id=86011209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 253.5, 0, 3)
-script = ExtResource("8")
+script = ExtResource("11")
 uid = "sz_item_10_tm32"
 item_id = "tm32"
 
-[node name="Item_sz_item_11_max_potion" type="Node3D" parent="Items" unique_id=2022928453]
+[node name="Item_sz_item_11_max_potion" type="Node3D" parent="Items" unique_id=923639501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 251.5, 0, 31)
-script = ExtResource("8")
+script = ExtResource("11")
 uid = "sz_item_11_max_potion"
 item_id = "max_potion"
 
-[node name="Item_sz_item_12_max_revive" type="Node3D" parent="Items" unique_id=97869945]
+[node name="Item_sz_item_12_max_revive" type="Node3D" parent="Items" unique_id=809353436]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 273.5, 0, 25)
-script = ExtResource("8")
+script = ExtResource("11")
 uid = "sz_item_12_max_revive"
 item_id = "max_revive"
 
-[node name="Item_sz_item_13_revive" type="Node3D" parent="Items" unique_id=275190296]
+[node name="Item_sz_item_13_revive" type="Node3D" parent="Items" unique_id=924333924]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 245.5, 0, -1)
-script = ExtResource("8")
+script = ExtResource("11")
 uid = "sz_item_13_revive"
 item_id = "revive"
 hidden = true
 
-[node name="CutTrees" type="Node3D" parent="." unique_id=1518235779]
+[node name="CutTrees" type="Node3D" parent="." unique_id=204241953]
 
-[node name="Statics" type="Node3D" parent="." unique_id=1143564100]
+[node name="Statics" type="Node3D" parent="." unique_id=1498323604]
 
-[node name="FlagWalls" type="Node3D" parent="." unique_id=473543285]
+[node name="FlagWalls" type="Node3D" parent="." unique_id=1437720032]
 
-[node name="Triggers" type="Node3D" parent="." unique_id=1840117327]
+[node name="Triggers" type="Node3D" parent="." unique_id=463605002]

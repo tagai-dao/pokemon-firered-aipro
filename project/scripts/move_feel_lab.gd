@@ -499,6 +499,8 @@ func _place_and_frame(natural_camera: = false, above: = false) -> void :
 	if _duel_dist <= 0.0:
 		_duel_dist = cam._dist
 	var half: = _gap * 0.5
+	if _move in IN_REACH_18 and not _gap_explicit:
+		half *= Dex.dist_scale
 	if _move in STREAM_MOVES:
 		half = 1.3
 		p.combat.flight = Combatant.Flight.GROUNDED

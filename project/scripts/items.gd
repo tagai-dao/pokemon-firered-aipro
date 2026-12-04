@@ -87,9 +87,44 @@ const HOLD_ITEMS: = ["everstone", "leftovers", "quick_claw", "soothe_bell", "cle
 	"metal_powder", "dragon_fang"]
 
 
+
+
+static func can_use(id: String) -> bool:
+	return not item(id).get("effect", {}).is_empty()
+
+
 static func held_assignable(id: String) -> bool:
 	var pk: = pocket_of(id)
 	return pk == "berries" or pk == "valuable" or HOLD_ITEMS.has(id)
+
+
+
+const TYPE_BOOST: = {"silver_powder": "bug", "poison_barb": "poison", "sharp_beak": "flying",
+	"soft_sand": "ground", "twisted_spoon": "psychic", "hard_stone": "rock", "magnet": "electric",
+	"spell_tag": "ghost", "never_melt_ice": "ice", "dragon_fang": "dragon"}
+const TYPE_BOOST_MULT: = 1.1
+const LEFTOVERS_EVERY: = 2.0
+const LEFTOVERS_FRAC: = 1.0 / 16.0
+const QUICK_CLAW_CD: = 0.8
+const FOCUS_BAND_CHANCE: = 0.1
+const LUCKY_EGG_MULT: = 1.5
+const SOOTHE_BELL_MULT: = 1.5
+const CLEANSE_TAG_SKIP: = 1.0 / 3.0
+
+
+
+static func power_mult(held: String, move_type: String) -> float:
+	return TYPE_BOOST_MULT if TYPE_BOOST.get(held, "") == move_type and move_type != "" else 1.0
+
+
+
+
+static func stat_mult(held: String, species: String, stat: String) -> float:
+	if held == "thick_club" and stat == "atk" and species in ["Cubone", "Marowak"]:
+		return 2.0
+	if held == "metal_powder" and stat == "def" and species == "Ditto":
+		return 2.0
+	return 1.0
 
 
 

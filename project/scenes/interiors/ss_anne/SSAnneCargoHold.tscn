@@ -1,366 +1,205 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://m7wldfr8fec3" path="res://scripts/room.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://dhxtlgh3ex2s2" path="res://assets/textures/interior/floor_grating.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://v721ufpnetbw" path="res://assets/textures/interior/wall_steel.png" id="3"]
-[ext_resource type="Script" uid="uid://d1l5p7hown3so" path="res://scripts/interiors/prop_model.gd" id="4"]
-[ext_resource type="Script" uid="uid://bb4cnwqjekehv" path="res://scripts/prop.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/plant_floor_stone.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/wall_steel.png" id="3"]
+[ext_resource type="Script" path="res://scripts/interiors/prop_model.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/prop.gd" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="6"]
-[ext_resource type="Script" uid="uid://cg51640j4full" path="res://scripts/trainer.gd" id="7"]
-[ext_resource type="Texture2D" uid="uid://voyoq2xgwg3k" path="res://assets/sprites/npc_rocket_m.png" id="8"]
-[ext_resource type="Texture2D" uid="uid://4u7mkc5plswg" path="res://assets/sprites/npc_rocket_f.png" id="9"]
-[ext_resource type="Script" uid="uid://cfra8s1cw4euk" path="res://scripts/world/sign_post.gd" id="10"]
-[ext_resource type="Script" uid="uid://c2emrqjhvd58b" path="res://scripts/world/story_trigger.gd" id="11"]
-[ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="12"]
-[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hd2d/NPC_150_Gym_Leader_Lt_Surge.png" id="7"]
+[ext_resource type="Script" path="res://scripts/trainer.gd" id="8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_rocket_m.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_rocket_f.png" id="10"]
+[ext_resource type="Script" path="res://scripts/world/sign_post.gd" id="11"]
+[ext_resource type="Script" path="res://scripts/world/story_trigger.gd" id="12"]
+[ext_resource type="Script" path="res://scripts/spawn_point.gd" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="14"]
 
-[node name="SSAnneCargoHold" type="Node3D" unique_id=345176847]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1400, 0, 0)
-metadata/music = "music/indoors"
+[node name="SSAnneCargoHold" type="Node3D" unique_id=135220159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1344, 0, 0)
+metadata/music = "music/rocket_hideout"
 
-[node name="Room" type="Node3D" parent="." unique_id=1847499847]
+[node name="Room" type="Node3D" parent="." unique_id=644983526]
 script = ExtResource("1")
-size = Vector2(26, 23)
+size = Vector2(17, 21.5)
 wall_height = 3.4
 floor_texture = ExtResource("2")
-floor_tint = Color(0.52, 0.54, 0.55, 1)
+floor_tint = Color(0.7, 0.71, 0.72, 1)
 wall_texture = ExtResource("3")
-wall_tint = Color(0.52, 0.55, 0.58, 1)
+wall_tint = Color(0.62, 0.64, 0.66, 1)
 exit_width = 0.0
 wainscot_height = 1.0
-wainscot_color = Color(0.28, 0.31, 0.34, 1)
+wainscot_color = Color(0.3, 0.33, 0.36, 1)
 
-[node name="Props" type="Node3D" parent="." unique_id=948479616]
+[node name="Props" type="Node3D" parent="." unique_id=568332361]
 
-[node name="WallA0" type="Node3D" parent="Props" unique_id=1097624477]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.12575, 0, 4)
+[node name="WallA0" type="Node3D" parent="Props" unique_id=107128064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.62575, 0, 3.75)
+script = ExtResource("4")
+base = "res://assets/models/ship_kit/"
+model = "crate06"
+model_scale = 0.65
+
+[node name="WallA1" type="Node3D" parent="Props" unique_id=960699807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.804107, 0, 3.75)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "crate01"
 model_scale = 0.65
 
-[node name="WallA1" type="Node3D" parent="Props" unique_id=370958526]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.375613, 0, 4)
+[node name="WallA2" type="Node3D" parent="Props" unique_id=1796594317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9824643, 0, 3.75)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "crate01"
 model_scale = 0.65
 
-[node name="WallA2" type="Node3D" parent="Props" unique_id=706138892]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.625477, 0, 4)
+[node name="WallA3" type="Node3D" parent="Props" unique_id=558967886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1608214, 0, 3.75)
+script = ExtResource("4")
+base = "res://assets/models/ship_kit/"
+model = "crate06"
+model_scale = 0.65
+
+[node name="WallA4" type="Node3D" parent="Props" unique_id=307195170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33917856, 0, 3.75)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "crate01"
 model_scale = 0.65
 
-[node name="WallA3" type="Node3D" parent="Props" unique_id=149108362]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.875341, 0, 4)
+[node name="WallA5" type="Node3D" parent="Props" unique_id=367718727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4824643, 0, 3.75)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "crate01"
 model_scale = 0.65
 
-[node name="WallA4" type="Node3D" parent="Props" unique_id=1874002427]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1252046, 0, 4)
+[node name="WallA6" type="Node3D" parent="Props" unique_id=113358541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3041072, 0, 3.75)
+script = ExtResource("4")
+base = "res://assets/models/ship_kit/"
+model = "crate06"
+model_scale = 0.65
+
+[node name="WallA7" type="Node3D" parent="Props" unique_id=364854992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.12575, 0, 3.75)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "crate01"
 model_scale = 0.65
 
-[node name="WallA5" type="Node3D" parent="Props" unique_id=895685518]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3750682, 0, 4)
+[node name="WallB0" type="Node3D" parent="Props" unique_id=210322430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.12575, 0, -3.75)
+script = ExtResource("4")
+base = "res://assets/models/ship_kit/"
+model = "crate06"
+model_scale = 0.65
+
+[node name="WallB1" type="Node3D" parent="Props" unique_id=1292831755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3041072, 0, -3.75)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "crate01"
 model_scale = 0.65
 
-[node name="WallA6" type="Node3D" parent="Props" unique_id=1259228346]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6249318, 0, 4)
+[node name="WallB2" type="Node3D" parent="Props" unique_id=924121077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4824643, 0, -3.75)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "crate01"
 model_scale = 0.65
 
-[node name="WallA7" type="Node3D" parent="Props" unique_id=281700422]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12520455, 0, 4)
+[node name="WallB3" type="Node3D" parent="Props" unique_id=2028077836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33917856, 0, -3.75)
+script = ExtResource("4")
+base = "res://assets/models/ship_kit/"
+model = "crate06"
+model_scale = 0.65
+
+[node name="WallB4" type="Node3D" parent="Props" unique_id=161843982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1608214, 0, -3.75)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "crate01"
 model_scale = 0.65
 
-[node name="WallA8" type="Node3D" parent="Props" unique_id=2030466042]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8753409, 0, 4)
+[node name="WallB5" type="Node3D" parent="Props" unique_id=710400554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9824643, 0, -3.75)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "crate01"
 model_scale = 0.65
 
-[node name="WallA9" type="Node3D" parent="Props" unique_id=102354950]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6254773, 0, 4)
+[node name="WallB6" type="Node3D" parent="Props" unique_id=1533473823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.804107, 0, -3.75)
+script = ExtResource("4")
+base = "res://assets/models/ship_kit/"
+model = "crate06"
+model_scale = 0.65
+
+[node name="WallB7" type="Node3D" parent="Props" unique_id=1757669625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.62575, 0, -3.75)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "crate01"
 model_scale = 0.65
 
-[node name="WallA10" type="Node3D" parent="Props" unique_id=811114086]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3756137, 0, 4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-model_scale = 0.65
-
-[node name="WallA11" type="Node3D" parent="Props" unique_id=571415972]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.12575, 0, 4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-model_scale = 0.65
-
-[node name="WallA12" type="Node3D" parent="Props" unique_id=1434864163]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.87425, 0, 4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-model_scale = 0.65
-
-[node name="WallA13" type="Node3D" parent="Props" unique_id=828869531]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.12575, 0, 4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-model_scale = 0.65
-
-[node name="WallB0" type="Node3D" parent="Props" unique_id=768090369]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.12575, 0, -4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-model_scale = 0.65
-
-[node name="WallB1" type="Node3D" parent="Props" unique_id=483447379]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.62575, 0, -4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-model_scale = 0.65
-
-[node name="WallB2" type="Node3D" parent="Props" unique_id=182942491]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.896458, 0, -4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-model_scale = 0.65
-
-[node name="WallB3" type="Node3D" parent="Props" unique_id=1941883370]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1671667, 0, -4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-model_scale = 0.65
-
-[node name="WallB4" type="Node3D" parent="Props" unique_id=1501306001]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.437875, 0, -4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-model_scale = 0.65
-
-[node name="WallB5" type="Node3D" parent="Props" unique_id=1367055385]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7085834, 0, -4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-model_scale = 0.65
-
-[node name="WallB6" type="Node3D" parent="Props" unique_id=1192262756]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.020708334, 0, -4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-model_scale = 0.65
-
-[node name="WallB7" type="Node3D" parent="Props" unique_id=1485771153]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, -4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-model_scale = 0.65
-
-[node name="WallB8" type="Node3D" parent="Props" unique_id=537621616]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4792917, 0, -4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-model_scale = 0.65
-
-[node name="WallB9" type="Node3D" parent="Props" unique_id=1919827963]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2085834, 0, -4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-model_scale = 0.65
-
-[node name="WallB10" type="Node3D" parent="Props" unique_id=1693840014]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.937875, 0, -4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-model_scale = 0.65
-
-[node name="WallB11" type="Node3D" parent="Props" unique_id=159603456]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.667167, 0, -4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-model_scale = 0.65
-
-[node name="WallB12" type="Node3D" parent="Props" unique_id=750721288]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.396459, 0, -4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-model_scale = 0.65
-
-[node name="WallB13" type="Node3D" parent="Props" unique_id=1187921255]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.12575, 0, -4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-model_scale = 0.65
-
-[node name="Gate10" type="Node3D" parent="Props" unique_id=2039200351]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 4.9)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-rot = 90.0
-model_scale = 0.65
-
-[node name="Gate11" type="Node3D" parent="Props" unique_id=822741344]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 10.9)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-rot = 90.0
-model_scale = 0.65
-
-[node name="Gate20" type="Node3D" parent="Props" unique_id=982182694]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -3)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-rot = 90.0
-model_scale = 0.65
-
-[node name="Gate21" type="Node3D" parent="Props" unique_id=802119236]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 3)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-rot = 90.0
-model_scale = 0.65
-
-[node name="Gate30" type="Node3D" parent="Props" unique_id=254165416]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -4.9)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-rot = 90.0
-model_scale = 0.65
-
-[node name="Gate31" type="Node3D" parent="Props" unique_id=345132909]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -10.9)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-rot = 90.0
-model_scale = 0.65
-
-[node name="Gate40" type="Node3D" parent="Props" unique_id=1332068889]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -4.9)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-rot = 90.0
-model_scale = 0.65
-
-[node name="Gate41" type="Node3D" parent="Props" unique_id=1029803443]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -10.9)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate01"
-rot = 90.0
-model_scale = 0.65
-
-[node name="CargoBlue" type="Node3D" parent="Props" unique_id=943004353]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, 9.2)
+[node name="CargoBlue" type="Node3D" parent="Props" unique_id=783046127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 0, 6.2)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "container_blue"
-rot = 90.0
+model_scale = 0.7
 
-[node name="CargoEast" type="Node3D" parent="Props" unique_id=950311053]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0, -1.2)
+[node name="CargoWest" type="Node3D" parent="Props" unique_id=33097648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0, 0.6)
+script = ExtResource("4")
+base = "res://assets/models/ship_kit/"
+model = "container_brown"
+model_scale = 0.8
+
+[node name="CargoEast" type="Node3D" parent="Props" unique_id=403293754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 0, -2.5)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "crate02"
 rot = 90.0
 model_scale = 0.65
 
-[node name="CargoWest" type="Node3D" parent="Props" unique_id=528234708]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 0, -1.2)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "container_brown"
-rot = 90.0
-
-[node name="CargoNorthWest" type="Node3D" parent="Props" unique_id=389652406]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 0, -10.4)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate05"
-model_scale = 0.65
-
-[node name="CargoNorth" type="Node3D" parent="Props" unique_id=733080260]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10.6)
-script = ExtResource("4")
-base = "res://assets/models/ship_kit/"
-model = "crate06"
-model_scale = 0.65
-
-[node name="HoldCrate1" type="Node3D" parent="Props" unique_id=549511549]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -10.7)
+[node name="HoldCrate1" type="Node3D" parent="Props" unique_id=483050687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -9.95)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "container_green"
 rot = 90.0
 hidden_by_flag = "vm_pokemon_freed"
 
-[node name="HoldCrate2" type="Node3D" parent="Props" unique_id=1859291180]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -10.7)
+[node name="HoldCrate2" type="Node3D" parent="Props" unique_id=245714361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0, -9.95)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "container_orange"
 rot = 90.0
 hidden_by_flag = "vm_pokemon_freed"
 
-[node name="HoldCrate3" type="Node3D" parent="Props" unique_id=419427714]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -9)
+[node name="HoldCrate3" type="Node3D" parent="Props" unique_id=575179606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -8.4)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "crate03"
 rot = 90.0
 hidden_by_flag = "vm_pokemon_freed"
 
-[node name="HoldCrate4" type="Node3D" parent="Props" unique_id=570744992]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0, -10.7)
+[node name="HoldCrate4" type="Node3D" parent="Props" unique_id=1464046222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 0, -9.95)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "crate04"
 hidden_by_flag = "vm_pokemon_freed"
 
-[node name="HoldCrate1Open" type="Node3D" parent="Props" unique_id=1794270597]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -10.7)
+[node name="HoldCrate1Open" type="Node3D" parent="Props" unique_id=1369792220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -9.95)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "container_open"
@@ -368,8 +207,8 @@ rot = 90.0
 model_scale = 0.4
 requires_flag = "vm_pokemon_freed"
 
-[node name="HoldCrate2Open" type="Node3D" parent="Props" unique_id=1403022492]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -10.7)
+[node name="HoldCrate2Open" type="Node3D" parent="Props" unique_id=643503479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0, -9.95)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "container_open"
@@ -377,8 +216,8 @@ rot = 90.0
 model_scale = 0.4
 requires_flag = "vm_pokemon_freed"
 
-[node name="HoldCrate3Open" type="Node3D" parent="Props" unique_id=486705776]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -9)
+[node name="HoldCrate3Open" type="Node3D" parent="Props" unique_id=1196656201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -8.4)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "container_open"
@@ -386,8 +225,8 @@ rot = 90.0
 model_scale = 0.25
 requires_flag = "vm_pokemon_freed"
 
-[node name="HoldCrate4Open" type="Node3D" parent="Props" unique_id=1986670681]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0, -10.7)
+[node name="HoldCrate4Open" type="Node3D" parent="Props" unique_id=1045904766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 0, -9.95)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "container_open"
@@ -395,124 +234,160 @@ rot = 90.0
 model_scale = 0.25
 requires_flag = "vm_pokemon_freed"
 
-[node name="HoldStairs" type="Node3D" parent="Props" unique_id=1602622407]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 0, 10.2)
+[node name="HoldStairs" type="Node3D" parent="Props" unique_id=1185626129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 0, 9.4)
 script = ExtResource("4")
 base = "res://assets/models/ship_kit/"
 model = "stairs_up"
 collide = false
 
-[node name="HoldStairsBody" type="Node3D" parent="Props" unique_id=1867143297]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.27, 1.4, 10.2)
+[node name="HoldStairsBody" type="Node3D" parent="Props" unique_id=1164485566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.37, 1.4, 9.4)
 visible = false
 script = ExtResource("5")
 size = Vector3(1.86, 2.8, 1.75)
 color = Color(0, 0, 0, 1)
 
-[node name="Lamp0" type="OmniLight3D" parent="." unique_id=713616840]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.5, 7.9)
-light_color = Color(1, 0.74, 0.42, 1)
-light_energy = 22.0
-omni_range = 6.2
+[node name="Lamp0" type="OmniLight3D" parent="." unique_id=968299483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 2.8, 7.5)
+light_color = Color(1, 0.9, 0.76, 1)
+light_energy = 6.0
+light_size = 0.5
+omni_range = 9.0
 
-[node name="Lamp1" type="OmniLight3D" parent="." unique_id=818868876]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.5, 0)
-light_color = Color(1, 0.74, 0.42, 1)
-light_energy = 22.0
-omni_range = 6.2
+[node name="Lamp1" type="OmniLight3D" parent="." unique_id=1334053943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 2.8, 0)
+light_color = Color(1, 0.9, 0.76, 1)
+light_energy = 6.0
+light_size = 0.5
+omni_range = 9.0
 
-[node name="Lamp2" type="OmniLight3D" parent="." unique_id=177715815]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.5, -7.9)
-light_color = Color(1, 0.74, 0.42, 1)
-light_energy = 22.0
-omni_range = 6.2
+[node name="Lamp2" type="OmniLight3D" parent="." unique_id=2080944643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.8, -7.5)
+light_color = Color(1, 0.9, 0.76, 1)
+light_energy = 6.0
+light_size = 0.5
+omni_range = 9.0
 
-[node name="Lamp3" type="OmniLight3D" parent="." unique_id=633446135]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 2.5, -7.9)
-light_color = Color(1, 0.74, 0.42, 1)
-light_energy = 18.0
-omni_range = 5.8
+[node name="Lamp3" type="OmniLight3D" parent="." unique_id=1319605080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.6, -8.6)
+light_color = Color(1, 0.9, 0.76, 1)
+light_energy = 5.0
+light_size = 0.5
 
-[node name="Lamp4" type="OmniLight3D" parent="." unique_id=1788219841]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 3, 7.9)
+[node name="Lamp4" type="OmniLight3D" parent="." unique_id=1572295761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 3, 7.5)
 light_color = Color(0.72, 0.82, 1, 1)
-light_energy = 0.35
+light_energy = 0.5
+light_size = 0.5
 omni_range = 7.0
 
-[node name="Trainer_ShipGrunt1" parent="." unique_id=345688968 instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 7.9)
-script = ExtResource("7")
+[node name="NPC_SurgeHold" parent="." unique_id=1584331868 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -8)
+npc_name = "Lt. Surge"
+sprite_sheet = ExtResource("7")
+lines = PackedStringArray("…")
+start_facing = 1
+hidden_by_flag = "ss_anne_surge_seen"
+
+[node name="Trainer_ShipGrunt1" parent="." unique_id=513171397 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 8.8)
+script = ExtResource("8")
 trainer_id = "rocket_ship_1"
-sight = 4.0
-sprite_sheet = ExtResource("8")
+sight = 0.0
+sprite_sheet = ExtResource("9")
 start_facing = 1
 hidden_by_flag = "vm_pokemon_freed"
 
-[node name="Trainer_ShipGrunt2" parent="." unique_id=749198629 instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
-script = ExtResource("7")
+[node name="Trainer_ShipGrunt2" parent="." unique_id=136901029 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1.5)
+script = ExtResource("8")
 trainer_id = "rocket_ship_2"
-sight = 4.0
-sprite_sheet = ExtResource("9")
+sight = 0.0
+sprite_sheet = ExtResource("10")
 start_facing = 2
 hidden_by_flag = "vm_pokemon_freed"
 
-[node name="Trainer_ShipGrunt3" parent="." unique_id=1109062788 instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -7.9)
-script = ExtResource("7")
+[node name="Trainer_ShipGrunt3" parent="." unique_id=1231029655 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -8.6)
+script = ExtResource("8")
 trainer_id = "rocket_ship_3"
-sight = 4.0
-sprite_sheet = ExtResource("8")
-start_facing = 1
-hidden_by_flag = "vm_pokemon_freed"
-
-[node name="Trainer_ShipGrunt4" parent="." unique_id=1065087109 instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -7.9)
-script = ExtResource("7")
-trainer_id = "rocket_ship_4"
-sight = 4.0
+sight = 0.0
 sprite_sheet = ExtResource("9")
 start_facing = 1
 hidden_by_flag = "vm_pokemon_freed"
 
-[node name="HoldCrateSign" type="Node3D" parent="." unique_id=2107565275]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, -9.2)
-script = ExtResource("10")
+[node name="Trainer_ShipGrunt4" parent="." unique_id=1965443335 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, -6)
+script = ExtResource("8")
+trainer_id = "rocket_ship_4"
+sight = 0.0
+sprite_sheet = ExtResource("10")
+start_facing = 1
+hidden_by_flag = "vm_pokemon_freed"
+
+[node name="HoldCrateSign" type="Node3D" parent="." unique_id=2057765685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, -8.6)
+script = ExtResource("11")
 title = "Steel crate"
 lines = PackedStringArray("The crate shifts with a muffled\nthump.", "Something alive is inside.")
 model = ""
 model_scale = 1.0
 hidden_by_flag = "vm_pokemon_freed"
 
-[node name="SurgeCameo" type="Area3D" parent="." unique_id=1687643617]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0, 2)
-script = ExtResource("11")
-event = "ss_anne_surge"
-requires_flags = PackedStringArray("rocket_ship_1")
-blocks_flags = PackedStringArray("ss_anne_surge_seen", "vm_pokemon_freed")
-size = Vector3(3, 3, 3)
-
-[node name="ssa_cargo_in" type="Marker3D" parent="." unique_id=151558082]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 0, 10.2)
+[node name="HoldLane1" type="Area3D" parent="." unique_id=1917631137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 7.5)
 script = ExtResource("12")
+event = "ss_anne_hold_1"
+requires_flags = PackedStringArray()
+blocks_flags = PackedStringArray("trainer_rocket_ship_1", "vm_pokemon_freed")
+size = Vector3(1, 3, 6.5)
+
+[node name="HoldLane2" type="Area3D" parent="." unique_id=625584217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+script = ExtResource("12")
+event = "ss_anne_hold_2"
+requires_flags = PackedStringArray("rocket_ship_1")
+blocks_flags = PackedStringArray("trainer_rocket_ship_2", "vm_pokemon_freed")
+size = Vector3(1, 3, 6.5)
+
+[node name="HoldLane3" type="Area3D" parent="." unique_id=623673935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -7.5)
+script = ExtResource("12")
+event = "ss_anne_hold_3"
+requires_flags = PackedStringArray("rocket_ship_2")
+blocks_flags = PackedStringArray("trainer_rocket_ship_3", "vm_pokemon_freed")
+size = Vector3(1, 3, 6.5)
+
+[node name="HoldLane4" type="Area3D" parent="." unique_id=1985049411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -7.5)
+script = ExtResource("12")
+event = "ss_anne_hold_4"
+requires_flags = PackedStringArray("rocket_ship_3")
+blocks_flags = PackedStringArray("vm_pokemon_freed")
+size = Vector3(1, 3, 6.5)
+
+[node name="ssa_cargo_in" type="Marker3D" parent="." unique_id=522510413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, 9.4)
+script = ExtResource("13")
 facing = 2
 
-[node name="HoldArena1" type="Marker3D" parent="." unique_id=1699212263]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 7.9)
+[node name="HoldArena1" type="Marker3D" parent="." unique_id=200418549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 7.5)
 
-[node name="HoldArena2" type="Marker3D" parent="." unique_id=293110421]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+[node name="HoldArena2" type="Marker3D" parent="." unique_id=2077217918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
 
-[node name="HoldArena3" type="Marker3D" parent="." unique_id=1002671399]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -7.9)
+[node name="HoldArena3" type="Marker3D" parent="." unique_id=228386462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, -7.5)
 
-[node name="HoldArena4" type="Marker3D" parent="." unique_id=1831370928]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, -7.9)
+[node name="HoldArena4" type="Marker3D" parent="." unique_id=703275754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0, -6.9)
 
-[node name="ss_anne_hold" type="Marker3D" parent="." unique_id=1267354800]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, -9)
+[node name="ss_anne_hold" type="Marker3D" parent="." unique_id=2041036438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -8.25)
 
-[node name="ExitDoor" parent="." unique_id=607901985 instance=ExtResource("13")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.9, 0, 10.2)
+[node name="ExitDoor" parent="." unique_id=868714255 instance=ExtResource("14")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 0, 9.4)
 target_scene = "res://scenes/interiors/ss_anne_interiors.tscn"
 target_spawn = "ssa_b1f_fromcargo"

@@ -25,6 +25,9 @@ var target: Node3D = null
 var aim: = Vector3.RIGHT
 var reach: = 8.0
 var travel: = 0.2
+
+
+var through: = false
 var dur: = 1.0
 var tick: = 0.25
 var _t: = 0.0
@@ -77,7 +80,11 @@ func launch(foe: Node3D, aim_dir: Vector3, reach_m: float, travel_s: float, dur_
 		var to: = from + Vector3(aim.x, 0.0, aim.z).normalized() * reach
 		if is_instance_valid(foe):
 			to = Vector3(foe.global_position.x, from.y, foe.global_position.z)
-		get_node("/root/Vfx").style_a_groove(from, to, travel, cfg.get("groove", {}))
+
+
+		var g: = get_node_or_null("/root/Game")
+		if g == null or (g.surface_at(from.x, from.z) == Water.Surface.GROUND and g.surface_at(to.x, to.z) == Water.Surface.GROUND):
+			get_node("/root/Vfx").style_a_groove(from, to, travel, cfg.get("groove", {}))
 
 
 
@@ -85,6 +92,12 @@ func finish(cancelled: bool) -> void :
 	_finished = true
 	if _fl >= 0.0 and cancelled and _fl < dur:
 		dur = _fl
+
+
+
+
+func _front_t() -> float:
+	return 1.0 if clash_point.is_finite() else clampf(_fl / travel, 0.0, 1.0)
 
 
 static func _rnd(n: float) -> float:
@@ -153,7 +166,8 @@ func _foe_centre() -> Vector3:
 	var distance: = reach
 	var height: float = user.look_height() * 0.5
 	if is_instance_valid(target) and target.alive():
-		distance = minf(reach, Vector2(target.global_position.x - user.global_position.x, target.global_position.z - user.global_position.z).length())
+		if not through:
+			distance = minf(reach, Vector2(target.global_position.x - user.global_position.x, target.global_position.z - user.global_position.z).length())
 		height = target.global_position.y - user.global_position.y + target.look_height() * 0.5
 	var fwd: = Vector3(aim.x, 0, aim.z).normalized()
 	_last_end = user.global_position + fwd * distance + Vector3.UP * height
@@ -264,7 +278,7 @@ func _cyclone(cam: Camera3D, mouth: Vector3, h_px: float, foe_px: float) -> void
 	var raw_px: = maxf(absf(cam.unproject_position(feet + Vector3.UP * hm).y - cam.unproject_position(feet).y), 8.0)
 	var mpp: = hm / raw_px
 	var to: Vector3 = _foe_centre()
-	var f: = 1.0 - pow(1.0 - clampf(_fl / travel, 0.0, 1.0), 3.0)
+	var f: = 1.0 - pow(1.0 - _front_t(), 3.0)
 	var tl: = pow(clampf((_fl - dur) / 0.16, 0.0, 1.0), 2.0) if _fl > dur else 0.0
 	if f <= 0.0 or f <= tl:
 		return
@@ -380,7 +394,7 @@ func _cyc_foe(cam: Camera3D, to: Vector3, foe_px: float, k: float) -> void :
 
 func _vortex(cam: Camera3D, mouth: Vector3, h_px: float, foe_px: float) -> void :
 	var to: Vector3 = _foe_centre()
-	var f: = 1.0 - pow(1.0 - clampf(_fl / travel, 0.0, 1.0), 2.0)
+	var f: = 1.0 - pow(1.0 - _front_t(), 2.0)
 	var tl: = clampf((_fl - dur) / 0.25, 0.0, 1.0) if _fl > dur else 0.0
 	var pal: Dictionary = cfg.get("palette", {})
 	var glow: = Color(String(pal.get("glow", "#9fd8ff")))
@@ -473,7 +487,7 @@ func _flame(cam: Camera3D, mouth: Vector3, h_px: float, foe_px: float) -> void :
 	var raw_px: = maxf(absf(cam.unproject_position(feet + Vector3.UP * hm).y - cam.unproject_position(feet).y), 8.0)
 	var mpp: = hm / raw_px
 	var to: Vector3 = _foe_centre()
-	var f: = 1.0 - pow(1.0 - clampf(_fl / travel, 0.0, 1.0), 3.0)
+	var f: = 1.0 - pow(1.0 - _front_t(), 3.0)
 	var fade: = 1.0 - clampf((_fl - dur) / 0.26, 0.0, 1.0) if _fl > dur else 1.0
 	var k: = maxf(h_px / 109.0, 0.55) * 1.2
 	if not clash_point.is_finite() and _fl >= travel:

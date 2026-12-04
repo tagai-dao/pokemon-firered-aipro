@@ -18,6 +18,8 @@ uniform float patch_strength = 0.0;
 uniform float desaturate = 0.0;
 uniform float biome_strength = 0.0;
 uniform vec2 biome_z = vec2(-350.0, -383.0);
+// The world axis biome_z runs along: (0, 1) = z (Route 2/3, north-south), (1, 0) = x (Route 4).
+uniform vec2 biome_axis = vec2(0.0, 1.0);
 // Round terrace rims (scripts/world/terrain/round_rim.gd) draw with this same shader: their mesh
 // carries the bank in vertex COLOR (r = height up the bank, g = rim edge, 1 - a = "this is bank"),
 // and the two looks below. A plain ground mesh has no colours (white), so none of it applies.
@@ -64,9 +66,7 @@ void vertex() {
 
 void fragment() {
 	vec2 uv = world_pos.xz * tiles_per_meter;
-	float grain = noise(world_pos.xz * 6.5);
-	vec3 c = mix(vec3(0.23, 0.42, 0.11), vec3(0.43, 0.65, 0.24), noise(world_pos.xz * 0.67));
-	c *= mix(0.96, 1.04, grain);
+	vec3 c = texture(albedo_tex, uv).rgb;
 	c = mix(c, vec3(dot(c, vec3(0.299, 0.587, 0.114))), desaturate);
 	float n1 = noise(world_pos.xz * noise_scale);
 	float n2 = noise(world_pos.xz * noise_scale * 3.7 + 17.0);
@@ -74,7 +74,7 @@ void fragment() {
 	tint = mix(tint, tint_c, smoothstep(0.62, 0.85, n2) * 0.6);
 	ALBEDO = c * tint;
 	if (biome_strength > 0.0) {
-		float biome = clamp((biome_z.x - world_pos.z) / max(biome_z.x - biome_z.y, 0.01), 0.0, 1.0);
+		float biome = clamp((biome_z.x - dot(world_pos.xz, biome_axis)) / max(biome_z.x - biome_z.y, 0.01), 0.0, 1.0);
 		biome = smoothstep(0.0, 1.0, biome) * biome_strength;
 		vec3 dry = mix(c, vec3(dot(c, vec3(0.299, 0.587, 0.114))), 0.62) * vec3(1.12, 1.0, 0.79);
 		ALBEDO = mix(c, dry, biome) * tint;

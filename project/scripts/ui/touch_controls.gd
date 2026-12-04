@@ -37,6 +37,8 @@ extends CanvasLayer
 const UI: = preload("res://scripts/ui/ui_draw.gd")
 const Controls: = preload("res://scripts/controls.gd")
 const Items: = preload("res://scripts/items.gd")
+const TargetPick: = preload("res://scripts/combat/target_pick.gd")
+const BodySize: = preload("res://scripts/combat/body_size.gd")
 
 enum Mode{AUTO, ON}
 
@@ -57,6 +59,17 @@ const ACTION_PRIORITY: = "interact"
 
 const DPAD_MARGIN: = 24.0
 
+
+
+
+const TAP_MAX_SECS: = 0.25
+const TAP_MAX_PX: = 22.0
+const TAP_MIN_REACH: = 48.0
+const SWIPE_PX: = 44.0
+const MOVE_WAIT_SECS: = 0.06
+const PULSE_MS: = 80
+
+const ROUND_HIT_PAD: = 6.0
 const REPEAT_FIRST: = 0.35
 const REPEAT_STEP: = 0.12
 
@@ -84,6 +97,10 @@ var forced: = false
 var _seen: = false
 
 var _roles: = {}
+
+var _tap_cand: = {}
+
+var _pulses: Array = []
 var stick_origin: = Vector2.ZERO
 var stick_vec: = Vector2.ZERO
 
@@ -160,6 +177,18 @@ func _process(delta: float) -> void :
 	_alt_verb = alt_verb() if visible else ""
 	_stats_verb = bar_verb("pk_stats") if visible else ""
 	_start_verb = bar_verb("pk_pause") if visible else ""
+
+	for idx in _roles.keys():
+		var r = _roles[idx]
+		if String(r.kind) == "move_wait":
+			r.t += delta
+			if r.t >= MOVE_WAIT_SECS:
+				_roles[idx] = {"kind": "action", "action": r.action}
+				_fire_event(String(r.action), true)
+	for pu in _pulses.duplicate():
+		if Time.get_ticks_msec() >= int(pu.until):
+			_fire_event(String(pu.action), false)
+			_pulses.erase(pu)
 
 	if _repeat_action != "":
 		_repeat_t += delta
@@ -304,6 +333,12 @@ func _begin(idx: int, p: Vector2) -> void :
 		if _inspect_available() and inspect_rect().has_point(p):
 			_press_role(idx, "inspect")
 			return
+		if ride_rect().has_point(p):
+			_press_role(idx, "ride")
+			return
+		if pilot_rect().has_point(p):
+			_press_role(idx, "pilot")
+			return
 		var st: = context_state()
 		if st != "idle" and action_rect().has_point(p):
 
@@ -320,6 +355,8 @@ func _begin(idx: int, p: Vector2) -> void :
 			if slot >= 0:
 				orbs.press_slot(slot)
 				return
+	if Battle.in_battle:
+		_tap_cand[idx] = {"p": p, "t": Time.get_ticks_msec(), "moved": 0.0}
 	if p.x < _vp().x * 0.5:
 		stick_origin = p
 		stick_vec = Vector2.ZERO
@@ -327,7 +364,15 @@ func _begin(idx: int, p: Vector2) -> void :
 
 
 func _drag(idx: int, p: Vector2) -> void :
+	var cand = _tap_cand.get(idx)
+	if cand != null:
+		cand.moved = maxf(float(cand.moved), p.distance_to(cand.p))
 	var role = _roles.get(idx)
+	if role != null and String(role.kind) == "move_wait":
+		if TargetPick.swipe_dir(p - role.start, SWIPE_PX * ui_scale()) != 0:
+			_roles[idx] = {"kind": "swiped"}
+			Battle.request_loadout_swap(Battle.partner)
+		return
 	if role == null or String(role.kind) != "stick":
 		return
 	var v: = (p - stick_origin) / stick_radius()
@@ -338,11 +383,20 @@ func _drag(idx: int, p: Vector2) -> void :
 
 
 func _end(idx: int) -> void :
+	var cand = _tap_cand.get(idx)
+	_tap_cand.erase(idx)
+	if cand != null and (Time.get_ticks_msec() - int(cand.t)) / 1000.0 <= TAP_MAX_SECS and float(cand.moved) <= TAP_MAX_PX * ui_scale():
+		_tap_foe(cand.p)
 	var role = _roles.get(idx)
 	if role == null:
 		return
 	_roles.erase(idx)
 	match String(role.kind):
+		"move_wait":
+
+
+			_fire_event(String(role.action), true)
+			_pulses.append({"action": String(role.action), "until": Time.get_ticks_msec() + PULSE_MS})
 		"stick":
 			_release_stick()
 		"ring":
@@ -363,6 +417,41 @@ func _fire(action: String, down: bool) -> void :
 		Input.action_press(action)
 	else:
 		Input.action_release(action)
+	var ev: = InputEventAction.new()
+	ev.action = action
+	ev.pressed = down
+	Input.parse_input_event(ev)
+
+
+
+func _tap_foe(p: Vector2) -> void :
+	if not Battle.in_battle:
+		return
+	var cam: = get_viewport().get_camera_3d()
+	var live: Array = Battle.foes()
+	if cam == null or live.size() < 2:
+		return
+	var pts: Array = []
+	var radii: Array = []
+	var bodies: Array = []
+	for f in live:
+		var c: Vector3 = f.global_position + Vector3(0, 0.5, 0)
+		if cam.is_position_behind(c):
+			continue
+		var at: = cam.unproject_position(c)
+		var edge: = cam.unproject_position(c + cam.global_transform.basis.x * BodySize.radius(String(f.species)))
+		pts.append(at)
+		radii.append(at.distance_to(edge))
+		bodies.append(f)
+	var k: = TargetPick.nearest(pts, radii, p, TAP_MIN_REACH * ui_scale())
+	if k >= 0:
+		Battle.set_target(bodies[k])
+
+
+
+
+
+func _fire_event(action: String, down: bool) -> void :
 	var ev: = InputEventAction.new()
 	ev.action = action
 	ev.pressed = down
@@ -475,6 +564,10 @@ func _menu_mode() -> bool:
 	if Game.menu_open:
 		return true
 
+
+	if get_tree() != null and get_tree().get_first_node_in_group("touch_menu") != null:
+		return true
+
 	var picnic: = get_tree().get_first_node_in_group("picnic") if get_tree() != null else null
 	if picnic != null and picnic.has_method("toolbar_open") and picnic.toolbar_open():
 		return true
@@ -536,9 +629,13 @@ func _battle_hit(idx: int, p: Vector2) -> bool:
 		return false
 	for i in 4:
 		if bh.move_rect(i).has_point(p):
-			_press_role(idx, "move_%d" % (i + 1))
+			if bh.has_method("loadout_available") and bh.loadout_available() and not Controls.items_page_open():
+
+				_roles[idx] = {"kind": "move_wait", "action": "move_%d" % (i + 1), "start": p, "t": 0.0}
+			else:
+				_press_role(idx, "move_%d" % (i + 1))
 			return true
-	if bh.items_rect().has_point(p):
+	if bh.items_rect().grow(ROUND_HIT_PAD).has_point(p):
 		Controls.toggle_items_page()
 		return true
 	if bh._jump_btn.visible and bh.jump_rect().has_point(p):
@@ -553,7 +650,7 @@ func _battle_hit(idx: int, p: Vector2) -> bool:
 	if bh.pips_rect().has_point(p):
 		_press_role(idx, "party_ring")
 		return true
-	if bh.has_method("party_rect") and bh.party_rect().has_point(p):
+	if bh.has_method("party_rect") and bh.party_rect().grow(ROUND_HIT_PAD).has_point(p):
 		_press_role(idx, "party_ring")
 		return true
 	if pause_rect().has_point(p):
@@ -678,6 +775,33 @@ func _inspect_available() -> bool:
 		return false
 	var h: = _hud()
 	return h != null and h.has_method("inspect_available") and bool(h.inspect_available())
+
+
+
+
+func _hud_offers(m: String) -> bool:
+	if _menu_mode() or _confirm_mode() or _ring_open() or Battle.in_battle:
+		return false
+	var h: = _hud()
+	return h != null and h.has_method(m) and bool(h.call(m))
+
+
+func _stack_rect(top: bool) -> Rect2:
+	var k: = ui_scale()
+	var a: = action_rect()
+	var gap: = 8.0 * k
+	var sz: = Vector2(a.size.x * 0.56, (a.size.y - gap) * 0.5)
+	return Rect2(Vector2(a.position.x - 10.0 * k - sz.x, a.position.y if top else a.end.y - sz.y), sz)
+
+
+func ride_rect() -> Rect2:
+	return _stack_rect(false) if _hud_offers("ride_available") else Rect2()
+
+
+func pilot_rect() -> Rect2:
+	if not _hud_offers("pilot_available"):
+		return Rect2()
+	return _stack_rect(_hud_offers("ride_available"))
 
 
 
@@ -912,6 +1036,22 @@ func _draw_context(s: Control) -> void :
 			Color(UiKit.WHITE, ia.z), 3, UiKit.title_font())
 		UI.text_center(s, Vector2(ir.get_center().x, ir.end.y - 11.0 * k), "INSPECT", 
 			maxi(6, int(8.0 * k)), Color(UiKit.SLATE_300, ia.z), 3, UiKit.pixel_font())
+	_draw_small(s, ride_rect(), "ride", "R", "RIDE", Color("#58a0e8"), Color("#bfdbfe"))
+	_draw_small(s, pilot_rect(), "pilot", "C", "CONTROL", Color("#a78bfa"), Color("#ddd6fe"))
+
+
+
+func _draw_small(s: Control, r: Rect2, action: String, glyph: String, verb: String, rim: Color, ink: Color) -> void :
+	if not r.has_area():
+		return
+	var k: = ui_scale()
+	var a: = btn_alphas(action)
+	UI.rounded(s, Rect2(r.position + Vector2(0, 4.0 * k), r.size), Color(0, 0, 0, 0.55), int(7.0 * k))
+	UI.rounded(s, r, Color(UiKit.SLATE_800, a.x), int(7.0 * k), 3.0, Color(rim, a.y))
+	UI.text_center(s, r.get_center() + Vector2(0, 2.0 * k), glyph, int(26.0 * k), Color(ink, a.z), 3,
+		UiKit.title_font())
+	UI.text_center(s, Vector2(r.get_center().x, r.end.y - 8.0 * k), verb, maxi(6, int(7.0 * k)),
+		Color(UiKit.SLATE_300, a.z), 3, UiKit.pixel_font())
 
 
 

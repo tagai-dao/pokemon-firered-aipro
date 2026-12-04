@@ -36,7 +36,7 @@ func _process(delta: float) -> void :
 
 
 func prompt_verb() -> String:
-	return "Choose"
+	return "Check"
 
 
 

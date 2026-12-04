@@ -26,6 +26,8 @@ func capture_kick(species: String) -> void :
 
 		look = preload("res://scripts/pokemon_sprites.gd").spec("Charmander")
 		kick = look.pmd.Kick
+	if kick.texture == null:
+		kick.texture = load(String(kick.path))
 	var total: = 0.0
 	for duration in kick.durations:
 		total += roundf(float(duration) * 60.0)

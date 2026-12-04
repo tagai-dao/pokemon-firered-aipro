@@ -46,8 +46,18 @@ static func for_trainer(definition: Dictionary, sheet: String) -> String:
 
 
 static func for_sheet(sheet: String) -> String:
-	if sheet.ends_with("_Ace_Trainer_M"):
+	if sheet.ends_with("_Ace_Trainer_M") or sheet == "npc_cooltrainer_m":
 		return "lets_go_ace_trainer_male"
-	if sheet.ends_with("_Ace_Trainer_F"):
+	if sheet.ends_with("_Ace_Trainer_F") or sheet == "npc_cooltrainer_f":
 		return "lets_go_ace_trainer_female"
-	return "lets_go_" + String(SHEETS[sheet]) if SHEETS.has(sheet) else ""
+	if SHEETS.has(sheet):
+		return "lets_go_" + String(SHEETS[sheet])
+	# New upstream NPC sheets reuse AIPRO's established character silhouettes.
+	var roles := {"Nurse": "field_nurse", "Scientist": "field_aide", "Worker": "field_worker",
+		"Police": "field_guard", "Guard": "field_guard", "Old_Man": "field_elder",
+		"Gentleman": "field_elder", "Youngster": "field_kid", "Girl": "field_resident",
+		"Lass": "field_resident", "Swimmer_M": "field_swimmer_m", "Swimmer_F": "field_swimmer_f"}
+	for role in roles:
+		if sheet.contains(role):
+			return roles[role]
+	return ""

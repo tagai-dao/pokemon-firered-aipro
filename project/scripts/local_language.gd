@@ -13,7 +13,7 @@ var _whitespace := RegEx.create_from_string("\\s+")
 func _ready() -> void:
 	var chinese := Translation.new()
 	chinese.locale = "zh_CN"
-	for file in ["zh_CN_draft.json", "zh_CN_dialogue.json", "zh_CN.json"]:
+	for file in ["zh_CN_draft.json", "zh_CN_dialogue.json", "zh_CN.json", "zh_CN_upstream_072.json"]:
 		var messages = JSON.parse_string(FileAccess.get_file_as_string(CATALOG_DIR + file))
 		if messages is Dictionary:
 			for key in messages:

@@ -58,10 +58,12 @@ func _run() -> void:
 	var east_started := false
 	var started_at := Time.get_ticks_msec()
 	var frame := 0
-	while frame < 60 * 1800 and Time.get_ticks_msec() - started_at < 160000:
+	while frame < 60 * 1800 and Time.get_ticks_msec() - started_at < 300000:
 		frame += 1
 		await process_frame
 		var dialog = get_first_node_in_group("hud")
+		if dialog != null and dialog.is_choice_open():
+			dialog._dlg._choice.confirm()
 		if frame % 24 == 0 and dialog != null and game.state.talking:
 			var confirm := InputEventAction.new()
 			confirm.action = "pk_ok"

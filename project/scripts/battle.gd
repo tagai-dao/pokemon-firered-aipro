@@ -9,6 +9,10 @@ signal combatant_joined(creature)
 
 
 const HerdScript: = preload("res://scripts/world/herd.gd")
+const Abilities: = preload("res://scripts/abilities.gd")
+const BossAdds: = preload("res://scripts/combat/boss_adds.gd")
+const TargetRing: = preload("res://scripts/target_ring.gd")
+const CastScale: = preload("res://scripts/combat/cast_scale.gd")
 const FinaleAi: = preload("res://scripts/story/finale_ai.gd")
 const SafariFightScript: = preload("res://scripts/safari_fight.gd")
 const BattleVersus: = preload("res://scripts/ui/battle_versus.gd")
@@ -100,6 +104,21 @@ func _battle_cam_dist() -> float:
 
 
 
+
+
+const WIDE_CAMERA_PAD: = 3.0
+
+
+func _cam_fighters() -> Array:
+	if _wide_camera():
+		return []
+	return allies + guest_allies + [wild] + extra_foes
+
+
+func _wide_camera() -> bool:
+	return is_instance_valid(wild) and bool(wild.get("static_wide_camera"))
+
+
 func _focus_fighters(cam: Node3D, a: Vector3, b: Vector3) -> void :
 	var mid: = (a + b) * 0.5
 	var box: = Vector2(absf(a.x - b.x), absf(a.z - b.z)) + Vector2.ONE * (FRAME_PAD * 2.0)
@@ -185,6 +204,11 @@ var wild: CreatureDef
 var _ambush: = false
 
 var _static_uid: = ""
+
+var _adds_pending: Array = []
+
+var _target_ring: Node = null
+var _target_ring_for: Node = null
 var _intro: = false
 var _intro_skip: = false
 
@@ -249,6 +273,11 @@ var _switching: = false
 var _foe_switching: = false
 var _ko_entry: = false
 
+
+const FREE_SWITCH_WINDOW: = 10.0
+var free_switch_t: = 0.0
+var _free_entry: = false
+
 var _participants: Array = []
 
 var _exp_results: Array = []
@@ -268,6 +297,9 @@ var tut_locked: = false
 var tut_move: = -1
 var tut_walk: = false
 var tut_hold_foe: = false
+
+
+var tut_soft_hits: = false
 
 
 var pause_for_evolution: = false
@@ -297,6 +329,7 @@ func clear_tut_lock() -> void :
 	tut_move = -1
 	tut_walk = false
 	tut_hold_foe = false
+	tut_soft_hits = false
 
 
 func _ready() -> void :
@@ -503,12 +536,18 @@ func set_paused(v: bool) -> void :
 	if _battle_paused == v:
 		return
 	_battle_paused = v
+	if v:
+		_prune_fight_tweens()
+		for tw in _fight_tweens:
+			tw.pause()
+	else:
+		_play_fight_tweens()
+
+
+func _play_fight_tweens() -> void :
 	_prune_fight_tweens()
 	for tw in _fight_tweens:
-		if v:
-			tw.pause()
-		else:
-			tw.play()
+		tw.play()
 
 
 func _prune_fight_tweens() -> void :
@@ -536,12 +575,227 @@ func can_pause_menu() -> bool:
 
 
 func _process(_delta: float) -> void :
+	_sync_cast_scale(_delta)
+	if free_switch_t > 0.0:
+		free_switch_t = maxf(free_switch_t - _delta * fight_speed(), 0.0) if in_battle and not _ending else 0.0
 	if online_guest:
 		return
 	if in_battle and _field_ring:
 		_field_rings()
 	if not _arena_deferred.is_empty():
 		_tick_deferred_tombs()
+	if not _adds_pending.is_empty() and in_battle and not _intro and not _ending:
+		_check_boss_adds()
+	_update_target_ring()
+
+
+
+func _update_target_ring() -> void :
+	var t: Node = null
+	if in_battle and not _intro and not _ending and is_instance_valid(partner):
+		var live: = foes()
+		if live.size() >= 2 and live.has(partner.opponent):
+			t = partner.opponent
+	if t == _target_ring_for and (t == null or is_instance_valid(_target_ring)):
+		return
+	if is_instance_valid(_target_ring):
+		_target_ring.queue_free()
+	_target_ring = null
+	_target_ring_for = t
+	if t != null:
+		_target_ring = TargetRing.make(t)
+
+
+
+
+var cast_scale: = 1.0
+var cast_scale_override: = 0.0
+var _cast_bodies: Array = []
+var _cast_sprites: Array = []
+var _cast_props: Array = []
+
+
+
+func cast_scale_target() -> float:
+	if not in_battle or arena_rect.size.x <= 0.0:
+		return 1.0
+	return _cast_k_for(arena_rect.size)
+
+
+
+
+func fit_cast(c: Node) -> void :
+	if not is_instance_valid(c) or not c.has_method("set_cast_scale"):
+		return
+	var size: Vector2 = arena_rect.size if arena_rect.size.x > 0.0 else Vector2(trainer_battle.get("arena", Vector2.ZERO))
+	if size.x <= 0.0:
+		return
+	c.set_cast_scale(_cast_k_for(size))
+	if not _cast_bodies.has(c):
+		_cast_bodies.append(c)
+
+
+
+func _cast_k_for(size: Vector2) -> float:
+	if online or online_guest:
+		return 1.0
+	return cast_scale_override if cast_scale_override > 0.0 else CastScale.factor(size)
+
+
+func _sync_cast_scale(delta: float) -> void :
+	var k: = cast_scale_target()
+
+
+	DexData.set_dist_scale(k)
+	if is_equal_approx(k, 1.0) and is_equal_approx(cast_scale, 1.0) and _cast_bodies.is_empty() and _cast_sprites.is_empty()\
+	and _cast_props.is_empty():
+		return
+
+	cast_scale = lerpf(cast_scale, k, 1.0 - exp( - delta * CastScale.EASE_RATE))
+	if absf(cast_scale - k) < 0.002:
+		cast_scale = k
+
+	RenderingServer.global_shader_parameter_set("cast_shrink", cast_scale if CastScale.SHRINK_WORLD else 1.0)
+	if in_battle:
+		for b in [partner, wild] + allies + extra_foes + guest_allies:
+			if is_instance_valid(b) and not _cast_bodies.has(b):
+				_cast_bodies.append(b)
+	var a: = 1.0 - exp( - delta * CastScale.EASE_RATE)
+	for b in _cast_bodies.duplicate():
+		if not is_instance_valid(b):
+			_cast_bodies.erase(b)
+			continue
+		var bk: float = lerpf(b.cast_scale, k, a)
+		b.set_cast_scale(k if absf(bk - k) < 0.002 else bk)
+	if is_equal_approx(cast_scale, 1.0) and is_equal_approx(k, 1.0):
+		for b in _cast_bodies:
+			b.set_cast_scale(1.0)
+		_cast_bodies.clear()
+		for n in _cast_sprites:
+			if is_instance_valid(n):
+				CastScale.restore_sprite(n)
+		_cast_sprites.clear()
+		for n in _cast_props:
+			if is_instance_valid(n):
+				CastScale.restore_node(n)
+		_cast_props.clear()
+		return
+	for n in _cast_sprites:
+		if is_instance_valid(n):
+			CastScale.apply_sprite(n, cast_scale)
+	if CastScale.SHRINK_WORLD and _cast_props.is_empty() and k < 1.0 and arena_rect.size.x > 0.0:
+		var around: = arena_rect.grow(CastScale.PROP_MARGIN)
+		for n in get_tree().get_nodes_in_group("cast_prop"):
+			if n is Node3D and around.has_point(Vector2(n.global_position.x, n.global_position.z)):
+				_cast_props.append(n)
+	for n in _cast_props:
+		if is_instance_valid(n):
+			CastScale.apply_node(n, cast_scale)
+	if _cast_sprites.is_empty() and k < 1.0:
+		var near: = arena_rect.grow(CastScale.NPC_MARGIN)
+		var people: Array = [Dialogue.player()]
+		for n in get_tree().get_nodes_in_group("npc"):
+			if n is Node3D and not (n is CreatureDef)\
+			and near.has_point(Vector2(n.global_position.x, n.global_position.z)):
+				people.append(n)
+		for n in people:
+			if is_instance_valid(n):
+				CastScale.apply_sprite(n, cast_scale)
+				_cast_sprites.append(n)
+
+				var ride = n.get("mount")
+				if ride is Node3D and not _cast_props.has(ride):
+					CastScale.apply_node(ride, cast_scale)
+					_cast_props.append(ride)
+
+
+
+
+func _check_boss_adds() -> void :
+	if not is_instance_valid(wild) or wild.mode == CreatureDef.Mode.FAINTED:
+		return
+	for spec in _adds_pending.duplicate():
+		if extra_foes.size() >= 2:
+			return
+		if BossAdds.due(spec, int(wild.hp), int(wild.max_hp), false):
+			_adds_pending.erase(spec)
+			_join_add(spec)
+
+
+func _join_add(spec: Dictionary) -> void :
+	var p: = Dialogue.player()
+	if p == null or not is_instance_valid(partner):
+		return
+
+	var center: Vector3 = wild_arena_center if wild_arena_center.is_finite() else wild.global_position
+	var half: = (wild_arena * 0.5) if wild_arena.x > 0.0 else Vector2(5.0, 5.0)
+	var away: = center - partner.global_position
+	away.y = 0.0
+	away = away.normalized() if away.length() > 0.01 else Vector3.BACK
+	var at: = center + away * minf(half.x, half.y) * 0.8
+	if not extra_foes.is_empty():
+		at += Vector3( - away.z, 0.0, away.x) * 2.0
+	at.x = clampf(at.x, center.x - half.x + 0.6, center.x + half.x - 0.6)
+	at.z = clampf(at.z, center.z - half.y + 0.6, center.z + half.y - 0.6)
+	var ground: = Transitions.ground_y(at, wild.global_position.y)
+	var e: CreatureDef
+	if spec.has("moves") or spec.has("specimen"):
+
+		var am = preload("res://scripts/stats/mon.gd").create(String(spec.species), int(spec.level))
+		if spec.has("moves"):
+			am.moves = Array(spec.moves)
+		if spec.has("specimen"):
+			am.ivs = spec.specimen.ivs.duplicate()
+			am.nature = spec.specimen.nature
+			am.recalc()
+			am.heal_full()
+		e = Encounters.spawn_mon(am, wild.get_parent(), Vector3(at.x, ground + 1.6, at.z), true, CreatureDef.Behaviour.PASSIVE)
+	else:
+		e = Encounters.spawn_creature({"species": spec.species, "level": int(spec.level), "behaviour": "passive"},
+			wild.get_parent(), Vector3(at.x, ground + 1.6, at.z), true)
+	e.set_meta("boss_add", true)
+	e.set_meta("add_ai_tier", String(spec.get("tier", "")))
+	fit_cast(e)
+	extra_foes.append(e)
+	_prep_extra_foe(e, p)
+	var tw: Tween = create_tween()
+	tw.tween_property(e, "global_position", Vector3(at.x, ground, at.z), 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await tw.finished
+	if not in_battle or _ending or not is_instance_valid(e) or not extra_foes.has(e):
+		return
+	e.mode = _foe_mode()
+	e.opponent = partner
+	e.hold_attacks(WILD_OPENING_DELAY)
+	var h = Game.get_hud()
+	if h != null:
+		h.show_notice("A wild %s joined!" % String(spec.species), "", String(spec.species))
+		if not Controls.is_touch() and h.battle_hud != null:
+			h.battle_hud.show_hint([["target_next", "next target"]], 3.5)
+	var cam: = Dialogue.camera_rig()
+	if cam:
+		cam.focus_fighters(_cam_fighters())
+
+
+
+func _drop_boss_adds() -> void :
+	for e in extra_foes.duplicate():
+		if is_instance_valid(e) and e.has_meta("boss_add"):
+			_remove_boss_add(e)
+
+
+
+func _remove_boss_add(e: CreatureDef) -> void :
+	extra_foes.erase(e)
+	_combatants.erase(e)
+	if e.fainted.is_connected(_on_fainted):
+		e.fainted.disconnect(_on_fainted)
+	for a in allies:
+		if is_instance_valid(a) and a.opponent == e:
+			a.opponent = null
+	_retarget_allies()
+	var tw: Tween = e.create_tween()
+	tw.tween_property(e, "scale", Vector3.ONE * 0.01, 0.25)
+	tw.tween_callback(e.queue_free)
 
 
 
@@ -550,7 +804,14 @@ func _process(_delta: float) -> void :
 
 
 const PICK_SECS: = 10.0
-var _picking: = false
+
+
+
+var _picking: = false:
+	set(v):
+		_picking = v
+		if not v and not _battle_paused:
+			_play_fight_tweens()
 var _pick_slot: = -1
 var pick_left: = PICK_SECS
 
@@ -731,6 +992,10 @@ func _choose_leads(idx: int, idx2: int) -> Dictionary:
 		d_sup = -1
 	if online or online_guest or _auto():
 		return {"lead": idx, "sup": idx2}
+
+
+	if _piloted_lead >= 0:
+		return {"lead": _piloted_lead, "sup": d_sup if d_sup != _piloted_lead else -1}
 	if d_lead >= 0:
 		return {"lead": d_lead, "sup": d_sup}
 	if Settings.first_mon:
@@ -769,9 +1034,29 @@ func is_spar() -> bool:
 	return int(trainer_battle.get("learner", -1)) >= 0
 
 
+
+
+var _piloted_lead: = -1
+
+
+func _driven_slot() -> int:
+	var pl: = Dialogue.player()
+	var driven = pl.get("pilot") if pl != null else null
+	if driven == null or not is_instance_valid(driven):
+		return -1
+	var s: = int(driven.follow_slot)
+	if s >= 0 and s < Game.party.size() and Game.party[s].hp > 0 and not sea_barred(Game.party[s]):
+		return s
+	return -1
+
+
 func _battle_lead() -> int:
 	if is_spar():
 		return int(trainer_battle.learner)
+
+	var s: = _driven_slot()
+	if s >= 0:
+		return s
 	for i in Game.party.size():
 		if Game.party[i].hp > 0 and not sea_barred(Game.party[i]):
 			return i
@@ -843,7 +1128,13 @@ func swap_control() -> void :
 
 
 func start_ally_ai(c: CreatureDef) -> void :
-	c.combat.auto_brain(guest_tier if guest_tier != "" and guest_allies.has(c) else ALLY_TIER, "", "")
+	var guest: = guest_allies.has(c)
+
+
+	var unit: = ""
+	if guest:
+		unit = String(c.get_meta("tactic_unit", c.mon.get_meta("tactic_unit", "") if c.mon else ""))
+	c.combat.auto_brain(guest_tier if guest_tier != "" and guest else ALLY_TIER, unit, "")
 	if guest_item != "" and guest_allies.has(c):
 		c.combat.is_trainer_mon = true
 		c.combat.trainer_item = guest_item
@@ -901,6 +1192,11 @@ func start_battle(w: CreatureDef, training: = false) -> void :
 	if trainer_battle.is_empty():
 		_arena_deep = _wild_arena_deep(p, w)
 	var idx: = _battle_lead()
+	_piloted_lead = _driven_slot()
+
+	PokemonSprites.want_full(w.look_species(), w.is_shiny())
+	if idx >= 0 and idx < Game.party.size():
+		PokemonSprites.want_full(String(Game.party[idx].species), bool(Game.party[idx].shiny))
 	if idx < 0:
 		w.peace_timer = 4.0
 		w.mode = CreatureDef.Mode.IDLE if w.static_uid != "" else CreatureDef.Mode.WANDER
@@ -930,6 +1226,7 @@ func start_battle(w: CreatureDef, training: = false) -> void :
 	_foe_levels.clear()
 	wild = w
 	_static_uid = String(w.static_uid)
+	_adds_pending = w.boss_adds.duplicate(true)
 
 	if trainer_battle.is_empty():
 		_pull_herd(w)
@@ -952,6 +1249,8 @@ func start_battle(w: CreatureDef, training: = false) -> void :
 
 	if trainer_battle.is_empty():
 		var wild_tier: = AiBrains.wild_tier(Game.event_zone(p), int(w.level), String(w.static_uid) != "")
+		if String(w.boss_ai_tier) != "":
+			wild_tier = String(w.boss_ai_tier)
 		if wild_tier != "":
 			wild.combat.auto_brain(wild_tier, String(w.static_uid))
 	_join_fight(wild)
@@ -1043,6 +1342,11 @@ func start_battle(w: CreatureDef, training: = false) -> void :
 			var half: = BattleArena.BATTLE_START_GAP * 0.5
 			_lead_spot = nearest_ok(mid - axis * half, o_who, arena_rect, _lead_blocked)
 			wild_spot = nearest_ok(mid + axis * half, wild, arena_rect, _lead_blocked)
+
+
+		if wild.static_arena_lead.is_finite():
+			_lead_spot = wild.static_arena_lead
+			wild_spot = wild.global_position
 	else:
 
 
@@ -1077,7 +1381,8 @@ func start_battle(w: CreatureDef, training: = false) -> void :
 		pl = BattleArena.plan(p.global_position, wild.global_position, asz, height_at, p.facing_vector(), blocked, lead_ok, wild_pref)
 		if not bool(wild_pref.call(pl.wild_spot.x, pl.wild_spot.z)):
 			pl = BattleArena.plan(p.global_position, wild.global_position, asz, height_at, p.facing_vector(), blocked, lead_ok, wild_ok)
-		if wild_arena.x <= 0.0 and _land_fraction(pl.rect) < WATER_LAND_BAR:
+
+		if wild_arena.x <= 0.0 and not _arena_deep and _land_fraction(pl.rect) < WATER_LAND_BAR:
 
 			blocked = _blocked_at(level, true, clear_rids)
 			pl = BattleArena.plan(p.global_position, wild.global_position, asz, height_at, p.facing_vector(), blocked, lead_ok, wild_ok)
@@ -1090,6 +1395,8 @@ func start_battle(w: CreatureDef, training: = false) -> void :
 		_clear_arena_props(arena_rect)
 	P1Prof.span("battle arena plan", Time.get_ticks_usec() - prep_clock)
 	prep_clock = Time.get_ticks_usec()
+	if not trainer_battle.is_empty():
+		fit_cast(wild)
 	var cam: = Dialogue.camera_rig()
 	if cam:
 		if wild_spot != null or wild_arena.x > 0.0 or not trainer_battle.is_empty():
@@ -1098,6 +1405,8 @@ func start_battle(w: CreatureDef, training: = false) -> void :
 
 
 			var pad: float = float(trainer_battle.get("frame_pad", FRAME_PAD)) if not trainer_battle.is_empty() else wild_frame_pad
+			if _wide_camera():
+				pad = maxf(pad, WIDE_CAMERA_PAD)
 			cam.focus_fixed(mid, _fit_cam_dist(asz, pad))
 		else:
 			_focus_fighters(cam, p.global_position, w.global_position)
@@ -1170,6 +1479,8 @@ func start_battle(w: CreatureDef, training: = false) -> void :
 	var sup: int = sel.sup
 	if max_fighters > 0 and 1 + guest_allies.size() >= max_fighters:
 		sup = -1
+	if trainer_battle.has("second") and sup < 0:
+		sup = _double_supporter(lead)
 	var recalled: = false
 	for k in [idx, idx2]:
 		if k >= 0 and k != lead and k != sup and Game.state.is_out(k):
@@ -1179,7 +1490,11 @@ func start_battle(w: CreatureDef, training: = false) -> void :
 		await get_tree().create_timer(Game.RECALL_SECS).timeout
 		if not _intro_ok(w):
 			return
-	if lead != idx and _lead_blocked.is_valid() and _lead_spot.is_finite():
+
+
+	var authored_lead: bool = is_instance_valid(wild) and wild.get("static_arena_lead") is Vector3\
+	and (wild.static_arena_lead as Vector3).is_finite()
+	if lead != idx and _lead_blocked.is_valid() and _lead_spot.is_finite() and not authored_lead:
 		var who = Game.companions[lead] if Game.state.is_out(lead) else Game.party[lead]
 		_lead_spot = _off_tombs(nearest_ok(_lead_spot, who, arena_rect, _lead_blocked), _lead_blocked)
 	idx = lead
@@ -1226,6 +1541,8 @@ func start_battle(w: CreatureDef, training: = false) -> void :
 	var extra: Array = []
 	if allies.size() > 1:
 		extra = [["control_other", "control other fighter"], ["party_ring", "hold: 2nd fighter"]]
+	if foes().size() > 1 and not Controls.is_touch():
+		extra.append(["target_next", "next target"])
 	if hud and not extra.is_empty():
 		hud.battle_hud.show_hint(extra, 3.5)
 
@@ -1304,8 +1621,13 @@ func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, op
 				var near: float = rig.visible_ground(_battle_cam_dist()).x - BattleArena.TRAINER_STAND_OFF
 				asz.x = clampf(floorf(near * 2.0), 6.0, asz.x)
 		var level: = Transitions.ground_y(p.global_position, p.global_position.y)
+
+
+		var base_blocked: = _blocked_at(level)
+		var dry_blocked: = func(x: float, z: float) -> bool:
+			return Transitions.surface_at(x, z) == Water.Surface.DEEP or bool(base_blocked.call(x, z))
 		plan = BattleArena.plan_trainer(p.global_position, trainer.global_position, asz, 
-			Transitions.ground_xz, p.facing_vector(), _blocked_at(level))
+			Transitions.ground_xz, p.facing_vector(), dry_blocked)
 		center = plan.center
 		asz = plan.size
 
@@ -1318,11 +1640,21 @@ func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, op
 		"arena_color": opts.get("arena_color", BattleArena.COLOR), 
 		"class": String(opts.get("trainer_class", "")), "scripted": bool(opts.get("scripted", false)), 
 		"lose": opts.get("lose", []), "learner": learner, 
+		"defeat": opts.get("defeat", []), "face": String(opts.get("face", "")),
 		"roster": int(opts.get("roster", 0)), "used": [], 
 		"mons": mons, "index": 0, "total": mons.size(), "fainted": 0, "spot": Vector3.INF, 
 		"ai_scale": float(opts.get("ai_think_scale", 1.0)), "item": String(opts.get("item", "")), 
 		"ai_tier": String(opts.get("ai_tier", "")), "trainer_id": String(opts.get("trainer_id", "")), 
 		"field": String(opts.get("field", "")), "keep_spots": bool(opts.get("keep_spots", false))}
+
+	var duo: Dictionary = opts.get("double", {})
+	if not duo.is_empty() and not (duo.get("mons", []) as Array).is_empty() and is_instance_valid(duo.get("node")):
+		var sec: = duo.duplicate()
+		sec["index"] = 0
+		sec["spot"] = Vector3.INF
+		sec["ai_scale"] = float(opts.get("ai_think_scale", 1.0))
+		trainer_battle["second"] = sec
+		trainer_battle["intro_text"] = "%s and %s want to battle!" % [trainer_name, String(duo.get("name", ""))]
 	_arena_deep = _surfing_afloat() or arena_all_deep(center, asz)
 
 	trainer_battle["thunder_border"] = float(opts.get("thunder_border", 0.0))
@@ -1332,7 +1664,7 @@ func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, op
 	p.controls_enabled = false
 
 	var battle_music: = "music/battle_trainer"
-	if String(trainer_battle.get("class", "")) == "gym_leader":
+	if String(trainer_battle.get("class", "")) in ["gym_leader", "elite_four"]:
 		battle_music = Audio.resolve(["music/battle_gym_leader", "music/battle_trainer"])
 	Audio.clear_jingles()
 	Audio.push_music("battle", String(opts.get("music", battle_music)), 0.2)
@@ -1351,7 +1683,9 @@ func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, op
 	var spread: = maxf(asz.x, asz.y) * 0.5 + 0.3
 
 
-	var place_blocked: Callable = _blocked_at(Transitions.ground_y(p.global_position, p.global_position.y))
+	var place_base: = _blocked_at(Transitions.ground_y(p.global_position, p.global_position.y))
+	var place_blocked: Callable = func(x: float, z: float) -> bool:
+		return Transitions.surface_at(x, z) == Water.Surface.DEEP or bool(place_base.call(x, z))
 
 
 	if not bool(opts.get("keep_spots", false)):
@@ -1364,6 +1698,10 @@ func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, op
 		else:
 			_place_trainer(p, _off_tombs(plan.player_spot, place_blocked), axis)
 			_place_trainer(trainer, _off_tombs(plan.trainer_spot, place_blocked), - axis)
+	var sec: Dictionary = trainer_battle.get("second", {})
+	var side_v: = Vector3( - axis.z, 0.0, axis.x)
+	if not sec.is_empty():
+		_place_trainer(sec.node, _off_tombs(trainer.global_position + side_v * 1.3, place_blocked), - axis)
 	for i in Game.companions.keys():
 		if Game.state.is_out(i):
 			Game.companions[i].global_position = p.global_position + Vector3(0.6, 0, 0.9)
@@ -1396,10 +1734,19 @@ func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, op
 			await get_tree().create_timer(0.35).timeout
 	else:
 		await Transitions.fade(0.0, 0.25)
-		announce(String(opts.get("intro_text", "%s wants to battle!" % trainer_name)), trainer)
+		announce(String(trainer_battle.get("intro_text", opts.get("intro_text", "%s wants to battle!" % trainer_name))), trainer)
 		await get_tree().create_timer(1.2).timeout
+
+
+	var pre_fight: Callable = opts.get("pre_fight", Callable())
+	if pre_fight.is_valid():
+		await pre_fight.call(trainer)
+		if not is_instance_valid(p) or not is_instance_valid(trainer):
+			return "aborted"
 	var foe_off: Vector2 = opts.get("foe_offset", Vector2.ZERO)
 	var at: Vector3 = center + axis * (spread * 0.4) + Vector3(foe_off.x, 0.0, foe_off.y)
+	if not sec.is_empty():
+		at -= side_v * 1.0
 
 
 	at = nearest_ok(at, mons[0], _trainer_rect(trainer_battle), _blocked_at(at.y, false, _arena_clear_rids()))
@@ -1407,8 +1754,11 @@ func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, op
 	at.y = Transitions.ground_y(at, trainer.global_position.y)
 	trainer_battle["spot"] = at
 	await _throw_pose(trainer, at)
+	if not is_instance_valid(p) or not is_instance_valid(trainer):
+		return "aborted"
 	await Game._throw_ball(trainer.global_position + Vector3(0, 1.0, 0), at)
 	await PokemonSprites.prepare_species(String(mons[0].species))
+	await PokemonSprites.load_full(String(mons[0].species), bool(mons[0].shiny))
 	if not is_instance_valid(p) or not is_instance_valid(trainer):
 		return "aborted"
 	var w: = Encounters.spawn_mon(mons[0], p.get_parent(), at, true)
@@ -1422,11 +1772,30 @@ func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, op
 	w.combat.is_trainer_mon = true
 	w.combat.trainer_item = String(opts.get("item", ""))
 	Audio.cry(w.species, at)
-	trainer_callout(trainer, "Go, %s!" % String(mons[0].species), String(mons[0].ball))
+	trainer_callout(trainer, "GO! %s!" % String(mons[0].species).to_upper(), String(mons[0].ball))
+	if not sec.is_empty():
+
+		w.set_meta("foe_line", "a")
+		var smons: Array = sec.mons
+		var at_b: Vector3 = center + axis * (spread * 0.4) + side_v * 1.0
+		at_b = nearest_ok(at_b, smons[0], _trainer_rect(trainer_battle), _blocked_at(at.y, false, _arena_clear_rids()))
+		at_b.y = Transitions.ground_y(at_b, at.y)
+		sec["spot"] = at_b
+		await _throw_pose(sec.node, at_b)
+		if not is_instance_valid(p) or not is_instance_valid(sec.node) or not is_instance_valid(w):
+			return "aborted"
+		await Game._throw_ball(sec.node.global_position + Vector3(0, 1.0, 0), at_b)
+		await PokemonSprites.prepare_species(String(smons[0].species))
+		await PokemonSprites.load_full(String(smons[0].species), bool(smons[0].shiny))
+		if not is_instance_valid(p) or not is_instance_valid(w):
+			return "aborted"
+		extra_foes.append(_spawn_line_mon(sec, "b", 0, at_b, p))
 	start_battle(w)
 	var result: String = await Game.battle_ended
 	if is_instance_valid(w):
 		w.queue_free()
+	if is_instance_valid(wild) and wild.has_meta("foe_line"):
+		wild.queue_free()
 	trainer_battle = {}
 	return result
 
@@ -1464,7 +1833,8 @@ func start_training_battle(attendant: Node3D, species: String, level: int, card_
 	w.remove_from_group("wild")
 
 
-	var card: Texture2D = load(card_path)
+
+	var card: Texture2D = load(card_path) if ResourceLoader.exists(card_path) else null
 	if card != null:
 		w.card_texture = card
 		w.apply_look()
@@ -1512,6 +1882,11 @@ func _send_next_trainer_mon() -> void :
 
 
 func escape_blocked(fighter: Node) -> bool:
+	var trap = Abilities.trapper(fighter)
+	if trap != null:
+		Abilities.show(trap, Abilities.ability_name(Abilities.id(trap)) + "!")
+		get_node("/root/Vfx").popup(fighter.head_pos(0.15), "CAN'T ESCAPE!", Color("dcb9e5"), 1.0, "status")
+		return true
 	if not is_instance_valid(fighter) or not fighter.combat.mean_look_active():
 		return false
 	if is_instance_valid(fighter.combat.mean_look_fx):
@@ -1531,6 +1906,17 @@ func can_flee() -> bool:
 
 
 
+func flee() -> void :
+	if safari != null:
+		safari.player_ran()
+		return
+	end_battle("fled")
+
+
+
+
+
+
 func can_force_switch(target: Node) -> bool:
 	if not is_instance_valid(target) or not in_battle or _ending or _intro or online or online_guest\
 	or challenge or is_spar() or _switching or _foe_switching or Progression._capturing:
@@ -1538,8 +1924,21 @@ func can_force_switch(target: Node) -> bool:
 	if target == partner:
 		return not _party_switch_candidates().is_empty()
 	if target == wild or extra_foes.has(target):
+		if trainer_battle.has("second"):
+			return false
 		return trainer_battle.is_empty() or (target == wild and not _trainer_switch_candidates().is_empty())
 	return false
+
+
+
+
+
+
+
+func is_boss_fight() -> bool:
+	if not in_battle or not trainer_battle.is_empty():
+		return false
+	return _static_uid != "" or boss_hook.is_valid()
 
 
 
@@ -1549,6 +1948,9 @@ func force_switch(target: Node) -> void :
 	if target == partner:
 		var c: = _party_switch_candidates()
 		_switch_fighter(int(c.pick_random()), true)
+		return
+	if target.has_meta("boss_add"):
+		_remove_boss_add(target)
 		return
 	if trainer_battle.is_empty():
 		end_battle("fled")
@@ -1564,7 +1966,7 @@ func _party_switch_candidates() -> Array:
 	var out: Array = []
 	for i in Game.party.size():
 		var m = Game.party[i]
-		if m.hp <= 0 or (is_instance_valid(partner) and partner.mon == m):
+		if m.hp <= 0 or m.egg or (is_instance_valid(partner) and partner.mon == m):
 			continue
 		if Game.state.is_out(i) and allies.has(Game.companions[i]):
 			continue
@@ -1625,10 +2027,8 @@ func _send_trainer_mon(index: int, entry_cd: = true) -> void :
 	tb["index"] = index
 	var trainer: Node3D = tb.get("node")
 	var species: = String(mons[index].species)
-	var hud: = Dialogue.hud()
-	announce("%s is about to send out %s!" % [tb.get("name", "The trainer"), species], trainer)
-	if hud:
-		Dialogue.msg("%s is about to send out %s!" % [tb.get("name", "The trainer"), species], 1.4, "trainer")
+
+
 	await get_tree().create_timer(1.4).timeout
 	if not in_battle or _ending:
 		return
@@ -1640,10 +2040,12 @@ func _send_trainer_mon(index: int, entry_cd: = true) -> void :
 		await _throw_pose(trainer, at)
 		await Game._throw_ball(trainer.global_position + Vector3(0, 1.0, 0), at)
 	await PokemonSprites.prepare_species(String(mons[index].species))
+	await PokemonSprites.load_full(String(mons[index].species), bool(mons[index].shiny))
 	if not in_battle or _ending:
 		return
 	var p: = Dialogue.player()
 	var w: = Encounters.spawn_mon(mons[index], p.get_parent(), at, true)
+	fit_cast(w)
 	get_node("/root/Vfx").send_out_reveal(w)
 	if not challenge:
 		Game.state.mark_seen(w.species)
@@ -1653,7 +2055,7 @@ func _send_trainer_mon(index: int, entry_cd: = true) -> void :
 	w.combat.is_trainer_mon = true
 	w.combat.trainer_item = String(tb.get("item", ""))
 	Audio.cry(w.species, at)
-	trainer_callout(trainer, "Go, %s!" % species, String(mons[index].ball))
+	trainer_callout(trainer, "GO! %s!" % species.to_upper(), String(mons[index].ball))
 	w.mode = CreatureDef.Mode.IDLE
 	await Vfx.warm_combatants([w])
 	if not is_instance_valid(w) or not in_battle or _ending:
@@ -1663,9 +2065,143 @@ func _send_trainer_mon(index: int, entry_cd: = true) -> void :
 
 	var cam: = Dialogue.camera_rig()
 	if cam and is_instance_valid(wild):
-		cam.focus_fighters(allies + guest_allies + [wild] + extra_foes)
+		cam.focus_fighters(_cam_fighters())
 	if entry_cd:
 		w.combat.entry_cooldown()
+
+
+
+
+
+
+
+
+
+func _line_next(line: Dictionary) -> int:
+	var mons: Array = line.get("mons", [])
+	var cur: = int(line.get("index", 0))
+	for i in mons.size():
+		if i != cur and int(mons[i].hp) > 0:
+			return i
+	return -1
+
+
+func _double_foe_fainted(c, key: String, fell_at: Vector3, foe_mon, ev_recipient, earned_evs: Dictionary) -> void :
+	var line: Dictionary = trainer_battle.get("second", {}) if key == "b" else trainer_battle
+	var nxt: = _line_next(line)
+
+	var cid: int = c.get_instance_id() if is_instance_valid(c) else 0
+	var others: Array = foes().filter( func(f): return is_instance_valid(f) and f.get_instance_id() != cid)
+	var last: = nxt < 0 and others.is_empty()
+	if not online and not challenge and not is_spar():
+		_exp_results.append_array(Progression.award_exp(foe_mon, true, last))
+		_foe_levels.append(int(foe_mon.level))
+		var rec: = Progression._body_of(ev_recipient) if ev_recipient != null else null
+		if rec:
+			rec.combat.show_ev_popup(earned_evs)
+	var was_wild: bool = c == wild
+	extra_foes.erase(c)
+	for a in allies:
+		if is_instance_valid(a) and a.opponent == c:
+			a.opponent = null
+	if nxt >= 0:
+		if key == "a":
+			trainer_battle["fainted"] = int(trainer_battle.get("fainted", 0)) + 1
+		Game.party_changed.emit()
+		if was_wild and not others.is_empty():
+
+			wild = others[0]
+			extra_foes.erase(wild)
+			was_wild = false
+		elif was_wild:
+			wild = null
+		_retarget_allies()
+		await _send_line_mon(line, key, nxt, fell_at, was_wild)
+		return
+	if not others.is_empty():
+		if was_wild:
+			wild = others[0]
+			extra_foes.erase(wild)
+		_retarget_allies()
+		Game.party_changed.emit()
+		return
+	Audio.clear_jingles()
+	var holds: bool = not (trainer_battle.get("defeat", []) as Array).is_empty()
+	Audio.jingle("music/victory_trainer", false, holds)
+	Game.party_changed.emit()
+	end_battle("won")
+
+
+
+func _send_line_mon(line: Dictionary, key: String, index: int, fell_at: Vector3, as_wild: bool) -> void :
+	line["index"] = index
+	await get_tree().create_timer(1.4).timeout
+	if not in_battle or _ending:
+		return
+	var mons: Array = line.get("mons", [])
+	var trainer: Node3D = line.get("node")
+	var at: Vector3 = line.get("spot", Vector3.INF)
+	if not at.is_finite():
+		at = fell_at
+	at = nearest_ok(at, mons[index], _trainer_rect(trainer_battle), _blocked_at(at.y))
+	at.y = Transitions.ground_y(at, at.y)
+	if is_instance_valid(trainer):
+		await _throw_pose(trainer, at)
+		await Game._throw_ball(trainer.global_position + Vector3(0, 1.0, 0), at)
+	await PokemonSprites.prepare_species(String(mons[index].species))
+	await PokemonSprites.load_full(String(mons[index].species), bool(mons[index].shiny))
+	if not in_battle or _ending:
+		return
+	var p: = Dialogue.player()
+	var w: = _spawn_line_mon(line, key, index, at, p)
+	await Vfx.warm_combatants([w])
+	if not is_instance_valid(w) or not in_battle or _ending:
+		return
+	if as_wild:
+		_bind_foe(w)
+	else:
+		extra_foes.append(w)
+		_prep_extra_foe(w, p)
+		w.mode = _foe_mode()
+		w.opponent = partner if is_instance_valid(partner) else ai_ally()
+		w.hold_attacks(WILD_OPENING_DELAY)
+		_retarget_allies()
+	var cam: = Dialogue.camera_rig()
+	if cam and is_instance_valid(wild):
+		cam.focus_fighters(_cam_fighters())
+
+
+
+func _spawn_line_mon(line: Dictionary, key: String, index: int, at: Vector3, p: Node3D) -> CreatureDef:
+	var mon = line.get("mons", [])[index]
+	var w: = Encounters.spawn_mon(mon, p.get_parent(), at, true)
+	fit_cast(w)
+	get_node("/root/Vfx").send_out_reveal(w)
+	if not challenge:
+		Game.state.mark_seen(w.species)
+	w.remove_from_group("wild")
+	w.set_meta("foe_line", key)
+	w.ai_think_scale = float(line.get("ai_scale", 1.0))
+	_trainer_brain(w, String(line.get("ai_tier", "")), String(line.get("trainer_id", "")), String(line.get("class", "")))
+	w.combat.is_trainer_mon = true
+	w.combat.trainer_item = String(line.get("item", ""))
+	w.mode = CreatureDef.Mode.IDLE
+	Audio.cry(w.species, at)
+	trainer_callout(line.get("node"), "GO! %s!" % String(mon.species).to_upper(), String(mon.ball))
+	return w
+
+
+
+func _double_supporter(lead: int) -> int:
+	var p: = Dialogue.player()
+	for i in Game.party.size():
+		var m = Game.party[i]
+		if i == lead or m.hp <= 0 or m.egg or not roster_ok(m) or sea_barred(m):
+			continue
+		if p and p.has_method("riding_slot") and p.riding_slot() == i:
+			continue
+		return i
+	return -1
 
 
 
@@ -1722,7 +2258,9 @@ func _prep_extra_foe(e: CreatureDef, p: Node3D) -> void :
 	e.opponent = null
 	e.ai_uses_moves = true
 	var tier: = AiBrains.wild_tier(Game.event_zone(p), int(e.level), false)
-	if tier != "":
+	if e.has_meta("add_ai_tier") and String(e.get_meta("add_ai_tier")) != "":
+		tier = String(e.get_meta("add_ai_tier"))
+	if tier != "" and not e.has_meta("foe_line"):
 		e.combat.auto_brain(tier, "")
 	_join_fight(e)
 	var to_p: = p.global_position - e.global_position
@@ -1733,6 +2271,7 @@ func _prep_extra_foe(e: CreatureDef, p: Node3D) -> void :
 		e.fainted.connect(_on_fainted)
 	if not challenge:
 		Game.state.mark_seen(e.species)
+	e.refresh_label()
 
 
 
@@ -1762,6 +2301,7 @@ func _send_next_guest(at: Vector3, line: Dictionary = {}, pick = null) -> void :
 	var trainer: Node3D = line.get("trainer")
 	var parent: Node = trainer.get_parent() if is_instance_valid(trainer) else get_tree().current_scene
 	var body: CreatureDef = Encounters.spawn_mon(mon, parent, at, false)
+	fit_cast(body)
 	body.set_meta("guest_line", line)
 	if is_instance_valid(trainer):
 		trainer_callout(trainer, "Go, %s!" % String(mon.species).to_upper())
@@ -1838,7 +2378,8 @@ func swap_wild(body: CreatureDef) -> void :
 func foes() -> Array:
 	var out: Array = []
 	for f in [wild] + extra_foes:
-		if is_instance_valid(f) and f.mode != CreatureDef.Mode.FAINTED and f.alive():
+
+		if is_instance_valid(f) and f.mode != CreatureDef.Mode.FAINTED and f.alive() and not f.recalling:
 			out.append(f)
 	return out
 
@@ -1863,8 +2404,16 @@ func cycle_target() -> void :
 	var live: = foes()
 	if not in_battle or _intro or live.size() < 2 or not is_instance_valid(partner):
 		return
-	partner.opponent = live[(maxi(live.find(partner.opponent), -1) + 1) % live.size()]
+	set_target(live[(maxi(live.find(partner.opponent), -1) + 1) % live.size()])
+
+
+
+func set_target(f: Node) -> bool:
+	if not in_battle or _intro or not is_instance_valid(partner) or not foes().has(f) or partner.opponent == f:
+		return false
+	partner.opponent = f
 	Audio.ui("sfx/ui/swap_control")
+	return true
 
 
 
@@ -2100,6 +2649,12 @@ func _wild_keeps_water(w: CreatureDef) -> bool:
 
 
 func nearest_ok(spot: Vector3, who, rect: Rect2, blocked: = Callable(), rings: = 8) -> Vector3:
+
+
+
+	if _prefers_ground(who) and _spot_ok(spot, who, rect, blocked) and _want_ok(Water.Surface.GROUND, spot.x, spot.z)\
+	and _shore_margin_ok(Water.Surface.GROUND, who, spot.x, spot.z):
+		return spot
 	for want in _surface_prefs(who, rect):
 		var found: = _nearest_pass(spot, who, rect, blocked, rings, want)
 		if found.is_finite():
@@ -2422,6 +2977,7 @@ func _hop_to(c: Node3D, to: Vector3, secs: = 0.35) -> void :
 
 func _join_fight(c: Node) -> void :
 	c.combat.seed_meal()
+	c.combat.ability_entered = false
 	if not c.is_in_group("combatant"):
 		c.add_to_group("combatant")
 	if not _combatants.has(c):
@@ -2434,8 +2990,8 @@ func _join_fight(c: Node) -> void :
 
 
 
-func _intro_ok(w: CreatureDef) -> bool:
-	if in_battle and not _ending and wild == w and is_instance_valid(w):
+func _intro_ok(w) -> bool:
+	if in_battle and not _ending and is_instance_valid(w) and wild == w:
 		return true
 	if _intro and in_battle and not _ending:
 		end_battle("aborted")
@@ -2453,6 +3009,8 @@ func _intro_wait(secs: float) -> void :
 
 func _wild_appears(w: CreatureDef) -> void :
 	Audio.cry(w.species, w.global_position)
+	if w.is_shiny():
+		Vfx.shiny_sparkle(w)
 	var spr: Node3D = w.get_node("Sprite3D")
 	var lbl: Node3D = w.get_node_or_null("Label3D")
 	var bang: = Label3D.new()
@@ -2499,6 +3057,8 @@ func _hide_others(keep: Array) -> void :
 		c.collision_layer = 0
 		c.collision_mask = 0
 		c.process_mode = Node.PROCESS_MODE_DISABLED
+		if c.is_wild:
+			c.hide_nameplate_now()
 		_fade_body(c, true)
 
 
@@ -2515,6 +3075,7 @@ func _unhide(c: Node) -> void :
 	c.visible = true
 	if c.is_wild:
 		c.peace_timer = maxf(c.peace_timer, 3.0)
+		c.refresh_label()
 	_fade_body(c, false)
 
 
@@ -2540,6 +3101,9 @@ func _fade_body(c: Node3D, out: bool) -> void :
 
 
 func _deploy_fighter(i: int, control: = true) -> void :
+	_free_entry = _ko_entry or free_switch_t > 0.0
+	if not _ko_entry:
+		free_switch_t = 0.0
 	var p: = Dialogue.player()
 	var at: Vector3
 	if _lead_spot.is_finite():
@@ -2625,14 +3189,14 @@ func _set_fighter(c: CreatureDef, control: = true) -> void :
 	if cam and is_instance_valid(wild):
 
 
-		cam.focus_fighters(allies + guest_allies + [wild] + extra_foes)
+		cam.focus_fighters(_cam_fighters())
 	if not _intro:
 		c.mode = CreatureDef.Mode.IDLE
 		await Vfx.warm_combatants([c])
 		if not is_instance_valid(c) or not in_battle or _ending or not allies.has(c) or not c.alive():
 			return
 		c.mode = _fighter_mode(c)
-		if not _ko_entry:
+		if not _free_entry:
 			c.combat.entry_cooldown()
 	Game.party_changed.emit()
 
@@ -2652,6 +3216,7 @@ func _switch_fighter(i: int, forced: = false) -> void :
 	_switching = true
 	_an_switches += 1
 	var old: = partner
+	Abilities.on_switch_out(old)
 	partner = null
 	allies.erase(old)
 	if is_instance_valid(wild) and wild.opponent == old:
@@ -2678,6 +3243,9 @@ func _ally_slot(i: int) -> void :
 	if not trainer_battle.is_empty():
 		return
 	if Game.state.is_out(i) and allies.has(Game.companions[i]):
+		return
+	if Game.party[i].egg:
+		Game._ball_notice(null, "Egg", "An Egg can't battle yet.")
 		return
 	if Game.party[i].hp <= 0:
 		Dialogue.msg("%s has fainted and can't battle!" % Game.party[i].species, 2.5, "faint")
@@ -2717,6 +3285,8 @@ func _on_fainted(c: CreatureDef) -> void :
 		return
 	if challenge and not get_node("/root/BattleTower").is_rental(get_node("/root/BattleTower").current):
 		get_node("/root/BattleTower").stop_timer()
+	if c == wild:
+		_drop_boss_adds()
 	var foe_mon = c.mon
 	var ev_recipient: RefCounted
 	var earned_evs: Dictionary = {}
@@ -2732,8 +3302,16 @@ func _on_fainted(c: CreatureDef) -> void :
 			for stat in evs:
 				_ev_results[killer.mon][stat] = int(_ev_results[killer.mon].get(stat, 0)) + int(evs[stat])
 			print("[ev] %s landed the last hit: %s" % [killer.species, evs])
+	if c == wild and not online and not trainer_battle.is_empty() and _next_trainer_mon() >= 0:
+		free_switch_t = FREE_SWITCH_WINDOW
+
+	var dbl_key: = String(c.get_meta("foe_line", "")) if trainer_battle.has("second") else ""
+	var dbl_at: Vector3 = c.global_position
 	await _faint_beat(c)
 	if not in_battle or _ending:
+		return
+	if dbl_key != "":
+		await _double_foe_fainted(c, dbl_key, dbl_at, foe_mon, ev_recipient, earned_evs)
 		return
 	if (c == wild or extra_foes.has(c)) and foes().size() > 0:
 
@@ -2775,7 +3353,9 @@ func _on_fainted(c: CreatureDef) -> void :
 			await _send_next_trainer_mon()
 			return
 		Audio.clear_jingles()
-		Audio.jingle("music/victory" if not is_trainer else "music/victory_trainer")
+
+		var holds: bool = is_trainer and not (trainer_battle.get("defeat", []) as Array).is_empty()
+		Audio.jingle("music/victory" if not is_trainer else "music/victory_trainer", false, holds)
 		Game.party_changed.emit()
 		end_battle("won")
 		return
@@ -2878,11 +3458,38 @@ func thunder_flash(at: Vector3) -> void :
 
 
 
+
+
+
+func _daily_capped(full: int) -> int:
+	var tid: = String(trainer_battle.get("trainer_id", ""))
+	if tid == "":
+		return full
+	var def: Dictionary = load("res://scripts/trainers.gd").get_def(tid)
+	if not def.has("daily_prize"):
+		return full
+	var key: = "prize_day_%s" % tid
+	var today: = Time.get_date_string_from_system(true)
+	var got: int = Game.GameStateScript.daily_prize(full, String(Game.flags.get(key, "")), today, float(def.daily_prize))
+	Game.flags[key] = today
+	return got
+
+
+func _prize_level() -> int:
+	if not _foe_levels.is_empty():
+		return int(_foe_levels.back())
+	var mons: Array = trainer_battle.get("mons", [])
+	if not mons.is_empty():
+		return int(mons[mons.size() - 1].level)
+	return 1
+
+
+
 func _trainer_exp_reward() -> int:
 	var kind: = "wild"
 	if not trainer_battle.is_empty():
 		match String(trainer_battle.get("class", "")):
-			"gym_leader": kind = "gym_leader"
+			"gym_leader", "elite_four": kind = "gym_leader"
 			"rival": kind = "rival"
 			"rocket_executive": kind = "boss"
 			_: kind = "trainer"
@@ -2890,6 +3497,16 @@ func _trainer_exp_reward() -> int:
 	for m in Game.state.party:
 		lv += float(m.level)
 	return TrainerLevel.reward(_foe_levels, lv / maxf(Game.state.party.size(), 1.0), kind)
+
+
+
+
+func _drop_battle_sheets() -> void :
+	var keep: = PokemonSprites.party_keys(Game.party)
+	for c in get_tree().get_nodes_in_group("wild"):
+		if c is CreatureDef and c.mode in CreatureDef.FIGHT_MODES:
+			keep[PokemonSprites._key(c.look_species(), c.is_shiny())] = true
+	PokemonSprites.drop_full(keep)
 
 
 func end_battle(result: String) -> void :
@@ -2912,6 +3529,18 @@ func end_battle(result: String) -> void :
 		"fled": Audio.play("sfx/battle/flee")
 	Audio.pop_music("battle", 1.0 if result == "fled" or result == "aborted" else 0.6)
 	print("[battle] end: ", result)
+
+	var defeat: Array = trainer_battle.get("defeat", [])
+	var dhud: = Dialogue.hud()
+	if result == "won" and not defeat.is_empty() and dhud and not online and not challenge and not is_spar():
+		dhud.open_dialog(String(trainer_battle.get("name", "")), PackedStringArray(defeat),
+			String(trainer_battle.get("face", "")))
+		await dhud.dialog_closed
+		var sec: Dictionary = trainer_battle.get("second", {})
+		if not (sec.get("defeat", []) as Array).is_empty():
+			dhud.open_dialog(String(sec.get("name", "")), PackedStringArray(sec.defeat), String(sec.get("face", "")))
+			await dhud.dialog_closed
+		Audio.clear_jingles()
 	var w_name: String = wild.species if is_instance_valid(wild) else "The wild creature"
 	var show_results: = result == "won" and not online and not challenge and not is_spar()
 	var trainer_levels: Array = []
@@ -2941,15 +3570,13 @@ func end_battle(result: String) -> void :
 	elif result == "won" and not trainer_battle.is_empty() and not online and not challenge and not is_spar():
 
 
-		var last_level: int = wild.mon.level if is_instance_valid(wild) and wild.mon else 1
-		payout = Game.state.trainer_payout(String(trainer_battle.get("class", "")), last_level)
+		payout = _daily_capped(Game.state.trainer_payout(String(trainer_battle.get("class", "")), _prize_level()))
 		Game.state.money += payout
 	roster_lost = false
 	if result == "lost" and int(trainer_battle.get("roster", 0)) > 0 and not whiteout:
 
 		roster_lost = true
-		var last_level: int = wild.mon.level if is_instance_valid(wild) and wild.mon else 1
-		var forfeit: = mini(Game.state.money, Game.state.trainer_payout(String(trainer_battle.get("class", "")), last_level))
+		var forfeit: = mini(Game.state.money, Game.state.trainer_payout(String(trainer_battle.get("class", "")), _prize_level()))
 		Game.state.money -= forfeit
 		if forfeit > 0:
 			text["lost"] = "You lost to %s...\nYou paid %s." % [String(trainer_battle.get("name", "the trainer")), Game.GameStateScript.format_money(forfeit)]
@@ -3007,7 +3634,11 @@ func end_battle(result: String) -> void :
 					old_w.queue_free()
 		if is_instance_valid(wild):
 			wild.refresh_label()
+	_drop_boss_adds()
 	for e in extra_foes:
+		if is_instance_valid(e) and e.has_meta("foe_line"):
+			e.queue_free()
+			continue
 		if is_instance_valid(e) and e.mode != CreatureDef.Mode.FAINTED:
 			e.opponent = null
 			e.mode = CreatureDef.Mode.WANDER
@@ -3021,6 +3652,7 @@ func end_battle(result: String) -> void :
 			if is_instance_valid(h) and not herders.has(h):
 				herders.append(h)
 	extra_foes = []
+	_adds_pending = []
 	for h in herders:
 		h.reform()
 	for g in guest_allies:
@@ -3081,6 +3713,7 @@ func end_battle(result: String) -> void :
 		if cam:
 			cam.focus_follow(p)
 	in_battle = false
+	_drop_battle_sheets()
 	Controls.set_battle_dpad(false)
 	training = false
 	online = false
@@ -3217,7 +3850,7 @@ func _an_kind_of() -> String:
 	match String(trainer_battle.get("class", "")):
 		"rival":
 			return "rival"
-		"gym_leader":
+		"gym_leader", "elite_four":
 			return "gym"
 	return "trainer"
 
@@ -3406,11 +4039,6 @@ func _field_clear() -> void :
 	_field_fx_ids.clear()
 	_field_ring = false
 	_room_field = ""
-	for c in ([partner, wild] + allies):
-		if is_instance_valid(c):
-			var ring: Node = c.get_node_or_null("FieldRing")
-			if ring != null:
-				ring.queue_free()
 	for child in get_children():
 		if String(child.name).begins_with("Field"):
 			child.queue_free()

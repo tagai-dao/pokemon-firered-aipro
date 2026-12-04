@@ -116,7 +116,7 @@ func setup(u: Node, m: Dictionary, dir: Vector3, is_homing: bool) -> void :
 	user = u
 	mv = m
 	homing = is_homing
-	speed = float(m.get("speed", 12.0))
+	speed = float(m.get("speed", 12.0)) * Dex.dist_scale
 	range_m = float(m.get("range", 10.0))
 	turn = float(m.get("turn", 4.0))
 	fx = String(m.get("fx", ""))
@@ -166,6 +166,10 @@ func _ready() -> void :
 		elif style_art == "psy_bubble":
 			_art = _vfx.style_a_psy_bubble(self, hh, StyleA.params(mv).get("ball", {}))
 		else:
+
+
+			if style_art == "sludge":
+				hh = minf(hh, 1.3)
 			_art = _vfx.style_a_projectile(self, style_art, hh, vel.normalized(), leaf_i)
 		if _art != null and style_art not in ["fire_blast", "dragon_rage", "psy_bubble"]:
 			_art.start_world = global_position
@@ -378,7 +382,7 @@ func _advance(delta: float) -> void :
 		if _landing:
 			_fall_step(d)
 		else:
-			var step: = vel * d
+			var step: = vel * d * speed_scale
 			global_position += step
 			_travelled += step.length()
 			_flight_vel = vel
