@@ -38,6 +38,12 @@ test('three private save slots, session, origin and stale revisions',async()=>{
         assert.equal((await call(path,{...data,revision:1})).revision,2);
         assert.deepEqual((await call(path)).snapshot,data.snapshot);
         assert.equal((await call(path,undefined,'b')).revision,0);
+        const advanced={...data.snapshot,location:'Indigo Plateau'};
+        assert.equal((await call(path,{revision:2,snapshot:advanced})).revision,3);
+        assert.equal((await call(path,{restore_previous:true,revision:2,previous_revision:1})).status,409);
+        assert.equal((await call(path,{restore_previous:true,revision:3,previous_revision:2})).revision,4);
+        assert.deepEqual((await call(path)).snapshot,data.snapshot);
+        assert.equal((await call(path)).previous_revision,3);
     }
 });
 
