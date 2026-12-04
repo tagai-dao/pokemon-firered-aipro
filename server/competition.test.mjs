@@ -112,3 +112,27 @@ test('gift species, single redemption, account lookup limit',async()=>{
     for(let i=0;i<40;i++) await call('gift',{action:'check',code:'AA22'},'c');
     assert.equal((await call('gift',{action:'check',code:'AA22'},'c')).status,429);
 });
+
+test('official duel resumes, settles from moves and grants one practice stamp',async()=>{
+    const {call,sqlite}=fixture();
+    const start=()=>call('official',{action:'start'});
+    for(let match=0;match<2;match++){
+        let run=await start();
+        assert.equal((await start()).id,run.id);
+        assert.equal((await call('official',{action:'status',id:run.id},'b')).status,404);
+        assert.equal((await call('official',{action:'move',id:run.id,turn:0,move:'burst'})).status,422);
+        while(run.outcome==='active'){
+            const move=run.energy===2?'burst':run.incoming===14?'guard':'strike';
+            const cmd={action:'move',id:run.id,turn:run.turn,move};
+            run=await call('official',cmd);
+            assert.equal(run.status,200);
+            assert.deepEqual(await call('official',cmd),run);
+        }
+        assert.equal(run.outcome,'win');
+        assert.equal(run.stamp,true);
+    }
+    let loss=await start();
+    for(let turn=0;turn<12;turn++) loss=await call('official',{action:'move',id:loss.id,turn,move:'guard'});
+    assert.equal(loss.outcome,'loss');
+    assert.equal(sqlite.prepare('SELECT count(*) n FROM trial_rewards').get().n,1);
+});
