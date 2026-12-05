@@ -47,6 +47,23 @@ test('three private save slots, session, origin and stale revisions',async()=>{
     }
 });
 
+test('automatic exit backups fill free slots then replace the oldest for that account',async()=>{
+    const {call}=fixture();
+    const path='saves?action=exit&account='+'a'.repeat(64);
+    const backup=time=>({request_id:time.toString(16).padStart(32,'0'),
+        snapshot:{save_schema:1,aipro_slot:2,saved_at_ms:time,scene:'res://scenes/world.tscn',state:{}}});
+    for(const time of [300,100,200,400,400,50]){
+        assert.equal((await call(path,backup(time))).status,200);
+    }
+    for(const [slot,time] of [300,400,200].entries()){
+        const {snapshot}=await call('saves?slot='+slot);
+        assert.equal(snapshot.saved_at_ms,time);
+        assert.equal(snapshot.aipro_slot,slot);
+    }
+    assert.equal((await call(path,backup(500),'b')).status,401);
+    assert.equal((await call('saves?action=list',undefined,'b')).slots.length,0);
+});
+
 test('league score preview, single submission on retry, personal best, frozen weekly field',async()=>{
     const {call,sqlite}=fixture();
     const stats={};

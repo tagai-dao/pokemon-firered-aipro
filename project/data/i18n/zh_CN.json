@@ -1415,6 +1415,8 @@
   "DATA UNKNOWN — catch this creature in battle to log its complete biology and flavour entry.": "资料未知。捕捉这只宝可梦后，即可查看完整的生态资料与图鉴描述。",
   "NO REGISTRY DATA — this creature has not been encountered in the wild yet. Explore new habitats to expand the index.": "尚无记录。探索新的栖息地，扩充你的宝可梦图鉴。",
   "Would you like to save the game?": "要保存游戏吗？",
+  "Save progress and return to the title screen?": "保存进度并返回标题画面吗？",
+  "Continue latest cloud save": "从最新云存档继续",
   "Return to the title screen? Progress since your last save will be lost.": "要返回标题画面吗？上次存档后的进度将会丢失。",
   "Booted up the PC.": "打开了电脑。",
   "Found %d COINS!": "发现了%d枚代币！",

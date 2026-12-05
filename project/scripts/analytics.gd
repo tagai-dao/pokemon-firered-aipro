@@ -131,8 +131,7 @@ func _ready() -> void :
 	enabled = DisplayServer.get_name() != "headless" and not checkpoint\
 	and not ("--no-analytics" in args) and (debug_force or dbg == null or not dbg.enabled)
 	set_process(enabled)
-	if enabled:
-		get_tree().auto_accept_quit = false
+	get_tree().auto_accept_quit = false
 	if enabled and _consent == 1:
 		_init_duckpanel()
 	_http = HTTPRequest.new()
@@ -347,6 +346,7 @@ func quit_game() -> void :
 	if _quitting:
 		return
 	_quitting = true
+	SaveGame.save_on_exit()
 	_shut = true
 	get_tree().quit()
 
@@ -562,6 +562,8 @@ func _notification(what: int) -> void :
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		quit_game()
 	elif what == NOTIFICATION_APPLICATION_PAUSED:
+		if not OS.has_feature("web"):
+			SaveGame.save_on_exit()
 		_shutdown()
 		if enabled and _consent == 1 and not _inflight:
 			flush()

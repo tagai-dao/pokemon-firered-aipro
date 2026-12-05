@@ -252,9 +252,34 @@ async function save(db,q,b,player,read) {
     if (read && q.get('action')==='list') {
         const {results}=await db.prepare(`SELECT slot,revision,backed_up_at,
             json_extract(snapshot,'$.location') AS location,json_extract(snapshot,'$.saved_at') AS saved_at,
+            json_extract(snapshot,'$.saved_at_ms') AS saved_at_ms,
             json_extract(snapshot,'$.state.player_name') AS trainer,json_extract(snapshot,'$.state.play_time') AS play_time,
             json_array_length(snapshot,'$.state.badges') AS badges FROM saves WHERE player=? ORDER BY slot`).bind(player).all();
+        for (const row of results) if (row.saved_at_ms == null) delete row.saved_at_ms;
         return {slots:results};
+    }
+    if (!read && q.get('action')==='exit') {
+        const s=b.snapshot;
+        requireValue(q.get('account')===player,401,'account_changed');
+        requireValue(s?.save_schema===1 && integer(s.aipro_slot,0,2) &&
+            integer(s.saved_at_ms,1,Number.MAX_SAFE_INTEGER) && s.state && typeof s.state==='object' &&
+            !Array.isArray(s.state) && /^res:\/\/scenes\/.*\.tscn$/.test(s.scene) &&
+            typeof b.request_id==='string' && /^[0-9a-f]{32}$/.test(b.request_id));
+        // Choose and write in one statement so concurrent exits cannot claim the same empty slot.
+        // A delayed retry older than all retained saves must not displace newer progress.
+        await db.prepare(`WITH slots(id) AS (VALUES(0),(1),(2)), candidate AS (
+            SELECT id, s.revision, COALESCE(json_extract(s.snapshot,'$.saved_at_ms'),
+                json_extract(s.snapshot,'$.saved_at')*1000,s.backed_up_at*1000,0) AS stamp
+            FROM slots LEFT JOIN saves s ON s.player=? AND s.slot=id
+            ORDER BY s.revision IS NOT NULL,stamp,id LIMIT 1)
+            INSERT INTO saves(player,slot,revision,snapshot,request_id,backed_up_at)
+            SELECT ?,id,1,json_set(?,'$.aipro_slot',id),?,unixepoch() FROM candidate
+            WHERE (revision IS NULL OR stamp<?) AND NOT EXISTS
+                (SELECT 1 FROM saves WHERE player=? AND request_id=?)
+            ON CONFLICT(player,slot) DO UPDATE SET revision=saves.revision+1,snapshot=excluded.snapshot,
+                request_id=excluded.request_id,backed_up_at=excluded.backed_up_at`)
+            .bind(player,player,JSON.stringify(s),b.request_id,s.saved_at_ms,player,b.request_id).run();
+        return {ok:true};
     }
     const slot=Number(q.get('slot'));
     requireValue(q.has('slot') && integer(slot,0,2),400);

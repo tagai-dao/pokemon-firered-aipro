@@ -159,6 +159,23 @@ func _run() -> void:
 	dialog.choices = ["yes"]
 	ok = choose(front.get_child(-1),"undo") and ok
 	ok = ok and saves.peek_slot(2).location == "Lavender" and remote.location == "Indigo"
+	# From an independent device, continue the newest backup into the first empty slot.
+	disconnected = false
+	saves.path = directory.path_join("fresh.json")
+	front._open_cloud_picker(true)
+	ok = choose(front._picker, "latest") and ok
+	ok = ok and front.played == 0 and saves.peek_slot(0).get("location") == remote.location
+	# Fill the device and make the middle slot the oldest, independent of slot order.
+	for i in 3:
+		var existing: Dictionary = remote.duplicate(true)
+		existing.location = "local-" + str(i)
+		existing.saved_at_ms = [300, 100, 200][i]
+		saves.set_slot(i)
+		ok = saves.write(existing, true) and ok
+	front._open_cloud_picker(true)
+	ok = choose(front._picker, "latest") and ok
+	ok = ok and front.played == 1 and saves.peek_slot(1).get("location") == remote.location
+	ok = ok and saves.peek_slot(0).get("location") == "local-0" and saves.peek_slot(2).get("location") == "local-2"
 	print("Cloud third-slot discovery, resume, queue retry, conflicts and local recovery: ",ok)
 	front._menu.free()
 	front._title.free()
