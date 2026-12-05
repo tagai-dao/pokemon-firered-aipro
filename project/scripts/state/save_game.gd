@@ -331,6 +331,30 @@ static func save_now() -> bool:
 	return ok
 
 
+# Backgrounding during a battle or transition must use the last resumable state.
+static func save_on_exit() -> bool:
+	if not enabled:
+		return true
+	var data := peek()
+	if can_autosave():
+		data = snapshot()
+		if not write(data):
+			return false
+	elif web_recovery:
+		var recovered: Variant = JSON.parse_string(str(JavaScriptBridge.eval("window.aiproReadCheckpoint() || 'null'")))
+		if recovered is Dictionary and int(recovered.get("aipro_slot", -1)) == slot and compatible(recovered) and _saved_at_ms(recovered) > _saved_at_ms(data):
+			data = recovered
+			if not write(data, true):
+				return false
+	if data.is_empty():
+		return false
+	if web_recovery:
+		var window := JavaScriptBridge.get_interface("window")
+		if window.aiproQueueExitSave != null:
+			window.aiproQueueExitSave(JSON.stringify(data))
+	return true
+
+
 static func can_autosave(arrived := false) -> bool:
 	return enabled and Game.get_player() != null and not Battle.in_battle and not Battle._ambush\
 	and not Game.cutscene and not Game.talking and (arrived or not Transitions.busy())

@@ -1484,7 +1484,7 @@ func bind_web_checkpoint() -> void:
 
 
 func _on_web_checkpoint(_args: Array) -> void:
-	SaveGame.checkpoint_web()
+	SaveGame.save_on_exit()
 
 
 func _process(delta: float) -> void :

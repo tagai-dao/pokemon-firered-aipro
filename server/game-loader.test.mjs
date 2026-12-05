@@ -138,3 +138,43 @@ test('mobile canvas follows browser chrome, safe insets and a stale viewport aft
     viewport.height=750;
     assert.equal(window.aiproCanvasArea.height,735);
 });
+
+test('desktop exit persists offline, warns on return and retries once for the same account', async()=>{
+    const events = {};
+    const on = (type,fn) => (events[type] ??= []).push(fn);
+    const fire = type => events[type]?.forEach(fn=>fn());
+    const player = 'a'.repeat(64);
+    const window = {aiproPlayer:player,addEventListener:on};
+    const localStorage = {getItem(k){return this[k]??null;},setItem(k,v){this[k]=v;},removeItem(k){delete this[k];}};
+    const notices = [];
+    const document = {hidden:false,addEventListener:on,
+        getElementById:()=>null,createElement:()=>({style:{},setAttribute(){},remove(){}}),
+        body:{append:n=>notices.push(n)}};
+    document.getElementById=id=>id==='status-progress'?{after(){}}:null;
+    const navigator = {userAgent:'Desktop',language:'zh',onLine:false};
+    const sent=[];
+    vm.runInNewContext(loader,{window,document,localStorage,navigator,location:{pathname:'/',search:''},
+        clearTimeout(){},setTimeout(){},crypto,Blob,AbortSignal,URLSearchParams,
+        fetch:async(url,options)=>{
+            sent.push([url,JSON.parse(options.body)]);
+            return Response.json({ok:true});
+        }});
+    await window.aiproStartGame({async startGame(){}},{},{});
+    let flushed=0;
+    window.aiproFlushCheckpoint=()=>{
+        flushed++;
+        window.aiproQueueExitSave(JSON.stringify({saved_at_ms:100}));
+    };
+    document.hidden=true;
+    fire('visibilitychange'); fire('pagehide');
+    assert.equal(flushed,1);
+    assert.equal(sent.length,0);
+    navigator.onLine=true; document.hidden=false;
+    fire('visibilitychange'); fire('online');
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(notices[0].textContent,'网络原因，无法进行云存档');
+    assert.equal(sent.length,1);
+    assert.equal(sent[0][0],'/api/saves?action=exit&account='+player);
+    assert.equal(sent[0][1].snapshot.saved_at_ms,100);
+    assert.ok(!Object.keys(localStorage).some(key=>key.includes(':snapshot:')));
+});

@@ -336,6 +336,8 @@ func _refresh_slots(panel: CloudPanel) -> void:
 		if not remote.is_empty():
 			cloud = _summary(str(remote.trainer), str(remote.location), float(remote.play_time), int(remote.badges))
 		rows.append({"id":str(slot), "label":label + "\n      " + LocalLanguage.text("Cloud") + "  " + cloud})
+	if not _summaries.is_empty():
+		rows.append({"id":"latest","label":"Continue latest cloud save"})
 	rows.append({"id":"local_backup","label":"Device backup"})
 	rows.append({"id":"automatic", "label":"Disable backup on manual save" if Cloud.option("automatic", false) else "Enable backup on manual save"})
 	rows.append({"id":"cancel", "label":"CLOSE"})
@@ -375,7 +377,9 @@ func _open_cloud_picker(for_play := false) -> void:
 	panel.list.active = false
 	panel.hide()
 	panel.queue_free()
-	if choice == "local_backup":
+	if choice == "latest":
+		await _continue_latest()
+	elif choice == "local_backup":
 		var slots := []
 		for i in SaveGame.SLOTS:
 			slots.append({"id":str(i),"label":LocalLanguage.text("Slot") + " " + str(i + 1) + "  " + _cloud_summary(SaveGame.peek_slot(i))})
@@ -400,6 +404,34 @@ func _open_cloud_picker(for_play := false) -> void:
 			_cloud_slot(slot, for_play)
 	else:
 		_open_menu()
+
+
+func _continue_latest() -> void:
+	var latest := -1
+	var newest := -1
+	for slot: int in _summaries:
+		var row: Dictionary = _summaries[slot]
+		var stamp := int(row.saved_at_ms) if row.get("saved_at_ms") != null else 0
+		if stamp == 0:
+			stamp = int(row.saved_at) * 1000 if row.get("saved_at") != null else int(row.get("backed_up_at", 0)) * 1000
+		if stamp > newest:
+			newest = stamp
+			latest = slot
+	var reply: Dictionary = await Net.api.call(HTTPClient.METHOD_GET, Cloud.url("slot=" + str(latest)), {})
+	var snapshot: Dictionary = reply.body.get("snapshot", {})
+	if reply.code == 200 and SaveGame.compatible(snapshot):
+		var target := Cloud.destination_for(snapshot)
+		while Cloud.busy.has(Cloud.meta_path(target)):
+			await get_tree().process_frame
+		if Cloud.protected_restore(target, snapshot):
+			var revision := int(reply.body.revision) if target == latest else int(_summaries.get(target, {}).get("revision", 0))
+			if Cloud.record(target, revision, snapshot):
+				Cloud.set_option("last_slot", target)
+				Cloud.viewing = false
+				continue_game(target)
+				return
+	await _dialog.say("", [Cloud.error_text(reply.code) if reply.code != 200 else "Could not restore this save."])
+	_open_menu()
 
 
 func _device_backup(slot: int, return_to_menu := true) -> void:

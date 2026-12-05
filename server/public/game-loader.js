@@ -81,7 +81,7 @@
     }
 
     function setupRecovery() {
-        if (!mobileWeb || !/^[a-f0-9]{64}$/.test(window.aiproPlayer || '')) return;
+        if (!/^[a-f0-9]{64}$/.test(window.aiproPlayer || '')) return;
         const key = 'aipro-ios-checkpoint-v1:' + window.aiproPlayer;
         const read = () => {
             try {
@@ -100,14 +100,93 @@
             try { localStorage.removeItem(key); } catch { /* optional recovery storage */ }
         };
         const last = read();
-        if (!new URLSearchParams(location.search).has('title') && !window.aiproLaunchAction &&
+        if (mobileWeb && !new URLSearchParams(location.search).has('title') && !window.aiproLaunchAction &&
             last && Date.now() - last.time < 30 * 60 * 1000) {
             window.aiproLaunchAction = 'continue';
             window.aiproAutoResume = true;
         }
-        const flush = () => window.aiproFlushCheckpoint?.();
-        document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+        const account = window.aiproPlayer;
+        const pendingKey = 'aipro-exit-save:' + account;
+        const warningKey = pendingKey + ':warning';
+        const networkMessage = '网络原因，无法进行云存档';
+        function notify(text) {
+            if (document.hidden) {
+                try { localStorage.setItem(warningKey, text); } catch {}
+                return;
+            }
+            let notice = document.getElementById('aipro-save-notice');
+            if (!notice) {
+                notice = document.createElement('div');
+                notice.id = 'aipro-save-notice';
+                notice.setAttribute('role','alert');
+                notice.style.cssText = 'position:fixed;bottom:12%;left:50%;transform:translateX(-50%);background:#202434;color:white;padding:10px 16px;z-index:9999';
+                document.body.append(notice);
+            }
+            notice.textContent = text;
+            clearTimeout(notice.dismiss);
+            notice.dismiss = setTimeout(() => notice.remove(), 6500);
+        }
+        const prefix = pendingKey + ':snapshot:';
+        function pendingItems() {
+            return Object.keys(localStorage).filter(key => key.startsWith(prefix)).sort();
+        }
+        let sending = false;
+        async function upload() {
+            if (sending) return;
+            sending = true;
+            try {
+                let key;
+                while ((key = pendingItems()[0])) {
+                    const raw = localStorage.getItem(key);
+                    if (!raw) continue;
+                    const response = await fetch('/api/saves?action=exit&account=' + account, {
+                        method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
+                        body:raw, keepalive:new Blob([raw]).size < 60000, signal:AbortSignal.timeout(15000)
+                    });
+                    if (!response.ok) {
+                        notify(response.status === 401 || response.status === 403 ? '请重新登录原 TagAI 账号以完成云存档' :
+                            response.status === 413 ? '存档过大，无法进行云存档' : networkMessage);
+                        return;
+                    }
+                    if ((await response.json()).ok !== true) { notify(networkMessage); return; }
+                    localStorage.removeItem(key);
+                }
+            } catch { notify(networkMessage); }
+            finally { sending = false; }
+        }
+        window.aiproQueueExitSave = save => {
+            try {
+                const snapshot = JSON.parse(save);
+                const request_id = crypto.randomUUID().replaceAll('-', '');
+                const key = prefix + String(snapshot.saved_at_ms).padStart(16,'0') + ':' + request_id;
+                localStorage.setItem(key, JSON.stringify({snapshot,request_id}));
+                for (const obsolete of pendingItems().slice(0,-3)) localStorage.removeItem(obsolete);
+            } catch { notify('设备存储不可用，无法暂存云备份'); return; }
+            if (navigator.onLine === false) notify(networkMessage);
+            else void upload();
+        };
+        function resume() {
+            try {
+                const warning = localStorage.getItem(warningKey);
+                if (warning) { localStorage.removeItem(warningKey); notify(warning); }
+            } catch {}
+            void upload();
+        }
+        let flushed = false;
+        const flush = () => {
+            if (flushed) return;
+            flushed = true;
+            window.aiproFlushCheckpoint?.();
+        };
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) flush();
+            else { flushed = false; resume(); }
+        });
         window.addEventListener('pagehide', flush);
+        window.addEventListener('pageshow', () => { flushed = false; resume(); });
+        window.addEventListener('online', resume);
+        resume();
+        if (!mobileWeb) return;
         const canvas = document.getElementById('canvas');
         canvas.addEventListener('webglcontextlost', event => {
             event.preventDefault();

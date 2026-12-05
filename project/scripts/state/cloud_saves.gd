@@ -116,6 +116,26 @@ static func flush(slot: int) -> int:
 	busy.erase(p)
 	return code
 
+static func destination_for(snapshot: Dictionary) -> int:
+	var first_empty := -1
+	var oldest := 0
+	var oldest_time := 9223372036854775807
+	var incoming := digest(snapshot)
+	for slot in SaveGame.SLOTS:
+		var local := SaveGame.peek_slot(slot)
+		if local.is_empty():
+			if first_empty < 0:
+				first_empty = slot
+		elif digest(local) == incoming:
+			return slot
+		else:
+			var stamp := SaveGame._saved_at_ms(local)
+			if stamp < oldest_time:
+				oldest = slot
+				oldest_time = stamp
+	return first_empty if first_empty >= 0 else oldest
+
+
 static func protected_restore(slot: int, snapshot: Dictionary) -> bool:
 	if not SaveGame.compatible(snapshot) or not ResourceLoader.exists(str(snapshot.get("scene",""))):
 		return false

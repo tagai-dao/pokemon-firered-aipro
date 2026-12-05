@@ -206,7 +206,11 @@ func _on_chosen(id: String) -> void :
 			_options.open()
 		"title":
 			_list.active = false
-			if await _dialog.ask_yes_no("", "Return to the title screen? Progress since your last save will be lost."):
+			if await _dialog.ask_yes_no("", "Save progress and return to the title screen?"):
+				if not SaveGame.save_on_exit():
+					await _dialog.say("", ["The game could not be saved."])
+					_list.active = true
+					return
 				close(false)
 				SaveGame.enabled = false
 				FrontEnd.boot_to_menu = true
