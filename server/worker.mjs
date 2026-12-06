@@ -23,7 +23,7 @@ const unbase64 = value => Uint8Array.from(atob(value.replaceAll('-', '+').replac
 
 function checkoutFor(env, wallet) {
     if (env.TAGAI_NFT_CHECKOUT !== 'enabled' || !/^0x[0-9a-f]{40}$/i.test(wallet ?? '')) return null;
-    return 'https://tagai.fun/bsc/pokemon/nft-checkout?wallet=' + wallet.toLowerCase() + '&order=' + crypto.randomUUID();
+    return 'https://tagai.fun/pokemon-checkout.html?wallet=' + wallet.toLowerCase() + '&order=' + crypto.randomUUID();
 }
 
 // The TagAI profile is indexed by the same identity authenticated by pokemonIdentity.
