@@ -1,6 +1,6 @@
 # AIPRO 游戏结账接口
 
-游戏端复用 GET /api/nft-mint-quote。响应的 checkout 字段默认为 null。TagAI 签名页上线后，在游戏 Worker 设置 TAGAI_NFT_CHECKOUT=enabled。登录会话包含有效钱包时，响应附带固定 TagAI 域名的结账 URL，地址取自已验证会话。该响应禁止缓存。游戏已有的美元价格为公开铸造成本估值，实际 BNB 支出以签名页的兑换报价为准。
+游戏通过 GET /api/nft-mint-quote 展示公开铸造价。购买按钮打开游戏同域的 /checkout。玩家点击登录后，游戏以 checkout 动作发起 TagAI 授权，即使已有游戏会话也重新验证身份和钱包。TagAI 回调的一次性凭据必须由发起登录的浏览器兑换；服务端从已验证的身份读取钱包地址，签发本次订单的签名页 URL。若原会话已登录，验证的玩家 ID 必须与原会话匹配。TAGAI_NFT_CHECKOUT=enabled 控制结账流程。
 
 在 tagai-ui 提交 c5ae606 的检出目录执行 git apply /path/to/nft-checkout.patch，将新页面随 TagAI 正常构建和发布。接口为 GET /bsc/pokemon/nft-checkout?wallet=0x…&order=UUID。该 URL 只打开页面。签名页要求当前 TagAI 账号、钱包和 BSC 链匹配，展示每步金额后由玩家点击确认。查询参数只接受预期钱包，无法指定合约、收款人或 calldata。游戏根据练习赛服务端的链上持仓复核放行。
 

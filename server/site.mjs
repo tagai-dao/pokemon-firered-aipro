@@ -98,7 +98,12 @@ function showMenu() {
     menu.hidden = false;
     choices[0].focus();
 }
-function launch(action) {
+function launch(action, checkout) {
+    if (action === "checkout") {
+        if (!checkout) throw Error("Wallet verification required");
+        location.replace(checkout);
+        return;
+    }
     location.replace(gamePath + (action === 'cloud' ? '?title=1' : '') + '#' + new URLSearchParams({play: action}));
 }
 async function post(path, body) {
@@ -112,9 +117,9 @@ async function choose(action) {
     choices.forEach(button => button.disabled = true);
     status.textContent = '正在打开 TagAI 登录…';
     try {
-        const {login, authenticated} = await post('/auth/start', {action, installed});
+        const {login, authenticated} = await post('/auth/start', {action, installed: installed && action !== 'checkout'});
         if (authenticated) launch(action);
-        else if (login && installed) {
+        else if (login && installed && action !== 'checkout') {
             openLogin.href = login;
             openLogin.hidden = false;
             pendingUntil(Date.now() + 900000);
@@ -128,16 +133,16 @@ async function choose(action) {
         status.textContent = '暂时无法打开 TagAI 登录，请重试。';
         busy = false;
         choices.forEach(button => button.disabled = false);
-        choices.find(button => button.dataset.action === action).focus();
+        (choices.find(button => button.dataset.action === action) || start).focus();
     }
 }
-start.addEventListener('click', showMenu);
+start.addEventListener('click', () => location.pathname === '/checkout' ? choose('checkout') : showMenu());
 choices.forEach(button => button.addEventListener('click', () => choose(button.dataset.action)));
 document.addEventListener('keydown', event => {
     if (busy || event.repeat) return;
     const key = event.key.toLowerCase();
     if (key === 's') {
-        if (!start.hidden) showMenu();
+        if (!start.hidden) start.click();
         else if (!menu.hidden) (choices.includes(document.activeElement) ? document.activeElement : choices[0]).click();
         else return;
     } else if (!menu.hidden && (key === 'arrowup' || key === 'arrowdown')) {
@@ -151,11 +156,15 @@ if (code) {
     history.replaceState(null, '', '/');
     status.textContent = '正在验证登录…';
     try {
-        const {action} = await post('/auth/finish', {code});
-        launch(action);
+        const {action, checkout} = await post('/auth/finish', {code});
+        launch(action, checkout);
     } catch {
         showTitle('如从主屏幕应用发起登录，请返回主屏幕游戏继续。也可以重新选择游戏模式。');
     }
+} else if (location.pathname === '/checkout') {
+    start.hidden = false;
+    start.textContent = '使用 TagAI 登录并验证购买钱包';
+    status.textContent = '使用参赛账号登录，验证钱包后继续购买。';
 } else {
     showTitle();
     if (installed && pendingUntil()) void checkAppLogin();
@@ -174,8 +183,10 @@ window.aiproLogin = async (action, onFailure) => {
             method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action}),
         });
         if (!res.ok) throw Error('Login request failed');
-        const {login} = await res.json();
-        location.assign(login);
+        const {login, authenticated} = await res.json();
+        if (authenticated) { location.hash = "play=" + encodeURIComponent(action); location.reload(); }
+        else if (login) location.assign(login);
+        else throw Error("Login unavailable");
     } catch {
         onFailure();
     }

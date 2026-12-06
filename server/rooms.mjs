@@ -77,7 +77,7 @@ export class GameState {
                 delete flow.codeExpires;
                 await tx.put('flow',flow);
             }
-            if (path === '/pending' && !flow.code) return response({});
+            if (path === '/pending' && !flow.code) return response({action:flow.action,expectedPlayer:flow.expectedPlayer});
             if (path === '/issue' && !flow.code) {
                 await tx.put('flow', {...flow, ...JSON.parse(payload), codeExpires:flow.appKey ? flow.expires : Date.now()+60000});
                 return response({});
