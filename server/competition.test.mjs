@@ -173,3 +173,24 @@ test('slot summaries are private and repeat delivery acknowledges only the same 
     assert.equal((await call(path,{...data,revision:1,request_id:'b'.repeat(32)})).revision,2);
     assert.equal((await call(path,data)).status,409);
 });
+
+test('shadow weights require admission, deduplicate wins and exclude a prior week',()=>{
+    const {sqlite}=fixture();
+    const week=Math.floor((Date.now()/1000+259200)/604800);
+    function start(id,player='p') {
+        sqlite.prepare("INSERT INTO official_runs(id,player,event,rules,seed,opened) VALUES(?,?,'trial',1,0,0)").run(id,player);
+    }
+    function admit(id,w=week,wallet='wallet',token='1') {
+        sqlite.prepare('INSERT INTO trial_shadow_runs VALUES(?,?,?,?,?)').run(id,w,wallet,token,'hash');
+    }
+    function finish(id) {
+        sqlite.prepare("UPDATE official_runs SET outcome='win' WHERE id=?").run(id);
+    }
+    start('ordinary'); finish('ordinary');
+    start('expired'); admit('expired',week-1); finish('expired');
+    assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM trial_shadow_weights').get().n,0);
+    for (const id of ['one','two']) { start(id); admit(id); finish(id); }
+    assert.deepEqual(sqlite.prepare('SELECT category FROM trial_shadow_weights ORDER BY category').all().map(r=>r.category),['finish','win']);
+    start('other','q');
+    assert.throws(()=>admit('other',week,'other-wallet'),/shadow_binding_conflict/);
+});

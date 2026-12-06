@@ -1,3 +1,4 @@
+import {mintQuote} from './nft-mint-quote.mjs';
 import {gameData} from './competition.mjs';
 import { GameState, roomRoute } from './rooms.mjs';
 import { home, script, gameLogin, titleCss } from './site.mjs';
@@ -146,6 +147,16 @@ export default {
         const cors = {'Access-Control-Allow-Origin': env.TAGAI_ORIGIN, Vary: 'Origin'};
         const session = await readSession(req, env);
         const ready = typeof env.SESSION_SECRET === 'string' && env.SESSION_SECRET.length >= 32;
+        if (path === '/api/nft-mint-quote' && req.method === 'GET') {
+            try {
+                const quote = await mintQuote(env);
+                const checkout = env.TAGAI_NFT_CHECKOUT === 'enabled' && /^0x[0-9a-f]{40}$/i.test(session?.wallet ?? '')
+                    ? 'https://tagai.fun/bsc/pokemon/nft-checkout?wallet=' + session.wallet.toLowerCase()
+                    : null;
+                return json({...quote,checkout});
+            }
+            catch { return json({error:'quote_unavailable'},503); }
+        }
         if (path === '/healthz/mew' && req.method === 'GET') return card(env).fetch('https://card/check',{method:'POST',body:JSON.stringify({op:'health'})});
         if (path === '/healthz') return json({ready}, ready ? 200 : 503);
         if (path === '/') return new Response(home(env.ASSET_PREFIX), {headers: {
