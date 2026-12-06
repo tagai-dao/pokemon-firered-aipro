@@ -25,6 +25,10 @@ test('login binds the redirect to the originating browser, and two players excha
         GAME_ASSETS: {fetch: async request => new URL(request.url).pathname.endsWith('.html')
             ? new Response('<html><head></head><body></body></html>') : new Response(new Uint8Array([1, 2, 3]))}};
     t.mock.method(globalThis, 'fetch', async (url, init) => {
+        if (url.startsWith(env.TAGAI_API + '/user/getUserProfile?')) {
+            const id = new URL(url).searchParams.get('twitterId');
+            return Response.json({twitterId:id,walletType:id==='4'?0:1,ethAddr:'0x'+'ef'.repeat(20)});
+        }
         assert.equal(url, env.TAGAI_API + '/auth/pokemonIdentity');
         const {twitterId} = JSON.parse(init.body);
         if (twitterId === '2' && init.headers.accesstoken === 'refreshed') return Response.json({did:'did:privy:2',wallet:'0x'+'cd'.repeat(20)});
@@ -114,6 +118,10 @@ test('login binds the redirect to the originating browser, and two players excha
     const host = await login('1', 'new_game');
     const guest = await login('2', 'continue');
     env.TAGAI_NFT_CHECKOUT='enabled';
+    const external = await login('4','menu');
+    const destination = await call('/checkout','GET',null,null,external);
+    assert.equal(new URL(destination.headers.get('Location')).searchParams.get('wallet'),'0x'+'ef'.repeat(20));
+    assert.equal((await call('/api/mew','POST',{op:'status'},env.GAME_ORIGIN,external)).status,401);
     const trialAuth = await call('/auth/start','POST',{action:'trial'},env.GAME_ORIGIN,host);
     assert.deepEqual(await trialAuth.json(), {authenticated:true});
     const playerOnly = await login('2','menu');
