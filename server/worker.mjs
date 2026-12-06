@@ -21,6 +21,11 @@ const signKey = (env) => crypto.subtle.importKey('raw', enc.encode(env.SESSION_S
 const base64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
 const unbase64 = value => Uint8Array.from(atob(value.replaceAll('-', '+').replaceAll('_', '/')), c => c.charCodeAt(0));
 
+function checkoutFor(env, wallet) {
+    if (env.TAGAI_NFT_CHECKOUT !== 'enabled' || !/^0x[0-9a-f]{40}$/i.test(wallet ?? '')) return null;
+    return 'https://tagai.fun/bsc/pokemon/nft-checkout?wallet=' + wallet.toLowerCase() + '&order=' + crypto.randomUUID();
+}
+
 async function readSession(req, env) {
     const value = getCookie(req, sessionName);
     if (!value || value.length > 1800) return null;
@@ -150,9 +155,7 @@ export default {
         if (path === '/api/nft-mint-quote' && req.method === 'GET') {
             try {
                 const quote = await mintQuote(env);
-                const checkout = env.TAGAI_NFT_CHECKOUT === 'enabled' && /^0x[0-9a-f]{40}$/i.test(session?.wallet ?? '')
-                    ? 'https://tagai.fun/bsc/pokemon/nft-checkout?wallet=' + session.wallet.toLowerCase() + '&order=' + crypto.randomUUID()
-                    : null;
+                const checkout = checkoutFor(env, session?.wallet);
                 return json({...quote,checkout});
             }
             catch { return json({error:'quote_unavailable'},503); }
@@ -160,6 +163,10 @@ export default {
         if (path === '/healthz/mew' && req.method === 'GET') return card(env).fetch('https://card/check',{method:'POST',body:JSON.stringify({op:'health'})});
         if (path === '/healthz') return json({ready}, ready ? 200 : 503);
         if (['/game','/game/'].includes(path)) return new Response(null,{status:302,headers:{...confidential,Location:'/'}});
+        if (path === '/checkout') {
+            const checkout = checkoutFor(env, session?.wallet);
+            if (checkout && url.searchParams.get('reconnect') !== '1') return new Response(null,{status:302,headers:{...confidential,Location:checkout}});
+        }
         if (path === '/' || path === '/checkout') return new Response(home(env.ASSET_PREFIX), {headers: {
             ...confidential, 'Content-Type': 'text/html; charset=utf-8',
             'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
@@ -196,6 +203,8 @@ export default {
             const target = '/game/' + env.ASSET_PREFIX + '/index.html' + url.search;
             return new Response(null, {status: 302, headers: {...confidential, Location: target}});
         }
+        if (!session && ['GET','HEAD'].includes(req.method) && /^\/game\/[^/]+\/(?:index\.html)?$/.test(path))
+            return new Response(null,{status:302,headers:{...confidential,Location:'/'}});
         if (path.startsWith('/game/')) return gameAsset(req, env, path, session?.player);
         if (['/api/official','/api/saves','/api/league','/api/gift','/api/daily','/api/challenge'].includes(path))
             return gameData(req,env,session,body,json);
@@ -210,9 +219,13 @@ export default {
         if (path === '/api/session' && req.method === 'GET') return session ? json({player: session.player}) : json({}, 401);
         if (path === '/auth/start' && req.method === 'POST' && origin === env.GAME_ORIGIN) {
             if (!ready) return json({error: 'login_unavailable'}, 503);
-            const {action, installed} = await body(req, 1024).catch(() => ({}));
-            if (!['new_game', 'continue', 'cloud', 'checkout'].includes(action)) return json({error: 'invalid_action'}, 400);
+            const {action, installed, reconnect} = await body(req, 1024).catch(() => ({}));
+            if (!['menu', 'new_game', 'continue', 'cloud', 'checkout'].includes(action)) return json({error: 'invalid_action'}, 400);
             if (action === 'checkout' && env.TAGAI_NFT_CHECKOUT !== 'enabled') return json({error:'checkout_unavailable'},503);
+            if (session && action === 'checkout' && reconnect !== true) {
+                const checkout = checkoutFor(env,session.wallet);
+                if (checkout) return json({authenticated:true,checkout});
+            }
             if (session && action !== 'checkout') return json({authenticated: true});
             const flow = crypto.randomUUID();
             const appKey = installed === true && action !== 'checkout' ? crypto.randomUUID() : null;
@@ -278,8 +291,7 @@ export default {
             const age = 86400;
             const serialized = base64(enc.encode(JSON.stringify({player, wallet, exp: Date.now() + age * 1000})));
             const sig = base64(await crypto.subtle.sign('HMAC', await signKey(env), enc.encode(serialized)));
-            const response = action === 'checkout' ? json({action,checkout:
-                'https://tagai.fun/bsc/pokemon/nft-checkout?wallet='+wallet+'&order='+crypto.randomUUID()}) : json({action});
+            const response = action === 'checkout' ? json({action,checkout:checkoutFor(env,wallet)}) : json({action});
             response.headers.append('Set-Cookie', cookie(sessionName, serialized + '.' + sig, age));
             response.headers.append('Set-Cookie', cookie(flowName, '', 0));
             if (appFinish) response.headers.append('Set-Cookie', cookie(appKeyName, '', 0));
