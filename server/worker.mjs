@@ -26,6 +26,19 @@ function checkoutFor(env, wallet) {
     return 'https://tagai.fun/bsc/pokemon/nft-checkout?wallet=' + wallet.toLowerCase() + '&order=' + crypto.randomUUID();
 }
 
+// The TagAI profile is indexed by the same identity authenticated by pokemonIdentity.
+// Use its external wallet only as a checkout destination, never as an ownership proof.
+async function externalCheckoutAddress(env, twitterId) {
+    const url = new URL('/user/getUserProfile', env.TAGAI_API);
+    url.searchParams.set('twitterId', twitterId);
+    const response = await fetch(url.href, {signal:AbortSignal.timeout(5000)});
+    if (!response.ok) return;
+    const result = await response.json();
+    const user = result.success === true ? result.data : result;
+    if (String(user?.twitterId) === twitterId && user.walletType === 0 &&
+        /^0x[0-9a-f]{40}$/i.test(user.ethAddr)) return user.ethAddr.toLowerCase();
+}
+
 async function readSession(req, env) {
     const value = getCookie(req, sessionName);
     if (!value || value.length > 1800) return null;
@@ -155,7 +168,7 @@ export default {
         if (path === '/api/nft-mint-quote' && req.method === 'GET') {
             try {
                 const quote = await mintQuote(env);
-                const checkout = checkoutFor(env, session?.wallet);
+                const checkout = checkoutFor(env, session?.wallet ?? session?.checkoutWallet);
                 return json({...quote,checkout});
             }
             catch { return json({error:'quote_unavailable'},503); }
@@ -164,7 +177,7 @@ export default {
         if (path === '/healthz') return json({ready}, ready ? 200 : 503);
         if (['/game','/game/'].includes(path)) return new Response(null,{status:302,headers:{...confidential,Location:'/'}});
         if (path === '/checkout') {
-            const checkout = checkoutFor(env, session?.wallet);
+            const checkout = checkoutFor(env, session?.wallet ?? session?.checkoutWallet);
             if (checkout && url.searchParams.get('reconnect') !== '1') return new Response(null,{status:302,headers:{...confidential,Location:checkout}});
         }
         if (path === '/' || path === '/checkout') return new Response(home(env.ASSET_PREFIX), {headers: {
@@ -223,7 +236,7 @@ export default {
             if (!['menu', 'new_game', 'continue', 'cloud', 'trial', 'checkout'].includes(action)) return json({error: 'invalid_action'}, 400);
             if (action === 'checkout' && env.TAGAI_NFT_CHECKOUT !== 'enabled') return json({error:'checkout_unavailable'},503);
             if (session && action === 'checkout' && reconnect !== true) {
-                const checkout = checkoutFor(env,session.wallet);
+                const checkout = checkoutFor(env,session.wallet ?? session.checkoutWallet);
                 if (checkout) return json({authenticated:true,checkout});
             }
             if (session && action !== 'checkout') return json({authenticated: true});
@@ -263,13 +276,19 @@ export default {
                     return json({error: result.error === 'wallet_pending' ? 'wallet_pending' : 'identity_unavailable'}, 401, cors);
                 }
                 const flowInfo = await pending.json();
-                if (flowInfo.action === 'checkout' && !/^0x[0-9a-f]{40}$/i.test(identity.wallet ?? ''))
-                    return json({error:'wallet_pending'},401,cors);
                 const digest = await crypto.subtle.digest('SHA-256', enc.encode(did));
                 const player = [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, '0')).join('');
                 if (flowInfo.expectedPlayer && flowInfo.expectedPlayer !== player) return json({error:'account_mismatch'},403,cors);
+                const wallet = /^0x[0-9a-f]{40}$/i.test(identity.wallet ?? '') ? identity.wallet.toLowerCase() : undefined;
+                let checkoutWallet;
+                if (!wallet && env.TAGAI_NFT_CHECKOUT === 'enabled') {
+                    try { checkoutWallet = await externalCheckoutAddress(env,twitterId); }
+                    catch { if (flowInfo.action === 'checkout') return json({error:'identity_unavailable'},503,cors); }
+                }
+                if (flowInfo.action === 'checkout' && !wallet && !checkoutWallet)
+                    return json({error:'wallet_pending'},401,cors);
                 const code = crypto.randomUUID();
-                const stored = await flowState.fetch('https://state/issue', {method: 'POST', body: JSON.stringify({player, code, wallet:/^0x[0-9a-f]{40}$/i.test(identity.wallet) ? identity.wallet.toLowerCase() : undefined})});
+                const stored = await flowState.fetch('https://state/issue', {method: 'POST', body: JSON.stringify({player, code, wallet, checkoutWallet})});
                 return stored.ok ? json({code}, 200, cors) : json({error: 'expired'}, 410, cors);
             } catch {
                 return json({error: 'identity_unavailable'}, 502, cors);
@@ -287,11 +306,11 @@ export default {
             });
             if (consumed.status === 202) return json({pending: true}, 202);
             if (!consumed.ok) return json({error: 'expired'}, 410);
-            const { player, action, wallet } = await consumed.json();
+            const { player, action, wallet, checkoutWallet } = await consumed.json();
             const age = 86400;
-            const serialized = base64(enc.encode(JSON.stringify({player, wallet, exp: Date.now() + age * 1000})));
+            const serialized = base64(enc.encode(JSON.stringify({player, wallet, checkoutWallet, exp: Date.now() + age * 1000})));
             const sig = base64(await crypto.subtle.sign('HMAC', await signKey(env), enc.encode(serialized)));
-            const response = action === 'checkout' ? json({action,checkout:checkoutFor(env,wallet)}) : json({action});
+            const response = action === 'checkout' ? json({action,checkout:checkoutFor(env,wallet ?? checkoutWallet)}) : json({action});
             response.headers.append('Set-Cookie', cookie(sessionName, serialized + '.' + sig, age));
             response.headers.append('Set-Cookie', cookie(flowName, '', 0));
             if (appFinish) response.headers.append('Set-Cookie', cookie(appKeyName, '', 0));
