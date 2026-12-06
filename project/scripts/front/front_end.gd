@@ -284,9 +284,38 @@ func _official_trial() -> void:
 	state = S.BUSY
 	_menu.close()
 	_hints.hide()
+	var start_action := "start"
+	while true:
+		var mode: String = await _dialog.ask_choice("", "Official practice duel", [
+			{"id":"practice","label":"Practice / resume"}, {"id":"rewards","label":"AIPRO rewards"}, {"id":"back","label":"BACK"}])
+		if mode == "practice":
+			break
+		if mode != "rewards":
+			_open_menu()
+			return
+		var status: Dictionary = await Net.api.call(HTTPClient.METHOD_POST, "/api/official", {"action":"reward_status"})
+		await _dialog.say("", ["Reward pool pending. This trial records practice weights only. No AIPRO can be claimed.",
+			"Weekly weights: first finish (25% pool) and first win (75% pool). NFT ownership is required before each new reward duel and at payout."])
+		if status.code == 200:
+			var weights: Array = status.body.get("weights", [])
+			await _dialog.say("", ["Weekly finish recorded." if weights.has("finish") else "Weekly finish pending.",
+				"Weekly win recorded." if weights.has("win") else "Weekly win pending."])
+		var choice: String = await _dialog.ask_choice("", "AIPRO NFT", [
+			{"id":"verify","label":"Verify NFT and practice"}, {"id":"buy","label":"Buy AIPRO NFT"}, {"id":"back","label":"BACK"}])
+		if choice == "buy":
+			await preload("res://scripts/front/nft_purchase.gd").open(_dialog)
+		elif choice == "verify":
+			start_action = "start_shadow"
+			break
 	await _dialog.say("", ["Cerulean practice duel: rental Bulbasaur vs Squirtle. Win within 12 turns for a practice stamp.",
 		"Strike deals 8 damage. Guard takes 1 damage and builds a charge. At 2 charges, Burst deals 18 damage."])
-	var reply: Dictionary = await Net.api.call(HTTPClient.METHOD_POST, "/api/official", {"action":"start"})
+	var reply: Dictionary = await Net.api.call(HTTPClient.METHOD_POST, "/api/official", {"action":start_action})
+	if start_action == "start_shadow" and reply.code != 200:
+		var reason := str(reply.body.get("error", ""))
+		var messages := {"nft_required":"AIPRO NFT required in your linked wallet.", "wallet_login_required":"Sign in with your TagAI wallet.", "login_required":"Sign in with your TagAI wallet.", "finish_current_practice":"Finish your current practice duel first.", "shadow_binding_conflict":"This weekly account, wallet or NFT is already bound."}
+		await _dialog.say("", [messages.get(reason,"Unable to verify eligibility. Please retry.")])
+		_open_menu()
+		return
 	while reply.code == 200:
 		var run: Dictionary = reply.body
 		if run.outcome != "active":

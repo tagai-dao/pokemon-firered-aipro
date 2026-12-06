@@ -1,3 +1,5 @@
+import {shadowAdmission,trialWeek,rewardToken} from './trial-shadow.mjs';
+
 // Version 1 is a fixed rental duel. All randomness, health and turns live on the server.
 const event='cerulean-practice-v1';
 function incoming(run) {
@@ -9,14 +11,38 @@ async function view(db,run) {
     return {id:run.id,turn:run.turn,hp:run.hp,foe:run.foe,energy:run.energy,outcome:run.outcome,
         incoming:incoming(run),score:run.score,stamp:!!stamp};
 }
-export async function officialTrial(db,b,player,requireValue) {
+export async function officialTrial(db,b,player,requireValue,wallet,env) {
     const owned=id=>db.prepare('SELECT * FROM official_runs WHERE id=? AND player=? AND event=?')
         .bind(id,player,event).first();
-    if(b.action==='start') {
+    if (b.action==='reward_status') {
+        const {results}=await db.prepare('SELECT category FROM trial_shadow_weights WHERE week=? AND player=?')
+            .bind(trialWeek(),player).all();
+        return {phase:'shadow',rewardToken,weights:results.map(row=>row.category)};
+    }
+    if(b.action==='start' || b.action==='start_shadow') {
+        const shadow=b.action==='start_shadow';
+        const existing=await db.prepare("SELECT r.*,s.run AS shadow FROM official_runs r LEFT JOIN trial_shadow_runs s ON s.run=r.id WHERE r.player=? AND r.event=? AND r.outcome='active'")
+            .bind(player,event).first();
+        if (existing) {
+            requireValue(!shadow || existing.shadow,409,'finish_current_practice');
+            return view(db,existing);
+        }
+        const admission=shadow ? await shadowAdmission(db,player,wallet,env,requireValue) : null;
+        const id=crypto.randomUUID();
         const seed=crypto.getRandomValues(new Uint32Array(1))[0];
-        await db.prepare(`INSERT OR IGNORE INTO official_runs(id,player,event,rules,seed,opened)
+        const create=db.prepare(`INSERT OR IGNORE INTO official_runs(id,player,event,rules,seed,opened)
             SELECT ?,?,?,1,?,? WHERE (SELECT count(*) FROM official_runs WHERE player=? AND opened>?)<60`)
-            .bind(crypto.randomUUID(),player,event,seed,Date.now(),player,Date.now()-3600000).run();
+            .bind(id,player,event,seed,Date.now(),player,Date.now()-3600000);
+        if (admission) {
+            const {week,wallet,tokenId,hash}=admission;
+            try {
+                await db.batch([create,db.prepare('INSERT INTO trial_shadow_runs VALUES(?,?,?,?,?)')
+                    .bind(id,week,wallet,tokenId,hash)]);
+            } catch (error) {
+                if (String(error).includes('shadow_binding_conflict')) requireValue(false,409,'shadow_binding_conflict');
+                throw error;
+            }
+        } else await create.run();
         const run=await db.prepare("SELECT * FROM official_runs WHERE player=? AND event=? AND outcome='active'")
             .bind(player,event).first();
         requireValue(run,429,'try_later');

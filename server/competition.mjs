@@ -336,7 +336,7 @@ export async function gameData(req,env,session,parseBody,json) {
         const alias=Array.from(new Uint8Array(player).slice(0,12),v=>v.toString(16).padStart(2,'0')).join('');
         if (kind==='saves') return json(await save(db,url.searchParams,b,session.player,read));
         if (kind==='league') return json(await leagueAction(db,action,url.searchParams,b,alias));
-        if (kind==='official') return json(await officialTrial(db,b,alias,requireValue));
+        if (kind==='official') return json(await officialTrial(db,b,alias,requireValue,session.wallet,env));
         if (kind==='gift') return json(await gift(db,b,alias));
         return json(await tower(db,kind,action,url.searchParams,b,alias));
     } catch(e) {
