@@ -49,11 +49,6 @@ func _init() -> void :
 	add_child(_side_win)
 	side = PkMenuList.new()
 	side.cancellable = false
-	var items := SIDE_ITEMS.duplicate()
-	if OS.has_feature("web") and str(JavaScriptBridge.eval("window.aiproPlayer || ''")).length() == 64:
-		items.insert(1, {"id":"trial","label":"OFFICIAL TRIAL"})
-		items.insert(1, {"id": "cloud", "label": "CLOUD SAVE"})
-	side.set_items(items.filter(func(item): return item.id != "quit" or not OS.has_feature("web")))
 	side.chosen.connect( func(id: String) -> void : picked.emit(id, clampi(slots.index, 0, SLOTS - 1) if id in ["cloud","local_backup"] else -1))
 	_side_win.add_child(side)
 	visible = false
@@ -61,6 +56,11 @@ func _init() -> void :
 
 
 func open(peeks: Array) -> void :
+	var items := SIDE_ITEMS.duplicate()
+	if OS.has_feature("web") and str(JavaScriptBridge.eval("window.aiproPlayer || ''")).length() == 64:
+		items.insert(1, {"id":"trial","label":"OFFICIAL TRIAL"})
+		items.insert(1, {"id": "cloud", "label": "CLOUD SAVE"})
+	side.set_items(items.filter(func(item): return item.id != "quit" or not OS.has_feature("web")))
 	_saves = peeks.duplicate()
 	var rows: Array = []
 	for i in SLOTS:

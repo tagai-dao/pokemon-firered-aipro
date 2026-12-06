@@ -286,7 +286,7 @@ func _official_trial() -> void:
 	_hints.hide()
 	var start_action := "start"
 	while true:
-		var mode: String = await _dialog.ask_choice("", "Official practice duel", [
+		var mode: String = await _dialog.ask_choice("", LocalLanguage.text("Official practice duel"), [
 			{"id":"practice","label":"Practice / resume"}, {"id":"rewards","label":"AIPRO rewards"}, {"id":"back","label":"BACK"}])
 		if mode == "practice":
 			break
@@ -294,12 +294,12 @@ func _official_trial() -> void:
 			_open_menu()
 			return
 		var status: Dictionary = await Net.api.call(HTTPClient.METHOD_POST, "/api/official", {"action":"reward_status"})
-		await _dialog.say("", ["Reward pool pending. This trial records practice weights only. No AIPRO can be claimed.",
-			"Weekly weights: first finish (25% pool) and first win (75% pool). NFT ownership is required before each new reward duel and at payout."])
+		await _dialog.say("", [LocalLanguage.text("Reward pool pending. This trial records practice weights only. No AIPRO can be claimed."),
+			LocalLanguage.text("Weekly weights: first finish (25% pool) and first win (75% pool). NFT ownership is required before each new reward duel and at payout.")])
 		if status.code == 200:
 			var weights: Array = status.body.get("weights", [])
-			await _dialog.say("", ["Weekly finish recorded." if weights.has("finish") else "Weekly finish pending.",
-				"Weekly win recorded." if weights.has("win") else "Weekly win pending."])
+			await _dialog.say("", [LocalLanguage.text("Weekly finish recorded.") if weights.has("finish") else LocalLanguage.text("Weekly finish pending."),
+				LocalLanguage.text("Weekly win recorded.") if weights.has("win") else LocalLanguage.text("Weekly win pending.")])
 		var choice: String = await _dialog.ask_choice("", "AIPRO NFT", [
 			{"id":"verify","label":"Verify NFT and practice"}, {"id":"buy","label":"Buy AIPRO NFT"}, {"id":"back","label":"BACK"}])
 		if choice == "buy":
@@ -307,24 +307,24 @@ func _official_trial() -> void:
 		elif choice == "verify":
 			start_action = "start_shadow"
 			break
-	await _dialog.say("", ["Cerulean practice duel: rental Bulbasaur vs Squirtle. Win within 12 turns for a practice stamp.",
-		"Strike deals 8 damage. Guard takes 1 damage and builds a charge. At 2 charges, Burst deals 18 damage."])
+	await _dialog.say("", [LocalLanguage.text("Cerulean practice duel: rental Bulbasaur vs Squirtle. Win within 12 turns for a practice stamp."),
+		LocalLanguage.text("Strike deals 8 damage. Guard takes 1 damage and builds a charge. At 2 charges, Burst deals 18 damage.")])
 	var reply: Dictionary = await Net.api.call(HTTPClient.METHOD_POST, "/api/official", {"action":start_action})
 	if start_action == "start_shadow" and reply.code != 200:
 		var reason := str(reply.body.get("error", ""))
 		var messages := {"nft_required":"AIPRO NFT required in your linked wallet.", "wallet_login_required":"Sign in with your TagAI wallet.", "login_required":"Sign in with your TagAI wallet.", "finish_current_practice":"Finish your current practice duel first.", "shadow_binding_conflict":"This weekly account, wallet or NFT is already bound."}
-		await _dialog.say("", [messages.get(reason,"Unable to verify eligibility. Please retry.")])
+		await _dialog.say("", [LocalLanguage.text(messages.get(reason,"Unable to verify eligibility. Please retry."))])
 		_open_menu()
 		return
 	while reply.code == 200:
 		var run: Dictionary = reply.body
 		if run.outcome != "active":
-			var ending := "Victory! Practice stamp earned. Score %d." % int(run.score) if run.outcome == "win" else "The practice duel ended in defeat."
+			var ending := LocalLanguage.text("Victory! Practice stamp earned. Score %d.") % int(run.score) if run.outcome == "win" else LocalLanguage.text("The practice duel ended in defeat.")
 			await _dialog.say("", [ending])
 			break
-		var options := [{"id":"strike","label":"STRIKE"},{"id":"guard","label":"GUARD"},
+		var options := [{"id":"strike","label":"STRIKE"},{"id":"guard","label":"GUARD" if TranslationServer.get_locale() != "zh_CN" else "防守"},
 			{"id":"burst","label":"BURST","disabled":int(run.energy) < 2},{"id":"pause","label":"PAUSE"}]
-		var command: String = await _dialog.ask_choice("", "Turn %d/12. HP %d / Foe %d. Charge %d/2. Incoming damage %d." %
+		var command: String = await _dialog.ask_choice("", LocalLanguage.text("Turn %d/12. HP %d / Foe %d. Charge %d/2. Incoming damage %d.") %
 			[int(run.turn)+1, int(run.hp), int(run.foe), int(run.energy), int(run.incoming)], options)
 		if command in ["pause", ""]:
 			break
@@ -332,7 +332,7 @@ func _official_trial() -> void:
 		if reply.code != 200:
 			reply = await Net.api.call(HTTPClient.METHOD_POST, "/api/official", {"action":"status","id":run.id})
 	if reply.code != 200:
-		await _dialog.say("", ["Connection interrupted. Reopen Official Trial to resume."])
+		await _dialog.say("", [LocalLanguage.text("Connection interrupted. Reopen Official Trial to resume.")])
 	_open_menu()
 
 
