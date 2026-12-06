@@ -11,6 +11,7 @@ ${installHead}
 <div id="menu" aria-label="游戏菜单" hidden>
 <button type="button" data-action="continue">继续游戏</button>
 <button type="button" data-action="new_game">开始新游戏</button>
+<button type="button" data-action="trial">官方练习赛</button>
 <button type="button" data-action="cloud">云存档</button>
 </div>
 <a id="open-login" target="_blank" rel="noopener noreferrer" hidden>打开 TagAI 登录</a>
@@ -112,7 +113,7 @@ function launch(action, checkout) {
         location.replace(checkout);
         return;
     }
-    location.replace(gamePath + (action === 'cloud' ? '?title=1' : '') + '#' + new URLSearchParams({play: action}));
+    location.replace(gamePath + (['cloud', 'trial'].includes(action) ? '?title=1' : '') + '#' + new URLSearchParams({play: action}));
 }
 async function post(path, body) {
     const res = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
@@ -182,7 +183,7 @@ if (code) {
 
 export const gameLogin = `
 const action = new URLSearchParams(location.hash.slice(1)).get('play');
-if (['new_game', 'continue', 'cloud'].includes(action)) {
+if (['new_game', 'continue', 'cloud', 'trial'].includes(action)) {
     window.aiproLaunchAction = action;
     history.replaceState(null, '', location.pathname + location.search);
 }

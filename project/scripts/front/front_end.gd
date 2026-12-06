@@ -71,7 +71,7 @@ func _ready() -> void :
 			if SaveGame.web_recovery:
 				Game.bind_web_checkpoint()
 				SaveGame.recover_web_checkpoint()
-				if bool(JavaScriptBridge.eval("!!window.aiproAutoResume && window.aiproLaunchAction !== 'cloud'")) and SaveGame.exists():
+				if bool(JavaScriptBridge.eval("!!window.aiproAutoResume && !['cloud','trial'].includes(window.aiproLaunchAction)")) and SaveGame.exists():
 					JavaScriptBridge.eval("delete window.aiproLaunchAction")
 					state = S.BUSY
 					await _wait_for_web_world()
@@ -145,6 +145,8 @@ func _ready() -> void :
 			JavaScriptBridge.eval("delete window.aiproLaunchAction")
 			if action in ["cloud", "continue"]:
 				_open_cloud_picker(action == "continue")
+			elif action == "trial":
+				_official_trial()
 			elif action == "new_game":
 				_open_menu()
 				_on_menu(action, SaveGame.slot)
@@ -287,7 +289,11 @@ func _official_trial() -> void:
 	var start_action := "start"
 	while true:
 		var mode: String = await _dialog.ask_choice("", LocalLanguage.text("Official practice duel"), [
-			{"id":"practice","label":"Practice / resume"}, {"id":"rewards","label":"AIPRO rewards"}, {"id":"back","label":"BACK"}])
+			{"id":"practice","label":"Practice / resume"}, {"id":"rewards","label":"AIPRO rewards"},
+			{"id":"buy","label":"Buy AIPRO NFT"}, {"id":"back","label":"BACK"}])
+		if mode == "buy":
+			preload("res://scripts/front/nft_purchase.gd").open()
+			continue
 		if mode == "practice":
 			break
 		if mode != "rewards":
@@ -303,7 +309,7 @@ func _official_trial() -> void:
 		var choice: String = await _dialog.ask_choice("", "AIPRO NFT", [
 			{"id":"verify","label":"Verify NFT and practice"}, {"id":"buy","label":"Buy AIPRO NFT"}, {"id":"back","label":"BACK"}])
 		if choice == "buy":
-			await preload("res://scripts/front/nft_purchase.gd").open(_dialog)
+			preload("res://scripts/front/nft_purchase.gd").open()
 		elif choice == "verify":
 			start_action = "start_shadow"
 			break
