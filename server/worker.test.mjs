@@ -116,11 +116,12 @@ test('login binds the redirect to the originating browser, and two players excha
     env.TAGAI_NFT_CHECKOUT='enabled';
     const trialAuth = await call('/auth/start','POST',{action:'trial'},env.GAME_ORIGIN,host);
     assert.deepEqual(await trialAuth.json(), {authenticated:true});
-    const legacyMenu = await call('/auth/start','POST',{action:'menu'},env.GAME_ORIGIN,guest);
-    const legacyFlow = new URL((await legacyMenu.json()).login).searchParams.get('state');
-    const verifyMenu = twitterId => call('/auth/authorize','POST',{flow:legacyFlow,twitterId,accessToken:'test',privyAccessToken:'test'},env.TAGAI_ORIGIN);
-    assert.deepEqual(await (await verifyMenu('2')).json(), {error:'wallet_pending'});
-    assert.equal((await verifyMenu('1')).status,403);
+    const playerOnly = await login('2','menu');
+    for (const action of ['menu','trial']) {
+        const entry = await call('/auth/start','POST',{action},env.GAME_ORIGIN,playerOnly);
+        assert.deepEqual(await entry.json(), {authenticated:true});
+    }
+    assert.equal((await call('/checkout','GET',null,null,playerOnly)).status,200);
     const direct = await call('/checkout','GET',null,null,host);
     assert.equal(direct.status,302);
     assert.equal(new URL(direct.headers.get('Location')).searchParams.get('wallet'),'0x'+'ab'.repeat(20));

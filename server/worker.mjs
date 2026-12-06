@@ -226,12 +226,11 @@ export default {
                 const checkout = checkoutFor(env,session.wallet);
                 if (checkout) return json({authenticated:true,checkout});
             }
-            const needsWallet = env.TAGAI_NFT_CHECKOUT === 'enabled' && ['menu', 'trial'].includes(action);
-            if (session && action !== 'checkout' && (!needsWallet || session.wallet)) return json({authenticated: true});
+            if (session && action !== 'checkout') return json({authenticated: true});
             const flow = crypto.randomUUID();
             const appKey = installed === true && action !== 'checkout' ? crypto.randomUUID() : null;
             const created = await state(env, 'auth:' + flow).fetch('https://state/start', {
-                method: 'POST', body: JSON.stringify({action, appKey, expectedPlayer:(action === 'checkout' || needsWallet) ? session?.player : undefined}),
+                method: 'POST', body: JSON.stringify({action, appKey, expectedPlayer:action === 'checkout' ? session?.player : undefined}),
             });
             if (!created.ok) return json({error: 'login_unavailable'}, 503);
             const login = new URL('/pokemon-login.html', env.TAGAI_ORIGIN);
@@ -264,8 +263,7 @@ export default {
                     return json({error: result.error === 'wallet_pending' ? 'wallet_pending' : 'identity_unavailable'}, 401, cors);
                 }
                 const flowInfo = await pending.json();
-                const needsWallet = flowInfo.action === 'checkout' || (env.TAGAI_NFT_CHECKOUT === 'enabled' && ['menu', 'trial'].includes(flowInfo.action));
-                if (needsWallet && !/^0x[0-9a-f]{40}$/i.test(identity.wallet ?? ''))
+                if (flowInfo.action === 'checkout' && !/^0x[0-9a-f]{40}$/i.test(identity.wallet ?? ''))
                     return json({error:'wallet_pending'},401,cors);
                 const digest = await crypto.subtle.digest('SHA-256', enc.encode(did));
                 const player = [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, '0')).join('');
