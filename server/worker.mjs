@@ -151,7 +151,7 @@ export default {
             try {
                 const quote = await mintQuote(env);
                 const checkout = env.TAGAI_NFT_CHECKOUT === 'enabled' && /^0x[0-9a-f]{40}$/i.test(session?.wallet ?? '')
-                    ? 'https://tagai.fun/bsc/pokemon/nft-checkout?wallet=' + session.wallet.toLowerCase()
+                    ? 'https://tagai.fun/bsc/pokemon/nft-checkout?wallet=' + session.wallet.toLowerCase() + '&order=' + crypto.randomUUID()
                     : null;
                 return json({...quote,checkout});
             }
