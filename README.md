@@ -47,7 +47,7 @@ OhMyGame 右侧预览使用根目录的 `npm run dev`。首次启动会用 Godot
 
 ## TagAI 网页版
 
-`https://pokemon.tagai.fun` 由 `server/wrangler.toml` 对应的 Cloudflare Worker 提供。AIPRO 小镇链接和直接访问都先显示网页标题画面，完成菜单操作和登录后才加载 Godot 游戏。按 S 打开菜单，选择继续游戏、开始新游戏或云存档，确认后按需转到 TagAI 登录。授权完成后继续执行原来的选择。TagAI 负责 X 或邮箱登录，并通过 `POST /auth/pokemonIdentity` 核对 TagAI 会话和 Privy 身份。授权码只能由发起登录的浏览器兑换一次，游戏站为该浏览器签发自己的会话 Cookie。浏览器存档按游戏账户标识存放；已登录的网页版可在存档选择菜单选中槽位，再打开右侧「云存档」，手动备份或恢复该槽。
+`https://pokemon.tagai.fun` 由 `server/wrangler.toml` 对应的 Cloudflare Worker 提供。AIPRO 小镇链接和直接访问都先显示网页标题画面，完成菜单操作和登录后才加载 Godot 游戏。按 S 或点击启动游戏后检查会话。未登录的玩家使用 X 或邮箱登录 TagAI，首次注册需要完成钱包绑定。首页设置和游戏设置都可以退出游戏账号。背包中的 BNB 钱包支持查询余额、复制 BSC 收款地址和通过绑定钱包确认提现。TagAI 负责 X 或邮箱登录，并通过 `POST /auth/pokemonIdentity` 核对 TagAI 会话和 Privy 身份。授权码只能由发起登录的浏览器兑换一次，游戏站为该浏览器签发自己的会话 Cookie。浏览器存档按游戏账户标识存放；已登录的网页版可在存档选择菜单选中槽位，再打开右侧「云存档」，手动备份或恢复该槽。
 
 发布顺序：
 
