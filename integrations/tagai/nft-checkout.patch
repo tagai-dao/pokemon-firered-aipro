@@ -37,10 +37,10 @@ index 302ad76..7f167b7 100644
    return hash
 diff --git a/src/views/PokemonNftCheckout.vue b/src/views/PokemonNftCheckout.vue
 new file mode 100644
-index 0000000..3326016
+index 0000000..eb45547
 --- /dev/null
 +++ b/src/views/PokemonNftCheckout.vue
-@@ -0,0 +1,153 @@
+@@ -0,0 +1,154 @@
 +<script setup lang="ts">
 +import {computed,ref,shallowRef,watch} from 'vue'
 +import {useRoute} from 'vue-router'
@@ -191,6 +191,7 @@ index 0000000..3326016
 +    </template>
 +    <button v-if="!done" :disabled="busy" @click="run(false)">获取最新报价</button>
 +    <p role="status">{{ message }}</p>
++    <a v-if="!accounts.getAccountInfo || accounts.ethConnectAddress?.toLowerCase()!==requested" href="https://pokemon.tagai.fun/checkout?reconnect=1">参赛钱包尚未连接？重新连接 TagAI</a>
 +    <a href="/bsc/tag-detail/AIPRO?tab=play&play=nft">出售 NFT？前往交易页</a>
 +  </main>
 +</template>

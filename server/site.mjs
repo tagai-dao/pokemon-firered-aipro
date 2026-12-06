@@ -99,6 +99,14 @@ function showMenu() {
     choices[0].focus();
 }
 function launch(action, checkout) {
+    if (action === 'menu') {
+        busy = false;
+        choices.forEach(button => button.disabled = false);
+        openLogin.hidden = true;
+        status.textContent = '';
+        showMenu();
+        return;
+    }
     if (action === "checkout") {
         if (!checkout) throw Error("Wallet verification required");
         location.replace(checkout);
@@ -117,8 +125,8 @@ async function choose(action) {
     choices.forEach(button => button.disabled = true);
     status.textContent = '正在打开 TagAI 登录…';
     try {
-        const {login, authenticated} = await post('/auth/start', {action, installed: installed && action !== 'checkout'});
-        if (authenticated) launch(action);
+        const {login, authenticated, checkout} = await post('/auth/start', {action, installed: installed && action !== 'checkout', reconnect: action === 'checkout' && location.search === '?reconnect=1'});
+        if (authenticated) launch(action, checkout);
         else if (login && installed && action !== 'checkout') {
             openLogin.href = login;
             openLogin.hidden = false;
@@ -133,10 +141,11 @@ async function choose(action) {
         status.textContent = '暂时无法打开 TagAI 登录，请重试。';
         busy = false;
         choices.forEach(button => button.disabled = false);
+        start.hidden = false;
         (choices.find(button => button.dataset.action === action) || start).focus();
     }
 }
-start.addEventListener('click', () => location.pathname === '/checkout' ? choose('checkout') : showMenu());
+start.addEventListener('click', () => location.pathname === '/checkout' ? choose('checkout') : choose('menu'));
 choices.forEach(button => button.addEventListener('click', () => choose(button.dataset.action)));
 document.addEventListener('keydown', event => {
     if (busy || event.repeat) return;
@@ -166,8 +175,8 @@ if (code) {
     start.textContent = '使用 TagAI 登录并验证购买钱包';
     status.textContent = '使用参赛账号登录，验证钱包后继续购买。';
 } else {
-    showTitle();
     if (installed && pendingUntil()) void checkAppLogin();
+    else void choose('menu');
 }
 `;
 
