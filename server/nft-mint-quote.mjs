@@ -9,14 +9,16 @@ export async function mintQuote(env) {
         Promise.all(['0x5dbe4c15','0x476b09d6'].map(async data=>{
             const raw=await call(nft,data);
             if (!/^0x[0-9a-f]{64}$/i.test(raw)) throw Error('Invalid mint terms');
-            return Number(BigInt(raw))/1e18;
+            const digits=BigInt(raw).toString().padStart(19,'0');
+            const fraction=digits.slice(-18).replace(/0+$/,'');
+            return digits.slice(0,-18)+(fraction ? '.'+fraction : '');
         })));
     let usd=null;
     try {
         const response=await fetch('https://api.dexscreener.com/token-pairs/v1/bsc/'+rewardToken,{signal:AbortSignal.timeout(3000)});
         const market=(await response.json()).find(p=>p.pairAddress===pair && p.baseToken.address.toLowerCase()===rewardToken
             && /^0x0{40}$/.test(p.quoteToken.address));
-        const estimate=token*Number(market.priceUsd)+native*Number(market.priceUsd)/Number(market.priceNative);
+        const estimate=Number(token)*Number(market.priceUsd)+Number(native)*Number(market.priceUsd)/Number(market.priceNative);
         if (estimate>0 && Number.isFinite(estimate)) usd=estimate.toFixed(2);
     } catch { /* Chain terms remain available if the USD feed is offline. */ }
     return {token,native,usd};
