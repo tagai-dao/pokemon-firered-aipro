@@ -159,7 +159,8 @@ export default {
         }
         if (path === '/healthz/mew' && req.method === 'GET') return card(env).fetch('https://card/check',{method:'POST',body:JSON.stringify({op:'health'})});
         if (path === '/healthz') return json({ready}, ready ? 200 : 503);
-        if (path === '/') return new Response(home(env.ASSET_PREFIX), {headers: {
+        if (['/game','/game/'].includes(path)) return new Response(null,{status:302,headers:{...confidential,Location:'/'}});
+        if (path === '/' || path === '/checkout') return new Response(home(env.ASSET_PREFIX), {headers: {
             ...confidential, 'Content-Type': 'text/html; charset=utf-8',
             'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
         }});
@@ -190,7 +191,7 @@ export default {
             headers: { ...confidential, 'Content-Type': 'text/javascript; charset=utf-8' },
         });
         if (['GET', 'HEAD'].includes(req.method) &&
-            /^\/game\/(?:v0\.2\.0-online(?:-[a-z0-9]+)?|v0\.1\.1-web(?:-mobile|-paged|-touch)?|v0\.1\.0-(?:title-login|web-compact|web-staged|web-recovery|web-regions|web-lean|web-return))(?:\/index\.html|\/)?$/.test(path) &&
+            /^\/game\/(?:v0\.2\.0-[a-z0-9-]+|v0\.1\.1-web(?:-mobile|-paged|-touch)?|v0\.1\.0-(?:title-login|web-compact|web-staged|web-recovery|web-regions|web-lean|web-return))(?:\/index\.html|\/)?$/.test(path) &&
             path.split('/')[2] !== env.ASSET_PREFIX) {
             const target = '/game/' + env.ASSET_PREFIX + '/index.html' + url.search;
             return new Response(null, {status: 302, headers: {...confidential, Location: target}});
@@ -210,12 +211,13 @@ export default {
         if (path === '/auth/start' && req.method === 'POST' && origin === env.GAME_ORIGIN) {
             if (!ready) return json({error: 'login_unavailable'}, 503);
             const {action, installed} = await body(req, 1024).catch(() => ({}));
-            if (!['new_game', 'continue', 'cloud'].includes(action)) return json({error: 'invalid_action'}, 400);
-            if (session) return json({authenticated: true});
+            if (!['new_game', 'continue', 'cloud', 'checkout'].includes(action)) return json({error: 'invalid_action'}, 400);
+            if (action === 'checkout' && env.TAGAI_NFT_CHECKOUT !== 'enabled') return json({error:'checkout_unavailable'},503);
+            if (session && action !== 'checkout') return json({authenticated: true});
             const flow = crypto.randomUUID();
-            const appKey = installed === true ? crypto.randomUUID() : null;
+            const appKey = installed === true && action !== 'checkout' ? crypto.randomUUID() : null;
             const created = await state(env, 'auth:' + flow).fetch('https://state/start', {
-                method: 'POST', body: JSON.stringify({action, appKey}),
+                method: 'POST', body: JSON.stringify({action, appKey, expectedPlayer:action === 'checkout' ? session?.player : undefined}),
             });
             if (!created.ok) return json({error: 'login_unavailable'}, 503);
             const login = new URL('/pokemon-login.html', env.TAGAI_ORIGIN);
@@ -235,20 +237,26 @@ export default {
                 if (!uuid.test(flow) || typeof twitterId !== 'string' || twitterId.length > 254 ||
                     typeof accessToken !== 'string' || typeof privyAccessToken !== 'string') return json({}, 400, cors);
                 const flowState = state(env, 'auth:' + flow);
-                if (!(await flowState.fetch('https://state/pending')).ok) return json({error: 'expired'}, 410, cors);
+                const pending = await flowState.fetch('https://state/pending');
+                if (!pending.ok) return json({error: 'expired'}, 410, cors);
                 const verified = await fetch(env.TAGAI_API + '/auth/pokemonIdentity', {
                     method: 'POST', headers: {'Content-Type': 'application/json', accesstoken: accessToken},
                     body: JSON.stringify({twitterId, privyAccessToken}), signal: AbortSignal.timeout(15000),
                 });
                 const result = await verified.json();
-                const did = result.data?.did;
-                if (!verified.ok || result.success !== true || typeof did !== 'string' || !did.startsWith('did:privy:')) {
+                const identity = result.success === true ? result.data : result.success === undefined ? result : null;
+                const did = identity?.did;
+                if (!verified.ok || typeof did !== 'string' || !did.startsWith('did:privy:')) {
                     return json({error: result.error === 'wallet_pending' ? 'wallet_pending' : 'identity_unavailable'}, 401, cors);
                 }
+                const flowInfo = await pending.json();
+                if (flowInfo.action === 'checkout' && !/^0x[0-9a-f]{40}$/i.test(identity.wallet ?? ''))
+                    return json({error:'wallet_pending'},401,cors);
                 const digest = await crypto.subtle.digest('SHA-256', enc.encode(did));
                 const player = [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, '0')).join('');
+                if (flowInfo.expectedPlayer && flowInfo.expectedPlayer !== player) return json({error:'account_mismatch'},403,cors);
                 const code = crypto.randomUUID();
-                const stored = await flowState.fetch('https://state/issue', {method: 'POST', body: JSON.stringify({player, code, wallet:/^0x[0-9a-f]{40}$/i.test(result.data.wallet) ? result.data.wallet.toLowerCase() : undefined})});
+                const stored = await flowState.fetch('https://state/issue', {method: 'POST', body: JSON.stringify({player, code, wallet:/^0x[0-9a-f]{40}$/i.test(identity.wallet) ? identity.wallet.toLowerCase() : undefined})});
                 return stored.ok ? json({code}, 200, cors) : json({error: 'expired'}, 410, cors);
             } catch {
                 return json({error: 'identity_unavailable'}, 502, cors);
@@ -270,7 +278,8 @@ export default {
             const age = 86400;
             const serialized = base64(enc.encode(JSON.stringify({player, wallet, exp: Date.now() + age * 1000})));
             const sig = base64(await crypto.subtle.sign('HMAC', await signKey(env), enc.encode(serialized)));
-            const response = json({action});
+            const response = action === 'checkout' ? json({action,checkout:
+                'https://tagai.fun/bsc/pokemon/nft-checkout?wallet='+wallet+'&order='+crypto.randomUUID()}) : json({action});
             response.headers.append('Set-Cookie', cookie(sessionName, serialized + '.' + sig, age));
             response.headers.append('Set-Cookie', cookie(flowName, '', 0));
             if (appFinish) response.headers.append('Set-Cookie', cookie(appKeyName, '', 0));

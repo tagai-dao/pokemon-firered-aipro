@@ -27,6 +27,7 @@ test('login binds the redirect to the originating browser, and two players excha
     t.mock.method(globalThis, 'fetch', async (url, init) => {
         assert.equal(url, env.TAGAI_API + '/auth/pokemonIdentity');
         const {twitterId} = JSON.parse(init.body);
+        if (twitterId === '2' && init.headers.accesstoken === 'refreshed') return Response.json({did:'did:privy:2',wallet:'0x'+'cd'.repeat(20)});
         return Response.json({success: true, data: {did: 'did:privy:' + twitterId, wallet:twitterId === '1' ? '0x'+'ab'.repeat(20) : undefined}});
     });
     function call(path, method = 'GET', data, origin, cookie) {
@@ -52,6 +53,8 @@ test('login binds the redirect to the originating browser, and two players excha
         return finish.headers.getSetCookie()[0].split(';')[0];
     }
 
+    for (const path of ['/game','/game/']) assert.equal((await call(path)).headers.get('Location'),'/');
+    assert.equal((await call('/checkout')).status,200);
     const entry = await (await call('/')).text();
     assert.match(entry, /按 S <\/span>启动游戏/);
     assert.match(entry, /data-action="continue"/);
@@ -109,6 +112,20 @@ test('login binds the redirect to the originating browser, and two players excha
     await login('3', 'cloud');
     const host = await login('1', 'new_game');
     const guest = await login('2', 'continue');
+    env.TAGAI_NFT_CHECKOUT='enabled';
+    const reconnect = await call('/auth/start','POST',{action:'checkout',installed:true},env.GAME_ORIGIN,guest);
+    const flowId = new URL((await reconnect.json()).login).searchParams.get('state');
+    const checkoutCookie = reconnect.headers.getSetCookie()[0].split(';')[0];
+    const verify = (twitterId,accessToken='test') => call('/auth/authorize','POST',{flow:flowId,twitterId,accessToken,privyAccessToken:'test'},env.TAGAI_ORIGIN);
+    assert.deepEqual(await (await verify('2')).json(),{error:'wallet_pending'});
+    assert.equal((await verify('1')).status,403);
+    const verifiedCode = (await (await verify('2','refreshed')).json()).code;
+    assert.equal((await call('/auth/finish','POST',{code:verifiedCode},env.GAME_ORIGIN)).status,410);
+    const completed = await call('/auth/finish','POST',{code:verifiedCode},env.GAME_ORIGIN,checkoutCookie);
+    const checkout = new URL((await completed.json()).checkout);
+    assert.equal(checkout.origin,'https://tagai.fun');
+    assert.equal(checkout.searchParams.get('wallet'),'0x'+'cd'.repeat(20));
+    assert.match(checkout.searchParams.get('order'),/^[a-f0-9-]{36}$/);
     const existing = await call('/auth/start', 'POST', {action:'continue'}, env.GAME_ORIGIN, host);
     assert.deepEqual(await existing.json(), {authenticated:true});
     assert.equal(existing.headers.has('Set-Cookie'), false);
