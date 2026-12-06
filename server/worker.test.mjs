@@ -160,6 +160,7 @@ test('login binds the redirect to the originating browser, and two players excha
     const completed = await call('/auth/finish','POST',{code:verifiedCode},env.GAME_ORIGIN,checkoutCookie);
     const checkout = new URL((await completed.json()).checkout);
     assert.equal(checkout.origin,'https://tagai.fun');
+    assert.equal(checkout.pathname, '/pokemon-checkout.html');
     assert.equal(checkout.searchParams.get('wallet'),'0x'+'cd'.repeat(20));
     assert.match(checkout.searchParams.get('order'),/^[a-f0-9-]{36}$/);
     const existing = await call('/auth/start', 'POST', {action:'continue'}, env.GAME_ORIGIN, host);
