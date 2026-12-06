@@ -112,6 +112,10 @@ func _init() -> void :
 	if OS.has_feature("mobile"):
 		rows.erase(_resolution)
 		_resolution.free()
+	if OS.has_feature("web") and bool(JavaScriptBridge.eval("typeof window.aiproLogout === 'function'")):
+		var logout := PkOptionRow.make("Log out", PkOptionRow.Kind.ACTION, 0)
+		logout.activated.connect(func(): JavaScriptBridge.eval("window.aiproLogout()"))
+		rows.append(logout)
 	for r in rows:
 		_list.add_row(r)
 

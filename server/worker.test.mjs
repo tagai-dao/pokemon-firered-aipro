@@ -124,12 +124,22 @@ test('login binds the redirect to the originating browser, and two players excha
     assert.equal((await call('/api/mew','POST',{op:'status'},env.GAME_ORIGIN,external)).status,401);
     const trialAuth = await call('/auth/start','POST',{action:'trial'},env.GAME_ORIGIN,host);
     assert.deepEqual(await trialAuth.json(), {authenticated:true});
-    const playerOnly = await login('2','menu');
-    for (const action of ['menu','trial']) {
-        const entry = await call('/auth/start','POST',{action},env.GAME_ORIGIN,playerOnly);
-        assert.deepEqual(await entry.json(), {authenticated:true});
+    const menuLogin = await call('/auth/start','POST',{action:'menu'},env.GAME_ORIGIN,guest);
+    const menuFlow = new URL((await menuLogin.json()).login).searchParams.get('state');
+    const bind = accessToken => call('/auth/authorize','POST',{flow:menuFlow,twitterId:'2',accessToken,privyAccessToken:'test'},env.TAGAI_ORIGIN);
+    assert.deepEqual(await (await bind('test')).json(),{error:'wallet_pending'});
+    assert.ok((await (await bind('refreshed')).json()).code);
+    for (const [cookie, byte] of [[external,'ef'],[host,'ab']]) {
+        const url = new URL((await call('/wallet','GET',null,null,cookie)).headers.get('Location'));
+        assert.equal(url.origin+url.pathname,'https://tagai.fun/bsc/pokemon/wallet');
+        assert.equal(url.searchParams.get('wallet'),'0x'+byte.repeat(20));
     }
-    assert.equal((await call('/checkout','GET',null,null,playerOnly)).status,200);
+    const walletInfo = await call('/api/wallet-session','GET',null,env.TAGAI_ORIGIN,external);
+    assert.deepEqual(await walletInfo.json(),{wallet:'0x'+'ef'.repeat(20)});
+    assert.equal(walletInfo.headers.get('Access-Control-Allow-Credentials'),'true');
+    assert.equal((await call('/api/wallet-session','GET',null,env.TAGAI_ORIGIN)).status,401);
+    const logout = await call('/auth/logout','POST',{},env.GAME_ORIGIN,host);
+    assert.equal(logout.headers.getSetCookie().filter(cookie=>cookie.includes('Max-Age=0')).length,3);
     const direct = await call('/checkout','GET',null,null,host);
     assert.equal(direct.status,302);
     assert.equal(new URL(direct.headers.get('Location')).searchParams.get('wallet'),'0x'+'ab'.repeat(20));

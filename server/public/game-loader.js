@@ -130,10 +130,13 @@
         function pendingItems() {
             return Object.keys(localStorage).filter(key => key.startsWith(prefix)).sort();
         }
-        let sending = false;
-        async function upload() {
-            if (sending) return;
-            sending = true;
+        let inFlight;
+        function upload() {
+            if (!inFlight) inFlight = sendPending().finally(() => { inFlight = null; });
+            return inFlight;
+        }
+        window.aiproFinishUploads = upload;
+        async function sendPending() {
             try {
                 let key;
                 while ((key = pendingItems()[0])) {
@@ -152,7 +155,7 @@
                     localStorage.removeItem(key);
                 }
             } catch { notify(networkMessage); }
-            finally { sending = false; }
+
         }
         window.aiproQueueExitSave = save => {
             try {
