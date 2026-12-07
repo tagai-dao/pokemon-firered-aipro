@@ -186,7 +186,7 @@ async function enterDivision(mode) {
             body:JSON.stringify({action:'admission',mode})});
         const data = await reply.json();
         if (!reply.ok) {
-            const reasons={nft_required:'当前钱包未持有 AIPRO NFT，可购买后重试或参加免费场。',
+            const reasons={other_division_active:'你正在另一种模式中排队或对战。请先完成原场次，或等待队列过期。',nft_required:'当前钱包未持有 AIPRO NFT，可购买后重试或参加免费场。',
                 wallet_login_required:'请使用已验证的钱包登录。',wallet_or_nft_already_bound:'本周的钱包或 NFT 已绑定其他资格。'};
             pvpStatus.textContent=reasons[data.error] || '暂时无法验证参赛资格，请重试。';
             return;

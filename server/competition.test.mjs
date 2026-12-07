@@ -199,6 +199,7 @@ test('free players match without wallets; only the referee can finish and a free
     const {call,sqlite}=fixture();
     assert.equal((await call('pvp',{action:'join',mode:'reward'})).status,401);
     assert.equal((await call('pvp',{action:'join',mode:'free'})).waiting,true);
+    assert.equal((await call('pvp',{action:'join',mode:'reward'})).error,'other_division_active');
     const second=await call('pvp',{action:'join',mode:'free'},'b');
     assert.match(second.match,/^[a-f0-9]{32}$/);
     assert.equal(second.rewarded,false);

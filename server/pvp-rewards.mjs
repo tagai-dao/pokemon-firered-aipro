@@ -22,10 +22,13 @@ export async function pvpRewards(db,b,player,wallet,env,requireValue) {
     requireValue(['admission','join','seat'].includes(b.action),400,'invalid_action');
     const mode=b.mode??'reward'; // Older clients exclusively played the NFT division.
     requireValue(['free','reward'].includes(mode),400,'invalid_division');
+    const existing=await currentSeat(db,player);
+    if (existing && (existing.match_id || Date.now()-existing.joined<15000)) {
+        requireValue(b.action==='seat' || !!existing.rewarded===(mode==='reward'),409,'other_division_active');
+        if (b.action!=='admission')
+            return {match:existing.match_id,waiting:!existing.match_id,rewarded:!!existing.rewarded};
+    }
     if (b.action!=='admission') {
-        const seat=await currentSeat(db,player);
-        if (seat && (seat.match_id || Date.now()-seat.joined<15000))
-            return {match:seat.match_id,waiting:!seat.match_id,rewarded:!!seat.rewarded};
         if (b.action==='seat') return {waiting:false,match:null};
         await expireMatches(db);
     }
@@ -48,5 +51,6 @@ export async function pvpRewards(db,b,player,wallet,env,requireValue) {
     }
     const seat=await currentSeat(db,player);
     requireValue(seat,409,'retry');
+    requireValue(!!seat.rewarded===(mode==='reward'),409,'other_division_active');
     return {match:seat.match_id,waiting:!seat.match_id,rewarded:!!seat.rewarded};
 }
