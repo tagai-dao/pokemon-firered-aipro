@@ -146,6 +146,8 @@ func _ready() -> void :
 				_quick_continue()
 			elif action == "cloud":
 				_open_cloud_picker(true)
+			elif action == "pvp":
+				get_tree().change_scene_to_file.call_deferred("res://scenes/pvp_reward.tscn")
 			elif action == "trial":
 				_official_trial()
 			elif action == "new_game":
@@ -272,6 +274,8 @@ func _on_menu(id: String, slot: int = 0) -> void :
 			LocalLanguage.toggle_language()
 			_title._refresh_press()
 			_open_menu()
+		"pvp":
+			get_tree().change_scene_to_file.call_deferred("res://scenes/pvp_reward.tscn")
 		"trial":
 			_official_trial()
 		"local_backup":

@@ -23,7 +23,7 @@ function fixture(){
             (d,status=200)=>Response.json(d,{status}));
         return {status:res.status,...await res.json()};
     }
-    return {call,sqlite};
+    return {call,sqlite,db};
 }
 
 test('three private save slots, session, origin and stale revisions',async()=>{
@@ -193,4 +193,105 @@ test('shadow weights require admission, deduplicate wins and exclude a prior wee
     assert.deepEqual(sqlite.prepare('SELECT category FROM trial_shadow_weights ORDER BY category').all().map(r=>r.category),['finish','win']);
     start('other','q');
     assert.throws(()=>admit('other',week,'other-wallet'),/shadow_binding_conflict/);
+});
+
+test('free players match without wallets; only the referee can finish and a free KO earns zero', async()=>{
+    const {call,sqlite}=fixture();
+    assert.equal((await call('pvp',{action:'join',mode:'reward'})).status,401);
+    assert.equal((await call('pvp',{action:'join',mode:'free'})).waiting,true);
+    const second=await call('pvp',{action:'join',mode:'free'},'b');
+    assert.match(second.match,/^[a-f0-9]{32}$/);
+    assert.equal(second.rewarded,false);
+    const cmd={action:'snapshot',match:second.match};
+    assert.equal((await call('pvp',cmd,'c')).status,404);
+    const start=await call('pvp',cmd);
+    assert.equal(start.phase,'active');
+    assert.equal((await call('pvp',{...cmd,action:'finish',winner:'a'})).status,400);
+    const {matchAction}=await import('./pvp-match.mjs');
+    const row=sqlite.prepare('SELECT * FROM pvp_matches').get();
+    const db={prepare(sql){return {bind(...args){const st=sqlite.prepare(sql);return {
+        first:()=>st.get(...args),run:()=>({meta:st.run(...args)})};}};}};
+    const requireValue=(v)=>assert.ok(v);
+    let view;
+    for (let i=1;i<=50;i++) {
+        const now=row.started+i*100;
+        await matchAction(db,{action:'input',match:row.id,seq:i,dx:0,dy:0,attack:false},row.b,requireValue,now);
+        view=await matchAction(db,{action:'input',match:row.id,seq:i,dx:i<=10?1:0,dy:0,attack:true},row.a,requireValue,now);
+        if (view.phase!=='active') break;
+    }
+    assert.equal(view.phase,'ko'); assert.equal(view.won,true);
+    assert.equal(sqlite.prepare('SELECT count(*) n FROM pvp_finishes').get().n,0);
+    assert.equal(sqlite.prepare('SELECT count(*) n FROM pvp_free_seats').get().n,0);
+    assert.equal((await call('pvp',{action:'status'})).weight,0);
+});
+
+test('closed pool allocations use only distinct eligible results, preserve dust and are idempotent', async()=>{
+    const {sqlite}=fixture();
+    const {allocate,settleClosedWeek}=await import('./pvp-settlement.mjs');
+    const {trialWeek,rewardToken}=await import('./trial-shadow.mjs');
+    const week=trialWeek()-1;
+    const time=(week*604800-259200+10)*1000;
+    for (let i=1;i<=2;i++) sqlite.prepare('INSERT INTO pvp_entries VALUES(?,?,?,?,?)').run(week,'p'+i,'wallet'+i,''+i,'hash');
+    for (let i=0;i<2;i++) {
+        sqlite.prepare("INSERT INTO pvp_matches(id,week,a,b,started,updated) VALUES(?,?,'p1','p2',?,?)").run('m'+i,week,time,time);
+        sqlite.prepare("UPDATE pvp_matches SET phase='ko',winner='p1' WHERE id=?").run('m'+i);
+    }
+    const db={prepare(sql){return {bind(...args){const st=sqlite.prepare(sql);return {
+        first:()=>st.get(...args),all:()=>({results:st.all(...args)}),run:()=>st.run(...args)};}};},
+        batch(stmts){sqlite.exec('BEGIN');try {stmts.forEach(s=>s.run());sqlite.exec('COMMIT');}catch(e){sqlite.exec('ROLLBACK');throw e;}}};
+    const pool='0x'+'1'.repeat(40);
+    const budget='100000000000000000001';
+    sqlite.prepare('INSERT INTO pvp_budgets VALUES(?,?,?,?,?)').run(week,budget,rewardToken,'confirmed-event',pool);
+    await settleClosedWeek(db,pool,week);
+    await settleClosedWeek(db,undefined);
+    assert.equal(sqlite.prepare('SELECT count(*) n FROM pvp_settlements').get().n,0);
+    await settleClosedWeek(db,pool); await settleClosedWeek(db,pool);
+    const rows=sqlite.prepare('SELECT units,weight FROM pvp_allocations ORDER BY player').all();
+    assert.deepEqual(rows.map(r=>r.weight),[2,1]);
+    assert.deepEqual(rows.map(r=>r.units),[BigInt(budget)*2n/3n,BigInt(budget)/3n].map(String));
+    assert.equal(sqlite.prepare('SELECT remainder FROM pvp_settlements').get().remainder,'1');
+    assert.equal(allocate(budget,[]).remainder,budget);
+});
+
+test('finalized NFT admission binds both players, excludes free seats and enforces the reward start limit', async()=>{
+    const {db,sqlite}=fixture();
+    const {pvpRewards}=await import('./pvp-rewards.mjs');
+    const word=n=>BigInt(n).toString(16).padStart(64,'0');
+    const wallet=i=>'0x'+word(i).slice(-40);
+    const original=globalThis.fetch;
+    let token=1;
+    globalThis.fetch=async(_url,opts)=>{
+        const {method,params}=JSON.parse(opts.body);
+        let result;
+        if (method==='eth_chainId') result='0x38';
+        else if (method==='eth_getBlockByNumber') result={hash:'0x'+'1'.repeat(64),number:'0x100'};
+        else {
+            assert.equal(params[1],'0x100');
+            assert.equal(params[0].to,'0xe86c2e52a5ebaf4afd18020834d5c771aff59cde');
+            const data=params[0].data;
+            if (data.startsWith('0x6352211e')) result='0x'+word(token);
+            else if (data.startsWith('0x70a08231')) result='0x'+word(1);
+            else result='0x'+word(32)+word(1)+word(token);
+        }
+        return Response.json({result});
+    };
+    const requireValue=(v,status,why)=>{if(!v)throw Error(why??String(status));};
+    const act=(action,p,i,mode='reward')=>pvpRewards(db,{action,mode},p,wallet(i),{},requireValue);
+    try {
+        await act('admission','a',1);
+        await assert.rejects(act('admission','other',2),/already_bound/);
+        await act('join','free',0,'free');
+        assert.equal((await act('join','a',1)).waiting,true);
+        token=2;
+        const seat=await act('join','b',2);
+        assert.equal(seat.rewarded,true);
+        assert.equal((await act('seat','free',0)).match,null);
+        const t=Date.now();
+        sqlite.prepare("UPDATE pvp_matches SET phase='ko',winner=a,updated=? WHERE id=?").run(t,seat.match);
+        assert.equal((await act('status','a',1)).weight,2);
+        assert.equal((await act('status','b',2)).weight,1);
+        for(let n=0;n<4;n++) sqlite.prepare("INSERT INTO pvp_matches(id,week,a,b,started,updated,phase) VALUES(?,1,'a','b',?,?,'draw')").run('prior'+n,t,t);
+        token=1;
+        await assert.rejects(act('join','a',1),/reward_limit/);
+    } finally {globalThis.fetch=original;}
 });

@@ -12,9 +12,17 @@ ${installHead}
 <button type="button" data-action="continue">继续游戏</button>
 <button type="button" data-action="new_game">开始新游戏</button>
 <button type="button" data-action="trial">官方练习赛</button>
+<button type="button" data-action="pvp">真人联机奖励赛</button>
 <button type="button" data-action="cloud" class="secondary">其他存档</button>
 <button type="button" data-action="settings">设置</button>
 </div>
+<section id="pvp" hidden aria-labelledby="pvp-heading">
+<h2 id="pvp-heading">真人联机奖励赛</h2>
+<p>免费场可以练习。有奖场验证 AIPRO NFT，每周与不同对手的前五场有效胜负计入份额，胜方 2 分，负方 1 分。</p>
+<button id="pvp-free" type="button">免费匹配</button>
+<button id="pvp-enter" type="button">验证 NFT 并参加有奖赛</button>
+<a href="/checkout" target="_blank" rel="noopener noreferrer">购买 AIPRO NFT</a>
+<p id="pvp-status" role="status"></p><button id="pvp-back" type="button">返回</button></section>
 <a id="open-login" target="_blank" rel="noopener noreferrer" hidden>打开 TagAI 登录</a>
 <section id="settings" hidden aria-label="设置"><h2>设置</h2><p id="account"></p><button id="logout">退出账号</button><button id="back">返回</button></section>
 <p id="status" role="status">正在启动…</p>
@@ -168,8 +176,41 @@ async function post(path, body) {
     if (!res.ok) throw Error('Request failed');
     return res.json();
 }
+const pvp = document.getElementById('pvp');
+const pvpStatus = document.getElementById('pvp-status');
+async function enterDivision(mode) {
+    if (busy) return;
+    busy = true;
+    try {
+        const reply = await fetch('/api/pvp',{method:'POST',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({action:'admission',mode})});
+        const data = await reply.json();
+        if (!reply.ok) {
+            const reasons={nft_required:'当前钱包未持有 AIPRO NFT，可购买后重试或参加免费场。',
+                wallet_login_required:'请使用已验证的钱包登录。',wallet_or_nft_already_bound:'本周的钱包或 NFT 已绑定其他资格。'};
+            pvpStatus.textContent=reasons[data.error] || '暂时无法验证参赛资格，请重试。';
+            return;
+        }
+        location.assign(gamePath+'?title=1&division='+mode+'#play=pvp');
+    } catch { pvpStatus.textContent='网络异常，请重试。'; }
+    finally { busy=false; }
+}
+document.getElementById('pvp-free').onclick=()=>enterDivision('free');
+document.getElementById('pvp-enter').onclick=()=>enterDivision('reward');
+document.getElementById('pvp-back').onclick=()=>{pvp.hidden=true;showMenu();};
 async function choose(action) {
     if (busy) return;
+    if (action === 'pvp') {
+        menu.hidden=true; pvp.hidden=false;
+        document.getElementById('pvp-free').focus();
+        pvpStatus.textContent='正在读取本周份额…';
+        try {
+            const data=await post('/api/pvp',{action:'status'});
+            pvpStatus.textContent='本周有效对局 '+data.matches+' 场，个人 '+data.weight+' 分，全池 '+data.totalWeight+' 分。'
+                +(data.lastAllocation?' 上次已核算 '+data.lastAllocation.units+' 个代币最小单位。':data.funded?' 本周已有核准预算，将在关账后分配。':' 本周有奖场先记录份额，尚未确认可发预算。');
+        } catch { pvpStatus.textContent='暂时无法读取份额。'; }
+        return;
+    }
     if (action === 'settings') {
         menu.hidden = true;
         document.getElementById('settings').hidden = false;
@@ -250,7 +291,7 @@ export const gameLogin = `
 ${logoutScript}
 window.aiproLogout = logoutGame;
 const action = new URLSearchParams(location.hash.slice(1)).get('play');
-if (['new_game', 'continue', 'cloud', 'trial'].includes(action)) {
+if (['new_game', 'continue', 'cloud', 'trial', 'pvp'].includes(action)) {
     window.aiproLaunchAction = action;
     history.replaceState(null, '', location.pathname + location.search);
 }
