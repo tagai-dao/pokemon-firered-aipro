@@ -58,7 +58,7 @@ func _init() -> void :
 func open(peeks: Array) -> void :
 	var items := SIDE_ITEMS.duplicate()
 	if OS.has_feature("web") and str(JavaScriptBridge.eval("window.aiproPlayer || ''")).length() == 64:
-		items.insert(1, {"id":"pvp","label":"真人联机奖励赛"})
+		items.insert(1, {"id":"pvp","label":"真人联机对战"})
 		items.insert(1, {"id":"trial","label":"OFFICIAL TRIAL"})
 		items = items.filter(func(item): return item.id != "local_backup")
 		items.insert(1, {"id": "cloud", "label": "Other saves"})

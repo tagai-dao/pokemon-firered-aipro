@@ -16,7 +16,6 @@ var waiting: = false
 var busy: = false
 var elapsed: = 0.0
 var attack_pressed: = false
-var reward_match := false
 var queued: = false
 var touch: = [false, false, false, false, false]
 
@@ -63,15 +62,10 @@ func _ready() -> void :
 	panel.add_child(status)
 	panel.add_child(actions)
 	panel.add_child(controls)
-	for mode in ["free", "reward"]:
-		var join := Button.new()
-		join.text = "免费匹配" if mode == "free" else "验证 NFT 并参加有奖匹配"
-		actions.add_child(join)
-		join.pressed.connect(_join.bind(mode))
-	var buy: = Button.new()
-	buy.text = "购买 AIPRO NFT"
-	actions.add_child(buy)
-	buy.pressed.connect(preload("res://scripts/front/nft_purchase.gd").open)
+	var join := Button.new()
+	join.text = "免费匹配"
+	actions.add_child(join)
+	join.pressed.connect(_join)
 	var back: = Button.new()
 	back.text = "返回首页"
 	panel.add_child(back)
@@ -96,24 +90,22 @@ func _ready() -> void :
 	status.text = "正在检查未结束的对战…"
 	if OS.has_feature("web") and not active:
 		var mode := str(JavaScriptBridge.eval("new URLSearchParams(location.search).get('division') || ''"))
-		if mode in ["free", "reward"]:
-			_join(mode)
+		if mode == "free":
+			_join()
 
-func _join(mode: String) -> void :
+func _join() -> void :
 	if busy or active:
 		return
 	busy = true
-	var reply: Dictionary = await Net.api.call(HTTPClient.METHOD_POST, "/api/pvp", {"action": "join", "mode": mode})
+	var reply: Dictionary = await Net.api.call(HTTPClient.METHOD_POST, "/api/pvp", {"action": "join", "mode": "free"})
 	busy = false
 	if reply.code != 200:
-		status.text = "需要已验证的钱包及 AIPRO NFT。" if reply.code in [401, 403] else "匹配服务暂不可用，请重试。"
+		status.text = "请登录游戏账号后重新匹配。" if reply.code in [401, 403] else "匹配服务暂不可用，请重试。"
 		return
 	_seat(reply.body)
 
 func _seat(data: Dictionary) -> void :
 	waiting = data.get("waiting", false)
-	if data.has("rewarded"):
-		reward_match = bool(data.rewarded)
 	if data.get("match"):
 		match_id = str(data.match)
 		active = true
@@ -128,7 +120,7 @@ func _seat(data: Dictionary) -> void :
 		queued = true
 		status.text = "等待另一名参赛者…"
 	else:
-		status.text = "匹配超时，请重新匹配。" if queued else "真人奖励赛 · 方向键移动，Q 键电击"
+		status.text = "匹配超时，请重新匹配。" if queued else "真人联机对战 · 方向键移动，Q 键电击"
 		queued = false
 
 func _input(event: InputEvent) -> void :
@@ -165,13 +157,11 @@ func _process(delta: float) -> void :
 		_seat(reply.body)
 		return
 	var view: Dictionary = reply.body
-	reward_match = bool(view.get("rewarded", false))
 	if view.phase != "active":
 		_forget_match()
 		controls.hide()
 		actions.show()
-		status.text = ("胜利" if view.won else "战败") if view.phase == "ko" else ("平局" if view.phase == "draw" else "对战超时，未计分")
-		status.text += " · 有奖场，份额以服务器记录为准" if reward_match else " · 免费场，无代币奖励"
+		status.text = ("胜利" if view.won else "战败") if view.phase == "ko" else ("平局" if view.phase == "draw" else "对战超时")
 		return
 	synchronizing = false
 	var fighters: Array = view.game.fighters
