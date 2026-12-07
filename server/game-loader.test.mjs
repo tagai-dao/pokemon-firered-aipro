@@ -177,4 +177,11 @@ test('desktop exit persists offline, warns on return and retries once for the sa
     assert.equal(sent[0][0],'/api/saves?action=exit&account='+player);
     assert.equal(sent[0][1].snapshot.saved_at_ms,100);
     assert.ok(!Object.keys(localStorage).some(key=>key.includes(':snapshot:')));
+    const request = {snapshot:{saved_at_ms:200, aipro_slot:2}, revision:4, request_id:'b'.repeat(32)};
+    window.aiproQueueVersionedExit(JSON.stringify(request));
+    await window.aiproFinishUploads();
+    assert.equal(sent[1][0],'/api/saves?slot=2&account='+player);
+    assert.deepEqual(sent[1][1],request);
+    assert.ok(Object.keys(localStorage).some(key=>key.includes(':versioned:')), 'missing revision acknowledgement retains the request');
+
 });

@@ -71,12 +71,7 @@ func _ready() -> void :
 			if SaveGame.web_recovery:
 				Game.bind_web_checkpoint()
 				SaveGame.recover_web_checkpoint()
-				if bool(JavaScriptBridge.eval("!!window.aiproAutoResume && !['cloud','trial'].includes(window.aiproLaunchAction)")) and SaveGame.exists():
-					JavaScriptBridge.eval("delete window.aiproLaunchAction")
-					state = S.BUSY
-					await _wait_for_web_world()
-					if await SaveGame.restore():
-						return
+
 	var preview := "" if _hosted else AiproPreview.requested()
 	if not preview.is_empty():
 		await _wait_for_web_world()
@@ -143,8 +138,14 @@ func _ready() -> void :
 		if _has_game_session:
 			var action := str(JavaScriptBridge.eval("window.aiproLaunchAction || ''"))
 			JavaScriptBridge.eval("delete window.aiproLaunchAction")
-			if action in ["cloud", "continue"]:
-				_open_cloud_picker(action == "continue")
+			if action in ["continue", "cloud"]:
+				await _wait_for_web_world()
+				if SaveGame.web_recovery:
+					SaveGame.recover_web_checkpoint()
+			if action == "continue":
+				_quick_continue()
+			elif action == "cloud":
+				_open_cloud_picker(true)
 			elif action == "trial":
 				_official_trial()
 			elif action == "new_game":
@@ -261,7 +262,10 @@ func _on_menu(id: String, slot: int = 0) -> void :
 			state = S.TITLE
 			_idle = 0.0
 		"continue":
-			continue_game(slot)
+			if _has_game_session:
+				_cloud_slot(slot, true)
+			else:
+				continue_game(slot)
 		"new_game":
 			new_game(slot)
 		"language":
@@ -273,7 +277,7 @@ func _on_menu(id: String, slot: int = 0) -> void :
 		"local_backup":
 			_device_backup(slot)
 		"cloud":
-			_cloud_slot(slot)
+			_open_cloud_picker(true)
 		"options":
 			_open_options()
 		"gift":
@@ -361,7 +365,7 @@ func _dated_summary(snapshot: Dictionary) -> String:
 	return summary
 
 
-func _refresh_slots(panel: CloudPanel) -> void:
+func _refresh_slots(panel: CloudPanel, for_play: bool) -> void:
 	var rows := []
 	for slot in SaveGame.SLOTS:
 		var local := SaveGame.peek_slot(slot)
@@ -371,15 +375,16 @@ func _refresh_slots(panel: CloudPanel) -> void:
 		if not remote.is_empty():
 			cloud = _summary(str(remote.trainer), str(remote.location), float(remote.play_time), int(remote.badges))
 		rows.append({"id":str(slot), "label":label + "\n      " + LocalLanguage.text("Cloud") + "  " + cloud})
-	if not _summaries.is_empty():
-		rows.append({"id":"latest","label":"Continue latest cloud save"})
-	rows.append({"id":"local_backup","label":"Device backup"})
-	rows.append({"id":"automatic", "label":"Disable backup on manual save" if Cloud.option("automatic", false) else "Enable backup on manual save"})
+	if for_play:
+		rows.append({"id":"manage", "label":"Manage saves"})
+	else:
+		rows.append({"id":"local_backup","label":"Device backup"})
+		rows.append({"id":"automatic", "label":"Disable backup on manual save" if Cloud.automatic() else "Enable backup on manual save"})
 	rows.append({"id":"cancel", "label":"CLOSE"})
 	panel.options(rows, panel.list.index)
 
 
-func _fetch_slots(panel: CloudPanel) -> void:
+func _fetch_slots(panel: CloudPanel, for_play: bool) -> void:
 	var result: Dictionary = await Net.api.call(HTTPClient.METHOD_GET, Cloud.url("action=list"), {})
 	if not is_instance_valid(panel) or _picker != panel:
 		return
@@ -388,7 +393,7 @@ func _fetch_slots(panel: CloudPanel) -> void:
 		_summaries[int(row.slot)] = row
 	if _list_code != 200:
 		panel.description.text = LocalLanguage.text(Cloud.error_text(_list_code))
-	_refresh_slots(panel)
+	_refresh_slots(panel, for_play)
 
 
 func _open_cloud_picker(for_play := false) -> void:
@@ -399,21 +404,21 @@ func _open_cloud_picker(for_play := false) -> void:
 	_hints.hide()
 	var panel := CloudPanel.new()
 	_picker = panel
-	panel.title = "Continue game" if for_play else "CLOUD SAVE"
+	panel.title = "Other saves" if for_play else "Manage saves"
 	panel.description.text = LocalLanguage.text("Choose a save to continue." if for_play else "Choose a cloud save slot.")
 	add_child(panel)
 	_list_code = -1
 	_summaries.clear()
 	panel.list.index = SaveGame.slot
-	_refresh_slots(panel)
-	_fetch_slots(panel)
+	_refresh_slots(panel, for_play)
+	_fetch_slots(panel, for_play)
 	var choice: String = await panel.list.chosen
 	_picker = null
 	panel.list.active = false
 	panel.hide()
 	panel.queue_free()
-	if choice == "latest":
-		await _continue_latest()
+	if choice == "manage":
+		_open_cloud_picker(false)
 	elif choice == "local_backup":
 		var slots := []
 		for i in SaveGame.SLOTS:
@@ -424,49 +429,43 @@ func _open_cloud_picker(for_play := false) -> void:
 			await _device_backup(int(selected), false)
 		_open_cloud_picker(for_play)
 	elif choice == "automatic":
-		var enabled := not bool(Cloud.option("automatic", false))
+		var enabled := not Cloud.automatic()
 		if not Cloud.set_option("automatic", enabled):
 			await _dialog.say("", ["Could not save device settings."])
 		_open_cloud_picker(for_play)
 	elif choice.is_valid_int():
 		var slot := int(choice)
-		var known := int(Cloud.read(Cloud.meta_path(slot)).get_value("cloud", "revision", -1))
-		var remote_revision := int(_summaries.get(slot, {}).get("revision", 0))
-		if for_play and not SaveGame.peek_slot(slot).is_empty() and (_list_code != 200 or remote_revision == 0 or remote_revision == known):
-			Cloud.viewing = false
-			continue_game(slot)
-		else:
-			_cloud_slot(slot, for_play)
+		_cloud_slot(slot, for_play)
 	else:
 		_open_menu()
 
 
-func _continue_latest() -> void:
-	var latest := -1
-	var newest := -1
-	for slot: int in _summaries:
-		var row: Dictionary = _summaries[slot]
-		var stamp := int(row.saved_at_ms) if row.get("saved_at_ms") != null else 0
-		if stamp == 0:
-			stamp = int(row.saved_at) * 1000 if row.get("saved_at") != null else int(row.get("backed_up_at", 0)) * 1000
-		if stamp > newest:
-			newest = stamp
-			latest = slot
-	var reply: Dictionary = await Net.api.call(HTTPClient.METHOD_GET, Cloud.url("slot=" + str(latest)), {})
-	var snapshot: Dictionary = reply.body.get("snapshot", {})
-	if reply.code == 200 and SaveGame.compatible(snapshot):
-		var target := Cloud.destination_for(snapshot)
-		while Cloud.busy.has(Cloud.meta_path(target)):
-			await get_tree().process_frame
-		if Cloud.protected_restore(target, snapshot):
-			var revision := int(reply.body.revision) if target == latest else int(_summaries.get(target, {}).get("revision", 0))
-			if Cloud.record(target, revision, snapshot):
-				Cloud.set_option("last_slot", target)
-				Cloud.viewing = false
-				continue_game(target)
-				return
-	await _dialog.say("", [Cloud.error_text(reply.code) if reply.code != 200 else "Could not restore this save."])
-	_open_menu()
+func _quick_continue() -> void:
+	state = S.BUSY
+	Cloud.viewing = true
+	_title.show_press_start(false)
+	var reply: Dictionary = await Net.api.call(HTTPClient.METHOD_GET, Cloud.url("action=list"), {})
+	var available := []
+	for slot in SaveGame.SLOTS:
+		if not SaveGame.peek_slot(slot).is_empty():
+			available.append(slot)
+	for row in reply.body.get("slots", []):
+		var slot := int(row.slot)
+		if slot not in available:
+			available.append(slot)
+	var last := int(Cloud.option("last_slot", -1))
+	var target := -1
+	if last in available:
+		target = last
+	elif available.size() == 1:
+		target = int(available[0])
+	if target < 0:
+		_open_cloud_picker(true)
+	elif reply.code != 200 and not SaveGame.peek_slot(target).is_empty():
+		Cloud.viewing = false
+		continue_game(target)
+	else:
+		await _cloud_slot(target, true)
 
 
 func _device_backup(slot: int, return_to_menu := true) -> void:
@@ -524,6 +523,22 @@ func _cloud_slot(slot: int, for_play := false) -> void:
 	var cfg := Cloud.read(Cloud.meta_path(slot))
 	var base := int(cfg.get_value("cloud", "revision", -1))
 	var changed := Cloud.digest(local) != str(cfg.get_value("cloud", "digest", ""))
+	if for_play:
+		if not local.is_empty() and (reply.code != 200 or remote.is_empty() or revision == base):
+			Cloud.viewing = false
+			continue_game(slot)
+			return
+		if reply.code == 200 and not remote.is_empty():
+			var identical := not local.is_empty() and Cloud.digest(local) == Cloud.digest(remote)
+			var safe_restore := not SaveGame.has_file_slot(slot) or (not local.is_empty() and not changed)
+			if identical or safe_restore:
+				if (identical or Cloud.protected_restore(slot, remote)) and Cloud.record(slot, revision, remote):
+					Cloud.viewing = false
+					continue_game(slot)
+				else:
+					await _dialog.say("", ["Could not restore this save."])
+					_open_menu()
+				return
 	var info := ""
 	if reply.code != 200:
 		info = LocalLanguage.text(Cloud.error_text(reply.code))
@@ -541,8 +556,8 @@ func _cloud_slot(slot: int, for_play := false) -> void:
 	if not local.is_empty():
 		options.append({"id":"play", "label":"Continue local save"})
 	if not remote.is_empty():
-		options.append({"id":"restore", "label":"Restore and continue" if for_play else "RESTORE CLOUD SAVE"})
-	if not local.is_empty() and reply.code == 200:
+		options.append({"id":"restore", "label":"Continue cloud save" if for_play else "RESTORE CLOUD SAVE"})
+	if not for_play and not local.is_empty() and reply.code == 200:
 		options.append({"id":"upload", "label":"BACK UP LOCAL SAVE"})
 	var empty := -1
 	for other in SaveGame.SLOTS:
@@ -552,13 +567,17 @@ func _cloud_slot(slot: int, for_play := false) -> void:
 	if empty >= 0 and not local.is_empty() and not remote.is_empty():
 		options.append({"id":"copy", "label":LocalLanguage.text("Copy cloud save to empty slot") + " " + str(empty + 1)})
 	var backup := SaveGame.slot_path(slot) + ".before-restore"
-	if not SaveGame.peek_file(backup).is_empty():
+	if not for_play and not SaveGame.peek_file(backup).is_empty():
 		options.append({"id":"recover", "label":"Recover previous local save"})
-	if previous > 0:
+	if not for_play and previous > 0:
 		options.append({"id":"undo", "label":"UNDO LAST CLOUD CHANGE"})
 	options.append({"id":"cancel","label":"KEEP BOTH / CLOSE"})
 	var action := await _cloud_choice(slot, info, options)
 	if action == "play":
+		if for_play and reply.code == 200 and not remote.is_empty() and not Cloud.record(slot, revision, remote):
+			await _dialog.say("", ["Could not save device settings."])
+			_open_menu()
+			return
 		Cloud.viewing = false
 		continue_game(slot)
 		return
@@ -584,7 +603,9 @@ func _cloud_slot(slot: int, for_play := false) -> void:
 				var meta := Cloud.read(Cloud.meta_path(slot))
 				if meta.has_section("queue"):
 					meta.erase_section("queue")
-					Cloud.store(Cloud.meta_path(slot), meta)
+				if action == "copy" and meta.has_section("cloud"):
+					meta.erase_section("cloud")
+				Cloud.store(Cloud.meta_path(slot), meta)
 		else:
 			status = "Could not restore this save."
 	else:

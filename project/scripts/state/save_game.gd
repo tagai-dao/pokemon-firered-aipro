@@ -349,9 +349,14 @@ static func save_on_exit() -> bool:
 	if data.is_empty():
 		return false
 	if web_recovery:
-		var window := JavaScriptBridge.get_interface("window")
-		if window.aiproQueueExitSave != null:
-			window.aiproQueueExitSave(JSON.stringify(data))
+		var cloud = load("res://scripts/state/cloud_saves.gd")
+		if not cloud.account.is_empty() and cloud.automatic() and cloud.enqueue(slot, data):
+			var window := JavaScriptBridge.get_interface("window")
+			if window.aiproQueueVersionedExit != null:
+				var pending: Dictionary = cloud.read(cloud.meta_path(slot)).get_value("queue", "request", {})
+				window.aiproQueueVersionedExit(JSON.stringify(pending))
+			else:
+				cloud.flush(slot)
 	return true
 
 

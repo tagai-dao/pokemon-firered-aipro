@@ -97,14 +97,7 @@ func _run() -> void:
 	var ok := choose(front.get_child(-1), "upload")
 	saves.path = phone
 	saves.set_slot(0)
-	front._open_cloud_picker(true)
-	ok = ok and front._picker.list.items[2].label.contains("Pallet")
-	if OS.get_cmdline_user_args().has("capture"):
-		await RenderingServer.frame_post_draw
-		get_viewport().get_texture().get_image().save_png(OS.get_temp_dir().path_join("aipro-sync-picker.png"))
-	choose(front._picker,"2")
-	dialog.choices = ["yes"]
-	choose(front.get_child(-1),"restore")
+	await front._quick_continue()
 	ok = ok and saves.peek_slot(2).get("location") == "Pallet" and saves.peek_slot(0).is_empty() and front.played == 2
 
 	saves.path = pc
@@ -159,23 +152,39 @@ func _run() -> void:
 	dialog.choices = ["yes"]
 	ok = choose(front.get_child(-1),"undo") and ok
 	ok = ok and saves.peek_slot(2).location == "Lavender" and remote.location == "Indigo"
-	# From an independent device, continue the newest backup into the first empty slot.
+	# A fresh device keeps the source slot. Legacy saves with no common history
+	# require a choice even when a cloud save has a later timestamp.
 	disconnected = false
 	saves.path = directory.path_join("fresh.json")
-	front._open_cloud_picker(true)
-	ok = choose(front._picker, "latest") and ok
-	ok = ok and front.played == 0 and saves.peek_slot(0).get("location") == remote.location
-	# Fill the device and make the middle slot the oldest, independent of slot order.
-	for i in 3:
-		var existing: Dictionary = remote.duplicate(true)
-		existing.location = "local-" + str(i)
-		existing.saved_at_ms = [300, 100, 200][i]
-		saves.set_slot(i)
-		ok = saves.write(existing, true) and ok
-	front._open_cloud_picker(true)
-	ok = choose(front._picker, "latest") and ok
-	ok = ok and front.played == 1 and saves.peek_slot(1).get("location") == remote.location
-	ok = ok and saves.peek_slot(0).get("location") == "local-0" and saves.peek_slot(2).get("location") == "local-2"
+	await front._quick_continue()
+	ok = ok and front.played == 2 and saves.peek_slot(2).get("location") == remote.location
+	saves.path = directory.path_join("legacy.json")
+	saves.set_slot(2)
+	snapshot.location = "Legacy"
+	saves.write(snapshot)
+	front.played = -1
+	front._quick_continue()
+	ok = choose(front.get_child(-1), "cancel") and ok
+	ok = ok and front.played == -1 and saves.peek_slot(2).location == "Legacy" and remote.location == "Indigo"
+	saves.write(remote.duplicate(true))
+	await front._quick_continue()
+	ok = ok and front.played == 2 and Cloud.read(Cloud.meta_path(2)).get_value("cloud","revision") == rev
+	saves.set_slot(0)
+	snapshot.location = "Second adventure"
+	saves.write(snapshot)
+	front.played = -1
+	front._quick_continue()
+	ok = ok and front._picker != null and front.played == -1
+	choose(front._picker, "cancel")
+	Cloud.set_option("last_slot", 2)
+	await front._quick_continue()
+	ok = ok and front.played == 2
+	disconnected = true
+	front.played = -1
+	await front._quick_continue()
+	ok = ok and front.played == 2 and Cloud.automatic()
+	Cloud.set_option("automatic", false)
+	ok = ok and not Cloud.automatic()
 	print("Cloud third-slot discovery, resume, queue retry, conflicts and local recovery: ",ok)
 	front._menu.free()
 	front._title.free()
