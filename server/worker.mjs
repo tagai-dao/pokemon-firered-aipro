@@ -1,3 +1,5 @@
+import {settleClosedWeek} from './pvp-settlement.mjs';
+import {expireMatches} from './pvp-match.mjs';
 import {mintQuote} from './nft-mint-quote.mjs';
 import {gameData} from './competition.mjs';
 import { GameState, roomRoute } from './rooms.mjs';
@@ -113,7 +115,7 @@ async function gameAsset(req, env, pathname, player) {
                 .replace('src="index.js"', 'src="index.js?payload=6"')
                 .replace('engine.startGame({', 'window.aiproStartGame(engine, GODOT_CONFIG, {')
                 .replace("setStatusMode('notice');", "setStatusMode('notice'); window.aiproAddLoadRetry(statusNotice);")
-                .replace('</head>', '<style>.aipro-load-detail{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:white;text-shadow:0 1px 3px black;font:16px system-ui;pointer-events:none} #status-notice button{margin-top:1em;padding:0.5em 1em}</style><script>window.aiproBuildPayload=' + JSON.stringify(payload) + ';window.aiproMobileCore=' + JSON.stringify(mobileCore) + ';window.aiproRegions=' + JSON.stringify(regions) + ';</script><script src="/public/vendor/pako-inflate-1.0.11.js"></script><script src="/public/mobile-pack.js?v=3"></script><script src="/public/game-loader.js?v=32"></script></head>');
+                .replace('</head>', '<style>.aipro-load-detail{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:white;text-shadow:0 1px 3px black;font:16px system-ui;pointer-events:none} #status-notice button{margin-top:1em;padding:0.5em 1em}</style><script>window.aiproBuildPayload=' + JSON.stringify(payload) + ';window.aiproMobileCore=' + JSON.stringify(mobileCore) + ';window.aiproRegions=' + JSON.stringify(regions) + ';</script><script src="/public/vendor/pako-inflate-1.0.11.js"></script><script src="/public/mobile-pack.js?v=3"></script><script src="/public/game-loader.js?v=33"></script></head>');
         }
         return new Response(html.replace('</head>', installHead + '<script>window.aiproPlayer=' + JSON.stringify(player ?? '') + ';</script><script src="/game-login.js"></script></head>'), {headers});
     }
@@ -138,7 +140,11 @@ async function gameAsset(req, env, pathname, player) {
 
 export default {
     async scheduled(_event, env) {
-        const response = await card(env).fetch('https://card/check',{method:'POST',body:JSON.stringify({op:'tick'})});
+        const [response] = await Promise.all([
+            card(env).fetch('https://card/check',{method:'POST',body:JSON.stringify({op:'tick'})}),
+            expireMatches(env.LEAGUE_DB),
+            settleClosedWeek(env.LEAGUE_DB,env.PVP_REWARD_POOL?.toLowerCase())
+        ]);
         if (!response.ok) throw Error('Card checkpoint pending');
     },
     async fetch(req, env) {
@@ -231,7 +237,7 @@ export default {
         if (!session && ['GET','HEAD'].includes(req.method) && /^\/game\/[^/]+\/(?:index\.html)?$/.test(path))
             return new Response(null,{status:302,headers:{...confidential,Location:'/'}});
         if (path.startsWith('/game/')) return gameAsset(req, env, path, session?.player);
-        if (['/api/official','/api/saves','/api/league','/api/gift','/api/daily','/api/challenge'].includes(path))
+        if (['/api/pvp','/api/official','/api/saves','/api/league','/api/gift','/api/daily','/api/challenge'].includes(path))
             return gameData(req,env,session,body,json);
         if (path === '/api/mew' && req.method === 'POST') {
             if (!session || !session.wallet) return json({error:'wallet_login_required'},401);
