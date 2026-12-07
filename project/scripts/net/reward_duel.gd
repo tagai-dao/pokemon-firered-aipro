@@ -42,11 +42,12 @@ func _ready() -> void :
 		var pivot: = Node3D.new()
 		add_child(pivot)
 		var sprite: = Sprite3D.new()
-		sprite.texture = preload("res://assets/pokemon/pikachu/front.png")
-		sprite.pixel_size = 0.018
-		sprite.position.y = 0.65
+		sprite.texture = preload("res://assets/pokemon/pikachu/front_still.png")
+		sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		sprite.pixel_size = 1.25 / sprite.texture.get_height()
+		sprite.offset.y = sprite.texture.get_height() * 0.5
 		pivot.add_child(sprite)
-		ModelVisual.attach(sprite, "Pikachu", 1.25)
+		ModelVisual.attach(sprite, "Pikachu", 1.25, false, true)
 		pivot.visible = false
 		battlers.append(pivot)
 	add_child(own_marker)

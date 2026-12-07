@@ -96,7 +96,7 @@ static func _available(path: String) -> bool:
 	return ResourceLoader.exists(path) or WebRegion.available(_pack_key(path))
 
 
-static func attach(sprite: Sprite3D, species: String, height: float, shiny := false) -> Node3D:
+static func attach(sprite: Sprite3D, species: String, height: float, shiny := false, enable_when_loaded := false) -> Node3D:
 	var path := ""
 	var asset_height := 1.0
 	var dex_number := int(DexData.species(species).get("dex_no", 0))
@@ -131,6 +131,8 @@ static func attach(sprite: Sprite3D, species: String, height: float, shiny := fa
 	var rig: Node3D = new()
 	rig.name = "AIPROModel"
 	rig.display_height = height
+	if enable_when_loaded:
+		rig.model_loaded.connect(rig.set_enabled.bind(true), CONNECT_ONE_SHOT)
 	rig._setup(sprite, path, height / asset_height, species in WINGED, fit_bounds, authored_rig, dex_number if shiny else 0)
 	return rig
 
