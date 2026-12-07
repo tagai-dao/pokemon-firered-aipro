@@ -11,8 +11,6 @@ ${installHead}
 <div id="menu" aria-label="游戏菜单" hidden>
 <button type="button" data-action="continue">继续游戏</button>
 <button type="button" data-action="new_game">开始新游戏</button>
-<button type="button" data-action="trial">官方练习赛</button>
-<button type="button" data-action="pvp">真人联机对战</button>
 <button type="button" data-action="cloud" class="secondary">其他存档</button>
 <button type="button" data-action="settings">设置</button>
 </div>
@@ -171,10 +169,6 @@ async function post(path, body) {
 }
 async function choose(action) {
     if (busy) return;
-    if (action === 'pvp') {
-        location.assign(gamePath+'?title=1&division=free#play=pvp');
-        return;
-    }
     if (action === 'settings') {
         menu.hidden = true;
         document.getElementById('settings').hidden = false;
