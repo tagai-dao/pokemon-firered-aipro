@@ -63,7 +63,7 @@ test('login binds the redirect to the originating browser, and two players excha
     assert.match(entry, /按 S <\/span>启动游戏/);
     assert.match(entry, /data-action="continue"/);
     assert.match(entry, /data-action="new_game"/);
-    assert.match(entry, /data-action="cloud">云存档/);
+    assert.match(entry, /data-action="cloud" class="secondary">其他存档/);
     assert.doesNotMatch(entry, /index\.(pck|wasm)/);
     const manifest = await (await call('/manifest.webmanifest')).json();
     assert.equal(manifest.display, 'standalone');

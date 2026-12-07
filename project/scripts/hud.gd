@@ -794,7 +794,8 @@ func show_toast(text: String, secs: = 1.8) -> void :
 		_saving.add_theme_color_override("font_outline_color", UiKit.INK)
 		_saving.add_theme_constant_override("outline_size", 6)
 		_saving.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-		_saving.offset_left = -170
+		_saving.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		_saving.offset_left = -720
 		_saving.offset_right = 0
 
 		_saving.offset_bottom = -8.0

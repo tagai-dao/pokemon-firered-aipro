@@ -127,8 +127,9 @@
             notice.dismiss = setTimeout(() => notice.remove(), 6500);
         }
         const prefix = pendingKey + ':snapshot:';
+        const versionedPrefix = pendingKey + ':versioned:';
         function pendingItems() {
-            return Object.keys(localStorage).filter(key => key.startsWith(prefix)).sort();
+            return Object.keys(localStorage).filter(key => key.startsWith(prefix) || key.startsWith(versionedPrefix)).sort();
         }
         let inFlight;
         function upload() {
@@ -142,32 +143,42 @@
                 while ((key = pendingItems()[0])) {
                     const raw = localStorage.getItem(key);
                     if (!raw) continue;
-                    const response = await fetch('/api/saves?action=exit&account=' + account, {
+                    const request = JSON.parse(raw);
+                    const versioned = Number.isInteger(request.revision);
+                    const query = versioned ? 'slot=' + request.snapshot.aipro_slot : 'action=exit';
+                    const response = await fetch('/api/saves?' + query + '&account=' + account, {
                         method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
                         body:raw, keepalive:new Blob([raw]).size < 60000, signal:AbortSignal.timeout(15000)
                     });
+                    if (versioned && response.status === 409) {
+                        // The game retains the local save and resolves divergence on continue.
+                        localStorage.removeItem(key);
+                        continue;
+                    }
                     if (!response.ok) {
                         notify(response.status === 401 || response.status === 403 ? '请重新登录原 TagAI 账号以完成云存档' :
                             response.status === 413 ? '存档过大，无法进行云存档' : networkMessage);
                         return;
                     }
-                    if ((await response.json()).ok !== true) { notify(networkMessage); return; }
+                    const ack = await response.json();
+                    if (versioned ? ack.revision !== request.revision + 1 : ack.ok !== true) { notify(networkMessage); return; }
                     localStorage.removeItem(key);
                 }
             } catch { notify(networkMessage); }
 
         }
-        window.aiproQueueExitSave = save => {
+        function queueExit(request) {
             try {
-                const snapshot = JSON.parse(save);
-                const request_id = crypto.randomUUID().replaceAll('-', '');
-                const key = prefix + String(snapshot.saved_at_ms).padStart(16,'0') + ':' + request_id;
-                localStorage.setItem(key, JSON.stringify({snapshot,request_id}));
-                for (const obsolete of pendingItems().slice(0,-3)) localStorage.removeItem(obsolete);
+                const group = Number.isInteger(request.revision) ? versionedPrefix : prefix;
+                const key = group + String(request.snapshot.saved_at_ms).padStart(16,'0') + ':' + request.request_id;
+                localStorage.setItem(key, JSON.stringify(request));
+                for (const obsolete of pendingItems().filter(key => key.startsWith(group)).slice(0,-3)) localStorage.removeItem(obsolete);
             } catch { notify('设备存储不可用，无法暂存云备份'); return; }
             if (navigator.onLine === false) notify(networkMessage);
             else void upload();
-        };
+        }
+        window.aiproQueueExitSave = save => queueExit({snapshot:JSON.parse(save),request_id:crypto.randomUUID().replaceAll('-', '')});
+        window.aiproQueueVersionedExit = raw => queueExit(JSON.parse(raw));
         function resume() {
             try {
                 const warning = localStorage.getItem(warningKey);

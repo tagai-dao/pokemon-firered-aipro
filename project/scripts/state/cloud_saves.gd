@@ -67,6 +67,8 @@ static func record(slot: int, revision: int, snapshot: Dictionary) -> bool:
 	return store(p, cfg)
 
 static func enqueue(slot: int, snapshot: Dictionary) -> bool:
+	if snapshot.is_empty():
+		return false
 	var p := meta_path(slot)
 	var cfg := read(p)
 	if cfg.has_section_key("queue", "request"):
@@ -76,13 +78,18 @@ static func enqueue(slot: int, snapshot: Dictionary) -> bool:
 		cfg.set_value("queue", "request", {"revision":base, "snapshot":snapshot, "request_id":request_id()})
 	return store(p, cfg)
 
+static func automatic() -> bool:
+	return bool(option("automatic", true))
+
 static func retry() -> void:
-	if account.is_empty() or viewing or not option("automatic", false):
+	if account.is_empty() or viewing or not automatic():
 		return
 	for slot in SaveGame.SLOTS:
 		if viewing:
 			return
-		await flush(slot)
+		var code := await flush(slot)
+		if slot == SaveGame.slot and code == 200 and is_instance_valid(Game.get_hud()):
+			Game.get_hud().show_toast("Synced to account.")
 
 static func flush(slot: int) -> int:
 	var p := meta_path(slot)
@@ -115,26 +122,6 @@ static func flush(slot: int) -> int:
 		store(p, cfg)
 	busy.erase(p)
 	return code
-
-static func destination_for(snapshot: Dictionary) -> int:
-	var first_empty := -1
-	var oldest := 0
-	var oldest_time := 9223372036854775807
-	var incoming := digest(snapshot)
-	for slot in SaveGame.SLOTS:
-		var local := SaveGame.peek_slot(slot)
-		if local.is_empty():
-			if first_empty < 0:
-				first_empty = slot
-		elif digest(local) == incoming:
-			return slot
-		else:
-			var stamp := SaveGame._saved_at_ms(local)
-			if stamp < oldest_time:
-				oldest = slot
-				oldest_time = stamp
-	return first_empty if first_empty >= 0 else oldest
-
 
 static func protected_restore(slot: int, snapshot: Dictionary) -> bool:
 	if not SaveGame.compatible(snapshot) or not ResourceLoader.exists(str(snapshot.get("scene",""))):

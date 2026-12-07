@@ -106,17 +106,12 @@ func open() -> void :
 
 			{"id": "picnic", "label": "START PICNIC", "disabled": not _can_picnic()}, 
 			{"id": "trainer", "label": Game.state.player_name}, 
-			{"id": "save", "label": "SAVE", "disabled": not SaveGame.enabled}, 
+			{"id": "save", "label": "Save progress", "disabled": not SaveGame.enabled},
 			{"id": "options", "label": "OPTIONS"}, 
 
 			{"id": "online", "label": "ONLINE", "disabled": not SaveGame.enabled}, 
 			{"id": "title", "label": "TITLE"}, 
 		])
-		if OS.has_feature("web") and str(JavaScriptBridge.eval("window.aiproPlayer || ''")).length() == 64:
-			for index in items.size():
-				if items[index].id == "save":
-					items.insert(index + 1, {"id": "cloud", "label": "CLOUD SAVE", "disabled": not SaveGame.enabled})
-					break
 	_list.set_items(items)
 	_card.visible = false
 	_win.visible = true
@@ -188,17 +183,6 @@ func _on_chosen(id: String) -> void :
 			_card.open_card()
 		"save":
 			await _save()
-		"cloud":
-			_list.active = false
-			if await _dialog.ask_yes_no("", "Save progress and open cloud saves at the title screen?"):
-				if SaveGame.save_now():
-					JavaScriptBridge.eval("window.aiproLaunchAction = 'cloud'")
-					close(false)
-					SaveGame.enabled = false
-					Transitions.go_to(BOOT, "", true)
-					return
-				await _dialog.say("", ["The game could not be saved."])
-			_list.active = true
 		"online":
 			_open_club()
 		"options":
@@ -306,31 +290,28 @@ const Cloud := preload("res://scripts/state/cloud_saves.gd")
 func _save() -> void :
 	if not SaveGame.enabled:
 		return
-	_list.active = false
-	if await _dialog.ask_yes_no("", "Would you like to save the game?"):
-		var ok: = SaveGame.save_now()
-		if ok:
-			SaveGame.enabled = true
-			Game.get_hud().show_saving()
-		var status := "Saved on this device." if ok else "The game could not be saved."
-		if ok and not Cloud.account.is_empty():
-			Cloud.set_option("last_slot", SaveGame.slot)
-			if Cloud.option("automatic", false):
-				var snapshot := SaveGame.peek_slot(SaveGame.slot)
-				if snapshot.is_empty() or not Cloud.enqueue(SaveGame.slot, snapshot):
-					status = "Saved locally. Could not queue cloud backup."
-				else:
-					var result := await Cloud.flush(SaveGame.slot)
-					if result == 200:
-						status = "Saved locally and backed up to cloud."
-					elif result in [0, 202, 503]:
-						status = "Saved locally. Cloud backup pending."
-					else:
-						status = LocalLanguage.text("Saved on this device.") + " " + LocalLanguage.text(Cloud.error_text(result))
-		await _dialog.say("", [status])
-	_list.active = true
-
-
+	if not SaveGame.save_now():
+		Game.get_hud().show_toast("The game could not be saved.")
+		return
+	close()
+	var hud = Game.get_hud()
+	hud.show_toast("Saved on this device.")
+	if Cloud.account.is_empty():
+		return
+	var slot := SaveGame.slot
+	Cloud.set_option("last_slot", slot)
+	if not Cloud.automatic():
+		return
+	if not Cloud.enqueue(slot, SaveGame.peek_slot(slot)):
+		hud.show_toast("Saved locally. Could not queue cloud backup.")
+		return
+	hud.show_toast("Saved locally. Cloud backup pending.")
+	var result := await Cloud.flush(slot)
+	if is_instance_valid(hud):
+		if result == 200:
+			hud.show_toast("Synced to account.")
+		elif result not in [0, 202, 503]:
+			hud.show_toast(Cloud.error_text(result), 4)
 
 
 func _open_sub(id: String, open_fn: Callable) -> void :

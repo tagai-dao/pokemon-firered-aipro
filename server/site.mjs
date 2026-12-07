@@ -12,7 +12,7 @@ ${installHead}
 <button type="button" data-action="continue">继续游戏</button>
 <button type="button" data-action="new_game">开始新游戏</button>
 <button type="button" data-action="trial">官方练习赛</button>
-<button type="button" data-action="cloud">云存档</button>
+<button type="button" data-action="cloud" class="secondary">其他存档</button>
 <button type="button" data-action="settings">设置</button>
 </div>
 <a id="open-login" target="_blank" rel="noopener noreferrer" hidden>打开 TagAI 登录</a>
@@ -32,6 +32,8 @@ h1 span{display:block;color:#ffdb38;text-shadow:.055em .06em #254b86,-.04em -.04
 button{display:block;margin:.75rem auto;padding:.7rem 1.5rem;color:#232138;background:#fff6df;border:2px solid transparent;border-radius:.5rem;font:inherit;font-weight:700;cursor:pointer}
 button:focus-visible{border-color:#ffcb45;outline:3px solid #241935;outline-offset:2px}
 button:disabled{opacity:.65;cursor:wait}
+button small{display:block;font-weight:400;margin-top:.25em}
+button.secondary{background:transparent;color:#fff;text-decoration:underline}
 #open-login{display:inline-block;color:#fff;padding:.7rem;font-weight:700}
 #status{min-height:1.5em}
 @media(pointer:coarse){#start .keyboard{display:none}}
@@ -115,6 +117,35 @@ function showMenu() {
     start.hidden = true;
     menu.hidden = false;
     choices[0].focus();
+    void showSaveSummary();
+}
+async function showSaveSummary() {
+    const button = choices[0];
+    button.textContent = '继续游戏';
+    try {
+        const session = await fetch('/api/session', {cache:'no-store'});
+        if (!session.ok) return;
+        const {player} = await session.json();
+        if (!player) return;
+        const response = await fetch('/api/saves?action=list&account=' + encodeURIComponent(player), {cache:'no-store'});
+        if (!response.ok) return;
+        const {slots} = await response.json();
+        let summary = slots.length === 1 ? slots[0] : null;
+        let source = '云端';
+        try {
+            const checkpoint = JSON.parse(localStorage.getItem('aipro-ios-checkpoint-v1:' + player));
+            const local = JSON.parse(checkpoint.save);
+            if (local.location && local.state?.player_name) {
+                source = '本机';
+                summary = {location:local.location, trainer:local.state.player_name, play_time:local.state.play_time};
+            }
+        } catch { /* New devices only have the server summary. */ }
+        if (!summary?.location) return;
+        const minutes = Math.floor((summary.play_time || 0) / 60);
+        const detail = document.createElement('small');
+        detail.textContent = source + ' · ' + summary.location + ' · ' + summary.trainer + ' · ' + Math.floor(minutes / 60) + '时' + minutes % 60 + '分';
+        button.append(detail);
+    } catch { /* Local play remains available when the summary cannot load. */ }
 }
 function launch(action, checkout) {
     if (action === 'menu') {
