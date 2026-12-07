@@ -107,6 +107,10 @@ func open() -> void :
 			{"id": "picnic", "label": "START PICNIC", "disabled": not _can_picnic()}, 
 			{"id": "trainer", "label": Game.state.player_name}, 
 			{"id": "save", "label": "Save progress", "disabled": not SaveGame.enabled},
+		])
+		if OS.has_feature("web") and bool(JavaScriptBridge.eval("location.hostname === 'pokemon.tagai.fun'")):
+			items.append({"id": "wallet", "label": "Wallet"})
+		items.append_array([
 			{"id": "options", "label": "OPTIONS"}, 
 
 			{"id": "online", "label": "ONLINE", "disabled": not SaveGame.enabled}, 
@@ -181,6 +185,8 @@ func _on_chosen(id: String) -> void :
 			_list.active = false
 			_win.visible = false
 			_card.open_card()
+		"wallet":
+			OS.shell_open("https://pokemon.tagai.fun/wallet")
 		"save":
 			await _save()
 		"online":

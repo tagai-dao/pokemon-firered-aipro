@@ -18,6 +18,7 @@ const ARROW_W: = 58.0
 var tabs: Array = []
 var active: = 0
 var _rects: Array[Rect2] = []
+var _content_scale := 1.0
 var _hover: = -1
 var _arrow_l: = Rect2()
 var _arrow_r: = Rect2()
@@ -56,14 +57,17 @@ func _layout() -> void :
 	var y: = (size.y - H) * 0.5
 	for t in tabs:
 		var label0: = String(t.get("label", ""))
-		var text0: = "%s (%d)" % [label0, int(t.get("count", 0))]
-		var tw0: = f.get_string_size(LocalLanguage.text(text0), HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
-		var w0: = tw0 + PAD * 2.0 + UiKit.skew_dx(H) + (20.0 if t.has("icon") else 0.0)
-		widths.append(w0)
-		total += w0 + GAP
-	var x: = maxf(ARROW_W + 8.0, (size.x - (total - GAP)) * 0.5)
+		var label_width := f.get_string_size(LocalLanguage.text(label0), HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
+		var count_width := f.get_string_size("(%d)" % int(t.get("count", 0)), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+		var width := label_width + count_width + 5 + PAD * 2 + UiKit.skew_dx(H) + (18 if t.has("icon") else 0)
+		widths.append(width)
+		total += width
+	var gaps := GAP * maxi(0, tabs.size() - 1)
+	var available := maxf(0, size.x - 2 * (ARROW_W + 8) - gaps)
+	_content_scale = minf(1.0, available / maxf(total, 1.0))
+	var x := (size.x - total * _content_scale - gaps) * 0.5
 	for _t in tabs:
-		var w: = widths[_rects.size()]
+		var w := widths[_rects.size()] * _content_scale
 		_rects.append(Rect2(x, y, w, H))
 		x += w + GAP
 	_arrow_l = Rect2(0, y, ARROW_W, H)
@@ -83,7 +87,7 @@ func _draw() -> void :
 		var cy: = r.get_center().y
 		var key: = Controls.key_label(StringName(pair[2]))
 		if key != "":
-			draw_string(f, Vector2(0, cy + 5), LocalLanguage.text(key), HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 14, 
+			draw_string(f, Vector2(r.position.x, cy + 5), LocalLanguage.text(key), HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 14,
 				UiKit.AMBER)
 		else:
 			var tx: = r.get_center().x - dir * 4.0
@@ -95,10 +99,11 @@ func _draw() -> void :
 		var fill: = UiKit.accent() if on else (UiKit.SLATE_700 if i == _hover else UiKit.SLATE_800)
 		var rim: = UiKit.accent_border() if on else UiKit.SLATE_700
 		UiKit.skew_rect(self, r, fill, rim)
-		var x: = r.position.x + PAD + (18.0 if tabs[i].has("icon") else 0.0)
+		draw_set_transform(Vector2(r.position.x, 0), 0, Vector2(_content_scale, 1))
+		var x: = PAD + (18.0 if tabs[i].has("icon") else 0.0)
 		if tabs[i].has("icon"):
 
-			UI.item_icon(self, String(tabs[i]["icon"]), Rect2(r.position.x + PAD - 2, 
+			UI.item_icon(self, String(tabs[i]["icon"]), Rect2(PAD - 2,
 				r.get_center().y - 8, 16, 16), not on)
 		var text: = String(tabs[i].get("label", ""))
 		var tw: = f.get_string_size(LocalLanguage.text(text), HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
@@ -107,6 +112,7 @@ func _draw() -> void :
 		draw_string(f, Vector2(x + tw + 5.0, r.get_center().y + 4.5), 
 			LocalLanguage.text("(%d)" % int(tabs[i].get("count", 0))), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 
 			Color(UiKit.WHITE, 0.7) if on else UiKit.SLATE_500)
+		draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 
 
 func _gui_input(e: InputEvent) -> void :

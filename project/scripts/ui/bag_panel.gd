@@ -384,14 +384,6 @@ func _build() -> void :
 	add_child(_money)
 
 
-	if OS.has_feature("web") and bool(JavaScriptBridge.eval("location.hostname === 'pokemon.tagai.fun'")):
-		var wallet := Button.new()
-		wallet.text = LocalLanguage.text("BNB Wallet")
-		wallet.position = Vector2(751, 50)
-		wallet.size = Vector2(110, 36)
-		wallet.pressed.connect(func(): OS.shell_open("https://pokemon.tagai.fun/wallet"))
-		add_child(wallet)
-
 	_search = PkSearchField.new()
 	_search.position = SEARCH.position
 	_search.size = SEARCH.size
