@@ -51,7 +51,7 @@ export async function matchAction(db, command, player, requireValue, now = Date.
         requireValue(row, 404, 'unknown_match');
         const side = player === row.a ? 0 : 1;
         if (row.phase !== 'active') {
-            return {match:id, side, rewarded:!!row.rewarded, phase:row.phase, won:row.winner === player, game:JSON.parse(row.state)};
+            return {match:id, side, rewarded:false, phase:row.phase, won:row.winner === player, game:JSON.parse(row.state)};
         }
         now = Math.max(now,row.updated);
         const {game,phase,winner} = advance(row,now);
@@ -70,7 +70,7 @@ export async function matchAction(db, command, player, requireValue, now = Date.
         const saved = await db.prepare(`UPDATE pvp_matches SET revision=revision+1,state=?,phase=?,winner=?,updated=?
             WHERE id=? AND revision=? AND phase='active'`)
             .bind(JSON.stringify(game),phase,winner,now,id,row.revision).run();
-        if (saved.meta.changes) return {match:id, side, rewarded:!!row.rewarded, phase, won:winner === player, game};
+        if (saved.meta.changes) return {match:id, side, rewarded:false, phase, won:winner === player, game};
     }
     requireValue(false,409,'retry');
 }

@@ -4,11 +4,11 @@ const collection = '0xe86c2e52a5ebaf4afd18020834d5c771aff59cde';
 const word = n => BigInt(n).toString(16).padStart(64,'0');
 export const trialWeek = () => Math.floor((Date.now()/1000 + 259200)/604800);
 
-export async function shadowAdmission(db,player,wallet,env,requireValue,mode='trial') {
+export async function shadowAdmission(db,player,wallet,env,requireValue) {
     requireValue(/^0x[0-9a-f]{40}$/i.test(wallet ?? ''),401,'wallet_login_required');
     wallet = wallet.toLowerCase();
     const week = trialWeek();
-    const bound = await db.prepare(mode==='pvp' ? 'SELECT wallet,token_id FROM pvp_entries WHERE week=? AND player=?' : 'SELECT wallet,token_id FROM trial_shadow_entries WHERE week=? AND player=?')
+    const bound = await db.prepare('SELECT wallet,token_id FROM trial_shadow_entries WHERE week=? AND player=?')
         .bind(week,player).first();
     requireValue(!bound || bound.wallet===wallet,409,'shadow_binding_conflict');
     let snapshot;

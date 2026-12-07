@@ -1,4 +1,3 @@
-import {settleClosedWeek} from './pvp-settlement.mjs';
 import {expireMatches} from './pvp-match.mjs';
 import {mintQuote} from './nft-mint-quote.mjs';
 import {gameData} from './competition.mjs';
@@ -142,8 +141,7 @@ export default {
     async scheduled(_event, env) {
         const [response] = await Promise.all([
             card(env).fetch('https://card/check',{method:'POST',body:JSON.stringify({op:'tick'})}),
-            expireMatches(env.LEAGUE_DB),
-            settleClosedWeek(env.LEAGUE_DB,env.PVP_REWARD_POOL?.toLowerCase())
+            expireMatches(env.LEAGUE_DB)
         ]);
         if (!response.ok) throw Error('Card checkpoint pending');
     },
