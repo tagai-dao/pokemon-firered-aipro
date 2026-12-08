@@ -20,6 +20,7 @@ var _music: PkOptionRow
 var _sound: PkOptionRow
 var _window: PkOptionRow
 var _quality: PkOptionRow
+var _account: Label
 var _resolution_info: Label
 var _resolution: PkOptionRow
 var _tips: PkOptionRow
@@ -113,6 +114,11 @@ func _init() -> void :
 		rows.erase(_resolution)
 		_resolution.free()
 	if OS.has_feature("web") and bool(JavaScriptBridge.eval("typeof window.aiproLogout === 'function'")):
+		_account = Label.new()
+		_account.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_account.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		col.add_child(_account)
+		col.move_child(_account, 0)
 		var logout := PkOptionRow.make("Log out", PkOptionRow.Kind.ACTION, 0)
 		logout.activated.connect(func(): JavaScriptBridge.eval("window.aiproLogout()"))
 		rows.append(logout)
@@ -161,7 +167,23 @@ func _refresh_display_info(_key: = "") -> void :
 	_resolution_info.text = Settings.display_summary()
 
 
+func _refresh_account() -> void:
+	_account.text = "正在读取 TagAI 账户…"
+	var reply: Dictionary = await Net.api.call(HTTPClient.METHOD_GET, "/api/session?profile=1", {})
+	var profile: Dictionary = reply.get("body", {})
+	var display_name = profile.get("displayName")
+	if display_name is String and not display_name.is_empty():
+		_account.text = "TagAI 账户：" + display_name
+	elif reply.code == 401 or profile.get("profileNeedsLogin", false):
+		_account.text = "重新登录后可查看 TagAI 账户名称"
+	else:
+		_account.text = "暂时无法显示 TagAI 账户名称"
+	_account.tooltip_text = _account.text
+
+
 func open() -> void :
+	if _account != null:
+		_refresh_account()
 	_speed.set_value_silent(Settings.text_speed)
 	_battle_speed.set_value_silent(Settings.battle_speed)
 	_ai_diff.set_value_silent(Settings.ai_difficulty)
