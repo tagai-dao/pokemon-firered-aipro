@@ -9190,6 +9190,15 @@
   },
   {
    "model": "viridian_kit/market_stall",
+   "pos": [10.3, -141.45],
+   "scale": 2.65,
+   "stock": "gacha",
+   "collide": "box",
+   "on_path": true,
+   "y": 0.0
+  },
+  {
+   "model": "viridian_kit/market_stall",
    "pos": [
     5.8,
     -141.9

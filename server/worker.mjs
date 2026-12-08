@@ -1,4 +1,5 @@
 import {expireMatches} from './pvp-match.mjs';
+import {finalizedRead} from './bsc-read.mjs';
 import {mintQuote} from './nft-mint-quote.mjs';
 import {gameData} from './competition.mjs';
 import { GameState, roomRoute } from './rooms.mjs';
@@ -187,6 +188,39 @@ export default {
         if (path === '/api/wallet-session' && req.method === 'GET' && origin === env.TAGAI_ORIGIN) {
             const wallet = session?.wallet ?? session?.checkoutWallet;
             return json(wallet ? {wallet} : {}, wallet ? 200 : 401, {...cors, 'Access-Control-Allow-Credentials':'true'});
+        }
+        if (path === '/api/gacha/card' && req.method === 'GET') {
+            const id=url.searchParams.get('id');
+            if (!/^0x[0-9a-f]{1,64}$/.test(id ?? '')) return json({},400,cors);
+            try {
+                const reply=await fetch('https://begbet.fun/api/nfts/renaiss?id='+id,{signal:AbortSignal.timeout(5000)});
+                if (!reply.ok) return json({},reply.status,cors);
+                const metadata=await reply.json();
+                return json({name:metadata.name,image:metadata.image,
+                    grade:metadata.attributes?.find(a=>a.trait_type==='Grade')?.value},200,cors);
+            } catch { return json({},503,cors); }
+        }
+        if (path === '/api/gacha/counter' && req.method === 'GET') {
+            const wallet=session?.wallet ?? session?.checkoutWallet;
+            if (!/^0x[0-9a-f]{40}$/i.test(wallet ?? '')) return json({},401);
+            try {
+                const format=wei=>{
+                    const digits=wei.toString().padStart(19,'0');
+                    return digits.slice(0,-18)+(('.'+digits.slice(-18)).replace(/0+$/,'').replace(/\.$/,''));
+                };
+                const data=await finalizedRead(env,async (_block,call,balance)=>{
+                    const [price,holding]=await Promise.all([call('0x7C9028e6BC41b21343c6CBFE41b59a6eA833aa30','0x987df4cd'),balance(wallet)]);
+                    if (!/^0x[0-9a-f]{192}$/i.test(price)) throw Error('quote');
+                    return {price:format(BigInt('0x'+price.slice(-64))),balance:format(BigInt(holding))};
+                });
+                return json(data);
+            } catch { return json({},503); }
+        }
+        if (path === '/gacha' && req.method === 'GET') {
+            const wallet = session?.wallet ?? session?.checkoutWallet;
+            if (!/^0x[0-9a-f]{40}$/i.test(wallet ?? ''))
+                return new Response('请先在游戏首页登录 TagAI，再返回商铺。', {status:401,headers:{...confidential,'Content-Type':'text/plain; charset=utf-8'}});
+            return new Response(null,{status:302,headers:{...confidential,Location:env.TAGAI_ORIGIN+'/bsc/pokemon/gacha?wallet='+wallet.toLowerCase()}});
         }
         if (path === '/wallet') {
             const target = walletPage(session?.wallet ?? session?.checkoutWallet);

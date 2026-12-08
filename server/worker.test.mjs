@@ -29,6 +29,17 @@ test('login binds the redirect to the originating browser, and two players excha
             const id = new URL(url).searchParams.get('twitterId');
             return Response.json({twitterId:id,walletType:id==='4'?0:1,ethAddr:'0x'+'ef'.repeat(20)});
         }
+        if (url === 'https://rpc-bsc.48.club') {
+            const {method,params}=JSON.parse(init.body);
+            if (method==='eth_chainId') return Response.json({result:'0x38'});
+            if (method==='eth_getBlockByNumber') return Response.json({result:{number:'0x123',hash:'0x'+'e'.repeat(64)}});
+            if (method==='eth_getBalance') {
+                assert.deepEqual(params,['0x'+'ab'.repeat(20),'0x123']);
+                return Response.json({result:'0xde0b6b3a7640000'});
+            }
+            assert.equal(params[0].data,'0x987df4cd');
+            return Response.json({result:'0x'+'0'.repeat(128)+(10n**16n).toString(16).padStart(64,'0')});
+        }
         assert.equal(url, env.TAGAI_API + '/auth/pokemonIdentity');
         const {twitterId} = JSON.parse(init.body);
         if (twitterId === '2' && init.headers.accesstoken === 'refreshed') return Response.json({did:'did:privy:2',wallet:'0x'+'cd'.repeat(20)});
@@ -116,6 +127,11 @@ test('login binds the redirect to the originating browser, and two players excha
     assert.equal((await call('/api/room', 'POST', {pin:'1234'})).status, 401);
     await login('3', 'cloud');
     const host = await login('1', 'new_game');
+    assert.equal((await call('/gacha')).status,401);
+    assert.equal((await call('/api/gacha/counter')).status,401);
+    assert.equal((await call('/gacha?wallet=ignored','GET',null,null,host)).headers.get('Location'),
+        env.TAGAI_ORIGIN+'/bsc/pokemon/gacha?wallet=0x'+'ab'.repeat(20));
+    assert.deepEqual(await (await call('/api/gacha/counter','GET',null,null,host)).json(),{price:'0.01',balance:'1'});
     const guest = await login('2', 'continue');
     env.TAGAI_NFT_CHECKOUT='enabled';
     const external = await login('4','menu');

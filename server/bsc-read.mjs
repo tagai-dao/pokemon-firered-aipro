@@ -17,7 +17,8 @@ export async function finalizedRead(env, read) {
             if (await rpc('eth_chainId',[])!=='0x38') throw Error('Wrong chain');
             const block=await rpc('eth_getBlockByNumber',['finalized',false]);
             if (!/^0x[0-9a-f]{64}$/i.test(block.hash) || !/^0x[0-9a-f]+$/i.test(block.number)) throw Error('Invalid block');
-            return await read(block,(to,data)=>rpc('eth_call',[{to,data},block.number]));
+            return await read(block,(to,data)=>rpc('eth_call',[{to,data},block.number]),
+                address=>rpc('eth_getBalance',[address,block.number]));
         } catch (err) { lastError=err; }
     }
     throw lastError;

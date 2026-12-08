@@ -1,6 +1,9 @@
 extends RefCounted
 
 static func place(stall: Node3D, stock: String, face_north: = false) -> void :
+	if stock == "gacha":
+		stall.add_child(preload("res://scripts/world/gacha_stall.gd").new())
+		return
 	var names: = ["berry_oran", "berry_pecha", "berry_cheri"] if stock == "berries" else ["ingredients/honey", "ingredients/bitter_herbs", "berry_pinap"]
 	var wood: = StandardMaterial3D.new()
 	wood.albedo_color = Color("795335")
