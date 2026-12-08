@@ -33,11 +33,13 @@ test('login binds the redirect to the originating browser, and two players excha
             const {method,params}=JSON.parse(init.body);
             if (method==='eth_chainId') return Response.json({result:'0x38'});
             if (method==='eth_getBlockByNumber') return Response.json({result:{number:'0x123',hash:'0x'+'e'.repeat(64)}});
+            if (method==='eth_gasPrice') return Response.json({result:'0x2faf080'});
             if (method==='eth_getBalance') {
                 assert.deepEqual(params,['0x'+'ab'.repeat(20),'0x123']);
                 return Response.json({result:'0xde0b6b3a7640000'});
             }
             assert.equal(params[0].data,'0x987df4cd');
+            assert.equal(params[0].gasPrice,'0x2faf080');
             return Response.json({result:'0x'+'0'.repeat(128)+(10n**16n).toString(16).padStart(64,'0')});
         }
         assert.equal(url, env.TAGAI_API + '/auth/pokemonIdentity');

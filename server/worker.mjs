@@ -217,8 +217,10 @@ export default {
                     const digits=wei.toString().padStart(19,'0');
                     return digits.slice(0,-18)+(('.'+digits.slice(-18)).replace(/0+$/,'').replace(/\.$/,''));
                 };
-                const data=await finalizedRead(env,async (_block,call,balance)=>{
-                    const [price,holding]=await Promise.all([call('0x7C9028e6BC41b21343c6CBFE41b59a6eA833aa30','0x987df4cd'),balance(wallet)]);
+                const data=await finalizedRead(env,async (_block,call,balance,getGasPrice)=>{
+                    const gasPrice=await getGasPrice();
+                    if (BigInt(gasPrice)<=0n) throw Error('Invalid gas price');
+                    const [price,holding]=await Promise.all([call('0x7C9028e6BC41b21343c6CBFE41b59a6eA833aa30','0x987df4cd',gasPrice),balance(wallet)]);
                     if (!/^0x[0-9a-f]{192}$/i.test(price)) throw Error('quote');
                     return {price:format(BigInt('0x'+price.slice(-64))),balance:format(BigInt(holding))};
                 });
