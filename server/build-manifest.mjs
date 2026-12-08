@@ -1,22 +1,22 @@
 export const builds = {
-  "v0.2.0-wallet-dialogs": {
+  "v0.2.0-account-settings": {
     "index.html": {
       "size": 5464,
       "parts": [
-        "v0.2.0-wallet-dialogs/index.html"
+        "v0.2.0-account-settings/index.html"
       ]
     },
     "index.js": {
       "size": 280831,
       "parts": [
-        "v0.2.0-wallet-dialogs/index.js"
+        "v0.2.0-account-settings/index.js"
       ]
     },
     "index.wasm": {
       "size": 39513091,
       "parts": [
-        "v0.2.0-wallet-dialogs/index.wasm.00",
-        "v0.2.0-wallet-dialogs/index.wasm.01"
+        "v0.2.0-account-settings/index.wasm.00",
+        "v0.2.0-account-settings/index.wasm.01"
       ],
       "payload": [
         {
@@ -445,92 +445,92 @@ export const builds = {
       ]
     },
     "index.pck": {
-      "size": 1025068372,
+      "size": 1025069252,
       "parts": [
-        "v0.2.0-wallet-dialogs/index.pck.00",
-        "v0.2.0-wallet-dialogs/index.pck.01",
-        "v0.2.0-wallet-dialogs/index.pck.02",
-        "v0.2.0-wallet-dialogs/index.pck.03",
-        "v0.2.0-wallet-dialogs/index.pck.04",
-        "v0.2.0-wallet-dialogs/index.pck.05",
-        "v0.2.0-wallet-dialogs/index.pck.06",
-        "v0.2.0-wallet-dialogs/index.pck.07",
-        "v0.2.0-wallet-dialogs/index.pck.08",
-        "v0.2.0-wallet-dialogs/index.pck.09",
-        "v0.2.0-wallet-dialogs/index.pck.10",
-        "v0.2.0-wallet-dialogs/index.pck.11",
-        "v0.2.0-wallet-dialogs/index.pck.12",
-        "v0.2.0-wallet-dialogs/index.pck.13",
-        "v0.2.0-wallet-dialogs/index.pck.14",
-        "v0.2.0-wallet-dialogs/index.pck.15",
-        "v0.2.0-wallet-dialogs/index.pck.16",
-        "v0.2.0-wallet-dialogs/index.pck.17",
-        "v0.2.0-wallet-dialogs/index.pck.18",
-        "v0.2.0-wallet-dialogs/index.pck.19",
-        "v0.2.0-wallet-dialogs/index.pck.20",
-        "v0.2.0-wallet-dialogs/index.pck.21",
-        "v0.2.0-wallet-dialogs/index.pck.22",
-        "v0.2.0-wallet-dialogs/index.pck.23",
-        "v0.2.0-wallet-dialogs/index.pck.24",
-        "v0.2.0-wallet-dialogs/index.pck.25",
-        "v0.2.0-wallet-dialogs/index.pck.26",
-        "v0.2.0-wallet-dialogs/index.pck.27",
-        "v0.2.0-wallet-dialogs/index.pck.28",
-        "v0.2.0-wallet-dialogs/index.pck.29",
-        "v0.2.0-wallet-dialogs/index.pck.30",
-        "v0.2.0-wallet-dialogs/index.pck.31",
-        "v0.2.0-wallet-dialogs/index.pck.32",
-        "v0.2.0-wallet-dialogs/index.pck.33",
-        "v0.2.0-wallet-dialogs/index.pck.34",
-        "v0.2.0-wallet-dialogs/index.pck.35",
-        "v0.2.0-wallet-dialogs/index.pck.36",
-        "v0.2.0-wallet-dialogs/index.pck.37",
-        "v0.2.0-wallet-dialogs/index.pck.38",
-        "v0.2.0-wallet-dialogs/index.pck.39",
-        "v0.2.0-wallet-dialogs/index.pck.40"
+        "v0.2.0-account-settings/index.pck.00",
+        "v0.2.0-account-settings/index.pck.01",
+        "v0.2.0-account-settings/index.pck.02",
+        "v0.2.0-account-settings/index.pck.03",
+        "v0.2.0-account-settings/index.pck.04",
+        "v0.2.0-account-settings/index.pck.05",
+        "v0.2.0-account-settings/index.pck.06",
+        "v0.2.0-account-settings/index.pck.07",
+        "v0.2.0-account-settings/index.pck.08",
+        "v0.2.0-account-settings/index.pck.09",
+        "v0.2.0-account-settings/index.pck.10",
+        "v0.2.0-account-settings/index.pck.11",
+        "v0.2.0-account-settings/index.pck.12",
+        "v0.2.0-account-settings/index.pck.13",
+        "v0.2.0-account-settings/index.pck.14",
+        "v0.2.0-account-settings/index.pck.15",
+        "v0.2.0-account-settings/index.pck.16",
+        "v0.2.0-account-settings/index.pck.17",
+        "v0.2.0-account-settings/index.pck.18",
+        "v0.2.0-account-settings/index.pck.19",
+        "v0.2.0-account-settings/index.pck.20",
+        "v0.2.0-account-settings/index.pck.21",
+        "v0.2.0-account-settings/index.pck.22",
+        "v0.2.0-account-settings/index.pck.23",
+        "v0.2.0-account-settings/index.pck.24",
+        "v0.2.0-account-settings/index.pck.25",
+        "v0.2.0-account-settings/index.pck.26",
+        "v0.2.0-account-settings/index.pck.27",
+        "v0.2.0-account-settings/index.pck.28",
+        "v0.2.0-account-settings/index.pck.29",
+        "v0.2.0-account-settings/index.pck.30",
+        "v0.2.0-account-settings/index.pck.31",
+        "v0.2.0-account-settings/index.pck.32",
+        "v0.2.0-account-settings/index.pck.33",
+        "v0.2.0-account-settings/index.pck.34",
+        "v0.2.0-account-settings/index.pck.35",
+        "v0.2.0-account-settings/index.pck.36",
+        "v0.2.0-account-settings/index.pck.37",
+        "v0.2.0-account-settings/index.pck.38",
+        "v0.2.0-account-settings/index.pck.39",
+        "v0.2.0-account-settings/index.pck.40"
       ]
     },
     "index.png": {
       "size": 174135,
       "parts": [
-        "v0.2.0-wallet-dialogs/index.png"
+        "v0.2.0-account-settings/index.png"
       ]
     },
     "index.icon.png": {
       "size": 174135,
       "parts": [
-        "v0.2.0-wallet-dialogs/index.icon.png"
+        "v0.2.0-account-settings/index.icon.png"
       ]
     },
     "index.apple-touch-icon.png": {
       "size": 25238,
       "parts": [
-        "v0.2.0-wallet-dialogs/index.apple-touch-icon.png"
+        "v0.2.0-account-settings/index.apple-touch-icon.png"
       ]
     },
     "index.audio.worklet.js": {
       "size": 7298,
       "parts": [
-        "v0.2.0-wallet-dialogs/index.audio.worklet.js"
+        "v0.2.0-account-settings/index.audio.worklet.js"
       ]
     },
     "index.audio.position.worklet.js": {
       "size": 2973,
       "parts": [
-        "v0.2.0-wallet-dialogs/index.audio.position.worklet.js"
+        "v0.2.0-account-settings/index.audio.position.worklet.js"
       ]
     },
     "index-boot.pck": {
-      "size": 649358951,
+      "size": 649359815,
       "parts": [],
       "payload": [
         {
-          "url": "/payload/sha256/05f370cca5552a01072c45e9ff9451f69f79d246b38fe3700e4a373d60973cd7.bin",
+          "url": "/payload/sha256/fd429072f159ae1d714eb162dc0b8b817b51eaeed25e2d532e462bc88ccbed5d.bin",
           "offset": 0,
           "length": 1048576,
-          "bytes": 844697,
+          "bytes": 844696,
           "gzip": true,
-          "sha256": "05f370cca5552a01072c45e9ff9451f69f79d246b38fe3700e4a373d60973cd7"
+          "sha256": "fd429072f159ae1d714eb162dc0b8b817b51eaeed25e2d532e462bc88ccbed5d"
         },
         {
           "url": "/payload/sha256/c9b0b8e62a6d651edb0b2d5ac9bebc9076080c02876bdc7e3a5085f16dfff2ae.bin",
@@ -5245,12 +5245,12 @@ export const builds = {
           "sha256": "0ed82b1c02fffa42d2ea65afca738864d144c710d8fb96c18fe4392193fbfb69"
         },
         {
-          "url": "/payload/sha256/2fa835c856c1dc103707de74be0485b2b556104a5f687b750a09d9f48592ca2d.bin",
+          "url": "/payload/sha256/3b247bd86aa07c0653b0b316f2683d08f9f59069010bdf0af7a833fe9fdacf25.bin",
           "offset": 618659840,
           "length": 1048576,
-          "bytes": 522544,
+          "bytes": 522539,
           "gzip": true,
-          "sha256": "2fa835c856c1dc103707de74be0485b2b556104a5f687b750a09d9f48592ca2d"
+          "sha256": "3b247bd86aa07c0653b0b316f2683d08f9f59069010bdf0af7a833fe9fdacf25"
         },
         {
           "url": "/payload/sha256/f5a487b4de47eaea823296aa223fad8b9a882ca068bc2656cf943a18c723ff43.bin",
@@ -5445,49 +5445,49 @@ export const builds = {
           "sha256": "153f13f46c50c14321bad0608db43bdf8a2491af758424cf516425e15460cc32"
         },
         {
-          "url": "/payload/sha256/6e650b6bea9603e22f7af264f0da4d0a53eaf151eade06dfe0129b1fd6ad5eb7.bin",
+          "url": "/payload/sha256/86685da73a61272e69c3e69136d5878a7bacb88397cc99017693b60ba89052b4.bin",
           "offset": 644874240,
           "length": 1048576,
           "bytes": 1048576,
           "gzip": false,
-          "sha256": "6e650b6bea9603e22f7af264f0da4d0a53eaf151eade06dfe0129b1fd6ad5eb7"
+          "sha256": "86685da73a61272e69c3e69136d5878a7bacb88397cc99017693b60ba89052b4"
         },
         {
-          "url": "/payload/sha256/164ae8b49adf42ebc2e819cdedc4fe8197aa85ad8fcfa6083914e54b6e9fdd89.bin",
+          "url": "/payload/sha256/b079a3e51363656f02af4b623b90bf09dde71eadc854b253cec860392bda4512.bin",
           "offset": 645922816,
           "length": 1048576,
           "bytes": 1048576,
           "gzip": false,
-          "sha256": "164ae8b49adf42ebc2e819cdedc4fe8197aa85ad8fcfa6083914e54b6e9fdd89"
+          "sha256": "b079a3e51363656f02af4b623b90bf09dde71eadc854b253cec860392bda4512"
         },
         {
-          "url": "/payload/sha256/b678fab7c0d6ea1d59a1e23c50ff62df338141bb349a0b353977281a1b548279.bin",
+          "url": "/payload/sha256/f1a14900a0b07c08179898130681419cc05385d91347b03cc96c3827f9db48a4.bin",
           "offset": 646971392,
           "length": 1048576,
-          "bytes": 748790,
+          "bytes": 749439,
           "gzip": true,
-          "sha256": "b678fab7c0d6ea1d59a1e23c50ff62df338141bb349a0b353977281a1b548279"
+          "sha256": "f1a14900a0b07c08179898130681419cc05385d91347b03cc96c3827f9db48a4"
         },
         {
-          "url": "/payload/sha256/5edc503f6831a87800f47c8022c59d7769cd9234514719f36a37bb4f063f0df4.bin",
+          "url": "/payload/sha256/d1bd12cb5689c6d238282cf5cfd174541b6db74cbbcf947e7fd34c7130e14e24.bin",
           "offset": 648019968,
           "length": 1048576,
-          "bytes": 410658,
+          "bytes": 410683,
           "gzip": true,
-          "sha256": "5edc503f6831a87800f47c8022c59d7769cd9234514719f36a37bb4f063f0df4"
+          "sha256": "d1bd12cb5689c6d238282cf5cfd174541b6db74cbbcf947e7fd34c7130e14e24"
         },
         {
-          "url": "/payload/sha256/960bf299387b6f96aa070a89bc393ef46648206efa86b2bcbcf63922b895e4ee.bin",
+          "url": "/payload/sha256/04c52cbb7a0ac4c672c6a3077ca4be49279701dbd35a3c6a7747d7eb9fe2d2cf.bin",
           "offset": 649068544,
-          "length": 290407,
-          "bytes": 114055,
+          "length": 291271,
+          "bytes": 114316,
           "gzip": true,
-          "sha256": "960bf299387b6f96aa070a89bc393ef46648206efa86b2bcbcf63922b895e4ee"
+          "sha256": "04c52cbb7a0ac4c672c6a3077ca4be49279701dbd35a3c6a7747d7eb9fe2d2cf"
         }
       ],
       "bundles": [
         {
-          "url": "/payload/sha256/f5f0dd43e304497b515678d6ff738acb17127b1d8640d44c0df57e1c118e982e.bin",
+          "url": "/payload/sha256/a6517e04a08ef8dcd67805c802c788dc0afd47df48b8dde07d547430add27ca1.bin",
           "first": 0,
           "count": 6
         },
@@ -5977,7 +5977,7 @@ export const builds = {
           "count": 6
         },
         {
-          "url": "/payload/sha256/9350113154e43b6dd7be730d76aa1e1de20973f17e9976b083ae04d6b56402fe.bin",
+          "url": "/payload/sha256/a6216e4d4ef2013c7322cbc879e70e28a363aae293ccb91121ec61e8713bc88b.bin",
           "first": 588,
           "count": 6
         },
@@ -5997,24 +5997,24 @@ export const builds = {
           "count": 6
         },
         {
-          "url": "/payload/sha256/9b1b04398db08c89923bebe5e811365384798dffb83a84ffcd98f3ba3fb5f893.bin",
+          "url": "/payload/sha256/ab5d035bae5df31c81c7d1211733f12fc4fe00cfda7bc5534f2c64deb9d198f4.bin",
           "first": 612,
           "count": 6
         },
         {
-          "url": "/payload/sha256/d9dd1e7f1d73584f6979dc414976535c93ae916953cbcbfdccf9ab34ad9a273f.bin",
+          "url": "/payload/sha256/3b3a2f5efd77ef32193890ccab098b88fa7bf06f7174fb1ce74dad5485deb0be.bin",
           "first": 618,
           "count": 2
         }
       ],
       "legacy": [
         {
-          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.b25dafca807519348d90c5076e69589b8d824dbafdee23462a1f5450c0c5984d.bin",
+          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.e3ba9fc1207d1782eed0e5fb938dd74d0ba15138af0235961aac4ffed86c12c7.bin",
           "offset": 0,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "b25dafca807519348d90c5076e69589b8d824dbafdee23462a1f5450c0c5984d"
+          "sha256": "e3ba9fc1207d1782eed0e5fb938dd74d0ba15138af0235961aac4ffed86c12c7"
         },
         {
           "url": "/payload/v0.1.0-web-recovery/index-boot.pck.514cf063cf24bfbff90f51caa3c6ab18960bf63922d038396773def302294e36.bin",
@@ -7185,12 +7185,12 @@ export const builds = {
           "sha256": "f8c2958c795904f5700d4bf1a01de0e41194f96e259f0df8ecdc87ba15d0d98a"
         },
         {
-          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.47f03e22d6bb7e8d98e4c6d1d7d796f6b6e3c1d86396795b2a811d7b8f25a922.bin",
+          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.1e235fab7033035f401d8b3fbefb8e26434f6be24013d4dcfcd2a1341573ccaa.bin",
           "offset": 616562688,
           "length": 4194304,
-          "bytes": 2852606,
+          "bytes": 2852604,
           "gzip": true,
-          "sha256": "47f03e22d6bb7e8d98e4c6d1d7d796f6b6e3c1d86396795b2a811d7b8f25a922"
+          "sha256": "1e235fab7033035f401d8b3fbefb8e26434f6be24013d4dcfcd2a1341573ccaa"
         },
         {
           "url": "/payload/v0.1.0-web-recovery/index-boot.pck.fe145dc77fa28f20e08cd84c623b97fa436db74488dfc21e6fc35fb8a1d37464.bin",
@@ -7233,20 +7233,20 @@ export const builds = {
           "sha256": "e4ab7c43121b557d83ed4ea8109cadc7ff55783c2028521d8d011423f629f336"
         },
         {
-          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.a3d6db687dded7fd80fd70bc8af92a2ec12dee62b588203df699964a27a074da.bin",
+          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.f2fd5ae3de014bd9b9677602a7e65c23f18a72e39e3d66cb2cd6bdb2f8a0c7ca.bin",
           "offset": 641728512,
           "length": 4194304,
-          "bytes": 3089403,
+          "bytes": 3089387,
           "gzip": true,
-          "sha256": "a3d6db687dded7fd80fd70bc8af92a2ec12dee62b588203df699964a27a074da"
+          "sha256": "f2fd5ae3de014bd9b9677602a7e65c23f18a72e39e3d66cb2cd6bdb2f8a0c7ca"
         },
         {
-          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.fa610dc8722dca3ad932ce30bd4aad49e8aaeb3f0c324070bc2acbf1c221aaca.bin",
+          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.131f271cbfb40209184139593d2900d256f67f986b0c65c436862b7709bbda68.bin",
           "offset": 645922816,
-          "length": 3436135,
-          "bytes": 2305292,
+          "length": 3436999,
+          "bytes": 2305978,
           "gzip": true,
-          "sha256": "fa610dc8722dca3ad932ce30bd4aad49e8aaeb3f0c324070bc2acbf1c221aaca"
+          "sha256": "131f271cbfb40209184139593d2900d256f67f986b0c65c436862b7709bbda68"
         }
       ]
     },
@@ -13145,16 +13145,16 @@ export const builds = {
       "legacy": []
     },
     "index-mobile-boot.pck": {
-      "size": 161046727,
+      "size": 161047591,
       "parts": [],
       "payload": [
         {
-          "url": "/payload/sha256/770ac6de2e2f9c26b26863100cdc3c37f98b6b3a40a2f014ce33e03c61f0b13d.bin",
+          "url": "/payload/sha256/d1203da5ec7d036877a8a37e40f7c3388d1c35df56d585343087e3940443a581.bin",
           "offset": 0,
           "length": 1048576,
-          "bytes": 844694,
+          "bytes": 844696,
           "gzip": true,
-          "sha256": "770ac6de2e2f9c26b26863100cdc3c37f98b6b3a40a2f014ce33e03c61f0b13d"
+          "sha256": "d1203da5ec7d036877a8a37e40f7c3388d1c35df56d585343087e3940443a581"
         },
         {
           "url": "/payload/sha256/c9b0b8e62a6d651edb0b2d5ac9bebc9076080c02876bdc7e3a5085f16dfff2ae.bin",
@@ -14141,12 +14141,12 @@ export const builds = {
           "sha256": "25e6a402830cc18870f89fdea4fe4062529c06629a39626457c43afffd1c84ac"
         },
         {
-          "url": "/payload/sha256/6de252c3bfc64c08c89fdcc55a977c9d385c9a361db4e5b7fe7a43e481ed88c8.bin",
+          "url": "/payload/sha256/d923fd226867271df3c467bbee8fd939352d1a5994754d16f05dcdb55e6c755d.bin",
           "offset": 130023424,
           "length": 1048576,
-          "bytes": 452076,
+          "bytes": 452073,
           "gzip": true,
-          "sha256": "6de252c3bfc64c08c89fdcc55a977c9d385c9a361db4e5b7fe7a43e481ed88c8"
+          "sha256": "d923fd226867271df3c467bbee8fd939352d1a5994754d16f05dcdb55e6c755d"
         },
         {
           "url": "/payload/sha256/78a48596e0ccc03d16632c6d38d9fb6a22cd137827628d627749e1dad8701ffc.bin",
@@ -14349,41 +14349,41 @@ export const builds = {
           "sha256": "c8de10534d211f8616805f6fda54d6faaebbe6030967fee0fdf9bad3b7a3d264"
         },
         {
-          "url": "/payload/sha256/b28b45eb39f8d1b6193cde2f309dcdc18cf4c2e43a8d6b55c8468e22a09ba661.bin",
+          "url": "/payload/sha256/8084844b6b205b604b42d81491f35008ab610811201a44ca62e78c6d01b13d54.bin",
           "offset": 157286400,
           "length": 1048576,
           "bytes": 1048576,
           "gzip": false,
-          "sha256": "b28b45eb39f8d1b6193cde2f309dcdc18cf4c2e43a8d6b55c8468e22a09ba661"
+          "sha256": "8084844b6b205b604b42d81491f35008ab610811201a44ca62e78c6d01b13d54"
         },
         {
-          "url": "/payload/sha256/5b0618b1b7a5db90d2405d6d9b29b22a94f294271aa1c10b61d269cf9084aba2.bin",
+          "url": "/payload/sha256/40fa764ad4b2b60773203690fc641ec5b9e8f74b2e613877f3558177bfa37adf.bin",
           "offset": 158334976,
           "length": 1048576,
-          "bytes": 915100,
+          "bytes": 915446,
           "gzip": true,
-          "sha256": "5b0618b1b7a5db90d2405d6d9b29b22a94f294271aa1c10b61d269cf9084aba2"
+          "sha256": "40fa764ad4b2b60773203690fc641ec5b9e8f74b2e613877f3558177bfa37adf"
         },
         {
-          "url": "/payload/sha256/bd598a9560f283335458249d94f11f6d5120f3ca1f03a9ef851d69e885a681a0.bin",
+          "url": "/payload/sha256/05617ac1142169e265d6fe2b95c6ec00a8c77c86a50d1dd3ecd1a78ce51dfe29.bin",
           "offset": 159383552,
           "length": 1048576,
-          "bytes": 455851,
+          "bytes": 455929,
           "gzip": true,
-          "sha256": "bd598a9560f283335458249d94f11f6d5120f3ca1f03a9ef851d69e885a681a0"
+          "sha256": "05617ac1142169e265d6fe2b95c6ec00a8c77c86a50d1dd3ecd1a78ce51dfe29"
         },
         {
-          "url": "/payload/sha256/5d9316ef38afcebcc606b772d3fbcee5f8219c73442c03ce93e194a72540904d.bin",
+          "url": "/payload/sha256/aa3c4b876a35cf12eb11af6eb03bfd9a01714698da9ba4ea997f796b34ea1f9c.bin",
           "offset": 160432128,
-          "length": 614599,
-          "bytes": 220649,
+          "length": 615463,
+          "bytes": 220939,
           "gzip": true,
-          "sha256": "5d9316ef38afcebcc606b772d3fbcee5f8219c73442c03ce93e194a72540904d"
+          "sha256": "aa3c4b876a35cf12eb11af6eb03bfd9a01714698da9ba4ea997f796b34ea1f9c"
         }
       ],
       "bundles": [
         {
-          "url": "/payload/sha256/bfd021381a2e525d86fc26d0b2d06842b416dd9ec332167f12aa65fa379e8c19.bin",
+          "url": "/payload/sha256/97e6f3c05b6b7999e185be4342429a2ba07d5477ed0fef3e3dde2665964c847c.bin",
           "first": 0,
           "count": 6
         },
@@ -14483,7 +14483,7 @@ export const builds = {
           "count": 6
         },
         {
-          "url": "/payload/sha256/66a609b25b8b036d5f6052f97f8abc7b199219db95eaa191627e56741ce68543.bin",
+          "url": "/payload/sha256/f96e25896caf659209eada40bc1e2eebaed620006a02bf1633173133a55cf13f.bin",
           "first": 120,
           "count": 6
         },
@@ -14508,7 +14508,7 @@ export const builds = {
           "count": 6
         },
         {
-          "url": "/payload/sha256/88a28114a8d5059bb6c35fa0fa119146bff1f244a2c2acc647c3326902170599.bin",
+          "url": "/payload/sha256/f7015d28ada32ff654da4197a90301c35184b6c609c5e354e19e0331317e8ec6.bin",
           "first": 150,
           "count": 4
         }

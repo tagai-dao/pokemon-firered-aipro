@@ -15,7 +15,7 @@ ${installHead}
 <button type="button" data-action="settings">设置</button>
 </div>
 <a id="open-login" target="_blank" rel="noopener noreferrer" hidden>打开 TagAI 登录</a>
-<section id="settings" hidden aria-label="设置"><h2>设置</h2><p id="account"></p><button id="logout">退出账号</button><button id="back">返回</button></section>
+<section id="settings" hidden aria-label="设置"><h2>设置</h2><p id="account"></p><p id="account-wallet" hidden></p><button id="logout">退出账号</button><button id="back">返回</button></section>
 <p id="status" role="status">正在启动…</p>
 <noscript>请启用 JavaScript 以启动游戏。</noscript>
 </main>
@@ -34,6 +34,7 @@ button:disabled{opacity:.65;cursor:wait}
 button small{display:block;font-weight:400;margin-top:.25em}
 button.secondary{background:transparent;color:#fff;text-decoration:underline}
 #open-login{display:inline-block;color:#fff;padding:.7rem;font-weight:700}
+#account{overflow-wrap:anywhere}
 #status{min-height:1.5em}
 @media(pointer:coarse){#start .keyboard{display:none}}
 `;
@@ -173,13 +174,19 @@ async function choose(action) {
         menu.hidden = true;
         document.getElementById('settings').hidden = false;
         const account = document.getElementById('account');
+        const wallet = document.getElementById('account-wallet');
+        wallet.hidden = true;
         account.textContent = '正在读取当前账号…';
         try {
-            const result = await fetch('/api/session', {cache:'no-store'});
+            const result = await fetch('/api/session?profile=1', {cache:'no-store'});
             if (result.status === 401) { location.replace('/'); return; }
             if (!result.ok) throw Error();
-            const {address} = await result.json();
-            account.textContent = address ? '当前钱包 ' + address.slice(0,6) + '…' + address.slice(-6) : 'TagAI 账号已登录';
+            const {address, displayName, profileNeedsLogin} = await result.json();
+            account.textContent = displayName ? 'TagAI 账户：' + displayName : profileNeedsLogin ? '重新登录后可查看 TagAI 账户名称' : '暂时无法显示 TagAI 账户名称';
+            if (address) {
+                wallet.textContent = '当前钱包 ' + address.slice(0,6) + '…' + address.slice(-6);
+                wallet.hidden = false;
+            }
         } catch { account.textContent = '暂时无法读取账号信息'; }
         document.getElementById('logout').focus();
         return;

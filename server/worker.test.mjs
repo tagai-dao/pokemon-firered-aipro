@@ -27,7 +27,7 @@ test('login binds the redirect to the originating browser, and two players excha
     t.mock.method(globalThis, 'fetch', async (url, init) => {
         if (url.startsWith(env.TAGAI_API + '/user/getUserProfile?')) {
             const id = new URL(url).searchParams.get('twitterId');
-            return Response.json({twitterId:id,walletType:id==='4'?0:1,ethAddr:'0x'+'ef'.repeat(20)});
+            return Response.json({twitterId:id === '3' ? 'different' : id,twitterName:id === '1' ? '小智' : '',twitterUsername:'trainer'+id,walletType:id==='4'?0:1,ethAddr:'0x'+'ef'.repeat(20)});
         }
         if (url === 'https://rpc-bsc.48.club') {
             const {method,params}=JSON.parse(init.body);
@@ -138,6 +138,19 @@ test('login binds the redirect to the originating browser, and two players excha
         env.TAGAI_ORIGIN+'/api/pokemon-draw?wallet=0x'+'ab'.repeat(20));
     assert.deepEqual(await (await call('/api/gacha/counter','GET',null,null,host)).json(),{price:'0.01',balance:'1'});
     const guest = await login('2', 'continue');
+    const settings = '/api/session?profile=1';
+    assert.equal((await call(settings)).status,401);
+    const profile = async cookie => (await call(settings,'GET',null,null,cookie)).json();
+    assert.equal((await profile(host)).displayName,'小智');
+    assert.equal((await profile(guest)).displayName,'trainer2');
+    assert.equal((await profile(appSession.headers.getSetCookie()[0].split(';')[0])).displayName,null);
+    const current = await (await call('/api/session','GET',null,null,host)).json();
+    assert.equal(current.displayName, undefined);
+    // Reproduce a signed, unexpired session created before the profile ID was included.
+    const legacy = Buffer.from(JSON.stringify({player:current.player,exp:Date.now()+60000})).toString('base64url');
+    const key = await crypto.subtle.importKey('raw',new TextEncoder().encode(env.SESSION_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+    const signature = Buffer.from(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(legacy))).toString('base64url');
+    assert.equal((await profile('__Host-pokemon='+legacy+'.'+signature)).profileNeedsLogin,true);
     env.TAGAI_NFT_CHECKOUT='enabled';
     const external = await login('4','menu');
     const destination = await call('/checkout','GET',null,null,external);
