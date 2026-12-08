@@ -229,7 +229,7 @@ export default {
             const wallet = session?.wallet ?? session?.checkoutWallet;
             if (!/^0x[0-9a-f]{40}$/i.test(wallet ?? ''))
                 return new Response('请先在游戏首页登录 TagAI，再返回商铺。', {status:401,headers:{...confidential,'Content-Type':'text/plain; charset=utf-8'}});
-            return new Response(null,{status:302,headers:{...confidential,Location:env.TAGAI_ORIGIN+'/bsc/pokemon/gacha?wallet='+wallet.toLowerCase()+(url.searchParams.get('embed')==='1'?'&embed=1':'')}});
+            return new Response(null,{status:302,headers:{...confidential,Location:env.TAGAI_ORIGIN+'/api/pokemon-draw?wallet='+wallet.toLowerCase()+(url.searchParams.get('embed')==='1'?'&embed=1':'')}});
         }
         if (path === '/wallet') {
             const target = walletPage(session?.wallet ?? session?.checkoutWallet);

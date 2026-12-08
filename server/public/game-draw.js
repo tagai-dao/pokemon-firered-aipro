@@ -40,7 +40,7 @@
         clearTimeout(timeout);
         ready = false;
         retry.hidden = true;
-        status.textContent = '正在连接 TagAI 签名柜台…';
+        status.textContent = '正在打开抽卡界面…';
         const next = document.createElement('iframe');
         next.title = '抽取、揭晓和保留';
         next.style.cssText = 'display:block;width:100%;height:min(52dvh,440px);border:0;background:#fff9e6';
@@ -57,9 +57,9 @@
         next.addEventListener('load', () => {
             const local = next.contentDocument;
             if (local && local.URL !== 'about:blank')
-                failed('签名柜台未连接，请核对游戏登录状态。');
+                failed('请核对游戏账号登录状态后重试。');
         });
-        timeout = setTimeout(() => failed('签名柜台连接超时。可重新连接，或返回游戏。'), 15000);
+        timeout = setTimeout(() => failed('抽卡界面加载超时。可重新加载，或返回游戏。'), 15000);
     }
     window.addEventListener('message', event => {
         if (!frame || event.source !== frame.contentWindow || event.origin !== signerOrigin) return;
@@ -94,7 +94,7 @@
                 if (event.button === 0) {event.preventDefault();event.stopPropagation();close();}
             });
             retry = document.createElement('button');
-            retry.textContent = '重新连接';
+            retry.textContent = '重新加载';
             retry.onclick = () => { if (!ready) {connect();void quote();} };
             bar.append(retry,back);
             funds = document.createElement('p');
