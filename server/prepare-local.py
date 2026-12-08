@@ -38,6 +38,10 @@ async function startLocalGame(options) {
 
 
 def prepare():
+    bridge = WEB / "index.draw.js"
+    draw_script = (ROOT / "server/public/game-draw.js").read_bytes()
+    if not bridge.exists() or bridge.read_bytes() != draw_script:
+        bridge.write_bytes(draw_script)
     pack = WEB / "index.pck"
     stat = pack.stat()
     signature = hashlib.sha256(f"{stat.st_size}:{stat.st_mtime_ns}".encode())
@@ -79,6 +83,8 @@ def prepare():
         html = html.replace("const GODOT_THREADS_ENABLED", marker + "\n" +
                             START_FUNCTION.replace("LOCAL_MODULE", relative) +
                             "\nconst GODOT_THREADS_ENABLED")
+    if 'src="index.draw.js"' not in html:
+        html = html.replace("</head>", '<script src="index.draw.js"></script></head>')
     if page.read_text() != html:
         with tempfile.NamedTemporaryFile(mode="w", dir=WEB, delete=False) as tmp:
             tmp.write(html)

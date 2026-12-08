@@ -1,3 +1,4 @@
+import {walletAssets} from './wallet-assets.mjs';
 import {expireMatches} from './pvp-match.mjs';
 import {finalizedRead} from './bsc-read.mjs';
 import {mintQuote} from './nft-mint-quote.mjs';
@@ -117,7 +118,7 @@ async function gameAsset(req, env, pathname, player) {
                 .replace("setStatusMode('notice');", "setStatusMode('notice'); window.aiproAddLoadRetry(statusNotice);")
                 .replace('</head>', '<style>.aipro-load-detail{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:white;text-shadow:0 1px 3px black;font:16px system-ui;pointer-events:none} #status-notice button{margin-top:1em;padding:0.5em 1em}</style><script>window.aiproBuildPayload=' + JSON.stringify(payload) + ';window.aiproMobileCore=' + JSON.stringify(mobileCore) + ';window.aiproRegions=' + JSON.stringify(regions) + ';</script><script src="/public/vendor/pako-inflate-1.0.11.js"></script><script src="/public/mobile-pack.js?v=3"></script><script src="/public/game-loader.js?v=33"></script></head>');
         }
-        return new Response(html.replace('</head>', installHead + '<script>window.aiproPlayer=' + JSON.stringify(player ?? '') + ';</script><script src="/game-login.js"></script></head>'), {headers});
+        return new Response(html.replace('</head>', installHead + '<script>window.aiproPlayer=' + JSON.stringify(player ?? '') + ';</script><script src="/game-login.js"></script><script src="/public/game-draw.js"></script></head>'), {headers});
     }
     if (req.method === 'HEAD') return new Response(null, {headers});
     // Keep the declared length on the wire and let a failed part abort the download.
@@ -185,6 +186,14 @@ export default {
         if (path === '/healthz/mew' && req.method === 'GET') return card(env).fetch('https://card/check',{method:'POST',body:JSON.stringify({op:'health'})});
         if (path === '/healthz') return json({ready}, ready ? 200 : 503);
         if (['/game','/game/'].includes(path)) return new Response(null,{status:302,headers:{...confidential,Location:'/'}});
+        if (path === '/api/wallet/assets' && req.method === 'GET') {
+            const wallet = session?.wallet ?? session?.checkoutWallet;
+            if (!/^0x[0-9a-f]{40}$/i.test(wallet ?? '')) return json({},401);
+            const page = url.searchParams.get('page');
+            if (page !== null && !/^(0|[1-9][0-9]{0,8})$/.test(page)) return json({},400);
+            try { return json(await finalizedRead(env,(block,call,balance)=>walletAssets(wallet,call,balance,page))); }
+            catch { return json({error:'wallet_unavailable'},503); }
+        }
         if (path === '/api/wallet-session' && req.method === 'GET' && origin === env.TAGAI_ORIGIN) {
             const wallet = session?.wallet ?? session?.checkoutWallet;
             return json(wallet ? {wallet} : {}, wallet ? 200 : 401, {...cors, 'Access-Control-Allow-Credentials':'true'});
@@ -220,7 +229,7 @@ export default {
             const wallet = session?.wallet ?? session?.checkoutWallet;
             if (!/^0x[0-9a-f]{40}$/i.test(wallet ?? ''))
                 return new Response('请先在游戏首页登录 TagAI，再返回商铺。', {status:401,headers:{...confidential,'Content-Type':'text/plain; charset=utf-8'}});
-            return new Response(null,{status:302,headers:{...confidential,Location:env.TAGAI_ORIGIN+'/bsc/pokemon/gacha?wallet='+wallet.toLowerCase()}});
+            return new Response(null,{status:302,headers:{...confidential,Location:env.TAGAI_ORIGIN+'/bsc/pokemon/gacha?wallet='+wallet.toLowerCase()+(url.searchParams.get('embed')==='1'?'&embed=1':'')}});
         }
         if (path === '/wallet') {
             const target = walletPage(session?.wallet ?? session?.checkoutWallet);

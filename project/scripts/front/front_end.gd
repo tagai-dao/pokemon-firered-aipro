@@ -300,7 +300,8 @@ func _official_trial() -> void:
 			{"id":"practice","label":"Practice / resume"}, {"id":"rewards","label":"AIPRO rewards"},
 			{"id":"buy","label":"Buy AIPRO NFT"}, {"id":"back","label":"BACK"}])
 		if mode == "buy":
-			preload("res://scripts/front/nft_purchase.gd").open()
+			if not preload("res://scripts/front/nft_purchase.gd").open():
+				await _dialog.say("", ["购买窗口未打开。可返回游戏，或允许钱包窗口后重试。"])
 			continue
 		if mode == "practice":
 			break
@@ -317,7 +318,8 @@ func _official_trial() -> void:
 		var choice: String = await _dialog.ask_choice("", "AIPRO NFT", [
 			{"id":"verify","label":"Verify NFT and practice"}, {"id":"buy","label":"Buy AIPRO NFT"}, {"id":"back","label":"BACK"}])
 		if choice == "buy":
-			preload("res://scripts/front/nft_purchase.gd").open()
+			if not preload("res://scripts/front/nft_purchase.gd").open():
+				await _dialog.say("", ["购买窗口未打开。可返回游戏，或允许钱包窗口后重试。"])
 		elif choice == "verify":
 			start_action = "start_shadow"
 			break
