@@ -10,6 +10,8 @@
 
 ### 常青市 Pokemon NFT Gacha
 
-游戏 Worker 的 `/gacha` 根据游戏会话打开 TagAI 签名页。在 tagai-ui main 的 `617912c6` 基线上应用同目录的 `pokemon-gacha.patch`，发布 TagAI 页面后再发布游戏。该页面通过现有钱包会话和 BSC 客户端报价、签名与核对所有权。游戏和签名页分别更新，部署任一端都无法单独启用完整流程。
+游戏 Worker 的 `/gacha` 根据游戏会话打开 TagAI 签名页。在已包含抽卡页的 tagai-ui 检出中应用同目录的 `pokemon-gacha.patch`（原页面 Git blob 为 `582ca056`），发布 TagAI 页面后再发布游戏。该页面通过现有钱包会话和 BSC 客户端报价、签名与核对所有权。游戏和签名页分别更新，部署任一端都无法单独启用完整流程。
 
 柜台展示来自 BegBet BSC 的 NFTListed 记录：listing 3（梦幻 V）、15（雷丘）、16（皮卡丘）。卡图为 BegBet Renaiss 元数据中 image 的缩略图，展品不代表实时库存。链上交易固定使用 BegBet Core 的共享池，包含 bStocks 代币包。抽取与领取为两笔交易，刷新后以该钱包存储的交易哈希恢复。协议退款由 BegBet Portfolio 处理。
+
+游戏内柜台使用 `/gacha?embed=1`。签名页与游戏窗口互相校验来源，再显示签名控件；按 S 确认当前操作，钱包仍要求玩家授权。返回游戏会收起签名页，保留已提交的订单。重新打开后可以继续查看或保留。背包和暂停菜单通过 `/api/wallet/assets` 读取已登录钱包在同一个已确认区块的余额、收藏卡总数及分页卡片明细。

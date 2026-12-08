@@ -108,7 +108,7 @@ func open() -> void :
 			{"id": "trainer", "label": Game.state.player_name}, 
 			{"id": "save", "label": "Save progress", "disabled": not SaveGame.enabled},
 		])
-		if OS.has_feature("web") and bool(JavaScriptBridge.eval("location.hostname === 'pokemon.tagai.fun'")):
+		if OS.has_feature("web"):
 			items.append({"id": "wallet", "label": "Wallet"})
 		items.append_array([
 			{"id": "options", "label": "OPTIONS"}, 
@@ -186,7 +186,11 @@ func _on_chosen(id: String) -> void :
 			_win.visible = false
 			_card.open_card()
 		"wallet":
-			OS.shell_open("https://pokemon.tagai.fun/wallet")
+			_list.active = false
+			_win.hide()
+			await preload("res://scripts/ui/wallet_assets.gd").show_assets(self)
+			_win.show()
+			_list.active = true
 		"save":
 			await _save()
 		"online":

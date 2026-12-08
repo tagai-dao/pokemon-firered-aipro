@@ -32,39 +32,41 @@ func prompt_verb() -> String:
 	return "Talk"
 
 func interact(_player: Node3D) -> void:
-	var window := ConfirmationDialog.new()
-	window.title = npc_name
-	window.theme = UiKit.theme()
-	window.ok_button_text = "前往 TagAI 确认抽卡"
-	window.cancel_button_text = "离开"
-	window.get_ok_button().disabled = true
-	var panels := HBoxContainer.new()
-	panels.add_theme_constant_override("separation", 18)
-	window.add_child(panels)
-	var offer := Label.new()
-	offer.text = "混合池抽卡\n加载报价…"
-	panels.add_child(offer)
-	var funds := Label.new()
-	funds.text = "我的钱包\n读取 BNB 余额…"
-	panels.add_child(funds)
 	var hud := Game.get_hud()
+	var window := PkWindow.new()
+	window.title = "我的钱包"
+	window.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	window.offset_left = -420
+	window.offset_right = -24
+	window.offset_top = 28
+	window.offset_bottom = 130
+	var funds := Label.new()
+	funds.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	funds.add_theme_color_override("font_color", UiKit.INK)
+	funds.text = "正在读取 BNB…"
+	window.add_child(funds)
 	hud.add_child(window)
-	window.canceled.connect(window.queue_free)
-	window.confirmed.connect(func():
-		OS.shell_open("https://pokemon.tagai.fun/gacha")
-		window.queue_free())
-	window.popup_centered_clamped(Vector2i(600, 200))
-	_load_counter(window, offer, funds)
-	await window.tree_exited
+	_load_counter(window, funds)
+	var pick: String = await hud.ask_choice(npc_name, "抽取一件收藏卡或 bStocks 代币包。网络费另计。", [
+		{"id":"draw", "label":"抽取"}, {"id":"back", "label":"离开"}])
+	window.queue_free()
+	if pick != "draw":
+		return
+	if OS.has_feature("web") and JavaScriptBridge.eval("typeof window.aiproOpenDrawPanel === 'function'"):
+		Input.action_release("pk_ok")
+		JavaScriptBridge.eval("window.aiproOpenDrawPanel()")
+		while JavaScriptBridge.eval("window.aiproDrawPanelOpen()"):
+			await get_tree().create_timer(0.12).timeout
+		Input.action_release("pk_ok")
+	else:
+		hud.open_dialog(npc_name, PackedStringArray(["签名柜台暂不可用。请从已登录的游戏网页进入。"]))
+		await hud.dialog_closed
 
-func _load_counter(window: ConfirmationDialog, offer: Label, funds: Label) -> void:
+func _load_counter(window: PkWindow, funds: Label) -> void:
 	var reply: Dictionary = await Net.api.call(HTTPClient.METHOD_GET, "/api/gacha/counter", {})
-	if not is_instance_valid(window) or not window.visible:
+	if not is_instance_valid(window) or window.is_queued_for_deletion():
 		return
-	if reply.code != 200:
-		offer.text = "请登录 TagAI 后重试。" if reply.code == 401 else "报价暂不可用，请稍后重试。"
-		funds.text = "我的钱包\n余额暂不可用"
-		return
-	offer.text = "抽取一件 · %s BNB\n可能抽到收藏卡或 bStock 代币包。\n默认领取资产，网络费另计。" % reply.body.price
-	funds.text = "我的钱包\n%s BNB" % reply.body.balance
-	window.get_ok_button().disabled = false
+	if reply.code == 200:
+		funds.text = "%s BNB\n每抽 %s BNB" % [reply.body.balance, reply.body.price]
+	else:
+		funds.text = "请先登录 TagAI" if reply.code == 401 else "BNB 余额暂不可用"

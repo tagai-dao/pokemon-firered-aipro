@@ -746,6 +746,9 @@ func _selected() -> String:
 
 
 func set_pocket(i: int) -> void :
+	if mode == "items" and i == Items.POCKETS.size() and _give_to < 0 and OS.has_feature("web"):
+		_open_wallet()
+		return
 	if mode != "items" or i < 0 or i >= Items.POCKETS.size():
 		return
 	if i == pocket:
@@ -761,13 +764,23 @@ func set_pocket(i: int) -> void :
 func step_pocket(d: int) -> void :
 	if mode != "items":
 		return
-	var np: = posmod(pocket + d, Items.POCKETS.size())
-	if np == pocket:
+	var count := Items.POCKETS.size()
+	if _give_to < 0 and OS.has_feature("web"):
+		count += 1
+	set_pocket(posmod(pocket + d, count))
+
+
+func _open_wallet() -> void:
+	if not visible:
 		return
-	pocket = np
-	sel = 0
-	Audio.ui("sfx/ui/cursor")
-	refresh()
+	hide()
+	var layer := Control.new()
+	get_parent().add_child(layer)
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	await preload("res://scripts/ui/wallet_assets.gd").show_assets(layer)
+	layer.queue_free()
+	await get_tree().process_frame
+	show()
 
 
 func step_item(d: int) -> void :
@@ -1170,6 +1183,8 @@ func _pocket_tabs() -> Array:
 				n += 1
 		out.append({"id": pk, "label": String(Items.POCKETS[i][1]).to_upper(), "count": n, 
 			"icon": POCKET_ICONS.get(pk, "")})
+	if _give_to < 0 and OS.has_feature("web"):
+		out.append({"id":"wallet", "label":"钱包", "count":0, "icon":""})
 	return out
 
 
