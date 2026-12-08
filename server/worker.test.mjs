@@ -130,10 +130,10 @@ test('login binds the redirect to the originating browser, and two players excha
     assert.equal((await call('/gacha')).status,401);
     assert.equal((await call('/api/wallet/assets?wallet=ignored')).status,401);
     assert.equal((await call('/gacha?embed=1','GET',null,null,host)).headers.get('Location'),
-        env.TAGAI_ORIGIN+'/bsc/pokemon/gacha?wallet=0x'+'ab'.repeat(20)+'&embed=1');
+        env.TAGAI_ORIGIN+'/api/pokemon-draw?wallet=0x'+'ab'.repeat(20)+'&embed=1');
     assert.equal((await call('/api/gacha/counter')).status,401);
     assert.equal((await call('/gacha?wallet=ignored','GET',null,null,host)).headers.get('Location'),
-        env.TAGAI_ORIGIN+'/bsc/pokemon/gacha?wallet=0x'+'ab'.repeat(20));
+        env.TAGAI_ORIGIN+'/api/pokemon-draw?wallet=0x'+'ab'.repeat(20));
     assert.deepEqual(await (await call('/api/gacha/counter','GET',null,null,host)).json(),{price:'0.01',balance:'1'});
     const guest = await login('2', 'continue');
     env.TAGAI_NFT_CHECKOUT='enabled';
