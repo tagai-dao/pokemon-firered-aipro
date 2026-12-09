@@ -85,9 +85,9 @@ func _draw() -> void :
 		var q: = (age - 0.03) / 1.22
 		var alpha: = 1.0 - clampf((q - 0.75) / 0.25, 0.0, 1.0)
 		var at: = head + Vector2( - hpx * 0.15, - hpx * 1.1 - 6.0 * (1.0 - _ease(clampf(q * 5.0, 0.0, 1.0))))
-		var font: = ThemeDB.fallback_font
+		var font: = UiKit.body_font()
 		var fs: = maxi(9, int(round(hpx * 0.17)))
-		var text: = "RAGE IS BUILDING!"
+		var text: = LocalLanguage.text("RAGE IS BUILDING!")
 		var width: = maxf(hpx * 2.35, font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + hpx * 0.2)
 		at.x = clampf(at.x, 8.0, maxf(8.0, get_viewport_rect().size.x - width - 8.0))
 		at.y = maxf(8.0, at.y)

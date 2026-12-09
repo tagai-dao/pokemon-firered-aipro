@@ -934,8 +934,8 @@ func _mega_user(cam: Camera3D, h: float) -> void :
 	for i in 5:
 		var q: = fposmod(e * 1.2 + float(i) / 5.0, 1.0)
 		_puff(head + Vector2((i - 2) * h * 0.12, - q * h * 0.5), h * (0.1 + 0.08 * q), Color(0.82, 0.82, 0.86), 0.5 * g * (1.0 - q))
-	var font: = ThemeDB.fallback_font
-	draw_string(font, head + Vector2( - h * 0.8, - h * 0.75), "RECHARGING", HORIZONTAL_ALIGNMENT_CENTER, h * 1.6, maxi(10, int(h * 0.2)), Color(1.0, 0.914, 0.659, g))
+	var font: = UiKit.body_font()
+	draw_string(font, head + Vector2( - h * 0.8, - h * 0.75), LocalLanguage.text("RECHARGING"), HORIZONTAL_ALIGNMENT_CENTER, h * 1.6, maxi(10, int(h * 0.2)), Color(1.0, 0.914, 0.659, g))
 
 
 

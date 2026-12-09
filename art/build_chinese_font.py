@@ -33,6 +33,11 @@ def main():
     for path in (ROOT / 'project/data/i18n').glob('*.json'):
         for text in strings(json.loads(path.read_text())):
             chars.update(map(ord, text))
+    # Game-authored Chinese also appears directly in menus, scenes and data.
+    project = ROOT / 'project'
+    for folder, suffix in [('scripts', '*.gd'), ('scenes', '*.tscn'), ('data', '*.json')]:
+        for path in (project / folder).rglob(suffix):
+            chars.update(ord(c) for c in path.read_text() if ord(c) > 127)
     options = subset.Options()
     options.layout_features = ['*']
     options.name_IDs = ['*']

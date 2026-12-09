@@ -167,7 +167,7 @@ func _open(speaker: String, lines: Array) -> void :
 
 
 func _show_line() -> void :
-	_label.text = _lines[_i]
+	_label.text = LocalLanguage.dialogue(_lines[_i])
 	_label.visible_characters = 0
 	_chars = 0.0
 	_blip = 0

@@ -152,7 +152,7 @@ static func rest_target(minutes: float) -> float:
 
 
 static func format(minutes: float) -> String:
-	return "%s %d:%02d" % [day_name_of(minutes), hour_of(minutes), minute_of(minutes)]
+	return "%s %d:%02d" % [LocalLanguage.text(day_name_of(minutes)), hour_of(minutes), minute_of(minutes)]
 
 
 

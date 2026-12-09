@@ -61,9 +61,9 @@ func _draw() -> void :
 
 	var on: = _flash >= 0.0
 	var blink: = 1.0 if on else 0.6 + 0.4 * absf(sin(_age * 4.0))
-	var font: = ThemeDB.fallback_font
+	var font: = UiKit.body_font()
 	var fs: = int(maxf(14.0, h * 0.26))
-	var text: = "♪ ENCORE ♪"
+	var text: = LocalLanguage.text("♪ ENCORE ♪")
 	var w: = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	var top: = _px(cam, target, 1.0) + Vector2(0, - h * 0.35)
 	var box: = Rect2(top.x - w * 0.5 - fs * 0.4, top.y - fs * 1.2, w + fs * 0.8, fs * 1.5)
