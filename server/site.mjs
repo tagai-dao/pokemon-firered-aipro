@@ -11,6 +11,7 @@ ${installHead}
 <div id="menu" aria-label="游戏菜单" hidden>
 <button type="button" data-action="continue">继续游戏</button>
 <button type="button" data-action="new_game">开始新游戏</button>
+<button type="button" data-action="collection">Renaiss 收藏伙伴</button>
 <button type="button" data-action="cloud" class="secondary">其他存档</button>
 <button type="button" data-action="settings">设置</button>
 </div>
@@ -161,7 +162,7 @@ function launch(action, checkout) {
         location.replace(checkout);
         return;
     }
-    location.replace(gamePath + (['cloud', 'trial'].includes(action) ? '?title=1' : '') + '#' + new URLSearchParams({play: action}));
+    location.replace(gamePath + (['cloud', 'trial', 'collection'].includes(action) ? '?title=1' : '') + '#' + new URLSearchParams({play: action}));
 }
 async function post(path, body) {
     const res = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
@@ -256,7 +257,7 @@ export const gameLogin = `
 ${logoutScript}
 window.aiproLogout = logoutGame;
 const action = new URLSearchParams(location.hash.slice(1)).get('play');
-if (['new_game', 'continue', 'cloud', 'trial', 'pvp'].includes(action)) {
+if (['new_game', 'continue', 'cloud', 'trial', 'collection', 'pvp'].includes(action)) {
     window.aiproLaunchAction = action;
     history.replaceState(null, '', location.pathname + location.search);
 }

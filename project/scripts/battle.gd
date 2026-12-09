@@ -1170,7 +1170,28 @@ func snapshot_out() -> void :
 			_out_snap.append(c.mon)
 
 
-func start_battle(w: CreatureDef, training: = false) -> void :
+var _checking_collection := false
+
+func _collection_ready() -> bool:
+	if _checking_collection:
+		return false
+	_checking_collection = true
+	var roster := Game.party.duplicate()
+	for mon in roster:
+		if not mon.collection.is_empty() and not await preload("res://scripts/collection/partners.gd").verify(mon):
+			_checking_collection = false
+			return false
+	_checking_collection = false
+	return roster == Game.party
+
+
+func start_battle(w: CreatureDef, training: = false, collection_checked := false) -> void :
+	if not collection_checked and not await _collection_ready():
+		if is_instance_valid(w):
+			w.peace_timer = 4.0
+		return
+	if not is_instance_valid(w):
+		return
 
 	if not in_battle and not training and trainer_battle.is_empty() and SafariFightScript.applies(w):
 		await _safari_fight(w)
@@ -1591,6 +1612,8 @@ func start_battle(w: CreatureDef, training: = false) -> void :
 
 
 func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, opts: = {}) -> String:
+	if not await _collection_ready():
+		return "aborted"
 	var p: = Dialogue.player()
 	if p == null or mons.is_empty() or in_battle or Game.state.first_healthy() < 0:
 		return "aborted"
@@ -1790,7 +1813,7 @@ func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, op
 		if not is_instance_valid(p) or not is_instance_valid(w):
 			return "aborted"
 		extra_foes.append(_spawn_line_mon(sec, "b", 0, at_b, p))
-	start_battle(w)
+	start_battle(w, false, true)
 	var result: String = await Game.battle_ended
 	if is_instance_valid(w):
 		w.queue_free()
@@ -1805,6 +1828,8 @@ func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, op
 
 
 func start_training_battle(attendant: Node3D, species: String, level: int, card_path: String) -> void :
+	if not await _collection_ready():
+		return
 	var p: = Dialogue.player()
 	if p == null or in_battle or not is_instance_valid(attendant):
 		return
@@ -1839,7 +1864,7 @@ func start_training_battle(attendant: Node3D, species: String, level: int, card_
 		w.card_texture = card
 		w.apply_look()
 	Audio.cry(w.species, at)
-	start_battle(w, true)
+	start_battle(w, true, true)
 	await Game.battle_ended
 	wild_arena = Vector2.ZERO
 	wild_arena_center = Vector3.INF

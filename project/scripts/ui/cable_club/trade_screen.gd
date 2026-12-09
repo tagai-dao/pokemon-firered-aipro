@@ -126,7 +126,7 @@ func press(id: String) -> void :
 
 
 func _pick(i: int) -> void :
-	if session == null or i < 0 or i >= Game.party.size() or Game.party[i].card_epoch > 0 or Game.party[i].hp <= 0:
+	if session == null or i < 0 or i >= Game.party.size() or (Game.party[i].card_epoch > 0 or not Game.party[i].collection.is_empty()) or Game.party[i].hp <= 0:
 		return
 	picked = i
 	cursor = i
@@ -340,7 +340,7 @@ func _build_choose() -> void :
 		card.base_pos = ClubUi.grid_pos(i)
 		card.set_cursor(i == cursor and step == "t1")
 		card.set_selected(i == picked)
-		card.set_off(Game.party[i].hp <= 0 or Game.party[i].card_epoch > 0)
+		card.set_off(Game.party[i].hp <= 0 or (Game.party[i].card_epoch > 0 or not Game.party[i].collection.is_empty()))
 		card.set_dimmed(step == "t2")
 		card.apply()
 		card.tapped.connect(_pick)

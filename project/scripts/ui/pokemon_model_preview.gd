@@ -6,15 +6,19 @@ const Props := preload("res://scripts/world/props.gd")
 var _preview: SubViewportContainer
 var _stage: SubViewport
 var _model: Node3D
+var _token := ""
+var _turn := 0.0
 var _species := ""
 var _shiny := false
 var _bounds := AABB()
 var full_body := false
 
 
-func show_model(species: String, shiny := false) -> bool:
-	if species == _species and shiny == _shiny:
+func show_model(species: String, shiny := false, edition := "", token := "") -> bool:
+	if species == _species and shiny == _shiny and token == _token:
 		return is_instance_valid(_model)
+	_turn = 0.0
+	_token = token
 	_species = species
 	_shiny = shiny
 	if is_instance_valid(_model):
@@ -51,12 +55,13 @@ func show_model(species: String, shiny := false) -> bool:
 		_stage.add_child(camera)
 	var source := Sprite3D.new()
 	_stage.add_child(source)
-	_model = Visual.attach(source, species, 1.0, shiny)
+	_model = Visual.attach(source, species, 1.0, shiny, false, edition)
 	if _model == null:
 		source.free()
 		return false
 	_model.model_loaded.connect(_refresh_loaded_model, CONNECT_ONE_SHOT)
 	_model.set_enabled(true)
+	_model.dress_collection(edition,token)
 	var direction := Vector3(0.28, 0, 1)
 	if species == "Gyarados":
 		direction = Vector3(1, 0, 0.40)
@@ -67,10 +72,18 @@ func show_model(species: String, shiny := false) -> bool:
 	return true
 
 
+func _gui_input(event: InputEvent) -> void:
+	if _token.is_empty():
+		return
+	if event is InputEventScreenDrag or (event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT):
+		_turn += event.relative.x * 0.015
+		accept_event()
+
+
 func _process(delta: float) -> void:
 	if is_visible_in_tree() and is_instance_valid(_model):
 		var direction := Vector3(1, 0, 0.40) if _species == "Gyarados" else Vector3(0.28, 0, 1)
-		_model.pose(direction, &"Idle", delta)
+		_model.pose(direction.rotated(Vector3.UP, _turn), &"Idle", delta)
 
 
 func _refresh_loaded_model() -> void:

@@ -10,7 +10,7 @@ const MonScript: = preload("res://scripts/stats/mon.gd")
 
 
 static func offer_dict(i: int) -> Dictionary:
-	if Game.party[i].card_epoch > 0:
+	if (Game.party[i].card_epoch > 0 or not Game.party[i].collection.is_empty()):
 		return {}
 	Game.party[i].ensure_ot_id(Game.state.trainer_id, Game.state.player_name)
 	var d: Dictionary = Game.party[i].to_dict()
@@ -23,7 +23,7 @@ static func offer_dict(i: int) -> Dictionary:
 
 static func valid_offer(d: Dictionary) -> bool:
 	var sp: = String(d.get("species", ""))
-	if int(d.get("card_epoch", 0)) > 0 or sp == "" or Dex.species(sp).is_empty():
+	if d.has("collection") or int(d.get("card_epoch", 0)) > 0 or sp == "" or Dex.species(sp).is_empty():
 		return false
 	var lv: = int(d.get("level", 0))
 	if lv < 1 or lv > 100:
@@ -68,7 +68,7 @@ static func trade_evolution(species: String) -> String:
 static func apply(give_slot: int, got: Dictionary) -> Dictionary:
 	if not valid_offer(got) or give_slot < 0 or give_slot >= Game.party.size():
 		return {"ok": false}
-	if Game.party[give_slot].card_epoch > 0:
+	if (Game.party[give_slot].card_epoch > 0 or not Game.party[give_slot].collection.is_empty()):
 		return {"ok": false}
 	if Game.is_out(give_slot):
 		Game.recall(give_slot)

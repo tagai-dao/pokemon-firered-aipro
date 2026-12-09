@@ -3227,6 +3227,11 @@ func send_out(i: int, at = null) -> CreatureDef:
 	if p == null:
 		return null
 	_sending[i] = true
+	if not Battle.in_battle and not party[i].collection.is_empty():
+		var candidate = party[i]
+		if not await preload("res://scripts/collection/partners.gd").verify(candidate) or not is_instance_valid(p) or i >= party.size() or candidate != party[i]:
+			_sending.erase(i)
+			return null
 	var target: Vector3 = at if at != null else _send_spot(p)
 	target.y = Transitions.ground_y(target, p.global_position.y)
 

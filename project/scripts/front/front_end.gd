@@ -138,12 +138,14 @@ func _ready() -> void :
 		if _has_game_session:
 			var action := str(JavaScriptBridge.eval("window.aiproLaunchAction || ''"))
 			JavaScriptBridge.eval("delete window.aiproLaunchAction")
-			if action in ["continue", "cloud"]:
+			if action in ["continue", "cloud", "collection"]:
 				await _wait_for_web_world()
 				if SaveGame.web_recovery:
 					SaveGame.recover_web_checkpoint()
 			if action == "continue":
 				_quick_continue()
+			elif action == "collection":
+				_collection()
 			elif action == "cloud":
 				_open_cloud_picker(true)
 			elif action == "pvp":
@@ -288,6 +290,70 @@ func _on_menu(id: String, slot: int = 0) -> void :
 			_open_gift()
 		"quit":
 			Analytics.quit_game()
+
+
+func _collection() -> void:
+	state = S.BUSY
+	_menu.close()
+	_hints.hide()
+	var partners := preload("res://scripts/collection/partners.gd")
+	var card := await partners.choose(self, _dialog)
+	if card.is_empty():
+		_open_menu()
+		return
+	var rows := []
+	for i in 3:
+		var save := SaveGame.peek_slot(i)
+		if not save.is_empty():
+			rows.append({"id":str(i),"label":"槽 %d · %s" % [i+1, _cloud_summary(save)]})
+	if rows.is_empty():
+		if await _dialog.ask_yes_no("Renaiss", "在本机创建训练家并领取？已有云存档的玩家可返回后选择继续游戏。"):
+			await new_game(0, card)
+		else:
+			_open_menu()
+		return
+	var slot := int(rows[0].id)
+	if rows.size() > 1:
+		rows.append({"id":"back","label":"返回"})
+		var pick := await _dialog.ask_choice("Renaiss","领取到哪个训练家存档？",rows)
+		if not pick.is_valid_int():
+			_open_menu()
+			return
+		slot = int(pick)
+	var save := SaveGame.peek_slot(slot)
+	var st = GameState.new()
+	st.from_dict(save.state)
+	var replace_slot := await partners.destination(st, card, _dialog)
+	if replace_slot == -2:
+		_open_menu()
+		return
+	var result := await partners.claim(st, slot, card, false, replace_slot)
+	if result.has("added"):
+		if SaveGame.peek_slot(slot) != save:
+			result = {"ok":false,"text":"存档已更新，请重新领取。"}
+		else:
+			# Preserve unrelated and legacy save fields.
+			for key in ["dex_seen", "dex_caught"]:
+				var entries: Array = save.state.get(key, [])
+				if result.added.species not in entries: entries.append(result.added.species)
+				save.state[key] = entries
+			if not save.state.has("box"): save.state["box"] = []
+			var field := "party" if st.party.has(result.added) else "box"
+			if result.has("replaced"):
+				save.state.box.append(save.state.party[replace_slot])
+				save.state.party[replace_slot] = result.added.to_dict()
+			else:
+				save.state[field].append(result.added.to_dict())
+			SaveGame.set_slot(slot)
+			if not SaveGame.write(save):
+				result = {"ok":false,"text":"本机保存失败，请重试。"}
+			elif not Cloud.account.is_empty() and Cloud.automatic():
+				Cloud.enqueue(slot, SaveGame.peek_slot(slot))
+	await _dialog.say("Renaiss", [result.text])
+	if result.ok:
+		await continue_game(slot)
+	else:
+		_open_menu()
 
 
 func _official_trial() -> void:
@@ -659,7 +725,7 @@ func _on_login_failed(_args: Array) -> void:
 	_login_failed = null
 
 
-func new_game(slot: = 0) -> void :
+func new_game(slot: = 0, collection_card := {}) -> void :
 	state = S.BUSY
 	_menu.slots.active = false
 	_menu.side.active = false
@@ -682,6 +748,9 @@ func new_game(slot: = 0) -> void :
 	await _run_intro()
 	await _wait_for_web_world()
 	SaveGame.enabled = true
+	if not collection_card.is_empty():
+		var result := await preload("res://scripts/collection/partners.gd").claim(Game.state, slot, collection_card, true)
+		await _dialog.say("Renaiss", [result.text])
 
 	Transitions.go_to(NEW_GAME_SCENE, NEW_GAME_SPAWN, true)
 

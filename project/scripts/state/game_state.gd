@@ -533,6 +533,8 @@ func withdraw_from_box(j: int) -> Dictionary:
 func release_from_box(j: int) -> Dictionary:
 	if j < 0 or j >= box.size():
 		return {"ok": false, "text": "There's nothing to release."}
+	if not box[j].collection.is_empty():
+		return {"ok":false,"text":"这只伙伴与收藏卡绑定。"}
 	if box[j].card_epoch > 0:
 		return {"ok":false, "text":MewCard.label("This Mew belongs to your card.", "这只梦幻与持有的卡牌绑定。")}
 	if party.size() + box.size() <= 1:

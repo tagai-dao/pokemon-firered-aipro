@@ -109,6 +109,7 @@ func open() -> void :
 			{"id": "save", "label": "Save progress", "disabled": not SaveGame.enabled},
 		])
 		if OS.has_feature("web"):
+			items.append({"id":"collection","label":"Renaiss 收藏伙伴","disabled":not SaveGame.enabled or Game.daily_build or BattleTower.story_state != null})
 			items.append({"id": "wallet", "label": "Wallet"})
 		items.append_array([
 			{"id": "options", "label": "OPTIONS"}, 
@@ -185,6 +186,15 @@ func _on_chosen(id: String) -> void :
 			_list.active = false
 			_win.visible = false
 			_card.open_card()
+		"collection":
+			_list.active = false
+			_win.hide()
+			var partners := preload("res://scripts/collection/partners.gd")
+			var card := await partners.choose(self, _dialog, Game.state.flags.get("collection_memories", {}))
+			if not card.is_empty():
+				await _dialog.say("Renaiss", [await partners.live_claim(card, _dialog)])
+			_win.show()
+			_list.active = true
 		"wallet":
 			_list.active = false
 			_win.hide()
