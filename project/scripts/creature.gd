@@ -510,6 +510,9 @@ var _vanishing: = false
 @onready var label: Label3D = $Label3D
 var _wild_nameplate: Control
 var _model_visual: Node3D
+var _model_action: StringName
+var _model_action_left := 0.0
+var _model_action_duration := 0.0
 var _model_species := ""
 var _model_shiny := false
 
@@ -3761,7 +3764,9 @@ func pose_story_flight(opacity: float, delta: float) -> void:
 func _update_model_visual(delta: float, moving: bool) -> void:
 	if not is_instance_valid(_model_visual):
 		return
-	var clip := &"Walk" if moving else &"Idle"
+	var clip := &"Idle"
+	if moving:
+		clip = &"Run" if combat.sprinting else &"Walk"
 	var progress := -1.0
 	if _pmd_anim in ["Fly", "Hover", "Soar"]:
 		clip = &"Fly"
@@ -3776,6 +3781,10 @@ func _update_model_visual(delta: float, moving: bool) -> void:
 			progress = float(sprite.frame % frames) / maxf(frames - 1, 1)
 		else:
 			progress = _pmd_t / maxf(total, 0.01)
+	if _model_action_left > 0.0:
+		clip = _model_action
+		_model_action_left = maxf(0.0, _model_action_left - delta * combat.battle_speed())
+		progress = 1.0 - _model_action_left / _model_action_duration
 	_model_visual.pose(facing, clip, delta, progress)
 
 
@@ -3814,6 +3823,15 @@ func play_move_anim(mv: Dictionary) -> void :
 			begin_wind_move(float(wl.get("lift", 0.15)), float(wl.get("hold", 0.0)))
 		release_wind_move()
 		return
+	if _model_action_left <= 0.0 or _model_action != &"Hurt":
+		var move_id := String(mv.get("id", ""))
+		var kind := String(mv.get("kind", ""))
+		if move_id in ["scratch", "slash", "fury_swipes", "metal_claw", "dragon_claw"]:
+			_start_model_action(&"Swipe", 0.38)
+		elif kind == "dash":
+			_start_model_action(&"Lunge", 0.36)
+		elif kind in ["stream", "beam", "projectile", "homing"]:
+			_start_model_action(&"Cast", clampf(float(mv.get("duration", 0.42)), 0.32, 1.4))
 	if _pmd().is_empty():
 		return
 	var chains: = PokemonSprites.pmd_anims()
@@ -4065,7 +4083,14 @@ func _whiff_body(delta: float) -> void :
 
 
 
+func _start_model_action(action: StringName, duration: float) -> void:
+	_model_action = action
+	_model_action_duration = duration
+	_model_action_left = duration
+
+
 func _pmd_hurt() -> void :
+	_start_model_action(&"Hurt", 0.28)
 	if _pmd().is_empty():
 		return
 	_pmd_play(PokemonSprites.resolve_chain(look_species(), PokemonSprites.pmd_anims().states.hurt), true)
