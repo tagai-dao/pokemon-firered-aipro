@@ -1,22 +1,22 @@
 export const builds = {
-  "v0.2.0-zh-battle-dialogue": {
+  "v0.2.0-burning-shadows": {
     "index.html": {
       "size": 5464,
       "parts": [
-        "v0.2.0-zh-battle-dialogue/index.html"
+        "v0.2.0-burning-shadows/index.html"
       ]
     },
     "index.js": {
       "size": 280831,
       "parts": [
-        "v0.2.0-zh-battle-dialogue/index.js"
+        "v0.2.0-burning-shadows/index.js"
       ]
     },
     "index.wasm": {
       "size": 39513091,
       "parts": [
-        "v0.2.0-zh-battle-dialogue/index.wasm.00",
-        "v0.2.0-zh-battle-dialogue/index.wasm.01"
+        "v0.2.0-burning-shadows/index.wasm.00",
+        "v0.2.0-burning-shadows/index.wasm.01"
       ],
       "payload": [
         {
@@ -445,92 +445,92 @@ export const builds = {
       ]
     },
     "index.pck": {
-      "size": 1027545772,
+      "size": 1027546092,
       "parts": [
-        "v0.2.0-zh-battle-dialogue/index.pck.00",
-        "v0.2.0-zh-battle-dialogue/index.pck.01",
-        "v0.2.0-zh-battle-dialogue/index.pck.02",
-        "v0.2.0-zh-battle-dialogue/index.pck.03",
-        "v0.2.0-zh-battle-dialogue/index.pck.04",
-        "v0.2.0-zh-battle-dialogue/index.pck.05",
-        "v0.2.0-zh-battle-dialogue/index.pck.06",
-        "v0.2.0-zh-battle-dialogue/index.pck.07",
-        "v0.2.0-zh-battle-dialogue/index.pck.08",
-        "v0.2.0-zh-battle-dialogue/index.pck.09",
-        "v0.2.0-zh-battle-dialogue/index.pck.10",
-        "v0.2.0-zh-battle-dialogue/index.pck.11",
-        "v0.2.0-zh-battle-dialogue/index.pck.12",
-        "v0.2.0-zh-battle-dialogue/index.pck.13",
-        "v0.2.0-zh-battle-dialogue/index.pck.14",
-        "v0.2.0-zh-battle-dialogue/index.pck.15",
-        "v0.2.0-zh-battle-dialogue/index.pck.16",
-        "v0.2.0-zh-battle-dialogue/index.pck.17",
-        "v0.2.0-zh-battle-dialogue/index.pck.18",
-        "v0.2.0-zh-battle-dialogue/index.pck.19",
-        "v0.2.0-zh-battle-dialogue/index.pck.20",
-        "v0.2.0-zh-battle-dialogue/index.pck.21",
-        "v0.2.0-zh-battle-dialogue/index.pck.22",
-        "v0.2.0-zh-battle-dialogue/index.pck.23",
-        "v0.2.0-zh-battle-dialogue/index.pck.24",
-        "v0.2.0-zh-battle-dialogue/index.pck.25",
-        "v0.2.0-zh-battle-dialogue/index.pck.26",
-        "v0.2.0-zh-battle-dialogue/index.pck.27",
-        "v0.2.0-zh-battle-dialogue/index.pck.28",
-        "v0.2.0-zh-battle-dialogue/index.pck.29",
-        "v0.2.0-zh-battle-dialogue/index.pck.30",
-        "v0.2.0-zh-battle-dialogue/index.pck.31",
-        "v0.2.0-zh-battle-dialogue/index.pck.32",
-        "v0.2.0-zh-battle-dialogue/index.pck.33",
-        "v0.2.0-zh-battle-dialogue/index.pck.34",
-        "v0.2.0-zh-battle-dialogue/index.pck.35",
-        "v0.2.0-zh-battle-dialogue/index.pck.36",
-        "v0.2.0-zh-battle-dialogue/index.pck.37",
-        "v0.2.0-zh-battle-dialogue/index.pck.38",
-        "v0.2.0-zh-battle-dialogue/index.pck.39",
-        "v0.2.0-zh-battle-dialogue/index.pck.40"
+        "v0.2.0-burning-shadows/index.pck.00",
+        "v0.2.0-burning-shadows/index.pck.01",
+        "v0.2.0-burning-shadows/index.pck.02",
+        "v0.2.0-burning-shadows/index.pck.03",
+        "v0.2.0-burning-shadows/index.pck.04",
+        "v0.2.0-burning-shadows/index.pck.05",
+        "v0.2.0-burning-shadows/index.pck.06",
+        "v0.2.0-burning-shadows/index.pck.07",
+        "v0.2.0-burning-shadows/index.pck.08",
+        "v0.2.0-burning-shadows/index.pck.09",
+        "v0.2.0-burning-shadows/index.pck.10",
+        "v0.2.0-burning-shadows/index.pck.11",
+        "v0.2.0-burning-shadows/index.pck.12",
+        "v0.2.0-burning-shadows/index.pck.13",
+        "v0.2.0-burning-shadows/index.pck.14",
+        "v0.2.0-burning-shadows/index.pck.15",
+        "v0.2.0-burning-shadows/index.pck.16",
+        "v0.2.0-burning-shadows/index.pck.17",
+        "v0.2.0-burning-shadows/index.pck.18",
+        "v0.2.0-burning-shadows/index.pck.19",
+        "v0.2.0-burning-shadows/index.pck.20",
+        "v0.2.0-burning-shadows/index.pck.21",
+        "v0.2.0-burning-shadows/index.pck.22",
+        "v0.2.0-burning-shadows/index.pck.23",
+        "v0.2.0-burning-shadows/index.pck.24",
+        "v0.2.0-burning-shadows/index.pck.25",
+        "v0.2.0-burning-shadows/index.pck.26",
+        "v0.2.0-burning-shadows/index.pck.27",
+        "v0.2.0-burning-shadows/index.pck.28",
+        "v0.2.0-burning-shadows/index.pck.29",
+        "v0.2.0-burning-shadows/index.pck.30",
+        "v0.2.0-burning-shadows/index.pck.31",
+        "v0.2.0-burning-shadows/index.pck.32",
+        "v0.2.0-burning-shadows/index.pck.33",
+        "v0.2.0-burning-shadows/index.pck.34",
+        "v0.2.0-burning-shadows/index.pck.35",
+        "v0.2.0-burning-shadows/index.pck.36",
+        "v0.2.0-burning-shadows/index.pck.37",
+        "v0.2.0-burning-shadows/index.pck.38",
+        "v0.2.0-burning-shadows/index.pck.39",
+        "v0.2.0-burning-shadows/index.pck.40"
       ]
     },
     "index.png": {
       "size": 174135,
       "parts": [
-        "v0.2.0-zh-battle-dialogue/index.png"
+        "v0.2.0-burning-shadows/index.png"
       ]
     },
     "index.icon.png": {
       "size": 174135,
       "parts": [
-        "v0.2.0-zh-battle-dialogue/index.icon.png"
+        "v0.2.0-burning-shadows/index.icon.png"
       ]
     },
     "index.apple-touch-icon.png": {
       "size": 25238,
       "parts": [
-        "v0.2.0-zh-battle-dialogue/index.apple-touch-icon.png"
+        "v0.2.0-burning-shadows/index.apple-touch-icon.png"
       ]
     },
     "index.audio.worklet.js": {
       "size": 7298,
       "parts": [
-        "v0.2.0-zh-battle-dialogue/index.audio.worklet.js"
+        "v0.2.0-burning-shadows/index.audio.worklet.js"
       ]
     },
     "index.audio.position.worklet.js": {
       "size": 2973,
       "parts": [
-        "v0.2.0-zh-battle-dialogue/index.audio.position.worklet.js"
+        "v0.2.0-burning-shadows/index.audio.position.worklet.js"
       ]
     },
     "index-boot.pck": {
-      "size": 649651123,
+      "size": 649651443,
       "parts": [],
       "payload": [
         {
-          "url": "/payload/sha256/6ce5c36285b6560785e02cfd57acb814a4312ccb0f8c0ffb4fc6c5b52111f328.bin",
+          "url": "/payload/sha256/921cfca0236640029d01cf814c0dfb163b6eb1007f3b2742260ac3a6440bc73d.bin",
           "offset": 0,
           "length": 1048576,
-          "bytes": 844696,
+          "bytes": 844698,
           "gzip": true,
-          "sha256": "6ce5c36285b6560785e02cfd57acb814a4312ccb0f8c0ffb4fc6c5b52111f328"
+          "sha256": "921cfca0236640029d01cf814c0dfb163b6eb1007f3b2742260ac3a6440bc73d"
         },
         {
           "url": "/payload/sha256/464bfcb632e8d2731ecdfb82293a487b3adc800cb4c82ff5faf4fef27fddcfe5.bin",
@@ -5429,65 +5429,65 @@ export const builds = {
           "sha256": "cb09164f1bead24068c127fd866c8c4c13751d3898f4ce74d2e65637c5d5a168"
         },
         {
-          "url": "/payload/sha256/18a4d569eb888fdab5da8104a1eaab8ba161c89d1859c503962655cdebb98590.bin",
+          "url": "/payload/sha256/90e1fde43b43e1ceb11e2d3e21d88030920844a219d20991c35bd9d65c8317de.bin",
           "offset": 642777088,
           "length": 1048576,
-          "bytes": 613755,
+          "bytes": 613759,
           "gzip": true,
-          "sha256": "18a4d569eb888fdab5da8104a1eaab8ba161c89d1859c503962655cdebb98590"
+          "sha256": "90e1fde43b43e1ceb11e2d3e21d88030920844a219d20991c35bd9d65c8317de"
         },
         {
-          "url": "/payload/sha256/759ae873e854d1033235a3b95b4e816920374c72022c6a15bc6aec030e62b44e.bin",
+          "url": "/payload/sha256/58a712980a996e7f72f415114221908f3e40d4ff2387633dc6abeb24c2ac22ce.bin",
           "offset": 643825664,
           "length": 1048576,
           "bytes": 1048576,
           "gzip": false,
-          "sha256": "759ae873e854d1033235a3b95b4e816920374c72022c6a15bc6aec030e62b44e"
+          "sha256": "58a712980a996e7f72f415114221908f3e40d4ff2387633dc6abeb24c2ac22ce"
         },
         {
-          "url": "/payload/sha256/7c60c21648095caaa0e67fa23112781b8074b2cc8c19417fae100cfe6f95f123.bin",
+          "url": "/payload/sha256/a8e0fbcd1f2ff39472187457c02830c4dcc1801b073bcce4aa73cca92cd029b6.bin",
           "offset": 644874240,
           "length": 1048576,
           "bytes": 1048576,
           "gzip": false,
-          "sha256": "7c60c21648095caaa0e67fa23112781b8074b2cc8c19417fae100cfe6f95f123"
+          "sha256": "a8e0fbcd1f2ff39472187457c02830c4dcc1801b073bcce4aa73cca92cd029b6"
         },
         {
-          "url": "/payload/sha256/0d6afd3fbd2a2e150c1abebf9f8ec55dc075835493d6cd99ea3a67f6d9ce1260.bin",
+          "url": "/payload/sha256/7270829b59259f7ab67656f30c43b7c445d612f0ebb01a4f8d2742c96b1e1fe0.bin",
           "offset": 645922816,
           "length": 1048576,
           "bytes": 1048576,
           "gzip": false,
-          "sha256": "0d6afd3fbd2a2e150c1abebf9f8ec55dc075835493d6cd99ea3a67f6d9ce1260"
+          "sha256": "7270829b59259f7ab67656f30c43b7c445d612f0ebb01a4f8d2742c96b1e1fe0"
         },
         {
-          "url": "/payload/sha256/7405cfec9a2bb5d3485fd149e41c2a0267ce3fbf8cc1e1905b3b6b5876ddb9e5.bin",
+          "url": "/payload/sha256/0455e531ee1b0d911d84811c1d615994f71d3fb550e01f3797d2b15ea3678c9b.bin",
           "offset": 646971392,
           "length": 1048576,
-          "bytes": 897973,
+          "bytes": 898050,
           "gzip": true,
-          "sha256": "7405cfec9a2bb5d3485fd149e41c2a0267ce3fbf8cc1e1905b3b6b5876ddb9e5"
+          "sha256": "0455e531ee1b0d911d84811c1d615994f71d3fb550e01f3797d2b15ea3678c9b"
         },
         {
-          "url": "/payload/sha256/9b17576a1db392420688e062fbf9e9a7526674ea9e8cfd0993c9ae01b96e6f06.bin",
+          "url": "/payload/sha256/d723f97491c8e8aad5a92aea6b2645c715574197ee0a283953f56974981c52da.bin",
           "offset": 648019968,
           "length": 1048576,
-          "bytes": 451234,
+          "bytes": 451288,
           "gzip": true,
-          "sha256": "9b17576a1db392420688e062fbf9e9a7526674ea9e8cfd0993c9ae01b96e6f06"
+          "sha256": "d723f97491c8e8aad5a92aea6b2645c715574197ee0a283953f56974981c52da"
         },
         {
-          "url": "/payload/sha256/550b97de77daa33544b8a6c5c7f899c39caa8e14799e08509cda39de018f938a.bin",
+          "url": "/payload/sha256/429c881374350b877166366605c83e3c9c0dc71a26f4813c696ab8e72e928beb.bin",
           "offset": 649068544,
-          "length": 582579,
-          "bytes": 210631,
+          "length": 582899,
+          "bytes": 210695,
           "gzip": true,
-          "sha256": "550b97de77daa33544b8a6c5c7f899c39caa8e14799e08509cda39de018f938a"
+          "sha256": "429c881374350b877166366605c83e3c9c0dc71a26f4813c696ab8e72e928beb"
         }
       ],
       "bundles": [
         {
-          "url": "/payload/sha256/8afc85bc87b2450a2932b9201a0904e5908183aba5038113ed0c1bbfd6cbb208.bin",
+          "url": "/payload/sha256/09e0dc0e9e76e6dc0bc539e11b5b3c16c64cf0ec402f216ce66d02addaee43a7.bin",
           "first": 0,
           "count": 6
         },
@@ -5997,24 +5997,24 @@ export const builds = {
           "count": 6
         },
         {
-          "url": "/payload/sha256/7369ece753d7e6faaaccaf582d92fb99f8086fb1e94381591e93113035d1b22e.bin",
+          "url": "/payload/sha256/4cfd055094a799d1db3ed667378f9b9fbccaa0056ce797578bb43e76d45c81c9.bin",
           "first": 612,
           "count": 6
         },
         {
-          "url": "/payload/sha256/11df27aed5c33cd4ac502e83a93f5dc33e82110c6db67fe4be6238d613426515.bin",
+          "url": "/payload/sha256/2750b2410f7bdfd77fec0ba8c32274deee552dc2ed60a5b72e71a26a193aa43f.bin",
           "first": 618,
           "count": 2
         }
       ],
       "legacy": [
         {
-          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.4e480e3db18014f8c7de661084f41132ff1679143e2a53f25c82aadced506e34.bin",
+          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.6a0538672cf833d03021b0bcc040a77b1dfa384d210046185f24091c395587bf.bin",
           "offset": 0,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "4e480e3db18014f8c7de661084f41132ff1679143e2a53f25c82aadced506e34"
+          "sha256": "6a0538672cf833d03021b0bcc040a77b1dfa384d210046185f24091c395587bf"
         },
         {
           "url": "/payload/v0.1.0-web-recovery/index-boot.pck.2ab10b24b799c96783f82ac9154effb2b6aa9d51cca6bb4de4910928d641abaf.bin",
@@ -7233,20 +7233,20 @@ export const builds = {
           "sha256": "7e86976555c23a99f0d742f6bd71c9fe8ece26b6fc77dcc2443bb5f16cadeb46"
         },
         {
-          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.2174743669f0cf3a54b8d2c6790f941f0ebb3d5bf70d5e739e68086b244bcdfa.bin",
+          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.c31a87fe7dbd22a6359621a1d937e3a292d81b3d18048c31c222833fcff571c5.bin",
           "offset": 641728512,
           "length": 4194304,
           "bytes": 2873726,
           "gzip": true,
-          "sha256": "2174743669f0cf3a54b8d2c6790f941f0ebb3d5bf70d5e739e68086b244bcdfa"
+          "sha256": "c31a87fe7dbd22a6359621a1d937e3a292d81b3d18048c31c222833fcff571c5"
         },
         {
-          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.272231ac5490509e29fffc9b0054580ab0b84cbdc6de87b958ab26cecbae1b44.bin",
+          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.ebcc557ad5480545320db7fd599f727a68486ca3a5d968db23200ca401ad37ee.bin",
           "offset": 645922816,
-          "length": 3728307,
-          "bytes": 2592640,
+          "length": 3728627,
+          "bytes": 2592855,
           "gzip": true,
-          "sha256": "272231ac5490509e29fffc9b0054580ab0b84cbdc6de87b958ab26cecbae1b44"
+          "sha256": "ebcc557ad5480545320db7fd599f727a68486ca3a5d968db23200ca401ad37ee"
         }
       ]
     },
@@ -13190,16 +13190,16 @@ export const builds = {
       "legacy": []
     },
     "index-mobile-boot.pck": {
-      "size": 161338899,
+      "size": 161339219,
       "parts": [],
       "payload": [
         {
-          "url": "/payload/sha256/57ab4c572fe932d0602458ef247771ee3bc66e196081cf32999ef539f18d1639.bin",
+          "url": "/payload/sha256/d8d635603d2e34e6c0ce71e6a67069fc3bf439bd1e79074ada4f0d1250d39f27.bin",
           "offset": 0,
           "length": 1048576,
-          "bytes": 844696,
+          "bytes": 844695,
           "gzip": true,
-          "sha256": "57ab4c572fe932d0602458ef247771ee3bc66e196081cf32999ef539f18d1639"
+          "sha256": "d8d635603d2e34e6c0ce71e6a67069fc3bf439bd1e79074ada4f0d1250d39f27"
         },
         {
           "url": "/payload/sha256/464bfcb632e8d2731ecdfb82293a487b3adc800cb4c82ff5faf4fef27fddcfe5.bin",
@@ -14370,65 +14370,65 @@ export const builds = {
           "sha256": "eaf79dd70cc3e627a4ba8ce17fc5b7ebb3d4e5f852b83dab6b127b83ea22a892"
         },
         {
-          "url": "/payload/sha256/e75772fd253fbdd87fc069999e199004079fa555d6629391eb36ab53472ccbb8.bin",
+          "url": "/payload/sha256/34f325f942de8362e49c0e0a45639e45eb5ff103b6071aaacf96dbe0774258a1.bin",
           "offset": 154140672,
           "length": 1048576,
-          "bytes": 349703,
+          "bytes": 349702,
           "gzip": true,
-          "sha256": "e75772fd253fbdd87fc069999e199004079fa555d6629391eb36ab53472ccbb8"
+          "sha256": "34f325f942de8362e49c0e0a45639e45eb5ff103b6071aaacf96dbe0774258a1"
         },
         {
-          "url": "/payload/sha256/2555772a8fe93f2ee7b74c389ea65dd595d3eb42da6fbc89924a426fef2997cc.bin",
+          "url": "/payload/sha256/8a626d325ae972c27bd1501c3705f1dcc3d7632843139dadd221f77e2fba80d0.bin",
           "offset": 155189248,
           "length": 1048576,
           "bytes": 1048576,
           "gzip": false,
-          "sha256": "2555772a8fe93f2ee7b74c389ea65dd595d3eb42da6fbc89924a426fef2997cc"
+          "sha256": "8a626d325ae972c27bd1501c3705f1dcc3d7632843139dadd221f77e2fba80d0"
         },
         {
-          "url": "/payload/sha256/1f2af714fe73967cc6dd78d525cbcd3af917a7b2b0e4970d1201461df0e828bf.bin",
+          "url": "/payload/sha256/7908ee01b9c4af52427745c0adbfe69fdf37c6f4b77b512685fc0cbc57f89337.bin",
           "offset": 156237824,
           "length": 1048576,
           "bytes": 1048576,
           "gzip": false,
-          "sha256": "1f2af714fe73967cc6dd78d525cbcd3af917a7b2b0e4970d1201461df0e828bf"
+          "sha256": "7908ee01b9c4af52427745c0adbfe69fdf37c6f4b77b512685fc0cbc57f89337"
         },
         {
-          "url": "/payload/sha256/5dfd95044d9f4dff03dc27454916fdb6a28228b8407db4ec5b1a28520d1111e3.bin",
+          "url": "/payload/sha256/9e369377edbb0d1c14437d484dd6dae541210ad4a93c88422ed70df3371291bf.bin",
           "offset": 157286400,
           "length": 1048576,
           "bytes": 1048576,
           "gzip": false,
-          "sha256": "5dfd95044d9f4dff03dc27454916fdb6a28228b8407db4ec5b1a28520d1111e3"
+          "sha256": "9e369377edbb0d1c14437d484dd6dae541210ad4a93c88422ed70df3371291bf"
         },
         {
-          "url": "/payload/sha256/238629ca7461d7968a7f639124db84031a0163a3a466b9abf9868f1b20ba3d8a.bin",
+          "url": "/payload/sha256/58fb1a96243373fb60f5a4159bcbab83b9c97e424c43bc03da84825bcd9eead9.bin",
           "offset": 158334976,
           "length": 1048576,
           "bytes": 1048576,
           "gzip": false,
-          "sha256": "238629ca7461d7968a7f639124db84031a0163a3a466b9abf9868f1b20ba3d8a"
+          "sha256": "58fb1a96243373fb60f5a4159bcbab83b9c97e424c43bc03da84825bcd9eead9"
         },
         {
-          "url": "/payload/sha256/26d00523c8bf19b66e46ce4acdbba5843b832bf1cd9a4c96cf40f1238ae76f61.bin",
+          "url": "/payload/sha256/4c827b21db45ce7a81e7aa83319beb5322763b1c1873375c3c48b444a3f8fc8b.bin",
           "offset": 159383552,
           "length": 1048576,
-          "bytes": 521817,
+          "bytes": 521889,
           "gzip": true,
-          "sha256": "26d00523c8bf19b66e46ce4acdbba5843b832bf1cd9a4c96cf40f1238ae76f61"
+          "sha256": "4c827b21db45ce7a81e7aa83319beb5322763b1c1873375c3c48b444a3f8fc8b"
         },
         {
-          "url": "/payload/sha256/79674565e80af01b9a7f3112bc3c2c4d63563ef5f32c808bb00a7a37439abcb6.bin",
+          "url": "/payload/sha256/9d2346ecf85df463d9b431ccb790213d692e3e2e20a9e05bb824440b306104a1.bin",
           "offset": 160432128,
-          "length": 906771,
-          "bytes": 325218,
+          "length": 907091,
+          "bytes": 325407,
           "gzip": true,
-          "sha256": "79674565e80af01b9a7f3112bc3c2c4d63563ef5f32c808bb00a7a37439abcb6"
+          "sha256": "9d2346ecf85df463d9b431ccb790213d692e3e2e20a9e05bb824440b306104a1"
         }
       ],
       "bundles": [
         {
-          "url": "/payload/sha256/0c463eb4948f85a6c846730ec2fbaf00b647ea8e888e042be4afea8e62a4f364.bin",
+          "url": "/payload/sha256/1c505b15f245491932d95e7143a907869d774da4e46c20e28b32286559dee3f2.bin",
           "first": 0,
           "count": 6
         },
@@ -14548,12 +14548,12 @@ export const builds = {
           "count": 6
         },
         {
-          "url": "/payload/sha256/71d9f242f679b53cbfd62c408d7a413c5c6d6091c31ff9c8058e36d9b4715445.bin",
+          "url": "/payload/sha256/008910ab91c917c8c9f9b2a2aa025c051e06f40cb87324b3ab4ee2934e10f2f2.bin",
           "first": 144,
           "count": 6
         },
         {
-          "url": "/payload/sha256/8f17c9409edc16a04c69b260a6e3061d2b2ba8e1ed5ac47ad7412ca51ee4dc7c.bin",
+          "url": "/payload/sha256/6a1539d74df47ac7d66cd6a962c46cabb69ea5ed312d65002e57c8087dd4e69f.bin",
           "first": 150,
           "count": 4
         }

@@ -6,6 +6,7 @@ const promo = 'Pokémon Japanese SM-P-Sun and Moon Promotional Cards';
 const editions = [
     [promo,'75','2017','Pikachu','ash','小智的皮卡丘'],
     [promo,'325','2019','Pikachu','tea','茶会皮卡丘'],
+    ['Pokémon Burning Shadows','40','2017','Pikachu','burning_shadows','燃烧暗影皮卡丘'],
     ['Pokémon Fossil','2','1999','Articuno','fossil','化石系列急冻鸟'],
 ];
 

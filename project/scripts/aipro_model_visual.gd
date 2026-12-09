@@ -108,7 +108,7 @@ static func attach(sprite: Sprite3D, species: String, height: float, shiny := fa
 	var dex_number := int(DexData.species(species).get("dex_no", 0))
 	var fit_bounds := false
 	var authored_rig := false
-	if (species == "Pikachu" and edition in ["ash","tea"]) or (species == "Articuno" and edition == "fossil"):
+	if (species == "Pikachu" and edition in ["ash","tea","burning_shadows"]) or (species == "Articuno" and edition == "fossil"):
 		path = "res://assets/aipro_3d/lets_go_collector_%s.glb" % species.to_lower()
 		fit_bounds = true
 	elif species.begins_with("lets_go_"):
@@ -226,7 +226,7 @@ func _shape_arm_swing(cycle: Animation, gain: float) -> void:
 
 
 func dress_collection(edition: String, token: String) -> void:
-	if edition not in ["ash","tea","fossil"]:
+	if edition not in ["ash","tea","burning_shadows","fossil"]:
 		return
 	if _motion.get_child_count() == 0:
 		model_loaded.connect(dress_collection.bind(edition, token), CONNECT_ONE_SHOT)
