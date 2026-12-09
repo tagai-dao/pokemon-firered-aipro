@@ -28,7 +28,7 @@ async function metadata(id) {
 }
 
 export async function collection(request, env, session, body, json, read=finalizedRead, cardInfo=metadata) {
-    const wallet=(session?.wallet ?? session?.checkoutWallet ?? '').toLowerCase();
+    const wallet=(session?.wallet ?? '').toLowerCase();
     if (!session?.player || !/^0x[0-9a-f]{40}$/.test(wallet)) return json({},401);
     if (request.method !== 'POST' || request.headers.get('Origin') !== env.GAME_ORIGIN) return json({},403);
     const input=await body(request,2048).catch(()=>null);

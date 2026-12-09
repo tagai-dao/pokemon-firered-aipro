@@ -74,3 +74,11 @@ test('list reads every wallet page at one block and retains unsupported cards',a
     assert.equal(last.data.cards[0].id,'4');
     assert.equal((await call(-1)).status,400);
 });
+
+test('a checkout-only address cannot establish collection ownership', async () => {
+    const request = new Request(origin, {method: 'POST', headers: {Origin: origin}});
+    const session = {player: 'qa', checkoutWallet: '0x' + '1'.repeat(40)};
+    const response = await collection(request, {GAME_ORIGIN: origin}, session,
+        () => assert.fail('unverified wallet reached request processing'), (_, status) => status);
+    assert.equal(response, 401);
+});
