@@ -40,8 +40,8 @@ func run() -> void:
 			var center := bounds.get_center()
 			check(Vector2(center.x, center.z).length() < 0.01, name + " is centered on its world position")
 			model.set_enabled(true)
-			for pose in [&"Idle", &"Walk", &"Run", &"Fly", &"Attack", &"Hurt"]:
-				model.pose(Vector3.FORWARD, pose, 0.016, 0.5 if pose in [&"Attack", &"Hurt"] else -1.0)
+			for pose in [&"Idle", &"Walk", &"Run", &"Fly", &"Attack", &"Swipe", &"Cast", &"Lunge", &"Hurt"]:
+				model.pose(Vector3.FORWARD, pose, 0.016, 0.5 if pose in [&"Attack", &"Swipe", &"Cast", &"Lunge", &"Hurt"] else -1.0)
 			check(sprite.layers == 0 and model.visible, name + " activates model")
 			model.set_enabled(false)
 			check(sprite.layers == 1 and not model.visible, name + " can restore sprite")

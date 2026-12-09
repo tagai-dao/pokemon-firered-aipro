@@ -74,6 +74,7 @@ var _heading := 0.0
 var display_height := 1.0
 var _rest_scale := Vector3.ONE
 var _rider: RefCounted
+var _trainer_gait := false
 
 
 
@@ -135,12 +136,15 @@ static func attach(sprite: Sprite3D, species: String, height: float, shiny := fa
 		asset_height = 1.73
 	var rig: Node3D = new()
 	rig.name = "AIPROModel"
+	rig._trainer_gait = not fit_bounds and dex_number == 0
 	rig.display_height = height
 	if enable_when_loaded:
 		rig.model_loaded.connect(rig.set_enabled.bind(true), CONNECT_ONE_SHOT)
 	rig._motion_profile = &"hover" if species in FLOATING else &"ground"
 	if species == "Pikachu":
 		rig._motion_profile = &"partner_mouse"
+	elif species in ["Charmander", "Charmeleon", "Squirtle", "Wartortle", "Psyduck"]:
+		rig._motion_profile = &"biped"
 	elif species in SWIMMERS:
 		rig._motion_profile = &"swim"
 	elif species in SERPENTINE:
@@ -186,8 +190,34 @@ func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bound
 	if _animation:
 		for clip in ["Idle", "Walk", "Run", "Fly", "Ride", "Swim"]:
 			if _animation.has_animation(clip):
-				_animation.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+				var cycle := _animation.get_animation(clip)
+				cycle.loop_mode = Animation.LOOP_LINEAR
+				if _trainer_gait and clip in ["Walk", "Run"]:
+					_shape_arm_swing(cycle, 1.38 if clip == "Run" else 1.24)
 	model_loaded.emit()
+
+
+# Increase the swing around each arm track's authored centre. The leg tracks
+# keep their original foot-contact timing. Imported cycles may be shared.
+func _shape_arm_swing(cycle: Animation, gain: float) -> void:
+	if cycle.has_meta(&"aipro_arm_swing"):
+		return
+	cycle.set_meta(&"aipro_arm_swing", true)
+	for track in cycle.get_track_count():
+		if cycle.track_get_type(track) != Animation.TYPE_ROTATION_3D:
+			continue
+		var bone := cycle.track_get_path(track).get_concatenated_subnames()
+		if bone not in [&"LArm", &"RArm", &"LForeArm", &"RForeArm"]:
+			continue
+		var count := cycle.track_get_key_count(track)
+		if count < 3:
+			continue
+		var first: Quaternion = cycle.track_get_key_value(track, 0)
+		var opposite: Quaternion = cycle.track_get_key_value(track, count / 2)
+		var center := first.slerp(opposite, 0.5)
+		for key in count:
+			var original: Quaternion = cycle.track_get_key_value(track, key)
+			cycle.track_set_key_value(track, key, center.slerp(original, gain).normalized())
 
 
 func _apply_shiny(model: Node3D, dex: int) -> void:
@@ -257,6 +287,16 @@ func pose(direction: Vector3, clip: StringName, delta: float, progress := -1.0) 
 	if not _enabled:
 		return
 	_face(direction, delta)
+	if _trainer_gait:
+		var roll := 0.0
+		var lean := 0.0
+		if clip in [&"Walk", &"Run"] and _animation and _animation.current_animation == clip:
+			var phase := TAU * _animation.current_animation_position / maxf(_animation.current_animation_length, 0.01)
+			roll = sin(phase) * (0.055 if clip == &"Run" else 0.035)
+			lean = 0.13 if clip == &"Run" else 0.035
+		var blend := 1.0 - exp(-14.0 * delta)
+		rotation.z = lerpf(rotation.z, roll, blend)
+		rotation.x = lerpf(rotation.x, lean, blend)
 	if _animation == null or not _animation.has_animation(clip):
 		if _animation != null:
 			_animation.stop()
@@ -286,6 +326,8 @@ func pose_rider(direction: Vector3, flying: bool, delta: float) -> void:
 	if _rider == null:
 		_rider = preload("res://scripts/aipro_rider_pose.gd").new(self)
 	if _clip != &"Seated":
+		rotation.x = 0.0
+		rotation.z = 0.0
 		if _animation != null:
 			_animation.stop()
 		_motion.clear_pose()
