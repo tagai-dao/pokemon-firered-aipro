@@ -1,21 +1,17 @@
 extends Node3D
 ## Maps original movement and combat states to rigs whose GLBs have no matching clip.
 
-const LEGS := {
-	"lthigh": 1.0, "rthigh": -1.0,
-	"lleg": 0.55, "rleg": -0.55,
-}
-const ARMS := {"larm": -1.0, "rarm": 1.0}
-const TAIL := ["tail", "tail1", "taila", "taila1"]
-
 var _skeleton: Skeleton3D
 var _joints: Array[Dictionary] = []
+var _profile: StringName
 var _winged := false
 var _phase := 0.0
 var _active := false
+var _stride_weight := 0.0
 
 
-func bind(model: Node3D, winged: bool) -> void:
+func bind(model: Node3D, winged: bool, profile := &"ground") -> void:
+	_profile = profile
 	_winged = winged
 	var skeletons := model.find_children("*", "Skeleton3D", true, false)
 	if skeletons.is_empty():
@@ -26,29 +22,55 @@ func bind(model: Node3D, winged: bool) -> void:
 		var parts := _skeleton.get_bone_name(index).to_lower().split(" ", false)
 		if parts.is_empty():
 			continue
-		var name := parts[-1]
+		var bone := String(parts[-1])
+		# Some GLBs append a unique node index to every joint.
+		if bone.contains("_") and bone.get_slice("_", bone.get_slice_count("_") - 1).is_valid_int():
+			bone = bone.left(bone.rfind("_"))
+		bone = bone.replace("left_", "l").replace("right_", "r").replace("_", "")
 		var role := ""
-		var side := 1.0
+		var side := -1.0 if bone.begins_with("r") else 1.0
 		var axis := Vector3.RIGHT
-		if LEGS.has(name):
+		var segment := maxi(1, bone.to_int())
+		if bone in ["lthigh", "rthigh"]:
 			role = "leg"
-			side = LEGS[name]
-		elif ARMS.has(name):
+		elif bone in ["lforearm", "rforearm"]:
+			role = "elbow"
+		elif bone in ["lleg", "rleg"]:
+			role = "knee"
+		elif bone in ["lfoot", "rfoot"]:
+			role = "foot"
+		elif bone in ["larm", "rarm", "larm01", "rarm01"]:
 			role = "wing" if _winged else "arm"
-			side = ARMS[name]
-			if _winged:
-				axis = Vector3.BACK
-		elif name in TAIL:
+		elif bone.begins_with("lwing") or bone.begins_with("rwing"):
+			role = "wing"
+		elif "tail" in bone and not bone.begins_with("end"):
 			role = "tail"
 			axis = Vector3.UP
-		elif name in ["head", "neck"]:
+		elif bone in ["lear", "rear", "lear1", "rear1", "lear2", "rear2"]:
+			role = "ear"
+			axis = Vector3.BACK
+		elif bone in ["spine", "spine1", "spine01"]:
+			role = "chest"
+		elif bone in ["head", "neck"]:
 			role = "head"
+		if role == "wing":
+			axis = Vector3.BACK
 		if role.is_empty():
 			continue
 		var basis := (skeleton_to_model * _skeleton.get_bone_global_rest(index).basis).orthonormalized()
+		var neutral := _skeleton.get_bone_pose_rotation(index)
+		# The partner model is bound with its arms held out for skinning.
+		if _profile == &"partner_mouse" and role == "arm":
+			var elbow := _skeleton.find_bone("LForeArm" if side > 0 else "RForeArm")
+			if elbow >= 0:
+				var limb := _skeleton.get_bone_global_rest(elbow).origin - _skeleton.get_bone_global_rest(index).origin
+				var direction := (skeleton_to_model * limb).normalized()
+				var lower := Quaternion(direction, direction.slerp(Vector3.DOWN, 0.52).normalized())
+				var frame := basis.get_rotation_quaternion()
+				neutral = neutral * frame.inverse() * lower * frame
 		_joints.append({
 			"index": index, "role": role, "side": side,
-			"axis": basis.inverse() * axis, "rest": _skeleton.get_bone_pose_rotation(index),
+			"axis": basis.inverse() * axis, "neutral": neutral, "segment": segment, "rest": _skeleton.get_bone_pose_rotation(index),
 		})
 
 
@@ -56,6 +78,7 @@ func clear_pose() -> void:
 	if not _active:
 		return
 	_active = false
+	_stride_weight = 0.0
 	position = Vector3.ZERO
 	rotation = Vector3.ZERO
 	scale = Vector3.ONE
@@ -73,24 +96,48 @@ func update_pose(clip: StringName, delta: float, progress: float) -> void:
 	var speed := 15.0 if running else (9.0 if moving else (12.0 if flying else 3.0))
 	_phase = fposmod(_phase + delta * speed, TAU)
 	var wave := sin(_phase)
+	_stride_weight = lerpf(_stride_weight, 1.0 if moving else 0.0, 1.0 - exp(-14.0 * delta))
 	var impact := sin(clampf(progress, 0.0, 1.0) * PI)
-	var hop := absf(wave) * (0.07 if running else 0.045) if moving else 0.0
+	var hop := wave * wave * (0.045 if running else 0.022) if moving else 0.0
 	position = Vector3(0.0, hop + (wave * 0.05 if flying else 0.0), 0.0)
 	rotation.x = -0.13 * impact if striking else (0.18 * impact if hurting else 0.0)
-	rotation.z = 0.07 * wave if moving else 0.0
-	scale.y = 1.0 + wave * 0.018 if not striking and not hurting else 1.0
+	rotation.z = 0.035 * wave if moving else 0.0
+	scale.y = 1.0 + wave * 0.006 if not striking and not hurting else 1.0
+	match _profile:
+		&"hover":
+			position.y = 0.028 * (1.0 + wave)
+			rotation.z = 0.036 * sin(_phase - 0.5)
+		&"swim":
+			position.y = 0.012 * (1.0 + wave)
+			rotation.y = 0.045 * wave * (1.0 + _stride_weight)
+		&"slither":
+			position.y = 0.0
+			position.x = 0.028 * wave * _stride_weight
+			rotation.y = 0.095 * sin(_phase - 0.4) * _stride_weight
 	for joint in _joints:
 		var amount := 0.0
+		var stride := wave * float(joint.side)
+		var lag := float(joint.segment - 1)
 		match joint.role:
 			"leg":
-				amount = wave * (0.42 if running else 0.30) if moving else 0.0
+				amount = stride * (0.52 if running else 0.32) * _stride_weight
+			"knee":
+				amount = maxf(0.0, -stride) * (0.65 if running else 0.38) * _stride_weight
+			"foot":
+				amount = -0.22 * maxf(0.0, -stride) * _stride_weight
+			"elbow":
+				amount = -0.24 * maxf(0.0, stride) * _stride_weight - 0.16 * impact
 			"arm":
-				amount = wave * 0.24 if moving else (-0.5 * impact if striking else 0.0)
+				amount = -stride * 0.31 * _stride_weight - 0.45 * impact
 			"wing":
-				amount = 0.52 * wave if flying or striking else 0.9
+				amount = float(joint.side) * sin(_phase - lag * 0.3) * (0.42 if flying else 0.07) / (1.0 + lag)
 			"tail":
-				amount = wave * (0.23 if moving or flying else 0.07)
+				amount = sin(_phase - lag * 0.42) * (0.16 if moving else 0.09) / (1.0 + lag * 0.24)
+			"ear":
+				amount = float(joint.side) * (0.16 * impact + 0.055 * sin(_phase - lag * 0.4 + joint.side))
+			"chest":
+				amount = 0.025 * wave - 0.12 * impact
 			"head":
-				amount = -0.11 * impact if striking else wave * 0.038
-		var offset := Quaternion(joint.axis, amount * float(joint.side))
-		_skeleton.set_bone_pose_rotation(joint.index, joint.rest * offset)
+				amount = -0.11 * impact + sin(_phase - 0.45) * 0.034
+		var offset := Quaternion(joint.axis, amount)
+		_skeleton.set_bone_pose_rotation(joint.index, joint.neutral * offset)
