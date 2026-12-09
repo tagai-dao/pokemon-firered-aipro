@@ -509,6 +509,7 @@ var _vanishing: = false
 @onready var sprite: Sprite3D = $Sprite3D
 @onready var label: Label3D = $Label3D
 var _wild_nameplate: Control
+var _model_token := ""
 var _model_visual: Node3D
 var _model_action: StringName
 var _model_action_left := 0.0
@@ -3727,8 +3728,11 @@ func _screen_facing() -> Vector3:
 
 func _refresh_model_visual() -> void:
 	var form := look_species() if card_texture == null else ""
-	if _model_species == form and _model_shiny == is_shiny():
+	var card: Dictionary = mon.collection if mon != null else {}
+	var token := str(card.get("id",""))
+	if _model_species == form and _model_shiny == is_shiny() and token == _model_token:
 		return
+	_model_token = token
 	_model_species = form
 	_model_shiny = is_shiny()
 	if is_instance_valid(_model_visual):
@@ -3737,9 +3741,10 @@ func _refresh_model_visual() -> void:
 		_model_visual.queue_free()
 	var visual := preload("res://scripts/aipro_model_visual.gd")
 	var height := visual.pokemon_height(form, look_height())
-	_model_visual = visual.attach(sprite, form, height, _model_shiny)
+	_model_visual = visual.attach(sprite, form, height, _model_shiny, false, str(card.get("edition","")))
 	if is_instance_valid(_model_visual):
 		_model_visual.set_enabled(true)
+		_model_visual.dress_collection(str(card.get("edition","")), token)
 		_model_visual.pose(facing, &"Idle", 1.0)
 		label.position.y = maxf(label.position.y, height + 0.22)
 

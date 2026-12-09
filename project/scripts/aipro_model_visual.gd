@@ -102,13 +102,16 @@ static func _available(path: String) -> bool:
 	return ResourceLoader.exists(path) or WebRegion.available(_pack_key(path))
 
 
-static func attach(sprite: Sprite3D, species: String, height: float, shiny := false, enable_when_loaded := false) -> Node3D:
+static func attach(sprite: Sprite3D, species: String, height: float, shiny := false, enable_when_loaded := false, edition := "") -> Node3D:
 	var path := ""
 	var asset_height := 1.0
 	var dex_number := int(DexData.species(species).get("dex_no", 0))
 	var fit_bounds := false
 	var authored_rig := false
-	if species.begins_with("lets_go_"):
+	if (species == "Pikachu" and edition in ["ash","tea"]) or (species == "Articuno" and edition == "fossil"):
+		path = "res://assets/aipro_3d/lets_go_collector_%s.glb" % species.to_lower()
+		fit_bounds = true
+	elif species.begins_with("lets_go_"):
 		path = "res://assets/aipro_3d/%s.glb" % species
 		asset_height = 1.73
 	elif species in ["Pikachu", "Eevee"]:
@@ -141,7 +144,9 @@ static func attach(sprite: Sprite3D, species: String, height: float, shiny := fa
 	if enable_when_loaded:
 		rig.model_loaded.connect(rig.set_enabled.bind(true), CONNECT_ONE_SHOT)
 	rig._motion_profile = &"hover" if species in FLOATING else &"ground"
-	if species == "Pikachu":
+	if edition == "fossil" and species == "Articuno":
+		rig._motion_profile = &"collector_bird"
+	elif species == "Pikachu":
 		rig._motion_profile = &"partner_mouse"
 	elif species in ["Charmander", "Charmeleon", "Squirtle", "Wartortle", "Psyduck"]:
 		rig._motion_profile = &"biped"
@@ -218,6 +223,43 @@ func _shape_arm_swing(cycle: Animation, gain: float) -> void:
 		for key in count:
 			var original: Quaternion = cycle.track_get_key_value(track, key)
 			cycle.track_set_key_value(track, key, center.slerp(original, gain).normalized())
+
+
+func dress_collection(edition: String, token: String) -> void:
+	if edition not in ["ash","tea","fossil"]:
+		return
+	if _motion.get_child_count() == 0:
+		model_loaded.connect(dress_collection.bind(edition, token), CONNECT_ONE_SHOT)
+		return
+	var ornament := preload("res://scripts/collection/edition_model.gd").new()
+	var skeleton := _motion.find_children("*","Skeleton3D",true,false)
+	var anchor: Node3D = _motion
+	var head := -1
+	if not skeleton.is_empty():
+		var rig: Skeleton3D = skeleton[0]
+		for i in rig.get_bone_count():
+			if str(rig.get_bone_name(i)).to_lower().get_slice(" ", str(rig.get_bone_name(i)).count(" ")).get_slice("_",0) == "head":
+				head = i
+				break
+		if head >= 0:
+			var joint := BoneAttachment3D.new()
+			rig.add_child(joint)
+			joint.bone_idx = head
+			anchor = joint
+	anchor.add_child(ornament)
+	if head >= 0:
+		var rig: Skeleton3D = skeleton[0]
+		var frame := rig.global_transform * rig.get_bone_global_pose(head)
+		ornament.basis = frame.basis.inverse() * _motion.global_basis
+		ornament.position = ornament.basis * Vector3(0,0.28 if edition != "fossil" else 0.23,0.008)
+		if edition == "fossil":
+			ornament.scale *= 0.62
+	else:
+		ornament.position.y = 0.84
+		if edition == "fossil":
+			ornament.position.x = 0.035
+			ornament.scale *= 0.52
+	ornament.build(edition, token)
 
 
 func _apply_shiny(model: Node3D, dex: int) -> void:

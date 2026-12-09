@@ -658,6 +658,8 @@ func _use_item(id: String, i: int) -> Dictionary:
 
 	var evo: Dictionary = DexData.evolution(m.species, "item", id)
 	if String(evo.get("into", "")) != "":
+		if not m.collection.is_empty():
+			return {"ok":false,"text":"收藏伙伴保留卡面上的形态。"}
 		var into: = String(evo["into"])
 		Game.state.remove_item(id)
 

@@ -160,6 +160,9 @@ func update_pose(clip: StringName, delta: float, progress: float) -> void:
 					amount += float(joint.side) * 0.95 * accent
 			"wing":
 				amount = float(joint.side) * sin(_phase - lag * 0.3) * (0.42 if flying else 0.07) / (1.0 + lag)
+				if _profile == &"collector_bird":
+					var flap := 0.34 if flying or moving else 0.15
+					amount = float(joint.side) * (sin(_phase - lag*0.55) * flap + (0.38 if striking else -0.28 if hurting else 0.0) * accent)
 			"tail":
 				amount = sin(_phase - lag * 0.42) * (0.16 if moving else 0.09) / (1.0 + lag * 0.24)
 			"ear":

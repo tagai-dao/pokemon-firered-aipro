@@ -773,7 +773,7 @@ func _build_left(m, sp: Dictionary) -> void :
 	_art_frame.shiny = m.shiny
 	_art_frame.tint = PokemonSprites.tint(m.species, m.shiny)
 	_art_area.add_child(_art_frame)
-	_art_frame._portrait.visible = _art_frame._portrait.show_model(String(m.art_species), m.shiny)
+	_art_frame._portrait.visible = _art_frame._portrait.show_model(String(m.art_species), m.shiny, str(m.collection.get("edition","")), str(m.collection.get("id","")))
 	_memo = VBoxContainer.new()
 	_memo.add_theme_constant_override("separation", 1)
 	_memo.mouse_filter = Control.MOUSE_FILTER_IGNORE

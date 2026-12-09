@@ -77,6 +77,7 @@ var evo_pending: = false
 
 
 var met_level: = 0
+var collection: Dictionary = {}
 var card_epoch := 0
 var card_revision := 0
 var met_zone: = ""
@@ -344,7 +345,7 @@ func add_exp(amount: int) -> Array:
 
 
 func evolution_target() -> String:
-	if held == "everstone":
+	if held == "everstone" or not collection.is_empty():
 		return ""
 	for evo in Dex.evolutions(species):
 		if String(evo.get("method", "level")) != "level":
@@ -478,6 +479,8 @@ func to_dict() -> Dictionary:
 		"evo_pending": evo_pending, "met_level": met_level, "met_zone": met_zone, "friend": friend, 
 		"default_wild": default_wild, "default_assist": default_assist, "battle_role": battle_role, 
 		"egg": egg, "egg_steps": egg_steps, "shiny": shiny}
+	if not collection.is_empty():
+		data["collection"] = collection.duplicate()
 	if card_epoch > 0:
 		data["card_epoch"] = card_epoch
 		data["card_revision"] = card_revision
@@ -529,6 +532,8 @@ static func from_dict(d: Dictionary) -> RefCounted:
 	m.evo_cancelled_level = int(d.get("evo_cancelled_level", 0))
 	m.evo_pending = bool(d.get("evo_pending", false))
 	m.met_level = int(d.get("met_level", 0))
+	if d.get("collection") is Dictionary:
+		m.collection = d.collection.duplicate()
 	m.card_epoch = int(d.get("card_epoch", 0))
 	m.card_revision = int(d.get("card_revision", 0))
 	m.met_zone = String(d.get("met_zone", ""))

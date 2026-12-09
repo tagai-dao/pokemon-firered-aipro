@@ -132,6 +132,13 @@ func answer_settings(ok: bool) -> void :
 func choose_team(slots: Array) -> void :
 	if step != "team":
 		return
+	for idx in slots:
+		if idx >= 0 and idx < Game.party.size():
+			var mon = Game.party[idx]
+			if not mon.collection.is_empty() and not await preload("res://scripts/collection/partners.gd").verify(mon):
+				return
+			if step != "team" or idx >= Game.party.size() or Game.party[idx] != mon:
+				return
 	my_team.clear()
 	my_slots.clear()
 	for i in slots:

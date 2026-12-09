@@ -1,3 +1,4 @@
+import {collection} from './collection.mjs';
 import {walletAssets} from './wallet-assets.mjs';
 import {expireMatches} from './pvp-match.mjs';
 import {finalizedRead} from './bsc-read.mjs';
@@ -191,6 +192,7 @@ export default {
         if (path === '/healthz/mew' && req.method === 'GET') return card(env).fetch('https://card/check',{method:'POST',body:JSON.stringify({op:'health'})});
         if (path === '/healthz') return json({ready}, ready ? 200 : 503);
         if (['/game','/game/'].includes(path)) return new Response(null,{status:302,headers:{...confidential,Location:'/'}});
+        if (path === '/api/collection') return collection(req,env,session,body,json);
         if (path === '/api/wallet/assets' && req.method === 'GET') {
             const wallet = session?.wallet ?? session?.checkoutWallet;
             if (!/^0x[0-9a-f]{40}$/i.test(wallet ?? '')) return json({},401);
@@ -311,7 +313,7 @@ export default {
         if (path === '/auth/start' && req.method === 'POST' && origin === env.GAME_ORIGIN) {
             if (!ready) return json({error: 'login_unavailable'}, 503);
             const {action, installed, reconnect} = await body(req, 1024).catch(() => ({}));
-            if (!['menu', 'new_game', 'continue', 'cloud', 'trial', 'checkout', 'wallet'].includes(action)) return json({error: 'invalid_action'}, 400);
+            if (!['menu', 'new_game', 'continue', 'cloud', 'collection', 'trial', 'checkout', 'wallet'].includes(action)) return json({error: 'invalid_action'}, 400);
             if (action === 'checkout' && env.TAGAI_NFT_CHECKOUT !== 'enabled') return json({error:'checkout_unavailable'},503);
             if (session && action === 'checkout' && reconnect !== true) {
                 const checkout = checkoutFor(env,session.wallet ?? session.checkoutWallet);
