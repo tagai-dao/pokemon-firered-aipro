@@ -62,8 +62,8 @@ func _draw() -> void :
 		_star(to, u * 2.0, Color(1, 1, 1, a), 1.0)
 	if f > 0.15 and ability_name != "":
 		var a2: = (1.0 - clampf((f - 0.9) / 0.4, 0.0, 1.0)) * clampf((f - 0.15) / 0.2, 0.0, 1.0)
-		var font: = ThemeDB.fallback_font
-		var txt: = ability_name.to_upper()
+		var font: = UiKit.body_font()
+		var txt: = LocalLanguage.text(ability_name.to_upper())
 		var pos: = to + Vector2( - uh * 0.4, - uh * 0.15 - clampf(f * 20.0, 0.0, 14.0))
 		draw_string(font, pos + Vector2(2, 2), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, int(maxf(12.0, u * 6.0)), Color(0, 0, 0, a2))
 		draw_string(font, pos, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, int(maxf(12.0, u * 6.0)), Color(0.91, 0.82, 1.0, a2))

@@ -98,7 +98,6 @@ class Pop extends Control:
 	const CREAM: = Color(0.957, 0.922, 0.765)
 	const CRIT_TXT: = Color(1.0, 0.95, 0.65)
 	const PALEBLUE: = Color(0.7, 0.85, 1.0)
-	static var _heavy: Font
 
 	var world: = Vector3.ZERO
 	var text: = ""
@@ -116,9 +115,16 @@ class Pop extends Control:
 	var delay: = 0.0
 	var fast_fade: = 0.0
 	var fade_len: = 0.1
+	var callout_half_width := 0.0
 
 	func _ready() -> void :
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if style == "callout" or style == "move":
+			var fs := _style_fs()
+			var width := heavy_font().get_string_size(LocalLanguage.text(text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			if ball != "":
+				width += fs * 0.42 * 2.8
+			callout_half_width = width * 0.5 + OUTLINE + absf(SKEW) * fs
 		_place()
 
 	func _place() -> void :
@@ -133,6 +139,9 @@ class Pop extends Control:
 		var side: = Vector2(46.0, 0.0) if style == "callout" else Vector2.ZERO
 		position = screen + Vector2(jitter, stack - rise) + side
 		if style == "callout" or style == "move":
+			var viewport_width := get_viewport_rect().size.x
+			var inset := minf(viewport_width * 0.5, callout_half_width * _scale() * scale_k + MARGIN)
+			position.x = clampf(position.x, inset, viewport_width - inset)
 			position.y = maxf(position.y, 116.0)
 		else:
 
@@ -244,16 +253,7 @@ class Pop extends Control:
 
 
 	static func heavy_font() -> Font:
-		if _heavy == null:
-			var base: = load("res://assets/fonts/Nunito.ttf") as FontFile
-			if base:
-				var fv: = FontVariation.new()
-				fv.base_font = base
-				fv.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 900}
-				_heavy = fv
-			else:
-				_heavy = UI.font()
-		return _heavy
+		return UiKit.styled_font("res://assets/fonts/Nunito.ttf", 900)
 
 
 

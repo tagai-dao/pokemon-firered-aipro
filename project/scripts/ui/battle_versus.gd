@@ -350,7 +350,7 @@ func _plate(sz: Vector2, foe: bool, text: String, col: Color, delay: float, cx: 
 	s.outline_size = int(12.0 * _k)
 	s.outline_color = Color(0.02, 0.02, 0.05, 0.95)
 	l.label_settings = s
-	l.text = text.to_upper()
+	l.text = LocalLanguage.text(text).to_upper()
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if foe else HORIZONTAL_ALIGNMENT_LEFT
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -366,7 +366,7 @@ func _plate(sz: Vector2, foe: bool, text: String, col: Color, delay: float, cx: 
 		cs.outline_size = int(6.0 * _k)
 		cs.outline_color = Color(0.02, 0.02, 0.05, 0.95)
 		cl.label_settings = cs
-		cl.text = sub
+		cl.text = LocalLanguage.text(sub)
 		cl.horizontal_alignment = l.horizontal_alignment
 		cl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cl.size = Vector2(w - 50.0 * _k, 24.0 * _k)

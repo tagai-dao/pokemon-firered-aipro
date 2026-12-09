@@ -75,7 +75,7 @@ const HINT_INSET: = PkHintBar.INSET
 
 var _prompt: Control
 var _prompt_target: Node3D
-var _prompt_verb: = "�"
+var _prompt_verb: = ""
 var _prompt_ride: = ""
 var _prompt_pilot: = false
 
@@ -843,7 +843,7 @@ func show_interact_prompt(target: Node3D) -> void :
 
 	var inspect: String = "1"\
 	if (target.is_in_group("wild") or target.is_in_group("cornered") or target.is_in_group("wounded") or target.is_in_group("friend")) and BreederLevel.inspect_visible(Game.state.breeder_level()) and verb != "" else ""
-	if verb != _prompt_verb or inspect != _prompt_inspect or ride != _prompt_ride or pilot != _prompt_pilot:
+	if not _prompt_shown or verb != _prompt_verb or inspect != _prompt_inspect or ride != _prompt_ride or pilot != _prompt_pilot:
 		_prompt_verb = verb
 		_prompt_inspect = inspect
 		_prompt_ride = ride
@@ -901,7 +901,7 @@ func interact_available() -> bool:
 
 
 func interact_verb() -> String:
-	return _prompt_verb
+	return _prompt_verb if interact_available() else ""
 
 
 

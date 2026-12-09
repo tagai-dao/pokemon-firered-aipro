@@ -29,6 +29,12 @@ catalog = {}
 for name in ('zh_CN_draft', 'zh_CN_dialogue', 'zh_CN', 'zh_CN_upstream_072'):
     catalog.update({canonical(k): v for k, v in json.loads((data / 'i18n' / (name + '.json')).read_text()).items()})
 lines = set()
+# Combat HUDs look up names independently of NPC dialogue.
+for move in json.loads((data / 'moves.json').read_text())['moves']:
+    lines.add(move['name'])
+for ability in json.loads((data / 'abilities.json').read_text()).values():
+    if isinstance(ability, dict) and 'name' in ability:
+        lines.add(ability['name'])
 for path in data.rglob('*.json'):
     if 'i18n' not in path.parts:
         lines.update(strings(json.loads(path.read_text())))
@@ -38,7 +44,7 @@ for path in (project / 'scenes').rglob('*.tscn'):
             lines.add(json.loads(token.replace("\\'", "'")))
 # Literal messages sent directly to the HUD or a scripted dialogue box.
 quoted = r'("(?:\\.|[^"\\])*")'
-sinks = [r'\b(?:Dialogue\.(?:msg|notice)|show_toast|show_message|fill_text)\(\s*',
+sinks = [r'\b(?:Dialogue\.(?:msg|notice)|_msg|show_toast|show_message|fill_text)\(\s*',
          r'\b(?:ask_yes_no|ask_choice|open_dialog|say)\(\s*[^\n,]+,\s*\[?']
 for path in (project / 'scripts').rglob('*.gd'):
     source = path.read_text()
@@ -46,7 +52,16 @@ for path in (project / 'scripts').rglob('*.gd'):
         for match in re.finditer(sink + quoted + r'\s*[,\])]', source):
             literal = match[1].replace("\\'", "'")
             lines.add(json.loads(literal))
-missing = sorted(s for s in lines if re.search('[a-zA-Z]{2}', s) and canonical(s) not in catalog)
+    # Dialogue arrays can contain multiple pages after the speaker argument.
+    for group in re.finditer(r'\b(?:_say|say|open_dialog)\([^\n]*?,\s*\[((?:\s*"(?:\\.|[^"\\\n])*"\s*,?)+)\]', source):
+        for literal in re.findall(quoted, group[1]):
+            lines.add(json.loads(literal.replace("\\'", "'")))
+
+
+def needs_translation(s):
+    return re.search('[a-zA-Z]{2}', s) and not re.search('[\u3400-\u9fff]', s) and s not in {'AIPRO NFT', 'TagAI'}
+
+missing = sorted(s for s in lines if needs_translation(s) and canonical(s) not in catalog)
 for s in missing:
     print(repr(s))
 print(f'{len(lines)} distinct source strings checked; {len(missing)} missing catalog entries.')
