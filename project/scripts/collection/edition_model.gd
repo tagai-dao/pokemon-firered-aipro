@@ -42,6 +42,12 @@ func build(edition: String, token: String) -> void:
 			disc(0.161,0.167,0.027,Vector3.UP*0.025,gold)
 			for i in 3:
 				gem(Vector3(0.12+i*0.019,0.09+i*0.021,0.056),Vector3(0.045,0.068,0.033),metal(Color("#e98298")))
+		"burning_shadows":
+			disc(0.17,0.18,0.048,Vector3.UP*0.025,metal(Color("#47304b")))
+			disc(0.177,0.18,0.012,Vector3.UP*0.008,gold)
+			var ember := metal(Color("#e85b29"))
+			for i in 3:
+				gem(Vector3((i-1)*0.045,0.065,0.14),Vector3(0.043,0.09 if i==1 else 0.06,0.031),ember)
 		"ash":
 			var felt := metal(Color("#a93030"),false)
 			var crown := SphereMesh.new()

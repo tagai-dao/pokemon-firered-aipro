@@ -18,6 +18,17 @@ test('only matching verified metadata opens a supported edition',()=>{
     wrong.attributes[0].value='One Piece';
     assert.equal(identifyCard(wrong,id).edition,undefined);
 });
+test('Burning Shadows #40 Pikachu is claimable only for the matching vaulted edition',()=>{
+    const token='83710274435837179321657119367045261994374612060452561956197589308109613747912';
+    const meta={...sample(token),name:'PSA 8 NM-MT 2017 Pokémon Burning Shadows 40 Pikachu'};
+    const traits={Set:'Pokémon Burning Shadows','Card Number':'40',Year:'2017',Status:'IN_VAULT',Serial:'PSA109120940'};
+    const identify=(changes={})=>identifyCard({...meta,attributes:Object.entries({...traits,...changes})
+        .map(([trait_type,value])=>({trait_type,value}))},token);
+    assert.deepEqual(identify(),{id:token,name:meta.name,serial:traits.Serial,species:'Pikachu',
+        edition:'burning_shadows',label:'燃烧暗影皮卡丘'});
+    for (const change of [{'Card Number':'41'},{Year:'2018'},{Status:'REDEEMED'}])
+        assert.equal(identify(change).edition,undefined);
+});
 test('two devices share one claim, old trainers and transferred tokens cannot enter battle',async()=>{
     const sqlite=new DatabaseSync(':memory:');
     sqlite.exec(readFileSync(new URL('./migrations/0012_collection_partners.sql',import.meta.url),'utf8'));
