@@ -125,6 +125,7 @@ var _hints: PkHintBar
 
 
 class ArtFrame extends Control:
+	var _portrait := preload("res://scripts/ui/pokemon_model_preview.gd").new()
 	const PokemonSprites: = preload("res://scripts/pokemon_sprites.gd")
 	var tex: Texture2D
 	var species: = ""
@@ -136,10 +137,12 @@ class ArtFrame extends Control:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		set_process(true)
-
+		_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_portrait)
+		_portrait.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	func _process(_delta: float) -> void :
-		if is_visible_in_tree():
+		if is_visible_in_tree() and not _portrait.visible:
 			queue_redraw()
 
 
@@ -153,7 +156,7 @@ class ArtFrame extends Control:
 		UiKit.skew_rect(self, r, Color("eef1f6"), Color("dbe1ea"))
 		var inner: = r.grow(-5.0)
 		UiKit.skew_rect(self, inner, Color(1, 1, 1, 0.55), Color.TRANSPARENT)
-		if tex == null and species == "":
+		if _portrait.visible or (tex == null and species == ""):
 			return
 		var dst: = sprite_rect()
 
@@ -770,6 +773,7 @@ func _build_left(m, sp: Dictionary) -> void :
 	_art_frame.shiny = m.shiny
 	_art_frame.tint = PokemonSprites.tint(m.species, m.shiny)
 	_art_area.add_child(_art_frame)
+	_art_frame._portrait.visible = _art_frame._portrait.show_model(String(m.art_species), m.shiny)
 	_memo = VBoxContainer.new()
 	_memo.add_theme_constant_override("separation", 1)
 	_memo.mouse_filter = Control.MOUSE_FILTER_IGNORE

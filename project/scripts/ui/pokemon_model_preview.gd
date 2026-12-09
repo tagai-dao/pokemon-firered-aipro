@@ -67,6 +67,12 @@ func show_model(species: String, shiny := false) -> bool:
 	return true
 
 
+func _process(delta: float) -> void:
+	if is_visible_in_tree() and is_instance_valid(_model):
+		var direction := Vector3(1, 0, 0.40) if _species == "Gyarados" else Vector3(0.28, 0, 1)
+		_model.pose(direction, &"Idle", delta)
+
+
 func _refresh_loaded_model() -> void:
 	_bounds = _portrait_bounds() if not full_body else AABB()
 	_fit_camera()

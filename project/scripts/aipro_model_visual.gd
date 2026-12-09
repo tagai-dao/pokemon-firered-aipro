@@ -51,6 +51,10 @@ const SMALL_STANCE_HEIGHT := {
 	"Pidgey": 0.86, "Spearow": 0.87, "Rattata": 0.83,
 	"Caterpie": 0.69, "Weedle": 0.72,
 }
+const FLOATING := ["Gastly", "Haunter", "Koffing", "Weezing", "Magnemite", "Magneton"]
+const SWIMMERS := ["Goldeen", "Seaking", "Horsea", "Seadra", "Magikarp", "Lapras",
+	"Poliwag", "Seel", "Dewgong", "Tentacool", "Tentacruel", "Shellder", "Cloyster"]
+const SERPENTINE := ["Ekans", "Arbok", "Onix", "Dratini", "Dragonair", "Gyarados"]
 const WINGED := [
 	"Pidgey", "Pidgeotto", "Pidgeot", "Spearow", "Fearow", "Zubat", "Golbat",
 	"Doduo", "Dodrio", "Aerodactyl", "Articuno", "Zapdos", "Moltres",
@@ -62,6 +66,7 @@ var _sprite: Sprite3D
 var _layers: int
 var _shadow: GeometryInstance3D.ShadowCastingSetting
 var _animation: AnimationPlayer
+var _motion_profile: StringName
 var _motion: Node3D
 var _clip: StringName
 var _enabled := false
@@ -133,6 +138,13 @@ static func attach(sprite: Sprite3D, species: String, height: float, shiny := fa
 	rig.display_height = height
 	if enable_when_loaded:
 		rig.model_loaded.connect(rig.set_enabled.bind(true), CONNECT_ONE_SHOT)
+	rig._motion_profile = &"hover" if species in FLOATING else &"ground"
+	if species == "Pikachu":
+		rig._motion_profile = &"partner_mouse"
+	elif species in SWIMMERS:
+		rig._motion_profile = &"swim"
+	elif species in SERPENTINE:
+		rig._motion_profile = &"slither"
 	rig._setup(sprite, path, height / asset_height, species in WINGED, fit_bounds, authored_rig, dex_number if shiny else 0)
 	return rig
 
@@ -169,7 +181,7 @@ func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bound
 		for mesh: MeshInstance3D in Props.meshes(model):
 			if mesh.skin != null:
 				mesh.custom_aabb = (mesh.global_transform.affine_inverse() * model.global_transform) * extent
-	_motion.bind(model, winged)
+	_motion.bind(model, winged, _motion_profile)
 	_animation = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if _animation:
 		for clip in ["Idle", "Walk", "Run", "Fly", "Ride", "Swim"]:

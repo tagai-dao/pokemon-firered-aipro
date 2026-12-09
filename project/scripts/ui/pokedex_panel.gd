@@ -219,7 +219,7 @@ class Row extends Control:
 
 
 
-class ArtFrame extends Control:
+class ArtFrame extends "res://scripts/ui/pokemon_model_preview.gd":
 	var tex: Texture2D
 	var tint: = Color.WHITE
 	const SPRITE_PX: = 140.0
@@ -233,7 +233,7 @@ class ArtFrame extends Control:
 
 		UiKit.skew_rect(self, r, Color("eef1f6"), UiKit.SLATE_200)
 		UiKit.skew_rect(self, r.grow(-4.0), Color(1, 1, 1, 0.45))
-		if tex == null:
+		if tex == null or is_instance_valid(_model):
 			return
 		var s: = SPRITE_PX / maxf(tex.get_width(), tex.get_height())
 		var d: = Vector2(tex.get_width(), tex.get_height()) * s
@@ -1237,6 +1237,7 @@ func _update_detail() -> void :
 	_status.position = Vector2(minf(936.0, 1030.0 - _status.size.x - 8.0), 168)
 
 
+	_art.show_model(species if caught else "")
 	_art.tex = PokemonSprites.front(species) if seen else null
 	_art.tint = PokemonSprites.tint(species) if caught else Color(0.42, 0.46, 0.52)
 	_art.queue_redraw()
