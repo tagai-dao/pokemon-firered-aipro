@@ -59,7 +59,7 @@ func _ready() -> void :
 	theme = UiKit.theme()
 	UiKit.setup_input()
 	SaveGame.enabled = false
-	_hosted = OS.has_feature("web") and str(JavaScriptBridge.eval("location.hostname")) == "pokemon.tagai.fun"
+	_hosted = OS.has_feature("web") and bool(JavaScriptBridge.eval("location.hostname === 'pokemon.tagai.fun' || window.aiproNative === true"))
 	if _hosted:
 		var account := str(JavaScriptBridge.eval("window.aiproPlayer || ''"))
 		_has_game_session = RegEx.create_from_string("^[0-9a-f]{64}$").search(account) != null

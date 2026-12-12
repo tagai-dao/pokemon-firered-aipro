@@ -86,7 +86,7 @@ export class GameState {
             if (appFinish && !flow.code) return response({pending: true}, 202);
             if (flow.code && (appFinish || (path === '/consume' && !flow.appKey && flow.code === payload))) {
                 await tx.delete('flow');
-                return response({player:flow.player, action:flow.action, wallet:flow.wallet, checkoutWallet:flow.checkoutWallet, twitterId:flow.twitterId});
+                return response({player:flow.player, action:flow.action, wallet:flow.wallet, checkoutWallet:flow.checkoutWallet, twitterId:flow.twitterId,accountId:flow.accountId});
             }
             return fail('expired', 410);
         });

@@ -6,6 +6,7 @@ import html
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 from http import HTTPStatus
@@ -44,7 +45,13 @@ def build():
         staging = Path(directory)
         project = staging / "project"
         output = staging / "output"
-        shutil.copytree(ROOT / "project", project, ignore=shutil.ignore_patterns(".godot"))
+        source = ROOT / "project"
+        # Reuse imported assets in an isolated APFS clone on the development Mac.
+        # Godot still scans and imports changed resources before exporting.
+        if sys.platform == "darwin" and (source / ".godot/imported").is_dir():
+            subprocess.run(["/bin/cp", "-cR", str(source), str(project)], check=True)
+        else:
+            shutil.copytree(source, project, ignore=shutil.ignore_patterns(".godot"))
         output.mkdir()
         command = [executable, "--headless", "--path", str(project)]
         subprocess.run([*command, "--import"], check=True)
@@ -56,7 +63,15 @@ def build():
         for file in output.iterdir():
             if file.name != "index.html" and file.is_file():
                 shutil.copy2(file, DIST / file.name)
-        shutil.copy2(output / "index.html", DIST / "index.html")
+        entry = (output / "index.html").read_text()
+        start = "engine.startGame({"
+        if entry.count(start) != 1 or entry.count("}).then(() => {") != 1:
+            raise RuntimeError("无法识别 Godot Web 入口，请检查导出模板。")
+        entry = entry.replace('<script src="index.js">', '<script src="native-studio.js"></script><script src="index.js">')
+        entry = entry.replace(start, "window.prepareNativeStudioGame().then(() => engine.startGame({")
+        entry = entry.replace("}).then(() => {", "})).then(() => {")
+        shutil.copy2(ROOT / "server/public/native-studio.js", DIST / "native-studio.js")
+        (DIST / "index.html").write_text(entry)
 
 
 def serve():
