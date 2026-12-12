@@ -25,6 +25,10 @@ test('login binds the redirect to the originating browser, and two players excha
         GAME_ASSETS: {fetch: async request => new URL(request.url).pathname.endsWith('.html')
             ? new Response('<html><head></head><body></body></html>') : new Response(new Uint8Array([1, 2, 3]))}};
     t.mock.method(globalThis, 'fetch', async (url, init) => {
+        url = String(url);
+        if (url === env.TAGAI_API + '/tagclaw/desktop/code') return Response.json({code:'b'.repeat(64)});
+        if (url === env.TAGAI_API + '/tagclaw/desktop/exchange') return Response.json({token:'c'.repeat(64), account:{id:'17'}});
+        if (url === env.TAGAI_API + '/tagclaw/desktop/session') return new Response(null,{status:204});
         if (url.startsWith(env.TAGAI_API + '/user/getUserProfile?')) {
             const id = new URL(url).searchParams.get('twitterId');
             return Response.json({twitterId:id === '3' ? 'different' : id,twitterName:id === '1' ? '小智' : '',twitterUsername:'trainer'+id,walletType:id==='4'?0:1,ethAddr:'0x'+'ef'.repeat(20)});
@@ -69,6 +73,18 @@ test('login binds the redirect to the originating browser, and two players excha
         assert.equal((await call('/auth/finish', 'POST', {code}, env.GAME_ORIGIN, flowCookie)).status, 410);
         return finish.headers.getSetCookie()[0].split(';')[0];
     }
+
+    const nativeStart = await call('/auth/start','POST',{action:'native',installed:true},env.GAME_ORIGIN);
+    const nativeFlow = new URL((await nativeStart.json()).login).searchParams.get('state');
+    const cookies = nativeStart.headers.getSetCookie().map(v=>v.split(';')[0]).join('; ');
+    assert.equal((await call('/auth/app-finish','POST',null,env.GAME_ORIGIN,cookies)).status,202);
+    assert.equal((await call('/auth/authorize','POST',{flow:nativeFlow,twitterId:'1',accessToken:'test',privyAccessToken:'test'},env.TAGAI_ORIGIN)).status,200);
+    const nativeFinish = await call('/auth/app-finish','POST',null,env.GAME_ORIGIN,cookies);
+    assert.deepEqual(await nativeFinish.json(),{action:'native',accountId:'17'});
+    const nativeSession = nativeFinish.headers.getSetCookie()[0].split(';')[0];
+    const nativePlayer = await (await call('/api/session','GET',null,undefined,nativeSession)).json();
+    assert.equal(nativePlayer.address,'0x'+'ab'.repeat(20));
+    assert.match(nativePlayer.player,/^[0-9a-f]{64}$/);
 
     for (const path of ['/game','/game/']) assert.equal((await call(path)).headers.get('Location'),'/');
     assert.equal((await call('/checkout')).status,200);

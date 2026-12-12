@@ -1,3 +1,4 @@
+import {nativeAccountId} from "./native-account.mjs";
 import {collection} from './collection.mjs';
 import {walletAssets} from './wallet-assets.mjs';
 import {expireMatches} from './pvp-match.mjs';
@@ -313,7 +314,7 @@ export default {
         if (path === '/auth/start' && req.method === 'POST' && origin === env.GAME_ORIGIN) {
             if (!ready) return json({error: 'login_unavailable'}, 503);
             const {action, installed, reconnect} = await body(req, 1024).catch(() => ({}));
-            if (!['menu', 'new_game', 'continue', 'cloud', 'collection', 'trial', 'checkout', 'wallet'].includes(action)) return json({error: 'invalid_action'}, 400);
+            if (!['menu', 'new_game', 'continue', 'cloud', 'collection', 'trial', 'checkout', 'wallet', 'native'].includes(action)) return json({error: 'invalid_action'}, 400);
             if (action === 'checkout' && env.TAGAI_NFT_CHECKOUT !== 'enabled') return json({error:'checkout_unavailable'},503);
             if (session && action === 'checkout' && reconnect !== true) {
                 const checkout = checkoutFor(env,session.wallet ?? session.checkoutWallet);
@@ -321,7 +322,7 @@ export default {
             }
             if (session && action === 'wallet' && walletPage(session.wallet ?? session.checkoutWallet))
                 return json({authenticated:true,checkout:walletPage(session.wallet ?? session.checkoutWallet)});
-            if (session && !['checkout','wallet'].includes(action) && (action !== 'menu' || session.wallet || session.checkoutWallet)) return json({authenticated: true});
+            if (session && !['checkout','wallet','native'].includes(action) && (action !== 'menu' || session.wallet || session.checkoutWallet)) return json({authenticated: true});
             const flow = crypto.randomUUID();
             const appKey = installed === true && !['checkout','wallet'].includes(action) ? crypto.randomUUID() : null;
             const created = await state(env, 'auth:' + flow).fetch('https://state/start', {
@@ -369,8 +370,9 @@ export default {
                 }
                 if (['menu','wallet','checkout'].includes(flowInfo.action) && !wallet && !checkoutWallet)
                     return json({error:'wallet_pending'},401,cors);
+                const accountId = flowInfo.action === 'native' ? await nativeAccountId(env.TAGAI_API,twitterId,accessToken) : undefined;
                 const code = crypto.randomUUID();
-                const stored = await flowState.fetch('https://state/issue', {method: 'POST', body: JSON.stringify({player, code, wallet, checkoutWallet, twitterId})});
+                const stored = await flowState.fetch('https://state/issue', {method: 'POST', body: JSON.stringify({player, code, wallet, checkoutWallet, twitterId, accountId})});
                 return stored.ok ? json({code}, 200, cors) : json({error: 'expired'}, 410, cors);
             } catch {
                 return json({error: 'identity_unavailable'}, 502, cors);
@@ -388,11 +390,11 @@ export default {
             });
             if (consumed.status === 202) return json({pending: true}, 202);
             if (!consumed.ok) return json({error: 'expired'}, 410);
-            const { player, action, wallet, checkoutWallet, twitterId } = await consumed.json();
+            const { player, action, wallet, checkoutWallet, twitterId, accountId } = await consumed.json();
             const age = 86400;
-            const serialized = base64(enc.encode(JSON.stringify({player, wallet, checkoutWallet, twitterId, exp: Date.now() + age * 1000})));
+            const serialized = base64(enc.encode(JSON.stringify({player, wallet, checkoutWallet, twitterId, accountId, exp: Date.now() + age * 1000})));
             const sig = base64(await crypto.subtle.sign('HMAC', await signKey(env), enc.encode(serialized)));
-            const response = action === 'wallet' ? json({action,checkout:walletPage(wallet ?? checkoutWallet)}) : action === 'checkout' ? json({action,checkout:checkoutFor(env,wallet ?? checkoutWallet)}) : json({action});
+            const response = action === 'wallet' ? json({action,checkout:walletPage(wallet ?? checkoutWallet)}) : action === 'checkout' ? json({action,checkout:checkoutFor(env,wallet ?? checkoutWallet)}) : json(action === 'native' ? {action,accountId} : {action});
             response.headers.append('Set-Cookie', cookie(sessionName, serialized + '.' + sig, age));
             response.headers.append('Set-Cookie', cookie(flowName, '', 0));
             if (appFinish) response.headers.append('Set-Cookie', cookie(appKeyName, '', 0));

@@ -7,7 +7,7 @@ var baseline := ""
 var notified_epoch := 0
 
 func supported() -> bool:
-	return OS.has_feature("web") and str(JavaScriptBridge.eval("location.hostname")) == "pokemon.tagai.fun"
+	return OS.has_feature("web") and bool(JavaScriptBridge.eval("location.hostname === 'pokemon.tagai.fun' || window.aiproNative === true"))
 
 func safe() -> bool:
 	return SaveGame.can_autosave() and not Game.daily_build and BattleTower.story_state == null
