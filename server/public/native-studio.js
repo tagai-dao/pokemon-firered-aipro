@@ -8,8 +8,40 @@ window.prepareNativeStudioGame = async function () {
         throw Error("游戏账号尚未连接，请返回作品页重新授权。");
     window.aiproNative = true;
     window.aiproPlayer = session.body.player;
-    window.aiproOpenDrawPanel = () => backend.openGacha().catch(console.error);
-    window.aiproDrawPanelOpen = () => false;
+    const address = /^0x[0-9a-f]{40}$/i.test(session.body.address) ? session.body.address : "";
+    const shortAddress = address && address.slice(0,8)+"…"+address.slice(-6);
+    function notice(message) {
+        const dialog = document.createElement("dialog");
+        dialog.style.cssText = "max-width:min(80vw,390px);border:2px solid #546777;border-radius:12px;padding:22px;color:#233747;background:#fffdf1;font:16px/1.65 system-ui";
+        dialog.textContent = message;
+        const button = document.createElement("button");
+        button.textContent = "返回游戏";
+        button.style.cssText = "display:block;margin:16px auto 0;padding:8px 20px;font:inherit;cursor:pointer";
+        button.onclick = () => dialog.close();
+        dialog.append(button);
+        document.body.append(dialog);
+        dialog.onclose = () => dialog.remove();
+        dialog.showModal();
+    }
+    window.aiproLogout = () => {
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        notice("请先保存进度，再点击 TagClaw 页面顶部的「退出游戏登录」完成退出。");
+    };
+    let opening = false;
+    window.aiproOpenDrawPanel = async () => {
+        if (opening) return;
+        opening = true;
+        try {
+            if (document.fullscreenElement) await document.exitFullscreen();
+            await backend.openGacha();
+            notice("请点击游戏上方的「打开 NFT Gacha 商铺」，在商铺确认抽取。返回游戏后可在钱包刷新收藏卡。");
+        } catch (error) {
+            notice("无法打开 NFT Gacha 商铺。" + (error.message || "请检查钱包绑定后重试。"));
+        } finally {
+            opening = false;
+        }
+    };
+    window.aiproDrawPanelOpen = () => opening;
     const fetchResource = window.fetch.bind(window);
     window.fetch = async (input, init) => {
         const url = new URL(input instanceof Request ? input.url : input,location.href);
@@ -18,6 +50,12 @@ window.prepareNativeStudioGame = async function () {
         const request = new Request(input,init);
         const text = request.body ? await request.text() : "";
         const result = await backend.request(request.method,url.pathname+url.search,text ? JSON.parse(text) : {});
+        if (result.code === 200 && url.pathname === "/api/session" && url.searchParams.has("profile")) {
+            const account = await window.TagClawPlayer.tagai?.getAccount().catch(() => null);
+            result.body.displayName = account?.name || result.body.displayName || account?.id || shortAddress;
+        }
+        if (result.code === 200 && url.pathname === "/api/wallet/assets" && shortAddress)
+            result.body.owner = shortAddress;
         return Response.json(result.body,{status:result.code});
     };
 };

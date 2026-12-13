@@ -61,19 +61,27 @@ static func _read_wallet(assets: Label, page: int) -> void:
 		assets.text = "请登录已绑定钱包的 TagAI 账号。" if reply.code == 401 else "资产暂时无法读取，可刷新或返回。"
 		return
 	var data: Dictionary = reply.body
+	var owner := str(data.get("owner", ""))
+	if owner.is_empty():
+		var session: Dictionary = await Net.api.call(HTTPClient.METHOD_GET, "/api/session", {})
+		if not is_instance_valid(assets) or assets.is_queued_for_deletion(): return
+		var address := str(session.body.get("address", ""))
+		if address.length() == 42:
+			owner = address.left(8) + "…" + address.right(6)
+	var heading := "钱包　" + owner + "\n" if not owner.is_empty() else ""
 	assets.set_meta("pages", ceili(float(data.collection) / 3))
 	if page < 0:
-		assets.text = "BNB　%s\n$AIPRO　%s\nAIPRO NFT　%s 枚\nRenaiss 收藏卡（含宝可梦）　%s 张" % [
+		assets.text = heading + "BNB　%s\n$AIPRO　%s\nAIPRO NFT　%s 枚\nRenaiss 收藏卡（含宝可梦）　%s 张" % [
 			data.bnb, data.aipro, data.nfts, data.collection]
 		return
 	assets.set_meta("page", data.page)
 	if data.cards.is_empty():
-		assets.text = "这个钱包暂无收藏卡。"
+		assets.text = heading + "这个钱包暂无收藏卡。"
 		return
 	var labels := PackedStringArray(["收藏卡　第 %d / %d 页" % [int(data.page) + 1, ceili(float(data.collection) / 3)]])
 	for token in data.cards:
 		labels.append("Token　%s…%s" % [str(token).left(9), str(token).right(6)] if str(token).length() > 18 else "Token　" + str(token))
-	assets.text = "\n".join(labels)
+	assets.text = heading + "\n".join(labels)
 	for i in data.cards.size():
 		var metadata: Dictionary = await Net.api.call(HTTPClient.METHOD_GET, "/api/gacha/card?id=" + str(data.cards[i]), {})
 		if not is_instance_valid(assets) or assets.is_queued_for_deletion():
@@ -81,4 +89,4 @@ static func _read_wallet(assets: Label, page: int) -> void:
 		var display_name := str(metadata.body.get("name", "")).strip_edges()
 		if metadata.code == 200 and display_name != "" and display_name != "<null>":
 			labels[i + 1] = display_name.left(42) + "　" + str(data.cards[i]).right(6)
-			assets.text = "\n".join(labels)
+			assets.text = heading + "\n".join(labels)

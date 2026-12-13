@@ -119,7 +119,7 @@ func _init() -> void :
 		_account.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		col.add_child(_account)
 		col.move_child(_account, 0)
-		var logout := PkOptionRow.make("Log out", PkOptionRow.Kind.ACTION, 0)
+		var logout := PkOptionRow.make("退出游戏登录", PkOptionRow.Kind.ACTION, 0)
 		logout.activated.connect(func(): JavaScriptBridge.eval("window.aiproLogout()"))
 		rows.append(logout)
 	for r in rows:
@@ -170,6 +170,7 @@ func _refresh_display_info(_key: = "") -> void :
 func _refresh_account() -> void:
 	_account.text = "正在读取 TagAI 账户…"
 	var reply: Dictionary = await Net.api.call(HTTPClient.METHOD_GET, "/api/session?profile=1", {})
+	if not is_instance_valid(_account): return
 	var profile: Dictionary = reply.get("body", {})
 	var display_name = profile.get("displayName")
 	if display_name is String and not display_name.is_empty():
