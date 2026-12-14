@@ -7,7 +7,7 @@ shader_type spatial;
 render_mode diffuse_lambert;
 #include "res://shaders/weather_common.gdshaderinc"
 
-uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float tiles_per_meter = 0.5;
 uniform vec3 tint_a : source_color = vec3(1.0, 1.0, 0.92);
 uniform vec3 tint_b : source_color = vec3(0.78, 0.9, 0.78);
@@ -65,18 +65,19 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 uv = world_pos.xz * tiles_per_meter;
-	// Smooth bilinear sampling + multi-octave micro-grass blade detail (replaces blocky pixel ground).
-	vec3 c = texture(albedo_tex, uv).rgb;
-	float micro1 = noise(world_pos.xz * 7.5);
-	float micro2 = noise(world_pos.xz * 21.0 + 13.7);
-	float blade_detail = (micro1 * 0.65 + micro2 * 0.35) - 0.5;
-	c *= 1.0 + blade_detail * 0.22;
-	c = mix(c, vec3(dot(c, vec3(0.299, 0.587, 0.114))), desaturate);
+	vec2 uv = world_pos.xz * tiles_per_meter * 0.72;
+	// Dual-scale rotated anti-tiling on crisp 1024x1024 grass texture (zero pixel blocks, zero blur).
+	vec2 uv_rot = mat2(vec2(0.8746, 0.4848), vec2(-0.4848, 0.8746)) * (uv * 0.63 + vec2(0.37, 0.71));
+	float anti_tile = smoothstep(0.25, 0.75, noise(world_pos.xz * 0.14 + 5.3));
+	vec3 c_main = texture(albedo_tex, uv).rgb;
+	vec3 c_alt = texture(albedo_tex, uv_rot).rgb;
+	vec3 c = mix(c_main, c_alt, anti_tile * 0.35);
+	float tex_luma = dot(c, vec3(0.299, 0.587, 0.114));
+	c = mix(c, vec3(tex_luma), desaturate);
 	float n1 = noise(world_pos.xz * noise_scale);
 	float n2 = noise(world_pos.xz * noise_scale * 3.7 + 17.0);
 	vec3 tint = mix(tint_b, tint_a, smoothstep(0.3, 0.7, n1));
-	tint = mix(tint, tint_c, smoothstep(0.62, 0.85, n2) * 0.6);
+	tint = mix(tint, tint_c, smoothstep(0.62, 0.85, n2) * 0.55);
 	ALBEDO = c * tint;
 	if (biome_strength > 0.0) {
 		float biome = clamp((biome_z.x - dot(world_pos.xz, biome_axis)) / max(biome_z.x - biome_z.y, 0.01), 0.0, 1.0);
@@ -88,63 +89,61 @@ void fragment() {
 		ALBEDO = mix(ALBEDO, limestone_soil, gravel);
 	}
 	if (patch_strength > 0.0) {
-		vec2 pixel = floor(world_pos.xz * 16.0) / 16.0;
-		float patches = floor(noise(pixel * 0.28 + 91.0) * 6.0) / 5.0;
+		float patches = noise(world_pos.xz * 0.28 + 91.0);
 		ALBEDO *= 1.0 + (patches - 0.5) * patch_strength;
 	}
 	// Turf continues onto the rounded shoulder and rises from the foot in irregular patches.
 	// At both mesh joints this is EXACTLY the same world-projected grass as the flat lawn.
 	if (bank_mask > 0.001) {
-		vec2 pixel = floor(world_pos.xz*16.0)/16.0;
-		float breakup = noise(pixel*4.5+31.0)-0.5;
-		float fine = noise(pixel*11.0+7.0)-0.5;
+		vec2 p_bank = world_pos.xz;
+		float breakup = noise(p_bank*4.5+31.0)-0.5;
+		float fine = noise(p_bank*11.0+7.0)-0.5;
 		float edge = bank_height + breakup*0.18 + fine*0.08;
 		float green = max(smoothstep(0.62,0.94,edge),1.0-smoothstep(0.03,0.34,edge));
 		green = max(green,smoothstep(0.98,1.0,bank_height));
 		green = max(green,1.0-smoothstep(0.0,0.025,bank_height));
-		float earth_noise = noise(vec2(pixel.x*2.7+pixel.y*.6,world_pos.y*3.0)+8.0);
+		float earth_noise = noise(vec2(p_bank.x*2.7+p_bank.y*.6,world_pos.y*3.0)+8.0);
 		vec3 earth = mix(vec3(0.42,0.26,0.17),vec3(0.70,0.47,0.30),earth_noise);
-		earth = floor(earth*24.0+0.5)/24.0;
 		ALBEDO = mix(earth,ALBEDO,green);
 	}
 	if (rock_cover > 0.0 && !fractured_rock) {
-		vec2 pixel = floor(world_pos.xz*16.0)/16.0;
-		float grain = floor(noise(pixel*.85+5.0)*6.0)/5.0;
-		vec2 cell=rock_cell(pixel*.55);
+		vec2 p_rock = world_pos.xz;
+		float grain = noise(p_rock*.85+5.0);
+		vec2 cell=rock_cell(p_rock*.55);
 		vec3 limestone = mix(vec3(.62,.57,.48),vec3(.79,.73,.62),cell.x);
 		limestone *= mix(.78,1.0,cell.y)*(.96+.06*grain);
-		float moss=smoothstep(.54,.77,noise(pixel*.33+81.0))*(1.0-cell.y)*.7;
+		float moss=smoothstep(.54,.77,noise(p_rock*.33+81.0))*(1.0-cell.y)*.7;
 		limestone=mix(limestone,vec3(.31,.39,.17),moss);
 		float cover = smoothstep(.04,.7,world_pos.y)*rock_cover;
 		ALBEDO = mix(ALBEDO,limestone,cover);
 	}
 	if (fractured_rock) {
-		vec2 pixel=floor(world_pos.xz*16.0)/16.0;
+		vec2 p_fr = world_pos.xz;
 		float side=1.0-smoothstep(.35,.85,abs(world_normal.y));
-		vec2 stone_uv=mix(pixel,vec2(pixel.x+pixel.y*.61,world_pos.y*2.8),side);
+		vec2 stone_uv=mix(p_fr,vec2(p_fr.x+p_fr.y*.61,world_pos.y*2.8),side);
 		vec2 warp=vec2(noise(stone_uv*.47+13.0),noise(stone_uv*.63+49.0))-.5;
 		vec2 warped=stone_uv+warp*1.6;
-		float grain=floor(noise(warped*7.0+7.0)*5.0)/4.0;
+		float grain=noise(warped*7.0+7.0);
 		float patches=noise(warped*.8+27.0);
-		float layers=floor(noise(warped*2.2+11.0)*5.0)/4.0;
+		float layers=noise(warped*2.2+11.0);
 		vec3 stone=mix(vec3(.48,.42,.33),vec3(.83,.76,.63),patches*.45+layers*.35+grain*.2);
 		// Sparse interrupted fractures, rather than a closed network of paving joints.
 		float seam=1.0-smoothstep(.012,.04,abs(noise(warped*.65+31.0)-.50));
 		seam*=smoothstep(.42,.68,noise(warped*1.8+51.0));
 		stone*=1.0-seam*.22;
-		float edge_patches=smoothstep(.32,.64,noise(pixel*.85+19.0));
+		float edge_patches=smoothstep(.32,.64,noise(p_fr*.85+19.0));
 		float green=rim_edge*edge_patches*(1.0-side);
-		green=max(green,seam*smoothstep(.55,.75,noise(pixel*.8+71.0))*.65);
+		green=max(green,seam*smoothstep(.55,.75,noise(p_fr*.8+71.0))*.65);
 		vec3 moss=mix(vec3(.24,.35,.08),vec3(.46,.56,.16),grain);
 		ALBEDO=mix(stone,moss,green);
 	}
-	// Subtle analytic PBR micro-normal perturbation so grass & soil catch directional light naturally.
-	float eps = 0.08;
-	float h0 = noise(world_pos.xz * 8.5);
-	float hx = noise((world_pos.xz + vec2(eps, 0.0)) * 8.5) - h0;
-	float hz = noise((world_pos.xz + vec2(0.0, eps)) * 8.5) - h0;
-	NORMAL = normalize(NORMAL + vec3(-hx * 1.4, 0.0, -hz * 1.4));
-	ROUGHNESS = clamp(0.84 - blade_detail * 0.12, 0.72, 0.94);
+	// Crisp PBR micro-normal derived directly from the 1024x1024 grass blade luminance gradient.
+	vec2 tex_step = vec2(0.0025, 0.0);
+	float h_c = dot(c_main, vec3(0.299, 0.587, 0.114));
+	float h_x = dot(texture(albedo_tex, uv + tex_step.xy).rgb, vec3(0.299, 0.587, 0.114)) - h_c;
+	float h_z = dot(texture(albedo_tex, uv + tex_step.yx).rgb, vec3(0.299, 0.587, 0.114)) - h_c;
+	NORMAL = normalize(NORMAL + vec3(-h_x * 2.2, 0.0, -h_z * 2.2));
+	ROUGHNESS = clamp(0.86 - (h_c - 0.35) * 0.25, 0.74, 0.94);
 	vec4 w = weather_at(world_pos);
 	weather_surface(ALBEDO, ROUGHNESS, 1.0, w, 1.0);
 	SPECULAR = mix(0.18, 0.35, w.r);

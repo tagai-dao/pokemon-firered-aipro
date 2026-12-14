@@ -8,7 +8,7 @@ render_mode diffuse_lambert;
 uniform sampler2D mask_tex : filter_linear, repeat_disable;
 uniform vec2 mask_origin;   // world (x, z) of the mask's first pixel corner
 uniform vec2 mask_size;     // metres covered (x, z)
-uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool use_tex = false;
 uniform float tex_scale = 0.5;
 uniform vec3 path_tint : source_color = vec3(1.0, 1.0, 1.0);
@@ -35,9 +35,8 @@ float road_mask(vec2 p) {
 	if (baked_contour) {
 		return texture(mask_tex, (p - mask_origin) / mask_size).r;
 	}
-	vec2 pixel = floor(p * 16.0) / 16.0;
-	vec2 warp = vec2(dirt_noise(pixel * 1.15), dirt_noise(pixel * 1.15 + 31.0)) - vec2(0.5);
-	warp += (vec2(dirt_noise(pixel * 3.8 + 7.0), dirt_noise(pixel * 3.8 + 17.0)) - vec2(0.5)) * 0.4;
+	vec2 warp = vec2(dirt_noise(p * 1.15), dirt_noise(p * 1.15 + 31.0)) - vec2(0.5);
+	warp += (vec2(dirt_noise(p * 3.8 + 7.0), dirt_noise(p * 3.8 + 17.0)) - vec2(0.5)) * 0.4;
 	float result = texture(mask_tex, (p + warp * edge_warp - mask_origin) / mask_size).r;
 	for (int i = 0; i < 8; i++) {
 		if (i >= join_count) { break; }
@@ -63,22 +62,36 @@ void fragment() {
 			end_fade = min(end_fade, smoothstep(-0.1, path_end_sizes[i].y, remaining));
 		}
 	}
-	// Pixel-sized coverage blends the dirt into the real lawn without a transparent plane.
-	if (dirt_hash(floor(world_pos.xz * 16.0) + 47.0) > end_fade) { discard; }
-	// Blade tips: thin in x, long in z (the camera looks north) -> ragged grass over the edge.
-	float blade = dirt_noise(world_pos.xz * vec2(8.0, 5.0));
+	// Smooth organic dither fade into the lawn without chunky pixel blocks.
+	if (dirt_noise(world_pos.xz * 18.0 + 47.0) > end_fade) { discard; }
+	// Fine organic grass-over-edge transition.
+	float blade = dirt_noise(world_pos.xz * vec2(12.0, 8.0));
 	if (m < 0.44 + blade * 0.14) {
 		discard;
 	}
 	vec3 c = mix(dirt_color(world_pos.xz), path_tint, path_mix);
+	vec2 p_uv = world_pos.xz * tex_scale;
+	float tex_h = 0.5;
+	float gx = 0.0;
+	float gz = 0.0;
 	if (use_tex) {
-		c *= texture(albedo_tex, world_pos.xz * tex_scale).rgb * 1.6;
+		vec2 p_uv_rot = mat2(vec2(0.866, 0.5), vec2(-0.5, 0.866)) * (p_uv * 0.67 + vec2(0.29, 0.61));
+		float anti = smoothstep(0.25, 0.75, dirt_noise(world_pos.xz * 0.16 + 11.7));
+		vec3 t_main = texture(albedo_tex, p_uv).rgb;
+		vec3 t_alt = texture(albedo_tex, p_uv_rot).rgb;
+		vec3 tex_c = mix(t_main, t_alt, anti * 0.32);
+		// Blend crisp 1024x1024 gravel/earth texture with macro dirt variation while keeping rich brightness.
+		c = mix(c * tex_c * 1.38, tex_c * path_tint, path_mix * 0.5);
+		vec2 step_uv = vec2(0.0022, 0.0);
+		tex_h = dot(t_main, vec3(0.299, 0.587, 0.114));
+		gx = dot(texture(albedo_tex, p_uv + step_uv.xy).rgb, vec3(0.299, 0.587, 0.114)) - tex_h;
+		gz = dot(texture(albedo_tex, p_uv + step_uv.yx).rgb, vec3(0.299, 0.587, 0.114)) - tex_h;
 	}
 	if (biome_strength > 0.0) {
 		float biome = smoothstep(0.0, 1.0, clamp((biome_z.x - world_pos.z) / max(biome_z.x - biome_z.y, 0.01), 0.0, 1.0)) * biome_strength;
 		c = mix(c, vec3(dot(c, vec3(0.299, 0.587, 0.114))) * vec3(1.08, 1.04, 0.96), biome * 0.8);
 	}
-	ALBEDO = c * mix(0.85, 1.0, smoothstep(0.3, 0.8, m));
+	ALBEDO = c * mix(0.86, 1.0, smoothstep(0.3, 0.8, m));
 	if (edge_depth > 0.0) {
 		float connected = 0.0;
 		for (int i = 0; i < 8; i++) {
@@ -97,15 +110,9 @@ void fragment() {
 		float lip = (1.0 - smoothstep(0.36, 0.68, m)) * 0.07;
 		ALBEDO += vec3(0.20, 0.25, 0.09) * lip;
 	}
-	// Fine pebble & compacted soil micro-grain + subtle normal relief for PBR dirt paths.
-	float pebble = dirt_noise(world_pos.xz * 14.0 + 3.1);
-	float grit = dirt_noise(world_pos.xz * 32.0 + 19.4);
-	float soil_h = pebble * 0.65 + grit * 0.35;
-	ALBEDO *= 0.90 + soil_h * 0.22;
-	float gx = dirt_noise((world_pos.xz + vec2(0.06, 0.0)) * 14.0 + 3.1) - pebble;
-	float gz = dirt_noise((world_pos.xz + vec2(0.0, 0.06)) * 14.0 + 3.1) - pebble;
-	NORMAL = normalize(NORMAL + vec3(-gx * 1.8, 0.0, -gz * 1.8));
-	ROUGHNESS = clamp(0.86 - pebble * 0.14, 0.70, 0.94);
+	// Crisp PBR normal relief driven by the 1024x1024 pebble/gravel texture gradient.
+	NORMAL = normalize(NORMAL + vec3(-gx * 2.8, 0.0, -gz * 2.8));
+	ROUGHNESS = clamp(0.86 - (tex_h - 0.5) * 0.28, 0.68, 0.94);
 	vec4 w = weather_at(world_pos);
 	weather_surface(ALBEDO, ROUGHNESS, 1.0, w, 1.0);
 	SPECULAR = mix(0.16, 0.38, w.r);
