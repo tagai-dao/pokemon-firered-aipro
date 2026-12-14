@@ -203,16 +203,26 @@ void fragment() {
 	vec3 col = mix(water, land, shore);
 	float backwash = -0.14 - (0.5 + 0.5 * sin(TIME * 1.4 + warp_wave * 4.0)) * 0.32;
 	float foam_line = 1.0 - smoothstep(0.025, 0.16, abs(d - backwash));
-	col = mix(col, vec3(0.75, 0.94, 0.97), foam_line * (0.24 + 0.56 * glints) * foam * edge_w);
+	float bank_foam = max(edge_w, 0.48);
+	col = mix(col, vec3(0.78, 0.95, 0.98), foam_line * (0.28 + 0.58 * glints) * foam * bank_foam);
+
+	// Dynamic crossed-wave normal ripples so sun, moon, and streetlamps shimmer across the water.
+	float wet_mask = 1.0 - shore;
+	float ripple_x = cos(dot(at, vec2(2.10, 0.95)) - TIME * 1.5 + warp_wave * 2.2) * 0.055
+		- cos(dot(at, vec2(-1.06, 2.45)) + TIME * 1.15 + warp_wave * 1.9) * 0.035;
+	float ripple_z = cos(dot(at, vec2(2.10, 0.95)) - TIME * 1.5 + warp_wave * 2.2) * 0.028
+		+ cos(dot(at, vec2(-1.06, 2.45)) + TIME * 1.15 + warp_wave * 1.9) * 0.055;
+	NORMAL = normalize(NORMAL + vec3(ripple_x, 0.0, ripple_z) * wet_mask);
 
 	ALBEDO = col;
 	// The sunset sky's magenta ambient (violet zenith + orange horizon) turns the blue water purple.
 	// A faint self-lit base scaled by the sky's brightness keeps the water's own blue readable while
 	// night stays dark; a cyan push scaled by how warm the sun is counters the magenta at sunset.
 	float sky_lum = dot(sky_top, vec3(0.2126, 0.7152, 0.0722));
-	EMISSION = col * (0.03 + 0.17 * clamp(sky_lum / 0.55, 0.0, 1.0))
-		+ vec3(0.0, 0.07, 0.05) * pow(clamp((sun_color.r - sun_color.g) * 2.0, 0.0, 1.0), 3.0);
-	ROUGHNESS = mix(water_roughness, beach_roughness, shore);
-	SPECULAR = mix(water_specular, beach_specular, shore);
+	EMISSION = col * (0.04 + 0.18 * clamp(sky_lum / 0.55, 0.0, 1.0))
+		+ vec3(0.0, 0.07, 0.05) * pow(clamp((sun_color.r - sun_color.g) * 2.0, 0.0, 1.0), 3.0)
+		+ vec3(0.18, 0.30, 0.36) * glints * wet_mask * 0.35;
+	ROUGHNESS = mix(0.14, beach_roughness, shore);
+	SPECULAR = mix(0.68, beach_specular, shore);
 	METALLIC = mix(water_metal, 0.0, shore);
 }

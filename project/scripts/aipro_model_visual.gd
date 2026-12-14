@@ -18,19 +18,31 @@ const MODELS := {
 }
 const LETS_GO_CAST := {
 	"field_aide": "scientist",
+	"field_biker": "roughneck",
 	"field_bill": "bill",
 	"field_blaine": "blaine",
 	"field_blue": "blue",
 	"field_brock": "brock",
+	"field_bug_catcher": "bug_catcher",
+	"field_camper": "camper",
+	"field_channeler": "channeler",
 	"field_clerk": "clerk_male",
+	"field_elder": "gentleman",
 	"field_erika": "erika",
 	"field_giovanni_gym": "giovanni",
+	"field_kid": "youngster",
 	"field_koga": "koga",
 	"field_misty": "misty",
 	"field_nurse": "nurse_joy",
 	"field_oak": "oak",
+	"field_resident": "lass",
+	"field_rocket": "team_rocket_grunt_male",
+	"field_rocket_f": "team_rocket_grunt_female",
 	"field_sabrina": "sabrina",
 	"field_surge": "lt_surge",
+	"field_swimmer_f": "swimmer_female",
+	"field_swimmer_m": "swimmer_male",
+	"field_worker": "engineer",
 	"field_mother": "mother",
 	"field_captain": "captain",
 	"field_warden": "warden",
@@ -48,6 +60,8 @@ const DexData := preload("res://scripts/dex.gd")
 const RigMotion := preload("res://scripts/aipro_model_motion.gd")
 const Props := preload("res://scripts/world/props.gd")
 const CEL_SHADER := preload("res://shaders/aipro_character_cel.gdshader")
+static var _contact_shadow_mat: StandardMaterial3D
+static var _contact_shadow_mesh: PlaneMesh
 const SMALL_STANCE_HEIGHT := {
 	"Pidgey": 0.86, "Spearow": 0.87, "Rattata": 0.83,
 	"Caterpie": 0.69, "Weedle": 0.72,
@@ -77,6 +91,8 @@ var _prev_world_pos := Vector3.ZERO
 var _has_prev_world_pos := false
 var _move_speed := 0.0
 var _accel_pitch := 0.0
+var _idle_breath_t := 0.0
+var _base_pose_height := 0.0
 var display_height := 1.0
 var _rest_scale := Vector3.ONE
 var _rider: RefCounted
@@ -172,6 +188,7 @@ func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bound
 	_motion = RigMotion.new()
 	_motion.name = "Motion"
 	add_child(_motion)
+	_attach_contact_shadow()
 	_rest_scale = Vector3.ONE * size
 	scale = _rest_scale
 	var key := _pack_key(path)
@@ -269,6 +286,38 @@ func dress_collection(edition: String, token: String) -> void:
 	ornament.build(edition, token)
 
 
+func _attach_contact_shadow() -> void:
+	if _contact_shadow_mat == null:
+		var img := Image.create(64, 64, false, Image.FORMAT_RGBA8)
+		for y in 64:
+			for x in 64:
+				var dx := (float(x) + 0.5) / 32.0 - 1.0
+				var dy := (float(y) + 0.5) / 32.0 - 1.0
+				var r := sqrt(dx * dx + dy * dy)
+				var a := clampf(1.0 - smoothstep(0.18, 1.0, r), 0.0, 1.0)
+				a = a * a * 0.44
+				img.set_pixel(x, y, Color(0.06, 0.08, 0.14, a))
+		var tex := ImageTexture.create_from_image(img)
+		_contact_shadow_mat = StandardMaterial3D.new()
+		_contact_shadow_mat.albedo_texture = tex
+		_contact_shadow_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_contact_shadow_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_contact_shadow_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		_contact_shadow_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		_contact_shadow_mat.render_priority = -1
+		_contact_shadow_mesh = PlaneMesh.new()
+		_contact_shadow_mesh.size = Vector2(1.0, 1.0)
+	var disc := MeshInstance3D.new()
+	disc.name = "ContactShadow"
+	disc.mesh = _contact_shadow_mesh
+	disc.material_override = _contact_shadow_mat
+	disc.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var radius := 0.92 if _trainer_gait else 1.08
+	disc.scale = Vector3(radius, 1.0, radius)
+	disc.position = Vector3(0.0, 0.018, 0.0)
+	add_child(disc)
+
+
 func _calibrate_materials(model: Node3D) -> void:
 	for mesh: MeshInstance3D in Props.meshes(model):
 		if mesh.mesh == null:
@@ -299,23 +348,23 @@ func _calibrate_materials(model: Node3D) -> void:
 				cel.set_shader_parameter("spec_strength", 0.95)
 				cel.set_shader_parameter("rim_strength", 0.48)
 			elif mat_name.contains("hair"):
-				cel.set_shader_parameter("roughness_val", 0.46)
-				cel.set_shader_parameter("spec_strength", 0.52)
-				cel.set_shader_parameter("rim_strength", 0.44)
-			elif mat_name.contains("skin") or mat_name.contains("face") or mat_name.contains("mouth"):
-				cel.set_shader_parameter("roughness_val", 0.64)
-				cel.set_shader_parameter("spec_strength", 0.22)
+				cel.set_shader_parameter("roughness_val", 0.56)
+				cel.set_shader_parameter("spec_strength", 0.26)
 				cel.set_shader_parameter("rim_strength", 0.30)
+			elif mat_name.contains("skin") or mat_name.contains("face") or mat_name.contains("mouth"):
+				cel.set_shader_parameter("roughness_val", 0.72)
+				cel.set_shader_parameter("spec_strength", 0.12)
+				cel.set_shader_parameter("rim_strength", 0.22)
 				cel.set_shader_parameter("shadow_tint", Color(0.76, 0.56, 0.60))
 			elif _trainer_gait:
-				cel.set_shader_parameter("roughness_val", 0.74)
-				cel.set_shader_parameter("spec_strength", 0.24)
-				cel.set_shader_parameter("rim_strength", 0.36)
+				cel.set_shader_parameter("roughness_val", 0.78)
+				cel.set_shader_parameter("spec_strength", 0.16)
+				cel.set_shader_parameter("rim_strength", 0.26)
 			else:
 				# Vibrant Pokemon anime-PBR shading.
-				cel.set_shader_parameter("roughness_val", 0.60)
-				cel.set_shader_parameter("spec_strength", 0.36)
-				cel.set_shader_parameter("rim_strength", 0.42)
+				cel.set_shader_parameter("roughness_val", 0.64)
+				cel.set_shader_parameter("spec_strength", 0.24)
+				cel.set_shader_parameter("rim_strength", 0.30)
 			mesh.set_surface_override_material(surface, cel)
 
 
@@ -379,6 +428,7 @@ func set_pose_pitch(pitch: float) -> void:
 
 
 func set_pose_height(height: float) -> void:
+	_base_pose_height = height
 	_motion.position.y = height
 
 
@@ -413,19 +463,33 @@ func pose(direction: Vector3, clip: StringName, delta: float, progress := -1.0) 
 
 		var roll := 0.0
 		var lean := _accel_pitch
+		var stride_bounce := 0.0
+		var breath_scale_y := 1.0
 		if clip in [&"Walk", &"Run"] and _animation and _animation.current_animation == clip:
 			var phase := TAU * _animation.current_animation_position / maxf(_animation.current_animation_length, 0.01)
-			roll = sin(phase) * (0.055 if clip == &"Run" else 0.035) + _bank_roll * (1.28 if clip == &"Run" else 0.88)
-			lean += (0.125 if clip == &"Run" else 0.038)
+			var is_run := clip == &"Run"
+			roll = sin(phase) * (0.052 if is_run else 0.032) + _bank_roll * (1.28 if is_run else 0.88)
+			lean += (0.115 if is_run else 0.036)
+			# Athletic double-frequency vertical stride spring (purely on _motion.position.y, zero bone distortion).
+			if _base_pose_height <= 0.01:
+				stride_bounce = (0.038 if is_run else 0.018) * (0.5 - 0.5 * cos(2.0 * phase))
+			breath_scale_y = 1.0 + (0.014 if is_run else 0.007) * sin(2.0 * phase)
 			# Subtle speed-matched playback cadence so footsteps never look floaty.
-			var ref_speed := 6.2 if clip == &"Run" else 3.4
+			var ref_speed := 6.2 if is_run else 3.4
 			var speed_ratio := clampf(_move_speed / ref_speed, 0.82, 1.24) if _move_speed > 0.35 else 1.0
 			_animation.speed_scale = lerpf(_animation.speed_scale, speed_ratio, 1.0 - exp(-8.0 * delta))
 		elif _animation:
+			_idle_breath_t = fposmod(_idle_breath_t + delta, TAU * 100.0)
+			# Alive subtle idle breathing & gentle weight shift (safe whole-body motion).
+			roll = sin(_idle_breath_t * 0.85) * 0.012
+			breath_scale_y = 1.0 + sin(_idle_breath_t * 2.1) * 0.0085
 			_animation.speed_scale = lerpf(_animation.speed_scale, 1.0, 1.0 - exp(-10.0 * delta))
 		var blend := 1.0 - exp(-12.0 * delta)
 		rotation.z = lerpf(rotation.z, roll, blend)
 		rotation.x = lerpf(rotation.x, lean, blend)
+		_motion.position.y = lerpf(_motion.position.y, _base_pose_height + stride_bounce, blend)
+		var inv_xz := 1.0 / sqrt(clampf(breath_scale_y, 0.96, 1.04))
+		_motion.scale = _motion.scale.lerp(Vector3(inv_xz, breath_scale_y, inv_xz), blend)
 	if _animation == null or not _animation.has_animation(clip):
 		if _animation != null:
 			_animation.stop()

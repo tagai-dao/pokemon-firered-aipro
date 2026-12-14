@@ -297,11 +297,22 @@ def build_oaks_lab():
         add_cyl(col, f"Col_{cx}", (cx, -0.58, 0.24), 0.022, 0.020, 0.38, 10, m_panel)
     add_box(col, "EntryGlass", (0, -0.49, 0.25), (0.24, 0.03, 0.32), m_warm)
     add_box(col, "EntryFrame", (0, -0.50, 0.25), (0.018, 0.036, 0.33), m_steel)
-    # Ribbon laboratory windows
+    # Ribbon laboratory windows (front + left/right side walls for 360-degree detail)
     for wx in (-0.34, 0.34):
         for wz in (0.34, 0.55):
             add_box(col, f"WinF_{wx}_{wz}", (wx, -0.49, wz), (0.22, 0.028, 0.13), m_trim, bevel=0.004)
             add_box(col, f"WinG_{wx}_{wz}", (wx, -0.50, wz), (0.19, 0.018, 0.10), m_warm if wz < 0.4 else m_glass)
+    for side_x in (-0.495, 0.495):
+        out_x = side_x + (-0.012 if side_x < 0 else 0.012)
+        for wy in (-0.26, 0.18):
+            for wz in (0.34, 0.55):
+                add_box(col, f"WinS_{side_x}_{wy}_{wz}", (side_x, wy, wz), (0.028, 0.28, 0.13), m_trim, bevel=0.004)
+                add_box(col, f"WinSG_{side_x}_{wy}_{wz}", (out_x, wy, wz), (0.018, 0.24, 0.10), m_warm if wz < 0.4 else m_glass)
+        for py in (-0.44, -0.04, 0.42):
+            add_box(col, f"Pilaster_{side_x}_{py}", (side_x, py, 0.39), (0.036, 0.048, 0.58), m_panel, bevel=0.005)
+    # Iconic Pallet Town rooftop windmill cross-blades
+    add_box(col, "WindBladeA", (-0.34, 0.22, 0.97), (0.22, 0.014, 0.032), m_warm, rot=(0, 0.45, 0))
+    add_box(col, "WindBladeB", (-0.34, 0.22, 0.97), (0.22, 0.014, 0.032), m_warm, rot=(0, -1.12, 0))
 
     export_glb(os.path.join(OUT_DIR, "oaks_lab.glb"))
 

@@ -8,6 +8,10 @@ var _winged := false
 var _quadruped := false
 var _phase := 0.0
 var _idle_time := 0.0
+var _personality_seed := 0.0
+var _fidget_timer := 4.0
+var _fidget_kind := 0 # 0=none, 1=happy_hop, 2=curious_cock, 3=ear_chirp
+var _fidget_t := 0.0
 var _active := false
 var _stride_weight := 0.0
 
@@ -15,6 +19,11 @@ var _stride_weight := 0.0
 func bind(model: Node3D, winged: bool, profile := &"ground") -> void:
 	_profile = profile
 	_winged = winged
+	# Unique per-instance personality offset so nearby wild Pokemon never move in robotic lockstep.
+	_personality_seed = fposmod(float(get_instance_id() % 997) * 0.6180339, 1.0)
+	_idle_time = _personality_seed * TAU * 7.0
+	_phase = _personality_seed * TAU
+	_fidget_timer = 2.5 + _personality_seed * 4.5
 	var skeletons := model.find_children("*", "Skeleton3D", true, false)
 	if skeletons.is_empty():
 		return
@@ -128,6 +137,45 @@ func update_pose(clip: StringName, delta: float, progress: float) -> void:
 	var speed := 15.5 if running else (9.5 if moving else (12.5 if flying else 3.2))
 	_phase = fposmod(_phase + delta * speed, TAU)
 	_idle_time = fposmod(_idle_time + delta, TAU * 100.0)
+	# Organic ecological idle fidgets (playful hop, curious head-cock, ear twitch & chirp).
+	var fidget_hop := 0.0
+	var fidget_cock := 0.0
+	var fidget_chirp := 0.0
+	if not moving and not striking and not hurting:
+		if _fidget_kind == 0:
+			_fidget_timer -= delta
+			if _fidget_timer <= 0.0:
+				var pick := int(floor(fposmod(_idle_time * 3.17 + _personality_seed * 13.0, 3.0))) + 1
+				_fidget_kind = pick
+				_fidget_t = 0.0
+				_fidget_timer = 4.2 + fposmod(_idle_time * 1.73 + _personality_seed * 7.0, 4.8)
+		else:
+			_fidget_t += delta
+			if _fidget_kind == 1:
+				# Cute energetic double-hop with excited wing/tail flutter (~0.75s).
+				var u := _fidget_t / 0.75
+				if u >= 1.0:
+					_fidget_kind = 0
+				else:
+					fidget_hop = absf(sin(u * TAU)) * (1.0 - 0.35 * u)
+			elif _fidget_kind == 2:
+				# Curious animal head-cock & hold (~1.35s).
+				var u := _fidget_t / 1.35
+				if u >= 1.0:
+					_fidget_kind = 0
+				else:
+					var hold := smoothstep(0.0, 0.22, u) * (1.0 - smoothstep(0.75, 1.0, u))
+					var dir_s := 1.0 if fposmod(_idle_time, 2.0) > 1.0 else -1.0
+					fidget_cock = hold * dir_s
+			else:
+				# Quick playful ear-perk & chirp (~0.55s).
+				var u := _fidget_t / 0.55
+				if u >= 1.0:
+					_fidget_kind = 0
+				else:
+					fidget_chirp = sin(u * PI)
+	else:
+		_fidget_kind = 0
 	var wave := sin(_phase)
 	var diag_wave := sin(_phase + PI * 0.85)
 	_stride_weight = lerpf(_stride_weight, 1.0 if moving else 0.0, 1.0 - exp(-14.0 * delta))
@@ -139,10 +187,10 @@ func update_pose(clip: StringName, delta: float, progress: float) -> void:
 	var target_pos := Vector3.ZERO
 	var target_rot := Vector3.ZERO
 	var stretch_y := 1.0
-	var hop := wave * wave * (0.095 if running else 0.044) if moving else (0.008 * (1.0 + sin(_idle_time * 2.4)))
+	var hop := wave * wave * (0.095 if running else 0.044) if moving else (0.008 * (1.0 + sin(_idle_time * 2.4)) + fidget_hop * 0.14)
 	target_pos.y = hop + (wave * 0.065 if flying else 0.0)
-	target_rot.x = 0.22 * accent if striking else (-0.28 * impact if hurting else (0.06 if running else 0.0))
-	target_rot.z = (0.032 if _quadruped else 0.048) * wave * _stride_weight + (sin(_idle_time * 1.1) * 0.022 * (1.0 - _stride_weight))
+	target_rot.x = 0.22 * accent if striking else (-0.28 * impact if hurting else (0.06 if running else -fidget_hop * 0.08))
+	target_rot.z = (0.032 if _quadruped else 0.048) * wave * _stride_weight + (sin(_idle_time * 1.1) * 0.022 * (1.0 - _stride_weight)) + fidget_cock * 0.09
 	# Expressive volume-preserving elastic squash & stretch.
 	if striking:
 		stretch_y = 1.0 + 0.095 * accent
@@ -151,7 +199,7 @@ func update_pose(clip: StringName, delta: float, progress: float) -> void:
 	elif moving:
 		stretch_y = 1.0 + (0.045 if running else 0.024) * cos(2.0 * _phase) * _stride_weight
 	else:
-		stretch_y = 1.0 + sin(_idle_time * 2.4) * 0.022
+		stretch_y = 1.0 + sin(_idle_time * 2.4) * 0.022 + fidget_hop * 0.085
 	match _profile:
 		&"hover":
 			target_pos.y = 0.028 * (1.0 + wave)
@@ -218,7 +266,7 @@ func update_pose(clip: StringName, delta: float, progress: float) -> void:
 					amount += float(joint.side) * 1.10 * accent
 				rot_q = Quaternion(joint.axis, amount)
 			"wing":
-				var flap_amp := 0.54 if flying else (0.28 if moving else 0.11)
+				var flap_amp := 0.54 if flying else (0.28 if moving else (0.11 + fidget_hop * 0.36))
 				var flap_phase := _phase - lag * 0.38
 				var z_ang := float(joint.side) * sin(flap_phase) * flap_amp / (1.0 + lag * 0.65)
 				var x_twist := cos(flap_phase) * (0.22 if flying else 0.08) / (1.0 + lag * 0.5)
@@ -228,13 +276,13 @@ func update_pose(clip: StringName, delta: float, progress: float) -> void:
 				rot_q = Quaternion(joint.axis_z, z_ang) * Quaternion(joint.axis_x, x_twist)
 			"tail":
 				# Expressive 3D figure-8 tail wag!
-				var tail_amp := (0.28 if running else (0.22 if moving else 0.14))
+				var tail_amp := (0.28 if running else (0.22 if moving else (0.14 + fidget_hop * 0.16)))
 				var yaw_t := sin(_phase - lag * 0.48) * tail_amp / (1.0 + lag * 0.20)
 				var pitch_t := sin(2.0 * _phase - lag * 0.6) * (tail_amp * 0.45) / (1.0 + lag * 0.22) + (0.18 * accent if striking else 0.0)
 				rot_q = Quaternion(joint.axis_y, yaw_t) * Quaternion(joint.axis_x, pitch_t)
 			"ear":
 				var ear_bounce := (0.12 if running else 0.075) * sin(_phase * (1.0 if moving else 0.6) - lag * 0.45 + joint.side)
-				amount = float(joint.side) * (0.22 * impact + ear_bounce)
+				amount = float(joint.side) * (0.22 * impact + ear_bounce + fidget_chirp * 0.24)
 				rot_q = Quaternion(joint.axis, amount)
 			"chest":
 				var breath := sin(_idle_time * 2.4) * 0.045 * (1.0 - _stride_weight)
@@ -242,13 +290,13 @@ func update_pose(clip: StringName, delta: float, progress: float) -> void:
 				var yaw_c := sin(_phase) * 0.085 * _stride_weight
 				rot_q = Quaternion(joint.axis_x, pitch_c) * Quaternion(joint.axis_y, yaw_c)
 			"jaw":
-				amount = 0.54 * maxf(0.0, accent) if clip == &"Cast" else (0.08 * maxf(0.0, wave) if running else 0.03 * maxf(0.0, sin(_idle_time * 2.4)))
+				amount = 0.54 * maxf(0.0, accent) if clip == &"Cast" else (0.08 * maxf(0.0, wave) if running else (0.03 * maxf(0.0, sin(_idle_time * 2.4)) + fidget_chirp * 0.28))
 				rot_q = Quaternion(joint.axis, amount)
 			"head":
-				# Curious alive head-look & playful tilt in Idle; dynamic pitch in combat/run.
+				# Curious alive head-look & playful cocked tilt in Idle; dynamic pitch in combat/run.
 				var idle_w := 1.0 - _stride_weight
-				var glance_y := (sin(_idle_time * 0.72) * 0.16 + sin(_idle_time * 1.35) * 0.06) * idle_w
-				var tilt_z := sin(_idle_time * 0.52) * 0.075 * idle_w
+				var glance_y := (sin(_idle_time * 0.72) * 0.16 + sin(_idle_time * 1.35) * 0.06) * idle_w + fidget_cock * 0.22
+				var tilt_z := sin(_idle_time * 0.52) * 0.075 * idle_w + fidget_cock * 0.28
 				var pitch_h := -0.16 * accent + sin(_phase - 0.52) * (0.055 if moving else 0.038)
 				rot_q = Quaternion(joint.axis_x, pitch_h) * Quaternion(joint.axis_y, glance_y) * Quaternion(joint.axis_z, tilt_z)
 		var target_q: Quaternion = (joint.neutral * rot_q).normalized()
