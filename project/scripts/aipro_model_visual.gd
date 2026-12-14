@@ -77,9 +77,6 @@ var _prev_world_pos := Vector3.ZERO
 var _has_prev_world_pos := false
 var _move_speed := 0.0
 var _accel_pitch := 0.0
-var _trainer_skel: Skeleton3D
-var _trainer_bones: Dictionary = {}
-var _expr_time := 0.0
 var display_height := 1.0
 var _rest_scale := Vector3.ONE
 var _rider: RefCounted
@@ -201,8 +198,6 @@ func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bound
 			if mesh.skin != null:
 				mesh.custom_aabb = (mesh.global_transform.affine_inverse() * model.global_transform) * extent
 	_motion.bind(model, winged, _motion_profile)
-	if _trainer_gait:
-		_bind_trainer_rig(model)
 	_animation = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if _animation:
 		for clip in ["Idle", "Walk", "Run", "Fly", "Ride", "Swim"]:
@@ -272,63 +267,6 @@ func dress_collection(edition: String, token: String) -> void:
 			ornament.position.x = 0.035
 			ornament.scale *= 0.52
 	ornament.build(edition, token)
-
-
-func _bind_trainer_rig(model: Node3D) -> void:
-	var skels := model.find_children("*", "Skeleton3D", true, false)
-	if skels.is_empty():
-		return
-	_trainer_skel = skels[0] as Skeleton3D
-	for bname in ["Waist", "Hips", "Spine1", "Spine2", "Neck", "Head", "LShoulder", "RShoulder", "LForeArm", "RForeArm"]:
-		var idx := _trainer_skel.find_bone(bname)
-		if idx >= 0:
-			_trainer_bones[bname] = idx
-
-
-func _add_bone_rot(bname: String, euler: Vector3) -> void:
-	if _trainer_skel == null or not _trainer_bones.has(bname):
-		return
-	var idx: int = _trainer_bones[bname]
-	var cur := _trainer_skel.get_bone_pose_rotation(idx)
-	_trainer_skel.set_bone_pose_rotation(idx, (cur * Quaternion.from_euler(euler)).normalized())
-
-
-func _apply_trainer_expression(clip: StringName, delta: float) -> void:
-	if _trainer_skel == null or _trainer_bones.is_empty():
-		return
-	_expr_time = fposmod(_expr_time + delta, TAU * 100.0)
-	if clip in [&"Walk", &"Run"] and _animation and _animation.current_animation == clip:
-		var is_run := clip == &"Run"
-		var phase := TAU * _animation.current_animation_position / maxf(_animation.current_animation_length, 0.01)
-		var s := sin(phase)
-		var c2 := cos(2.0 * phase)
-		# Pelvis vertical double-frequency stride bounce (athletic & springy, never stiff).
-		if _trainer_bones.has("Waist"):
-			var widx: int = _trainer_bones["Waist"]
-			var wp := _trainer_skel.get_bone_pose_position(widx)
-			var bounce := (0.048 if is_run else 0.024) * (0.5 - 0.5 * c2)
-			_trainer_skel.set_bone_pose_position(widx, wp + Vector3(0.0, bounce, 0.0))
-		# Organic hip sway + counter-rotating torso (classic animation contrapposto!).
-		_add_bone_rot("Hips", Vector3(0.0, s * (0.14 if is_run else 0.09), s * (0.065 if is_run else 0.04)))
-		_add_bone_rot("Spine1", Vector3(0.08 if is_run else 0.025, -s * (0.16 if is_run else 0.10), -s * 0.03))
-		_add_bone_rot("Spine2", Vector3(0.05 if is_run else 0.015, -s * (0.10 if is_run else 0.06), 0.0))
-		# Natural bent-elbow athletic arm pump instead of straight robotic arms.
-		var elbow_base := 0.55 if is_run else 0.24
-		var elbow_pump := 0.26 if is_run else 0.12
-		_add_bone_rot("LForeArm", Vector3(0.0, 0.0, elbow_base + maxf(0.0, -s) * elbow_pump))
-		_add_bone_rot("RForeArm", Vector3(0.0, 0.0, -(elbow_base + maxf(0.0, s) * elbow_pump)))
-		_add_bone_rot("LShoulder", Vector3(0.0, -s * (0.11 if is_run else 0.06), 0.0))
-		_add_bone_rot("RShoulder", Vector3(0.0, -s * (0.11 if is_run else 0.06), 0.0))
-		# Head stabilization + subtle look-into-turn anticipation.
-		_add_bone_rot("Head", Vector3(-0.04 if is_run else -0.01, -_bank_roll * 2.2, -s * 0.025))
-	elif clip == &"Idle":
-		# Lively breathing + gentle weight-shift + curious micro head-glance so characters feel alive.
-		var breath := sin(_expr_time * 2.2)
-		var glance := sin(_expr_time * 0.65) * 0.09 + sin(_expr_time * 1.15) * 0.04
-		_add_bone_rot("Hips", Vector3(0.0, 0.0, sin(_expr_time * 0.85) * 0.022))
-		_add_bone_rot("Spine1", Vector3(breath * 0.028, 0.0, 0.0))
-		_add_bone_rot("Spine2", Vector3(breath * 0.022, 0.0, 0.0))
-		_add_bone_rot("Head", Vector3(-breath * 0.018, glance, sin(_expr_time * 0.45) * 0.032))
 
 
 func _calibrate_materials(model: Node3D) -> void:
@@ -502,8 +440,6 @@ func pose(direction: Vector3, clip: StringName, delta: float, progress := -1.0) 
 	if progress >= 0.0:
 		var length := _animation.get_animation(clip).length
 		_animation.seek(length * clampf(progress, 0.0, 1.0), true)
-	if _trainer_gait:
-		_apply_trainer_expression(clip, delta)
 
 
 func _face(direction: Vector3, delta: float) -> void:
