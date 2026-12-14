@@ -7,6 +7,7 @@ var _profile: StringName
 var _winged := false
 var _quadruped := false
 var _phase := 0.0
+var _idle_time := 0.0
 var _active := false
 var _stride_weight := 0.0
 
@@ -73,7 +74,11 @@ func bind(model: Node3D, winged: bool, profile := &"ground") -> void:
 				neutral = neutral * frame.inverse() * lower * frame
 		_joints.append({
 			"index": index, "role": role, "side": side,
-			"axis": basis.inverse() * axis, "neutral": neutral, "segment": segment,
+			"axis": basis.inverse() * axis,
+			"axis_x": (basis.inverse() * Vector3.RIGHT).normalized(),
+			"axis_y": (basis.inverse() * Vector3.UP).normalized(),
+			"axis_z": (basis.inverse() * Vector3.BACK).normalized(),
+			"neutral": neutral, "segment": segment,
 			"rest": _skeleton.get_bone_pose_rotation(index),
 			"current": _skeleton.get_bone_pose_rotation(index),
 		})
@@ -120,8 +125,9 @@ func update_pose(clip: StringName, delta: float, progress: float) -> void:
 	var flying := clip == &"Fly"
 	var striking := clip in [&"Attack", &"Swipe", &"Lunge", &"Cast"]
 	var hurting := clip == &"Hurt"
-	var speed := 15.0 if running else (9.0 if moving else (12.0 if flying else 3.0))
+	var speed := 15.5 if running else (9.5 if moving else (12.5 if flying else 3.2))
 	_phase = fposmod(_phase + delta * speed, TAU)
+	_idle_time = fposmod(_idle_time + delta, TAU * 100.0)
 	var wave := sin(_phase)
 	var diag_wave := sin(_phase + PI * 0.85)
 	_stride_weight = lerpf(_stride_weight, 1.0 if moving else 0.0, 1.0 - exp(-14.0 * delta))
@@ -133,19 +139,19 @@ func update_pose(clip: StringName, delta: float, progress: float) -> void:
 	var target_pos := Vector3.ZERO
 	var target_rot := Vector3.ZERO
 	var stretch_y := 1.0
-	var hop := wave * wave * (0.075 if running else 0.032) if moving else 0.0
-	target_pos.y = hop + (wave * 0.05 if flying else 0.0)
-	target_rot.x = 0.16 * accent if striking else (-0.24 * impact if hurting else 0.0)
-	target_rot.z = (0.025 if _quadruped else 0.035) * wave * _stride_weight
-	# Subtle volume-preserving elastic squash & stretch.
+	var hop := wave * wave * (0.095 if running else 0.044) if moving else (0.008 * (1.0 + sin(_idle_time * 2.4)))
+	target_pos.y = hop + (wave * 0.065 if flying else 0.0)
+	target_rot.x = 0.22 * accent if striking else (-0.28 * impact if hurting else (0.06 if running else 0.0))
+	target_rot.z = (0.032 if _quadruped else 0.048) * wave * _stride_weight + (sin(_idle_time * 1.1) * 0.022 * (1.0 - _stride_weight))
+	# Expressive volume-preserving elastic squash & stretch.
 	if striking:
-		stretch_y = 1.0 + 0.065 * accent
+		stretch_y = 1.0 + 0.095 * accent
 	elif hurting:
-		stretch_y = 1.0 - 0.075 * impact
+		stretch_y = 1.0 - 0.10 * impact
 	elif moving:
-		stretch_y = 1.0 + (0.032 if running else 0.016) * cos(2.0 * _phase) * _stride_weight
+		stretch_y = 1.0 + (0.045 if running else 0.024) * cos(2.0 * _phase) * _stride_weight
 	else:
-		stretch_y = 1.0 + wave * 0.008
+		stretch_y = 1.0 + sin(_idle_time * 2.4) * 0.022
 	match _profile:
 		&"hover":
 			target_pos.y = 0.028 * (1.0 + wave)
@@ -189,40 +195,62 @@ func update_pose(clip: StringName, delta: float, progress: float) -> void:
 		var stride := wave * float(joint.side)
 		var front_stride := (diag_wave if _quadruped else -wave) * float(joint.side)
 		var lag := float(joint.segment - 1)
+		var rot_q := Quaternion.IDENTITY
 		match joint.role:
 			"leg":
-				amount = stride * (0.72 if running else 0.42) * _stride_weight
+				amount = stride * (0.82 if running else 0.48) * _stride_weight
+				rot_q = Quaternion(joint.axis, amount)
 			"knee":
-				amount = maxf(0.0, -stride) * (0.82 if running else 0.49) * _stride_weight
+				amount = maxf(0.0, -stride) * (0.92 if running else 0.56) * _stride_weight
+				rot_q = Quaternion(joint.axis, amount)
 			"foot":
-				amount = -0.22 * maxf(0.0, -stride) * _stride_weight
+				amount = -0.26 * maxf(0.0, -stride) * _stride_weight
+				rot_q = Quaternion(joint.axis, amount)
 			"elbow":
-				amount = -0.24 * maxf(0.0, -front_stride) * _stride_weight - 0.16 * impact
+				amount = -0.28 * maxf(0.0, -front_stride) * _stride_weight - 0.22 * impact
+				rot_q = Quaternion(joint.axis, amount)
 			"arm":
 				if _quadruped:
-					# Diagonal quadruped gait: front-left pairs with back-right, front-right with back-left.
-					amount = front_stride * (0.66 if running else 0.40) * _stride_weight - 0.24 * accent
+					amount = front_stride * (0.74 if running else 0.46) * _stride_weight - 0.28 * accent
 				else:
-					amount = front_stride * (0.56 if running else 0.38) * _stride_weight - 0.34 * accent
+					amount = front_stride * (0.64 if running else 0.42) * _stride_weight - 0.38 * accent
 				if clip == &"Swipe":
-					amount += float(joint.side) * 0.95 * accent
+					amount += float(joint.side) * 1.10 * accent
+				rot_q = Quaternion(joint.axis, amount)
 			"wing":
-				amount = float(joint.side) * sin(_phase - lag * 0.3) * (0.42 if flying else 0.07) / (1.0 + lag)
+				var flap_amp := 0.54 if flying else (0.28 if moving else 0.11)
+				var flap_phase := _phase - lag * 0.38
+				var z_ang := float(joint.side) * sin(flap_phase) * flap_amp / (1.0 + lag * 0.65)
+				var x_twist := cos(flap_phase) * (0.22 if flying else 0.08) / (1.0 + lag * 0.5)
 				if _profile == &"collector_bird":
-					var flap := 0.34 if flying or moving else 0.15
-					amount = float(joint.side) * (sin(_phase - lag * 0.55) * flap + (0.38 if striking else -0.28 if hurting else 0.0) * accent)
+					var flap := 0.42 if flying or moving else 0.18
+					z_ang = float(joint.side) * (sin(_phase - lag * 0.55) * flap + (0.44 if striking else -0.32 if hurting else 0.0) * accent)
+				rot_q = Quaternion(joint.axis_z, z_ang) * Quaternion(joint.axis_x, x_twist)
 			"tail":
-				var tail_amp := (0.22 if running else (0.17 if moving else 0.095))
-				amount = sin(_phase - lag * 0.48) * tail_amp / (1.0 + lag * 0.22) + (0.14 * accent if striking else 0.0)
+				# Expressive 3D figure-8 tail wag!
+				var tail_amp := (0.28 if running else (0.22 if moving else 0.14))
+				var yaw_t := sin(_phase - lag * 0.48) * tail_amp / (1.0 + lag * 0.20)
+				var pitch_t := sin(2.0 * _phase - lag * 0.6) * (tail_amp * 0.45) / (1.0 + lag * 0.22) + (0.18 * accent if striking else 0.0)
+				rot_q = Quaternion(joint.axis_y, yaw_t) * Quaternion(joint.axis_x, pitch_t)
 			"ear":
-				var ear_bounce := (0.09 if running else 0.055) * sin(_phase * (1.0 if moving else 0.5) - lag * 0.45 + joint.side)
-				amount = float(joint.side) * (0.18 * impact + ear_bounce)
+				var ear_bounce := (0.12 if running else 0.075) * sin(_phase * (1.0 if moving else 0.6) - lag * 0.45 + joint.side)
+				amount = float(joint.side) * (0.22 * impact + ear_bounce)
+				rot_q = Quaternion(joint.axis, amount)
 			"chest":
-				amount = (0.032 if moving else 0.018) * wave - 0.14 * accent
+				var breath := sin(_idle_time * 2.4) * 0.045 * (1.0 - _stride_weight)
+				var pitch_c := (0.045 if moving else 0.0) * wave + breath - 0.18 * accent
+				var yaw_c := sin(_phase) * 0.085 * _stride_weight
+				rot_q = Quaternion(joint.axis_x, pitch_c) * Quaternion(joint.axis_y, yaw_c)
 			"jaw":
-				amount = 0.48 * maxf(0.0, accent) if clip == &"Cast" else (0.06 * maxf(0.0, wave) if running else 0.0)
+				amount = 0.54 * maxf(0.0, accent) if clip == &"Cast" else (0.08 * maxf(0.0, wave) if running else 0.03 * maxf(0.0, sin(_idle_time * 2.4)))
+				rot_q = Quaternion(joint.axis, amount)
 			"head":
-				amount = -0.12 * accent + sin(_phase - 0.52) * (0.042 if moving else 0.028)
-		var target_q: Quaternion = (joint.neutral * Quaternion(joint.axis, amount)).normalized()
+				# Curious alive head-look & playful tilt in Idle; dynamic pitch in combat/run.
+				var idle_w := 1.0 - _stride_weight
+				var glance_y := (sin(_idle_time * 0.72) * 0.16 + sin(_idle_time * 1.35) * 0.06) * idle_w
+				var tilt_z := sin(_idle_time * 0.52) * 0.075 * idle_w
+				var pitch_h := -0.16 * accent + sin(_phase - 0.52) * (0.055 if moving else 0.038)
+				rot_q = Quaternion(joint.axis_x, pitch_h) * Quaternion(joint.axis_y, glance_y) * Quaternion(joint.axis_z, tilt_z)
+		var target_q: Quaternion = (joint.neutral * rot_q).normalized()
 		joint.current = (joint.current as Quaternion).slerp(target_q, bone_blend).normalized()
 		_skeleton.set_bone_pose_rotation(joint.index, joint.current)
