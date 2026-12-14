@@ -14,12 +14,25 @@ export async function finalizedRead(env, read) {
             return data.result;
         }
         try {
-            if (await rpc('eth_chainId',[])!=='0x38') throw Error('Wrong chain');
-            const block=await rpc('eth_getBlockByNumber',['finalized',false]);
-            if (!/^0x[0-9a-f]{64}$/i.test(block.hash) || !/^0x[0-9a-f]+$/i.test(block.number)) throw Error('Invalid block');
-            return await read(block,(to,data,gasPrice)=>rpc('eth_call',[{to,data,gasPrice},block.number]),
-                address=>rpc('eth_getBalance',[address,block.number]),()=>rpc('eth_gasPrice',[]));
+            return await readSnapshot(rpc,read);
         } catch (err) { lastError=err; }
     }
     throw lastError;
+}
+
+export async function readSnapshot(rpc, read) {
+    const chainId = await rpc('eth_chainId',[]);
+    if (chainId!=='0x38') throw Error('Wrong chain');
+    const block=await rpc('eth_getBlockByNumber',['finalized',false]);
+    if (!/^0x[0-9a-f]{64}$/i.test(block.hash) || !/^0x[0-9a-f]+$/i.test(block.number)) throw Error('Invalid block');
+    // Let the Studio SDK reuse this validated snapshot, including its block number.
+    const snapshotRpc = (method, params) => {
+        if (method === 'eth_chainId') return chainId;
+        if (method === 'eth_getBlockByNumber' && params[0] === 'finalized') return block;
+        if (method === 'eth_call' && params[1]?.blockHash === block.hash && params[1]?.requireCanonical)
+            return rpc(method, params);
+        throw Error('Invalid snapshot request');
+    };
+    return await read(block,(to,data,gasPrice)=>rpc('eth_call',[{to,data,gasPrice},block.number]),
+        address=>rpc('eth_getBalance',[address,block.number]),()=>rpc('eth_gasPrice',[]),snapshotRpc);
 }
