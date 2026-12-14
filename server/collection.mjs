@@ -1,3 +1,4 @@
+import { entitlement } from '../tagclaw-economy.mjs';
 import { finalizedRead } from './bsc-read.mjs';
 
 const contract = '0xf8646a3ca093e97bb404c3b25e675c0394dd5b30';
@@ -58,10 +59,15 @@ export async function collection(request, env, session, body, json, read=finaliz
         if (typeof id!=='string' || !/^[1-9][0-9]{0,77}$/.test(id) || BigInt(id)>=2n**256n ||
             !Number.isInteger(slot) || slot<0 || slot>2 || typeof trainer!=='string' ||
             !trainer.length || trainer.length>128) return json({},400);
-        const snap=await read(env,async (block,call)=>({
-            block:Number(BigInt(block.number)),owner:'0x'+(await call(contract,'0x6352211e'+word(id))).slice(-40).toLowerCase()
-        }));
-        if (snap.owner!==wallet) return json({error:'not_owner'},403);
+        // The collection grant checks ownership only. Card edition, vault status,
+        // trainer and save binding remain independent game requirements.
+        const snap=await read(env,async (block,_call,_balance,_gas,rpc)=>{
+            const asset=await entitlement('renaiss_partner',wallet,id,rpc);
+            if (asset && (asset.assetId!=='56:'+contract+':'+id || asset.blockHash!==block.hash))
+                throw Error('collection_binding_mismatch');
+            return {block:Number(BigInt(block.number)),asset};
+        });
+        if (!snap.asset) return json({error:'not_owner'},403);
         const db=env.LEAGUE_DB;
         if (input.op==='claim') {
             const card=await cardInfo(id);

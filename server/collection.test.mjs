@@ -37,11 +37,18 @@ test('two devices share one claim, old trainers and transferred tokens cannot en
     }};}}};
     const a='0x'+'1'.repeat(40), b='0x'+'2'.repeat(40);
     let owner=a,block=5;
-    const read=(_,fn)=>fn({number:'0x'+block.toString(16)},async(c,data)=>{
-        assert.equal(c,contract);
-        assert.equal(data,'0x6352211e'+BigInt(id).toString(16).padStart(64,'0'));
-        return '0x'+owner.slice(2).padStart(64,'0');
-    });
+    const read=(_,fn)=>{
+        const head={number:'0x'+block.toString(16),hash:'0x'+block.toString(16).padStart(64,'0')};
+        return fn(head,null,null,null,async(method,params)=>{
+            if(method==='eth_chainId') return '0x38';
+            if(method==='eth_getBlockByNumber') return head;
+            assert.equal(method,'eth_call');
+            assert.deepEqual(params[1],{blockHash:head.hash,requireCanonical:true});
+            assert.equal(params[0].to,contract);
+            assert.equal(params[0].data,'0x6352211e'+BigInt(id).toString(16).padStart(64,'0'));
+            return '0x'+owner.slice(2).padStart(64,'0');
+        });
+    };
     const run=(op,wallet,slot=2,reader=read)=>collection(new Request(origin,{method:'POST',headers:{Origin:origin}}),
         env,{player:wallet,wallet},async()=>({op,id,slot,trainer:'t:123'}),(data,status)=>({data,status}),
         reader,async token=>identifyCard(sample(token),token));
