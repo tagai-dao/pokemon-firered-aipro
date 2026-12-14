@@ -59,9 +59,12 @@ void fragment() {
 	float axis = top ? 1.0 : (an.x > an.z ? 2.0 : 3.0);
 	base *= 1.0 + (hash(vec3(floor(p * texel_per_m), axis)) - 0.5) * 2.0 * noise_amount;
 	base = floor(base * levels + 0.5) / levels;
-	ALBEDO = base;
+	// Hemisphere sky/ground volume shading for stronger 3D readability.
+	float hemi = clamp(world_normal.y * 0.5 + 0.5, 0.0, 1.0);
+	vec3 hemi_tint = mix(vec3(0.84, 0.85, 0.90), vec3(1.06, 1.05, 1.02), hemi);
+	ALBEDO = base * hemi_tint;
 	EMISSION = emission_color.rgb * emission_energy;
-	ROUGHNESS = 1.0;
+	ROUGHNESS = is_foliage ? 0.90 : 0.84;
 	vec4 w = weather_at(world_pos);
 	// D77: trees/bushes keep only a light cap on the TOP of the crown (0.4 max), so they read
 	// snow-capped, not as pale beige blobs.

@@ -47,6 +47,8 @@ const LETS_GO_CAST := {
 const DexData := preload("res://scripts/dex.gd")
 const RigMotion := preload("res://scripts/aipro_model_motion.gd")
 const Props := preload("res://scripts/world/props.gd")
+const RIM_SHADER := preload("res://shaders/aipro_rim_glow.gdshader")
+static var _rim_mat: ShaderMaterial
 const SMALL_STANCE_HEIGHT := {
 	"Pidgey": 0.86, "Spearow": 0.87, "Rattata": 0.83,
 	"Caterpie": 0.69, "Weedle": 0.72,
@@ -71,6 +73,11 @@ var _motion: Node3D
 var _clip: StringName
 var _enabled := false
 var _heading := 0.0
+var _bank_roll := 0.0
+var _prev_world_pos := Vector3.ZERO
+var _has_prev_world_pos := false
+var _move_speed := 0.0
+var _accel_pitch := 0.0
 var display_height := 1.0
 var _rest_scale := Vector3.ONE
 var _rider: RefCounted
@@ -181,6 +188,7 @@ func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bound
 	_motion.add_child(model)
 	if fit_bounds:
 		_fit_imported_model(model)
+	_calibrate_materials(model)
 	if shiny_dex > 0 and shiny_dex <= 151:
 		_apply_shiny(model, shiny_dex)
 	if authored_rig and not fit_bounds:
@@ -262,6 +270,55 @@ func dress_collection(edition: String, token: String) -> void:
 	ornament.build(edition, token)
 
 
+func _calibrate_materials(model: Node3D) -> void:
+	for mesh: MeshInstance3D in Props.meshes(model):
+		if mesh.mesh == null:
+			continue
+		for surface in mesh.mesh.get_surface_count():
+			var base := mesh.get_active_material(surface) as BaseMaterial3D
+			if base == null:
+				continue
+			var mat := base.duplicate() as BaseMaterial3D
+			var mat_name := (mat.resource_name + " " + mesh.name).to_lower()
+			if mat_name.contains("eye") or mat_name.contains("iris") or mat_name.contains("pupil") or mat_name.contains("cornea"):
+				mat.metallic = 0.0
+				mat.roughness = 0.18
+				mat.metallic_specular = 0.72
+				mat.clearcoat_enabled = true
+				mat.clearcoat = 0.85
+				mat.clearcoat_roughness = 0.12
+			elif mat_name.contains("metal") or mat_name.contains("steel") or mat_name.contains("iron") \
+					or mat_name.contains("gold") or mat_name.contains("silver") or mat_name.contains("buckle") \
+					or mat_name.contains("badge") or mat_name.contains("glasses") or mat_name.contains("ring"):
+				mat.metallic = clampf(maxf(mat.metallic, 0.58), 0.58, 0.78)
+				mat.roughness = clampf(mat.roughness, 0.26, 0.40)
+				mat.metallic_specular = 0.60
+			elif mat_name.contains("hair"):
+				mat.metallic = 0.0
+				mat.roughness = 0.58
+				mat.metallic_specular = 0.42
+			elif mat_name.contains("skin") or mat_name.contains("face") or mat_name.contains("mouth"):
+				mat.metallic = 0.0
+				mat.roughness = 0.68
+				mat.metallic_specular = 0.34
+			elif _trainer_gait:
+				# Cloth, bags, caps, shoes on trainers.
+				mat.metallic = 0.0
+				mat.roughness = clampf(mat.roughness, 0.74, 0.84)
+				mat.metallic_specular = 0.26
+			else:
+				# Non-metal Pokemon fallback guard.
+				if mat.metallic > 0.35:
+					mat.metallic = 0.0
+				mat.roughness = clampf(mat.roughness, 0.55, 0.80)
+			if _rim_mat == null:
+				_rim_mat = ShaderMaterial.new()
+				_rim_mat.shader = RIM_SHADER
+			if mat.next_pass == null:
+				mat.next_pass = _rim_mat
+			mesh.set_surface_override_material(surface, mat)
+
+
 func _apply_shiny(model: Node3D, dex: int) -> void:
 	for mesh: MeshInstance3D in Props.meshes(model):
 		for surface in mesh.mesh.get_surface_count():
@@ -325,18 +382,48 @@ func set_pose_height(height: float) -> void:
 	_motion.position.y = height
 
 
+func _clip_blend_time(from_clip: StringName, to_clip: StringName) -> float:
+	if (from_clip == &"Idle" and to_clip == &"Walk") or (from_clip == &"Walk" and to_clip == &"Idle"):
+		return 0.22
+	if (from_clip == &"Walk" and to_clip == &"Run") or (from_clip == &"Run" and to_clip == &"Walk"):
+		return 0.18
+	if (from_clip == &"Idle" and to_clip == &"Run") or (from_clip == &"Run" and to_clip == &"Idle"):
+		return 0.20
+	return 0.14
+
+
 func pose(direction: Vector3, clip: StringName, delta: float, progress := -1.0) -> void:
 	if not _enabled:
 		return
 	_face(direction, delta)
 	if _trainer_gait:
+		var world_pos := global_position
+		var inst_speed := 0.0
+		if _has_prev_world_pos and delta > 0.0001:
+			var disp := world_pos - _prev_world_pos
+			disp.y = 0.0
+			inst_speed = disp.length() / delta
+		_prev_world_pos = world_pos
+		_has_prev_world_pos = true
+		var prev_speed := _move_speed
+		_move_speed = lerpf(_move_speed, inst_speed, 1.0 - exp(-10.0 * delta))
+		var accel := (_move_speed - prev_speed) / maxf(delta, 0.001)
+		var target_accel_pitch := clampf(accel * 0.0085, -0.075, 0.085)
+		_accel_pitch = lerpf(_accel_pitch, target_accel_pitch, 1.0 - exp(-9.0 * delta))
+
 		var roll := 0.0
-		var lean := 0.0
+		var lean := _accel_pitch
 		if clip in [&"Walk", &"Run"] and _animation and _animation.current_animation == clip:
 			var phase := TAU * _animation.current_animation_position / maxf(_animation.current_animation_length, 0.01)
-			roll = sin(phase) * (0.055 if clip == &"Run" else 0.035)
-			lean = 0.13 if clip == &"Run" else 0.035
-		var blend := 1.0 - exp(-14.0 * delta)
+			roll = sin(phase) * (0.055 if clip == &"Run" else 0.035) + _bank_roll * (1.28 if clip == &"Run" else 0.88)
+			lean += (0.125 if clip == &"Run" else 0.038)
+			# Subtle speed-matched playback cadence so footsteps never look floaty.
+			var ref_speed := 6.2 if clip == &"Run" else 3.4
+			var speed_ratio := clampf(_move_speed / ref_speed, 0.82, 1.24) if _move_speed > 0.35 else 1.0
+			_animation.speed_scale = lerpf(_animation.speed_scale, speed_ratio, 1.0 - exp(-8.0 * delta))
+		elif _animation:
+			_animation.speed_scale = lerpf(_animation.speed_scale, 1.0, 1.0 - exp(-10.0 * delta))
+		var blend := 1.0 - exp(-12.0 * delta)
 		rotation.z = lerpf(rotation.z, roll, blend)
 		rotation.x = lerpf(rotation.x, lean, blend)
 	if _animation == null or not _animation.has_animation(clip):
@@ -347,18 +434,24 @@ func pose(direction: Vector3, clip: StringName, delta: float, progress := -1.0) 
 		return
 	_motion.clear_pose()
 	if _clip != clip:
+		var blend_time := _clip_blend_time(_clip, clip)
 		_clip = clip
-		_animation.play(clip, 0.12, 0.0 if progress >= 0.0 else 1.0)
+		_animation.play(clip, blend_time, 0.0 if progress >= 0.0 else 1.0)
 	if progress >= 0.0:
 		var length := _animation.get_animation(clip).length
 		_animation.seek(length * clampf(progress, 0.0, 1.0), true)
 
 
 func _face(direction: Vector3, delta: float) -> void:
+	var target_bank := 0.0
 	if Vector2(direction.x, direction.z).length_squared() > 0.001:
 		var desired := atan2(direction.x, direction.z)
+		var prev_heading := _heading
 		_heading = lerp_angle(_heading, desired, 1.0 - exp(-18.0 * delta))
+		var turn_rate := angle_difference(prev_heading, _heading) / maxf(delta, 0.001)
+		target_bank = clampf(-turn_rate * 0.022, -0.11, 0.11)
 		rotation.y = _heading
+	_bank_roll = lerpf(_bank_roll, target_bank, 1.0 - exp(-10.0 * delta))
 
 
 func pose_rider(direction: Vector3, flying: bool, delta: float) -> void:

@@ -7,7 +7,7 @@ shader_type spatial;
 render_mode diffuse_lambert;
 #include "res://shaders/weather_common.gdshaderinc"
 
-uniform sampler2D albedo_tex : source_color, filter_nearest_mipmap, repeat_enable;
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_enable;
 uniform float tiles_per_meter = 0.5;
 uniform vec3 tint_a : source_color = vec3(1.0, 1.0, 0.92);
 uniform vec3 tint_b : source_color = vec3(0.78, 0.9, 0.78);
@@ -66,7 +66,12 @@ void vertex() {
 
 void fragment() {
 	vec2 uv = world_pos.xz * tiles_per_meter;
+	// Smooth bilinear sampling + multi-octave micro-grass blade detail (replaces blocky pixel ground).
 	vec3 c = texture(albedo_tex, uv).rgb;
+	float micro1 = noise(world_pos.xz * 7.5);
+	float micro2 = noise(world_pos.xz * 21.0 + 13.7);
+	float blade_detail = (micro1 * 0.65 + micro2 * 0.35) - 0.5;
+	c *= 1.0 + blade_detail * 0.22;
 	c = mix(c, vec3(dot(c, vec3(0.299, 0.587, 0.114))), desaturate);
 	float n1 = noise(world_pos.xz * noise_scale);
 	float n2 = noise(world_pos.xz * noise_scale * 3.7 + 17.0);
@@ -133,10 +138,16 @@ void fragment() {
 		vec3 moss=mix(vec3(.24,.35,.08),vec3(.46,.56,.16),grain);
 		ALBEDO=mix(stone,moss,green);
 	}
-	ROUGHNESS = 1.0;
+	// Subtle analytic PBR micro-normal perturbation so grass & soil catch directional light naturally.
+	float eps = 0.08;
+	float h0 = noise(world_pos.xz * 8.5);
+	float hx = noise((world_pos.xz + vec2(eps, 0.0)) * 8.5) - h0;
+	float hz = noise((world_pos.xz + vec2(0.0, eps)) * 8.5) - h0;
+	NORMAL = normalize(NORMAL + vec3(-hx * 1.4, 0.0, -hz * 1.4));
+	ROUGHNESS = clamp(0.84 - blade_detail * 0.12, 0.72, 0.94);
 	vec4 w = weather_at(world_pos);
 	weather_surface(ALBEDO, ROUGHNESS, 1.0, w, 1.0);
-	SPECULAR = 0.2 * w.r;
+	SPECULAR = mix(0.18, 0.35, w.r);
 	// D77: the lawn gets only a faint darker wet patch — no mirror. Puddles belong on paths/dirt
 	// (path_organic), not on grass terrain.
 	float pud = weather_puddle(world_pos.xz, w.r);

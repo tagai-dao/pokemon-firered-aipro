@@ -6,12 +6,12 @@ extends CanvasLayer
 
 
 
-@export_range(0.0, 1.0) var vignette: = 0.45
-@export_range(0.0, 1.0) var vignette_softness: = 0.55
-@export_range(0.0, 0.1) var grain: = 0.018
-@export var shadow_tint: = Color(0.36, 0.42, 0.6)
-@export var highlight_tint: = Color(1.0, 0.9, 0.72)
-@export_range(0.0, 1.0) var toning: = 0.16
+@export_range(0.0, 1.0) var vignette: = 0.24
+@export_range(0.0, 1.0) var vignette_softness: = 0.62
+@export_range(0.0, 0.1) var grain: = 0.008
+@export var shadow_tint: = Color(0.38, 0.46, 0.66)
+@export var highlight_tint: = Color(1.0, 0.94, 0.80)
+@export_range(0.0, 1.0) var toning: = 0.12
 
 const SHADER: = "\nshader_type canvas_item;\nuniform sampler2D screen : hint_screen_texture, filter_linear;\nuniform float vignette;\nuniform float softness;\nuniform float grain;\nuniform vec3 shadow_tint;\nuniform vec3 highlight_tint;\nuniform float toning;\n\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }\n\nvoid fragment() {\n\tvec3 c = texture(screen, SCREEN_UV).rgb;\n\tfloat l = dot(c, vec3(0.299, 0.587, 0.114));\n\tvec3 toned = mix(c * shadow_tint * 1.6, c * highlight_tint, smoothstep(0.1, 0.8, l));\n\tc = mix(c, toned, toning);\n\tvec2 d = (SCREEN_UV - 0.5) * vec2(1.0, 0.8);\n\tfloat v = smoothstep(0.75, 0.75 - softness, length(d) * 1.35);\n\tc *= mix(1.0 - vignette, 1.0, v);\n\tc += (hash(SCREEN_UV * 1000.0 + TIME) - 0.5) * grain;\n\tCOLOR = vec4(c, 1.0);\n}\n"
 

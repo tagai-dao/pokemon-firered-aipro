@@ -50,19 +50,95 @@ static func has_building_model(map_file: String, spec: Dictionary) -> bool:
 	)
 
 
+static var _glass_mat: StandardMaterial3D
+static var _lantern_mat: StandardMaterial3D
+static var _glb_buildings: Dictionary = {}
+
+
+static func _load_building_scene(file_name: String) -> PackedScene:
+	if not _glb_buildings.has(file_name):
+		var path := "res://assets/aipro_3d/remaster_buildings/" + file_name
+		_glb_buildings[file_name] = load(path) as PackedScene if ResourceLoader.exists(path) else null
+	return _glb_buildings[file_name] as PackedScene
+
+
+static func _try_glb_building(pivot: Node3D, size: Vector3, id: String, source: String) -> bool:
+	var file_name := ""
+	if id == "player_house":
+		file_name = "house_red.glb"
+	elif source == "pokecenter":
+		file_name = "pokecenter.glb"
+	elif source == "pokemart":
+		file_name = "pokemart.glb"
+	elif source == "gym" or id == "gym":
+		file_name = "gym.glb"
+	elif source == "gatehouse":
+		file_name = "gatehouse.glb"
+	elif source == "museum":
+		file_name = "museum.glb"
+	elif source == "lab" or id == "lab":
+		file_name = "oaks_lab.glb"
+	elif source in ["house", "house_a", "house_b", "house_c", "house2"]:
+		file_name = "house_blue.glb"
+	if file_name.is_empty():
+		return false
+	var scene := _load_building_scene(file_name)
+	if scene == null:
+		return false
+	var model := scene.instantiate() as Node3D
+	if model == null:
+		return false
+	model.name = "HighDetailBuilding"
+	model.scale = Vector3(size.x, size.y, size.z)
+	pivot.add_child(model)
+	var parts: Array = []
+	for m: MeshInstance3D in Props.meshes(model):
+		parts.append(m)
+	pivot.get_parent().set_meta("geoms", parts)
+	return true
+
+
 static func material(color: Color) -> StandardMaterial3D:
 	if not _materials.has(color):
 		var mat := StandardMaterial3D.new()
 		mat.albedo_color = color
-		mat.roughness = 0.86
+		mat.roughness = 0.84
+		mat.metallic = 0.0
 		_materials[color] = mat
 	return _materials[color]
+
+
+static func _window_glass_material() -> StandardMaterial3D:
+	if _glass_mat == null:
+		_glass_mat = StandardMaterial3D.new()
+		_glass_mat.albedo_color = Color("#4a7994")
+		_glass_mat.roughness = 0.16
+		_glass_mat.metallic = 0.12
+		_glass_mat.metallic_specular = 0.78
+		_glass_mat.clearcoat_enabled = true
+		_glass_mat.clearcoat = 0.8
+		_glass_mat.clearcoat_roughness = 0.1
+		_glass_mat.emission_enabled = true
+		_glass_mat.emission = Color("#ffcf82")
+		_glass_mat.emission_energy_multiplier = 0.34
+	return _glass_mat
+
+
+static func _lantern_material() -> StandardMaterial3D:
+	if _lantern_mat == null:
+		_lantern_mat = StandardMaterial3D.new()
+		_lantern_mat.albedo_color = Color("#fff3cf")
+		_lantern_mat.roughness = 0.25
+		_lantern_mat.emission_enabled = true
+		_lantern_mat.emission = Color("#ffbe55")
+		_lantern_mat.emission_energy_multiplier = 1.65
+	return _lantern_mat
 
 
 static func _ellipsoid(detail: int) -> SphereMesh:
 	var mesh := SphereMesh.new()
 	mesh.radial_segments = detail
-	mesh.rings = 6
+	mesh.rings = 8
 	mesh.radius = 0.5
 	mesh.height = 1.0
 	return mesh
@@ -75,31 +151,45 @@ static func _tree_mesh(shrub: bool, variation: int) -> ArrayMesh:
 	var result := ArrayMesh.new()
 	if not shrub:
 		var trunk := CylinderMesh.new()
-		trunk.top_radius = 0.046
-		trunk.bottom_radius = 0.083
-		trunk.height = 0.63
-		trunk.radial_segments = 8
+		trunk.top_radius = 0.052
+		trunk.bottom_radius = 0.105
+		trunk.height = 0.65
+		trunk.radial_segments = 10
 		var branches := SurfaceTool.new()
-		branches.append_from(trunk, 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.315, 0)))
+		branches.append_from(trunk, 0, Transform3D(Basis.IDENTITY, Vector3(0, 0.325, 0)))
+		# Flared root buttresses for grounded realism.
+		for ri in 4:
+			var ra := TAU * float(ri) / 4.0 + 0.35
+			var rb := Basis(Vector3.UP, ra) * Basis(Vector3.RIGHT, 0.45) * Basis.from_scale(Vector3(0.45, 0.28, 0.45))
+			branches.append_from(trunk, 0, Transform3D(rb, Vector3(cos(ra) * 0.06, 0.06, sin(ra) * 0.06)))
 		for side in [-1.0, 1.0]:
-			var branch := Basis(Vector3.BACK, side * 0.58).scaled(Vector3(0.56, 0.68, 0.56))
-			branches.append_from(trunk, 0, Transform3D(branch, Vector3(-side * 0.08, 0.39, 0)))
-		branches.set_material(material(Color("#816048")))
+			var branch := Basis(Vector3.BACK, side * 0.56).scaled(Vector3(0.56, 0.68, 0.56))
+			branches.append_from(trunk, 0, Transform3D(branch, Vector3(-side * 0.085, 0.41, 0)))
+		branches.set_material(material(Color("#77563f")))
 		branches.commit(result)
-	var crown := _ellipsoid(9)
+	var crown := _ellipsoid(11)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 131 + variation * 57
-	var leaves := SurfaceTool.new()
-	var count := 6 if shrub else 9
+	# Two-tone layered canopy: richer shaded lower clusters + sunlit upper crown.
+	var lower_leaves := SurfaceTool.new()
+	var upper_leaves := SurfaceTool.new()
+	var base_leaf: Color = LEAF_COLORS[variation]
+	var count := 7 if shrub else 11
 	for i in count:
-		var angle := TAU * float(i) / count + rng.randf_range(-0.22, 0.22)
-		var radius := rng.randf_range(0.16, 0.30)
-		var centre := Vector3(cos(angle) * radius, (0.34 if shrub else 0.66) + rng.randf_range(-0.10, 0.12), sin(angle) * radius)
-		var size := Vector3(rng.randf_range(0.38, 0.60), rng.randf_range(0.39, 0.60), rng.randf_range(0.39, 0.59))
-		leaves.append_from(crown, 0, Transform3D(Basis.IDENTITY.scaled(size), centre))
-	leaves.append_from(crown, 0, Transform3D(Basis.IDENTITY.scaled(Vector3(0.6, 0.48, 0.6)), Vector3(0, 0.53 if shrub else 0.81, 0)))
-	leaves.set_material(material(LEAF_COLORS[variation]))
-	leaves.commit(result)
+		var angle := TAU * float(i) / count + rng.randf_range(-0.20, 0.20)
+		var radius := rng.randf_range(0.18, 0.34)
+		var y_pos := (0.32 if shrub else 0.62) + rng.randf_range(-0.08, 0.14)
+		var centre := Vector3(cos(angle) * radius, y_pos, sin(angle) * radius)
+		var size := Vector3(rng.randf_range(0.40, 0.62), rng.randf_range(0.38, 0.58), rng.randf_range(0.40, 0.62))
+		if i % 2 == 0:
+			lower_leaves.append_from(crown, 0, Transform3D(Basis.IDENTITY.scaled(size), centre))
+		else:
+			upper_leaves.append_from(crown, 0, Transform3D(Basis.IDENTITY.scaled(size * 0.94), centre + Vector3(0, 0.08, 0)))
+	upper_leaves.append_from(crown, 0, Transform3D(Basis.IDENTITY.scaled(Vector3(0.64, 0.50, 0.64)), Vector3(0, 0.56 if shrub else 0.86, 0)))
+	lower_leaves.set_material(material(base_leaf.darkened(0.12)))
+	lower_leaves.commit(result)
+	upper_leaves.set_material(material(base_leaf.lightened(0.08)))
+	upper_leaves.commit(result)
 	_tree_kits[key] = result
 	return result
 
@@ -226,6 +316,8 @@ static func replace_building(inst: Node3D, spec: Dictionary, map_file: String) -
 	var trim := Color("#e3d7c3")
 	var roof := Color("#517e9e")
 	var source := String(spec.model).get_file()
+	if _try_glb_building(pivot, Vector3(width, height, depth), id, source):
+		return
 	if source == "gatehouse" or id == "league_gate":
 		_gate(pivot, Vector3(width, height, depth), door_x, id == "league_gate")
 		return
@@ -251,30 +343,60 @@ static func replace_building(inst: Node3D, spec: Dictionary, map_file: String) -
 	_box(pivot, Vector3(width, wall, depth), Vector3(0, wall * 0.5, 0), main, parts)
 	_box(pivot, Vector3(width * 1.025, 0.15, depth * 1.04), Vector3(0, 0.13, 0), Color("#aaa79a"), parts)
 	var gable := PrismMesh.new()
-	gable.size = Vector3(width * 1.1, height * 0.34, depth * 1.12)
-	var roof_mesh := _part(pivot, gable, Vector3(0, wall + height * 0.16, 0), roof, parts)
+	gable.size = Vector3(width * 1.12, height * 0.35, depth * 1.14)
+	var roof_mesh := _part(pivot, gable, Vector3(0, wall + height * 0.165, 0), roof, parts)
 	roof_mesh.material_override = _roof_material(roof)
-	_box(pivot, Vector3(width * 1.1, 0.12, depth * 1.12), Vector3(0, wall, 0), trim, parts)
+	# Roof ridge beam + crisp eave fascia trim.
+	_box(pivot, Vector3(0.16, 0.14, depth * 1.16), Vector3(0, wall + height * 0.34, 0), roof.darkened(0.24), parts)
+	_box(pivot, Vector3(width * 1.12, 0.14, depth * 1.14), Vector3(0, wall, 0), trim, parts)
+	# Warm stone wainscoting band along the base.
+	_box(pivot, Vector3(width * 1.03, 0.34, depth * 1.045), Vector3(0, 0.22, 0), Color("#9d988c"), parts)
 	if source in ["pokecenter", "pokemart"]:
 		var mark := Color("#d76a58") if source == "pokecenter" else Color("#5a85ad")
-		_box(pivot, Vector3(width * 0.43, wall * 0.16, 0.14),
-			Vector3(0, wall * 0.87, front), mark, parts)
+		_box(pivot, Vector3(width * 0.45, wall * 0.18, 0.16),
+			Vector3(0, wall * 0.87, front + 0.03), mark, parts)
+		if source == "pokecenter":
+			# Iconic glowing Pokeball crest on the roof ridge.
+			var ball := SphereMesh.new()
+			ball.radius = minf(width * 0.11, 0.46)
+			ball.height = ball.radius * 2.0
+			ball.radial_segments = 14
+			ball.rings = 8
+			var crest := _part(pivot, ball, Vector3(0, wall + height * 0.24, front * 0.62), Color("#e65042"), parts)
+			crest.material_override = _lantern_material()
 	if String(spec.id).begins_with("shop_"):
 		var awning := Color("#c19a69").lerp(Color("#69918c"), float(posmod(hash(id), 6)) / 5.0)
 		_box(pivot, Vector3(width * 0.82, 0.13, 0.65),
 			Vector3(0, wall * 0.76, front + 0.19), awning, parts)
 	var door_h := minf(wall * 0.73, 1.55)
 	var door_w := minf(width * 0.23, 0.92)
-	_box(pivot, Vector3(door_w + 0.16, door_h + 0.13, 0.09), Vector3(door_x, door_h * 0.5, front + 0.025), trim, parts)
+	_box(pivot, Vector3(door_w + 0.18, door_h + 0.14, 0.10), Vector3(door_x, door_h * 0.5, front + 0.025), trim, parts)
 	_box(pivot, Vector3(door_w, door_h, 0.09), Vector3(door_x, door_h * 0.5, front + 0.08), Color("#465865"), parts)
+	# Warm glowing porch lantern beside the entrance.
+	var lantern_box := BoxMesh.new()
+	lantern_box.size = Vector3(0.14, 0.20, 0.14)
+	var lantern_x := door_x + (door_w * 0.68 if door_x <= 0.0 else -door_w * 0.68)
+	var lantern := _part(pivot, lantern_box, Vector3(lantern_x, door_h * 0.82, front + 0.15), Color("#fff3cf"), parts)
+	lantern.material_override = _lantern_material()
 	var openings: Array[Vector3] = []
 	for x in [-width * 0.31, width * 0.31]:
 		if absf(x - door_x) < door_w * 0.9:
 			continue
 		for z in [-front, front]:
-			_box(pivot, Vector3(width * 0.22, wall * 0.40, 0.08), Vector3(x, wall * 0.60, z), trim, parts)
-			_box(pivot, Vector3(width * 0.18, wall * 0.31, 0.09), Vector3(x, wall * 0.60, z + signf(z) * 0.035), Color("#547f8c"), parts)
-			_box(pivot, Vector3(0.065, wall * 0.33, 0.1), Vector3(x, wall * 0.60, z + signf(z) * 0.055), trim, parts)
+			_box(pivot, Vector3(width * 0.23, wall * 0.42, 0.09), Vector3(x, wall * 0.60, z), trim, parts)
+			var glass_box := BoxMesh.new()
+			glass_box.size = Vector3(width * 0.185, wall * 0.32, 0.09)
+			var glass := _part(pivot, glass_box, Vector3(x, wall * 0.60, z + signf(z) * 0.036), Color("#547f8c"), parts)
+			glass.material_override = _window_glass_material()
+			# Window cross mullions.
+			_box(pivot, Vector3(0.06, wall * 0.33, 0.105), Vector3(x, wall * 0.60, z + signf(z) * 0.055), trim, parts)
+			_box(pivot, Vector3(width * 0.19, 0.055, 0.105), Vector3(x, wall * 0.60, z + signf(z) * 0.055), trim, parts)
+			# Front window planter box with colorful blossoms on houses.
+			if z > 0.0 and source in ["house", "house_a", "house_b", "house_c", "house2"]:
+				_box(pivot, Vector3(width * 0.23, 0.14, 0.22), Vector3(x, wall * 0.37, z + 0.13), Color("#8c5e3c"), parts)
+				_box(pivot, Vector3(width * 0.20, 0.09, 0.16), Vector3(x, wall * 0.44, z + 0.14), Color("#46874a"), parts)
+				var bloom_col := Color("#ef6c7c") if x < 0.0 else Color("#f2c85b")
+				_box(pivot, Vector3(width * 0.16, 0.07, 0.12), Vector3(x, wall * 0.48, z + 0.15), bloom_col, parts)
 			openings.append(Vector3(x, wall * 0.60, z + signf(z) * 0.055))
 	_house_trim(pivot, Vector3(width, wall, depth), openings, parts, door_x, door_w, door_h,
 		not id.begins_with("shop_") and source not in ["pokemart", "pokecenter"])
@@ -349,6 +471,18 @@ static func _landmark(pivot: Node3D, size: Vector3, source: String, door_x: floa
 			Vector3(0, wall_h, 0), trim, parts)
 		_box(pivot, Vector3(size.x * 0.68, crown, size.z * 0.72),
 			Vector3(0, wall_h + crown * 0.5, 0), wall.darkened(0.13), parts)
+		if source == "lab":
+			# Oak's Lab iconic rooftop observatory dome & skylight strip.
+			var dome := SphereMesh.new()
+			dome.radius = minf(size.x * 0.18, 1.35)
+			dome.height = dome.radius * 1.7
+			dome.radial_segments = 14
+			dome.rings = 8
+			_part(pivot, dome, Vector3(size.x * 0.18, wall_h + crown * 0.92, -size.z * 0.12), Color("#dde6e8"), parts)
+			var skylight := BoxMesh.new()
+			skylight.size = Vector3(size.x * 0.42, 0.14, size.z * 0.36)
+			var sk_mesh := _part(pivot, skylight, Vector3(-size.x * 0.14, wall_h + crown * 1.02, 0.0), Color("#6ea4be"), parts)
+			sk_mesh.material_override = _window_glass_material()
 	var rows := clampi(int(wall_h / 1.25), 1, 8)
 	for row in rows:
 		var y := wall_h * (float(row) + 0.66) / rows
