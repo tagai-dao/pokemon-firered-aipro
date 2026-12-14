@@ -13,6 +13,7 @@ const RoundRim: = preload("res://scripts/world/terrain/round_rim.gd")
 
 
 const SHADER: = preload("res://shaders/path_organic.gdshader")
+const TEX_PATH: = preload("res://assets/textures/ground_path.png")
 const WaterShore: = preload("res://scripts/world/water_shore.gd")
 
 const MASK_DIR: = "res://data/masks"
@@ -434,6 +435,9 @@ static func overlay(rects: Array, level: float, image: Image, tint: = Color.WHIT
 	mat.set_shader_parameter("mask_size", area.size)
 	mat.set_shader_parameter("path_tint", tint)
 	mat.set_shader_parameter("path_mix", mix)
+	mat.set_shader_parameter("albedo_tex", TEX_PATH)
+	mat.set_shader_parameter("use_tex", true)
+	mat.set_shader_parameter("tex_scale", 0.42)
 
 
 	var draw_area: = area.intersection(clip) if clip.has_area() else area
