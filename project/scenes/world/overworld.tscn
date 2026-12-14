@@ -19,6 +19,7 @@
 [ext_resource type="Script" path="res://scripts/world/fireflies.gd" id="17"]
 [ext_resource type="Script" path="res://scripts/world/post_fx.gd" id="18"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="19"]
+[ext_resource type="Script" path="res://scripts/world/vista_horizon.gd" id="20"]
 
 [sub_resource type="ShaderMaterial" id="ground_mat"]
 render_priority = 0
@@ -52,9 +53,9 @@ light_volumetric_fog_energy = 1.5
 light_angular_distance = 0.05
 shadow_enabled = true
 shadow_blur = 0.25
-directional_shadow_mode = 1
-directional_shadow_split_1 = 0.15
-directional_shadow_max_distance = 24.0
+directional_shadow_mode = 2
+directional_shadow_split_1 = 0.12
+directional_shadow_max_distance = 56.0
 script = ExtResource("2")
 
 [node name="Wind" type="Node3D" parent="." unique_id=1640255954]
@@ -104,8 +105,11 @@ dof_band = 6.0
 [node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=806839073]
 attributes = ExtResource("16")
 current = true
-fov = 35.0
-far = 220.0
+fov = 42.0
+far = 480.0
+
+[node name="VistaHorizon" type="Node3D" parent="." unique_id=917284610]
+script = ExtResource("20")
 
 [node name="Fireflies" type="GPUParticles3D" parent="." unique_id=477407748]
 script = ExtResource("17")

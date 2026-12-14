@@ -66,14 +66,20 @@ var _zone_pitch_near: = 0.0
 var _pitch_near_rect: = Rect2()
 
 
-var _far: = 220.0
+var _far: = 480.0
 var _hold_zoom := 0.0
-var _base_fov := 35.0
+var _base_fov := 42.0
 var _trail_shot := 0.0
 var _mounted_shot := 0.0
 var _flight_shot := 0.0
 var _house_shot := 0.0
 var _gym_shot := 0.0
+var _user_yaw := 0.0
+var _rmb_dragging := false
+var _move_pullback := 0.0
+var _look_ahead := Vector3.ZERO
+var _last_target_pos := Vector3.ZERO
+var _has_last_target := false
 
 @onready var camera: Camera3D = $Camera3D
 
@@ -88,6 +94,18 @@ func _ready() -> void :
 		global_position = target.global_position
 	_apply()
 
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_RIGHT:
+			_rmb_dragging = mb.pressed
+		elif mb.button_index == MOUSE_BUTTON_MIDDLE and mb.pressed:
+			_user_yaw = 0.0
+	elif event is InputEventMouseMotion and _rmb_dragging and _trail_shot > 0.2 and not _in_battle():
+		var mm := event as InputEventMouseMotion
+		_user_yaw = clampf(_user_yaw - mm.relative.x * 0.22, -50.0, 50.0)
 
 
 func snap() -> void :
@@ -299,7 +317,19 @@ func _process(delta: float) -> void :
 	elif is_instance_valid(clearing_owner):
 		focus = clearing_at
 	elif is_instance_valid(target):
-		focus = _bounded(_drawn(target))
+		var drawn_pos := _drawn(target)
+		var speed := 0.0
+		if _has_last_target and delta > 0.0001:
+			var vel := (drawn_pos - _last_target_pos) / delta
+			vel.y = 0.0
+			speed = vel.length()
+			var want_ahead := vel.normalized() * clampf(speed * 0.22, 0.0, 1.35) if speed > 0.4 else Vector3.ZERO
+			_look_ahead = _look_ahead.lerp(want_ahead * _trail_shot, 1.0 - exp(-3.5 * delta))
+		_last_target_pos = drawn_pos
+		_has_last_target = true
+		var want_pull := clampf((speed - 2.2) * 0.22, 0.0, 1.15) * _trail_shot
+		_move_pullback = lerpf(_move_pullback, want_pull, 1.0 - exp(-3.0 * delta))
+		focus = _bounded(drawn_pos + _look_ahead)
 	global_position = global_position.lerp(focus, 1.0 - exp( - follow_sharpness * delta))
 	var dist_rate: = 3.0
 	if zooming:
@@ -607,9 +637,23 @@ func _apply(delta: = 1.0 / 60.0) -> void :
 	var mounted: bool = follow_player and target.riding_slot() >= 0
 	var flying: bool = mounted and target.is_flying()
 	_flight_shot = lerpf(_flight_shot, 1.0 if flying else 0.0, 1.0 - exp(-3.0 * delta))
-	var route_shot := zone in ["pallet_town", "route_1", "viridian_city"] or (zone == "route_19" and mounted)
-	_trail_shot = lerpf(_trail_shot, 1.0 if route_shot else 0.0, 1.0 - exp(-5.0 * delta))
-	_mounted_shot = lerpf(_mounted_shot, 1.0 if route_shot and mounted else 0.0, 1.0 - exp(-5.0 * delta))
+	# Enable sweeping open-world third-person vista across Kanto outdoor pilot & routes.
+	var route_shot := follow_player and (zone in ["pallet_town", "route_1", "viridian_city", "viridian_forest", "route_2", "pewter_city"] or (zone == "route_19" and mounted))
+	_trail_shot = lerpf(_trail_shot, 1.0 if route_shot else 0.0, 1.0 - exp(-4.5 * delta))
+	_mounted_shot = lerpf(_mounted_shot, 1.0 if route_shot and mounted else 0.0, 1.0 - exp(-4.5 * delta))
+	# Panoramic yaw orbit via [ / ] or right-mouse drag (avoids conflicting with E Pokemon hotkey).
+	if route_shot and not _in_battle():
+		var yaw_input := 0.0
+		if Input.is_key_pressed(KEY_BRACKETLEFT):
+			yaw_input -= 1.0
+		if Input.is_key_pressed(KEY_BRACKETRIGHT):
+			yaw_input += 1.0
+		if Input.is_key_pressed(KEY_BACKSLASH):
+			_user_yaw = lerpf(_user_yaw, 0.0, 1.0 - exp(-10.0 * delta))
+		elif yaw_input != 0.0:
+			_user_yaw = clampf(_user_yaw + yaw_input * 52.0 * delta, -50.0, 50.0)
+	else:
+		_user_yaw = lerpf(_user_yaw, 0.0, 1.0 - exp(-4.0 * delta))
 	var gym := Battle.in_battle and _fixed and is_instance_valid(target) and "gym" in Game.event_zone(target)
 	_gym_shot = lerpf(_gym_shot, 1.0 if gym else 0.0, 1.0 - exp(-4.0 * delta))
 	var elevation := lerpf(pitch_deg + _pitch_off, 26.0, _gym_shot)
@@ -620,20 +664,23 @@ func _apply(delta: = 1.0 / 60.0) -> void :
 			var offset := Vector2(pos.x, pos.z) - Vector2(center)
 			behind_house = maxf(behind_house, (1.0 - smoothstep(3.0, 5.5, absf(offset.x))) * (1.0 - smoothstep(1.5, 4.0, absf(offset.y))))
 	_house_shot = lerpf(_house_shot, behind_house, 1.0 - exp(-4.0 * delta))
-	var p := deg_to_rad(lerpf(lerpf(lerpf(elevation, 20.0, _trail_shot), 58.0, _house_shot), 24.0, _flight_shot))
-	rotation.y = deg_to_rad(_yaw_off)
-	var d: = lerpf(_dist, minf(_dist, 8.8), _trail_shot) * (1.0 - _punch_cur - _hold_zoom)
-	d = lerpf(d, 12.5, _flight_shot)
-	var side := maxf(2.1 * _mounted_shot, 3.5 * _flight_shot) + 1.6 * _gym_shot
-	camera.position = Vector3(side, sin(p) * d + 0.65 * _trail_shot + maxf(0.45 * _mounted_shot, 1.25 * _flight_shot), cos(p) * d)
+	var p := deg_to_rad(lerpf(lerpf(lerpf(elevation, 16.5, _trail_shot), 52.0, _house_shot), 21.0, _flight_shot))
+	rotation.y = deg_to_rad(_yaw_off + _user_yaw * _trail_shot)
+	var d: = lerpf(_dist, minf(_dist, 9.6) + _move_pullback, _trail_shot) * (1.0 - _punch_cur - _hold_zoom)
+	d = lerpf(d, 13.5, _flight_shot)
+	var side := maxf(2.0 * _mounted_shot, 3.4 * _flight_shot) + 1.6 * _gym_shot
+	camera.position = Vector3(side, sin(p) * d + 1.05 * _trail_shot + maxf(0.45 * _mounted_shot, 1.35 * _flight_shot), cos(p) * d)
 	camera.rotation = Vector3(-p, atan2(side, maxf(camera.position.z, 0.01)), 0.0)
-	camera.fov = lerpf(_base_fov, maxf(_base_fov, 46.0), maxf(maxf(_trail_shot, _flight_shot), _gym_shot * 0.52))
+	camera.fov = lerpf(_base_fov, maxf(_base_fov, 52.0 + _move_pullback * 2.2), maxf(maxf(_trail_shot, _flight_shot), _gym_shot * 0.52))
 
 	RenderingServer.global_shader_parameter_set("main_cam_pos", camera.global_position)
 	var attr: = camera.attributes as CameraAttributesPractical
 	if attr:
-		attr.dof_blur_far_distance = _dist + dof_band
+		# Keep distant horizon, roofs, and mountains crisp in open-world vista mode.
+		var far_dof := lerpf(_dist + dof_band, maxf(_dist + 52.0, 64.0), _trail_shot)
+		attr.dof_blur_far_distance = far_dof
 		attr.dof_blur_near_distance = maxf(_dist - dof_band, 0.5)
+		attr.dof_blur_amount = lerpf(0.22, 0.08, _trail_shot)
 
 
 

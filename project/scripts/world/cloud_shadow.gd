@@ -5,7 +5,7 @@ extends MeshInstance3D
 
 
 const SIZE: = 280.0
-const HEIGHT: = 1.0
+const HEIGHT: = 0.04
 
 var _rig: Node3D
 

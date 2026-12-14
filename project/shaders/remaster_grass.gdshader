@@ -99,10 +99,13 @@ void vertex() {
 void fragment() {
 	float tip = 1.0 - UV.y;
 	float tone = 0.5 + 0.5 * sin(dot(world_pos.xz, vec2(2.17, 1.63)));
+	float root_ao = mix(0.62, 1.0, smoothstep(0.0, 0.38, tip));
 	ALBEDO = mix(vec3(0.075, 0.24, 0.09), mix(vec3(0.25, 0.51, 0.15), vec3(0.38, 0.61, 0.19), tone), tip);
-	ALBEDO *= mix(0.81, 1.23, UV.x);
-	ROUGHNESS = 0.94;
-	SPECULAR = 0.08;
+	ALBEDO *= mix(0.81, 1.23, UV.x) * root_ao;
+	// Subsurface translucency on the upper blade tips.
+	BACKLIGHT = vec3(0.28, 0.44, 0.12) * smoothstep(0.25, 1.0, tip);
+	ROUGHNESS = mix(0.94, 0.78, tip);
+	SPECULAR = mix(0.06, 0.16, tip);
 	vec4 w = weather_at(world_pos);
 	weather_surface(ALBEDO, ROUGHNESS, tip, w, 0.5);
 }

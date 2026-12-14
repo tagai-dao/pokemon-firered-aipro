@@ -1,8 +1,7 @@
 shader_type spatial;
-// Cloud shadows: a large multiply-blended plane a little above the ground, drawn over everything
-// (depth test off) so the same soft shade slides across grass, paths, buildings and characters
-// together. Low-frequency noise scrolls along the shared wind (~1.5 m/s); ~30% coverage, ~18% darken.
-render_mode unshaded, blend_mul, depth_draw_never, depth_test_disabled, cull_disabled;
+// Cloud shadows: a large multiply-blended plane just above the ground with depth testing enabled
+// so soft cloud shade glides across terrain without slicing horizontally across tall 3D trees or sky.
+render_mode unshaded, blend_mul, depth_draw_never, cull_disabled;
 
 global uniform vec2 wind_dir;
 global uniform float wind_time;
@@ -29,7 +28,9 @@ void fragment() {
 	vec2 wd = normalize(wind_dir);
 	vec2 p = world_pos.xz * cloud_scale - wd * (wind_time * cloud_speed * cloud_scale);
 	float n = noise(p) * 0.6 + noise(p * 2.3 + 11.0) * 0.3 + noise(p * 5.1 + 3.0) * 0.1;
-	// Smoothstep centred so roughly `coverage` of the area is shaded, with soft edges.
-	float cloud = smoothstep(0.5 - coverage * 0.5, 0.5 + coverage * 0.5, n);
+	// Smooth radial fade to zero before the plane boundary so no hard shadow line ever appears near the horizon.
+	float radial = length(UV * 2.0 - vec2(1.0));
+	float edge_fade = 1.0 - smoothstep(0.28, 0.85, radial);
+	float cloud = smoothstep(0.5 - coverage * 0.5, 0.5 + coverage * 0.5, n) * edge_fade;
 	ALBEDO = vec3(1.0 - darken * cloud);
 }

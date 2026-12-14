@@ -1,14 +1,14 @@
 shader_type spatial;
 // Organic dirt paths (HD-2D terrain): a per-level mask (PathMask) says where the road is; the
 // dirt thins out through a blade-shaped noise threshold so grass seems to grow over its edge.
-render_mode diffuse_lambert, specular_disabled;
+render_mode diffuse_lambert;
 #include "res://shaders/dirt.gdshaderinc"
 #include "res://shaders/weather_common.gdshaderinc"
 
 uniform sampler2D mask_tex : filter_linear, repeat_disable;
 uniform vec2 mask_origin;   // world (x, z) of the mask's first pixel corner
 uniform vec2 mask_size;     // metres covered (x, z)
-uniform sampler2D albedo_tex : source_color, filter_nearest_mipmap, repeat_enable;
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_enable;
 uniform bool use_tex = false;
 uniform float tex_scale = 0.5;
 uniform vec3 path_tint : source_color = vec3(1.0, 1.0, 1.0);
@@ -97,10 +97,18 @@ void fragment() {
 		float lip = (1.0 - smoothstep(0.36, 0.68, m)) * 0.07;
 		ALBEDO += vec3(0.20, 0.25, 0.09) * lip;
 	}
-	ROUGHNESS = 1.0;
+	// Fine pebble & compacted soil micro-grain + subtle normal relief for PBR dirt paths.
+	float pebble = dirt_noise(world_pos.xz * 14.0 + 3.1);
+	float grit = dirt_noise(world_pos.xz * 32.0 + 19.4);
+	float soil_h = pebble * 0.65 + grit * 0.35;
+	ALBEDO *= 0.90 + soil_h * 0.22;
+	float gx = dirt_noise((world_pos.xz + vec2(0.06, 0.0)) * 14.0 + 3.1) - pebble;
+	float gz = dirt_noise((world_pos.xz + vec2(0.0, 0.06)) * 14.0 + 3.1) - pebble;
+	NORMAL = normalize(NORMAL + vec3(-gx * 1.8, 0.0, -gz * 1.8));
+	ROUGHNESS = clamp(0.86 - pebble * 0.14, 0.70, 0.94);
 	vec4 w = weather_at(world_pos);
 	weather_surface(ALBEDO, ROUGHNESS, 1.0, w, 1.0);
-	SPECULAR = 0.2 * w.r;
+	SPECULAR = mix(0.16, 0.38, w.r);
 	// D77 puddles on paths/dirt: darker than the wet path, a subtle capped sky fresnel (never
 	// near white at the 32 deg camera) and ripple rings. The high specular picks up the sun by day
 	// and lamps/windows at night.
