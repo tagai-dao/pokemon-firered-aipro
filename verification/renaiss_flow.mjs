@@ -69,7 +69,7 @@ env.GAME_ORIGIN='http://127.0.0.1:'+server.address().port;
 
 try {
     const mode=process.argv.includes('--windowed') ? ['--windowed','--resolution','960x540'] : ['--headless'];
-    const game=spawn('godot',[...mode,'--path','project','--script',new URL('./renaiss_flow.gd',import.meta.url).pathname,'--',env.GAME_ORIGIN],
+    const game=spawn('godot',[...mode,'--path','project','--script',new URL('./renaiss_flow.gd',import.meta.url).pathname,'--',env.GAME_ORIGIN,...(process.argv.includes('--preview')?['interactive']:[])],
         {stdio:'inherit',timeout:mode.includes("--windowed") ? 300000 : 120000});
     const [code]=await once(game,'exit');
     assert.equal(code,0);

@@ -1,4 +1,4 @@
-import { entitlement } from '../tagclaw-economy.mjs';
+import { entitlement, sceneAccessFor } from '../tagclaw-economy.mjs';
 import { finalizedRead } from './bsc-read.mjs';
 
 const contract = '0xf8646a3ca093e97bb404c3b25e675c0394dd5b30';
@@ -71,7 +71,8 @@ export async function collection(request, env, session, body, json, read=finaliz
         const db=env.LEAGUE_DB;
         if (input.op==='claim') {
             const card=await cardInfo(id);
-            if (!card.edition) return json({error:'unsupported'},422);
+            const mapping=sceneAccessFor(snap.asset,'partners','role',{edition:card.edition});
+            if (!card.edition || mapping?.model!==card.edition) return json({error:'unsupported'},422);
             await db.prepare(`INSERT INTO collection_partners(token,player,wallet,trainer,slot,edition,species,revision,block)
                 VALUES(?,?,?,?,?,?,?,1,?)
                 ON CONFLICT(token) DO UPDATE SET
@@ -88,6 +89,8 @@ export async function collection(request, env, session, body, json, read=finaliz
         if (row && row.block>snap.block) return json({error:'collection_unavailable'},503);
         if (!row || row.player!==session.player || row.wallet!==wallet) return json({error:'claim_required'},409);
         if (row.trainer!==trainer || row.slot!==slot) return json({error:'original_save',slot:row.slot},409);
-        return json({id,edition:row.edition,species:row.species,revision:row.revision},200);
+        const access=sceneAccessFor(snap.asset,'partners',input.op==='claim'?'role':'battle',{edition:row.edition});
+        if (!access || access.model!==row.edition) return json({error:'unsupported'},422);
+        return json({id,edition:access.model,species:row.species,revision:row.revision},200);
     } catch { return json({error:'collection_unavailable'},503); }
 }
