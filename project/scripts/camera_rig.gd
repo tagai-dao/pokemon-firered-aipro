@@ -28,6 +28,7 @@ var _shake: = 0.0
 var _punch: = 0.0
 var _punch_t: = 0.0
 var _shake_decay: = 2.5
+var _recoil: = Vector3.ZERO
 
 var clearing_owner: Node
 var clearing_at: = Vector3.ZERO
@@ -178,10 +179,25 @@ func shake(amount: float, secs: = 0.0) -> void :
 	_shake_decay = maxf(amount / secs, 0.001) if secs > 0.0 else 2.5
 
 
+func shake_dir(world_dir: Vector3, amount: float, secs: = 0.14) -> void :
+	var flat := Vector3(world_dir.x, 0.0, world_dir.z)
+	if flat.length_squared() > 0.0001 and camera != null:
+		flat = flat.normalized()
+		# Project world impact direction into camera local XY for crisp directional recoil.
+		var right := camera.global_basis.x
+		var up := camera.global_basis.y
+		_recoil = Vector3(flat.dot(right), flat.dot(up) * 0.55 - 0.12, 0.0) * amount
+	shake(amount * 0.45, secs)
+
+
 
 func punch(zoom: = 0.09) -> void :
 	_punch = maxf(_punch, zoom)
 	_punch_t = 0.26
+
+
+func punch_zoom(amount: float) -> void :
+	punch(clampf(amount * 0.08, 0.06, 0.22))
 
 
 func focus_battle(a: Node3D, b: Node3D) -> void :
@@ -362,6 +378,9 @@ func _process(delta: float) -> void :
 	if _shake > 0.0:
 		camera.position += Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * _shake
 		_shake = maxf(_shake - delta * _shake_decay, 0.0)
+	if _recoil.length_squared() > 0.00001:
+		camera.position += _recoil
+		_recoil = _recoil.lerp(Vector3.ZERO, 1.0 - exp(-22.0 * delta))
 	_fade_occluders()
 	_fade_buildings(delta)
 

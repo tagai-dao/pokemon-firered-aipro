@@ -60,7 +60,7 @@ const AI_TACTIC_MISS_MULT: = 1.5
 
 const AI_DODGE_TIME: = 0.35
 
-const AI_TELL: = 0.145
+const AI_TELL: = 0.26
 
 const AI_WAIT_STRAFE: = 0.6
 const AI_WAIT_RADIAL: = 0.35

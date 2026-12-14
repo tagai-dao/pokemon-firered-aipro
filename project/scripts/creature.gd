@@ -905,11 +905,16 @@ func _update_impact_shake() -> void :
 		if not combat.impact_shaking:
 			combat.impact_shaking = true
 			combat._off_base_x = sprite.offset.x
-		var amp: = 0.05 if combat.impact_role == "target" else 0.018
+		var amp: = 0.075 if combat.impact_role == "target" else 0.022
 		var k: = combat.impact_t / maxf(combat.impact_total, 0.001)
 		combat._shake_sign = - combat._shake_sign
-		sprite.offset.x = combat._off_base_x + amp * k * combat._shake_sign / maxf(sprite.pixel_size, 0.0001)
+		var disp: = amp * k * combat._shake_sign
+		sprite.offset.x = combat._off_base_x + disp / maxf(sprite.pixel_size, 0.0001)
+		if _model_visual != null and is_instance_valid(_model_visual) and _model_visual.has_method("set_impact_shake"):
+			_model_visual.set_impact_shake(disp * 1.45)
 	else:
+		if combat.impact_shaking and _model_visual != null and is_instance_valid(_model_visual) and _model_visual.has_method("set_impact_shake"):
+			_model_visual.set_impact_shake(0.0)
 		combat.impact_shaking = false
 
 
@@ -1888,6 +1893,11 @@ func _physics_body(delta: float) -> void :
 
 	combat.tick_impact(delta)
 	_update_impact_shake()
+	if trainer_owned and label != null:
+		var bt: Node = _battle()
+		var hide_for_battle: bool = bt != null and bool(bt.in_battle)
+		if label.visible == hide_for_battle:
+			label.visible = not hide_for_battle
 	_style_a_body(delta)
 	_wind_body(delta)
 	_moon_body(delta)
@@ -3488,6 +3498,20 @@ func take_damage(amount: int, dir: Vector3, knock: = 8.0, opts: = {}) -> float:
 		if crit or eff > 1.0 or heavy or combat.prepare_id == "focus_punch":
 			combat.interrupt_prepare()
 		_pmd_hurt()
+		# 3D hit-flash + directional camera recoil for crisp console-grade combat feel.
+		if _model_visual != null and is_instance_valid(_model_visual) and _model_visual.has_method("trigger_hit_flash"):
+			var flash_col := Color(1.0, 0.84, 0.32) if (crit or eff > 1.0) else Color(1.0, 0.97, 0.92)
+			_model_visual.trigger_hit_flash(1.0 if (crit or eff > 1.0 or heavy) else 0.85, flash_col)
+		var cam_rig: Node = get_tree().get_first_node_in_group("camera_rig")
+		if cam_rig != null and cam_rig.has_method("shake_dir"):
+			var kick := 0.24 if (amount >= hp or crit) else (0.16 if (eff > 1.0 or heavy) else 0.09)
+			cam_rig.shake_dir(dir, kick, 0.16 if (crit or eff > 1.0) else 0.11)
+		if cam_rig != null and cam_rig.has_method("punch_zoom") and (crit or eff > 1.0 or amount >= hp):
+			cam_rig.punch_zoom(2.2 if amount >= hp else 1.2)
+		# Multi-layer impact spark burst at hit height for punchy combat readability.
+		var spark_col := Color(1.0, 0.84, 0.28) if (crit or eff > 1.0) else Color(1.0, 0.96, 0.86)
+		var spark_n := 14 if (crit or eff > 1.0 or amount >= hp) else 8
+		_vfx().burst(head_pos(0.55), spark_col, spark_n, 0.28, 3.6 if (crit or eff > 1.0) else 2.4, 0.14, 240.0, Vector3.UP, Vector3(0, -3.5, 0))
 	var hp_before: = hp
 	var src = opts.get("source") if opts is Dictionary else null
 	var imp: = 0.0
@@ -3632,9 +3656,10 @@ func refresh_label() -> void :
 	if _callout_hide_until > Time.get_ticks_msec():
 		label.visible = false
 		return
+	var g: Node = _battle()
 	if trainer_owned:
 		label.text = npc_name
-		label.visible = true
+		label.visible = not (g != null and g.in_battle)
 		return
 	var in_fight: = mode == Mode.BATTLE_AI or mode == Mode.PLAYER or mode == Mode.REMOTE or mode == Mode.DUMMY
 
@@ -3646,7 +3671,6 @@ func refresh_label() -> void :
 	and not (_amb_mark != null and is_instance_valid(_amb_mark))\
 	and friend < 0 and wounded == ""
 
-	var g: Node = _battle()
 	if g and g.in_battle and (g.allies.has(self) or self == g.wild or g.extra_foes.has(self) or g.guest_allies.has(self)):
 		label.visible = false
 	var st: = ("  [%s]" % combat.status.to_upper()) if combat.status != "" else ""
@@ -3952,6 +3976,24 @@ func evade_tell(secs: float) -> void :
 	_tell_total = secs
 	_tell_t = secs
 	_vfx().evade_fx("tell", global_position + Vector3(0, look_height() * 1.15, 0), look_height(), EVADE_OWNER_FOE, secs / maxf(combat.battle_speed(), 0.1))
+	# Crimson telegraph flash & ground spark ring so players can clearly time Shift dodges.
+	if _model_visual != null and is_instance_valid(_model_visual) and _model_visual.has_method("trigger_hit_flash"):
+		_model_visual.trigger_hit_flash(0.55, Color(1.0, 0.30, 0.18))
+	_vfx().burst(global_position + Vector3(0, 0.12, 0), Color(1.0, 0.36, 0.24), 8, 0.24, 2.2, 0.12, 180.0, Vector3.UP, Vector3(0, -2.0, 0))
+
+
+func on_perfect_dodge() -> void :
+	if mode != Mode.PLAYER:
+		return
+	combat.stamina = minf(combat.stamina + 2.0, combat.pp_max)
+	if _model_visual != null and is_instance_valid(_model_visual) and _model_visual.has_method("trigger_hit_flash"):
+		_model_visual.trigger_hit_flash(0.95, Color(0.35, 0.92, 1.0))
+	_vfx().burst(head_pos(0.5), Color(0.45, 0.95, 1.0), 14, 0.30, 3.2, 0.15, 220.0, Vector3.UP, Vector3(0, -1.5, 0))
+	_vfx().popup(head_pos(1.15), "完美闪避! +2 PP", Color(0.45, 0.96, 1.0), 1.15)
+	var bt: Node = _battle()
+	if bt != null and bt.has_method("_slow_in") and bt.has_method("_slow_out"):
+		bt._slow_in(0.38)
+		get_tree().create_timer(0.16, true, false, true).timeout.connect(bt._slow_out, CONNECT_ONE_SHOT)
 
 
 
