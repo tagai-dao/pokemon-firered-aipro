@@ -46,6 +46,64 @@ export async function resolveAsset(rule, wallet, id, rpc) {
 
 const rules = [
   {
+    "rows": [
+      {
+        "by": "attribute",
+        "attribute": "edition",
+        "value": "ash",
+        "asset": "小智的皮卡丘",
+        "model": "ash",
+        "scene": "partners",
+        "grants": [
+          "role",
+          "battle"
+        ],
+        "policy": "next",
+        "history": true
+      },
+      {
+        "by": "attribute",
+        "attribute": "edition",
+        "value": "tea",
+        "asset": "茶会皮卡丘",
+        "model": "tea",
+        "scene": "partners",
+        "grants": [
+          "role",
+          "battle"
+        ],
+        "policy": "next",
+        "history": true
+      },
+      {
+        "by": "attribute",
+        "attribute": "edition",
+        "value": "burning_shadows",
+        "asset": "燃烧暗影皮卡丘",
+        "model": "burning_shadows",
+        "scene": "partners",
+        "grants": [
+          "role",
+          "battle"
+        ],
+        "policy": "next",
+        "history": true
+      },
+      {
+        "by": "attribute",
+        "attribute": "edition",
+        "value": "fossil",
+        "asset": "化石系列急冻鸟",
+        "model": "fossil",
+        "scene": "partners",
+        "grants": [
+          "role",
+          "battle"
+        ],
+        "policy": "next",
+        "history": true
+      }
+    ],
     "key": "renaiss_partner",
     "contract": "0xf8646a3ca093e97bb404c3b25e675c0394dd5b30",
     "matchId": null,
@@ -60,4 +118,172 @@ export function entitlement(key, wallet, id, rpc) {
   const rule = rules.find(item => item.key === key);
   if (!rule) throw Error("未配置此权益");
   return resolveAsset(rule, wallet, id, rpc);
+}
+// Shared by the editor, simulator and generated server SDK. The game supplies
+// verified attributes and server-owned history, never client assertions.
+export const templates = {
+  game: "游戏准入",
+  area: "场景准入",
+  role: "角色解锁",
+  skin: "皮肤解锁",
+  battle: "参与战斗",
+  boost: "属性加成",
+  discount: "商城折扣",
+  reward: "特殊奖励",
+  custom: "自定义",
+};
+export const timing = {
+  next: "下次使用时",
+  immediate: "收到转出事件时",
+  round: "本局结束后",
+  permanent: "首次获得后永久保留",
+};
+
+/** @param {string|null} matchId */
+export function parseRows(input, matchId = null) {
+  const rows = typeof input === "string" ? JSON.parse(input) : input;
+  if (!Array.isArray(rows) || rows.length > 100)
+    throw Error("每个集合最多配置 100 条映射");
+  const seen = new Set();
+  return rows.map((r, i) => {
+    const fail = (msg) => {
+      throw Error("映射 " + (i + 1) + " · " + msg);
+    };
+    if (!r || !["id", "attribute", "all"].includes(r.by))
+      fail("请选择匹配方式");
+    const clean = (s, required = true) => {
+      if (typeof s !== "string" || s.length > 256 || (required && !s.trim()))
+        fail("请填写匹配条件、资产、模型和场景");
+      return s.trim();
+    };
+    const attribute = r.by === "attribute" ? clean(r.attribute) : "";
+    const value = r.by === "all" ? "" : clean(r.value);
+    if (
+      r.by === "id" &&
+      (!/^(0|[1-9]\d{0,77})$/.test(value) ||
+        BigInt(value) >= 2n ** 256n ||
+        (matchId !== null && value !== matchId))
+    )
+      fail("Token ID 无效或超出当前范围");
+    const scene = clean(r.scene);
+    if (
+      !Array.isArray(r.grants) ||
+      !r.grants.length ||
+      !r.grants.every(
+        (g) => typeof g === "string" && Object.hasOwn(templates, g),
+      )
+    )
+      fail("请选择至少一项权益");
+    const grants = [...new Set(r.grants)];
+    for (const g of grants) {
+      const k = JSON.stringify([scene, g, r.by, attribute, value]);
+      if (seen.has(k)) fail("同一场景的匹配条件与权益不能重复");
+      seen.add(k);
+    }
+    if (
+      !Object.hasOwn(timing, r.policy) ||
+      typeof r.policy !== "string" ||
+      typeof r.history !== "boolean"
+    )
+      fail("请选择转出规则");
+    return {
+      by: r.by,
+      attribute,
+      value,
+      asset: clean(r.asset),
+      model: clean(r.model, false),
+      scene,
+      grants,
+      policy: r.policy,
+      history: r.history,
+    };
+  });
+}
+
+export function matchScene(rows, id, attributes, scene, grant) {
+  const matches = rows.filter(
+    (r) =>
+      r.scene === scene &&
+      r.grants.includes(grant) &&
+      (r.by === "all" ||
+        (r.by === "id"
+          ? id === r.value
+          : Object.hasOwn(attributes, r.attribute) &&
+            attributes[r.attribute] === r.value)),
+  );
+  if (matches.length > 1) throw Error("同一场景命中多条映射，请消除冲突");
+  return matches[0] ?? null;
+}
+
+// A receipt belongs to one authenticated player, wallet, NFT, grant and rule.
+// Persist it server-side. Never accept a receipt or event from a client.
+export function transition(row, scope, previous, held, event = "use") {
+  const binding = JSON.stringify([scope, row]);
+  const before = previous?.binding === binding && previous.active === true;
+  const active =
+    held ||
+    (before &&
+      (row.policy === "permanent" ||
+        (row.policy === "round" &&
+          ["transfer", "tick"].includes(event) &&
+          previous.inRound) ||
+        (row.policy === "next" && event === "transfer")));
+  return {
+    binding,
+    active: !!active,
+    inRound:
+      !!active &&
+      (event === "begin" ||
+        (["transfer", "tick"].includes(event) && !!previous?.inRound)),
+    archived: !!row.history && before && !active,
+  };
+}
+
+// Embedded after the generated rules. Only call from the game server.
+export async function sceneAccess(
+  key,
+  wallet,
+  id,
+  rpc,
+  { scene, grant, attributes = {}, previous, event = "use" },
+) {
+  const rule = rules.find((item) => item.key === key);
+  if (
+    !rule ||
+    !rule.rows ||
+    (rule.matchId !== null && rule.matchId !== tokenId(id))
+  )
+    return null;
+  const row = matchScene(rule.rows, tokenId(id), attributes, scene, grant);
+  if (!row) return null;
+  const owned = await resolveAsset(rule, wallet, id, rpc);
+  const scope = [key, wallet.toLowerCase(), rule.contract, id, scene, grant];
+  const receipt = transition(row, scope, previous, !!owned, event);
+  return {
+    allowed: receipt.active,
+    asset: receipt.active ? row.asset : null,
+    model: receipt.active ? row.model : null,
+    ownership: owned,
+    receipt,
+  };
+}
+
+// Use only with a fresh entitlement() result inside the same trusted request.
+// This avoids a second RPC when the game resolves the edition after ownerOf.
+export function sceneAccessFor(owned, scene, grant, attributes = {}) {
+  if (!owned) return null;
+  const rule = rules.find((item) => item.key === owned.key);
+  if (!rule?.rows || !owned.assetId.startsWith("56:" + rule.contract + ":"))
+    return null;
+  const id = tokenId(owned.assetId.split(":")[2]);
+  if (rule.matchId !== null && rule.matchId !== id) return null;
+  const row = matchScene(rule.rows, id, attributes, scene, grant);
+  return row
+    ? {
+        asset: row.asset,
+        model: row.model,
+        policy: row.policy,
+        history: row.history,
+      }
+    : null;
 }
