@@ -5,6 +5,8 @@ const SHADER: = preload("res://shaders/hgss_foliage.gdshader")
 const MANIFEST: = "res://assets/sprites/foliage/trees/v3/manifest.json"
 static var _entries: = {}
 const TRANSPARENT: = preload("res://shaders/tree_card_transparent.gdshader")
+const CANOPY_SHADER: = preload("res://shaders/aipro_tree_canopy.gdshader")
+const BARK_SHADER: = preload("res://shaders/aipro_tree_bark.gdshader")
 static var _cards: = {}
 static var _transparent: = {}
 static var _tree_3d_meshes: = {}
@@ -46,11 +48,30 @@ static func _merged_3d_tree(conifer: bool) -> ArrayMesh:
 	for mat in by_mat.keys():
 		var st: SurfaceTool = by_mat[mat]
 		if mat != null:
-			st.set_material(mat)
+			st.set_material(_upgrade_tree_mat(mat))
 		st.commit(result)
 	inst.free()
 	_tree_3d_meshes[key] = result
 	return result
+
+
+static func _upgrade_tree_mat(mat: Material) -> Material:
+	var base := mat as BaseMaterial3D
+	if base == null:
+		return mat
+	var col := base.albedo_color
+	var mname := base.resource_name.to_lower()
+	var is_foliage := mname.contains("leaf") or mname.contains("canopy") or mname.contains("foliage") \
+		or mname.contains("needle") or mname.contains("crown") or (col.g > col.r * 1.08 and col.g > col.b * 1.05)
+	var sm := ShaderMaterial.new()
+	if is_foliage:
+		sm.shader = CANOPY_SHADER
+		sm.set_shader_parameter("base_color", col)
+		sm.set_shader_parameter("sway_strength", 0.042)
+	else:
+		sm.shader = BARK_SHADER
+		sm.set_shader_parameter("base_color", col)
+	return sm
 
 static func entry(id: String) -> Dictionary:
 	if _entries.is_empty():
@@ -81,11 +102,14 @@ static func place(parent: Node3D, at: Vector3, config: Dictionary, sink: StaticB
 		mi3d.name = "TreeCard"
 		mi3d.mesh = mesh_3d
 		mi3d.set_meta("is_3d_tree", true)
-		# Natural per-tree organic yaw and subtle width variation.
+		# Natural per-tree organic yaw, crown silhouette variety, and occasional conifer mix.
 		var hval := absf(sin(at.x * 12.9898 + at.z * 78.233) * 43758.5453)
 		var frac := hval - floorf(hval)
-		var w_scale := height * lerpf(0.96, 1.16, frac)
-		mi3d.scale = Vector3(w_scale, height * 1.05, w_scale)
+		var hval2 := absf(sin(at.x * 39.346 + at.z * 11.135) * 24634.6345)
+		var frac2 := hval2 - floorf(hval2)
+		var w_scale := height * lerpf(0.88, 1.22, frac)
+		var h_scale := height * lerpf(0.94, 1.16, frac2)
+		mi3d.scale = Vector3(w_scale, h_scale, w_scale)
 		mi3d.rotation.y = frac * TAU
 		mi3d.extra_cull_margin = height
 		mi3d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON

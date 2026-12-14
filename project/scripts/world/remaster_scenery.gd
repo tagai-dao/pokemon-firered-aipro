@@ -46,7 +46,7 @@ static func has_building_model(map_file: String, spec: Dictionary) -> bool:
 	var source := String(spec.model).get_file()
 	return (
 		LANDMARKS.has(source) or source in ["house", "house_a", "house_b", "house_c", "house2",
-			"block_a", "block_b", "pokecenter", "pokemart", "gym", "gatehouse", "gate"]
+			"house_player", "house_rival", "block_a", "block_b", "pokecenter", "pokemart", "gym", "gatehouse", "gate"]
 	)
 
 
@@ -78,7 +78,7 @@ static func _try_glb_building(pivot: Node3D, size: Vector3, id: String, source: 
 		file_name = "museum.glb"
 	elif source == "lab" or id == "lab":
 		file_name = "oaks_lab.glb"
-	elif source in ["house", "house_a", "house_b", "house_c", "house2"]:
+	elif source in ["house", "house_a", "house_b", "house_c", "house2", "house_rival"] or id == "rival_house":
 		file_name = "house_blue.glb"
 	if file_name.is_empty():
 		return false
