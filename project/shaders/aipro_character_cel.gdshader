@@ -14,6 +14,8 @@ uniform float rim_strength : hint_range(0.0, 1.0) = 0.28;
 uniform vec3 shadow_tint : source_color = vec3(0.58, 0.56, 0.74);
 uniform vec3 rim_color : source_color = vec3(0.84, 0.92, 1.0);
 uniform bool is_eye = false;
+uniform float hit_flash : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 hit_flash_color : source_color = vec3(1.0, 0.96, 0.88);
 
 void fragment() {
 	vec4 tex = use_tex ? texture(albedo_tex, UV) : vec4(1.0);
@@ -28,13 +30,13 @@ void fragment() {
 	float ndv = clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0);
 	float contour = smoothstep(0.0, 0.22, ndv);
 	col *= mix(0.84, 1.0, contour);
-	ALBEDO = col;
+	ALBEDO = mix(col, hit_flash_color, hit_flash * 0.72);
 	ROUGHNESS = roughness_val;
 	METALLIC = metallic_val;
 	SPECULAR = is_eye ? 0.85 : 0.32;
-	if (is_eye) {
-		EMISSION = col * 0.12;
-	}
+	vec3 em = is_eye ? (col * 0.12) : vec3(0.0);
+	em += hit_flash_color * hit_flash * 1.45;
+	EMISSION = em;
 }
 
 void light() {

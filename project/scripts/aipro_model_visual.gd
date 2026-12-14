@@ -74,6 +74,7 @@ const WINGED := [
 	"Pidgey", "Pidgeotto", "Pidgeot", "Spearow", "Fearow", "Zubat", "Golbat",
 	"Doduo", "Dodrio", "Aerodactyl", "Articuno", "Zapdos", "Moltres",
 ]
+const FIRE_GLOW := ["Charmander", "Charmeleon", "Charizard", "Ponyta", "Rapidash", "Magmar", "Moltres"]
 
 signal model_loaded
 
@@ -93,6 +94,12 @@ var _move_speed := 0.0
 var _accel_pitch := 0.0
 var _idle_breath_t := 0.0
 var _base_pose_height := 0.0
+var _cel_mats: Array[ShaderMaterial] = []
+var _hit_flash := 0.0
+var _hit_flash_color := Color(1.0, 0.96, 0.88)
+var _impact_shake_x := 0.0
+var _flame_light: OmniLight3D
+var _flame_t := 0.0
 var display_height := 1.0
 var _rest_scale := Vector3.ONE
 var _rider: RefCounted
@@ -177,6 +184,8 @@ static func attach(sprite: Sprite3D, species: String, height: float, shiny := fa
 	elif species in SERPENTINE:
 		rig._motion_profile = &"slither"
 	rig._setup(sprite, path, height / asset_height, species in WINGED, fit_bounds, authored_rig, dex_number if shiny else 0)
+	if species in FIRE_GLOW:
+		rig._attach_flame_glow()
 	return rig
 
 func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bounds: bool, authored_rig: bool, shiny_dex: int) -> void:
@@ -365,7 +374,44 @@ func _calibrate_materials(model: Node3D) -> void:
 				cel.set_shader_parameter("roughness_val", 0.64)
 				cel.set_shader_parameter("spec_strength", 0.24)
 				cel.set_shader_parameter("rim_strength", 0.30)
+			_cel_mats.append(cel)
 			mesh.set_surface_override_material(surface, cel)
+
+
+func _process(delta: float) -> void:
+	if _hit_flash > 0.0:
+		_hit_flash = maxf(_hit_flash - delta * 8.5, 0.0)
+		for m in _cel_mats:
+			m.set_shader_parameter("hit_flash", _hit_flash)
+	if _flame_light != null:
+		_flame_t = fposmod(_flame_t + delta, TAU * 10.0)
+		_flame_light.light_energy = 1.05 + sin(_flame_t * 11.0) * 0.16 + sin(_flame_t * 17.3) * 0.09
+
+
+func _attach_flame_glow() -> void:
+	_flame_light = OmniLight3D.new()
+	_flame_light.name = "FlameGlow"
+	_flame_light.light_color = Color(1.0, 0.56, 0.20)
+	_flame_light.light_energy = 1.05
+	_flame_light.omni_range = 2.6
+	_flame_light.omni_attenuation = 1.8
+	_flame_light.shadow_enabled = false
+	_flame_light.position = Vector3(0.0, 0.55, -0.42)
+	add_child(_flame_light)
+
+
+func trigger_hit_flash(intensity := 1.0, color := Color(1.0, 0.96, 0.88)) -> void:
+	_hit_flash = clampf(intensity, 0.0, 1.0)
+	_hit_flash_color = color
+	for m in _cel_mats:
+		m.set_shader_parameter("hit_flash", _hit_flash)
+		m.set_shader_parameter("hit_flash_color", _hit_flash_color)
+
+
+func set_impact_shake(offset_x: float) -> void:
+	_impact_shake_x = offset_x
+	if _motion != null:
+		_motion.position.x = offset_x
 
 
 func _apply_shiny(model: Node3D, dex: int) -> void:

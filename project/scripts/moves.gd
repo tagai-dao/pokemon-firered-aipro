@@ -1191,6 +1191,8 @@ func hit(user: Node, target: Node, mv: Dictionary, dir: Vector3, power_scale: = 
 		var away: = Vector3(dir.x, 0.0, dir.z).normalized()
 		Vfx.evade_fx("ring", target.global_position + Vector3(0, 0.5 * target.look_height(), 0) - away * 0.25 * target.look_height(), target.look_height())
 		dodge_tell(target)
+		if target.has_method("on_perfect_dodge"):
+			target.on_perfect_dodge()
 		crash_damage(user, target, mv)
 		user.combat.fury_n = 0
 
