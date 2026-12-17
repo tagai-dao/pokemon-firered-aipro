@@ -34,7 +34,24 @@ func prepare_scene(scene: PackedScene, owner: = "") -> void :
 	for mon in Game.party:
 		species[String(mon.species)] = true
 	for name: String in species:
+		_prefetch_species_model(name)
 		await PokemonSprites.prepare_species(name)
+
+
+func _prefetch_species_model(species_name: String) -> void :
+	if not OS.has_feature("web") or Settings.mobile_web:
+		return
+	var key := ""
+	if species_name == "Pikachu":
+		key = "actor-lets_go_pikachu"
+	elif species_name == "Eevee":
+		key = "actor-lets_go_partner_eevee"
+	else:
+		var dex_no := int(Dex.species(species_name).get("dex_no", 0))
+		if dex_no >= 1 and dex_no <= 151:
+			key = "dex-%d" % dex_no
+	if key != "" and WebRegion.available(key):
+		WebRegion.prefetch(key)
 
 
 func _collect_scene_species(state: SceneState, species: Dictionary, visited: Dictionary) -> void :
