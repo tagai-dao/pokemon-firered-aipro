@@ -65,6 +65,16 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 	var _p1_all: = Time.get_ticks_usec()
 	P1Prof.note("go_to %s spawn=%s BEGIN" % [_p1_tag, spawn])
 	_transitioning = true
+	if OS.has_feature("web") and not pending_point.is_finite():
+		if scene_path == "res://scenes/world/overworld.tscn" and FileAccess.file_exists("res://data/world.json"):
+			var atlas = JSON.parse_string(FileAccess.get_file_as_string("res://data/world.json"))
+			if atlas is Dictionary:
+				for zone in atlas.zones:
+					if zone.spawns.has(spawn):
+						WebRegion.request_destination("zone-" + str(zone.id))
+						break
+		elif scene_path.begins_with("res://scenes/interiors/"):
+			WebRegion.request_destination("town-" + scene_path.trim_prefix("res://scenes/interiors/").get_slice("/", 0))
 	var p: = Game.get_player()
 	if p:
 		p.controls_enabled = false
@@ -132,7 +142,7 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 	var streamer: = get_tree().get_first_node_in_group("zone_streamer")
 	if streamer and not pending_point.is_finite():
 		_loading.stage(0.5)
-		pending_spawn = await streamer.prepare(pending_spawn)
+		pending_spawn = await streamer.prepare(pending_spawn, _loading.stage)
 	P1Prof.span("go_to %s streamer.prepare" % _p1_tag, Time.get_ticks_usec() - _p1_prep)
 	_loading.stage(1.0)
 

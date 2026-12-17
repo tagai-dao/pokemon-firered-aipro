@@ -96,7 +96,7 @@ func _boot() -> void :
 
 
 
-func prepare(spawn: String) -> String:
+func prepare(spawn: String, report := Callable()) -> String:
 	_waiting_zone = ""
 	_waiting_toast_t = 0.0
 	_reap_all()
@@ -110,7 +110,11 @@ func prepare(spawn: String) -> String:
 		spawn = atlas.start.spawn
 	_preparing = zid
 	if not loaded.has(zid):
+		var download_start := Time.get_ticks_usec()
 		await WebRegion.ensure("zone-" + zid)
+		P1Prof.span("zone %s pack wait" % zid, Time.get_ticks_usec() - download_start)
+		if report.is_valid():
+			report.call(0.64)
 		var _p1_load: = Time.get_ticks_usec()
 		var packed: PackedScene
 		if _threads:
@@ -128,6 +132,12 @@ func prepare(spawn: String) -> String:
 
 
 
+	if report.is_valid():
+		report.call(0.72)
+	var nearby := _arrival_neighbours(zid, spawn)
+	for n in nearby:
+		if not loaded.has(n):
+			WebRegion.request_destination("zone-" + str(n))
 	if not loaded[zid].is_built or not loaded[zid].is_decorated:
 		var _p1_build: = Time.get_ticks_usec()
 		var _p1_f: = Engine.get_frames_drawn()
@@ -136,13 +146,20 @@ func prepare(spawn: String) -> String:
 			w.boost_build()
 		if not loaded[zid].is_built:
 			await loaded[zid].built
-		if not loaded[zid].is_decorated:
-			await loaded[zid].decorated
-		P1Prof.step("zone", "%s await built+decorated" % zid, _p1_build, _p1_f)
+		if report.is_valid():
+			report.call(0.82)
+		await _wait_for_terrain(loaded[zid])
+		P1Prof.step("zone", "%s await terrain" % zid, _p1_build, _p1_f)
 
 
 
-	await _prepare_neighbours(zid, spawn)
+	if report.is_valid():
+		report.call(0.90)
+	var border_start := Time.get_ticks_usec()
+	await _prepare_neighbours(nearby)
+	P1Prof.span("zone %s borders" % zid, Time.get_ticks_usec() - border_start)
+	if report.is_valid():
+		report.call(0.97)
 	preload("res://scripts/world/spawn_queue.gd").flush()
 
 	var pw: Node = loaded[zid].get_node_or_null("World")
@@ -161,7 +178,16 @@ func prepare(spawn: String) -> String:
 
 
 
-func _prepare_neighbours(zid: String, spawn: String) -> void :
+func _wait_for_terrain(zone: Node) -> void:
+	var world := zone.get_node_or_null("World")
+	if Settings.mobile_web and world is WorldBuilderScript:
+		if not world.terrain_complete:
+			await world.terrain_ready
+	elif not zone.is_decorated:
+		await zone.decorated
+
+func _arrival_neighbours(zid: String, spawn: String) -> Array:
+	var nearby := []
 	var at: = Vector3.INF
 	if Transitions.pending_point.is_finite():
 		at = Transitions.pending_point
@@ -171,11 +197,16 @@ func _prepare_neighbours(zid: String, spawn: String) -> void :
 				at = sp.global_position
 				break
 	if not at.is_finite():
-		return
+		return nearby
 	# Nearby borders must be ready at arrival. Stream more distant zones during play.
 	for n: String in zones[zid].neighbors:
 		if not zones.has(n) or _rect_dist(n, at) > minf(URGENT_RANGE, neighbor_range):
 			continue
+		nearby.append(n)
+	return nearby
+
+func _prepare_neighbours(nearby: Array) -> void:
+	for n: String in nearby:
 		_prep_keep.append(n)
 		if not loaded.has(n):
 			var waited: = 0
@@ -196,8 +227,7 @@ func _prepare_neighbours(zid: String, spawn: String) -> void :
 		var w: Node = z.get_node_or_null("World")
 		if w != null and w.has_method("boost_build"):
 			w.boost_build()
-		while is_instance_valid(z) and not z.is_decorated:
-			await get_tree().process_frame
+		await _wait_for_terrain(z)
 
 
 

@@ -16,6 +16,8 @@ extends Node3D
 
 signal built
 signal decorated
+signal terrain_ready
+var terrain_complete := false
 
 const Remaster := preload("res://scripts/world/remaster_scenery.gd")
 const Props: = preload("res://scripts/world/props.gd")
@@ -270,6 +272,7 @@ static func _take_prefetched(path: String) -> Variant:
 
 
 func build() -> void :
+	terrain_complete = false
 	is_built = false
 	is_decorated = false
 	var old: = get_node_or_null("_Generated")
@@ -372,6 +375,20 @@ func build() -> void :
 	await _canopy()
 	P1Prof.step(_p1_tag, "canopy", _p1_t, _p1_f)
 	_p1_t = Time.get_ticks_usec();_p1_f = Engine.get_frames_drawn()
+	# Tree collisions and canopy are complete. Keep decoration and encounter
+	# readiness separate so the remaining visual work can run in small slices.
+	terrain_complete = true
+	var stream_details := Settings.mobile_web and boosted and frame_budget > 0
+	if stream_details:
+		boosted = false
+		_limit_usec = 2500
+		_per_frame = GL_BUDGET
+	terrain_ready.emit()
+	if stream_details:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+		_new_frame()
 	await _flowers()
 	P1Prof.step(_p1_tag, "flowers", _p1_t, _p1_f)
 	_p1_t = Time.get_ticks_usec();_p1_f = Engine.get_frames_drawn()
@@ -441,6 +458,8 @@ func _slice() -> int:
 
 
 func boost_build() -> void :
+	if terrain_complete and Settings.mobile_web:
+		return
 	if Engine.is_editor_hint() or frame_budget <= 0:
 		return
 	boosted = true
