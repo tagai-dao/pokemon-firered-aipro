@@ -32,6 +32,7 @@ static func run(story: Node, source: Node3D, _event: String) -> void :
 	if room == null or room.has_meta("walked_in"):
 		return
 	room.set_meta("walked_in", true)
+	room.add_to_group("battle_versus")
 	var live: = League.running()
 	var r: = League.round_i() if live else 0
 	var foe_id: = League.opponent() if live else "blue"
@@ -83,16 +84,19 @@ static func run(story: Node, source: Node3D, _event: String) -> void :
 	_face(p, foe)
 	Audio.pop_music("league_entrance", 1.0)
 	if not live:
+		room.remove_from_group("battle_versus")
+		room.remove_meta("walked_in")
 		foe.queue_free()
 		story.end()
 		return
 
 
-	var announcer: = "The %s! %s versus %s!" % [League.ROUND_NAMES[r], Game.hero_name().to_upper(), foe_name.to_upper()]
+	var announcer: = "The %s! %s versus %s!" % [League.ROUND_NAMES[r], "{PLAYER}", "{RIVAL}" if foe_id == "blue" else foe_name.to_upper()]
 	var limit: = int(League.data()["team_size"][r])
 	await story.say("", [announcer, "Each trainer may use %d POKéMON!" % limit if limit < 6 else "Full teams of six!"])
 	Game.cutscene = false
-	var opts: = {"center": centre, "arena": ARENA, "scripted": true, 
+	var opts: = {"center": centre, "arena": ARENA, "scripted": true,
+		"arena_color": Color(0.99, 0.83, 0.50, 0.55),
 		"trainer_class": "rival" if foe_id == "blue" else "cooltrainer", 
 		"music": Audio.resolve(BATTLE_MUSIC_FINAL if final else BATTLE_MUSIC), 
 		"roster": limit}
@@ -111,6 +115,7 @@ static func run(story: Node, source: Node3D, _event: String) -> void :
 	if is_instance_valid(foe) and not (result == "won" and final):
 		foe.queue_free()
 	room.remove_meta("walked_in")
+	room.remove_from_group("battle_versus")
 	print("[league] round ", r, " vs ", foe_id, ": ", result)
 	if live:
 
@@ -121,17 +126,17 @@ static func run(story: Node, source: Node3D, _event: String) -> void :
 	if result == "won":
 		var champion: = League.win_round(fight_ms)
 		if champion:
-			await _crowned(story, room, p, foe, foe_name, cam, crowd, centre)
+			await _crowned(story, room, p, foe, foe_name, cam, crowd, centre, foe_id == "blue")
 			return
 		else:
 			var next: = String(League.entrant(League.opponent()).get("name", ""))
-			await story.say("", ["%s won the %s!" % [Game.hero_name().to_upper(), League.ROUND_NAMES[r]], 
+			await story.say("", ["%s won the %s!" % ["{PLAYER}", League.ROUND_NAMES[r]],
 				"Next: the %s, against %s." % [League.ROUND_NAMES[r + 1], next.to_upper()]])
 		story.end()
 		await story.goto(INTERIORS, "ip_league_gate")
 		return
 	League.end_run()
-	await story.say("", ["%s was eliminated in the %s..." % [Game.hero_name().to_upper(), League.ROUND_NAMES[r]]])
+	await story.say("", ["%s was eliminated in the %s..." % ["{PLAYER}", League.ROUND_NAMES[r]]])
 	story.end()
 	if Game.state.first_healthy() < 0:
 		await Game.whiteout()
@@ -142,7 +147,7 @@ static func run(story: Node, source: Node3D, _event: String) -> void :
 
 
 
-static func _crowned(story: Node, room: Node3D, p: Node3D, foe: Node3D, foe_name: String, cam, crowd: Node, centre: Vector3) -> void :
+static func _crowned(story: Node, room: Node3D, p: Node3D, foe: Node3D, foe_name: String, cam, crowd: Node, centre: Vector3, is_rival: bool) -> void :
 	var d: = League.data()
 	var cup: = League.cup()
 	var prize: = 0
@@ -159,7 +164,7 @@ static func _crowned(story: Node, room: Node3D, p: Node3D, foe: Node3D, foe_name
 		Game.flags["league_champion"] = true
 		Game.flags["league_titles"] = int(Game.flags.get("league_titles", 0)) + 1
 	Game.state.money += prize
-	var hero: = Game.hero_name().to_upper()
+	var hero: = "{PLAYER}"
 	if crowd:
 		crowd.set_fill(1.0)
 	Audio.jingle("music/victory_trainer")
@@ -175,11 +180,11 @@ static func _crowned(story: Node, room: Node3D, p: Node3D, foe: Node3D, foe_name
 		cam.focus_fixed(centre + up + Vector3(0.1, 0, 0), CLOSE)
 	await story.wait(0.6)
 	var foe_lines: Array = ["...", "I can't believe it. You beat me fair and square.", "Congratulations, %s. You earned it." % hero]\
-	if foe_name == Story.rival_display_name() else ["What a battle! You were the better trainer today.", "Congratulations, CHAMPION!"]
-	await story.say(foe_name.to_upper(), foe_lines)
-	await story.say("", ["%s defeated %s in the FINAL!" % [hero, foe_name.to_upper()], 
+	if is_rival else ["What a battle! You were the better trainer today.", "Congratulations, CHAMPION!"]
+	await story.say(foe_name if is_rival else foe_name.to_upper(), foe_lines)
+	await story.say("", ["%s defeated %s in the FINAL!" % [hero, "{RIVAL}" if is_rival else foe_name.to_upper()],
 		("%s won this week's MASTERS CUP!" if cup else "%s is the new POKéMON LEAGUE CHAMPION!") % hero, 
-		"%s received ₽%d!" % [hero, prize]])
+		LocalLanguage.text("%s received ₽%d!") % [hero, prize]])
 
 	var HallOfFame: = preload("res://scripts/ui/hall_of_fame.gd")
 	HallOfFame.record(Game.state.party)

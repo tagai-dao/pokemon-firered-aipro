@@ -1,0 +1,11 @@
+{
+  "$schema": "https://www.ohmygame.ai/schema/project-1.json",
+  "type": "general",
+  "plugins": {
+    "ohmygame/tripo": true,
+    "tagclaw/game-release": true
+  },
+  "nativeRelease": {
+    "directory": "dist-streamed-0.2.9"
+  }
+}

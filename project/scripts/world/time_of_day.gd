@@ -203,6 +203,7 @@ func _capture_base() -> void :
 	_base = {
 		"sun_energy": float(_sun.base_energy), 
 		"shadow_opacity": float(_sun.shadow_opacity), 
+		"shadow_blur": float(_sun.shadow_blur),
 		"sky_top": _sky_color(p, "sky_top_color"), 
 		"sky_horizon": _sky_color(p, "sky_horizon_color"), 
 		"ambient": p.ambient_light_color, 
@@ -240,8 +241,8 @@ func _resolve(name: String) -> Dictionary:
 		"fog_density": float(b["fog_density"]) * float(p["fog_density_mult"]) * float(extra.get("fog", 1.0)), 
 		"shadow_tint": (b["shadow_tint"] as Color).lerp(Color(String(p["shadow_tint"])), float(p["post_weight"])), 
 		"highlight_tint": (b["highlight_tint"] as Color).lerp(Color(String(p["highlight_tint"])), float(p["post_weight"])), 
-		"shadow_blur": float(p["shadow_blur"]) + 6.0 * soft, 
-		"shadow_opacity": float(b.get("shadow_opacity", 1.0)) * (1.0 - 0.75 * soft), 
+		"shadow_blur": maxf(float(b.get("shadow_blur", 1.25)), float(p["shadow_blur"])) + 6.0 * soft,
+		"shadow_opacity": float(b.get("shadow_opacity", 0.66)) * (1.0 - 0.75 * soft),
 		"shafts": float(p["shafts"]), 
 		"lamps": float(p.get("lamps", 0.0)), 
 		"windows": float(p.get("windows", 0.0)), 

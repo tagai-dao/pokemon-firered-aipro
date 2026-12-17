@@ -13,16 +13,23 @@ var _whitespace := RegEx.create_from_string("\\s+")
 func _ready() -> void:
 	var chinese := Translation.new()
 	chinese.locale = "zh_CN"
-	for file in ["zh_CN_draft.json", "zh_CN_dialogue.json", "zh_CN.json", "zh_CN_upstream_072.json"]:
+	for file in ["zh_CN_draft.json", "zh_CN_dialogue.json", "zh_CN_upstream_072.json", "zh_CN.json"]:
 		var messages = JSON.parse_string(FileAccess.get_file_as_string(CATALOG_DIR + file))
 		if messages is Dictionary:
 			for key in messages:
 				chinese.add_message(key, messages[key])
 				if not String(key).is_empty():
-					_dialogue_keys[_compact(key).to_lower()] = messages[key]
+					var ck := _compact(key).to_lower()
+					_dialogue_keys[ck] = messages[key]
+					var ascii_ck := ck.replace("é", "e")
+					if ascii_ck != ck:
+						_dialogue_keys[ascii_ck] = messages[key]
 	chinese.add_message("Pokémon", "宝可梦")
 	chinese.add_message("POKéMON", "宝可梦")
 	chinese.add_message("MENU", "菜单")
+	_dialogue_keys["pokémon"] = "宝可梦"
+	_dialogue_keys["pokemon"] = "宝可梦"
+	_dialogue_keys["menu"] = "菜单"
 	TranslationServer.add_translation(chinese)
 	var formats = JSON.parse_string(FileAccess.get_file_as_string(CATALOG_DIR + "zh_CN_formats.json"))
 	if formats is Array:
@@ -33,8 +40,8 @@ func _ready() -> void:
 
 	var config := ConfigFile.new()
 	config.load(SAVE_PATH)
-	var locale: String = config.get_value("language", "locale", "zh_CN")
-	TranslationServer.set_locale("en" if locale == "en" else "zh_CN")
+	var locale: String = config.get_value("language", "locale", "en")
+	TranslationServer.set_locale("zh_CN" if locale == "zh_CN" else "en")
 
 
 func text(source: String) -> String:
@@ -54,6 +61,9 @@ func text(source: String) -> String:
 	var canonical := compact.to_lower()
 	if _dialogue_keys.has(canonical):
 		return _dialogue_keys[canonical]
+	var ascii_canonical := canonical.replace("é", "e")
+	if ascii_canonical != canonical and _dialogue_keys.has(ascii_canonical):
+		return _dialogue_keys[ascii_canonical]
 	for format in _formats:
 		if not compact.begins_with(format.prefix) or not compact.ends_with(format.suffix):
 			continue

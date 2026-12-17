@@ -83,7 +83,7 @@ func _run() -> void:
 	var cottage := current_scene.find_child("SeaCottage", true, false)
 	_expect(cottage != null and cottage.get_node_or_null("RemasterGeometry") != null, "Cape cottage exterior")
 	await root.get_node("Transitions").go_to("res://scenes/interiors/route_25_interiors.tscn", "r25_cottage_in", true)
-	var desk := current_scene.find_child("BillDesk", true, false)
+	var desk := current_scene.get_node_or_null("SeaCottage/Props/Desk")
 	_expect(desk != null and desk.find_child("RemasterFurniture", true, false) != null, "Bill's desk")
 	await game.start_checkpoint("vid_mtmoon_rocket")
 	var cage := current_scene.find_child("CageTallClosed", true, false)
@@ -121,9 +121,12 @@ func _run() -> void:
 	_expect(not card._model_portrait.is_visible_in_tree(), "Trainer card suspends the model on the reverse")
 	card.free()
 	await game.start_checkpoint("route17")
-	for actor in ["NPC_R17Cyclist", "Trainer_isaiah", "Trainer_virgil"]:
+	for actor in ["NPC_R17Cyclist", "Trainer_Isaiah", "Trainer_Virgil"]:
 		var rider := current_scene.find_child(actor, true, false)
 		_expect(rider != null and rider.has_node("Sprite3D/AIPROModel/Bicycle"), actor + " has 3D bicycle")
+		if rider != null and is_instance_valid(rider._field_visual):
+			var animation: AnimationPlayer = rider._field_visual._animation
+			_expect(animation != null and animation.is_playing() and animation.current_animation == &"Ride", actor + " plays riding animation")
 	await game.start_checkpoint("route19")
 	var swimmer := current_scene.find_child("Trainer_richard", true, false)
 	_expect(swimmer != null and swimmer.has_node("Sprite3D/AIPROModel"), "Route 19 swimmer model")

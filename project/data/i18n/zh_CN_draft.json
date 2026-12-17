@@ -2825,7 +2825,7 @@
   "Battle pause": "战斗暂停",
   "Battle rules": "战斗规则",
   "Battles happen in real time! Drag the stick to move your Pokémon and keep your distance.\nTap a move button to use a move.": "战斗实时进行！拖动摇杆控制宝可梦走位并保持距离。\n点击招式按钮即可出招。",
-  "Battles happen in real time! Move your Pokémon with WASD and keep your distance.\nPress Q, E, R or F to use a move — Space repeats the last one.": "战斗实时进行！用方向键/WASD 控制宝可梦走位并拉扯距离。\n按 Q / W / E / R 释放招式，按 Shift 闪避，按 Space 跳跃。",
+  "Battles happen in real time! Move your Pokémon with WASD and keep your distance.\nPress Q, E, R or F to use a move — Space repeats the last one.": "战斗实时进行！用方向键/WASD 控制宝可梦走位并控制距离。\n按 Q / W / E / R 释放招式，按 Shift 闪避，按 Space 跳跃。",
   "Battles here don't wait their turn — they happen in real time. You move, and so does your Pokémon.": "这里的对战不再是回合等待——一切实时进行！你移动走位，宝可梦也会同步响应。",
   "Beauty": "美丽",
   "Beck": "贝克",

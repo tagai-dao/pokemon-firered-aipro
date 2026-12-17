@@ -95,7 +95,10 @@ static func replace_fixture(instance: Node3D, model: String) -> void:
 		"ServerRack":
 			_rack(geometry, width, height, depth)
 		"Arcade":
-			_machine(geometry, width, height, depth, Color("#a45966"))
+			if instance.find_parent("CeladonGameCorner") != null:
+				preload("res://scripts/interiors/arcade_cabinet.gd").place(geometry, bounds.size)
+			else:
+				_machine(geometry, width, height, depth, Color("#a45966"))
 		"Tank":
 			_tank(geometry, width, height, depth)
 		"Seat":
@@ -131,16 +134,19 @@ static func _bookcase(node: Node3D, w: float, h: float, d: float) -> void:
 
 
 static func _cage(node: Node3D, w: float, h: float, d: float) -> void:
+	var steel := Color("536778")
 	for y in [h * 0.03, h * 0.97]:
 		_box(node, Vector3(w, h * 0.06, d), Vector3(0, y, 0), DARK)
+	for y in [h * 0.10, h * 0.90]:
+		_box(node, Vector3(w * 0.99, h * 0.024, d * 0.04), Vector3(0, y, d * 0.48), DARK)
 	for z in [-0.48, 0.48]:
 		for step in range(7):
 			_box(node, Vector3(w * 0.025, h * 0.9, d * 0.03),
-				Vector3(w * (float(step) / 6.0 - 0.5) * 0.94, h * 0.5, d * z), ENAMEL)
+				Vector3(w * (float(step) / 6.0 - 0.5) * 0.94, h * 0.5, d * z), steel)
 	for x in [-0.48, 0.48]:
 		for step in range(1, 6):
 			_box(node, Vector3(w * 0.025, h * 0.9, d * 0.03),
-				Vector3(w * x, h * 0.5, d * (float(step) / 6.0 - 0.5)), ENAMEL)
+				Vector3(w * x, h * 0.5, d * (float(step) / 6.0 - 0.5)), steel)
 
 
 static func _rack(node: Node3D, w: float, h: float, d: float) -> void:

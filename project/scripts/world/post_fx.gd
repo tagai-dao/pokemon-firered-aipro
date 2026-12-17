@@ -6,14 +6,14 @@ extends CanvasLayer
 
 
 
-@export_range(0.0, 1.0) var vignette: = 0.24
-@export_range(0.0, 1.0) var vignette_softness: = 0.62
-@export_range(0.0, 0.1) var grain: = 0.008
-@export var shadow_tint: = Color(0.38, 0.46, 0.66)
-@export var highlight_tint: = Color(1.0, 0.94, 0.80)
-@export_range(0.0, 1.0) var toning: = 0.12
+@export_range(0.0, 1.0) var vignette: = 0.09
+@export_range(0.0, 1.0) var vignette_softness: = 0.68
+@export_range(0.0, 0.1) var grain: = 0.004
+@export var shadow_tint: = Color(0.46, 0.58, 0.78)
+@export var highlight_tint: = Color(1.0, 0.97, 0.92)
+@export_range(0.0, 1.0) var toning: = 0.08
 
-const SHADER: = "\nshader_type canvas_item;\nuniform sampler2D screen : hint_screen_texture, filter_linear;\nuniform float vignette;\nuniform float softness;\nuniform float grain;\nuniform vec3 shadow_tint;\nuniform vec3 highlight_tint;\nuniform float toning;\n\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }\n\nvoid fragment() {\n\tvec3 c = texture(screen, SCREEN_UV).rgb;\n\tfloat l = dot(c, vec3(0.299, 0.587, 0.114));\n\tvec3 toned = mix(c * shadow_tint * 1.6, c * highlight_tint, smoothstep(0.1, 0.8, l));\n\tc = mix(c, toned, toning);\n\tvec2 d = (SCREEN_UV - 0.5) * vec2(1.0, 0.8);\n\tfloat v = smoothstep(0.75, 0.75 - softness, length(d) * 1.35);\n\tc *= mix(1.0 - vignette, 1.0, v);\n\tc += (hash(SCREEN_UV * 1000.0 + TIME) - 0.5) * grain;\n\tCOLOR = vec4(c, 1.0);\n}\n"
+const SHADER: = "\nshader_type canvas_item;\nuniform sampler2D screen : hint_screen_texture, filter_linear;\nuniform float vignette;\nuniform float softness;\nuniform float grain;\nuniform vec3 shadow_tint;\nuniform vec3 highlight_tint;\nuniform float toning;\n\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }\n\nvoid fragment() {\n\tvec3 c = texture(screen, SCREEN_UV).rgb;\n\tfloat l = dot(c, vec3(0.299, 0.587, 0.114));\n\tvec3 toned = mix(c * shadow_tint * 1.45, c * highlight_tint, smoothstep(0.08, 0.78, l));\n\tc = mix(c, toned, toning);\n\tvec3 over = max(c - vec3(0.90), vec3(0.0));\n\tc = c - over * 0.28;\n\tvec2 d = (SCREEN_UV - 0.5) * vec2(1.0, 0.8);\n\tfloat v = smoothstep(0.78, 0.78 - softness, length(d) * 1.32);\n\tc *= mix(1.0 - vignette, 1.0, v);\n\tc += (hash(SCREEN_UV * 1000.0 + TIME) - 0.5) * grain;\n\tCOLOR = vec4(clamp(c, vec3(0.0), vec3(1.0)), 1.0);\n}\n"
 
 
 

@@ -9,16 +9,19 @@ signal stepped(dir: int)
 
 const UI: = preload("res://scripts/ui/ui_draw.gd")
 const Controls: = preload("res://scripts/controls.gd")
-const H: = 34.0
+const H: = 38.0
 const GAP: = 6.0
-const PAD: = 10.0
-const FS: = 14
-const ARROW_W: = 58.0
+const PAD: = 5.0
+const FS: = 16
+const COUNT_FS := 14
+const ARROW_W: = 44.0
 
 var tabs: Array = []
 var active: = 0
 var _rects: Array[Rect2] = []
 var _content_scale := 1.0
+var _icons := false
+var _font_size := FS
 var _hover: = -1
 var _arrow_l: = Rect2()
 var _arrow_r: = Rect2()
@@ -49,29 +52,64 @@ func tab_rects() -> Array[Rect2]:
 	return _rects
 
 
+func _label(tab: Dictionary) -> String:
+	return LocalLanguage.text(String(tab.get("label", "")))
+
+
+func _count(tab: Dictionary) -> String:
+	var count := int(tab.get("count", 0))
+	return str(count) if count > 0 else ""
+
+
+func _content_width(tab: Dictionary, f: Font) -> float:
+	var width := f.get_string_size(_label(tab), HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size).x
+	var count := _count(tab)
+	if not count.is_empty():
+		width += 6.0 + f.get_string_size(count, HORIZONTAL_ALIGNMENT_LEFT, -1, COUNT_FS).x
+	if _icons and not String(tab.get("icon", "")).is_empty():
+		width += 20.0
+	return width
+
+
 func _layout() -> void :
 	_rects.clear()
-	var f: = UiKit.header_font()
-	var widths: Array[float] = []
-	var total: = 0.0
-	var y: = (size.y - H) * 0.5
-	for t in tabs:
-		var label0: = String(t.get("label", ""))
-		var label_width := f.get_string_size(LocalLanguage.text(label0), HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
-		var count_width := f.get_string_size("(%d)" % int(t.get("count", 0)), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
-		var width := label_width + count_width + 5 + PAD * 2 + UiKit.skew_dx(H) + (18 if t.has("icon") else 0)
-		widths.append(width)
-		total += width
+	var f := UiKit.header_font()
+	var y := (size.y - H) * 0.5
+	var skew := UiKit.skew_dx(H)
 	var gaps := GAP * maxi(0, tabs.size() - 1)
-	var available := maxf(0, size.x - 2 * (ARROW_W + 8) - gaps)
+	var available := maxf(0, size.x - 2 * (ARROW_W + 8) - gaps - skew)
+	var widths: Array[float] = []
+	var total := 0.0
+	# Keep labels at their native aspect ratio before spending space on decoration.
+	_icons = true
+	_font_size = FS
+	while true:
+		widths.clear()
+		total = 0.0
+		for tab in tabs:
+			var w := _content_width(tab, f) + PAD * 2 + skew
+			widths.append(w)
+			total += w
+		if total <= available or _font_size <= 14:
+			break
+		if _icons:
+			_icons = false
+		else:
+			_font_size -= 1
 	_content_scale = minf(1.0, available / maxf(total, 1.0))
-	var x := (size.x - total * _content_scale - gaps) * 0.5
-	for _t in tabs:
-		var w := widths[_rects.size()] * _content_scale
+	var extra := maxf(0.0, available - total) / maxi(1, tabs.size())
+	var x := ARROW_W + 8.0 + skew * 0.5
+	for width in widths:
+		var w := width * _content_scale + extra
 		_rects.append(Rect2(x, y, w, H))
 		x += w + GAP
-	_arrow_l = Rect2(0, y, ARROW_W, H)
-	_arrow_r = Rect2(size.x - ARROW_W, y, ARROW_W, H)
+	_arrow_l = Rect2(skew * 0.5, y, ARROW_W, H)
+	_arrow_r = Rect2(size.x - ARROW_W - skew * 0.5, y, ARROW_W, H)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_on_resized()
 
 
 func _draw() -> void :
@@ -83,7 +121,7 @@ func _draw() -> void :
 	for pair in [[_arrow_l, -1, "pk_left"], [_arrow_r, 1, "pk_right"]]:
 		var r: Rect2 = pair[0]
 		var dir: = int(pair[1])
-		UiKit.skew_rect(self, r, UiKit.SLATE_800, UiKit.SLATE_700)
+		UiKit.skew_rect(self, Rect2(r.position + Vector2(UiKit.skew_dx(H) * 0.5, 0), r.size), UiKit.SLATE_800, UiKit.SLATE_700)
 		var cy: = r.get_center().y
 		var key: = Controls.key_label(StringName(pair[2]))
 		if key != "":
@@ -98,20 +136,20 @@ func _draw() -> void :
 		var on: = i == active
 		var fill: = UiKit.accent() if on else (UiKit.SLATE_700 if i == _hover else UiKit.SLATE_800)
 		var rim: = UiKit.accent_border() if on else UiKit.SLATE_700
-		UiKit.skew_rect(self, r, fill, rim)
-		draw_set_transform(Vector2(r.position.x, 0), 0, Vector2(_content_scale, 1))
-		var x: = PAD + (18.0 if tabs[i].has("icon") else 0.0)
-		if tabs[i].has("icon"):
-
-			UI.item_icon(self, String(tabs[i]["icon"]), Rect2(PAD - 2,
-				r.get_center().y - 8, 16, 16), not on)
-		var text: = String(tabs[i].get("label", ""))
-		var tw: = f.get_string_size(LocalLanguage.text(text), HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
-		draw_string(f, Vector2(x, r.get_center().y + 4.5), LocalLanguage.text(text), 
-			HORIZONTAL_ALIGNMENT_LEFT, -1, FS, UiKit.WHITE if on else UiKit.SLATE_300)
-		draw_string(f, Vector2(x + tw + 5.0, r.get_center().y + 4.5), 
-			LocalLanguage.text("(%d)" % int(tabs[i].get("count", 0))), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 
-			Color(UiKit.WHITE, 0.7) if on else UiKit.SLATE_500)
+		UiKit.skew_rect(self, Rect2(r.position + Vector2(UiKit.skew_dx(H) * 0.5, 0), r.size), fill, rim)
+		var origin := r.get_center() - Vector2(_content_width(tabs[i], f) * _content_scale * 0.5, 0)
+		draw_set_transform(origin, 0, Vector2(_content_scale, 1))
+		var x := 0.0
+		var icon := String(tabs[i].get("icon", ""))
+		if _icons and not icon.is_empty():
+			UI.item_icon(self, icon, Rect2(0, -8, 16, 16), not on)
+			x = 20.0
+		var label := _label(tabs[i])
+		draw_string(f, Vector2(x, 5), label, HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size, UiKit.WHITE if on else UiKit.SLATE_100)
+		var count := _count(tabs[i])
+		if not count.is_empty():
+			x += f.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size).x + 6.0
+			draw_string(f, Vector2(x, 5), count, HORIZONTAL_ALIGNMENT_LEFT, -1, COUNT_FS, UiKit.WHITE if on else UiKit.AMBER)
 		draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 
 

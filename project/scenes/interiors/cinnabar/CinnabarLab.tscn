@@ -20,6 +20,8 @@
 [ext_resource type="Script" path="res://scripts/spawn_point.gd" id="18"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="19"]
 
+[ext_resource type="Script" path="res://scripts/interiors/lab_hall.gd" id="20"]
+
 [node name="CinnabarLab" type="Node3D" unique_id=773549272]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 0, 0)
 metadata/music = "music/lab"
@@ -27,7 +29,9 @@ metadata/music = "music/lab"
 [node name="Room" type="Node3D" parent="." unique_id=2131723256]
 script = ExtResource("1")
 size = Vector2(47, 15)
-wall_height = 3.4
+wall_height = 6.2
+floor_tint = Color(0.76, 0.82, 0.85, 1)
+wall_tint = Color(0.66, 0.74, 0.78, 1)
 floor_texture = ExtResource("2")
 wall_texture = ExtResource("3")
 exit_width = 3.0
@@ -42,42 +46,43 @@ wainscot_height = 0.7
 wainscot_color = Color(0.56, 0.7, 0.78, 1)
 
 [node name="Props" type="Node3D" parent="." unique_id=1675967107]
+script = ExtResource("20")
 
 [node name="PartA" type="Node3D" parent="Props" unique_id=1756817378]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -3)
 script = ExtResource("6")
 size = Vector3(1, 2.9, 9)
-color = Color(0.84, 0.88, 0.92, 1)
+color = Color(0.55, 0.63, 0.67, 1)
 
 [node name="PartB" type="Node3D" parent="Props" unique_id=19242917]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -3)
 script = ExtResource("6")
 size = Vector3(1, 2.9, 9)
-color = Color(0.84, 0.88, 0.92, 1)
+color = Color(0.55, 0.63, 0.67, 1)
 
 [node name="SouthA" type="Node3D" parent="Props" unique_id=1184930187]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 1)
 script = ExtResource("6")
 size = Vector3(7, 1.9, 1)
-color = Color(0.84, 0.88, 0.92, 1)
+color = Color(0.55, 0.63, 0.67, 1)
 
 [node name="SouthB" type="Node3D" parent="Props" unique_id=44866221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 1)
 script = ExtResource("6")
 size = Vector3(15, 1.9, 1)
-color = Color(0.84, 0.88, 0.92, 1)
+color = Color(0.55, 0.63, 0.67, 1)
 
 [node name="SouthC" type="Node3D" parent="Props" unique_id=1865644898]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 1)
 script = ExtResource("6")
 size = Vector3(15, 1.9, 1)
-color = Color(0.84, 0.88, 0.92, 1)
+color = Color(0.55, 0.63, 0.67, 1)
 
 [node name="SouthD" type="Node3D" parent="Props" unique_id=1783304758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 1)
 script = ExtResource("6")
 size = Vector3(7, 1.9, 1)
-color = Color(0.84, 0.88, 0.92, 1)
+color = Color(0.55, 0.63, 0.67, 1)
 
 [node name="HallMachineCol" type="Node3D" parent="Props" unique_id=282683016]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.5, 1, 3.5)
@@ -645,7 +650,7 @@ lines = PackedStringArray("Tch-tch-tch!")
 story_event = "metronome_tutor"
 
 [node name="NPC_ResearchScientist" parent="." unique_id=1513475162 instance=ExtResource("9")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0, -6.1)
 npc_name = "Scientist"
 sprite_sheet = ExtResource("10")
 lines = PackedStringArray("EEVEE can evolve into one of three kinds of POKéMON.")

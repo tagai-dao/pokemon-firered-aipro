@@ -3,6 +3,7 @@
 project/.godot/
 web/
 /dist/
+/dist-streamed/
 /android/
 node_modules/
 .env
@@ -14,3 +15,5 @@ server/static/
 
 # Local upstream installers and recovered reference projects.
 /PokemonBattleAdvanced-0.7.2/
+
+/dist-preview/

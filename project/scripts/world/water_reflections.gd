@@ -200,7 +200,8 @@ func _sprites_of(body: Node) -> Array:
 	var out: Array = []
 	for c in body.get_children():
 		if c is Sprite3D:
-			if c.visible and c.texture != null:
+			# 3D replacements retain the animated sprite as a zero-layer parent.
+			if c.layers != 0 and c.is_visible_in_tree() and c.texture != null:
 				out.append(c)
 		elif c is Node3D:
 			out.append_array(_sprites_of(c))

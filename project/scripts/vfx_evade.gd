@@ -48,7 +48,16 @@ func _draw() -> void :
 		"ring":
 			_draw_ring(p, hpx, q)
 		"tell":
-			_draw_tell(p, hpx)
+			# Keep the warning beside the fighter even when the head is rising.
+			var side := -1.0 if p.x < get_viewport_rect().size.x * 0.5 else 1.0
+			var radius := clampf(hpx, 66.0, 114.0)
+			var point := p + Vector2(side * radius, 0)
+			if point.x < 30 or point.x > get_viewport_rect().size.x - 30:
+				point.x = p.x - side * radius
+			var hud := get_tree().get_first_node_in_group("battle_plate_layout")
+			if hud:
+				point = hud.clear_callout(point, 27.0, 27.0, true)
+			_draw_tell(point, radius)
 
 
 
@@ -94,4 +103,4 @@ func _draw_tell(p: Vector2, hpx: float) -> void :
 	draw_circle(p, r, Color(col.r, col.g, col.b, a))
 	draw_arc(p, r, 0.0, TAU, 32, Color(0.165, 0.094, 0.251, a), maxf(0.031 * hpx, 1.5), true)
 	var fs: = maxi(int(round(0.19 * hpx * sc)), 6)
-	draw_string(ThemeDB.fallback_font, Vector2(p.x, p.y + fs * 0.33), "!", HORIZONTAL_ALIGNMENT_CENTER, -1, fs, Color(1.0, 1.0, 1.0, a))
+	draw_string(ThemeDB.fallback_font, Vector2(p.x - r, p.y + fs * 0.33), "!", HORIZONTAL_ALIGNMENT_CENTER, 2 * r, fs, Color(1.0, 1.0, 1.0, a))

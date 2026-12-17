@@ -30,11 +30,14 @@ const Cloud := preload("res://scripts/state/cloud_saves.gd")
 var rev := 0
 var remote := {}
 var race := false
+var incomplete := false
 var disconnected := false
 var lose_response := false
 var last_id := ""
 
 func api(method, url, body):
+	if incomplete:
+		return {"code":200,"body":{}}
 	if disconnected:
 		return {"code":0,"body":{}}
 	if url.contains("action=list"):
@@ -95,8 +98,21 @@ func _run() -> void:
 	front._cloud_slot(2)
 	dialog.choices = ["yes"]
 	var ok := choose(front.get_child(-1), "upload")
+	remote.game_version = "0.2.7"
 	saves.path = phone
 	saves.set_slot(0)
+	var blank := [{},{},{}]
+	var menu = load("res://scripts/front/save_slots_menu.gd").new()
+	add_child(menu)
+	menu.open(Cloud.menu_slots(blank, {"code":-1}))
+	var listing := Cloud.menu_slots(blank, api(HTTPClient.METHOD_GET,"action=list",{}))
+	menu.update_cloud_slots(listing)
+	var picked := []
+	menu.picked.connect(func(action, index): picked.append([action, index]))
+	menu._on_slot_chosen("2")
+	ok = ok and picked == [["continue",2]] and blank[2].is_empty() and listing[0].is_empty()
+	ok = ok and Cloud.menu_slots(blank, {"code":503})[2].cloud_status == "retry"
+	menu.queue_free()
 	await front._quick_continue()
 	ok = ok and saves.peek_slot(2).get("location") == "Pallet" and saves.peek_slot(0).is_empty() and front.played == 2
 
@@ -107,6 +123,10 @@ func _run() -> void:
 	disconnected = true
 	var offline := await Cloud.flush(2)
 	disconnected = false
+	incomplete = true
+	var invalid := await Cloud.flush(2)
+	ok = ok and invalid == 0 and Cloud.busy.is_empty() and Cloud.read(Cloud.meta_path(2)).has_section("queue")
+	incomplete = false
 	lose_response = true
 	var lost := await Cloud.flush(2)
 	var retried := await Cloud.flush(2)

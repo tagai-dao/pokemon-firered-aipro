@@ -32,6 +32,18 @@ func _ready() -> void:
 
 	_portrait = Portrait.new()
 	_portrait.full_body = true
+	_portrait.studio_portrait = true
+	var backdrop := ColorRect.new()
+	var studio := ShaderMaterial.new()
+	studio.shader = preload("res://shaders/portrait_studio.gdshader")
+	studio.set_shader_parameter("accent", Color("879cbe"))
+	backdrop.material = studio
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(backdrop)
+	backdrop.resized.connect(func(): studio.set_shader_parameter("extent", backdrop.size))
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	backdrop.offset_top = 90
+	backdrop.offset_bottom = -78
 	add_child(_portrait)
 	_portrait.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_portrait.offset_top = 90
@@ -63,11 +75,13 @@ func _ready() -> void:
 	footer.alignment = BoxContainer.ALIGNMENT_CENTER
 	add_child(footer)
 	footer.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	footer.offset_top = -61
+	footer.offset_top = -66
+	footer.offset_bottom = -10
+	footer.add_theme_constant_override("separation", 14)
 	for direction in [-1.0, 1.0]:
 		var turn := Button.new()
 		turn.text = ("左转" if direction < 0 else "右转") if TranslationServer.get_locale() == "zh_CN" else ("Left" if direction < 0 else "Right")
-		turn.custom_minimum_size = Vector2(64, 42)
+		turn.custom_minimum_size = Vector2(98, 42)
 		turn.pressed.connect(_rotate.bind(direction))
 		footer.add_child(turn)
 	_select(0)
@@ -90,8 +104,8 @@ func _select(index: int) -> void:
 
 
 func _pose(index: int) -> void:
-	if is_instance_valid(_portrait._model):
-		_portrait._model.pose(_facing, StringName(_moves.get_item_text(index)), 1.0)
+	_portrait.pose_facing = _facing
+	_portrait.pose_clip = StringName(_moves.get_item_text(index))
 
 
 func _rotate(direction: float) -> void:

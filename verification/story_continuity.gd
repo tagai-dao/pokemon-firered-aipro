@@ -96,7 +96,7 @@ func _run() -> void:
 			_walk_to_route_three(story, game)
 
 		for key in ["oak_stopped", "starter_chosen", "rival_battle_done", "has_parcel",
-				"parcel_delivered", "has_pokedex", "trainer_camper_liam", "boulder_badge"]:
+				"parcel_delivered", "has_pokedex", "trainer_camper_liam", "trainer_hiker_dudley", "boulder_badge"]:
 			if not _checkpoints.has(key) and game.flags.get(key, false):
 				_checkpoints.append(key)
 				print("STORY BEAT ", key)
@@ -139,7 +139,7 @@ func _run() -> void:
 			break
 	var names: Array[String] = []
 	for key in ["night_prologue_done", "oak_stopped", "starter_chosen", "rival_battle_done", "has_parcel",
-			"parcel_delivered", "has_pokedex", "trainer_camper_liam", "boulder_badge"]:
+			"parcel_delivered", "has_pokedex", "trainer_camper_liam", "trainer_hiker_dudley", "boulder_badge"]:
 		if game.flags.get(key, false):
 			names.append(key)
 	var zone: String = game.event_zone(game.get_player())
@@ -149,7 +149,7 @@ func _run() -> void:
 		_players.size(), " player instances, ", _faults.size(), " fallback contexts; autoplay failure=", story._auto_failed)
 	var complete: bool = game.flags.get("has_pokedex", false) and game.flags.get("parcel_delivered", false)
 	if _extend_to_route3:
-		complete = complete and names.size() == 9 and zone == "route_3" and not story.debug_autoplay
+		complete = complete and story._auto_failed == "" and names.size() == 10 and zone == "route_3" and not story.debug_autoplay
 	var visual_ok: bool = not OS.get_cmdline_user_args().has("models") or (
 		_story_frames > 0 and _players.size() >= 2 and _faults.is_empty())
 	print("STORY ACCEPTANCE full=", complete, " visual=", visual_ok)
@@ -230,7 +230,7 @@ func _walk_to_pewter(story: Node, game: Node) -> void:
 					await story._walk_chain([Vector2(exit.global_position.x, exit.global_position.z)])
 					await story._await_transition()
 					await story._walk_chain([Vector2(-6, -368.5), Vector2(0, -368.5),
-						Vector2(0, -378), Vector2(0, -386)])
+						Vector2(0, -378), Vector2(0, -386), Vector2(0, -401)])
 	debug.no_trainers = previous_no_trainers
 	story._auto_busy = false
 	_walking_segment = false

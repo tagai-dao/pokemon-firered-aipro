@@ -57,6 +57,7 @@ var _meal_layout: = Vector3.INF
 var meal_chip: Control
 var _clock: Label
 var _loc_zone: = ""
+var _loc_locale: = ""
 var _safari_txt: = ""
 var _streamer: Node
 var _zone_ready: = false
@@ -66,10 +67,10 @@ var _notice: PanelContainer
 
 var _hint: Control
 const LOC_TOP: = 16.0
-const LOC_RIGHT: = 14.0
+const LOC_RIGHT: = 20.0
 const MINIMAP_D: = 170.0
 
-const ORB_GAP: = 10.0
+const ORB_GAP: = 12.0
 const HINT_INSET: = PkHintBar.INSET
 
 
@@ -92,8 +93,101 @@ var _prompt_tw: Tween
 const PROMPT_LIFT: = 14.0
 
 
+class CompactPartyOrbs extends PartyOrbs:
+	var dialog_hidden := false
+
+	func _slot_count() -> int:
+		return clampi(Game.party.size(), 0, 6)
+
+	func _panel_height() -> float:
+		var count := _slot_count()
+		if count <= 0:
+			return 0.0
+		return 2.0 * PAD + float(count) * CELL_H + float(count - 1) * CELL_GAP
+
+	func scale_factor() -> float:
+		if not ControlsScript.is_touch():
+			return 1.0
+		var ph := _panel_height()
+		if ph <= 0.0:
+			return 1.0
+		var k := ControlsScript.ui_scale()
+		var limit := bottom_limit if bottom_limit > 0.0 else get_viewport_rect().size.y - 8.0
+		var max_k := (limit - top - 2.0 * PAD * k) / maxf(ph - 2.0 * PAD, 1.0)
+		return minf(k, maxf(max_k, 1.0))
+
+	func panel_size() -> Vector2:
+		var ph := _panel_height()
+		if ph <= 0.0:
+			return Vector2.ZERO
+		return Vector2(PANEL_W, ph) * scale_factor()
+
+	func _process(delta: float) -> void:
+		super._process(delta)
+		visible = not Battle.in_battle and get_tree().get_first_node_in_group("battle_versus") == null and not suppressed and not dialog_hidden and _slot_count() > 0
+
+	func _draw() -> void:
+		var count := _slot_count()
+		if count <= 0:
+			return
+		var k := scale_factor()
+		var sb := UiKit.pill(Color(0.98, 0.97, 0.93, clampf(panel_alpha(), 0.84, 0.92)), Color(0.84, 0.78, 0.65, 0.78), 12)
+		sb.border_width_left = 1
+		sb.border_width_right = 1
+		sb.border_width_top = 1
+		sb.border_width_bottom = 2
+		sb.shadow_color = Color(0.10, 0.14, 0.20, 0.16)
+		sb.shadow_size = 8
+		sb.shadow_offset = Vector2(0, 3)
+		draw_style_box(sb, Rect2(Vector2.ZERO, panel_size()))
+		for i in count:
+			_draw_slot(i, slot_center(i), k)
+
+	func _draw_level_tag(level: int, at: Vector2, fainted: bool, k: float) -> void:
+		var f := UiKit.pixel_font()
+		var s := "L%d" % level
+		var fs := int(8.0 * k)
+		var w := maxf(18.0 * k, f.get_string_size(LocalLanguage.text(s), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 8.0 * k)
+		var h := 14.0 * k
+		var r := Rect2(Vector2(at.x - w, at.y - 2.0 * k), Vector2(w, h))
+		draw_style_box(_box(Color(0.96, 0.94, 0.88, 0.96), Color(0.78, 0.72, 0.60, 0.85), 4, 1), r)
+		draw_string(f, Vector2(r.position.x, r.get_center().y + 3.5 * k), LocalLanguage.text(s), HORIZONTAL_ALIGNMENT_CENTER, r.size.x, fs,
+			Color(0.55, 0.56, 0.60, 0.90) if fainted else Color(0.14, 0.18, 0.24, 1.0))
+
+
+class SwitchZonePill extends ZonePill:
+	func _init() -> void:
+		super._init()
+		var pad := StyleBoxFlat.new()
+		pad.bg_color = Color.TRANSPARENT
+		pad.content_margin_left = 20.0
+		pad.content_margin_right = 24.0
+		pad.content_margin_top = 8.0
+		pad.content_margin_bottom = 8.0
+		add_theme_stylebox_override("panel", pad)
+		name_label.add_theme_color_override("font_color", Color(0.14, 0.18, 0.24, 1.0))
+		clock_label.add_theme_color_override("font_color", Color(0.36, 0.40, 0.48, 0.95))
+		safari_label.add_theme_color_override("font_color", Color(0.76, 0.42, 0.08, 1.0))
+
+	func _draw() -> void:
+		var bg := UiKit.pill(Color(0.98, 0.97, 0.93, 0.90), Color(0.84, 0.78, 0.65, 0.80), 14)
+		bg.border_width_left = 1
+		bg.border_width_right = 1
+		bg.border_width_top = 1
+		bg.border_width_bottom = 2
+		bg.shadow_color = Color(0.10, 0.14, 0.20, 0.16)
+		bg.shadow_size = 10
+		bg.shadow_offset = Vector2(0, 3)
+		draw_style_box(bg, Rect2(Vector2.ZERO, size))
+		var accent_col := UiKit.accent().lerp(Color("f59e0b"), 0.25)
+		var bar_h := maxf(size.y - 20.0, 6.0)
+		var bar := UiKit.pill(accent_col, Color.TRANSPARENT, 2)
+		draw_style_box(bar, Rect2(Vector2(size.x - 9.0, (size.y - bar_h) * 0.5), Vector2(3.5, bar_h)))
+
+
 var _ow_hud_hidden: = false
 var _night_hidden: = false
+var _dlg_hidden: = false
 var _ow_hidden: = {}
 
 
@@ -166,10 +260,11 @@ func _label(font_size: int) -> Label:
 
 func _build_party_orbs() -> void :
 
-	party_orbs = PartyOrbs.new()
+	party_orbs = CompactPartyOrbs.new()
 	party_orbs.anchor_left = 1.0
 	party_orbs.anchor_right = 1.0
 	add_child(party_orbs)
+	Game.party_changed.connect(_refresh_orbs)
 	_refresh_orbs()
 
 
@@ -198,7 +293,7 @@ func _place_minimap() -> void :
 
 
 func _build_location() -> void :
-	_loc_panel = ZonePill.new()
+	_loc_panel = SwitchZonePill.new()
 	_loc_panel.name = "location_pill"
 	_loc_panel.visible = false
 
@@ -235,6 +330,7 @@ func _refresh_clock() -> void :
 
 func _build_hint() -> void :
 	_hint = HintBar.new()
+	_hint.light_theme = true
 	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hint.anchor_left = 0.0
 	_hint.anchor_right = 0.0
@@ -247,6 +343,8 @@ func _build_hint() -> void :
 
 func _exit_tree() -> void :
 	Controls.off_device_changed(_on_device_changed)
+	if Game.party_changed.is_connected(_refresh_orbs):
+		Game.party_changed.disconnect(_refresh_orbs)
 
 
 func _on_device_changed(_device: String) -> void :
@@ -310,8 +408,8 @@ func _refresh_orbs() -> void :
 			bottom = t.menu_rect().position.y - 8.0
 	party_orbs.set_top(top, bottom)
 	var sz: Vector2 = party_orbs.panel_size()
-	party_orbs.offset_right = -14.0
-	party_orbs.offset_left = -14.0 - sz.x
+	party_orbs.offset_right = -LOC_RIGHT
+	party_orbs.offset_left = -LOC_RIGHT - sz.x
 	party_orbs.offset_top = top
 	party_orbs.offset_bottom = top + sz.y
 
@@ -337,8 +435,13 @@ func _hud_corners_process() -> void :
 			if indoor_name != _loc_zone:
 				_loc_zone = indoor_name
 				_refresh_location()
-	if Battle.in_battle != _in_battle:
-		_in_battle = Battle.in_battle
+	if TranslationServer.get_locale() != _loc_locale:
+		_loc_locale = TranslationServer.get_locale()
+		_refresh_location()
+		_refresh_hint()
+	var combat := Battle.in_battle or get_tree().get_first_node_in_group("battle_versus") != null
+	if combat != _in_battle:
+		_in_battle = combat
 		_refresh_location()
 		_refresh_hint()
 
@@ -371,12 +474,12 @@ func _refresh_location() -> void :
 	var map_up: = _minimap != null and _minimap.visible
 	if _minimap != null:
 		_place_minimap()
-	var show: = _loc_zone != "" and not Battle.in_battle and not _ow_hud_hidden
+	var show: = _loc_zone != "" and not _in_battle and not Battle.in_battle and not _ow_hud_hidden and not _dlg_hidden
 	_loc_panel.visible = show
 	if not show:
 		_refresh_orbs()
 		return
-	_loc_label.text = _loc_zone.to_upper()
+	_loc_label.text = LocalLanguage.text(_loc_zone).to_upper()
 	_refresh_clock()
 	var k: = Controls.ui_scale() if Controls.is_touch() else 1.0
 	_loc_label.add_theme_font_size_override("font_size", int(22.0 * k))
@@ -397,8 +500,9 @@ func _refresh_location() -> void :
 func _refresh_hint() -> void :
 	if _hint == null:
 		return
-	var show: = not Controls.is_touch() and not Battle.in_battle and not Debug.recording and not _ow_hud_hidden\
+	var show: = not Controls.is_touch() and not _in_battle and not Battle.in_battle and not Debug.recording and not _ow_hud_hidden and not _dlg_hidden\
 	and get_tree().get_first_node_in_group("picnic") == null
+	show = show and not Game.menu_open
 	_hint.visible = show
 	if not show:
 		return
@@ -407,9 +511,6 @@ func _refresh_hint() -> void :
 		run = "Hold " + run
 	if Game.daily_build:
 		_hint.set_hints([["pk_pause", "Options"], [run, "Run"]])
-	elif Game.menu_open and not Battle.in_battle:
-
-		_hint.set_hints([[["pk_up", "pk_down"], "Move"], ["pk_ok", "Confirm"], ["pk_back", "Back"]])
 	elif _piloting:
 		var hints: Array = [["pk_pause", "Menu"], ["pilot", "Back to trainer"]]
 		var pl: = Game.get_player()
@@ -604,11 +705,13 @@ func _bag_process() -> void :
 			_bag.refresh()
 		if _act("pk_ok"):
 			_bag.confirm()
-		for k in 4:
-			if _act("move_%d" % (k + 1)):
-				_bag.assign_slot(k)
-		if _act("pk_alt"):
+		if _act("bag_toss"):
 			_bag.toss()
+		elif not close and not _act("pk_ok") and not _act("pk_back"):
+			for k in 4:
+				if _act("move_%d" % (k + 1)):
+					_bag.assign_slot(k)
+					break
 		if close:
 			_bag.visible = false
 			Audio.ui("sfx/ui/menu_close")
@@ -828,6 +931,7 @@ func show_interact_prompt(target: Node3D) -> void :
 	_prompt_target = target
 	if _prompt == null:
 		_prompt = HintBar.new()
+		_prompt.light_theme = true
 		_prompt.world_interaction = true
 		_prompt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(_prompt)
@@ -927,22 +1031,12 @@ func _update_interact_prompt() -> void :
 	if not is_instance_valid(_prompt_target):
 		hide_interact_prompt()
 		return
-	var cam: = get_viewport().get_camera_3d()
-	if cam == null:
-		return
-	var anchor: Vector3 = _prompt_target.global_position + Vector3(0, 2.0, 0)
-	if _prompt_target.has_method("prompt_anchor"):
-		anchor = _prompt_target.prompt_anchor()
-	if cam.is_position_behind(anchor):
-		_prompt.visible = false
-		return
-	_prompt.visible = not _ow_hud_hidden
-	var screen: = cam.unproject_position(anchor)
+	_prompt.visible = not _ow_hud_hidden and not _dlg_hidden
 	var sz: = _prompt.size
 	var vp: = get_viewport().get_visible_rect().size
-	var pos: = Vector2(screen.x - sz.x * 0.5, screen.y - sz.y - PROMPT_LIFT)
-	pos.x = clampf(pos.x, 8.0, maxf(8.0, vp.x - sz.x - 8.0))
-	pos.y = clampf(pos.y, 8.0, maxf(8.0, vp.y - sz.y - 8.0))
+	var pos: = Vector2((vp.x - sz.x) * 0.5, vp.y - sz.y - 88.0)
+	pos.x = clampf(pos.x, 16.0, maxf(16.0, vp.x - sz.x - 16.0))
+	pos.y = clampf(pos.y, 16.0, maxf(16.0, vp.y - sz.y - 16.0))
 	_prompt.position = pos
 
 
@@ -1014,6 +1108,16 @@ func _process(delta: float) -> void :
 		_night_hidden = night
 		set_overworld_hud_visible( not night)
 
+	var dlg_up: = _dlg != null and _dlg.visible
+	if dlg_up != _dlg_hidden:
+		_dlg_hidden = dlg_up
+		if party_orbs != null:
+			party_orbs.dialog_hidden = dlg_up
+		if dlg_up and _prompt != null:
+			_prompt.visible = false
+		_refresh_location()
+		_refresh_hint()
+
 	SafariGame.tick(delta)
 	var safari_txt: String = SafariGame.hud_text()
 	if safari_txt != _safari_txt and _loc_panel != null:
@@ -1042,7 +1146,7 @@ func _process(delta: float) -> void :
 		_refresh_hint()
 	var map_up: = _minimap != null and _minimap.visible
 	_minimap.meals = -1 if Game.daily_build else Game.state.meal_charges()
-	meal_chip.visible = _loc_panel.visible and not map_up and Game.get_player() != null and not Game.daily_build
+	meal_chip.visible = _loc_panel.visible and not map_up and _in_picnic and Game.get_player() != null and not Game.daily_build
 	meal_chip.refresh()
 	var meal_layout: = Vector3(meal_chip.position.y, meal_chip.size.y, 1.0 if meal_chip.visible else 0.0)
 	if meal_layout != _meal_layout:

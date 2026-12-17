@@ -19,7 +19,7 @@ func _ready() -> void:
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.use_custom_data = true
 	multimesh.mesh = plane
-	multimesh.instance_count = MARKS
+	multimesh.instance_count = MARKS + 1
 	multimesh.visible_instance_count = 0
 	multimesh.custom_aabb = AABB(Vector3(-2048, -128, -2048), Vector3(4096, 512, 4096))
 	var mat := ShaderMaterial.new()
@@ -28,7 +28,7 @@ func _ready() -> void:
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
-func sample(at: Vector3, direction: Vector3, active: bool, width: float, delta: float) -> void:
+func sample(at: Vector3, direction: Vector3, active: bool, width: float, delta: float, afloat := false) -> void:
 	for i in range(_samples.size() - 1, -1, -1):
 		_samples[i].time += delta
 		if _samples[i].time >= LIFE:
@@ -50,7 +50,17 @@ func sample(at: Vector3, direction: Vector3, active: bool, width: float, delta: 
 		var age := float(mark.time) / LIFE
 		var spread := float(mark.width) * lerpf(0.74, 1.54, age)
 		var transform := Transform3D(Basis(Vector3.UP, float(mark.yaw)), mark.at)
-		transform = transform.scaled_local(Vector3(spread, 1.0, 0.92 + age * 0.25))
+		transform = transform.scaled_local(Vector3(spread, 1.0, 1.72 + age * 0.4))
 		multimesh.set_instance_transform(i, transform)
 		multimesh.set_instance_custom_data(i, Color(age, 0.0, 0.0, 1.0))
-	multimesh.visible_instance_count = _samples.size()
+	var count := _samples.size()
+	if afloat:
+		for rect: Rect2 in Game.water_rects():
+			if rect.has_point(Vector2(at.x, at.z)):
+				var center := Vector3(at.x, Game.water_level_of(rect) + 0.032, at.z)
+				var ring := Transform3D(Basis.IDENTITY, center).scaled_local(Vector3(width, 1.0, width))
+				multimesh.set_instance_transform(count, ring)
+				multimesh.set_instance_custom_data(count, Color(0, 1, 0, 1))
+				count += 1
+				break
+	multimesh.visible_instance_count = count

@@ -4,6 +4,8 @@ func _initialize() -> void:
 	call_deferred("run")
 
 func run() -> void:
+	# Hold scene dependencies before threaded transitions on headless Godot.
+	var _scene_overworld = load("res://scenes/world/overworld.tscn")
 	var game = root.get_node("Game")
 	await game.start_checkpoint("route1")
 	var player = game.get_player()
@@ -18,12 +20,17 @@ func run() -> void:
 	var footprint := Rect2(Vector2(blocker.position.x, blocker.position.z) - Vector2.ONE, Vector2(2, 2))
 	blocker.set_meta("rect", footprint)
 	blocker.set_meta("geoms", [blocker])
-	preload("res://scripts/world/props.gd").register_fader(blocker, footprint)
+	load("res://scripts/world/props.gd").register_fader(blocker, footprint)
 	rig._fade_buildings(0.1)
 	if player._cover_meshes.is_empty() or player._cover_meshes[0].material_overlay == null:
 		printerr("Missing trainer overlay")
 		quit(1)
 		return
+	for mesh in player._cover_meshes:
+		if mesh.name == &"ContactShadow":
+			printerr("Shadow plane included in trainer silhouette")
+			quit(1)
+			return
 	blocker.position.x += 20.0
 	rig._fade_buildings(0.1)
 	if player._cover_meshes[0].material_overlay != null:

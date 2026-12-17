@@ -7,7 +7,7 @@ extends Node3D
 
 
 const HEIGHT: = 8.0
-const COLOR: = Color(1.0, 0.86, 0.45, 0.9)
+const COLOR: = Color(0.98, 0.83, 0.38, 0.82)
 
 
 
@@ -27,6 +27,7 @@ const BORDER_EDGE: = 0.5
 const QUAD_LIFT: = 0.04
 
 static var _tex: ImageTexture
+static var _league_tex: ImageTexture
 
 var _decal: Decal
 
@@ -44,6 +45,30 @@ static func square_texture() -> ImageTexture:
 	return _tex
 
 
+func _stage_texture() -> ImageTexture:
+	# The championship floor already has an ornate rim. Keep a precise playable
+	# boundary at the same inset as the field marker, without its heavy brackets.
+	if not get_tree().get_nodes_in_group("battle_versus").any(func(node): return node.has_meta("walked_in")):
+		return square_texture()
+	if _league_tex == null:
+		var image := Image.create(1024, 1024, false, Image.FORMAT_RGBA8)
+		image.fill(Color(1, 1, 1, 0))
+		for inset in [18, 32]:
+			var span: int = 1024 - inset * 2
+			var width := 6 if inset == 18 else 2
+			var ink := Color.WHITE if inset == 18 else Color(1, 1, 1, 0.65)
+			for edge: int in [inset, 1024 - inset - width]:
+				image.fill_rect(Rect2i(inset, edge, span, width), ink)
+				image.fill_rect(Rect2i(edge, inset, width, span), ink)
+		for x in [24, 928]:
+			for y in [24, 928]:
+				image.fill_rect(Rect2i(x, y if y == 24 else 994, 72, 6), Color.WHITE)
+				image.fill_rect(Rect2i(x if x == 24 else 994, y, 6, 72), Color.WHITE)
+		image.generate_mipmaps()
+		_league_tex = ImageTexture.create_from_image(image)
+	return _league_tex
+
+
 static func prepare() -> void :
 	if _tex == null:
 		var image: Image = await preload("res://scripts/async_assets.gd").cpu(_square_image)
@@ -53,29 +78,39 @@ static func prepare() -> void :
 static func _square_image() -> Image:
 	var n: = 256
 	var img: = Image.create(n, n, false, Image.FORMAT_RGBA8)
-	var line: = 0.022
-	var inset: = 0.012
+	var line: = 0.018
+	var inset: = 0.018
 	for y in n:
 		for x in n:
 			var u: = float(x) / (n - 1)
 			var v: = float(y) / (n - 1)
 			var edge: = minf(minf(u, 1.0 - u), minf(v, 1.0 - v))
-			var a: = 0.0
-			if edge >= inset and edge < inset + line:
-				a = 0.85
-
 			var cu: = minf(u, 1.0 - u)
 			var cv: = minf(v, 1.0 - v)
-			if (cu < 0.14 and cv < inset + line * 2.6 and cv >= inset) or (cv < 0.14 and cu < inset + line * 2.6 and cu >= inset):
+			var a: = 0.0
+			var bright: = 1.0
+			# Crisp dark outer contrast rim so the ring pops on sunlit grass/dirt
+			if edge >= inset - 0.010 and edge < inset:
+				bright = 0.06
+				a = 0.48
+			if edge >= inset and edge < inset + line:
+				bright = 1.0
+				a = 0.92
+			# Bold Switch-era corner L-brackets
+			if (cu < 0.15 and cv < inset + line * 2.5 and cv >= inset) or (cv < 0.15 and cu < inset + line * 2.5 and cu >= inset):
+				bright = 1.0
 				a = 1.0
-
-			if edge >= inset + line * 2.2 and edge < inset + line * 3.0:
+			# Subtle dashed inner tactical guide
+			if edge >= inset + line * 2.4 and edge < inset + line * 3.1:
 				var along: = u if (minf(v, 1.0 - v) < minf(u, 1.0 - u)) else v
-				a = maxf(a, 0.5 if fmod(along * 24.0, 1.0) < 0.5 else 0.0)
-
-			if edge > inset:
-				a = maxf(a, 0.06 + 0.08 * (1.0 - smoothstep(0.0, 0.25, edge)))
-			img.set_pixel(x, y, Color(1, 1, 1, a))
+				if fmod(along * 26.0, 1.0) < 0.48:
+					bright = 1.0
+					a = maxf(a, 0.42)
+			# Ultra-subtle interior edge vignette (never milky/overexposed)
+			if edge > inset + line and a < 0.05:
+				bright = 1.0
+				a = maxf(a, 0.012 + 0.045 * (1.0 - smoothstep(0.0, 0.18, edge)))
+			img.set_pixel(x, y, Color(bright, bright, bright, a))
 	return img
 
 
@@ -113,14 +148,14 @@ func _stage_lights(size: Vector2, color: Color) -> void:
 	lamp.light_energy = 0.0
 	lamp.omni_range = clampf(size.length() * 0.78, 9.0, 24.0)
 	add_child(lamp)
-	create_tween().tween_property(lamp, "light_energy", 1.25, 0.55)
+	create_tween().tween_property(lamp, "light_energy", 0.92, 0.55)
 	var marker := BoxMesh.new()
 	marker.size = Vector3(0.47, 0.07, 0.47)
 	var finish := StandardMaterial3D.new()
 	finish.albedo_color = Color("#d1e5ed")
 	finish.emission_enabled = true
 	finish.emission = lamp.light_color
-	finish.emission_energy_multiplier = 0.7
+	finish.emission_energy_multiplier = 0.55
 	for x in [-1.0, 1.0]:
 		for z in [-1.0, 1.0]:
 			var edge := MeshInstance3D.new()
@@ -134,7 +169,7 @@ func _stage_lights(size: Vector2, color: Color) -> void:
 
 func _build_decal(sz: Vector2, color: Color) -> void :
 	_decal = Decal.new()
-	_decal.texture_albedo = square_texture()
+	_decal.texture_albedo = _stage_texture()
 	_decal.modulate = Color(color.r, color.g, color.b, 0.0)
 	_decal.albedo_mix = 1.0
 	_decal.normal_fade = 0.6
@@ -158,8 +193,9 @@ func _build_quad(sz: Vector2, color: Color) -> void :
 	_marker_node.position = Vector3(0, QUAD_LIFT, 0)
 	_marker_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_marker_mat = StandardMaterial3D.new()
-	_marker_mat.albedo_texture = square_texture()
+	_marker_mat.albedo_texture = _stage_texture()
 	_marker_mat.albedo_color = Color(color.r, color.g, color.b, 0.0)
+	_marker_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_marker_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_marker_mat.roughness = 1.0
 	_marker_mat.cull_mode = BaseMaterial3D.CULL_DISABLED

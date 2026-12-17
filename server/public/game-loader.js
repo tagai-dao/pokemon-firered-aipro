@@ -3,6 +3,7 @@
     const output = document.createElement('div');
     output.className = 'aipro-load-detail';
     output.setAttribute('role', 'status');
+    if (output.style) output.style.cssText = 'position:absolute;left:0;right:0;bottom:max(12px,calc(10% - 28px));text-align:center;color:#f4f6fb;font:14px/1.4 system-ui;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.8);pointer-events:none';
     const chinese = (navigator.language || '').startsWith('zh');
     const message = (zh, en) => chinese ? zh : en;
     const mib = bytes => (bytes / (1024 * 1024)).toFixed(1);
@@ -108,9 +109,17 @@
         const account = window.aiproPlayer;
         const pendingKey = 'aipro-exit-save:' + account;
         const warningKey = pendingKey + ':warning';
-        const networkMessage = '网络原因，无法进行云存档';
+        const networkMessage = '进度已保留在本机，云存档待同步';
+        let warned = false, retryTimer, delay = 5000;
+        function retryLater() {
+            if (!warned && !document.hidden && (navigator.onLine === false || delay > 5000)) { notify(networkMessage); warned = true; }
+            if (retryTimer || navigator.onLine === false || document.hidden) return;
+            retryTimer = setTimeout(() => { retryTimer = null; void upload(); }, delay);
+            delay = Math.min(delay * 2, 120000);
+        }
         function notify(text) {
             if (document.hidden) {
+                if (text === networkMessage) return;
                 try { localStorage.setItem(warningKey, text); } catch {}
                 return;
             }
@@ -137,52 +146,88 @@
             return inFlight;
         }
         window.aiproFinishUploads = upload;
+        function postExitRequest(request, raw) {
+            const versioned = Number.isInteger(request.revision);
+            const query = versioned ? 'slot=' + request.snapshot.aipro_slot : 'action=exit';
+            return fetch('/api/saves?' + query + '&account=' + account, {
+                method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
+                body:raw, keepalive:new Blob([raw]).size < 60000, signal:AbortSignal.timeout(15000)
+            });
+        }
         async function sendPending() {
             try {
                 let key;
                 while ((key = pendingItems()[0])) {
                     const raw = localStorage.getItem(key);
-                    if (!raw) continue;
-                    const request = JSON.parse(raw);
+                    if (!raw) { localStorage.removeItem(key); continue; }
+                    let request;
+                    try { request = JSON.parse(raw); } catch { localStorage.removeItem(key); continue; }
+                    const savedAt = Number(request.snapshot?.saved_at_ms || 0);
+                    if (!Number.isInteger(request.revision) && savedAt > 1e12 && Date.now() - savedAt > 86400000) {
+                        localStorage.removeItem(key);
+                        continue;
+                    }
                     const versioned = Number.isInteger(request.revision);
-                    const query = versioned ? 'slot=' + request.snapshot.aipro_slot : 'action=exit';
-                    const response = await fetch('/api/saves?' + query + '&account=' + account, {
-                        method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
-                        body:raw, keepalive:new Blob([raw]).size < 60000, signal:AbortSignal.timeout(15000)
-                    });
+                    const response = await postExitRequest(request, raw);
                     if (versioned && response.status === 409) {
                         // The game retains the local save and resolves divergence on continue.
                         localStorage.removeItem(key);
                         continue;
                     }
+                    if (response.status === 400 || response.status === 404) {
+                        localStorage.removeItem(key);
+                        continue;
+                    }
                     if (!response.ok) {
+                        if ([408,429,500,502,503,504].includes(response.status)) { retryLater(); return; }
                         notify(response.status === 401 || response.status === 403 ? '请重新登录原 TagAI 账号以完成云存档' :
                             response.status === 413 ? '存档过大，无法进行云存档' : networkMessage);
                         return;
                     }
                     const ack = await response.json();
-                    if (versioned ? ack.revision !== request.revision + 1 : ack.ok !== true) { notify(networkMessage); return; }
+                    if (versioned ? ack.revision !== request.revision + 1 : ack.ok !== true) { retryLater(); return; }
                     localStorage.removeItem(key);
                 }
-            } catch { notify(networkMessage); }
+                warned = false;
+                clearTimeout(retryTimer); retryTimer = null; delay = 5000;
+            } catch { retryLater(); }
 
         }
         function queueExit(request) {
+            const group = Number.isInteger(request.revision) ? versionedPrefix : prefix;
+            const key = group + String(request.snapshot.saved_at_ms).padStart(16,'0') + ':' + request.request_id;
+            const raw = JSON.stringify(request);
+            let stored = false;
             try {
-                const group = Number.isInteger(request.revision) ? versionedPrefix : prefix;
-                const key = group + String(request.snapshot.saved_at_ms).padStart(16,'0') + ':' + request.request_id;
-                localStorage.setItem(key, JSON.stringify(request));
-                for (const obsolete of pendingItems().filter(key => key.startsWith(group)).slice(0,-3)) localStorage.removeItem(obsolete);
-            } catch { notify('设备存储不可用，无法暂存云备份'); return; }
-            if (navigator.onLine === false) notify(networkMessage);
-            else void upload();
+                // Persist first. A quota error must never evict another pending save.
+                localStorage.setItem(key, raw);
+                stored = true;
+                for (const oldKey of pendingItems()) {
+                    if (oldKey === key || !oldKey.startsWith(group)) continue;
+                    const previous = localStorage.getItem(oldKey);
+                    let old;
+                    try { old = JSON.parse(previous); } catch { continue; }
+                    if (old?.snapshot?.aipro_slot !== request.snapshot.aipro_slot) continue;
+                    if (old.revision !== request.revision) continue;
+                    if (Number(old.snapshot?.saved_at_ms) <= Number(request.snapshot.saved_at_ms)
+                        && localStorage.getItem(oldKey) === previous) localStorage.removeItem(oldKey);
+                }
+            } catch {
+                if (!stored && navigator.onLine === false) notify('浏览器未能保存待同步记录，请联网后重新存档');
+            }
+            if (stored) {
+                if (navigator.onLine === false) retryLater();
+                else void upload();
+            } else if (navigator.onLine !== false) {
+                void postExitRequest(request, raw).catch(() => {});
+            }
         }
         window.aiproQueueExitSave = save => queueExit({snapshot:JSON.parse(save),request_id:crypto.randomUUID().replaceAll('-', '')});
         window.aiproQueueVersionedExit = raw => queueExit(JSON.parse(raw));
         function resume() {
             try {
                 const warning = localStorage.getItem(warningKey);
-                if (warning) { localStorage.removeItem(warningKey); notify(warning); }
+                if (warning) { localStorage.removeItem(warningKey); if (warning !== '网络原因，无法进行云存档' && warning !== networkMessage) notify(warning); }
             } catch {}
             void upload();
         }
@@ -330,18 +375,20 @@
         let timer;
         const watchdog = (firstByte = false) => {
             clearTimeout(timer);
-            timer = setTimeout(cancel, (firstByte ? 18000 : 30000) + 10000 * attempt);
+            timer = setTimeout(cancel, (firstByte ? 25000 : 40000) + 10000 * attempt);
         };
         try {
             watchdog(true);
+            const nativeStream = !!window.aiproNativeStreaming;
+            if (nativeStream && partial.loaded > 0) partial.loaded = 0;
             const start = partial.loaded;
-            const end = smallResponses ? Math.min(part.bytes, start + 192 * 1024) : part.bytes;
+            const end = !nativeStream && smallResponses ? Math.min(part.bytes, start + 192 * 1024) : part.bytes;
             const bounded = end < part.bytes;
-            const ranged = start > 0 || bounded;
+            const ranged = !nativeStream && (start > 0 || bounded);
             const headers = ranged ? {Range: 'bytes=' + start + '-' + (bounded ? end - 1 : '')} : {};
             const url = ranged ? part.url.replace('/payload/sha256/', '/_resume/sha256/') +
                 '?from=' + start + (bounded ? '&end=' + end : '') : part.url;
-            const response = await fetch(url, {signal: controller.signal, credentials: 'omit', headers, cache: attempt ? 'reload' : 'default'});
+            const response = await fetch(url, {signal: controller.signal, credentials: nativeStream ? 'same-origin' : 'omit', headers, cache: attempt && !nativeStream ? 'reload' : 'default'});
             if (!response.ok || !response.body) {
                 if (start && response.status === 416) partial.loaded = 0;
                 throw new Error('HTTP ' + response.status);
@@ -399,7 +446,16 @@
     const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
     let payloadCache;
     async function openPayloadCache() {
-        const legacy = await Promise.resolve().then(() => caches.open('aipro-game-payload-v1')).catch(() => null);
+        // Keep verified chunks as byte views. Only Cache Storage needs a Response.
+        const storage = await Promise.resolve().then(() => caches.open('aipro-game-payload-v1')).catch(() => null);
+        const legacy = storage && {
+            async match(url) {
+                const hit = await storage.match(url);
+                return hit ? new Uint8Array(await hit.arrayBuffer()) : null;
+            },
+            async put(url, bytes) { await storage.put(url, new Response(bytes)); },
+            delete(url) { return storage.delete(url); },
+        };
         if (!appleMobile || typeof indexedDB === 'undefined') return legacy;
         const db = await new Promise(resolve => {
             const request = indexedDB.open('aipro-game-payload-v1', 1);
@@ -418,12 +474,12 @@
         return {
             async match(url) {
                 const bytes = await access('readonly', store => store.get(url)).catch(() => null);
-                return bytes ? new Response(bytes) : legacy?.match(url);
+                return bytes ? new Uint8Array(bytes) : legacy?.match(url);
             },
-            async put(url, response) {
-                const bytes = await response.arrayBuffer();
-                try { await access('readwrite', store => store.put(bytes, url)); }
-                catch { await legacy?.put(url, new Response(bytes)); }
+            async put(url, bytes) {
+                const buffer = bytes.byteLength === bytes.buffer.byteLength ? bytes.buffer : bytes.slice().buffer;
+                try { await access('readwrite', store => store.put(buffer, url)); }
+                catch { await legacy?.put(url, bytes); }
             },
             async delete(url) {
                 await access('readwrite', store => store.delete(url)).catch(() => {});
@@ -466,7 +522,7 @@
                 try {
                     const hit = await cache.match(old.url);
                     if (!hit) continue;
-                    const raw = await unpack(old, new Uint8Array(await hit.arrayBuffer()));
+                    const raw = await unpack(old, hit);
                     file.parts.forEach((part, index) => {
                         if (part.offset < old.offset || part.offset >= old.offset + old.length) return;
                         const start = part.offset - old.offset;
@@ -507,9 +563,8 @@
         async function restore({part, paged, store}) {
             if (cache) {
                 try {
-                    const hit = await cache.match(part.url);
-                    if (hit) {
-                        const wire = new Uint8Array(await hit.arrayBuffer());
+                    const wire = await cache.match(part.url);
+                    if (wire) {
                         store(await unpack(part, wire, paged), wire);
                         completed += part.bytes;
                         cached += part.bytes;
@@ -542,7 +597,7 @@
                     completed += part.bytes;
                     pending.delete(part.url);
                     report();
-                    if (cache) await cache.put(part.url, new Response(bytes)).catch(() => {});
+                    if (cache) await cache.put(part.url, bytes).catch(() => {});
                     return;
                 } catch (error) {
                     if (partial.loaded >= part.bytes) partial.loaded = 0;
@@ -567,7 +622,7 @@
             try {
                 if (abort.signal.aborted) return;
                 touch();
-                const response = await fetch(bundle.url, {credentials:'omit', signal:controller.signal});
+                const response = await fetch(bundle.url, {credentials: window.aiproNativeStreaming ? 'same-origin' : 'omit', signal:controller.signal});
                 if (!response.ok || !response.body) throw Error('Bundle unavailable');
                 reader = response.body.getReader();
 
@@ -591,7 +646,7 @@
                             completed += part.bytes;
                             pending.delete(bundle.url);
                             missing.shift();
-                            if (cache) await cache.put(part.url, new Response(buffer)).catch(() => {});
+                            if (cache) await cache.put(part.url, buffer).catch(() => {});
                             offset = 0;
                             buffer = null;
                         }
@@ -653,22 +708,43 @@
 
     function setupRegions(engine) {
         const states = new Map();
+        const regionRetries = new Map();
         const regions = window.aiproRegions || {};
+        window.aiproRegionDependencies = key => regions[key]?.requires || [];
         const queue = [];
         const speculative = new Set();
         let active = 0;
+        const maxActive = mobileWeb ? 2 : 4;
+        const regionLanes = mobileWeb ? 2 : 4;
         function pump() {
-            while (active < (mobileWeb ? 1 : 2) && queue.length) {
+            while (active < maxActive && queue.length) {
                 const key = queue.shift();
                 const pack = (mobileWeb && regions['mobile-' + key]) || regions[key];
                 pack.paged = pagePacks;
                 active++;
-                download([pack], () => {}, 2).then(() => {
+                download([pack], () => {}, regionLanes).then(() => {
+                    regionRetries.delete(key);
                     mount(engine, 'index-' + key + '.pck', pack);
                     states.set(key,'ready');
-                }).catch(() => {
-                    if (speculative.delete(key)) states.delete(key);
-                    else failed(key);
+                }).catch(error => {
+                    console.warn('[AIPRO region download]', key, error);
+                    if (speculative.delete(key)) {
+                        states.delete(key);
+                        return;
+                    }
+                    const tried = (regionRetries.get(key) || 0) + 1;
+                    if (tried <= 3) {
+                        regionRetries.set(key, tried);
+                        setTimeout(() => {
+                            if (states.get(key) === 'loading') {
+                                queue.unshift(key);
+                                pump();
+                            }
+                        }, 1200 * tried);
+                    } else {
+                        regionRetries.delete(key);
+                        failed(key);
+                    }
                 }).finally(() => {
                     delete pack.buffer;
                     active--;
@@ -678,8 +754,12 @@
         }
         const failed = key => {
             states.set(key,'failed');
+            const id = 'aipro-region-retry-' + key;
+            if (document.getElementById && document.getElementById(id)) return;
             const button = document.createElement('button');
-            button.style.cssText = 'position:fixed;z-index:12;left:25%;top:45%;padding:12px';
+            button.id = id;
+            button.type = 'button';
+            if (button.style) button.style.cssText = 'position:fixed;z-index:12;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 20px;background:#19172f;color:#fff;border:1px solid #8174aa;border-radius:10px;font:15px system-ui;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)';
             button.textContent = message('区域资源加载中断，点击重试','Area download interrupted. Tap to retry.');
             button.onclick = () => { button.remove(); states.delete(key); window.aiproRegionStatus(key); };
             document.body.appendChild(button);
@@ -745,7 +825,7 @@
                         message('正在加载冒险地图 ', 'Downloading the world ') + mib(loaded) + ' / ' + mib(total) + ' MiB' + details(stats);
                     bar.max = total;
                     bar.value = loaded;
-                });
+                }, window.aiproNativeStreaming && !mobileWeb ? 6 : 4);
                 text.textContent = message('正在打开地图…', 'Opening the world…');
                 markLaunch(true);
                 mount(engine, 'index-world.pck', world);
@@ -768,10 +848,10 @@
             bar.hidden = true;
             const full = document.createElement('a');
             const url = new URL(location.href);
-            url.searchParams.set('full', '1');
+            if (!window.aiproNativeStreaming) url.searchParams.set('full', '1');
             if (launchAction) url.hash = new URLSearchParams({play: launchAction}).toString();
             full.href = url.href;
-            full.textContent = message('加载完整包', 'Load full game');
+            full.textContent = window.aiproNativeStreaming ? message('重新加载游戏', 'Reload game') : message('加载完整包', 'Load full game');
             full.style.color = 'white';
             panel.appendChild(full);
             document.body.appendChild(panel);
@@ -798,7 +878,9 @@
         }
         launchAction = window.aiproLaunchAction;
         try {
-            if (!window.DecompressionStream || new URLSearchParams(location.search).has('full')) {
+            if (window.aiproNativeStreaming && !window.DecompressionStream)
+                throw new Error(message('请更新浏览器以使用按需加载。', 'Update your browser to use on-demand loading.'));
+            if (!window.aiproNativeStreaming && (!window.DecompressionStream || new URLSearchParams(location.search).has('full'))) {
                 markLaunch(true);
                 await engine.startGame(originalOptions);
                 markLaunch(false, 15000);
@@ -814,11 +896,14 @@
             build[0].stream = mobileWeb;
             build[1].paged = pagePacks;
             await download(build.slice(0, 2), (loaded, total, retrying, stats) => {
+                if (window.aiproNativeStreaming && window.parent !== window) {
+                    try { window.parent.postMessage({type:'tagclaw-load-progress',loaded,total}, location.origin === 'null' ? '*' : location.origin); } catch {}
+                }
                 progress.max = total;
                 progress.value = loaded;
                 output.textContent = (retrying ? message('正在重试网络连接 · ', 'Retrying connection · ') : '') +
                     message('加载游戏资源 ', 'Downloading game files ') + mib(loaded) + ' / ' + mib(total) + ' MiB' + details(stats);
-            });
+            }, window.aiproNativeStreaming && !mobileWeb ? 6 : 4);
             output.textContent = message('正在启动游戏…', 'Starting the game…');
             progress.removeAttribute('value');
             markLaunch(true);

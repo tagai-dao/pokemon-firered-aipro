@@ -45,6 +45,8 @@ func _ready() -> void :
 	if model != "":
 
 		var opts: = {"scale": model_scale, "collide": "box", "rot": model_rot, "tint": model_tint}
+		if model == "hgss/route_1/sign_route":
+			opts["tint"] = model_tint * Color("a9b2ab")
 		if model_billboard:
 			opts["billboard"] = true
 		if town_colour != "":
@@ -71,6 +73,9 @@ func _ready() -> void :
 			label.position = Vector3(0, 0.59, 0.1)
 			inst.add_child(label)
 			Props.pallet_decor(label)
+		if is_instance_valid(inst) and (model == "pallet_kit/town_sign" or model.ends_with("/sign_route")):
+			# Register the visual only. The collider and interaction remain live.
+			Props.register_sight_prop(inst)
 
 
 func prompt_verb() -> String:

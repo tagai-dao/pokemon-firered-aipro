@@ -43,11 +43,12 @@ window.prepareNativeStudioGame = async function () {
     };
     window.aiproDrawPanelOpen = () => opening;
     const fetchResource = window.fetch.bind(window);
+    const selfOrigin = new URL(location.href).origin;
     window.fetch = async (input, init) => {
         const url = new URL(input instanceof Request ? input.url : input,location.href);
-        if (url.origin !== "https://pokemon.tagai.fun" || !url.pathname.startsWith("/api/"))
+        if ((url.origin !== "https://pokemon.tagai.fun" && url.origin !== selfOrigin) || !url.pathname.startsWith("/api/"))
             return fetchResource(input,init);
-        const request = new Request(input,init);
+        const request = input instanceof Request ? input : new Request(url.href,init);
         const text = request.body ? await request.text() : "";
         const result = await backend.request(request.method,url.pathname+url.search,text ? JSON.parse(text) : {});
         if (result.code === 200 && url.pathname === "/api/session" && url.searchParams.has("profile")) {

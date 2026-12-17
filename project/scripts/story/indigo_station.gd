@@ -27,6 +27,8 @@ static func run(story: Node, source: Node3D, event: String) -> void :
 			await _enter(story)
 		"indigo_turnstile_out":
 			await _leave(story)
+		"indigo_train_return":
+			await _return_to_plateau(story)
 		"indigo_train_board":
 			await _board(story)
 		"indigo_welcome":
@@ -126,6 +128,19 @@ static func _leave(story: Node) -> void :
 	_spin(story)
 	await _pass(p, CITY_SIDE)
 	Game.flags[ON_PLATFORM] = false
+	story.end()
+
+
+static func _return_to_plateau(story: Node) -> void:
+	if not Game.flags.get("indigo_welcome_done", false):
+		return
+	await story.begin()
+	if Game.item_count(TICKET) <= 0:
+		await story.say("Conductor", ["You need an INDIGO TICKET to ride the express."])
+	elif await story.ask("Conductor", "Board the express to INDIGO PLATEAU?"):
+		Game.flags[ON_PLATFORM] = true
+		await story.goto(OVERWORLD, "ip_platform")
+		await story.say("", ["The express arrived at INDIGO PLATEAU."])
 	story.end()
 
 

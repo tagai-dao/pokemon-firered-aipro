@@ -99,13 +99,24 @@ void vertex() {
 void fragment() {
 	float tip = 1.0 - UV.y;
 	float tone = 0.5 + 0.5 * sin(dot(world_pos.xz, vec2(2.17, 1.63)));
-	float root_ao = mix(0.62, 1.0, smoothstep(0.0, 0.38, tip));
-	ALBEDO = mix(vec3(0.075, 0.24, 0.09), mix(vec3(0.25, 0.51, 0.15), vec3(0.38, 0.61, 0.19), tone), tip);
-	ALBEDO *= mix(0.81, 1.23, UV.x) * root_ao;
-	// Subsurface translucency on the upper blade tips.
-	BACKLIGHT = vec3(0.28, 0.44, 0.12) * smoothstep(0.25, 1.0, tip);
+	float root_blend = smoothstep(0.0, 0.40, tip);
+	float root_ao = mix(0.78, 1.0, root_blend);
+	// Match the roots of the roadside cards. Lift the sun-facing edge of
+	// taller encounter grass enough to distinguish it from the lawn.
+	vec3 meadow_root = OUTPUT_IS_SRGB ? vec3(0.14, 0.33, 0.11) : vec3(0.066, 0.228, 0.031);
+	vec3 blade_mid = mix(vec3(0.095, 0.280, 0.042), vec3(0.120, 0.330, 0.050), tone);
+	vec3 blade_tip = mix(vec3(0.128, 0.365, 0.050), vec3(0.148, 0.402, 0.058), tone);
+	if (OUTPUT_IS_SRGB) {
+		blade_mid = mix(vec3(0.160, 0.352, 0.116), vec3(0.196, 0.395, 0.136), tone);
+		blade_tip = mix(vec3(0.260, 0.459, 0.126), vec3(0.318, 0.502, 0.143), tone);
+	}
+	vec3 blade_col = mix(blade_mid, blade_tip, smoothstep(0.28, 1.0, tip));
+	ALBEDO = mix(meadow_root, blade_col, root_blend);
+	ALBEDO *= mix(0.90, 1.08, UV.x) * root_ao;
+	// Gentle sunlit subsurface translucency on the upper blade tips.
+	BACKLIGHT = vec3(0.11, 0.19, 0.07) * smoothstep(0.35, 1.0, tip);
 	ROUGHNESS = mix(0.94, 0.78, tip);
-	SPECULAR = mix(0.06, 0.16, tip);
+	SPECULAR = mix(0.06, 0.15, tip);
 	vec4 w = weather_at(world_pos);
 	weather_surface(ALBEDO, ROUGHNESS, tip, w, 0.5);
 }

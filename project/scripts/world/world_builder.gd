@@ -538,6 +538,9 @@ func _ground_mat() -> ShaderMaterial:
 func _terrain_transition(mat: ShaderMaterial) -> void :
 	var transition: Dictionary = data.get("look", {}).get("terrain_transition", {})
 	mat.set_shader_parameter("biome_strength", float(transition.get("strength", 0.0)))
+	if data.get("id") == "pallet_town":
+		var r: Array = data.rect
+		mat.set_shader_parameter("garden_bounds", Vector4(r[0], r[1], r[0] + r[2], r[1] + r[3]))
 
 
 
@@ -1162,10 +1165,11 @@ func _paths() -> void :
 
 func _lawn() -> void :
 	var texture_path: = String(data.get("look", {}).get("ground_texture", ""))
-	if texture_path.is_empty():
+	if texture_path.is_empty() and data.get("id") != "pallet_town":
 		return
 	var mat: = _ground_mat()
-	mat.set_shader_parameter("albedo_tex", load(texture_path))
+	if not texture_path.is_empty():
+		mat.set_shader_parameter("albedo_tex", load(texture_path))
 	mat.set_shader_parameter("tiles_per_meter", float(data.get("look", {}).get("ground_tile_scale", 0.5)))
 	mat.set_shader_parameter("patch_strength", float(data.get("look", {}).get("ground_patch_strength", 0.0)))
 	var ground: Dictionary = data.get("look", {}).get("ground", {})
@@ -1205,6 +1209,7 @@ func _lawn() -> void :
 
 const PAVE_LIFT: = 0.016
 const PAVE_SHADER: = preload("res://shaders/paving.gdshader")
+const PLAZA_SHADER := preload("res://shaders/pallet_plaza.gdshader")
 
 const PAVE_SCALE: = {"slabs": 1.25, "herringbone": 0.3125, "flagstone": 0.625, "asphalt": 0.625, "sand": 0.625, "pallet_brick": 0.625, "rail_track": 1.0 / 2.4}
 const SAND_SHADER: = preload("res://shaders/sand_floor.gdshader")
@@ -1240,6 +1245,17 @@ func _paving() -> void :
 			push_warning("[world_builder] missing paving texture %s" % id)
 			continue
 		var mat: = ShaderMaterial.new()
+		if data.get("id") == "pallet_town" and id == "pallet_brick" and e.get("round_radius", 0.0) > 0.0:
+			var rect: Array = e.shape_rect
+			mat.shader = PLAZA_SHADER
+			mat.set_shader_parameter("albedo_tex", tex)
+			mat.set_shader_parameter("tex_scale", float(PAVE_SCALE[id]) * float(look.get("paving_scale", 1.0)))
+			mat.set_shader_parameter("centre", Vector2(rect[0] + rect[2] * 0.5, rect[1] + rect[3] * 0.5))
+			mat.set_shader_parameter("radius", e.round_radius)
+			_plane(g, Vector3(r.get_center().x, float(e.height) + PAVE_LIFT, r.get_center().y), r.size, mat)
+			if not await _tick():
+				return
+			continue
 		if float(e.get("soft", 0.0)) > 0.0:
 
 			mat.shader = SAND_SHADER
@@ -1272,15 +1288,32 @@ func _paving() -> void :
 
 
 
+var _plaza_beds: Array[Dictionary] = []
+
 func _garden_beds() -> void :
+	_plaza_beds.clear()
 	var beds: Array = data.get("garden_beds", [])
 	if beds.is_empty() and data.get("garden_walls", []).is_empty() and data.get("garden_curbs", []).is_empty():
 		return
 	var g: = _group("GardenBeds")
+	var plaza: bool = data.get("id") == "pallet_town"
+	var turf: Material
+	if plaza:
+		turf = _ground_mat()
+	else:
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color("537f30")
+		mat.roughness = 1.0
+		turf = mat
 	for bed in beds:
 		var polygon: = PackedVector2Array()
 		for point in bed.polygon:
 			polygon.append(Vector2(point[0], point[1]))
+		if plaza:
+			polygon = _plaza_corners(polygon)
+			# Include bushes anchored on the lip even when map rounding shifts them a few mm.
+			for area in Geometry2D.offset_polygon(polygon, 0.015):
+				_plaza_beds.append({"area": area, "height": float(bed.get("height", 0.095))})
 		var indices: = Geometry2D.triangulate_polygon(polygon)
 		var st: = SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -1291,10 +1324,7 @@ func _garden_beds() -> void :
 		st.generate_normals()
 		var surface: = MeshInstance3D.new()
 		surface.mesh = st.commit()
-		var mat: = StandardMaterial3D.new()
-		mat.albedo_color = Color("537f30")
-		mat.roughness = 1.0
-		surface.material_override = mat
+		surface.material_override = turf
 		g.add_child(surface)
 		Props.pallet_decor(surface)
 		if bed.get("rim", true):
@@ -1314,10 +1344,32 @@ func _garden_beds() -> void :
 
 
 
+# Round the four ends of each curved bed, keeping its soil and rim coincident.
+func _plaza_corners(points: PackedVector2Array) -> PackedVector2Array:
+	var result := PackedVector2Array()
+	for i in points.size():
+		var p := points[i]
+		var a := points[(i + points.size() - 1) % points.size()] - p
+		var b := points[(i + 1) % points.size()] - p
+		if a.normalized().dot(b.normalized()) < -0.7:
+			result.append(p)
+			continue
+		var inset := minf(0.14, minf(a.length(), b.length()) * 0.4)
+		for j in 5:
+			var t := float(j) / 4.0
+			result.append(p + (a.normalized() * (1.0 - t) * (1.0 - t) + b.normalized() * t * t) * inset)
+	return result
+
+
 func _garden_rim(parent: Node3D, points: PackedVector2Array, closed: bool) -> MeshInstance3D:
 	var rings: Array[PackedVector3Array] = []
 	var profile: = [Vector2(-0.08, 0), Vector2(-0.08, 0.11), Vector2(-0.055, 0.14), 
 		Vector2(0.055, 0.14), Vector2(0.08, 0.11), Vector2(0.08, 0)]
+	var plaza: bool = data.get("id") == "pallet_town"
+	if plaza:
+		profile = [Vector2(-0.08, 0), Vector2(-0.08, 0.095), Vector2(-0.075, 0.116),
+			Vector2(-0.057, 0.132), Vector2(-0.038, 0.137), Vector2(0.038, 0.137),
+			Vector2(0.057, 0.132), Vector2(0.075, 0.116), Vector2(0.08, 0.095), Vector2(0.08, 0)]
 	for i in points.size():
 		var before: = (points[i] - points[(i - 1 + points.size()) % points.size()]).normalized()
 		var after: = (points[(i + 1) % points.size()] - points[i]).normalized()
@@ -1342,6 +1394,8 @@ func _garden_rim(parent: Node3D, points: PackedVector2Array, closed: bool) -> Me
 		for j in profile.size():
 			var k: = (j + 1) % profile.size()
 			for v in [a[j], b[k], a[k], a[j], b[j], b[k]]:
+				if plaza:
+					st.set_color(Color("84725d").lerp(Color("bcae8d"), smoothstep(0.0, 0.132, v.y)))
 				st.add_vertex(v)
 	if not closed:
 		for end in [0, rings.size() - 1]:
@@ -1349,6 +1403,8 @@ func _garden_rim(parent: Node3D, points: PackedVector2Array, closed: bool) -> Me
 			for j in range(1, profile.size() - 1):
 				var vertices: = [ring[0], ring[j], ring[j + 1]] if end == 0 else [ring[0], ring[j + 1], ring[j]]
 				for v in vertices:
+					if plaza:
+						st.set_color(Color("84725d").lerp(Color("bcae8d"), smoothstep(0.0, 0.132, v.y)))
 					st.add_vertex(v)
 	st.generate_normals()
 	var rim: = MeshInstance3D.new()
@@ -1357,6 +1413,11 @@ func _garden_rim(parent: Node3D, points: PackedVector2Array, closed: bool) -> Me
 	var mat: = StandardMaterial3D.new()
 	mat.albedo_color = Color("cabc99")
 	mat.roughness = 1.0
+	if plaza:
+		mat.albedo_color = Color.WHITE
+		mat.vertex_color_use_as_albedo = true
+		mat.vertex_color_is_srgb = true
+		mat.metallic_specular = 0.0
 	rim.material_override = mat
 	parent.add_child(rim)
 	Props.pallet_decor(rim)
@@ -1494,6 +1555,19 @@ func _pads() -> void :
 
 
 func _water() -> void :
+	var bodies := Water.bodies(data.water, str(data.get("id", "")))
+	var ground := get_tree().get_first_node_in_group("ground_holes") if is_inside_tree() and not Engine.is_editor_hint() else null
+	if ground != null and not bodies.is_empty():
+		var openings: Array = []
+		for basin in bodies:
+			var plateau_water := false
+			for region: Rect2 in basin.rects:
+				if not is_zero_approx(height_at(region.get_center().x, region.get_center().y)):
+					plateau_water = true
+					break
+			if not plateau_water:
+				openings.append_array(Water.body_holes(basin))
+		ground.include_water(openings)
 	var g: = _group("Water")
 	var mat: = WATER_MAT as ShaderMaterial
 	mat.set_shader_parameter("shallow_width", Water.SHALLOW_WIDTH)
@@ -1510,7 +1584,7 @@ func _water() -> void :
 
 
 
-	for body in Water.bodies(data.water, str(data.get("id", ""))):
+	for body in bodies:
 		var rects: Array = body.rects
 		var shores: Array = body.shores
 		var level: = float(body.level)
@@ -2389,9 +2463,27 @@ func _tree_lines() -> void :
 
 func _trees() -> void :
 	var g: = _group("Trees")
+	var varied_trees: bool = data.get("id", "") in ["pallet_town", "viridian_city"]
 	for t in data.trees:
 		if t.has("tree_card"):
-			preload("res://scripts/world/tree_cards.gd").place(g, _v(t.pos), t, _col_sink(g, _v(t.pos)))
+			var at := _v(t.pos)
+			var tree := preload("res://scripts/world/tree_cards.gd").place(g, at, t, _col_sink(g, at), varied_trees)
+			if varied_trees and tree.has_meta("solid_tree"):
+				# Vary only the visual mesh within its existing fade footprint.
+				# Roots, trunk colliders and the map RNG sequence stay unchanged.
+				var trunk := tree.get_meta("solid_tree") as MeshInstance3D
+				match String(t.tree_card):
+					"05_birch", "07_poplar":
+						trunk.scale *= Vector3(0.77, 1.0, 0.82)
+					"03_elm", "08_willow", "09_apple":
+						trunk.scale *= Vector3(1.0, 0.83, 0.94)
+					"06_chestnut":
+						# Break the repeated outline of the two planted rows.
+						var shape := hash(Vector2(at.z, at.x)) % 4
+						if shape == 0:
+							trunk.scale *= Vector3(0.76, 1.0, 0.84)
+						elif shape == 1 and float(t.get("border_row", 0.0)) == 0.0:
+							trunk.scale *= Vector3(1.0, 0.84, 0.96)
 		else:
 			_tree(g, _v(t.pos), [t.model], 0.0, not bool(t.get("cover", false)), bool(t.get("ordered", false)))
 		if not await _tick():
@@ -2446,7 +2538,12 @@ func _canopy_mesh(parent: Node3D, id: String, xs: Array, base_scale: float) -> v
 		var card: = preload("res://scripts/world/tree_cards.gd").place(src, Vector3.ZERO, {"tree_card": id, "height_m": 1.0, "cover": true})
 		var mi: = card.get_node("TreeCard") as MeshInstance3D
 		mesh = mi.mesh.duplicate()
-		mesh.material = mi.material_override
+		if mi.material_override != null:
+			if mesh is ArrayMesh:
+				for surface in mesh.get_surface_count():
+					mesh.surface_set_material(surface, mi.material_override)
+			elif mesh is PrimitiveMesh:
+				mesh.material = mi.material_override
 	else:
 		src = load(Props.HGSS_ROOT + id + ".glb").instantiate()
 		var mi: MeshInstance3D = Props.meshes(src)[0]
@@ -2474,8 +2571,56 @@ func _canopy_mesh(parent: Node3D, id: String, xs: Array, base_scale: float) -> v
 
 
 
+# A single broad rail stays legible down the side of each garden. Batch the
+# turned posts with it and share the last post where two runs meet.
+func _garden_rail(parent: Node3D, a: Vector3, b: Vector3, size: float, corners: Dictionary, paint: StandardMaterial3D) -> void:
+	var span := a.distance_to(b)
+	var intervals := maxi(2, roundi(span / (0.28 * size)))
+	var batch := SurfaceTool.new()
+	batch.begin(Mesh.PRIMITIVE_TRIANGLES)
+	batch.set_material(paint)
+	var rail := BoxMesh.new()
+	rail.size = Vector3(span, 0.062 * size, 0.074 * size)
+	batch.append_from(rail, 0, Transform3D(Basis.IDENTITY, Vector3.UP * 0.305 * size))
+	var post := CylinderMesh.new()
+	post.radial_segments = 10
+	post.rings = 0
+	post.top_radius = 0.034 * size
+	post.bottom_radius = 0.038 * size
+	post.height = 0.315 * size
+	var finial := SphereMesh.new()
+	finial.radial_segments = 10
+	finial.rings = 5
+	finial.radius = 0.059 * size
+	finial.height = finial.radius * 2.0
+	for i in intervals + 1:
+		var end_post := i == 0 or i == intervals
+		if end_post:
+			var corner := a if i == 0 else b
+			if corners.has(corner):
+				continue
+			corners[corner] = true
+		var x := span * (float(i) / intervals - 0.5)
+		var capped := end_post or (i % 5 == 0 and intervals - i >= 3)
+		var basis := Basis.IDENTITY
+		if capped:
+			basis = basis.scaled(Vector3(1.30, 1.16, 1.30))
+			batch.append_from(finial, 0, Transform3D(Basis.IDENTITY, Vector3(x, 0.378 * size, 0)))
+		batch.append_from(post, 0, Transform3D(basis, Vector3(x, post.height * basis.y.y * 0.5, 0)))
+	var fence := MeshInstance3D.new()
+	fence.name = "GardenRail"
+	fence.mesh = batch.commit()
+	fence.material_override = paint
+	parent.add_child(fence)
+	fence.global_position = (a + b) * 0.5
+	fence.rotation.y = atan2(a.z - b.z, b.x - a.x)
+	fence.add_to_group("cast_prop")
+
+
 func _fences() -> void :
 	var g: = _group("Fences")
+	var corners := {}
+	var paint: StandardMaterial3D
 	for f in data.fences:
 		var a: = _v(f.from)
 		var b: = _v(f.to)
@@ -2483,9 +2628,18 @@ func _fences() -> void :
 		dir.y = 0.0
 		var model: = String(f.get("model", "nature/fence_simple"))
 		var s: = float(f.get("scale", 2.0))
-
-
-
+		var wc: = (a + b) / 2.0 + Vector3(0, 0.6, 0)
+		Props.wall(g, wc, Vector3(absf(dir.x) + 0.3, 1.2, absf(dir.z) + 0.3), _col_sink(g, wc))
+		if model == "pallet_kit/fence" and data.get("id") == "pallet_town":
+			if paint == null:
+				paint = StandardMaterial3D.new()
+				paint.albedo_color = Color("929789")
+				paint.metallic_specular = 0.06
+				paint.roughness = 0.90
+			_garden_rail(g, a, b, s, corners, paint)
+			if not await _tick():
+				return
+			continue
 		var native: = maxf(_model_width(model, s), 0.01)
 		var n: = maxi(int(round(dir.length() / native)), 1)
 		var yaw: = rad_to_deg(atan2( - dir.z, dir.x))
@@ -2506,8 +2660,6 @@ func _fences() -> void :
 			piece.global_position += Vector3(at.x - c.x, 0.0, at.z - c.z)
 			if not await _tick():
 				return
-		var wc: = (a + b) / 2.0 + Vector3(0, 0.6, 0)
-		Props.wall(g, wc, Vector3(absf(dir.x) + 0.3, 1.2, absf(dir.z) + 0.3), _col_sink(g, wc))
 
 
 func _flowers() -> void :
@@ -2670,6 +2822,60 @@ func _cap(parent: Node3D, rect: Rect2, y: float, down: bool) -> void :
 	parent.add_child(mi)
 
 
+# Local footprints from the plaza models. Attach them after collision and sight
+# registration so they follow the prop's visibility without changing its bounds.
+func _plaza_contact(node: Node3D, model: String) -> void:
+	var spots: Array[Vector4] = []
+	match model:
+		"pallet_kit/berry_bush_full":
+			# The standard footprint is below the raised bed and would be invisible.
+			var shadow := node.get_node_or_null("ContactShadow") as MeshInstance3D
+			if shadow != null:
+				for bed in _plaza_beds:
+					if Geometry2D.is_point_in_polygon(Vector2(node.position.x, node.position.z), bed.area):
+						shadow.position.y = (float(bed.height) + 0.005) / node.scale.y
+						break
+			return
+		"pallet_kit/fountain":
+			# The packed stone UV islands have black gutters, including at the front lip.
+			for mi: MeshInstance3D in node.get_meta("geoms"):
+				var source := mi.get_active_material(0) as StandardMaterial3D
+				if source != null and source.albedo_texture != null:
+					var stone := ShaderMaterial.new()
+					stone.shader = preload("res://shaders/pallet_fountain.gdshader")
+					stone.set_shader_parameter("stone_tex", source.albedo_texture)
+					mi.set_surface_override_material(0, stone)
+			spots.append(Vector4(0.0, 0.0, 1.40, 1.44))
+		"pallet_kit/lamp":
+			spots.append(Vector4(0.0, 0.0, 0.38, 0.38))
+		"pallet_kit/bench":
+			spots.append(Vector4(0.0, 0.0, 1.55, 0.84))
+			for x in [-0.45, 0.44]:
+				for z in [-0.135, 0.16]:
+					spots.append(Vector4(x, z, 0.26, 0.25))
+		_:
+			return
+	var batch := MultiMesh.new()
+	batch.transform_format = MultiMesh.TRANSFORM_3D
+	var plane := PlaneMesh.new()
+	plane.size = Vector2.ONE
+	batch.mesh = plane
+	batch.instance_count = spots.size()
+	for i in spots.size():
+		var spot := spots[i]
+		var basis := Basis.from_scale(Vector3(spot.z, 1.0, spot.w))
+		batch.set_instance_transform(i, Transform3D(basis, Vector3(spot.x, 0.0, spot.y)))
+	var shadow := MultiMeshInstance3D.new()
+	shadow.name = "PlazaContact"
+	shadow.multimesh = batch
+	shadow.material_override = Props.contact_shadow_material()
+	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	shadow.position.y = (PAVE_LIFT + 0.006) / node.scale.y
+	node.add_child(shadow)
+	Props.pallet_decor(shadow)
+	shadow.add_to_group("pallet_contacts")
+
+
 func _props() -> void :
 	var g: = _group("Props")
 	var batches: = {}
@@ -2761,6 +2967,8 @@ func _props() -> void :
 		if String(opts.get("collide", "")) != "" and not opts.has("collide_layer"):
 			opts["collide_into"] = _col_sink(g, _v(p.pos))
 		var node: = Props.place(g, p.model, _v(p.pos) + Vector3(0, float(p.get("dy", 0.0)), 0), opts)
+		if data.get("id") == "pallet_town" and p.get("on_path", false):
+			_plaza_contact(node, mid)
 		if mid in [HGSS_TREE, HGSS_BUSH, HGSS_BOULDER]:
 			var kind := "tree" if mid == HGSS_TREE else ("shrub" if mid == HGSS_BUSH else "rock")
 			Remaster.replace_nature(node, kind, node.global_position)

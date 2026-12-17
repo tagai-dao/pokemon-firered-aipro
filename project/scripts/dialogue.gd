@@ -9,7 +9,10 @@ var _closed_ms: = 0
 
 
 func fill_text(text: String) -> String:
-	return LocalLanguage.dialogue(text).replace("{PLAYER}", Game.state.player_name).replace("{RIVAL}", Game.state.rival_name)
+	var rival: String = Game.state.rival_name
+	if rival == GameState.DEFAULT_RIVAL_NAME and TranslationServer.get_locale() == "zh_CN":
+		rival = LocalLanguage.text("Blue")
+	return LocalLanguage.dialogue(text).replace("{PLAYER}", Game.state.player_name).replace("{RIVAL}", rival)
 
 
 func fill_lines(lines) -> PackedStringArray:

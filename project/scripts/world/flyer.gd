@@ -114,6 +114,8 @@ func take_off(back: = true) -> void :
 		b.visible = true
 		if b.label:
 			b.label.visible = false
+		if b.has_method("hide_nameplate_now"):
+			b.hide_nameplate_now()
 		b._amb_end()
 		var can: = PokemonSprites.resolve_chain(b.look_species(), ["Fly", "Hover"])
 		if can != "":
@@ -141,6 +143,8 @@ func fly_in() -> void :
 		b.visible = true
 		if b.label:
 			b.label.visible = false
+		if b.has_method("hide_nameplate_now"):
+			b.hide_nameplate_now()
 		b.global_position = Vector3(at.x, _ground[i] + cruise, at.z)
 		var can: = PokemonSprites.resolve_chain(b.look_species(), ["Fly", "Hover"])
 		if can != "":
@@ -253,8 +257,10 @@ func _land_tick(delta: float) -> void :
 			b.flying = false
 			b.away = false
 			b.visible = true
-			if b.label:
-				b.label.visible = true
+			if b.has_method("refresh_label"):
+				b.refresh_label()
+			elif b.label:
+				b.label.visible = false
 			var idle: = PokemonSprites.resolve_chain(b.look_species(), ["Idle"])
 			if idle != "":
 				b._pmd_play(idle, false)
@@ -269,6 +275,8 @@ func _park() -> void :
 		b.visible = false
 		if b.label:
 			b.label.visible = false
+		if b.has_method("hide_nameplate_now"):
+			b.hide_nameplate_now()
 	if not come_back:
 		for b in bodies:
 			if is_instance_valid(b):

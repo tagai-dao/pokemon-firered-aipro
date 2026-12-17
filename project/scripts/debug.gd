@@ -187,11 +187,21 @@ func autoplay_boost(level: int) -> void :
 
 
 
+class _VersionWatermark extends Label:
+	func _process(_delta: float) -> void :
+		var fe := get_tree().get_first_node_in_group("front_end")
+		if fe == null:
+			visible = false
+			return
+		var st = fe.get("state")
+		visible = st == null or int(st) != 4
+
+
 func _make_version_label() -> void :
 	var layer: = CanvasLayer.new()
 	layer.layer = 100
 	add_child(layer)
-	var l: = Label.new()
+	var l: = _VersionWatermark.new()
 	l.theme = UiKit.theme()
 	l.theme_type_variation = "HeaderLabel"
 	l.text = "v%s" % str(ProjectSettings.get_setting("application/config/version", "dev"))
@@ -199,12 +209,13 @@ func _make_version_label() -> void :
 	l.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	l.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	l.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	l.offset_right = -18.0
-	l.offset_bottom = -12.0
-	l.add_theme_font_size_override("font_size", 16)
-	l.add_theme_color_override("font_color", Color(UiKit.PAPER, 0.65))
-	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.7))
-	l.add_theme_constant_override("outline_size", 4)
+	l.offset_right = -24.0
+	l.offset_bottom = -14.0
+	l.add_theme_font_size_override("font_size", 15)
+	l.add_theme_color_override("font_color", Color(0.94, 0.91, 0.86, 0.55))
+	l.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.35))
+	l.add_theme_constant_override("shadow_offset_y", 1)
+	l.add_theme_constant_override("outline_size", 0)
 	layer.add_child(l)
 
 

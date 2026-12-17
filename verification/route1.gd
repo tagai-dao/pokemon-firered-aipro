@@ -18,6 +18,8 @@ func shot(name: String) -> void:
 	root.get_texture().get_image().save_png("/tmp/pba-3d-" + name + ".png")
 
 func run() -> void:
+	# Hold scene dependencies before threaded transitions on headless Godot.
+	var _scene_overworld = load("res://scenes/world/overworld.tscn")
 	var g = root.get_node("Game")
 	var b = root.get_node("Battle")
 	var e = root.get_node("Encounters")

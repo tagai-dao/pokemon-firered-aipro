@@ -25,6 +25,7 @@ signal give_done(result: Dictionary)
 const Items: = preload("res://scripts/items.gd")
 const Shop: = preload("res://scripts/state/shop.gd")
 const UI: = preload("res://scripts/ui/ui_draw.gd")
+const ItemModelPreview: = preload("res://scripts/ui/item_model_preview.gd")
 
 const Controls: = preload("res://scripts/controls.gd")
 
@@ -33,17 +34,17 @@ const FRAME: = Rect2(64, 36, 1152, 648)
 const HEADER_BOTTOM: = 94.0
 const NAV_H: = 52.0
 const MAIN_TOP: = 146.0
-const FOOTER_TOP: = 646.0
-const FOOTER_H: = 38.0
+const FOOTER_TOP: = 638.0
+const FOOTER_H: = 46.0
 const LEFT: = Rect2(80, 161, 459, 470)
 const RIGHT: = Rect2(552, 161, 647, 470)
 const LIST_CLIP: = Rect2(90, 205, 440, 398)
 const DETAIL_SPLIT: = 234.0
-const ART: = Rect2(565, 333, 255, 142)
-const SPEC: = Rect2(829, 327, 358, 76)
-const EFFECT: = Rect2(829, 413, 358, 61)
-const ACTIONS: = Rect2(567, 570, 616, 42)
-const QUICK_Y: = 486.0
+const ART: = Rect2(565, 248, 255, 302)
+const SPEC: = Rect2(829, 254, 358, 112)
+const EFFECT: = Rect2(829, 378, 358, 91)
+const ACTIONS: = Rect2(567, 568, 616, 52)
+const QUICK_Y: = 498.0
 const SEARCH: = Rect2(868, 52, 322, 26)
 const TOSS_SIZE: = Vector2(260, 116)
 
@@ -76,25 +77,25 @@ class QuickSlot extends Control:
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 	func _draw() -> void :
-		var box: = Rect2(Vector2.ZERO, Vector2(size.x, size.x))
+		var box: = Rect2(Vector2.ZERO, size)
 		draw_style_box(UiKit.pill(UiKit.SLATE_800, UiKit.SLATE_700, 10), box)
 		var key: = Controls.context_key_label("move_%d" % (index + 1), "battle")
-		draw_style_box(UiKit.pill(UiKit.INK, UiKit.SLATE_700, 5), Rect2(3, 3, 16, 15))
-		draw_string(UiKit.header_font(), Vector2(3, 14.5), LocalLanguage.text(key), HORIZONTAL_ALIGNMENT_CENTER, 18, 11, 
+		draw_style_box(UiKit.pill(UiKit.INK, UiKit.SLATE_700, 5), Rect2(10, 4, 21, 21))
+		draw_string(UiKit.header_font(), Vector2(10, 19), LocalLanguage.text(key), HORIZONTAL_ALIGNMENT_CENTER, 21, 12,
 			UiKit.SLATE_100)
 		var id: String = Game.quick_slots[index] if index < Game.quick_slots.size() else ""
 		if id == "":
 			return
-		UI.item_icon(self, id, Rect2(8, 8, box.size.x - 16, box.size.x - 16), 
+		UI.item_icon(self, id, Rect2(42, 5, 38, 38),
 			Game.item_count(id) <= 0)
-		draw_string(UiKit.header_font(), Vector2(0, box.size.y - 5), LocalLanguage.text("×%d" % Game.item_count(id)), 
-			HORIZONTAL_ALIGNMENT_RIGHT, box.size.x - 4, 12, UiKit.WHITE)
+		draw_string(UiKit.header_font(), Vector2(1, 40), LocalLanguage.text("×%d" % Game.item_count(id)),
+			HORIZONTAL_ALIGNMENT_CENTER, 40, 12, UiKit.WHITE)
 
 
 
 class ActionButton extends Control:
 	signal pressed
-	const H: = 34.0
+	const H: = 44.0
 	var text: = "":
 		set(v):
 			text = v
@@ -128,8 +129,8 @@ class ActionButton extends Control:
 		var f: = base.lightened(0.08) if _hover and enabled else base
 		var b: = rim if enabled else UiKit.SLATE_300
 		UiKit.skew_rect(self, Rect2(Vector2.ZERO, Vector2(size.x, H)), f if enabled else UiKit.SLATE_200, b)
-		draw_string(UiKit.header_font(), Vector2(0, H * 0.5 + 4.5), LocalLanguage.text(text), 
-			HORIZONTAL_ALIGNMENT_CENTER, size.x - UiKit.skew_dx(H) * 0.5, 12, 
+		draw_string(UiKit.header_font(), Vector2(0, H * 0.5 + 6.0), LocalLanguage.text(text),
+			HORIZONTAL_ALIGNMENT_CENTER, size.x - UiKit.skew_dx(H) * 0.5, 18,
 			ink if enabled else UiKit.DIM)
 
 	func _gui_input(e: InputEvent) -> void :
@@ -144,6 +145,7 @@ class ActionButton extends Control:
 
 class BagList extends Control:
 	signal chosen(id: String)
+	signal selected(idx: int)
 	const Items: = preload("res://scripts/items.gd")
 	const UI: = preload("res://scripts/ui/ui_draw.gd")
 	const Controls: = preload("res://scripts/controls.gd")
@@ -280,6 +282,7 @@ class BagList extends Control:
 					index = i
 					UiKit.sfx("cursor")
 					queue_redraw()
+					selected.emit(index)
 				accept_event()
 				return
 
@@ -322,11 +325,11 @@ var _search: PkSearchField
 var _use_btn: ActionButton
 var _toss_btn: ActionButton
 var _art: ArtFrame
+var _item_preview: ItemModelPreview
 
 
 
 class ArtFrame extends Control:
-	const UI: = preload("res://scripts/ui/ui_draw.gd")
 	var id: = "":
 		set(v):
 			id = v
@@ -334,18 +337,39 @@ class ArtFrame extends Control:
 
 	func _init() -> void :
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		clip_contents = true
 
 	func _draw() -> void :
-		var poly: = UiKit.skew_polygon(Rect2(Vector2(4, 6), size - Vector2(8, 12)))
-		var top: = Color("eef2f7")
-		var bot: = Color("dde5ee")
+		var inset := UiKit.skew_dx(size.y - 12.0, -5.0)
+		var inner := Rect2(Vector2(4 + inset, 6), size - Vector2(8 + inset, 12))
+		var poly := UiKit.skew_polygon(inner, -5.0)
+		var top := Color("283959")
+		var bot := Color("647ea1")
 		draw_polygon(poly, PackedColorArray([top, top, bot, bot]))
+		if id.is_empty():
+			return
+
+		var spot_c := Vector2(size.x * 0.50, size.y * 0.46)
+		for i in range(12):
+			draw_circle(spot_c, 93.0 - 6.0 * i, Color(0.65, 0.82, 1.0, 0.028))
+
+		var ped_c: = Vector2(size.x * 0.50, size.y * 0.86)
+		var rx: = 76.0
+		var ry: = 17.0
+		var pts: = PackedVector2Array()
+		var steps: = 32
+		for i in steps:
+			var a: = TAU * float(i) / float(steps)
+			pts.append(ped_c + Vector2(cos(a) * rx, sin(a) * ry))
+		draw_colored_polygon(pts, Color(0.65, 0.82, 1.0, 0.085))
+		var ped_loop: = pts.duplicate()
+		ped_loop.append(pts[0])
+		draw_polyline(ped_loop, Color(0.76, 0.90, 1.0, 0.065), 1.0, true)
+
+		# Subtle inner top highlight + outer border
 		var loop: = poly.duplicate()
 		loop.append(poly[0])
 		draw_polyline(loop, UiKit.SLATE_200, 2.0, true)
-		if id != "":
-			var s: = minf(size.y - 20.0, 128.0)
-			UI.item_icon(self, id, Rect2((size - Vector2(s, s)) * 0.5, Vector2(s, s)))
 
 
 
@@ -367,8 +391,8 @@ func _build() -> void :
 		return
 
 	_tabs = PkTabStrip.new()
-	_tabs.position = Vector2(72, 104)
-	_tabs.size = Vector2(1136, 32)
+	_tabs.position = Vector2(72, 101)
+	_tabs.size = Vector2(1136, 38)
 	_tabs.stepped.connect(step_pocket)
 	_tabs.pressed.connect( func(i: int) -> void : set_pocket(i))
 	add_child(_tabs)
@@ -421,6 +445,9 @@ func _build() -> void :
 	_list.position = Vector2.ZERO
 	_list.size = LIST_CLIP.size
 	_list.chosen.connect(_on_chosen)
+	_list.selected.connect( func(i: int) -> void :
+		sel = i
+		refresh())
 	clip.add_child(_list)
 	_empty = _lbl("POCKET IS EMPTY", UiKit.header_font(), 11, UiKit.DIM)
 	_empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -458,6 +485,12 @@ func _build() -> void :
 	_art.size = ART.size
 	add_child(_art)
 
+	_item_preview = ItemModelPreview.new()
+	_item_preview.position = ART.position + Vector2(8, 4)
+	_item_preview.size = ART.size - Vector2(16, 8)
+	_item_preview.set_active(false)
+	add_child(_item_preview)
+
 
 	_desc_box = PanelContainer.new()
 	var sb: = UiKit.pill(Color("f8fafc"), UiKit.SLATE_300, 12)
@@ -471,26 +504,29 @@ func _build() -> void :
 	_desc_box.size = SPEC.size
 	add_child(_desc_box)
 	var dv: = VBoxContainer.new()
-	dv.add_theme_constant_override("separation", 2)
+	dv.add_theme_constant_override("separation", 7)
 	_desc_box.add_child(dv)
-	dv.add_child(_lbl("ITEM SPECIFICATION", UiKit.header_font(), 11, UiKit.SLATE_500))
-	_desc = _lbl("", UiKit.small_font(), 13, UiKit.SLATE_700)
+	dv.add_child(_lbl("道具说明" if TranslationServer.get_locale() == "zh_CN" else "DESCRIPTION", UiKit.header_font(), 12, UiKit.SLATE_500))
+	_desc = _lbl("", UiKit.small_font(), 15, UiKit.SLATE_700)
 	_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_desc.max_lines_visible = 2
+	_desc.max_lines_visible = 3
 	_desc.clip_text = true
 	_desc.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_desc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	dv.add_child(_desc)
 
 
-	_usability = _lbl("", UiKit.header_font(), 10, Color("34d399"))
+	_usability = _lbl("", UiKit.header_font(), 12, Color("6ee7bd"))
 	_usability.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_usability.position = Vector2(1000, 419)
-	_usability.size = Vector2(177, 16)
+	_usability.position = EFFECT.position + Vector2(118, 12)
+	_usability.size = Vector2(226, 18)
 	add_child(_usability)
-	_effect = _lbl("", UiKit.header_font(), 13, UiKit.SLATE_300)
-	_effect.position = Vector2(843, 441)
-	_effect.size = Vector2(330, 28)
+	_effect = _lbl("", UiKit.header_font(), 16, UiKit.SLATE_100)
+	_effect.position = EFFECT.position + Vector2(14, 35)
+	_effect.size = Vector2(330, 48)
+	_effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_effect.max_lines_visible = 2
+	_effect.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	add_child(_effect)
 
 
@@ -502,14 +538,14 @@ func _build() -> void :
 
 
 	var ql: = _lbl("BATTLE SLOTS", UiKit.header_font(), 11, UiKit.SLATE_500)
-	ql.position = Vector2(575, QUICK_Y + 17)
+	ql.position = Vector2(829, QUICK_Y - 22)
 	ql.size = Vector2(130, 16)
 	add_child(ql)
 	for k in 4:
 		var s: = QuickSlot.new()
 		s.index = k
-		s.position = Vector2(712 + k * 58, QUICK_Y)
-		s.size = Vector2(48, 48)
+		s.position = Vector2(829 + k * 91, QUICK_Y)
+		s.size = Vector2(85, 48)
 		s.gui_input.connect( func(e: InputEvent) -> void :
 			if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and e.pressed:
 				assign_slot(k)
@@ -521,12 +557,12 @@ func _build() -> void :
 
 	_use_btn = ActionButton.new("USE ITEM [Z]", UiKit.accent(), UiKit.accent_border(), UiKit.WHITE)
 	_use_btn.use_accent = true
-	_use_btn.position = Vector2(567, 576)
+	_use_btn.position = Vector2(567, 572)
 	_use_btn.size = Vector2(304, ActionButton.H)
 	_use_btn.pressed.connect(confirm)
 	add_child(_use_btn)
 	_toss_btn = ActionButton.new("TOSS ITEM [T]", Color("4c0519"), Color("881337"), Color("fecdd3"))
-	_toss_btn.position = Vector2(879, 576)
+	_toss_btn.position = Vector2(879, 572)
 	_toss_btn.size = Vector2(304, ActionButton.H)
 	_toss_btn.pressed.connect(toss)
 	add_child(_toss_btn)
@@ -534,8 +570,8 @@ func _build() -> void :
 
 	_hints = PkHintBar.new()
 	_hints.show_background = false
-	_hints.position = Vector2(78, 651)
-	_hints.size = Vector2(920, 28)
+	_hints.alignment = BoxContainer.ALIGNMENT_CENTER
+	_hints.minimum_size_changed.connect(_fit_bag_hints)
 	add_child(_hints)
 
 
@@ -596,6 +632,11 @@ func _lbl(text: String, font: Font, fs: int, col: Color) -> Label:
 	return l
 
 
+func _notification(what: int) -> void :
+	if what == NOTIFICATION_VISIBILITY_CHANGED and _item_preview != null:
+		_item_preview.set_active(visible)
+
+
 func _exit_tree() -> void :
 	Controls.off_device_changed(_on_device_changed)
 
@@ -606,6 +647,16 @@ func _on_device_changed(_device: String) -> void :
 		_tabs.queue_redraw()
 	queue_redraw()
 
+
+
+# Refit when device, binding, locale or interaction mode changes.
+# Keep the shared hint bar untouched on every other page.
+func _fit_bag_hints() -> void:
+	var natural := _hints.get_combined_minimum_size().max(Vector2.ONE)
+	var factor := minf(1.40, minf(1120.0 / natural.x, (FOOTER_H - 5.0) / natural.y))
+	_hints.size = natural
+	_hints.scale = Vector2.ONE * factor
+	_hints.position = (Vector2(FRAME.get_center().x, FOOTER_TOP + FOOTER_H * 0.5) - natural * factor * 0.5).round()
 
 
 func _action_for(label: String) -> String:
@@ -1130,7 +1181,7 @@ func _effect_text(id: String) -> String:
 	if e.has("pp"):
 		return "Fully restores shared PP." if str(e.pp) == "full" else "Restores %d shared PP." % int(e.pp)
 	if e.has("hp"):
-		return "Fully restores HP." if str(e.hp) == "full" else "Restores +%d HP to one creature." % int(e.hp)
+		return "Fully restores HP." if str(e.hp) == "full" else "+%d HP" % int(e.hp)
 	if e.has("cure"):
 		var c: = String(e.cure)
 		return "Cures all status problems." if c == "all" else "Cures %s." % c
@@ -1184,7 +1235,7 @@ func _pocket_tabs() -> Array:
 		out.append({"id": pk, "label": String(Items.POCKETS[i][1]).to_upper(), "count": n, 
 			"icon": POCKET_ICONS.get(pk, "")})
 	if _give_to < 0 and OS.has_feature("web"):
-		out.append({"id":"wallet", "label":"钱包", "count":0, "icon":""})
+		out.append({"id":"wallet", "label":tr("Wallet").to_upper(), "count":0, "icon":""})
 	return out
 
 
@@ -1198,7 +1249,7 @@ func _hints_for(m: String) -> Array:
 	return [[["pk_left", "pk_right"], "Pocket"], 
 		[["pk_up", "pk_down"], "Item"], 
 		["pk_ok", "Use"], 
-		["pk_alt", "Toss"], 
+		["bag_toss", "Toss"],
 		[["move_1", "move_2", "move_3", "move_4"], "Quick"], 
 		["pk_back", "Back"]]
 
@@ -1215,10 +1266,11 @@ func refresh() -> void :
 	_tabs.set_tabs(_pocket_tabs(), pocket)
 	var pt: = get_node_or_null("PocketTitle") as Label
 	if pt:
-		pt.text = tr("%s POCKET") % _pocket_name()
+		pt.text = tr("%s POCKET") % LocalLanguage.text(_pocket_name())
 	var cb: = get_node_or_null("ItemCount") as Label
 	if cb:
-		cb.text = tr("%d ITEMS") % _ids().size()
+		var count := _ids().size()
+		cb.text = "1 ITEM" if count == 1 and TranslationServer.get_locale() == "en" else tr("%d ITEMS") % count
 	_update_action_labels()
 	var hint_key: = mode + ("_give" if _give_to >= 0 else "")
 	if _hint_key != hint_key:
@@ -1242,6 +1294,8 @@ func refresh() -> void :
 	_empty.visible = ids.is_empty()
 	_empty.text = "NO ITEMS MATCH" if _search_query != "" else "POCKET IS EMPTY"
 	var tossing: = mode == "toss" and not ids.is_empty()
+	_desc_box.visible = not ids.is_empty()
+	_art.visible = not ids.is_empty()
 	if ids.is_empty():
 		_desc.text = ""
 		_name.text = ""
@@ -1253,6 +1307,8 @@ func refresh() -> void :
 		_cat_badge.text = ""
 		_cat_badge.visible = false
 		_art.id = ""
+		if _item_preview != null:
+			_item_preview.clear_item()
 		_use_btn.enabled = false
 		_toss_btn.enabled = false
 	else:
@@ -1265,9 +1321,12 @@ func refresh() -> void :
 		_qty.visible = true
 		_desc.text = tr("Toss %s?") % Items.item_name(id) if tossing else\
 		String(Items.item(id).get("description", ""))
-		_effect.text = _effect_text(id)
-		_usability.text = _usability_tag(id)
+		_effect.text = LocalLanguage.text(_effect_text(id))
+		_usability.text = LocalLanguage.text(_usability_tag(id))
 		_art.id = id
+		if _item_preview != null:
+			_item_preview.set_active(visible)
+			_item_preview.show_item(id)
 		_use_btn.enabled = true
 		_toss_btn.enabled = _give_to < 0 and Items.pocket_of(id) not in ["key", "tm"]
 	_note_label.text = _note
@@ -1342,22 +1401,21 @@ func _draw() -> void :
 		"D-PAD" if Controls.is_pad() else "TAP")
 	var sel_k: = Controls.key_label("pk_ok")
 	var sel_txt: = "SELECT: %s" % (sel_k if sel_k != "" else "TAP")
-	draw_string(f, Vector2(91, 624), LocalLanguage.text("NAV: " + nav_txt), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
-	var sw: = f.get_string_size(LocalLanguage.text(sel_txt), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
-	draw_string(f, Vector2(529 - sw, 624), LocalLanguage.text(sel_txt), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
+	draw_string(f, Vector2(91, 625), LocalLanguage.text("NAV: " + nav_txt), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UiKit.SLATE_700)
+	var sw: = f.get_string_size(LocalLanguage.text(sel_txt), HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+	draw_string(f, Vector2(529 - sw, 625), LocalLanguage.text(sel_txt), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UiKit.SLATE_700)
 
-	draw_style_box(UiKit.pill(Color("f8fafc"), UiKit.SLATE_300, 12), SPEC)
-	draw_style_box(UiKit.pill(UiKit.SLATE_900, UiKit.SLATE_800, 12), EFFECT)
-	draw_string(UiKit.header_font(), Vector2(843, 429), LocalLanguage.text("MECHANICAL EFFECT"), 
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_300)
+	if _desc_box.visible:
+		draw_style_box(UiKit.pill(UiKit.SLATE_900, UiKit.SLATE_800, 12), EFFECT)
+		draw_string(UiKit.header_font(), EFFECT.position + Vector2(14, 25),
+			"效果" if TranslationServer.get_locale() == "zh_CN" else "EFFECT",
+			HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UiKit.SLATE_300)
 
 	draw_style_box(UiKit.pill(Color("f8fafc"), UiKit.SLATE_200, 12), ACTIONS)
 
 
 	draw_rect(Rect2(66, FOOTER_TOP, 1148, FOOTER_H), UiKit.SLATE_900)
 	draw_rect(Rect2(66, FOOTER_TOP, 1148, 2), UiKit.SLATE_700)
-	draw_string(UiKit.pixel_font(), Vector2(1010, 668), LocalLanguage.text("INVENTORY ENGINE v3.5"), 
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 8, UiKit.SLATE_500)
 
 
 	var rim: = UiKit.pill(Color.TRANSPARENT, UiKit.SLATE_700, 16)

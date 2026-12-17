@@ -19,7 +19,7 @@ const LANDMARKS := {
 	"battle_tower": [Color("#b1c6d1"), Color("#3e5972"), 0.67],
 	"fan_club": [Color("#e9ceb4"), Color("#67795e"), 0.75],
 	"bike_shop": [Color("#d1ded8"), Color("#bd783d"), 0.80],
-	"sea_cottage": [Color("#e8cba7"), Color("#4f7585"), 0.76],
+	"sea_cottage": [Color("#a68462"), Color("#4f7585"), 0.76],
 	"game_corner": [Color("#c8a591"), Color("#7d456c"), 0.79],
 	"prize": [Color("#d5c6ae"), Color("#775b87"), 0.76],
 	"hotel": [Color("#d9b6a3"), Color("#886355"), 0.86],
@@ -53,6 +53,271 @@ static func has_building_model(map_file: String, spec: Dictionary) -> bool:
 static var _glass_mat: StandardMaterial3D
 static var _lantern_mat: StandardMaterial3D
 static var _glb_buildings: Dictionary = {}
+static var _building_mats: Dictionary = {}
+
+
+static func _cap_building_albedo(m: MeshInstance3D) -> void:
+	if m.mesh == null:
+		return
+	var mesh_name := m.name.to_lower()
+	for i in m.mesh.get_surface_count():
+		var mat := m.get_active_material(i)
+		if not (mat is StandardMaterial3D):
+			continue
+		var std := mat as StandardMaterial3D
+		var mat_name := std.resource_name.to_lower()
+		var is_glass := (
+			mat_name.contains("glass") or mat_name.contains("window") or mat_name.contains("pane")
+			or mesh_name.contains("glass") or mesh_name.contains("window") or mesh_name.contains("pane")
+		)
+		if is_glass:
+			var gkey := "glass_%d" % std.get_instance_id()
+			if not _building_mats.has(gkey):
+				var glass := std.duplicate() as StandardMaterial3D
+				glass.albedo_texture = null
+				glass.albedo_color = Color(0.23, 0.34, 0.44, 1.0)
+				glass.roughness = 0.22
+				glass.metallic = 0.15
+				glass.metallic_specular = 0.72
+				glass.clearcoat_enabled = true
+				glass.clearcoat = 0.75
+				glass.clearcoat_roughness = 0.12
+				glass.emission_enabled = false
+				glass.emission_energy_multiplier = 0.0
+				_building_mats[gkey] = glass
+			m.set_surface_override_material(i, _building_mats[gkey])
+			continue
+		if std.emission_enabled and std.emission_energy_multiplier > 0.2:
+			continue
+		var is_trim_or_fence := (
+			mat_name.contains("fence") or mat_name.contains("picket") or mat_name.contains("rail")
+			or mat_name.contains("trim") or mat_name.contains("barge") or mat_name.contains("eave")
+			or mesh_name.contains("fence") or mesh_name.contains("picket") or mesh_name.contains("barge")
+			or mesh_name.contains("eave")
+		)
+		var key := "%s_%d" % ["tf" if is_trim_or_fence else "b", std.get_instance_id()]
+		if not _building_mats.has(key):
+			var capped := std.duplicate() as StandardMaterial3D
+			var warm_plaster := Color(0.60, 0.57, 0.52, 1.0) # tempered warm plaster (linear) so gables never blow out
+			var off_white_lin := Color("#d9d8ce").srgb_to_linear() # warm off-white #E4E2D8 for picket fences & wood trim
+			if capped.albedo_texture != null:
+				var tc := capped.albedo_color
+				if tc.r > tc.g * 1.40 and tc.r > tc.b * 1.40 and tc.s > 0.50:
+					tc.s *= 0.86
+				if is_trim_or_fence and tc.get_luminance() > 0.72:
+					tc = tc.lerp(Color("#e4e2d8"), 0.65)
+				elif tc.get_luminance() > 0.56:
+					tc = tc * Color(0.70, 0.68, 0.64, 1.0)
+				capped.albedo_color = tc
+			else:
+				# Undo glTF linear->sRGB gamma lift on remaster_buildings materials so
+				# roofs, doors, shutters, brick, and clapboard render at rich intended values.
+				var c := capped.albedo_color.srgb_to_linear()
+				# Harmonize oversaturated toy-box red awnings, mailboxes, and roofs (~14% softer saturation).
+				if c.r > c.g * 1.40 and c.r > c.b * 1.40 and c.s > 0.50:
+					c.s *= 0.86
+					c.v = minf(c.v, 0.72)
+				# Temper pure white siding, picket fences & wood trim so they never read as flat #FFFFFF cutouts.
+				var lum := c.get_luminance()
+				if is_trim_or_fence and lum > 0.58:
+					c = c.lerp(off_white_lin, 0.75) * 0.82
+				elif lum > 0.52:
+					var scale := minf(0.55 / maxf(lum, 0.001), 1.0)
+					var scaled := Color(c.r * scale, c.g * scale, c.b * scale, c.a)
+					c = scaled.lerp(warm_plaster, 0.38)
+				capped.albedo_color = c
+			capped.roughness = maxf(capped.roughness, 0.78 if is_trim_or_fence else 0.86)
+			if std.metallic <= 0.5:
+				capped.metallic = 0.0
+			capped.emission_enabled = false
+			capped.emission_energy_multiplier = 0.0
+			_building_mats[key] = capped
+		m.set_surface_override_material(i, _building_mats[key])
+
+
+static func _fit_house_mesh(m: MeshInstance3D) -> void:
+	# The two cottage GLBs share unit bounds. Keep the eave top at .638 so it
+	# overlaps the gable base at .630, and tuck the course ends behind the fascia.
+	var nm := String(m.name)
+	if nm.begins_with("Barge_"):
+		m.position.y = 0.809
+		m.position.z = signf(m.position.z) * 0.569
+		m.scale.y = 1.20
+	elif nm.begins_with("RoofDeck_"):
+		m.scale.z = 0.560 / 0.570
+	elif nm.begins_with("TileRow_"):
+		var course := nm.right(1).to_int()
+		m.scale.z = (0.561 + course * 0.001) / 0.580
+	elif nm.begins_with("WinGlass_"):
+		# Both frame and pane end at .524 in the source model.
+		m.position.z = signf(m.position.z) * 0.520
+	elif nm.begins_with("WinMulV_"):
+		m.position.z = signf(m.position.z) * 0.528
+	elif nm.begins_with("WinMulH_"):
+		m.position.z = signf(m.position.z) * 0.530
+	elif nm.begins_with("Dormer"):
+		# The original dormer sat inside the attic, with its roof triangle
+		# exactly on the front wall. Reuse it as a projecting attic window.
+		match nm:
+			"DormerBody":
+				m.position = Vector3(0, 0.750, 0.500)
+				m.scale.z = 0.50
+			"DormerRoof":
+				m.position = Vector3(0, 0.823, 0.510)
+				m.scale.z = 0.60
+			"DormerGlass":
+				m.position = Vector3(0, 0.750, 0.559)
+			"DormerFrame":
+				m.position = Vector3(0, 0.750, 0.566)
+			"DormerMullion":
+				m.position = Vector3(0, 0.750, 0.569)
+
+
+static func _timber(batch: SurfaceTool, box: BoxMesh, at: Vector3, size: Vector3, angle := 0.0) -> void:
+	var basis := Basis(Vector3.BACK, angle) * Basis.from_scale(size)
+	batch.append_from(box, 0, Transform3D(basis, at))
+
+
+static func _pallet_sash(size: Vector2, side := false) -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://shaders/pallet_sash.gdshader")
+	mat.set_shader_parameter("pane_size", size)
+	mat.set_shader_parameter("side_wall", side)
+	return mat
+
+
+static func _pallet_finish(piece: MeshInstance3D, nm: String, red: bool) -> void:
+	if nm.begins_with("TileRow_") or nm == "PorchCanopy":
+		var tile := ShaderMaterial.new()
+		tile.shader = preload("res://shaders/pallet_tiles.gdshader")
+		tile.set_shader_parameter("glaze", Color("#ab4234") if red else Color("#355f96"))
+		tile.set_shader_parameter("slope_sign", signf(piece.position.x) if nm != "PorchCanopy" else 0.0)
+		tile.set_shader_parameter("course", float(nm.right(1).to_int()) if nm != "PorchCanopy" else 0.0)
+		piece.set_surface_override_material(0, tile)
+	elif nm.begins_with("Plank") or nm == "GableCore":
+		var siding := ShaderMaterial.new()
+		siding.shader = preload("res://shaders/pallet_clapboard.gdshader")
+		var face := 3 if nm == "GableCore" else 2
+		if nm.begins_with("PlankF"):
+			face = 0
+		elif nm.begins_with("PlankB"):
+			face = 1
+		var paint := (piece.get_active_material(0) as StandardMaterial3D).albedo_color
+		siding.set_shader_parameter("siding", paint.darkened(0.055 if nm.ends_with("_8") else 0.025))
+		siding.set_shader_parameter("board_height", piece.position.y)
+		siding.set_shader_parameter("facade", face)
+		piece.set_surface_override_material(0, siding)
+
+
+static func _pallet_house_detail(model: Node3D, parts: Array, red: bool) -> void:
+	# Fit both side walls with paired, recessed sash windows. Batch the
+	# woodwork, glass and painted shutters into one surface per finish.
+	var wood := SurfaceTool.new()
+	var glass := SurfaceTool.new()
+	var paint := SurfaceTool.new()
+	var cedar := SurfaceTool.new()
+	var fascia := SurfaceTool.new()
+	var shadow := SurfaceTool.new()
+	var timber := material(Color("#724e3c"))
+	var recess := material(Color("#533a31"))
+	var box := BoxMesh.new()
+	# Set the door behind a deep timber reveal. The original door, latch and
+	# porch stay centred on the map's entry trigger.
+	var door := -0.18
+	_timber(shadow, box, Vector3(door, 0.457, 0.544), Vector3(0.284, 0.039, 0.083))
+	_timber(cedar, box, Vector3(door, 0.472, 0.550), Vector3(0.298, 0.021, 0.095))
+	_timber(cedar, box, Vector3(door, 0.113, 0.548), Vector3(0.246, 0.018, 0.074))
+	_timber(cedar, box, Vector3(door, 0.284, 0.531), Vector3(0.158, 0.014, 0.011))
+	for y: float in [0.298, 0.402]:
+		_timber(shadow, box, Vector3(door, y, 0.532), Vector3(0.122, 0.011, 0.021))
+	for side: float in [-1.0, 1.0]:
+		_timber(cedar, box, Vector3(door + side * 0.112, 0.277, 0.536), Vector3(0.030, 0.355, 0.064))
+		_timber(shadow, box, Vector3(door + side * 0.092, 0.276, 0.533), Vector3(0.011, 0.33, 0.028))
+		_timber(shadow, box, Vector3(door + side * 0.055, 0.35, 0.531), Vector3(0.011, 0.095, 0.017))
+		_timber(cedar, box, Vector3(door + side * 0.041, 0.202, 0.529), Vector3(0.068, 0.129, 0.012))
+		_timber(cedar, box, Vector3(door + side * 0.145, 0.104, 0.660), Vector3(0.045, 0.067, 0.045))
+		_timber(cedar, box, Vector3(door + side * 0.116, 0.402, 0.660), Vector3(0.020, 0.098, 0.024), side * 0.77)
+	# Projecting stone noses give the two existing steps a thin contact shadow.
+	_timber(shadow, box, Vector3(door, 0.061, 0.666), Vector3(0.337, 0.011, 0.021))
+	_timber(wood, box, Vector3(door, 0.071, 0.657), Vector3(0.345, 0.012, 0.046))
+	_timber(shadow, box, Vector3(door, 0.098, 0.608), Vector3(0.288, 0.01, 0.015))
+	# Set a projecting lintel over the front sash, with the ivory mullions
+	# slightly proud of the glazing and a deeper lip under the flower box.
+	_timber(cedar, box, Vector3(0.240, 0.478, 0.534), Vector3(0.275, 0.029, 0.063))
+	_timber(wood, box, Vector3(0.240, 0.495, 0.537), Vector3(0.285, 0.011, 0.069))
+	_timber(cedar, box, Vector3(0.240, 0.182, 0.555), Vector3(0.257, 0.014, 0.078))
+	_timber(shadow, box, Vector3(0.240, 0.458, 0.539), Vector3(0.235, 0.014, 0.037))
+	_timber(wood, box, Vector3(0.240, 0.448, 0.538), Vector3(0.187, 0.010, 0.016))
+	_timber(wood, box, Vector3(0.240, 0.269, 0.538), Vector3(0.187, 0.012, 0.016))
+	# A matching strip of roof colour above the porch and beneath the gable.
+	_timber(fascia, box, Vector3(0.0, 0.618, 0.548), Vector3(1.096, 0.044, 0.054))
+	_timber(wood, box, Vector3(0.0, 0.595, 0.549), Vector3(1.098, 0.011, 0.061))
+	_timber(cedar, box, Vector3(0.0, 0.580, 0.519), Vector3(1.046, 0.020, 0.052))
+	_timber(fascia, box, Vector3(-0.18, 0.456, 0.701), Vector3(0.371, 0.031, 0.035))
+	_timber(wood, box, Vector3(-0.18, 0.441, 0.699), Vector3(0.372, 0.011, 0.044))
+	for side: float in [-1.0, 1.0]:
+		_timber(cedar, box, Vector3(side * 0.266, 0.781, 0.552), Vector3(0.647, 0.026, 0.046), -side * 0.571)
+		_timber(cedar, box, Vector3(side * 0.070, 0.750, 0.557), Vector3(0.019, 0.120, 0.023))
+		_timber(cedar, box, Vector3(0.240 + side * 0.108, 0.357, 0.536), Vector3(0.022, 0.211, 0.043))
+		_timber(wood, box, Vector3(0.240 + side * 0.092, 0.357, 0.537), Vector3(0.011, 0.190, 0.016))
+		_timber(shadow, box, Vector3(0.240 + side * 0.089, 0.163, 0.530), Vector3(0.021, 0.039, 0.062))
+		_timber(shadow, box, Vector3(side * 0.501, 0.116, 0.0), Vector3(0.035, 0.035, 1.036))
+		for y: float in [0.287, 0.324, 0.361, 0.398, 0.435]:
+			_timber(paint, box, Vector3(0.240 + side * 0.155, y, 0.531), Vector3(0.055, 0.019, 0.012))
+		for z: float in [-0.23, 0.23]:
+			_timber(cedar, box, Vector3(side * 0.510, 0.362, z), Vector3(0.026, 0.236, 0.244))
+			_timber(cedar, box, Vector3(side * 0.527, 0.480, z), Vector3(0.056, 0.026, 0.276))
+			_timber(glass, box, Vector3(side * 0.522, 0.362, z), Vector3(0.015, 0.188, 0.196))
+			_timber(wood, box, Vector3(side * 0.532, 0.362, z), Vector3(0.014, 0.196, 0.016))
+			_timber(wood, box, Vector3(side * 0.534, 0.387, z), Vector3(0.016, 0.015, 0.200))
+			_timber(wood, box, Vector3(side * 0.527, 0.242, z), Vector3(0.056, 0.024, 0.276))
+			for edge: float in [-1.0, 1.0]:
+				_timber(paint, box, Vector3(side * 0.518, 0.362, z + edge * 0.158), Vector3(0.028, 0.220, 0.060))
+		# Eave brackets, porch post capitals and the attic sill supports.
+		_timber(paint, box, Vector3(side * 0.132, 0.749, 0.504), Vector3(0.050, 0.131, 0.041))
+		for z: float in [-0.405, 0.0, 0.405]:
+			_timber(wood, box, Vector3(side * 0.527, 0.566, z), Vector3(0.026, 0.108, 0.038), -side * 0.58)
+		_timber(wood, box, Vector3(-0.18 + side * 0.145, 0.434, 0.660), Vector3(0.051, 0.038, 0.051))
+		_timber(wood, box, Vector3(side * 0.074, 0.659, 0.531), Vector3(0.024, 0.046, 0.052))
+	_timber(wood, box, Vector3(0, 0.677, 0.542), Vector3(0.228, 0.022, 0.078))
+	# Keep changes local to the two town houses. Their source materials are
+	# shared with other buildings, so never edit the cached glass in place.
+	var glazing := _pallet_sash(Vector2(0.190, 0.185))
+	glass.set_material(_pallet_sash(Vector2(0.196, 0.188), true))
+	for piece: MeshInstance3D in parts:
+		var nm := String(piece.name)
+		if nm.begins_with("WinFrame_") or nm.begins_with("Corner_") or nm == "DoorFrame" or nm == "DoorLeaf":
+			piece.set_surface_override_material(0, timber)
+		elif nm == "DoorKnob":
+			piece.position.z = 0.546
+			piece.scale *= 1.12
+		elif nm.begins_with("WinSill_") or nm == "EaveTrim":
+			piece.set_surface_override_material(0, recess)
+		elif nm == "WinMulV_0":
+			wood.set_material(piece.get_active_material(0))
+		elif nm.begins_with("WinGlass_"):
+			piece.set_surface_override_material(0, glazing)
+		elif nm in ["DormerGlass", "DoorWindow"]:
+			piece.set_surface_override_material(0, _pallet_sash(Vector2(0.12 if nm == "DormerGlass" else 0.10, 0.095)))
+		elif nm.begins_with("Shutter_0_"):
+			paint.set_material(piece.get_active_material(0))
+		elif nm == "RidgeCap":
+			fascia.set_material(piece.get_active_material(0))
+		else:
+			_pallet_finish(piece, nm, red)
+	var details := MeshInstance3D.new()
+	details.name = "CottageJoinery"
+	cedar.set_material(timber)
+	shadow.set_material(recess)
+	var mesh := wood.commit()
+	glass.commit(mesh)
+	paint.commit(mesh)
+	cedar.commit(mesh)
+	fascia.commit(mesh)
+	shadow.commit(mesh)
+	details.mesh = mesh
+	model.add_child(details)
+	parts.append(details)
 
 
 static func _load_building_scene(file_name: String) -> PackedScene:
@@ -91,21 +356,36 @@ static func _try_glb_building(pivot: Node3D, size: Vector3, id: String, source: 
 	model.name = "HighDetailBuilding"
 	model.scale = Vector3(size.x, size.y, size.z)
 	pivot.add_child(model)
+	var cottage := file_name in ["house_red.glb", "house_blue.glb"]
 	var parts: Array = []
 	for m: MeshInstance3D in Props.meshes(model):
+		if cottage:
+			_fit_house_mesh(m)
+		_cap_building_albedo(m)
 		parts.append(m)
+	if cottage and id in ["player_house", "rival_house"]:
+		_pallet_house_detail(model, parts, id == "player_house")
 	pivot.get_parent().set_meta("geoms", parts)
 	return true
 
 
 static func material(color: Color) -> StandardMaterial3D:
-	if not _materials.has(color):
+	var c := color
+	# Harmonize oversaturated toy-box reds on procedural buildings/props (~14% softer saturation).
+	if c.r > c.g * 1.40 and c.r > c.b * 1.40 and c.s > 0.50:
+		c.s *= 0.86
+	# Temper bright white siding & picket fence trim to warm off-white (#E4E2D8) so they never read as flat #FFFFFF cutouts.
+	var lum := c.get_luminance()
+	if lum > 0.66:
+		var scale := 0.66 / lum
+		c = Color(c.r * scale, c.g * scale, c.b * scale, c.a).lerp(Color("#e4e2d8") * 0.78, 0.45)
+	if not _materials.has(c):
 		var mat := StandardMaterial3D.new()
-		mat.albedo_color = color
+		mat.albedo_color = c
 		mat.roughness = 0.84
 		mat.metallic = 0.0
-		_materials[color] = mat
-	return _materials[color]
+		_materials[c] = mat
+	return _materials[c]
 
 
 static func _window_glass_material() -> StandardMaterial3D:
@@ -220,6 +500,8 @@ static func replace_nature(inst: Node3D, kind: String, origin: Vector3) -> void:
 		mi.position.y = height * 0.45
 		mi.scale = Vector3(width, height, width * 0.72)
 	else:
+		if kind == "tree":
+			inst.set_meta("solid_tree", mi)
 		mi.mesh = _tree_mesh(kind == "shrub", posmod(hash(origin), LEAF_COLORS.size()))
 		mi.scale = Vector3(width, height, width)
 	mi.visibility_range_end = 105.0
@@ -316,7 +598,17 @@ static func replace_building(inst: Node3D, spec: Dictionary, map_file: String) -
 	var trim := Color("#e3d7c3")
 	var roof := Color("#517e9e")
 	var source := String(spec.model).get_file()
-	if _try_glb_building(pivot, Vector3(width, height, depth), id, source):
+	var viridian := map_file.get_file().get_basename() == "viridian_city"
+	if viridian and source == "school":
+		preload("res://scripts/world/viridian_facades.gd").new().school(pivot, Vector3(width, height, depth), door_x)
+		return
+	# Viridian kit uses numbered house ids. Use the finished blue cottage for
+	# centred entries, keeping the procedural door for offset entrances.
+	var cottage := viridian and source in ["house_1", "house_2", "house_3_large"]
+	var visual_source := "house" if cottage and absf(door_x) < 0.15 else source
+	if _try_glb_building(pivot, Vector3(width, height, depth), id, visual_source):
+		if viridian and source in ["pokecenter", "pokemart"]:
+			preload("res://scripts/world/viridian_facades.gd").new().storefront(pivot, source == "pokecenter")
 		return
 	if source == "gatehouse" or id == "league_gate":
 		_gate(pivot, Vector3(width, height, depth), door_x, id == "league_gate")
@@ -337,6 +629,10 @@ static func replace_building(inst: Node3D, spec: Dictionary, map_file: String) -
 		main = Color("#e2e4d5")
 	elif id in ["lab", "gym"]:
 		roof = Color("#718476")
+	if cottage:
+		main = Color("#988468")
+		trim = Color("#b7aa90")
+		roof = Color("#325975")
 	var wall := height * 0.72
 	var front := depth * 0.5
 	var parts: Array = []
@@ -483,6 +779,10 @@ static func _landmark(pivot: Node3D, size: Vector3, source: String, door_x: floa
 			skylight.size = Vector3(size.x * 0.42, 0.14, size.z * 0.36)
 			var sk_mesh := _part(pivot, skylight, Vector3(-size.x * 0.14, wall_h + crown * 1.02, 0.0), Color("#6ea4be"), parts)
 			sk_mesh.material_override = _window_glass_material()
+	if source == "sea_cottage":
+		preload("res://scripts/world/viridian_facades.gd").new().cottage(pivot, parts, size.x, wall_h, front, door_x)
+		pivot.get_parent().set_meta("geoms", parts)
+		return
 	var rows := clampi(int(wall_h / 1.25), 1, 8)
 	for row in rows:
 		var y := wall_h * (float(row) + 0.66) / rows
@@ -575,8 +875,8 @@ static func flower_mesh(kind: int) -> ArrayMesh:
 			var angle := TAU * j / 5.0
 			var offset := Vector3(cos(angle) * 0.043, height, sin(angle) * 0.043)
 			flowers.append_from(petal, 0, Transform3D(Basis.IDENTITY.scaled(Vector3(0.065, 0.034, 0.065)), centre + offset))
-	stems.set_material(material(Color("#548045")))
+	stems.set_material(material(Color("#477f30")))
 	stems.commit(result)
-	flowers.set_material(material(Color("#f7e7b0") if kind == 0 else Color("#f0be59")))
+	flowers.set_material(material(Color("#dde3d4") if kind == 0 else Color("#e6b856")))
 	flowers.commit(result)
 	return result

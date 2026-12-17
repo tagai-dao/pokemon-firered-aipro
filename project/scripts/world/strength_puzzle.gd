@@ -182,6 +182,8 @@ func _add_boulder(t: Vector2i) -> void :
 	pivot.add_child(model)
 	b.add_child(pivot)
 	b.set_meta("model", pivot)
+	if String(get_parent().name).begins_with("VictoryRoad"):
+		_contact_shadow(b)
 	b.position = tile_pos(t)
 	add_child(b)
 	_boulder[t] = b
@@ -501,3 +503,31 @@ func _start_of(b: Node3D) -> Vector2i:
 
 	var parts: = String(b.name).split("_")
 	return Vector2i(int(parts[1]), int(parts[2])) if parts.size() >= 3 else Vector2i(-1, -1)
+
+# Keep the contact patch on the moving body, independent of the rolling pivot.
+var _patch: PlaneMesh
+
+func _contact_shadow(body: Node3D) -> void:
+	if not _patch:
+		_patch = PlaneMesh.new()
+		_patch.size = Vector2.ONE * tile * 1.38
+		var ramp := Gradient.new()
+		ramp.offsets = PackedFloat32Array([0.0, 0.38, 0.72, 1.0])
+		ramp.colors = PackedColorArray([Color(0.03,0.02,0.02,0.76), Color(0.05,0.04,0.03,0.64), Color(0.05,0.04,0.03,0.17), Color.TRANSPARENT])
+		var tex := GradientTexture2D.new()
+		tex.width = 64
+		tex.height = 64
+		tex.fill = GradientTexture2D.FILL_RADIAL
+		tex.fill_from = Vector2(0.5,0.5)
+		tex.fill_to = Vector2(1.0,0.5)
+		tex.gradient = ramp
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.albedo_texture = tex
+		_patch.material = mat
+	var patch := MeshInstance3D.new()
+	patch.mesh = _patch
+	patch.position.y = 0.015
+	patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	body.add_child(patch)

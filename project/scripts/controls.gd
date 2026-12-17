@@ -97,6 +97,7 @@ const ACTIONS: = {
 
 	"pk_next": {"kb": [KEY_E], "pad": [{"btn": JOY_BUTTON_RIGHT_SHOULDER}], "touch": "", "mode": "menu", "deadzone": 0.25}, 
 
+	"bag_toss": {"kb": [KEY_T], "pad": [{"btn": JOY_BUTTON_RIGHT_STICK}], "touch": "", "mode": "menu", "deadzone": 0.25},
 	"pk_alt": {"kb": [KEY_W], "pad": [{"btn": JOY_BUTTON_Y}], "touch": "", "mode": "menu", "deadzone": 0.25}, 
 
 	"pk_stats": {"kb": [KEY_Z], "pad": [{"btn": JOY_BUTTON_LEFT_STICK}], "touch": "", "mode": "menu", "deadzone": 0.25}, 

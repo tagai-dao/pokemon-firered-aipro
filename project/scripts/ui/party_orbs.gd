@@ -255,8 +255,8 @@ func _gui_input(e: InputEvent) -> void :
 
 func _draw() -> void :
 	var k: = scale_factor()
-	var sb: = UiKit.pill(Color(UiKit.SLATE_900, panel_alpha()), UiKit.SLATE_700, 8)
-	sb.set_border_width_all(2)
+	var sb: = UiKit.pill(Color(UiKit.SLATE_900, panel_alpha()), Color(Color.WHITE, 0.18), 14)
+	sb.set_border_width_all(1)
 	draw_style_box(sb, Rect2(Vector2.ZERO, panel_size()))
 	for i in 6:
 		_draw_slot(i, slot_center(i), k)

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "nodes": {
+    "tournament-token-rewards": {
+      "x": 96,
+      "y": 96
+    },
+    "rig-motion-review": {
+      "x": 656,
+      "y": 96
+    },
+    "jolteon-field-rig": {
+      "x": 656,
+      "y": 576
+    }
+  },
+  "viewport": {
+    "x": 122.8388672037936,
+    "y": 92.07702982847564,
+    "zoom": 0.46407409387781406
+  },
+  "view": "canvas"
+}

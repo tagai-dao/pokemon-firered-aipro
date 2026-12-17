@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/interiors/victory_road_finish.gd" id="vr_finish"]
 [ext_resource type="Script" path="res://scripts/room.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/textures/interior/cave_floor_slate.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/textures/interior/cave_band_vr_3f.png" id="3"]
@@ -17,6 +18,7 @@
 [ext_resource type="Script" path="res://scripts/spawn_point.gd" id="15"]
 
 [node name="VictoryRoad3F" type="Node3D" unique_id=2082545286]
+script = ExtResource("vr_finish")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 0, 0)
 metadata/music = "music/indoors"
 metadata/env = "res://resources/look/cave_env.tres"
@@ -3366,7 +3368,6 @@ base = "res://assets/models/"
 model = "hgss/mt_moon/rock_fill"
 model_scale = 0.9
 model_stretch = Vector3(14, 1, 1)
-model_uv_scale = Vector2(14, 1)
 collide = false
 
 [node name="RockTop3f1_0_1" type="Node3D" parent="Props" unique_id=331340706]
@@ -3376,7 +3377,6 @@ base = "res://assets/models/"
 model = "hgss/mt_moon/rock_fill"
 model_scale = 0.9
 model_stretch = Vector3(16, 1, 1)
-model_uv_scale = Vector2(16, 1)
 collide = false
 
 [node name="RockTop3f1_0_2" type="Node3D" parent="Props" unique_id=663140625]
@@ -3394,7 +3394,6 @@ base = "res://assets/models/"
 model = "hgss/mt_moon/rock_fill"
 model_scale = 0.9
 model_stretch = Vector3(5, 1, 1)
-model_uv_scale = Vector2(5, 1)
 collide = false
 
 [node name="RockTop3f1_0_4" type="Node3D" parent="Props" unique_id=509792789]
@@ -3404,7 +3403,6 @@ base = "res://assets/models/"
 model = "hgss/mt_moon/rock_fill"
 model_scale = 0.9
 model_stretch = Vector3(9, 1, 1)
-model_uv_scale = Vector2(9, 1)
 collide = false
 
 [node name="RockTop3f2_0_0" type="Node3D" parent="Props" unique_id=54355529]

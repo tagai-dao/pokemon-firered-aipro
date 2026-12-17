@@ -17,7 +17,7 @@
 [node name="PokemonTower3F" type="Node3D" unique_id=10052134]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 392, 0, 0)
 metadata/music = "music/lavender_town"
-metadata/env = "res://resources/look/tower_env.tres"
+metadata/env = "res://resources/look/lavender_tower_env.tres"
 metadata/sun_scale = 0.0
 
 [node name="Room" type="Node3D" parent="." unique_id=1500436907]

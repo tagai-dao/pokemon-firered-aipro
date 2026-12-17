@@ -62,6 +62,8 @@ func _colors() -> Array:
 	if color.a > 0.0:
 
 		base[0] = color.darkened(0.28) if color.get_luminance() > 0.55 else color
+	if kind == &"type" and color.a > 0.0:
+		base[2] = Color(base[0]).darkened(0.18)
 	return base
 
 

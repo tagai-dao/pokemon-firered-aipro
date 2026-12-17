@@ -1428,7 +1428,10 @@ func start_battle(w: CreatureDef, training: = false, collection_checked := false
 			var pad: float = float(trainer_battle.get("frame_pad", FRAME_PAD)) if not trainer_battle.is_empty() else wild_frame_pad
 			if _wide_camera():
 				pad = maxf(pad, WIDE_CAMERA_PAD)
-			cam.focus_fixed(mid, _fit_cam_dist(asz, pad))
+			var opening_distance := _fit_cam_dist(asz, pad)
+			if not trainer_battle.is_empty() and Game.event_zone(p) == "league_arena":
+				opening_distance *= 1.10
+			cam.focus_fixed(mid, opening_distance)
 		else:
 			_focus_fighters(cam, p.global_position, w.global_position)
 
@@ -1611,6 +1614,18 @@ func start_battle(w: CreatureDef, training: = false, collection_checked := false
 
 
 
+func _warm_battle_model(species: String) -> void:
+	if not OS.has_feature("web"):
+		return
+	var number := int(DexData.species(species).get("dex_no", 0))
+	var key := "dex-%d" % number
+	if species in ["Pikachu", "Eevee"]:
+		key = "actor-lets_go_pikachu" if species == "Pikachu" else "actor-lets_go_partner_eevee"
+	if WebRegion.available(key) and not WebRegion.mounted.has(key):
+		# Overlap the download with the VS animation or the throw, never stall simulation.
+		WebRegion.ensure(key)
+
+
 func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, opts: = {}) -> String:
 	if not await _collection_ready():
 		return "aborted"
@@ -1620,6 +1635,10 @@ func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, op
 	var learner: = int(opts.get("learner", -1))
 	if learner >= 0 and (learner >= Game.party.size() or Game.party[learner].hp <= 0):
 		return "aborted"
+	_warm_battle_model(String(mons[0].species))
+	if mons.size() > 1:
+		_warm_battle_model(String(mons[1].species))
+	_warm_battle_model(String(Game.party[Game.state.first_healthy()].species))
 	online = bool(opts.get("online", false))
 	challenge = bool(opts.get("challenge", false))
 
@@ -1735,7 +1754,11 @@ func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, op
 
 
 
-		cam.focus_fixed(center, _fit_cam_dist(asz, float(trainer_battle.get("frame_pad", FRAME_PAD))))
+		var intro_distance := _fit_cam_dist(asz, float(trainer_battle.get("frame_pad", FRAME_PAD)))
+		if not vs_opts.is_empty():
+			# Trainers stand outside the playable rectangle until the send-out.
+			intro_distance = maxf(intro_distance, cam.zoom_fit_dist(p.global_position, trainer.global_position, 1.7, 1.7))
+		cam.focus_fixed(center, intro_distance)
 		cam.global_position = center
 	if not vs_opts.is_empty():
 		var vs: = BattleVersus.new()
@@ -1785,7 +1808,10 @@ func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, op
 	if not is_instance_valid(p) or not is_instance_valid(trainer):
 		return "aborted"
 	var w: = Encounters.spawn_mon(mons[0], p.get_parent(), at, true)
-	get_node("/root/Vfx").send_out_reveal(w)
+	w.facing = Vector3(p.global_position.x - at.x, 0, p.global_position.z - at.z).normalized()
+	if is_instance_valid(w._model_visual):
+		w._model_visual.pose(w.facing, &"Idle", 1.0)
+	get_node("/root/Vfx").send_out_reveal(w, 0.74)
 	if not challenge:
 		Game.state.mark_seen(w.species)
 	w.remove_from_group("wild")
@@ -2052,8 +2078,11 @@ func _send_trainer_mon(index: int, entry_cd: = true) -> void :
 	tb["index"] = index
 	var trainer: Node3D = tb.get("node")
 	var species: = String(mons[index].species)
-
-
+	# Use the recall/throw window to mount the replacement, including tactical swaps.
+	_warm_battle_model(species)
+	var following := _next_trainer_mon()
+	if following >= 0:
+		_warm_battle_model(String(mons[following].species))
 	await get_tree().create_timer(1.4).timeout
 	if not in_battle or _ending:
 		return
@@ -3037,15 +3066,15 @@ func _wild_appears(w: CreatureDef) -> void :
 	if w.is_shiny():
 		Vfx.shiny_sparkle(w)
 	var spr: Node3D = w.get_node("Sprite3D")
-	var lbl: Node3D = w.get_node_or_null("Label3D")
 	var bang: = Label3D.new()
 	bang.text = "!"
+	bang.visible = trainer_battle.is_empty()
 	bang.font_size = 110
 	bang.outline_size = 20
 	bang.modulate = Color(1.0, 0.35, 0.25)
 	bang.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	bang.no_depth_test = true
-	bang.position = Vector3(0, (lbl.position.y if lbl else 1.8) + 0.7, 0)
+	bang.position = w.to_local(w.model_nameplate_anchor()) + Vector3.UP * 0.58
 	w.add_child(bang)
 	var base: = spr.position
 	var tw: = create_tween()
@@ -3126,6 +3155,7 @@ func _fade_body(c: Node3D, out: bool) -> void :
 
 
 func _deploy_fighter(i: int, control: = true) -> void :
+	_warm_battle_model(String(Game.party[i].species))
 	_free_entry = _ko_entry or free_switch_t > 0.0
 	if not _ko_entry:
 		free_switch_t = 0.0
@@ -3601,10 +3631,13 @@ func end_battle(result: String) -> void :
 	if result == "lost" and int(trainer_battle.get("roster", 0)) > 0 and not whiteout:
 
 		roster_lost = true
-		var forfeit: = mini(Game.state.money, Game.state.trainer_payout(String(trainer_battle.get("class", "")), _prize_level()))
-		Game.state.money -= forfeit
-		if forfeit > 0:
-			text["lost"] = "You lost to %s...\nYou paid %s." % [String(trainer_battle.get("name", "the trainer")), Game.GameStateScript.format_money(forfeit)]
+		# LeagueArena handles a full wipe through Game.whiteout after the exit dialogue.
+		# Keep the recall path for either outcome, but charge only once.
+		if Game.state.first_healthy() >= 0:
+			var forfeit: = mini(Game.state.money, Game.state.trainer_payout(String(trainer_battle.get("class", "")), _prize_level()))
+			Game.state.money -= forfeit
+			if forfeit > 0:
+				text["lost"] = "You lost to %s...\nYou paid %s." % [String(trainer_battle.get("name", "the trainer")), Game.GameStateScript.format_money(forfeit)]
 	if result == "won" and not online and not challenge and not is_spar() and pay_day_money > 0:
 		payout += pay_day_money
 		Game.state.money += pay_day_money

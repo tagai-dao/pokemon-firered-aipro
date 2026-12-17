@@ -43,6 +43,7 @@ var _options: OptionsScreen
 var _loading: Control
 var _prewarm: Node
 var _dialog: PkDialogBox
+var _footer_bar: Control
 var _hints: PkHintBar
 var _idle: = 0.0
 var _oak: Control
@@ -51,6 +52,7 @@ var _gender_pick: Control
 var _intro_skipped: = false
 var _hosted := false
 var _has_game_session := false
+var _menu_generation := 0
 var _login_failed: JavaScriptObject
 
 
@@ -83,15 +85,31 @@ func _ready() -> void :
 	add_child(_title)
 	_menu = SaveSlotsMenu.new()
 	_menu.picked.connect(_on_menu)
+	_menu.focus_changed.connect(_slot_hints)
 	add_child(_menu)
 	if _hosted and not _has_game_session:
 		_gate = MainMenu.new()
 		_gate.chosen.connect(_on_menu)
 		add_child(_gate)
+	_footer_bar = Control.new()
+	_footer_bar.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_footer_bar.offset_top = -46.0
+	_footer_bar.offset_bottom = 0.0
+	_footer_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_footer_bar.visible = false
+	_footer_bar.draw.connect(_draw_footer_bar)
+	add_child(_footer_bar)
 	_hints = PkHintBar.new()
-	_hints.position = Vector2(80, 552)
-	_hints.set_hints([["pk_ok", "Continue"], ["pk_alt", "New Game"], [["pk_left", "pk_right"], "Panel"]])
+	_hints.show_background = false
+	_hints.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	_hints.offset_left = 48.0
+	_hints.offset_top = -37.0
+	_hints.offset_bottom = -9.0
+	_hints.set_hints([["pk_ok", "Select"], ["pk_alt", "New Game"], [["pk_left", "pk_right"], "Panel"], ["pk_back", "Back"]])
 	_hints.visible = false
+	_hints.visibility_changed.connect(func():
+		if _footer_bar != null:
+			_footer_bar.visible = _hints.visible)
 	add_child(_hints)
 	_dialog = PkDialogBox.new()
 	_dialog.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
@@ -202,6 +220,25 @@ func _process(delta: float) -> void :
 			get_tree().reload_current_scene()
 
 
+func _draw_footer_bar() -> void :
+	if _footer_bar == null:
+		return
+	var w := _footer_bar.size.x
+	var h := _footer_bar.size.y
+	if w <= 0.0 or h <= 0.0:
+		return
+	_footer_bar.draw_polygon(
+		PackedVector2Array([Vector2(0.0, 0.0), Vector2(w, 0.0), Vector2(w, h), Vector2(0.0, h)]),
+		PackedColorArray([
+			Color(0.06, 0.04, 0.11, 0.80),
+			Color(0.06, 0.04, 0.11, 0.80),
+			Color(0.03, 0.02, 0.07, 0.94),
+			Color(0.03, 0.02, 0.07, 0.94),
+		])
+	)
+	_footer_bar.draw_line(Vector2(0.0, 0.5), Vector2(w, 0.5), Color(0.92, 0.76, 0.48, 0.24), 1.0)
+
+
 
 func is_title() -> bool:
 	return state == S.TITLE
@@ -209,6 +246,15 @@ func is_title() -> bool:
 
 func is_intro_dialogue() -> bool:
 	return state == S.INTRO and _name_entry == null and _gender_pick == null
+
+
+func _slot_hints(can_start: bool) -> void:
+	if _hints == null or _gate != null:
+		return
+	var actions := [["pk_ok", "Select"], [["pk_left", "pk_right"], "Panel"], ["pk_back", "Back"]]
+	if can_start:
+		actions.insert(1, ["pk_alt", "New Game"])
+	_hints.set_hints(actions)
 
 
 func _open_menu() -> void :
@@ -221,8 +267,17 @@ func _open_menu() -> void :
 	if _gate != null:
 		_gate.open({}, true)
 	else:
-		_hints.set_hints([["pk_ok", "Continue"], ["pk_alt", "New Game"], [["pk_left", "pk_right"], "Panel"]])
-		_menu.open(SaveGame.peek_all())
+		_hints.set_hints([["pk_ok", "Select"], ["pk_alt", "New Game"], [["pk_left", "pk_right"], "Panel"], ["pk_back", "Back"]])
+		_menu_generation += 1
+		var generation := _menu_generation
+		var slots := SaveGame.peek_all()
+		if not _has_game_session:
+			_menu.open(slots)
+			return
+		_menu.open(Cloud.menu_slots(slots, {"code":-1}))
+		var reply: Dictionary = await Net.api.call(HTTPClient.METHOD_GET, Cloud.url("action=list"), {})
+		if generation == _menu_generation and is_instance_valid(_menu) and _menu.visible:
+			_menu.update_cloud_slots(Cloud.menu_slots(SaveGame.peek_all(), reply))
 
 
 func _open_options() -> void :
@@ -232,6 +287,22 @@ func _open_options() -> void :
 	_menu.slots.active = false
 	_menu.side.active = false
 	_options.open()
+
+
+func _open_nft_shop() -> void :
+	if _gate != null:
+		_gate.list.active = false
+	state = S.BUSY
+	_menu.slots.active = false
+	_menu.side.active = false
+	var opened: bool = preload("res://scripts/front/nft_purchase.gd").open()
+	if not opened:
+		await _dialog.say("", [LocalLanguage.text("Could not open the NFT Shop window. Please allow popups and try again.")])
+	state = S.MENU
+	_menu.slots.active = _menu.pane == 0
+	_menu.side.active = _menu.pane == 1
+	if _gate != null:
+		_gate.list.active = true
 
 
 
@@ -286,6 +357,8 @@ func _on_menu(id: String, slot: int = 0) -> void :
 			_open_cloud_picker(true)
 		"options":
 			_open_options()
+		"nft_shop":
+			_open_nft_shop()
 		"gift":
 			_open_gift()
 		"quit":
@@ -545,6 +618,7 @@ func _device_backup(slot: int, return_to_menu := true) -> void:
 	Cloud.viewing = true
 	_menu.close()
 	_hints.hide()
+	await _wait_for_web_world()
 	while Cloud.busy.has(Cloud.meta_path(slot)):
 		await get_tree().process_frame
 	var path := SaveGame.slot_path(slot) + ".manual-backup"
@@ -584,6 +658,7 @@ func _cloud_slot(slot: int, for_play := false) -> void:
 	Cloud.viewing = true
 	_menu.close()
 	_hints.hide()
+	await _wait_for_web_world()
 	while Cloud.busy.has(Cloud.meta_path(slot)):
 		await get_tree().process_frame
 	var local := SaveGame.peek_slot(slot)

@@ -28,16 +28,16 @@ signal sun_changed(elevation_deg: float, azimuth_deg: float)
 	set(v):
 		override_angles = v
 		update_sun()
-@export_range(-90.0, 90.0) var elevation_override: = 21.75:
+@export_range(-90.0, 90.0) var elevation_override: = 38.0:
 	set(v):
 		elevation_override = v
 		update_sun()
-@export_range(0.0, 360.0) var azimuth_override: = 217.21:
+@export_range(0.0, 360.0) var azimuth_override: = 236.0:
 	set(v):
 		azimuth_override = v
 		update_sun()
 
-@export var base_energy: = 1.6:
+@export var base_energy: = 1.26:
 	set(v):
 		base_energy = v
 		update_sun()
@@ -50,11 +50,11 @@ signal sun_changed(elevation_deg: float, azimuth_deg: float)
 	set(v):
 		horizon_color = v
 		update_sun()
-@export var golden_color: = Color(1.0, 0.86, 0.62):
+@export var golden_color: = Color(1.0, 0.89, 0.7):
 	set(v):
 		golden_color = v
 		update_sun()
-@export var noon_color: = Color(1.0, 0.97, 0.92):
+@export var noon_color: = Color(1.0, 0.95, 0.82):
 	set(v):
 		noon_color = v
 		update_sun()
@@ -95,6 +95,10 @@ func update_sun() -> void :
 	var p: = solar_position(latitude_deg, day_of_year, time_of_day)
 	if override_angles:
 		p = Vector2(elevation_override, azimuth_override)
+		# Upgrade legacy flat midday angle (21.75 deg, 217.21 deg) to a crisp 3/4 raking Switch daytime sun
+		# so building gables show distinct sunlit vs cool-shadowed planes instead of flat blown-out cream.
+		if absf(p.x - 21.75) < 0.5 and absf(p.y - 217.21) < 1.0:
+			p = Vector2(38.0, 236.0)
 	elevation_deg = p.x
 	azimuth_deg = p.y
 	var dir: = - to_sun(p.x, p.y)

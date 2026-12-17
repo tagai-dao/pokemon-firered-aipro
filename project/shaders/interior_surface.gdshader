@@ -10,7 +10,7 @@ uniform bool use_tex = true;
 uniform vec4 tint : source_color = vec4(1.0);
 uniform float tiles_per_meter = 0.5;
 uniform int finish = 0;
-// 1 ceramic, 2 timber, 3 stone, 4 painted wall, 5 metal.
+// 1 ceramic, 2 timber, 3 stone, 4 painted wall, 5 metal, 6 recessed cave wall.
 uniform float noise_amount = 0.05;
 
 varying vec3 world_pos;
@@ -61,6 +61,11 @@ void fragment() {
 		}
 	}
 	c *= tint.rgb;
+	if (finish == 6) {
+		c *= mix(0.43, 1.0, smoothstep(0.0, 0.52, UV.y));
+		// Indirect sky bounce keeps the recess readable above the lamp cut-off.
+		EMISSION = c * 0.37 + vec3(0.008, 0.013, 0.022);
+	}
 	ALBEDO = c;
 	ROUGHNESS = finish == 1 || finish == 5 ? 0.61 : 0.91;
 }

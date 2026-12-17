@@ -23,6 +23,7 @@ func scripts_in(folder: String) -> Array[String]:
 	return result
 
 func _run() -> void:
+	TranslationServer.set_locale("zh_CN")
 	var game := root.get_node("Game")
 	load("res://scripts/state/save_game.gd").enabled = false
 	root.get_node("Debug").auto_dialog = true

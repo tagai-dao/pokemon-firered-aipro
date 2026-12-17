@@ -209,6 +209,11 @@ func _unload_current() -> void :
 
 
 func _change_scene(scene_path: String) -> void :
+	# Direct interior entries bypass the room streamer's dependency loading.
+	if scene_path.begins_with("res://scenes/interiors/"):
+		var town := "town-" + scene_path.trim_prefix("res://scenes/interiors/").get_slice("/", 0)
+		if WebRegion.available(town):
+			await WebRegion.ensure(town)
 	if ResourceLoader.load_threaded_request(scene_path) != OK:
 		get_tree().change_scene_to_file(scene_path)
 		return

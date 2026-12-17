@@ -14,6 +14,7 @@ vec3 dirt_color(vec2 xz) {
 	float broad = dirt_noise(xz * 0.33);
 	float detail = dirt_noise(xz * 2.2 + 11.0);
 	float grain = dirt_noise(xz * 12.0 + 29.0);
-	vec3 c = mix(vec3(0.55, 0.36, 0.19), vec3(0.80, 0.63, 0.38), broad * 0.74 + detail * 0.26);
-	return c * mix(0.92, 1.08, grain);
+	// Natural Switch-era warm sunlit sandy ochre (#A8845B center, #8C6B47 edges).
+	vec3 c = mix(vec3(0.48, 0.35, 0.21), vec3(0.68, 0.53, 0.35), broad * 0.72 + detail * 0.28);
+	return c * mix(0.95, 1.05, grain);
 }

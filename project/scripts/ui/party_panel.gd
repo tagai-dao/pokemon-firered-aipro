@@ -15,6 +15,8 @@ extends Control
 
 const Items: = preload("res://scripts/items.gd")
 const PartyRow: = preload("res://scripts/ui/party_row.gd")
+const Dex: = preload("res://scripts/dex.gd")
+const StageViewport := preload("res://scripts/ui/portrait_studio.gd")
 
 
 
@@ -26,6 +28,7 @@ const SLOTS: = COLS * ROWS
 const HEADER_H: = PkHeaderBar.HEIGHT
 const FOOTER_H: = 52.0
 const POPOVER_HINT: = 0.18
+const STAGE_W: = 316.0
 
 var sel: = 0
 var mode: = "slots"
@@ -38,6 +41,10 @@ var _item_ids: Array = []
 var _rows: Array = []
 var _header: PkHeaderBar
 var _grid: HBoxContainer
+var _stage_card: HeroStage
+var _mon_preview: Control
+var _stage_idx: = -1
+var _moves: MoveStrip
 var _col_l: VBoxContainer
 var _col_r: VBoxContainer
 var _note: Label
@@ -45,6 +52,214 @@ var _hints: PkHintBar
 var _footer: PanelContainer
 var _popover: PkPopover
 var _backdrop: ColorRect
+
+
+# Use spare room in short parties to preview the selected moveset.
+class MoveStrip extends Control:
+	var member: RefCounted
+
+	func _draw() -> void:
+		if member == null or member.egg:
+			return
+		var font := UiKit.header_font()
+		var zh := TranslationServer.get_locale().begins_with("zh")
+		draw_string(font, Vector2(6, 24), "招式" if zh else "MOVES", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UiKit.SLATE_700)
+		var solo := size.y >= 340.0
+		var height := 76.0 if solo else minf(72.0, (size.y - 46.0) * 0.5)
+		var width := size.x if solo else (size.x - 12.0) * 0.5
+		for i in mini(4, member.moves.size()):
+			var id := String(member.moves[i])
+			var move := Dex.move(id)
+			var kind := String(move.get("type", "normal"))
+			var at := Vector2((i % 2) * (width + 12), 36 + floori(i / 2.0) * (height + 10))
+			if solo:
+				at = Vector2(0, 36 + i * (height + 10))
+			var rect := Rect2(at, Vector2(width, height))
+			draw_style_box(UiKit.pill(UiKit.PAPER, UiKit.SLATE_200, 12), rect)
+			draw_style_box(UiKit.pill(Dex.type_color(kind), Color.TRANSPARENT, 3), Rect2(at + Vector2(10, 10), Vector2(6, height - 20)))
+			if solo:
+				var badge := Rect2(at + Vector2(width - 235, 24), Vector2(110, 28))
+				var bg := Dex.type_color(kind)
+				var ink := UiKit.INK if bg.srgb_to_linear().get_luminance() > 0.18 else UiKit.WHITE
+				draw_style_box(UiKit.pill(bg, Color.TRANSPARENT, 8), badge)
+				draw_string(font, badge.position + Vector2(0, 19), LocalLanguage.text(kind.to_upper()), HORIZONTAL_ALIGNMENT_CENTER, 110, 15, ink)
+			var caption := LocalLanguage.text(String(move.get("name", id)))
+			draw_string(font, at + Vector2(26, height * 0.5 + 6), caption, HORIZONTAL_ALIGNMENT_LEFT, width - (280 if solo else 108), 18, UiKit.INK)
+			draw_string(UiKit.body_font(), at + Vector2(0, height * 0.5 + 5), "%d PP" % Dex.pp_cost(move), HORIZONTAL_ALIGNMENT_RIGHT, width - 16, 17, UiKit.INK)
+
+
+class HeroStage extends PanelContainer:
+	var _sb: StyleBoxFlat
+	var _slot_lbl: Label
+	var _shiny_lbl: Label
+	var _lv_badge: PkBadge
+	var stage: StageViewport
+	var _name_lbl: Label
+	var _exp_val_lbl: Label
+	var _exp_bar: PkStatBar
+	var _held_val_lbl: Label
+
+	func _init() -> void:
+		custom_minimum_size = Vector2(STAGE_W, 0)
+		size_flags_horizontal = Control.SIZE_FILL
+		size_flags_vertical = Control.SIZE_EXPAND_FILL
+		mouse_filter = Control.MOUSE_FILTER_PASS
+
+		_sb = StyleBoxFlat.new()
+		_sb.bg_color = Color(0.992, 0.988, 0.970, 0.97)
+		_sb.border_color = UiKit.SLATE_300
+		_sb.set_border_width_all(2)
+		_sb.set_corner_radius_all(18)
+		_sb.shadow_color = Color(0.05, 0.08, 0.16, 0.12)
+		_sb.shadow_size = 12
+		_sb.shadow_offset = Vector2(0, 4)
+		_sb.content_margin_left = 16
+		_sb.content_margin_right = 16
+		_sb.content_margin_top = 12
+		_sb.content_margin_bottom = 12
+		_sb.anti_aliasing = true
+		add_theme_stylebox_override("panel", _sb)
+
+		var root := VBoxContainer.new()
+		root.add_theme_constant_override("separation", 8)
+		add_child(root)
+
+		# Top row: Slot tag + shiny + Lv badge
+		var top := HBoxContainer.new()
+		top.add_theme_constant_override("separation", 6)
+		root.add_child(top)
+		_slot_lbl = Label.new()
+		_slot_lbl.add_theme_font_override("font", UiKit.header_font())
+		_slot_lbl.add_theme_font_size_override("font_size", 13)
+		_slot_lbl.add_theme_color_override("font_color", UiKit.SLATE_500)
+		_slot_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		top.add_child(_slot_lbl)
+
+		_shiny_lbl = Label.new()
+		_shiny_lbl.text = "★"
+		_shiny_lbl.add_theme_font_override("font", UiKit.header_font())
+		_shiny_lbl.add_theme_font_size_override("font_size", 15)
+		_shiny_lbl.add_theme_color_override("font_color", UiKit.AMBER)
+		_shiny_lbl.visible = false
+		top.add_child(_shiny_lbl)
+
+		var sp := Control.new()
+		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		top.add_child(sp)
+
+		_lv_badge = PkBadge.new()
+		_lv_badge.kind = &"level"
+		_lv_badge.compact = true
+		top.add_child(_lv_badge)
+
+		# 3D Model Stage
+		stage = StageViewport.new(Vector2(280, 240))
+		root.add_child(stage)
+
+		# Name identifies the current hover preview
+		var name_row := HBoxContainer.new()
+		name_row.add_theme_constant_override("separation", 6)
+		root.add_child(name_row)
+
+		_name_lbl = Label.new()
+		_name_lbl.add_theme_font_override("font", UiKit.header_font())
+		_name_lbl.add_theme_font_size_override("font_size", 22)
+		_name_lbl.add_theme_color_override("font_color", UiKit.INK)
+		_name_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		_name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		name_row.add_child(_name_lbl)
+
+		# EXP readout + bar
+		var exp_row := HBoxContainer.new()
+		root.add_child(exp_row)
+		var exp_lbl := Label.new()
+		exp_lbl.text = LocalLanguage.text("EXP")
+		exp_lbl.add_theme_font_override("font", UiKit.header_font())
+		exp_lbl.add_theme_font_size_override("font_size", 13)
+		exp_lbl.add_theme_color_override("font_color", UiKit.SLATE_500)
+		exp_row.add_child(exp_lbl)
+		_exp_val_lbl = Label.new()
+		_exp_val_lbl.add_theme_font_override("font", UiKit.body_font())
+		_exp_val_lbl.add_theme_font_size_override("font_size", 13)
+		_exp_val_lbl.add_theme_color_override("font_color", UiKit.SLATE_500)
+		_exp_val_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		_exp_val_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		exp_row.add_child(_exp_val_lbl)
+
+		_exp_bar = PkStatBar.new()
+		_exp_bar.custom_minimum_size = Vector2(0, 7)
+		root.add_child(_exp_bar)
+
+		# Held item strip
+		var held_pill := PanelContainer.new()
+		var hsb := UiKit.pill(Color(UiKit.SLATE_100, 0.92), UiKit.SLATE_200, 10)
+		hsb.content_margin_left = 10
+		hsb.content_margin_right = 10
+		hsb.content_margin_top = 5
+		hsb.content_margin_bottom = 5
+		held_pill.add_theme_stylebox_override("panel", hsb)
+		root.add_child(held_pill)
+
+		var held_row := HBoxContainer.new()
+		held_row.add_theme_constant_override("separation", 6)
+		held_pill.add_child(held_row)
+		var held_tag := Label.new()
+		held_tag.text = LocalLanguage.text("HELD")
+		held_tag.add_theme_font_override("font", UiKit.header_font())
+		held_tag.add_theme_font_size_override("font_size", 12)
+		held_tag.add_theme_color_override("font_color", UiKit.SLATE_500)
+		held_row.add_child(held_tag)
+
+		_held_val_lbl = Label.new()
+		_held_val_lbl.add_theme_font_override("font", UiKit.body_font())
+		_held_val_lbl.add_theme_font_size_override("font_size", 13)
+		_held_val_lbl.add_theme_color_override("font_color", UiKit.SLATE_800)
+		_held_val_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		_held_val_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		_held_val_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		held_row.add_child(_held_val_lbl)
+
+	func show_mon(mon: RefCounted, slot_idx: int) -> void:
+		if mon == null:
+			_slot_lbl.text = ""
+			_shiny_lbl.visible = false
+			_lv_badge.visible = false
+			_name_lbl.text = "—"
+			_exp_val_lbl.text = "—"
+			_exp_bar.set_value(0.0, 1.0, UiKit.PP_BLUE)
+			_held_val_lbl.text = "—"
+			stage.show_mon(null)
+			return
+
+		_slot_lbl.text = LocalLanguage.text("LEAD") if slot_idx == 0 else ("%s %d" % [LocalLanguage.text("SLOT"), slot_idx + 1])
+		var is_egg := bool(mon.egg)
+		_shiny_lbl.visible = bool(mon.shiny) and not is_egg
+		_lv_badge.visible = not is_egg
+		_lv_badge.text = "Lv. %d" % int(mon.level)
+		_name_lbl.text = LocalLanguage.text(String(mon.display_name)).to_upper()
+
+		var types: Array = mon.types if not is_egg else []
+		var accent: Color = Dex.type_color(String(types[0])) if not types.is_empty() else UiKit.accent()
+		_sb.border_color = UiKit.SLATE_300.lerp(accent, 0.35)
+
+		if is_egg:
+			_exp_val_lbl.text = "—"
+			_exp_bar.set_value(0.0, 1.0, UiKit.PP_BLUE)
+		else:
+			var exp_floor := int(mon.exp_this_level)
+			var exp_next := int(mon.exp_next_level)
+			if exp_next <= exp_floor:
+				_exp_val_lbl.text = LocalLanguage.text("MAX")
+				_exp_bar.set_value(1.0, 1.0, UiKit.PP_BLUE)
+			else:
+				var exp_cur := clampi(int(mon.xp) - exp_floor, 0, exp_next - exp_floor)
+				var exp_span := maxi(1, exp_next - exp_floor)
+				_exp_val_lbl.text = "%d / %d" % [exp_cur, exp_span]
+				_exp_bar.set_value(float(exp_cur), float(exp_span), UiKit.PP_BLUE)
+
+		var held_id := String(mon.held)
+		_held_val_lbl.text = LocalLanguage.text(Items.item_name(held_id)) if held_id != "" else "—"
+		stage.show_mon(mon)
 
 
 func _ready() -> void :
@@ -69,9 +284,12 @@ func _ready() -> void :
 	_grid.offset_left = 28.0
 	_grid.offset_right = -28.0
 	_grid.offset_top = HEADER_H + 16.0
-	_grid.offset_bottom = - (FOOTER_H + 22.0)
+	_grid.offset_bottom = - (FOOTER_H + 40.0)
 	_grid.add_theme_constant_override("separation", 14)
 	add_child(_grid)
+	_stage_card = HeroStage.new()
+	_mon_preview = _stage_card.stage.preview
+	_grid.add_child(_stage_card)
 	_col_l = _make_column()
 	_col_r = _make_column()
 	_grid.add_child(_col_l)
@@ -85,7 +303,8 @@ func _ready() -> void :
 	_note.anchor_right = 1.0
 	_note.anchor_top = 1.0
 	_note.anchor_bottom = 1.0
-	_note.offset_top = - (FOOTER_H + 22.0)
+	_note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_note.offset_top = - (FOOTER_H + 36.0)
 	_note.offset_bottom = - (FOOTER_H + 6.0)
 	add_child(_note)
 
@@ -370,7 +589,10 @@ func _update_hints() -> void :
 	if mode == "switch":
 		_hints.set_hints([[["pk_up", "pk_down"], "Choose"], ["pk_ok", "Swap"], ["pk_back", "Cancel"]])
 	else:
-		_hints.set_hints([[["pk_up", "pk_down"], "Choose"], ["pk_ok", "Select"], ["pk_back", "Back"]])
+		var directions := ["pk_up", "pk_down"]
+		if Game.party.size() > ROWS and mode not in ["actions", "item", "remember"]:
+			directions.append_array(["pk_left", "pk_right"])
+		_hints.set_hints([[directions, "Choose"], ["pk_ok", "Select"], ["pk_back", "Back"]])
 
 
 
@@ -381,15 +603,27 @@ func _rebuild() -> void :
 			r.get_parent().remove_child(r)
 			r.queue_free()
 	_rows.clear()
-	for i in SLOTS:
-		var mon = Game.party[i] if i < Game.party.size() else null
+	if is_instance_valid(_moves):
+		_col_l.remove_child(_moves)
+		_moves.queue_free()
+		_moves = null
+	var count := mini(Game.party.size(), SLOTS)
+	_col_r.visible = count > ROWS
+	_stage_card.custom_minimum_size.x = STAGE_W if count > ROWS else 456.0
+	for i in count:
+		var mon = Game.party[i]
 		var row: = PartyRow.new(mon)
 		row.card = true
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		row.size_flags_vertical = Control.SIZE_FILL
 		(_col_l if i < ROWS else _col_r).add_child(row)
 		_rows.append(row)
+	if count > 0 and count < ROWS:
+		_moves = MoveStrip.new()
+		_moves.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_moves.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		_col_l.add_child(_moves)
 	_sync_rows()
 
 
@@ -400,6 +634,22 @@ func _sync_rows() -> void :
 		_rows[i].out = i < Game.party.size() and Game.is_out(i)
 		_rows[i].status = _status_key(i)
 		_rows[i].stamina = _stamina(i)
+	_sync_stage(sel)
+
+
+func _sync_stage(idx: int) -> void:
+	if _stage_card == null:
+		return
+	if Game.party.is_empty():
+		_stage_idx = -1
+		_stage_card.show_mon(null, -1)
+		return
+	var i := clampi(idx, 0, Game.party.size() - 1)
+	_stage_idx = i
+	if is_instance_valid(_moves):
+		_moves.member = Game.party[i]
+		_moves.queue_redraw()
+	_stage_card.show_mon(Game.party[i], i)
 
 
 
@@ -437,6 +687,11 @@ func index_at(gp: Vector2) -> int:
 
 func _gui_input(e: InputEvent) -> void :
 	if not _open or _popover.visible:
+		return
+	if e is InputEventMouseMotion:
+		var hi: = index_at(get_global_transform() * e.position)
+		if hi >= 0 and hi < Game.party.size() and hi != _stage_idx:
+			_sync_stage(hi)
 		return
 	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 		var i: = index_at(get_global_transform() * e.position)
@@ -479,7 +734,7 @@ func _step(d: int) -> void :
 
 func _step_col(d: int) -> void :
 	var n: = Game.party.size()
-	if n == 0:
+	if n <= ROWS:
 		return
 	var col: = 1 - int(sel / ROWS) if d != 0 else int(sel / ROWS)
 	var row: = sel % ROWS

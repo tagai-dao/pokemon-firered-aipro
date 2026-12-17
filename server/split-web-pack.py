@@ -2,6 +2,7 @@
 """Split a Godot 4.7 web PCK into opening assets and a world pack, without changing any resource."""
 from collections import defaultdict
 import argparse
+import json
 import re
 import struct
 from pathlib import Path
@@ -13,6 +14,10 @@ AUDIO_OPEN = {"oak.ogg", "title.ogg"}
 # The main title, Oak's welcome, and the identity selector use these species and trainers.
 OPEN_DEX = {"6", "33"}
 OPEN_ACTORS = ("red", "elaine", "chase")
+EARLY_WORLD_ACTORS = frozenset({
+    "oak", "blue", "mother", "clerk_male", "clerk_female",
+    "youngster", "lass", "gentleman", "scientist", "nurse_joy",
+})
 
 
 def deferred(name):
@@ -49,7 +54,7 @@ def write_pack(out, raw, header, base, rows):
         file.write(HEADER.pack(*header[:-1], directory_offset))
 
 
-def split(source, output_dir=None, local=False):
+def split(source, output_dir=None, local=False, native=False):
     raw = source.read_bytes()
     header = HEADER.unpack_from(raw)
     magic, version, major, minor, _, flags, base, directory = header
@@ -62,9 +67,95 @@ def split(source, output_dir=None, local=False):
     rows = []
     companions = {}
     actors = sorted((p.stem for p in (Path(__file__).resolve().parents[1] / "project/assets/aipro_3d").glob("lets_go_*.glb")), key=len, reverse=True)
+    # Static script preloads must remain available before the first scene. Read
+    # their literal resource paths rather than moving their imports blindly.
+    preloaded = set()
+    if native:
+        for script in (Path(__file__).resolve().parents[1] / "project/scripts").rglob("*.gd"):
+            preloaded.update(re.findall(r'preload\("res://([^"\n]+)"\)', script.read_text()))
+    native_kits = defaultdict(set)
+    if native:
+        project = Path(__file__).resolve().parents[1] / "project"
+        kits = [p.name for p in (project / "assets/models").iterdir() if p.is_dir()]
+        for map_path in (project / "data/maps").glob("*.json"):
+            text = map_path.read_text()
+            for kit in kits:
+                if kit + "/" in text:
+                    native_kits[kit].add("zone-" + map_path.stem)
+        for scene in (project / "scenes/interiors").rglob("*.tscn"):
+            relative = scene.relative_to(project / "scenes/interiors")
+            if len(relative.parts) < 2:
+                continue
+            text = scene.read_text()
+            for script in re.findall(r'path="res://(scripts/interiors/[^"\n]+\.gd)"', text):
+                script_path = project / script
+                if script_path.exists():
+                    source_text = script_path.read_text()
+                    text += source_text
+                    # Interior directors can furnish rooms dynamically, outside the scene.
+                    for director in re.findall(r'preload\("res://(scripts/story/[^"]+\.gd)"\)', source_text):
+                        if (project / director).is_file():
+                            text += (project / director).read_text()
+            for kit in kits:
+                if kit + "/" in text:
+                    native_kits[kit].add("town-" + relative.parts[0])
     def pack_for(path):
         path = path.removeprefix("res://")
         source = Path(path.removesuffix(".import"))
+        if native:
+            original = path.removesuffix(".import").removesuffix(".remap")
+            if original in preloaded:
+                return "boot"
+            if path.startswith("data/maps/") and path.endswith(".json"):
+                return "zone-" + source.stem
+            if original.startswith("assets/models/title_rock"):
+                return "boot"
+            if path.startswith("assets/models/"):
+                kit = path.split("/")[2]
+                if kit in {"kenney", "gym_kit"}:
+                    return "world"
+                regional = {"cerulean_gym_kit": "town-cerulean",
+                            "indigo_kit": "zone-indigo_plateau",
+                            "indigo_arena_kit": "town-indigo_plateau",
+                            "indigo_hall_kit": "town-indigo_plateau"}
+                if any(p.startswith("assets/models/" + kit + "/") for p in preloaded):
+                    return "boot"
+                if kit in regional:
+                    native_kits[kit].add(regional[kit])
+                return "kit-" + kit if native_kits[kit] else "world"
+            if original == "assets/textures/weather_empty.png" or original.startswith("assets/textures/interior/rock/rock_face_03_"):
+                return "boot"
+            if (original.startswith((
+                "assets/textures/",
+                "assets/sprites/indigo/",
+                "assets/sprites/picnic/",
+                "assets/vfx/moves/",
+                "assets/ui/town_map/",
+                "assets/ui/cooking/",
+                "assets/ui/badges/",
+                "assets/evolution/",
+                "data/wiki/",
+            )) or original in {
+                "assets/ui/league_bracket.png",
+                "assets/ui/league_ranking.png",
+                "assets/ui/portraits/vs.png",
+                "assets/ui/portraits/blue_battle.png",
+                "assets/ui/portraits/blue_possessed_battle.png",
+                "assets/ui/portraits/green_battle.png",
+                "assets/ui/portraits/red_battle.png",
+            }):
+                return "world"
+            if original.startswith("assets/pokemon/") and not original.startswith("assets/pokemon/nidorino/") and (
+                "/pmd/" in original or Path(original).name in {"front.png", "back.png", "overworld.png"}
+            ):
+                return "world"
+            if original.startswith("assets/audio/sfx/") and not original.startswith((
+                "assets/audio/sfx/ui/",
+                "assets/audio/sfx/pokemon/",
+            )):
+                return "world"
+            if original.startswith("assets/audio/cries/") and Path(original).stem not in {"nidorino", "charizard"}:
+                return "world"
         # The local save picker validates scene paths before mounting the world pack.
         if local and path.removesuffix(".remap").endswith(".tscn"):
             return "boot"
@@ -97,6 +188,8 @@ def split(source, output_dir=None, local=False):
         if deferred(path) and path.startswith("assets/aipro_3d/lets_go_"):
             for actor in actors:
                 if source.stem == actor or source.stem.startswith(actor + "_"):
+                    if actor.removeprefix("lets_go_") in EARLY_WORLD_ACTORS:
+                        return "world"
                     return "actor-" + actor
 
         if path.startswith("assets/audio/music/") and source.stem in {
@@ -139,6 +232,15 @@ def split(source, output_dir=None, local=False):
             groups["mobile-" + owner].append(row)
     if not groups["world"] or not groups["boot"]:
         raise ValueError("Expected two nonempty packs")
+    if native:
+        dependencies = defaultdict(list)
+        for kit, areas in native_kits.items():
+            if "kit-" + kit in groups:
+                for area in sorted(areas):
+                    dependencies[area].append("kit-" + kit)
+        for area in dependencies:
+            groups[area]  # A dependency-only area still needs a mountable PCK.
+        ((output_dir or source.parent) / "native-dependencies.json").write_text(json.dumps(dependencies, sort_keys=True))
     for suffix, entries in groups.items():
         target = (output_dir or source.parent) / f"index-{suffix}.pck"
         write_pack(target, raw, header, base, entries)

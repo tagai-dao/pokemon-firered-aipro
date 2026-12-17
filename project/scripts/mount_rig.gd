@@ -12,6 +12,13 @@ const DATA: = "res://data/mounts.json"
 const Water: = preload("res://scripts/world/water.gd")
 const DexData: = preload("res://scripts/dex.gd")
 const MODEL_RIDE_SCALE := 1.18
+# Back height and fore/aft position in units of fitted model height.
+const SADDLES := {
+	"Arcanine": Vector2(0.523, 0.175), "Rapidash": Vector2(0.67, -0.14),
+	"Tauros": Vector2(0.64, 0.025), "Ponyta": Vector2(0.64, 0.0),
+	"Ninetales": Vector2(0.66, 0.75), "Persian": Vector2(0.88, 0.25),
+	"Rhyhorn": Vector2(0.91, 0.0), "Charizard": Vector2(0.67, 0.31)
+}
 const Wake := preload("res://scripts/world/mount_wake.gd")
 var _wake: MultiMeshInstance3D
 
@@ -77,6 +84,7 @@ var _dragon: Node3D
 var _flight_seat: Node3D
 var _wings: Array[Node3D] = []
 var _heading := 0.0
+var _saddle_pose: RefCounted
 
 
 
@@ -151,10 +159,27 @@ func _ready() -> void:
 	if _sprite != null:
 		var visual := preload("res://scripts/aipro_model_visual.gd")
 		var height := visual.pokemon_height(species, look_height()) * MODEL_RIDE_SCALE
+		if species == "Arcanine":
+			height = minf(height, 1.84)
 		_model_height_ratio = height / maxf(0.1, look_height())
 		_model_visual = visual.attach(_sprite, species, height)
+		if is_instance_valid(_model_visual) and species == "Arcanine":
+			var rider := get_parent().get_node_or_null("Sprite3D/AIPROModel") as Node3D
+			if rider != null and is_instance_valid(rider._animation):
+				_saddle_pose = preload("res://scripts/aipro_rider_pose.gd").new(rider)
+				rider._animation.mixer_applied.connect(_straddle_mount.bind(rider))
 
 
+func _straddle_mount(rider: Node3D) -> void:
+	# Keep the active Ride clip's upper body. Spread the knees over the
+	# flanks and bring the feet back from the bicycle pedal position.
+	if is_queued_for_deletion() or rider._clip != &"Ride":
+		return
+	var basis := rider.global_basis.orthonormalized()
+	for side in ["L", "R"]:
+		var x := 1.0 if side == "L" else -1.0
+		_saddle_pose._aim(side + "Thigh", side + "Leg", basis * Vector3(x * 0.84, -0.32, 0.44))
+		_saddle_pose._aim(side + "Leg", side + "Foot", basis * Vector3(x * 0.06, -0.97, -0.23))
 
 
 func _build_bob() -> void :
@@ -215,7 +240,7 @@ func tick(delta: float, dir: Vector3, moving: bool) -> void :
 	if species == "" or _sprite == null:
 		return
 	if is_instance_valid(_wake):
-		_wake.sample(global_position, dir, surfing and moving and not air, maxf(0.9, look_height() * _model_height_ratio), delta)
+		_wake.sample(global_position, dir, surfing and moving and not air, maxf(0.9, look_height() * _model_height_ratio), delta, surfing and not air)
 	var want: Dictionary = _walk if moving and not surfing else _idle
 	if air and not _air.is_empty():
 		want = _air
@@ -284,6 +309,13 @@ func sink() -> float:
 
 
 func seat() -> Vector3:
+	if is_instance_valid(_model_visual) and SADDLES.has(species):
+		var back: Vector2 = SADDLES[species]
+		# Follow the same moving frame as the body. The Ride clip's hips are
+		# 0.64 m above the avatar origin, and the thigh rests 6 cm below that.
+		var motion: Node3D = _model_visual._motion
+		var saddle := to_local(motion.to_global(Vector3(0, back.x, back.y)))
+		return saddle + Vector3.UP * (sink() - 0.55)
 	return _seat_now
 
 
@@ -308,6 +340,8 @@ func rider_anchor() -> Vector3:
 
 
 func model_seat_lift() -> float:
+	if SADDLES.has(species):
+		return 0.0
 	return _seat_now.y * (_model_height_ratio - 1.0)
 
 

@@ -47,8 +47,19 @@ static func read_path_for(i: int) -> String:
 	var p: = slot_path(i)
 	if not legacy_path.is_empty():
 		var local := legacy_path.get_base_dir().path_join(slot_name(i))
-		if FileAccess.file_exists(local) and (not FileAccess.file_exists(p) or FileAccess.get_modified_time(local) > FileAccess.get_modified_time(p)):
-			return local
+		if FileAccess.file_exists(local):
+			if not FileAccess.file_exists(p):
+				return local
+			var local_time := FileAccess.get_modified_time(local)
+			var shared_time := FileAccess.get_modified_time(p)
+			if local_time > shared_time:
+				return local
+			# Android can fall back to local storage within the very same second.
+			# Compare validated save stamps only when filesystem times cannot decide.
+			if local_time == shared_time:
+				var candidate := peek_file(local)
+				if not candidate.is_empty() and _saved_at_ms(candidate) > _saved_at_ms(peek_file(p)):
+					return local
 	return p
 
 
@@ -370,6 +381,9 @@ static func autosave() -> void :
 	if not can_autosave():
 		return
 	if save_now():
+		var cloud = load("res://scripts/state/cloud_saves.gd")
+		if not cloud.account.is_empty() and cloud.automatic():
+			cloud.enqueue(slot, peek_slot(slot))
 		var h: = Game.get_hud()
 		if h and h.has_method("show_saving"):
 			h.show_saving()

@@ -47923,6 +47923,17 @@
  ],
  "npcs": [
   {
+   "node": "NPC_IndigoConductor",
+   "name": "Conductor",
+   "sprite": "npc_gentleman.png",
+   "pos": [7.3, -130.45],
+   "wander": 0.0,
+   "lines": ["Express service to INDIGO PLATEAU!"],
+   "requires_flag": "indigo_welcome_done",
+   "story_event": "indigo_train_return",
+   "y": 0.0
+  },
+  {
    "name": "Old Man",
    "node": "NPC_OldManSleepy",
    "pos": [
@@ -50668,9 +50679,9 @@
   "paving_tint": "#f1e0ca",
   "paving_scale": 0.68,
   "paving_contrast": 0.78,
-  "paving_brightness": 1.35,
+  "paving_brightness": 1.24,
   "env": "res://resources/look/viridian_env.tres",
-  "sun_energy": 1.7,
+  "sun_energy": 1.51,
   "water_lily_count": 10.0,
   "water_sdf": true
  },
@@ -57475,8 +57486,8 @@
    "bevel": 0.015,
    "collision_bevel": 0.2,
    "tex": "slabs",
-   "stone_color": "#e5dcc6",
-   "edge": "#e5dcc6",
+   "stone_color": "#897f70",
+   "edge": "#897f70",
    "urban_generated": true
   },
   {
@@ -57864,7 +57875,7 @@
    "height": 0.56,
    "width": 0.24,
    "stone_length": 0.65,
-   "color": "#e5dcc6",
+   "color": "#847966",
    "posts": [
     [
      -15.7,
@@ -57960,7 +57971,7 @@
    "height": 0.56,
    "width": 0.24,
    "stone_length": 0.65,
-   "color": "#e5dcc6",
+   "color": "#847966",
    "posts": [
     [
      -15.7,
@@ -58056,7 +58067,7 @@
    "height": 0.56,
    "width": 0.24,
    "stone_length": 0.65,
-   "color": "#e5dcc6",
+   "color": "#847966",
    "posts": [
     [
      -15.7,
@@ -58142,7 +58153,7 @@
    "height": 0.56,
    "width": 0.24,
    "stone_length": 0.65,
-   "color": "#e5dcc6",
+   "color": "#847966",
    "posts": [
     [
      3.5,
@@ -58220,7 +58231,7 @@
    "height": 0.56,
    "width": 0.24,
    "stone_length": 0.65,
-   "color": "#e5dcc6",
+   "color": "#847966",
    "posts": [
     [
      3.3499999999999996,
@@ -58298,7 +58309,7 @@
    "height": 0.56,
    "width": 0.24,
    "stone_length": 0.65,
-   "color": "#e5dcc6",
+   "color": "#847966",
    "posts": [
     [
      3.1963999999999997,
@@ -58376,7 +58387,7 @@
    "height": 0.56,
    "width": 0.24,
    "stone_length": 0.65,
-   "color": "#e5dcc6",
+   "color": "#847966",
    "posts": [
     [
      11.25,
@@ -58424,7 +58435,7 @@
    "height": 0.65,
    "width": 0.3,
    "stone_length": 0.7,
-   "color": "#e5dcc6",
+   "color": "#847966",
    "posts": [
     [
      -18.0,
@@ -58473,7 +58484,7 @@
    "height": 0.65,
    "width": 0.3,
    "stone_length": 0.7,
-   "color": "#e5dcc6",
+   "color": "#847966",
    "posts": [
     [
      -44.0,

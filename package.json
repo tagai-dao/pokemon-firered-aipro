@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "python3 server/local-preview.py",
+    "build:preview": "python3 server/local-preview.py --preview-build",
     "build": "python3 server/local-preview.py --build"
   }
 }

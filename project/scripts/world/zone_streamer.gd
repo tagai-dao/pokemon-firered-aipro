@@ -42,6 +42,8 @@ var active: = ""
 var _booted: = false
 var _preparing: = ""
 var _prep_keep: Array = []
+var _waiting_zone: = ""
+var _waiting_toast_t: = 0.0
 
 var debug_goto: = ""
 
@@ -95,6 +97,8 @@ func _boot() -> void :
 
 
 func prepare(spawn: String) -> String:
+	_waiting_zone = ""
+	_waiting_toast_t = 0.0
 	_reap_all()
 	var _p1_t0: = Time.get_ticks_usec()
 	var zid: = ""
@@ -227,6 +231,31 @@ func _process(_d: float) -> void :
 		_request_nearby(p.global_position)
 	_unload_far(p.global_position)
 
+	var needs_wait: bool = here != "" and not Transitions.busy() and _preparing == "" and (not loaded.has(here) or not loaded[here].is_built)
+	if needs_wait:
+		if not loaded.has(here) and not _in_flight(here):
+			_start_load(here)
+		elif loaded.has(here):
+			var hw: Node = loaded[here].get_node_or_null("World")
+			if hw != null and hw.has_method("boost_build"):
+				hw.boost_build()
+		if _waiting_zone != here:
+			_waiting_zone = here
+			_waiting_toast_t = 0.0
+			p.set_physics_process(false)
+		_waiting_toast_t -= _d
+		if _waiting_toast_t <= 0.0:
+			_waiting_toast_t = 1.4
+			var hud: Node = Game.get_hud()
+			if hud != null and hud.has_method("show_toast"):
+				hud.show_toast("Loading %s…" % LocalLanguage.text(zones[here].name), 1.8)
+	elif _waiting_zone != "":
+		_waiting_zone = ""
+		_waiting_toast_t = 0.0
+		_unstuck_player(p)
+		if not Transitions.busy():
+			p.set_physics_process(true)
+
 
 	for id in loaded:
 		var z: Node = loaded[id]
@@ -278,7 +307,7 @@ func _zone_at(pos: Vector3) -> String:
 
 
 const DEFAULT_ENV: = "res://resources/look/overworld_env.tres"
-const GROUND_TINTS: = {"tint_a": Color(1, 1, 0.92), "tint_b": Color(0.78, 0.9, 0.78), "tint_c": Color(1.06, 1.02, 0.8)}
+const GROUND_TINTS: = {"tint_a": Color(0.95, 1.0, 0.88), "tint_b": Color(0.76, 0.90, 0.72), "tint_c": Color(1.0, 0.98, 0.76)}
 const GROUND_DESATURATE: = 0.0
 
 func _apply_look(id: String) -> void :
@@ -311,7 +340,7 @@ func _apply_look(id: String) -> void :
 			gm.set_shader_parameter("desaturate", float(g.get("desaturate", GROUND_DESATURATE)))
 	var sun: = ow.get_node_or_null("Sun")
 	if sun and "base_energy" in sun:
-		sun.base_energy = float(look.get("sun_energy", 1.6))
+		sun.base_energy = float(look.get("sun_energy", 1.22))
 
 	var rig: = get_tree().get_first_node_in_group("camera_rig")
 	if rig and rig.has_method("set_zone_distance"):
@@ -366,6 +395,8 @@ func _set_active(id: String, _show_name: bool) -> void :
 		_place_card.request(id, zones[id].name)
 	_apply_canopies()
 	_apply_backdrops()
+	for n: String in zones[id].neighbors:
+		WebRegion.prefetch("zone-" + n)
 	print("[zones] active: %s (loaded: %s)" % [id, ", ".join(loaded.keys())])
 
 
@@ -381,7 +412,27 @@ func _request_nearby(pos: Vector3) -> void :
 		if n != active and _rect_dist(n, pos) > neighbor_range:
 			continue
 		_start_load(n)
-		break
+
+
+func _unstuck_player(p: Node3D) -> void :
+	if not (p is PhysicsBody3D):
+		return
+	var body: PhysicsBody3D = p
+	var probe: Transform3D = body.global_transform
+	probe.origin.y += 0.25
+	if not body.test_move(probe, Vector3.ZERO, null, 0.001, true):
+		return
+	var origin: Vector3 = body.global_position
+	for radius in range(1, 15):
+		var r: float = float(radius)
+		for i in 16:
+			var angle: float = TAU * float(i) / 16.0
+			var candidate: Vector3 = origin + Vector3(cos(angle) * r, 0.0, sin(angle) * r)
+			var xform: Transform3D = body.global_transform
+			xform.origin = candidate + Vector3.UP * 0.25
+			if not body.test_move(xform, Vector3.ZERO, null, 0.001, true):
+				body.global_position = candidate
+				return
 
 
 

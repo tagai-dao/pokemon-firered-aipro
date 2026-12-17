@@ -422,18 +422,21 @@ func _build_leaf_meshes(theme_id: String) -> void :
 		var strip: Texture2D = load("res://assets/textures/fx/%s_%d.png" % [theme_id, v])
 		if strip == null:
 			continue
-		var frame: = strip.get_width() / 2
 		for f in 2:
-			var at: = AtlasTexture.new()
-			at.atlas = strip
-			at.region = Rect2(f * frame, 0, frame, frame)
 			var m: = StandardMaterial3D.new()
 			m.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
 			m.roughness = 1.0
 			m.metallic_specular = 0.0
 			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 			m.alpha_scissor_threshold = 0.5
-			m.albedo_texture = at
+			# Spatial materials bind the whole strip RID, not AtlasTexture's canvas region.
+			m.albedo_texture = strip
+			m.uv1_scale = Vector3(0.5, 1.0, 1.0)
+			m.uv1_offset = Vector3(0.5 * f, 0.0, 0.0)
+			m.texture_repeat = false
+			# Keep the 8px palette readable when the leaf turns away from the sun.
+			if theme_id == "leaf_pallet":
+				m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 			m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 			m.vertex_color_use_as_albedo = true
 			m.cull_mode = BaseMaterial3D.CULL_DISABLED

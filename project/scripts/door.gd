@@ -40,6 +40,30 @@ func _refuse(lines: PackedStringArray) -> void :
 
 
 
+const BADGE_CITIES := {
+	"boulder_badge":"PEWTER CITY", "cascade_badge":"CERULEAN CITY",
+	"thunder_badge":"VERMILION CITY", "rainbow_badge":"CELADON CITY",
+	"soul_badge":"FUCHSIA CITY", "marsh_badge":"SAFFRON CITY",
+	"volcano_badge":"CINNABAR ISLAND", "earth_badge":"VIRIDIAN CITY"
+}
+
+
+func _gate_lines() -> PackedStringArray:
+	if target_spawn != "r23_gate_out":
+		return locked_lines
+	var missing := PackedStringArray()
+	for flag in requires_flag.split(",", false):
+		var key := flag.strip_edges()
+		if BADGE_CITIES.has(key) and not Game.flags.get(key, false):
+			missing.append(LocalLanguage.text(key.replace("_"," ").to_upper()) + " · " + LocalLanguage.text(BADGE_CITIES[key]))
+	if missing.is_empty():
+		return locked_lines
+	var lines := PackedStringArray([LocalLanguage.text("Badges still needed: %d") % missing.size()])
+	for i in range(0,missing.size(),2):
+		lines.append("\n".join(missing.slice(i,i+2)))
+	return lines
+
+
 func _flags_met() -> bool:
 	for f in requires_flag.split(",", false):
 		if not Game.flags.get(f.strip_edges(), false):
@@ -53,7 +77,7 @@ func _on_body_entered(body: Node) -> void :
 	if not _flags_met():
 		if locked_lines.is_empty() or _refusing or Game.is_busy():
 			return
-		await _refuse(locked_lines)
+		await _refuse(_gate_lines())
 		return
 	if requires_item != "" and not Game.flags.get(pass_flag, false) and Game.item_count(requires_item) <= 0:
 		if item_locked_lines.is_empty() or _refusing or Game.is_busy():

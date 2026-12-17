@@ -17,14 +17,19 @@ static func frames(path: String, _columns: int, _rows: int) -> Array:
 	var result: = []
 	for entry in entries:
 		var mat: = ShaderMaterial.new()
-		mat.shader = SHADER
+		mat.shader = preload("res://shaders/pallet_meadow.gdshader") if path == GRASS or path == BUSHES else SHADER
 		mat.set_shader_parameter("albedo_tex", texture)
 		mat.set_shader_parameter("uv_rect", Vector4(entry.uv[0], entry.uv[1], entry.uv[2], entry.uv[3]))
-		mat.set_shader_parameter("tint", Color(0.84, 0.88, 0.83))
+		mat.set_shader_parameter("tint", Color(0.90, 0.92, 0.88))
 		mat.set_shader_parameter("match_leaf_palette", true)
-		mat.set_shader_parameter("leaf_shadow", Color.html(style.palette[0]))
-		mat.set_shader_parameter("leaf_mid", Color.html(style.palette[1]))
-		mat.set_shader_parameter("leaf_light", Color.html(style.palette[2]))
+		if forest:
+			mat.set_shader_parameter("leaf_shadow", Color.html(style.palette[0]))
+			mat.set_shader_parameter("leaf_mid", Color.html(style.palette[1]))
+			mat.set_shader_parameter("leaf_light", Color.html(style.palette[2]))
+		else:
+			mat.set_shader_parameter("leaf_shadow", Color("#3a6b28"))
+			mat.set_shader_parameter("leaf_mid", Color("#528e36"))
+			mat.set_shader_parameter("leaf_light", Color("#72b446"))
 		mat.set_shader_parameter("sway", 0.035)
 		result.append({"material": mat, "aspect": entry.aspect})
 	_frames[path] = result
@@ -33,11 +38,51 @@ static func frames(path: String, _columns: int, _rows: int) -> Array:
 
 
 
+static func _cottage_beds(data: Dictionary) -> Array:
+	# Two staggered drifts under the front window, inside the fence and
+	# clear of the front step. Use the existing white and yellow flowers.
+	var beds := []
+	for house in data.get("buildings", []):
+		if house.id not in ["player_house", "rival_house"]:
+			continue
+		var mirror := -1.0 if house.id == "rival_house" else 1.0
+		var win := Vector2(house.pos[0] + 1.10, house.pos[1] + 2.25)
+		for spot in [Vector3(-0.78, 0.08, 0.32), Vector3(-0.53, -0.04, 0.51),
+				Vector3(-0.29, 0.12, 0.42), Vector3(-0.12, -0.08, 0.54),
+				Vector3(0.23, 0.05, 0.48), Vector3(0.45, -0.05, 0.55),
+				Vector3(0.70, 0.14, 0.38)]:
+			var point := win + Vector2(spot.x * mirror, spot.y)
+			var frame := 1 if spot.z < 0.40 else (4 if spot.z < 0.50 else 5)
+			beds.append({"pos": [point.x, point.y], "height": spot.z, "frame": frame, "y": 0.0})
+	return beds
+
+
 static func _sort(data: Dictionary) -> Dictionary:
 	var default_atlas: = String(data.get("foliage_atlas", GRASS))
 	var groups: = {}
 	var stats: = {"flowers": 0, "planter": 0, "bushes": 0}
-	for plant in data.get("foliage_cards", []):
+	var cards: Array = data.get("foliage_cards", [])
+	var patches: FastNoiseLite
+	if data.get("id") == "pallet_town":
+		cards = cards + _cottage_beds(data)
+		patches = FastNoiseLite.new()
+		patches.seed = 1107
+		patches.frequency = 0.26
+		patches.fractal_octaves = 2
+	for plant in cards:
+		var s: = float(plant.height)
+		if patches != null and (plant.has("lawn") or plant.has("tree_base") or plant.has("flower_cluster")):
+			# Sample by world position, not by card index: the mobile subset
+			# and a reloaded zone keep the same clearings and flower patches.
+			var density := patches.get_noise_2d(plant.pos[0], plant.pos[1])
+			if plant.has("tree_base") and density < -0.04:
+				continue
+			if plant.frame >= 4:
+				if density < 0.12:
+					continue
+				s *= 1.18 + 0.16 * density
+			elif plant.has("lawn") and density < 0.02:
+				continue
 		var atlas_path: = String(plant.get("atlas", default_atlas))
 		var cx: = floori(float(plant.pos[0]) / 8.0)
 		var cz: = floori(float(plant.pos[1]) / 8.0)
@@ -47,7 +92,6 @@ static func _sort(data: Dictionary) -> Dictionary:
 			group = {"frame": int(plant.frame), "atlas": atlas_path, "count": 0, "rows": [], 
 				"origin": Vector3((cx + 0.5) * 8, 0, (cz + 0.5) * 8)}
 			groups[key] = group
-		var s: = float(plant.height)
 		var o: Vector3 = group.origin
 
 		(group.rows as Array).append_array([s, 0.0, 0.0, float(plant.pos[0]) - o.x, 

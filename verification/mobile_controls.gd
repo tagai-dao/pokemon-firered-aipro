@@ -4,6 +4,8 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
+	# Hold the world scene while checkpoint dependencies load in headless mode.
+	var _world_scene = load("res://scenes/world/overworld.tscn")
 	var game = root.get_node("Game")
 	var touch = root.get_node("Touch")
 	var debug = root.get_node("Debug")
@@ -16,6 +18,12 @@ func _run() -> void:
 	await root.get_node("Transitions").go_to("res://scenes/world/overworld.tscn", "start", true)
 	TranslationServer.set_locale("zh_CN")
 	var font = load("res://assets/fonts/AiproNotoSansSC.ttf")
+	# Player names on the League board aren't restricted to the translation catalog.
+	for glyph in "葵晓岚雨神风さくらアオイ":
+		if not font.has_char(String(glyph).unicode_at(0)):
+			printerr("Missing public name glyph: ", glyph)
+			quit(1)
+			return
 	for file in ["zh_CN.json", "zh_CN_dialogue.json", "zh_CN_draft.json", "zh_CN_upstream_072.json"]:
 		var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/i18n/" + file))
 		for translation in catalog.values():
@@ -51,7 +59,7 @@ func _run() -> void:
 		touch._end(5)
 	var battle = root.get_node("Battle")
 	await battle.start_battle(wild)
-	for window_size in [Vector2i(844, 390), Vector2i(667, 290)]:
+	for window_size in [Vector2i(844, 390), Vector2i(667, 290), Vector2i(390, 844), Vector2i(1024, 768)]:
 		root.size = window_size
 		await process_frame
 		await process_frame

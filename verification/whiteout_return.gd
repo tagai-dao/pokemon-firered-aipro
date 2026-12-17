@@ -4,6 +4,10 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
+	# Hold scene dependencies before threaded transitions on headless Godot.
+	var _scene_overworld = load("res://scenes/world/overworld.tscn")
+	var _scene_door = load("res://scenes/door.tscn")
+	var _scene_pallet_town_interiors = load("res://scenes/interiors/pallet_town_interiors.tscn")
 	var game = root.get_node("Game")
 	var debug = root.get_node("Debug")
 	var trans = root.get_node("Transitions")

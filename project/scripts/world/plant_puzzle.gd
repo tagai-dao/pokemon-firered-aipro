@@ -93,6 +93,11 @@ func use_panel(rid: String) -> void :
 
 func _ready() -> void :
 	add_to_group("plant_puzzle")
+	# Both tilted chair models lack the bracket from the castor hub to the backrest.
+	for chair in get_node("../Props").find_children("Kit*_chair_cabinet", "Node3D", false, false):
+		var bracket := _box(chair, Vector3(0.115, 0.69, 0.095), Vector3(-0.64, 0.41, -0.32), Color("39454d"))
+		bracket.name = "ChairBracket"
+		bracket.rotation.x = -0.55
 	for i in gate_ids.size():
 		_build_gate(i)
 	for i in rec_ids.size():
@@ -231,15 +236,18 @@ func _build_gate(i: int) -> void :
 	var span: = w if across_x else d
 	var sc: = (span + 0.25) / GATE_W
 	var posts: = _model(GATE_POSTS, body, sc)
+	var track := _box(body, Vector3(span, 0.025, 0.54), Vector3(0, 0.0125, 0), Color("374553"))
+	track.name = "GateTrack"
 	var bars_node: = _model(GATE_BARS, body, sc)
 	if not across_x:
+		track.rotation_degrees.y = 90.0
 		posts.rotation_degrees.y = 90.0
 		bars_node.rotation_degrees.y = 90.0
 	var bar_mat: = StandardMaterial3D.new()
 	bar_mat.albedo_color = BAR_CLOSED
 	bar_mat.emission_enabled = true
 	bar_mat.emission = BAR_CLOSED
-	bar_mat.emission_energy_multiplier = 2.6
+	bar_mat.emission_energy_multiplier = 1.25
 	for mi in bars_node.find_children("*", "MeshInstance3D", true, false):
 		(mi as MeshInstance3D).material_override = bar_mat
 	var bars: = [bars_node]
@@ -287,6 +295,10 @@ func _build_receptor(i: int) -> void :
 	add_child(panel)
 	var sc: = 0.95 / PANEL_W
 	var m: = _model(PANEL, panel, sc)
+	var plate := _box(panel, Vector3(1.04, 1.19, 0.11), f * 0.03 + Vector3.DOWN * 0.04, Color("364653"))
+	plate.name = "PanelMount"
+	if absf(f.x) > 0.5:
+		plate.rotation_degrees.y = 90.0
 	m.position = f * 0.04 + Vector3(0, -0.6, 0)
 	m.rotation_degrees.y = {"S": 0.0, "E": 90.0, "N": 180.0, "W": 270.0}.get(rec_faces[i], 0.0)
 	var ids: = rec_toggles[i].split(",")

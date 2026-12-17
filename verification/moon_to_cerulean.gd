@@ -60,6 +60,10 @@ func _run() -> void:
 	if not await _trigger("RocketRescueTrigger", "FLAG_MTMOON_ROCKET_BEATEN"):
 		_fail("Moon rescue")
 		return
+	# Rescue starts a second scene. Wait for its own completion before warping.
+	if not await _finish("grove_rite_done"):
+		_fail("Moon grove rite")
+		return
 	await transitions.go_to(MOON, "mm_b1f_east_in", true)
 	if not await _walk_into("ExitDoor", "r4_east_mouth"):
 		_fail("Mt. Moon east exit")
@@ -264,7 +268,8 @@ func _trigger(node_name: String, flag: String, from_west := false) -> bool:
 
 
 func _finish(flag: String, allow_story := false) -> bool:
-	for i in 60 * 180:
+	# The final floor includes three battles and a long farewell.
+	for i in 60 * (300 if flag == "silph_finale_won" else 180):
 		await process_frame
 		if transitions.busy():
 			OS.delay_msec(1)

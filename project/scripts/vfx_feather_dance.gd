@@ -7,11 +7,11 @@ const TEX: = "res://assets/vfx/pmd/feather.png"
 const FRAME: = 32.0
 const SPAWN: = 0.3
 const FLY: = 0.6
-const LINGER: = 0.7
+const LINGER := 0.45
 
 var user: Node3D
 var foes: Array = []
-var count: = 30
+var count := 12
 var _t: = 0.0
 var _tex: Texture2D
 
@@ -57,21 +57,24 @@ func _draw() -> void :
 		if q < 0.0:
 			continue
 		var from: = from0 + cam.global_basis.x * (r1 - 0.5) * uh * 0.5
-		var to: Vector3 = foe.global_position + Vector3(0, fh * (0.3 + r2 * 0.5), 0) + cam.global_basis.x * (r1 - 0.5) * fh * 0.9
+		# Alternate sides per target, leaving a clear gap over the body.
+		var side := -1.0 if floori(float(i) / foes.size()) % 2 == 0 else 1.0
+		var spread := side * (0.43 + r1 * 0.34)
+		var to: Vector3 = foe.global_position + Vector3.UP * fh * (0.23 + r2 * 0.64) + cam.global_basis.x * spread * fh
 		var top: = Vector3((from.x + to.x) * 0.5, maxf(from.y, to.y) + uh * (0.8 + r2 * 0.5), (from.z + to.z) * 0.5)
 		var at: Vector3
-		var a: = 1.0
+		var a := 0.88
 		if q < 1.0:
 			var e: = 1.0 - pow(1.0 - q, 3.0)
 			at = from * (1.0 - e) * (1.0 - e) + top * 2.0 * (1.0 - e) * e + to * e * e
 			at += cam.global_basis.x * sin(_t * 5.0 + i) * fh * 0.08 * e
 		else:
 			at = to - Vector3(0, fh * 0.25 * (q - 1.0), 0) + cam.global_basis.x * sin(_t * 4.0 + i) * fh * 0.1
-			a = clampf(1.0 - (q - 1.0) * dur / LINGER, 0.0, 1.0)
+			a *= clampf(1.0 - (q - 1.0) * dur / LINGER, 0.0, 1.0)
 		if a <= 0.0 or cam.is_position_behind(at):
 			continue
 		var p: = cam.unproject_position(at)
-		var px: = p.distance_to(cam.unproject_position(at + cam.global_basis.x * fh * 0.5))
+		var px := p.distance_to(cam.unproject_position(at + cam.global_basis.x * fh * (0.29 + r3 * 0.08)))
 		var frame: = int(_t * 14.0 + i) % 6
 		draw_set_transform(p, sin(_t * 4.0 + i) * 0.8, Vector2.ONE)
 		draw_texture_rect_region(_tex, Rect2( - px * 0.5, - px * 0.5, px, px), Rect2(frame * FRAME, 0, FRAME, FRAME), Color(1, 1, 1, a))

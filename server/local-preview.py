@@ -3,12 +3,16 @@
 
 import argparse
 import html
+import json
+import hashlib
+import re
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
 import threading
+import time
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -16,12 +20,16 @@ from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DIST = ROOT / "dist"
+DIST = ROOT / "dist-preview"
 WEB_FILES = ("index.html", "index.js", "index.wasm", "index.pck")
 
 
 def has_web_build():
-    return all((DIST / name).is_file() for name in WEB_FILES)
+    return (
+        (DIST / "index.html").is_file()
+        and (DIST / "index.js").is_file()
+        and ((DIST / "chunks").is_dir() or all((DIST / name).is_file() for name in WEB_FILES))
+    )
 
 
 def godot_path():
@@ -38,13 +46,47 @@ def godot_path():
     raise RuntimeError("找不到 Godot。请安装 Godot 4.7.1 及同版本的 Web 导出模板，或设置 GODOT 指向可执行文件。")
 
 
-def build():
+def _latest_source_mtime():
+    latest = 0.0
+    for rel in (
+        "server/split-web-pack.py",
+        "server/prepare-native.mjs",
+        "server/public/game-loader.js",
+        "server/public/native-studio.js",
+        "server/public/mobile-pack.js",
+    ):
+        path = ROOT / rel
+        if path.is_file():
+            latest = max(latest, path.stat().st_mtime)
+    project = ROOT / "project"
+    for dirpath, dirnames, filenames in os.walk(project):
+        dirnames[:] = [d for d in dirnames if d not in (".godot", "marketing", "new 3d assets")]
+        for name in filenames:
+            try:
+                latest = max(latest, os.stat(os.path.join(dirpath, name)).st_mtime)
+            except OSError:
+                pass
+    return latest
+
+
+def is_streamed_build_fresh():
+    report = DIST / "streaming-report.json"
+    if not (report.is_file() and (DIST / "index.html").is_file() and (DIST / "chunks").is_dir()):
+        return False
+    return report.stat().st_mtime >= _latest_source_mtime()
+
+
+def build(force=False):
+    if not force and is_streamed_build_fresh():
+        print(f"{DIST.name}/ 流式构建已是最新，跳过重复导出。", flush=True)
+        return
     executable = godot_path()
     # Godot rewrites import metadata. Keep the source project untouched.
     with tempfile.TemporaryDirectory(prefix="godot-preview-") as directory:
         staging = Path(directory)
         project = staging / "project"
         output = staging / "output"
+        snapshot_ns = time.time_ns()
         source = ROOT / "project"
         # Reuse imported assets in an isolated APFS clone on the development Mac.
         # Godot still scans and imports changed resources before exporting.
@@ -58,20 +100,18 @@ def build():
         subprocess.run([*command, "--export-release", "Web Local", str(output / "index.html")], check=True)
         if not all((output / name).is_file() for name in WEB_FILES):
             raise RuntimeError("Godot Web 导出不完整，请检查导出日志和模板。")
-        # Publish the entry point after its dependencies.
-        DIST.mkdir(exist_ok=True)
-        for file in output.iterdir():
-            if file.name != "index.html" and file.is_file():
-                shutil.copy2(file, DIST / file.name)
-        entry = (output / "index.html").read_text()
-        start = "engine.startGame({"
-        if entry.count(start) != 1 or entry.count("}).then(() => {") != 1:
-            raise RuntimeError("无法识别 Godot Web 入口，请检查导出模板。")
-        entry = entry.replace('<script src="index.js">', '<script src="native-studio.js"></script><script src="index.js">')
-        entry = entry.replace(start, "window.prepareNativeStudioGame().then(() => engine.startGame({")
-        entry = entry.replace("}).then(() => {", "})).then(() => {")
-        shutil.copy2(ROOT / "server/public/native-studio.js", DIST / "native-studio.js")
-        (DIST / "index.html").write_text(entry)
+        streamed = staging / "streamed"
+        subprocess.run(
+            ["node", str(ROOT / "server/prepare-native.mjs"), str(output), str(streamed)],
+            check=True,
+        )
+        # Edits made while Godot exports belong to the next preview.
+        if DIST == ROOT / "dist-preview":
+            report = streamed / "streaming-report.json"
+            os.utime(report, ns=(report.stat().st_atime_ns, snapshot_ns))
+        if DIST.exists():
+            shutil.rmtree(DIST)
+        shutil.move(str(streamed), str(DIST))
 
 
 def serve():
@@ -123,13 +163,50 @@ def serve():
         server.serve_forever()
 
 
+def verify_release():
+    # A publisher may still be reading dist. Never replace it during a build.
+    config = json.loads((ROOT / "tagclawgame.json").read_text())
+    name = config.get("nativeRelease", {}).get("directory")
+    if not name:
+        return False
+    source = (ROOT / name).resolve()
+    if source.parent != ROOT or not source.is_dir() or source == DIST:
+        raise RuntimeError(f"发布目录无效：{name}")
+    dest = ROOT / "dist"
+    if not dest.exists():
+        shutil.copytree(source, dest)
+    def files(folder):
+        return {f.relative_to(folder) for f in folder.rglob("*") if f.is_file()}
+    paths = files(source)
+    if paths != files(dest):
+        raise RuntimeError(f"dist 与 {name} 文件列表不同，请在发布结束后同步版本。")
+    refs = set(re.findall(r"chunks/[0-9a-f]{64}\.bin", (source / "index.html").read_text()))
+    if not refs or refs != {str(p) for p in paths if p.parent == Path("chunks")}:
+        raise RuntimeError("发布分包清单不完整")
+    for path in paths:
+        data = (dest / path).read_bytes()
+        if data != (source / path).read_bytes() or (
+            str(path) in refs and hashlib.sha256(data).hexdigest() != path.stem
+        ):
+            raise RuntimeError(f"发布文件校验失败：{path}")
+    print(f"发布包 {name} 校验通过，{len(paths)} 个文件，{len(refs)} 个分包。")
+    return True
+
+
 def main():
+    global DIST
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", action="store_true")
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--preview-build", action="store_true")
     args = parser.parse_args()
-    if args.build:
+    if args.build or args.preview_build:
         try:
-            build()
+            if args.build:
+                if verify_release():
+                    return
+                DIST = ROOT / "dist"
+            build(force=args.force)
         except (OSError, RuntimeError, subprocess.CalledProcessError) as error:
             parser.exit(1, f"{error}\n")
     else:

@@ -18,7 +18,7 @@
 
 [node name="CinnabarGym" type="Node3D" unique_id=1081684652]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168, 0, 0)
-metadata/music = "music/gym"
+metadata/music = "music/pewter_gym"
 metadata/env = "res://resources/look/blaine_gym_env.tres"
 metadata/sun_scale = 0.0
 

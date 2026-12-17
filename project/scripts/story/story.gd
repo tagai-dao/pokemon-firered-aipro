@@ -108,7 +108,7 @@ func trigger(event: String, _source: Node) -> void :
 			saffron_rocket_gate(_source)
 		"cycling_road_guard":
 			cycling_road_guard(_source)
-		"indigo_turnstile", "indigo_turnstile_out", "indigo_train_board", "indigo_welcome":
+		"indigo_turnstile", "indigo_turnstile_out", "indigo_train_return", "indigo_train_board", "indigo_welcome":
 			await preload("res://scripts/story/indigo_station.gd").run(self, _source, event)
 		"league_walk_in":
 			await preload("res://scripts/story/league_arena.gd").run(self, _source, event)
@@ -877,7 +877,7 @@ func magikarp_sale() -> void :
 	print("[story] magikarp_sale")
 	Audio.jingle("music/item_get")
 	await say(salesman, ["Here you go!"])
-	await say("", ["%s received the MAGIKARP!" % Game.state.player_name])
+	await say("", [tr("%s received the MAGIKARP!") % "{PLAYER}"])
 	Game.flags["bought_magikarp"] = true
 	end()
 
@@ -898,13 +898,13 @@ func daycare_lady(who: String) -> void :
 	if Daycare.has_mon(dc):
 		var m = Daycare.grown(dc, now)
 		var gained: = Daycare.levels_gained(dc, now)
-		var nm: = String(m.display_name).to_upper()
+		var nm := String(m.nickname) if m.nickname != "" else LocalLanguage.text(String(m.species).to_upper())
 		if gained > 0:
-			await say(who, [tr("Your %s has grown by %d level%s!") % [LocalLanguage.text(nm), gained, "" if gained == 1 or TranslationServer.get_locale() == "zh_CN" else "s"]])
+			await say(who, [tr("Your %s has grown by %d level%s!") % [nm, gained, "" if gained == 1 or TranslationServer.get_locale() == "zh_CN" else "s"]])
 		else:
-			await say(who, ["Your %s is doing just fine." % nm, "It loves playing in the yard."])
+			await say(who, [tr("Your %s is doing just fine.") % nm, "It loves playing in the yard."])
 		if Daycare.egg_ready(dc, now):
-			await say(who, ["Oh! There's something else...", "We found an EGG while taking care of your %s!" % nm])
+			await say(who, ["Oh! There's something else...", tr("We found an EGG while taking care of your %s!") % nm])
 			var egg = Daycare.take_egg(Game.state, rng)
 			if egg == null:
 				await say(who, ["But your party is full.", "Come back with room for it, dear."])
@@ -912,17 +912,17 @@ func daycare_lady(who: String) -> void :
 				egg.met_zone = SaveGame.location_name()
 				Game.party_changed.emit()
 				Audio.jingle("music/item_get")
-				await say("", ["%s received the EGG!" % Game.state.player_name])
+				await say("", [tr("%s received the EGG!") % "{PLAYER}"])
 				await say(who, ["Keep it with you and walk around.", "It will hatch before long!"])
 
 
 		var cost: = Daycare.price(gained)
-		if await ask(who, "Take back your %s?\nThe fee is ₽%d." % [nm, cost]):
+		if await ask(who, tr("Take back your %s? That will be ₽%d.") % [nm, cost]):
 			var r: Dictionary = Daycare.take_back(Game.state)
 			if r.ok:
 				Game.party_changed.emit()
 				Audio.jingle("music/item_get")
-				await say("", ["%s took back %s!" % [Game.state.player_name, nm]])
+				await say("", [tr("%s took back %s!") % ["{PLAYER}", nm]])
 				await say(who, ["That will be ₽%d, dear. Thank you!" % int(r.get("cost", cost))])
 			else:
 				await say(who, [String(r.text), "It costs ₽%d, and come back when you're ready." % cost])
@@ -951,10 +951,10 @@ func daycare_lady(who: String) -> void :
 		return
 	var idx: = int(pick)
 	var mon = Daycare.leave(Game.state, idx, rng)
-	var mname: = String(mon.display_name).to_upper()
+	var mname := String(mon.nickname) if mon.nickname != "" else LocalLanguage.text(String(mon.species).to_upper())
 	Game.party_changed.emit()
 	print("[story] daycare deposit ", mon.species)
-	await say(who, ["Fine, we'll raise your %s for a while." % mname, 
+	await say(who, [tr("Fine, we'll raise your %s for a while.") % mname,
 		"It will play in the yard.", "Come back for it whenever you like!"])
 	end()
 
@@ -1243,7 +1243,7 @@ func pick_starter(ball: Node3D) -> void :
 		rball.take()
 	Game.flags["rival_starter"] = rsp
 	Game.flags["starter_" + rsp.to_lower()] = true
-	await say("", ["%s received the %s\nfrom PROF. OAK!" % [rival_display_name(), rsp]])
+	await say("", ["%s received the %s\nfrom PROF. OAK!" % ["{RIVAL}", rsp]])
 	end()
 
 
@@ -3997,9 +3997,13 @@ func _auto_gym_liam() -> void :
 	if not await _wait_flag("trainer_camper_liam", 240.0):
 		_auto_failed = "Liam battle never finished (trainer_camper_liam)"
 		return
-	await _walk_chain([Vector2(-0.4 + _room_x(dudley), dudley.global_position.z)])
+	var aisle := Vector2(_room_x(liam) + 0.4, liam.global_position.z + 4.0)
+	await _walk_chain([aisle])
+	await _step_to(Vector2(_room_x(dudley) - 0.4, dudley.global_position.z), 60.0, 0.6, true)
 	if not await _wait_flag("trainer_hiker_dudley", 240.0):
 		_auto_failed = "Dudley battle never finished (trainer_hiker_dudley)"
+		return
+	await _walk_chain([aisle])
 
 
 
@@ -4086,12 +4090,12 @@ func _step_to(pos: Vector2, secs: = 60.0, tol: = 0.6, stop_on_battle: = false) -
 		if not is_instance_valid(p) or not p.is_inside_tree():
 			await _await_transition()
 			return "changed"
-		if Game.is_busy():
+		if Game.is_busy() or not p.controls_enabled:
 			p.debug_move = Vector2.ZERO
 			if stop_on_battle and (Battle.in_battle or Battle._ambush or (Game.cutscene and not Transitions.busy())):
 				return "battle_started"
 			var w0: = Time.get_ticks_msec()
-			while Game.is_busy() and Time.get_ticks_msec() - w0 < 200000:
+			while (Game.is_busy() or not p.controls_enabled) and Time.get_ticks_msec() - w0 < 200000:
 				await get_tree().physics_frame
 				if not is_instance_valid(p) or not p.is_inside_tree():
 					await _await_transition()

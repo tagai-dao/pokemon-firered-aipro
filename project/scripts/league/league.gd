@@ -99,7 +99,7 @@ static func start_cup(reply: Dictionary) -> bool:
 		var team = e.get("team")
 		if team is Array and not valid_team(team):
 			team = null
-		entrants[id] = {"name": String(e.get("name", "Trainer")), "bst": int(e.get("bst", 0)), "team": team}
+		entrants[id] = {"name": String(e.get("name", "Trainer")), "bst": float(e.get("bst", 0)), "team": team}
 		bracket.append(id)
 	Game.flags["league_run"] = {"mode": "cup", "week": String(reply.get("week", "")), "bracket": bracket.slice(0, 16), 
 		"entrants": entrants, "round": 0, "results": [], "seed": 0}
@@ -173,7 +173,7 @@ static func _sim(a: String, b: String, rng: RandomNumberGenerator) -> String:
 		return "player"
 	if cup():
 		var en: Dictionary = run().get("entrants", {})
-		return a if int(en.get(a, {}).get("bst", 0)) >= int(en.get(b, {}).get("bst", 0)) else b
+		return a if float(en.get(a, {}).get("bst", 0)) >= float(en.get(b, {}).get("bst", 0)) else b
 	var ra: = _rank(a)
 	var rb: = _rank(b)
 	if ra == rb:

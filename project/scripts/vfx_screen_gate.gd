@@ -21,6 +21,7 @@ func _ready() -> void :
 
 
 func _process(_delta: float) -> void :
+	visible = not Battle.in_battle or not (Battle._battle_paused or Battle._ring_open())
 	for c in get_children():
 		_gate(c)
 

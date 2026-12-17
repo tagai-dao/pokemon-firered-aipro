@@ -42,19 +42,46 @@ static func legendary(team: Array) -> bool:
 
 
 
+static var _sending := {}
+
+static func retry_hosted(account: String) -> void:
+	if account.length() != 64 or not SaveGame.enabled or Debug.checkpoint != "":
+		return
+	if not OS.has_feature("web") or str(JavaScriptBridge.eval("window.aiproPlayer || ''")) != account:
+		return
+	await retry_one(("aipro-board:" + account).sha256_text().left(24))
+
+static func retry_one(owner: String) -> Dictionary:
+	# Do not infer ownership for imported saves or legacy records.
+	var q: Array = Game.flags.get("hof_upload_queue", [])
+	for entry in q:
+		if entry is Dictionary and not owner.is_empty() and entry.get("_owner", "") == owner:
+			return await _send_entry(q, entry)
+	return {"_status": 0, "_why": "empty"}
+
 static func upload_pending() -> Dictionary:
 	var q: Array = Game.flags.get("hof_upload_queue", [])
 	if q.is_empty():
 		return {"_status": 0, "_why": "empty"}
-	var entry: Dictionary = q[q.size() - 1]
-	var team: Array = entry.get("team", [])
-	if legendary(team) or not (team.size() > 0 and team[0] is Dictionary and team[0].has("stats")):
+	return await _send_entry(q, q.back())
+
+static func _send_entry(q: Array, entry: Dictionary) -> Dictionary:
+	var submission := str(entry.get("_submission", JSON.stringify(entry).sha256_text()))
+	if _sending.has(submission):
+		return {"_status": 0, "_why": "busy"}
+	var team = entry.get("team", [])
+	if not team is Array or team.is_empty() or not team.all(func(m): return m is Dictionary and m.get("stats") is Dictionary):
 		q.erase(entry)
-		return {"_status": 0, "_why": "legendary" if legendary(team) else "old"}
+		return {"_status": 0, "_why": "old"}
+	if legendary(team):
+		q.erase(entry)
+		return {"_status": 0, "_why": "legendary"}
 
 	var dry: = Debug.checkpoint != "" and not Debug.league_live
+	_sending[submission] = true
 	var reply: = await request("score" if dry else "hof", {"name": BattleTower.public_name(), 
-		"submission": JSON.stringify(entry).sha256_text(), "rules": int(rules().get("rules_version", 0)), "team": team, "run": entry.get("run", {})})
+		"submission": submission, "rules": int(rules().get("rules_version", 0)), "team": team, "run": entry.get("run", {})})
+	_sending.erase(submission)
 	if int(reply.get("_status", 0)) in [200, 422, 426] and not dry:
 		q.erase(entry)
 	if int(reply.get("_status", 0)) not in [0, 200]:

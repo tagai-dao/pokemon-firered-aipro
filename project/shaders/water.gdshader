@@ -170,27 +170,30 @@ void fragment() {
 	// still supplied by the original water builder.
 	vec2 at = world_pos.xz;
 	float warp_wave = vnoise(at * 0.31 + vec2(TIME * 0.15, -TIME * 0.08));
-	float a = sin(dot(at, vec2(2.10, 0.95)) - TIME * 1.5 + warp_wave * 2.2);
-	float b = sin(dot(at, vec2(-1.06, 2.45)) + TIME * 1.15 + warp_wave * 1.9);
-	float crest = smoothstep(0.89, 0.998, a);
-	float cross_crest = smoothstep(0.94, 0.999, b);
-	float glints = crest * (0.19 + 0.81 * warp_wave) + cross_crest * 0.25;
+	float chop = vnoise(at * 0.64 - TIME * vec2(0.12, 0.08));
+	float detail = 1.0 - smoothstep(12.0, 38.0, distance(CAMERA_POSITION_WORLD, world_pos));
+	vec2 swell = at + vec2(warp_wave, chop) * 1.27;
+	float phase_a = dot(swell, vec2(1.50, 1.85)) - TIME * 1.5 + warp_wave * 2.2;
+	float phase_b = dot(swell, vec2(-0.62, 3.35)) + TIME * 1.15 + chop * 3.2;
+	float a = sin(phase_a);
+	float b = sin(phase_b);
+	float crest = smoothstep(0.76, 0.998, a);
+	float cross_crest = smoothstep(0.86, 0.999, b);
+	float flecks = smoothstep(0.81, 0.98, a * 0.54 + b * 0.46) * detail;
+	float glints = flecks * 0.78 + (crest * smoothstep(0.46, 0.86, chop) * 0.55
+		+ cross_crest * smoothstep(0.56, 0.91, warp_wave) * 0.34) * mix(0.28, 1.0, detail);
 	float deep_t = smoothstep(0.0, depth, -d0);
 	vec3 shallow = vec3(0.105, 0.61, 0.65) * mix(vec3(1.0), shallow_tint, 0.25);
-	vec3 deep = vec3(0.035, 0.28, 0.54) * mix(vec3(1.0), deep_tint, 0.25);
+	vec3 deep = vec3(0.022, 0.43, 0.54) * mix(vec3(1.0), deep_tint, 0.25);
 	vec3 water = mix(shallow, deep, deep_t);
 	water += vec3(0.13, 0.25, 0.28) * glints * (0.5 + glint_strength);
-	water *= 0.96 + 0.055 * (a + b);
+	water *= 0.98 + 0.019 * (a + b) + 0.18 * (warp_wave - 0.5);
 	float band = (1.0 - smoothstep(shallow_width - 0.3, shallow_width, -d)) * edge_w;
 	water = mix(water, shallow_band * 0.68, band * 0.32);
 	// ---- fake sky reflection (D79): a grazing sheen toward the current sky colours, rippled ----
 	vec3 view_dir = normalize(CAMERA_POSITION_WORLD - world_pos);
 	float fres = clamp((sky_grazing - view_dir.y) * sky_ramp, 0.0, 1.0);  // 0 near the camera -> 1 at the far edge
-	vec3 refl = reflect(-view_dir, vec3(0.0, 1.0, 0.0));
-	// The same wave field as the surface nudges the reflected direction so the sky reads as water.
-	vec2 sky_wob = vec2(vnoise(world_pos.xz * 1.1 + vec2(TIME * 0.12, 0.0)),
-			vnoise(world_pos.xz * 0.9 - vec2(0.0, TIME * 0.1))) * 2.0 - 0.5;
-	refl = normalize(refl + vec3(sky_wob.x, 0.0, sky_wob.y) * sky_wobble * 2.0);
+	fres = clamp(fres + sky_wobble * (a + b) * detail, 0.0, 1.0);
 	// Grazing rays (the far edge) reflect the sky, pulled toward the sun's own colour: a warm sunset
 	// sun makes the far edge orange/pink, while midday stays a light blue band. The sheen is 0 over
 	// the near two-thirds, so the pond keeps its saturated blue.
@@ -200,6 +203,15 @@ void fragment() {
 
 	float shore = smoothstep(-edge, edge, d) * edge_w;
 	vec3 land = sand * (0.84 + 0.16 * smoothstep(0.0, margin, d));
+	// Wide sandy north banks: vary the shelf without moving the collision edge.
+	if (body_count <= 1 && half_size.x > 35.0 && half_size.y > 35.0 && beach_edges.z > 0.5) {
+		float inland = p.y - (centre.y - half_size.y);
+		float shelf = inland + 1.35 * sin(p.x * 0.34) + 1.6 * (warp_wave - 0.5);
+		float shallows = 1.0 - smoothstep(1.2, 9.5, shelf);
+		water = mix(water, vec3(0.14, 0.74, 0.67), 0.72 * shallows);
+		float breaker = abs(shelf - 2.0 - 0.55 * sin(TIME * 1.6 + p.x * 0.65));
+		water += vec3(0.48, 0.63, 0.61) * (1.0 - smoothstep(0.06, 0.55, breaker)) * chop;
+	}
 	vec3 col = mix(water, land, shore);
 	float backwash = -0.14 - (0.5 + 0.5 * sin(TIME * 1.4 + warp_wave * 4.0)) * 0.32;
 	float foam_line = 1.0 - smoothstep(0.025, 0.16, abs(d - backwash));
@@ -208,10 +220,10 @@ void fragment() {
 
 	// Dynamic crossed-wave normal ripples so sun, moon, and streetlamps shimmer across the water.
 	float wet_mask = 1.0 - shore;
-	float ripple_x = cos(dot(at, vec2(2.10, 0.95)) - TIME * 1.5 + warp_wave * 2.2) * 0.055
-		- cos(dot(at, vec2(-1.06, 2.45)) + TIME * 1.15 + warp_wave * 1.9) * 0.035;
-	float ripple_z = cos(dot(at, vec2(2.10, 0.95)) - TIME * 1.5 + warp_wave * 2.2) * 0.028
-		+ cos(dot(at, vec2(-1.06, 2.45)) + TIME * 1.15 + warp_wave * 1.9) * 0.055;
+	float primary = cos(phase_a) * (0.3 + 0.7 * chop);
+	float secondary = cos(phase_b) * warp_wave;
+	float ripple_x = (primary * 0.047 - secondary * 0.019) * detail;
+	float ripple_z = (primary * 0.058 + secondary * 0.052) * detail;
 	NORMAL = normalize(NORMAL + vec3(ripple_x, 0.0, ripple_z) * wet_mask);
 
 	ALBEDO = col;

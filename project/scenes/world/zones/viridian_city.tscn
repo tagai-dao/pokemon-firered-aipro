@@ -289,6 +289,14 @@ max_alive = 2
 
 [node name="NPCs" type="Node3D" parent="." unique_id=1712232536]
 
+[node name="NPC_IndigoConductor" parent="NPCs" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3, 0, -130.45)
+npc_name = "Conductor"
+sprite_sheet = ExtResource("22")
+lines = PackedStringArray("Express service to INDIGO PLATEAU!")
+requires_flag = "indigo_welcome_done"
+story_event = "indigo_train_return"
+
 [node name="NPC_OldManSleepy" parent="NPCs" unique_id=363712938 instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -190.5)
 npc_name = "Old Man"

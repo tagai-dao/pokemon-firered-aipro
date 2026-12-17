@@ -691,6 +691,9 @@ func _apply_cast_scale() -> void :
 		sprite.pixel_size = float(_look.get("pixel_size", sprite.pixel_size))
 	_fit_look()
 	_refresh_model_visual()
+	if is_instance_valid(_model_visual):
+		_model_visual.set_cast_multiplier(cast_scale)
+		label.position.y = maxf(label.position.y, float(_model_visual.display_height) * cast_scale + 0.22)
 	if combat != null:
 
 		combat.jump_height = Dex.jump_height(look_species())
@@ -816,7 +819,7 @@ func _float_ground() -> void :
 
 func model_nameplate_anchor() -> Vector3:
 	if is_instance_valid(_model_visual) and _model_visual.visible:
-		return sprite.global_position + Vector3.UP * (float(_model_visual.display_height) * absf(sprite.scale.y) + 0.27)
+		return sprite.global_position + Vector3.UP * (float(_model_visual.display_height) * cast_scale * absf(sprite.scale.y) + 0.27)
 	return head_pos(0.25)
 
 
@@ -1788,6 +1791,9 @@ func _vfx():
 func sim(delta: float) -> void :
 	if flying or away:
 		velocity = Vector3.ZERO
+		if label != null and label.visible:
+			label.visible = false
+		hide_nameplate_now()
 		return
 	_physics_body(delta)
 	_landing_dust_tick()
@@ -1893,11 +1899,17 @@ func _physics_body(delta: float) -> void :
 
 	combat.tick_impact(delta)
 	_update_impact_shake()
-	if trainer_owned and label != null:
-		var bt: Node = _battle()
-		var hide_for_battle: bool = bt != null and bool(bt.in_battle)
-		if label.visible == hide_for_battle:
-			label.visible = not hide_for_battle
+	if label != null:
+		if trainer_owned:
+			var bt: Node = _battle()
+			var hide_lbl: bool = (bt != null and bool(bt.in_battle)) or _should_cull_world_label()
+			if label.visible == hide_lbl:
+				label.visible = not hide_lbl
+		elif _wild_nameplate != null and is_wild and mon != null:
+			if label.visible:
+				label.visible = false
+		elif label.visible and _should_cull_world_label():
+			label.visible = false
 	_style_a_body(delta)
 	_wind_body(delta)
 	_moon_body(delta)
@@ -3000,7 +3012,10 @@ func _pilot_logic() -> Vector3:
 	return want
 
 
+var _passing_time := 0.0
+
 func _follow_logic(delta: float) -> Vector3:
+	_passing_time = maxf(0.0, _passing_time - delta)
 
 	var player = get_tree().get_first_node_in_group("player")
 	if player == null:
@@ -3079,6 +3094,25 @@ func _follow_logic(delta: float) -> Vector3:
 
 	var lead: = _trail_lead()
 	var target: Vector3 = player.trail_point(lead)
+	# A reversal puts the old trail directly in the trainer's path. Sidestep
+	# until the trainer passes, then reacquire the trail behind them.
+	var travel := Vector3(player.velocity.x, 0.0, player.velocity.z)
+	if travel.length_squared() > 1.0:
+		var forward := travel.normalized()
+		var lateral := Vector3(-forward.z, 0.0, forward.x)
+		var offset: Vector3 = global_position - player.global_position
+		var ahead := forward.dot(offset)
+		var side := lateral.dot(offset)
+		# After a U-turn the recorded path doubles back for a few frames.
+		# Stay in the passing lane instead of chasing the old outbound leg.
+		var trail_delta: Vector3 = target - player.global_position
+		if _passing_time > 0.0 and ahead < -0.12 and ahead > -lead - 1.2 and absf(side) < 1.4 and absf(trail_delta.dot(lateral)) < 0.1:
+			var rejoin := smoothstep(lead, lead + 1.2, -ahead)
+			target = (player.global_position + lateral * side * 0.85).lerp(target, maxf(rejoin, 1.0 - smoothstep(0.0, 0.32, _passing_time)))
+		if ahead > -0.12 and ahead < 1.9 and absf(side) < 0.85 and absf(offset.y) < 0.65:
+			_passing_time = 0.95
+			var sign_side := signf(side) if absf(side) > 0.04 else (1.0 if follow_slot % 2 == 0 else -1.0)
+			target = player.global_position + lateral * sign_side * 1.25 - forward * 0.25
 
 
 
@@ -3649,6 +3683,43 @@ func hide_nameplate_now() -> void :
 		_wild_nameplate.visible = false
 
 
+func _dialogue_active() -> bool:
+	if Game.talking:
+		return true
+	var h := Dialogue.hud()
+	return h != null and h.has_method("is_dialog_open") and bool(h.is_dialog_open())
+
+
+var _measured_name := ""
+var _name_half_extent := Vector3.ZERO
+
+func _should_cull_world_label() -> bool:
+	if _dialogue_active():
+		return true
+	if is_inside_tree():
+		var cam := get_viewport().get_camera_3d()
+		if cam != null and cam.global_position.distance_squared_to(global_position) > 144.0:
+			return true
+		if cam != null and trainer_owned and is_instance_valid(label):
+			var center := label.global_position
+			if cam.is_position_behind(center):
+				return true
+			# Billboards face the camera. Use their projected size rather than the creature origin.
+			if label.text != _measured_name:
+				_measured_name = label.text
+				var font: Font = label.font if label.font != null else ThemeDB.fallback_font
+				var extent := font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.font_size)
+				extent += Vector2.ONE * (2.0 * label.outline_size)
+				_name_half_extent = Vector3(extent.x, extent.y, 0.0) * (0.5 * label.pixel_size)
+			var half_size := _name_half_extent * label.global_transform.basis.get_scale().abs()
+			var right := cam.global_basis.x * half_size.x
+			var up := cam.global_basis.y * half_size.y
+			var safe := get_viewport().get_visible_rect().grow(-6.0 if label.visible else -14.0)
+			if not safe.has_point(cam.unproject_position(center - right + up)) or not safe.has_point(cam.unproject_position(center + right - up)):
+				return true
+	return false
+
+
 func refresh_label() -> void :
 	hide_nameplate_now()
 	if label == null:
@@ -3659,7 +3730,8 @@ func refresh_label() -> void :
 	var g: Node = _battle()
 	if trainer_owned:
 		label.text = npc_name
-		label.visible = not (g != null and g.in_battle)
+		var hide_lbl: bool = (g != null and g.in_battle) or _should_cull_world_label()
+		label.visible = not hide_lbl
 		return
 	var in_fight: = mode == Mode.BATTLE_AI or mode == Mode.PLAYER or mode == Mode.REMOTE or mode == Mode.DUMMY
 
@@ -3686,6 +3758,8 @@ func refresh_label() -> void :
 			_wild_nameplate.update_mon(mon)
 			_wild_nameplate.requested = label.visible
 			label.visible = false
+	if label.visible and _should_cull_world_label():
+		label.visible = false
 
 
 
@@ -3764,13 +3838,12 @@ func _refresh_model_visual() -> void:
 		sprite.remove_child(_model_visual)
 		_model_visual.queue_free()
 	var visual := preload("res://scripts/aipro_model_visual.gd")
-	var height := visual.pokemon_height(form, look_height())
+	var height := visual.pokemon_height(form, float(_look_base.get("visible_m", 1.0)))
 	_model_visual = visual.attach(sprite, form, height, _model_shiny, false, str(card.get("edition","")))
 	if is_instance_valid(_model_visual):
 		_model_visual.set_enabled(true)
 		_model_visual.dress_collection(str(card.get("edition","")), token)
 		_model_visual.pose(facing, &"Idle", 1.0)
-		label.position.y = maxf(label.position.y, height + 0.22)
 
 
 func _shrink_visual(amount: float) -> void:
@@ -3793,9 +3866,18 @@ func pose_story_flight(opacity: float, delta: float) -> void:
 func _update_model_visual(delta: float, moving: bool) -> void:
 	if not is_instance_valid(_model_visual):
 		return
+	var sight := Vector4.ZERO
+	if Battle.in_battle and is_instance_valid(Battle.partner) and Battle.partner != self and is_in_group("combatant"):
+		var lead: Node3D = Battle.partner
+		if lead.is_inside_tree() and global_position.distance_squared_to(lead.global_position) < 9.0:
+			var height := clampf(lead.model_nameplate_anchor().y - lead.global_position.y - 0.27, 0.35, 2.5)
+			var center := lead.global_position + Vector3.UP * (height * 0.54)
+			sight = Vector4(center.x, center.y, center.z, height * 0.57)
+	_model_visual.protect_fighter(sight, Battle.in_battle and Battle.partner == self)
 	var clip := &"Idle"
 	if moving:
-		clip = &"Run" if combat.sprinting else &"Walk"
+		var catching_up := is_in_group("companion") and not Battle.in_battle and Vector2(velocity.x, velocity.z).length_squared() > 25.0
+		clip = &"Run" if combat.sprinting or catching_up else &"Walk"
 	var progress := -1.0
 	if _pmd_anim in ["Fly", "Hover", "Soar"]:
 		clip = &"Fly"
@@ -4526,6 +4608,9 @@ func _water_visual(delta: float, moving: bool) -> void :
 		flop = absf(sin(_water_t * 9.0)) * h * 0.28
 	sink += combat.dig_sink_m()
 	sprite.offset.y = base_y - (sink - flop) / px
+	if is_instance_valid(_model_visual):
+		# A Sprite3D pixel offset does not affect its 3D children.
+		_model_visual.position.y = -sink if contact and combat.swimmer else 0.0
 	_water_ripple(s)
 	if _swim_wake == null and s != Water.Surface.GROUND and combat.swimmer:
 		_swim_wake = SwimWake.new()

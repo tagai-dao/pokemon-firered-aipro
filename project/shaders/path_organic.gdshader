@@ -18,6 +18,7 @@ uniform float biome_strength = 0.0;
 uniform vec2 biome_z = vec2(-350.0, -383.0);
 uniform float edge_depth = 0.0;
 uniform float edge_warp = 0.0;
+uniform vec4 garden_bounds = vec4(0.0);
 uniform bool baked_contour = false;
 uniform int end_count = 0;
 uniform vec4 path_ends[8]; // centre xz, outward direction xz
@@ -64,9 +65,10 @@ void fragment() {
 	}
 	// Smooth organic dither fade into the lawn without chunky pixel blocks.
 	if (dirt_noise(world_pos.xz * 18.0 + 47.0) > end_fade) { discard; }
-	// Fine organic grass-over-edge transition.
-	float blade = dirt_noise(world_pos.xz * vec2(12.0, 8.0));
-	if (m < 0.44 + blade * 0.14) {
+	// Fine organic grass-over-edge transition with widened noisy feather.
+	float blade = dirt_noise(world_pos.xz * vec2(11.0, 7.5));
+	float edge_cut = 0.38 + blade * 0.22;
+	if (m < edge_cut) {
 		discard;
 	}
 	vec3 c = mix(dirt_color(world_pos.xz), path_tint, path_mix);
@@ -80,8 +82,10 @@ void fragment() {
 		vec3 t_main = texture(albedo_tex, p_uv).rgb;
 		vec3 t_alt = texture(albedo_tex, p_uv_rot).rgb;
 		vec3 tex_c = mix(t_main, t_alt, anti * 0.32);
-		// Blend crisp 1024x1024 gravel/earth texture with macro dirt variation while keeping rich brightness.
-		c = mix(c * tex_c * 1.38, tex_c * path_tint, path_mix * 0.5);
+		// Preserve crisp gravel/earth micro-detail without doubling orange chroma.
+		float tex_luma = dot(tex_c, vec3(0.299, 0.587, 0.114));
+		vec3 tex_bal = mix(vec3(tex_luma), tex_c, 0.42);
+		c = mix(c * (0.60 + tex_bal * 0.80), tex_c * path_tint, path_mix * 0.5);
 		vec2 step_uv = vec2(0.0022, 0.0);
 		tex_h = dot(t_main, vec3(0.299, 0.587, 0.114));
 		gx = dot(texture(albedo_tex, p_uv + step_uv.xy).rgb, vec3(0.299, 0.587, 0.114)) - tex_h;
@@ -91,7 +95,18 @@ void fragment() {
 		float biome = smoothstep(0.0, 1.0, clamp((biome_z.x - world_pos.z) / max(biome_z.x - biome_z.y, 0.01), 0.0, 1.0)) * biome_strength;
 		c = mix(c, vec3(dot(c, vec3(0.299, 0.587, 0.114))) * vec3(1.08, 1.04, 0.96), biome * 0.8);
 	}
-	ALBEDO = c * mix(0.86, 1.0, smoothstep(0.3, 0.8, m));
+	// Soft grassy-earth transition along the path border so grass blends organically into sunlit sandy ochre.
+	float border_blend = 1.0 - smoothstep(edge_cut, edge_cut + 0.34, m);
+	vec3 grass_edge = vec3(0.145, 0.355, 0.056);
+	float garden = 0.0;
+	if (garden_bounds.z > garden_bounds.x) {
+		vec2 edge = min(world_pos.xz - garden_bounds.xy, garden_bounds.zw - world_pos.xz);
+		garden = smoothstep(0.0, 5.5, min(edge.x, edge.y));
+		c += vec3(0.114, 0.128, 0.119) * garden * (0.84 + 0.32 * tex_h);
+		grass_edge += vec3(0.048, 0.105, 0.016) * garden;
+	}
+	vec3 path_lit = c * mix(0.84, 1.12, smoothstep(0.32, 0.85, m));
+	ALBEDO = mix(path_lit, grass_edge, border_blend * 0.44 * (1.0 - path_mix));
 	if (edge_depth > 0.0) {
 		float connected = 0.0;
 		for (int i = 0; i < 8; i++) {
@@ -102,13 +117,32 @@ void fragment() {
 				connected = 1.0;
 			}
 		}
-		// A recessed inner rim: ambient shadow under the grass, then a soft recovery inward.
+		// A recessed inner rim: gentle ambient shadow under the grass, then a soft recovery inward.
 		float inner = min(min(road_mask(world_pos.xz + vec2(0.24, 0.0)), road_mask(world_pos.xz - vec2(0.24, 0.0))),
 			min(road_mask(world_pos.xz + vec2(0.0, 0.24)), road_mask(world_pos.xz - vec2(0.0, 0.24))));
 		float recess = (1.0 - smoothstep(0.25, 0.96, inner)) * smoothstep(0.3, 0.8, m);
-		ALBEDO *= 1.0 - recess * edge_depth * 0.55 * end_fade * (1.0 - connected);
-		float lip = (1.0 - smoothstep(0.36, 0.68, m)) * 0.07;
-		ALBEDO += vec3(0.20, 0.25, 0.09) * lip;
+		float rim = end_fade * (1.0 - connected);
+		float verge = garden * rim * (1.0 - path_mix);
+		if (verge > 0.0 && inner < 0.99) {
+			// Pallet Town's baked contour is only four texels per metre. Combine
+			// both samples so the grass can reach past the first solid road texel.
+			float verge_depth = mix(m, inner, 0.56);
+			float density = smoothstep(0.24, 0.76, dirt_noise(world_pos.xz * 0.83 + 9.3));
+			float clump = dirt_noise(world_pos.xz * 3.2 + 71.5);
+			float reach = 0.24 + 0.22 * density + 0.15 * clump + (blade - 0.5) * 0.26;
+			float tip = verge_depth - reach;
+			float grass = 1.0 - smoothstep(-0.09, 0.13, tip);
+			vec3 leaves = grass_edge * (0.68 + 0.34 * clump) + vec3(0.062, 0.085, 0.018) * blade;
+			// Intermediate worn turf under the blades, fading into bare sand.
+			float fringe = (1.0 - smoothstep(0.0, 0.32, tip)) * (1.0 - smoothstep(0.80, 0.99, inner));
+			ALBEDO = mix(ALBEDO, leaves, verge * fringe * 0.45);
+			// Fade the soil shadow inward from each tuft, following its outline.
+			float shade = 1.0 - smoothstep(0.0, 0.26, tip);
+			ALBEDO = mix(ALBEDO * (1.0 - shade * verge * 0.12), leaves, grass * verge);
+		}
+		ALBEDO *= 1.0 - recess * edge_depth * 0.22 * rim * (1.0 - verge);
+		float lip = (1.0 - smoothstep(0.36, 0.72, m)) * 0.10;
+		ALBEDO += vec3(0.11, 0.24, 0.05) * lip;
 	}
 	// Crisp PBR normal relief driven by the 1024x1024 pebble/gravel texture gradient.
 	NORMAL = normalize(NORMAL + vec3(-gx * 2.8, 0.0, -gz * 2.8));

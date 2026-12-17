@@ -58,6 +58,17 @@ func _scan_maps() -> Array:
 
 
 
+# Web region packs can mount after the initial directory scan. Keep the openings
+# across zone unloads, just as the initial scan does in native builds.
+func include_water(rects: Array) -> void:
+	var merged := holes.duplicate()
+	for rect: Rect2 in rects:
+		if not merged.has(rect):
+			merged.append(rect)
+	if merged.size() != holes.size():
+		set_holes(merged)
+
+
 func set_holes(rects: Array) -> void :
 	_hole_count = rects.size()
 	holes = rects.duplicate()

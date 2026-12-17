@@ -6,10 +6,10 @@ render_mode unshaded, blend_mul, depth_draw_never, cull_disabled;
 global uniform vec2 wind_dir;
 global uniform float wind_time;
 
-uniform float cloud_scale = 0.018;
-uniform float cloud_speed = 1.5;      // metres per second the clouds travel
-uniform float coverage = 0.30;
-uniform float darken = 0.18;
+uniform float cloud_scale = 0.020;
+uniform float cloud_speed = 1.4;      // metres per second the clouds travel
+uniform float coverage = 0.34;
+uniform float darken = 0.16;
 
 varying vec3 world_pos;
 
@@ -32,5 +32,8 @@ void fragment() {
 	float radial = length(UV * 2.0 - vec2(1.0));
 	float edge_fade = 1.0 - smoothstep(0.28, 0.85, radial);
 	float cloud = smoothstep(0.5 - coverage * 0.5, 0.5 + coverage * 0.5, n) * edge_fade;
-	ALBEDO = vec3(1.0 - darken * cloud);
+	float dapple = smoothstep(0.35, 0.78, noise(world_pos.xz * 0.14 - wd * (wind_time * 0.25))) * edge_fade * 0.04;
+	float shade = clamp(darken * cloud + dapple, 0.0, 0.24);
+	// Soft cool-sky shadow tint so drifting clouds & dappled shade never look muddy grey.
+	ALBEDO = vec3(1.0 - shade, 1.0 - shade * 0.92, 1.0 - shade * 0.78);
 }

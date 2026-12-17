@@ -453,8 +453,8 @@ func _flash() -> void :
 	l.light_color = Color(1.0, 0.97, 0.8)
 	l.light_energy = 9.0
 	l.omni_range = 18.0
-	l.global_position = _center + Vector3(0.0, 2.5, 0.0)
 	add_child(l)
+	l.global_position = _center + Vector3(0.0, 2.5, 0.0)
 	var tw: = create_tween()
 	tw.tween_property(l, "light_energy", 0.0, 0.35)
 	tw.finished.connect( func(): if is_instance_valid(l): l.queue_free())

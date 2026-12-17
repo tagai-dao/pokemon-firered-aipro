@@ -75,6 +75,14 @@ static func release_scene_cache() -> void:
 	_cells.clear()
 
 
+static func register_sight_prop(inst: Node3D) -> void:
+	var box := bounds(inst)
+	if not box.has_volume():
+		return
+	inst.set_meta("sight_bounds", box)
+	register_fader(inst, Rect2(Vector2(box.position.x, box.position.z), Vector2(box.size.x, box.size.z)))
+
+
 static func register_fader(n: Node3D, rect: Rect2) -> void :
 	var a: = Vector2i(floori(rect.position.x / CELL), floori(rect.position.y / CELL))
 	var b: = Vector2i(floori(rect.end.x / CELL), floori(rect.end.y / CELL))
@@ -482,6 +490,8 @@ static func place(parent: Node, id: String, pos: Vector3, opts: = {}) -> Node3D:
 	if body != null and opts.has("collide_layer"):
 		body.collision_layer = int(opts["collide_layer"])
 	match String(opts.get("fade", "")):
+		"sight":
+			register_sight_prop(inst)
 		"occluder":
 			var bb: = bounds(inst)
 			var r: = Rect2(bb.position.x, bb.position.z, bb.size.x, bb.size.z)
@@ -511,6 +521,8 @@ static func place(parent: Node, id: String, pos: Vector3, opts: = {}) -> Node3D:
 			inst.set_meta("height", bb2.size.y)
 			inst.set_meta("back_z", bb2.position.z)
 			register_fader(inst, Rect2(bb2.position.x, bb2.position.z, bb2.size.x, bb2.size.z))
+	if id in ["pallet_kit/bench", "pallet_kit/lamp", "viridian_kit/lamp", "pewter_kit/lamp"]:
+		register_sight_prop(inst)
 	if id == "town/lantern" or bool(opts.get("light", false)):
 		_lantern_light(parent, inst, id in ["pallet_kit/lamp", "viridian_kit/lamp", "pewter_kit/lamp"], bool(opts.get("lamp_fireflies", false)), id == "pewter_kit/lamp", id == "viridian_kit/lamp", DOCK_LANTERN.get(id, Vector3.INF))
 	if id in ["viridian_kit/market_stall", "pewter_kit/market_stall", "cerulean_kit/market_stall", "cerulean_kit/market_stall_lavender", "cerulean_kit/market_stall_vermilion", "cerulean_kit/market_stall_fuchsia"]:

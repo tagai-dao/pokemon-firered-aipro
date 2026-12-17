@@ -30,6 +30,12 @@ def main():
     parser.add_argument('--source', type=Path, required=True)
     args = parser.parse_args()
     chars = set(range(32, 127))
+    # Public names need common characters even when absent from authored dialogue.
+    # Include both levels of GB2312 Han characters and kana, not the whole CJK font.
+    for lead in range(0xB0, 0xF8):
+        for trail in range(0xA1, 0xFF):
+            chars.update(map(ord, bytes((lead, trail)).decode('gb2312', errors='ignore')))
+    chars.update(range(0x3041, 0x3100))
     for path in (ROOT / 'project/data/i18n').glob('*.json'):
         for text in strings(json.loads(path.read_text())):
             chars.update(map(ord, text))

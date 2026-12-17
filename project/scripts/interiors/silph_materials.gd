@@ -12,8 +12,20 @@ static func make(color: Color, kind: int) -> ShaderMaterial:
 	return material
 
 static func bind_bounds(mesh: MeshInstance3D) -> void :
-	if mesh.material_override is ShaderMaterial and mesh.material_override.shader == SHADER:
-		mesh.set_instance_shader_parameter("half_extents", mesh.mesh.get_aabb().size * 0.5)
+	var source := mesh.material_override as ShaderMaterial
+	if source == null or source.shader != SHADER or mesh.mesh == null:
+		return
+	# WebGL has a small shared instance-uniform pool. Cache dimensions on
+	# the source material so the cache lives only as long as its scene.
+	var half_size := mesh.mesh.get_aabb().size * 0.5
+	if not source.has_meta(&"dimension_variants"):
+		source.set_meta(&"dimension_variants", {})
+	var variants: Dictionary = source.get_meta(&"dimension_variants")
+	if not variants.has(half_size):
+		var variant := make(source.get_shader_parameter("base_color"), source.get_shader_parameter("surface_kind"))
+		variant.set_shader_parameter("half_extents", half_size)
+		variants[half_size] = variant
+	mesh.material_override = variants[half_size]
 
 func _ready() -> void :
 	var steel: = make(Color(0.16, 0.23, 0.28), 0)

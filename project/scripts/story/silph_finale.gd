@@ -23,12 +23,16 @@ const MUSIC_KEY: = "silph_finale"
 const FLAG_DONE: = "silph_finale_won"
 const FLAG_SHOWDOWN: = "viridian_final_showdown_unlocked"
 const ROCKET_SPEAKERS: = {"GIOVANNI": "Giovanni", "KOGA": "Koga", "LT. SURGE": "Surge", "SABRINA": "Sabrina"}
+const SPEAKER_NAMES := {
+	"GIOVANNI": "Giovanni", "KOGA": "Koga", "LT. SURGE": "Lt. Surge", "SABRINA": "Sabrina",
+	"BROCK": "Brock", "MISTY": "Misty", "ERIKA": "Erika", "GREEN": "Trainer Green",
+}
 const OPENING: = [
-	["GIOVANNI", ["So... you made it to the top, RED.", "You crossed Kanto collecting badges. Proof that powerful Pokemon would obey you.", "Silph has helped us take that principle one step further. Soon, the entire world will obey Team Rocket."]], 
+	["GIOVANNI", ["So... you made it to the top, {PLAYER}.", "You crossed Kanto collecting badges. Proof that powerful Pokemon would obey you.", "Silph has helped us take that principle one step further. Soon, the entire world will obey Team Rocket."]],
 	["KOGA", ["A world without discipline is a world of weakness. We will give it order."]], 
 	["LT. SURGE", ["You can argue with an army, kid. Try arguing with a thunderstorm!"]], 
 	["SABRINA", ["Ice, lightning, fire... three minds bound to one command. No one will be able to resist."]], 
-	["GIOVANNI", ["Articuno. Zapdos. Moltres. With their power, even the sky belongs to us.", "You should have stayed downstairs."]], 
+	["GIOVANNI", ["Articuno. Zapdos. Moltres. With their power, even the sky belongs to us.", "You should have stayed downstairs."]],
 ]
 
 var arena: Node3D
@@ -63,6 +67,9 @@ var _partition_cutaway: = false
 var _partition: Array[GeometryInstance3D] = []
 var _corridor_sign: Label3D
 
+func _interaction_key() -> String:
+	return "A" if Controls.is_touch() else Controls.key_label("interact")
+
 func _ready() -> void :
 	arena = get_parent()
 	auto = OS.get_cmdline_user_args().has("--auto-finale")
@@ -96,7 +103,8 @@ func _ready() -> void :
 	arena.player.face_toward(Vector3(12, 0, 10.3))
 	_elevator(true)
 	_objective = Label.new()
-	_objective.text = "SILPH CO. / EXECUTIVE FLOOR\nFollow the corridor to the laboratory.\n(Press %s at the lift to go back down.)" % Controls.key_label("interact")
+	_objective.add_theme_font_override("font", UiKit.body_font())
+	_objective.text = tr("SILPH CO. / EXECUTIVE FLOOR\nFollow the corridor to the laboratory.\n(Press %s at the lift to go back down.)") % _interaction_key()
 	_objective.position = Vector2(24, 24)
 	hud.add_child(_objective)
 	if Game.flags.get(FLAG_DONE, false) and not _rental:
@@ -110,7 +118,7 @@ func _ready() -> void :
 		for bird in arena.birds:
 			bird.hide()
 		_set_stage("won")
-		_objective.text = "Giovanni awaits at VIRIDIAN CITY GYM.\nThe lift is open: press %s beside it to go back down to 10F." % Controls.key_label("interact")
+		_objective.text = tr("Giovanni awaits at VIRIDIAN CITY GYM.\nThe lift is open: press %s beside it to go back down to 10F.") % _interaction_key()
 	else:
 		Audio.push_music(MUSIC_KEY, "music/silph_finale_approach", 1.5)
 	if Game.flags.get("_silph_battle_checkpoint", false):
@@ -134,14 +142,14 @@ func _prepare_battle_checkpoint() -> void :
 	arena.green.show()
 	arena.blue.position = Vector3(TRAINER_X, 0, -4.5)
 	arena.green.position = Vector3(TRAINER_X, 0, 4.5)
-	arena.blue.frame = 9
-	arena.green.frame = 9
+	_stand(arena.blue, 3)
+	_stand(arena.green, 3)
 	for b in arena.birds:
 		b.hide()
 	_hold_camera()
 	Game.cutscene = false
 	arena.player.controls_enabled = true
-	_objective.text = "SILPH CO. / ROOFTOP\nPress %s to start the legendary battle." % Controls.key_label("interact")
+	_objective.text = tr("SILPH CO. / ROOFTOP\nPress %s to start the legendary battle.") % _interaction_key()
 	_set_stage("retry")
 
 func _set_stage(value: String) -> void :
@@ -156,16 +164,19 @@ func _build_corridor() -> void :
 	var wall: Material = arena._structure(Color(0.29, 0.37, 0.4), 2)
 	var trim: Material = arena._structure(Color(0.16, 0.23, 0.28), 0)
 	var light: Material = arena._material(Color(0.6, 0.82, 0.9), 0.7)
-	arena._box(corridor, Vector3(0, 0.015, 10.2), Vector3(31.5, 0.025, 5.2), arena._material(Color(0.13, 0.19, 0.21)))
+	arena._box(corridor, Vector3(0, 0.015, 10.2), Vector3(31.5, 0.025, 5.2), arena.floor_material)
 
 	for side in [-1.0, 1.0]:
 		_partition.append(arena._box(corridor, Vector3(side * 8.8, 1.55, LAB_ENTRANCE.z), Vector3(14.4, 3.1, 0.35), wall, true))
-		arena._box(corridor, Vector3(side * 8.8, 0.25, LAB_ENTRANCE.z + 0.2), Vector3(14.4, 0.09, 0.04), light)
+		var strips := [Vector2(-16, -1.6)] if side < 0 else [Vector2(1.6, 10.9), Vector2(13.1, 16)]
+		for span: Vector2 in strips:
+			_partition.append(arena._box(corridor, Vector3((span.x + span.y) * 0.5, 0.25, LAB_ENTRANCE.z + 0.2), Vector3(span.y - span.x, 0.09, 0.04), light))
 		_partition.append(arena._box(corridor, Vector3(side * 1.7, 0.85, LAB_ENTRANCE.z + 0.05), Vector3(0.18, 1.7, 0.5), trim, true))
 	_partition.append(arena._box(corridor, Vector3(0, 2.4, LAB_ENTRANCE.z), Vector3(3.2, 1.4, 0.35), wall, true))
 	var sign: = Label3D.new()
 	_corridor_sign = sign
-	sign.text = "LABORATORY"
+	sign.text = tr("LABORATORY")
+	sign.font = UiKit.body_font()
 	sign.font_size = 32
 	sign.pixel_size = 0.007
 	sign.position = Vector3(0, 2.3, LAB_ENTRANCE.z + 0.2)
@@ -190,7 +201,7 @@ func _reveal_laboratory() -> void :
 	if lab_revealed:
 		return
 	lab_revealed = true
-	_objective.text = "SILPH CO. / LABORATORY"
+	_objective.text = tr("SILPH CO. / LABORATORY")
 	var tween: = create_tween()
 	tween.tween_method( func(value: float): lab_fog.set_shader_parameter("reveal", value), 0.0, 1.0, 1.1).set_trans(Tween.TRANS_SINE)
 	await tween.finished
@@ -200,10 +211,9 @@ func _reveal_laboratory() -> void :
 
 func _cut_away_partition() -> void :
 	_partition_cutaway = true
-	var tween: = create_tween().set_parallel(true)
 	for piece in _partition:
 		piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		tween.tween_property(piece, "transparency", 0.92, 0.3)
+		piece.hide()
 	_corridor_sign.hide()
 
 func _build_elevator() -> void :
@@ -228,7 +238,8 @@ func _build_elevator() -> void :
 		_elevator_doors.append(arena._box(root, Vector3(x, 0.625, 7.66), Vector3(0.48, 1.25, 0.08), doors, true))
 	arena._box(root, Vector3(12.88, 0.85, 7.74), Vector3(0.12, 0.22, 0.06), panel)
 	var label: = Label3D.new()
-	label.text = "11F"
+	label.text = tr("11F")
+	label.font = UiKit.body_font()
 	label.font_size = 28
 	label.position = Vector3(12, 1.65, 7.76)
 	label.pixel_size = 0.006
@@ -266,7 +277,7 @@ func _process(delta: float) -> void :
 		_follow_camera()
 		if not lab_revealed and absf(arena.player.position.x) < 1.7 and arena.player.position.z <= LAB_ENTRANCE.z + 1.8:
 			_reveal_laboratory()
-		if lab_revealed and not _partition_cutaway and arena.player.position.z < LAB_ENTRANCE.z + 0.4:
+		if lab_revealed and not _partition_cutaway and arena.player.position.z < LAB_ENTRANCE.z + 1.2:
 			_cut_away_partition()
 		if lab_reveal_complete and absf(arena.player.position.x) < 2.2 and arena.player.position.z < 6.5 and arena.player.position.z > 2:
 			confrontation()
@@ -284,10 +295,17 @@ func _process(delta: float) -> void :
 		_legend_ai(delta)
 
 
+func _stand(sprite: Sprite3D, row: int) -> void :
+	sprite.frame = row * sprite.hframes
+	var model := sprite.get_node_or_null("AIPROModel") as Node3D
+	if model != null:
+		model.pose([Vector3.BACK, Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD][row], &"Idle", 1.0)
+
+
 func _follow_camera() -> void :
 	var focus: Vector3 = arena.player.position + Vector3(0, 0.6, 0)
 	focus.x = clampf(focus.x, -12, 12)
-	focus.z = minf(focus.z, 6.5)
+	focus.z = minf(focus.z, 8.7)
 	arena.camera.fov = 35.0
 	arena.camera.position = focus + arena.GAME_CAMERA_OFFSET
 	arena.camera.look_at(focus)
@@ -296,11 +314,14 @@ func _follow_camera() -> void :
 func _update_lift_prompt() -> void :
 	var near: bool = stage in ["arrival", "won"] and not _lift_busy and not Battle.in_battle and not hud.is_dialog_open()\
 	and _near_lift()
-	if near:
+	var retry: bool = stage == "retry" and not Battle.in_battle and not hud.is_dialog_open()
+	if near or retry:
+		_lift_anchor.verb = tr("Fight") if retry else tr("Lift")
+		_lift_anchor.position = arena.player.position if retry else Vector3(ELEVATOR.x, 0.0, 7.9)
 		hud.show_interact_prompt(_lift_anchor)
 	elif _lift_prompt_on:
 		hud.hide_interact_prompt()
-	_lift_prompt_on = near
+	_lift_prompt_on = near or retry
 
 func _near_lift() -> bool:
 	return Vector2(arena.player.position.x - ELEVATOR.x, arena.player.position.z - ELEVATOR.z).length() <= LIFT_REACH
@@ -313,7 +334,7 @@ func _use_elevator() -> void :
 	_lift_busy = true
 	arena.player.controls_enabled = false
 
-	var choices: Array = [{"id": "10", "label": "10F"}, {"id": "cancel", "label": "CANCEL"}]
+	var choices: Array = [{"id": "10", "label": tr("10F")}, {"id": "cancel", "label": "CANCEL"}]
 	var chosen: String = await hud.ask_choice("SILPH ELEVATOR", "Which floor?", choices)
 	if chosen == "" or chosen == "cancel":
 		arena.player.controls_enabled = true
@@ -353,9 +374,15 @@ func _say(speaker: String, lines: Array) -> void :
 		actor = arena.green
 	if actor != null:
 		var direction: Vector3 = arena.player.global_position - actor.global_position
-		actor.frame = arena.SpriteLook.facing_row(Vector2(direction.x, direction.z), 0) * actor.hframes
+		_stand(actor, arena.SpriteLook.facing_row(Vector2(direction.x, direction.z), 0))
 		arena.player.face_toward(actor.global_position)
-	hud.open_dialog(speaker, PackedStringArray(lines))
+	# Actor IDs control staging. Only localize the name shown on the dialogue card.
+	var display_name := speaker
+	if speaker == "BLUE":
+		display_name = Game.state.rival_name
+	elif TranslationServer.get_locale() == "zh_CN":
+		display_name = LocalLanguage.text(SPEAKER_NAMES.get(speaker, speaker))
+	hud.open_dialog(display_name, PackedStringArray(lines))
 	await hud.dialog_closed
 
 func confrontation() -> void :
@@ -374,8 +401,8 @@ func confrontation() -> void :
 		await _say(beat[0], beat[1])
 	_set_stage("reinforcements")
 	await _arrive_rivals()
-	await _say("BLUE", ["RED! You weren't planning to take all the credit, were you?", "We're helping you stop Team Rocket. Try to keep up!"])
-	await _say("GREEN", ["You're not facing them alone, RED. We'll finish this together."])
+	await _say("BLUE", ["{PLAYER}! You weren't planning to take all the credit, were you?", "We're helping you stop Team Rocket. Try to keep up!"])
+	await _say("GREEN", ["You're not facing them alone, {PLAYER}. We'll finish this together."])
 	await _say("GIOVANNI", ["Three children. How touching.", "Leaders. Your badges. Let us show them what real power looks like."])
 	_set_stage("badge_activation")
 	await _frame_tubes()
@@ -394,7 +421,7 @@ func confrontation() -> void :
 	arena.player.controls_enabled = false
 	await _say("BLUE", ["He blew the whole roof off! Those things are out of control!"])
 	await _say("GREEN", ["They're fighting the machine's command. We have to break its hold on them!"])
-	await _say("BLUE", ["One at a time, RED! Switch in when yours goes down. We'll hold the left side!"])
+	await _say("BLUE", ["One at a time, {PLAYER}! Switch in when yours goes down. We'll hold the left side!"])
 	Game.cutscene = false
 	running = false
 	await start_fight()
@@ -417,13 +444,13 @@ func _arrive_rivals() -> void :
 		walk.tween_property(sprite, "position", Vector3(-2 if i == 0 else 2, 0, 5), 0.4)
 		await walk.finished
 		_walkers.erase(sprite)
-		sprite.frame = 3 * sprite.hframes
+		_stand(sprite, 3)
 	await _elevator(false)
 
 func _frame_tubes() -> void :
 	var from_position: Vector3 = arena.camera.position
 	var from_focus: Vector3 = arena.AIM_CLOSE
-	var target: Vector3 = arena.AIM_WIDE + arena.GAME_CAMERA_OFFSET * 1.65
+	var target: Vector3 = arena.AIM_WIDE + arena.GAME_CAMERA_OFFSET * 2.05
 	var tween: = create_tween()
 	tween.tween_method( func(weight: float):
 		arena.camera.position = from_position.lerp(target, weight)
@@ -442,7 +469,11 @@ func _show_badges() -> void :
 		var medal: MeshInstance3D = arena._cylinder(badge, Vector3.ZERO, 0.22, 0.07, arena._material(color, 2))
 		medal.rotation_degrees.x = 70
 		var label: = Label3D.new()
-		label.text = ["SOUL", "THUNDER", "MARSH", "EARTH"][i]
+		label.font = UiKit.body_font()
+		if TranslationServer.get_locale() == "zh_CN":
+			label.text = tr(["Soul Badge", "Thunder Badge", "Marsh Badge", "Earth Badge"][i])
+		else:
+			label.text = ["SOUL", "THUNDER", "MARSH", "EARTH"][i]
 		label.position.y = 0.35
 		label.pixel_size = 0.006
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -563,7 +594,7 @@ func start_fight() -> void :
 		return
 	var healthy: = _healthy_slots()
 	if healthy.is_empty():
-		await _say("GREEN", ["We need a healthy Pokemon on your side, RED. Heal your team, then talk to us."])
+		await _say("GREEN", ["We need a healthy Pokemon on your side, {PLAYER}. Heal your team, then talk to us."])
 		_set_stage("retry")
 		arena.player.controls_enabled = true
 		return
@@ -583,8 +614,8 @@ func start_fight() -> void :
 	arena.player.face_toward(Vector3(FOE_X, 0, 0))
 	arena.blue.position = Vector3(TRAINER_X, 0, -4.5)
 	arena.green.position = Vector3(TRAINER_X, 0, 4.5)
-	arena.blue.frame = 9
-	arena.green.frame = 9
+	_stand(arena.blue, 3)
+	_stand(arena.green, 3)
 	var level: = 0
 	for i in healthy:
 		level += int(Game.party[i].level)
@@ -649,8 +680,8 @@ func _battle_started(_lead, _foe) -> void :
 		Battle.partner.global_position = Vector3(ALLY_X, 0.1, 0)
 		Transitions.reset_interp(Battle.partner)
 		Battle.partner.facing = Vector3.RIGHT
-	arena.blue.frame = 9
-	arena.green.frame = 9
+	_stand(arena.blue, 3)
+	_stand(arena.green, 3)
 	for i in guest_bodies.size():
 		if is_instance_valid(guest_bodies[i]):
 			guest_bodies[i].global_position = Vector3(ALLY_X, 0.1, -4.5 if i == 0 else 4.5)
@@ -863,7 +894,7 @@ func _rocket_observers() -> void :
 	for i in arena.enemies.get_child_count():
 		var sprite: Sprite3D = arena.enemies.get_child(i)
 		sprite.position = Vector3(ROCKET_X, 0, ROCKET_Z[i])
-		sprite.frame = 0
+		_stand(sprite, 0)
 
 func _rocket_return() -> void :
 
@@ -882,10 +913,10 @@ func _rocket_return() -> void :
 		walk.tween_property(rival, "position", Vector3(-2 if i == 0 else 2, 0, 5), 2.4)
 	await walk.finished
 	for sprite in _walkers:
-		sprite.frame = 0
+		_stand(sprite, 0)
 	_walkers.clear()
-	arena.blue.frame = 9
-	arena.green.frame = 9
+	_stand(arena.blue, 3)
+	_stand(arena.green, 3)
 
 func _rocket_depart() -> void :
 	await _leave_via_elevator(arena.enemies.get_children())
@@ -944,20 +975,20 @@ func _friendly_epilogue() -> void :
 		walk.tween_callback( func(): sprite.set_meta("walk_row", 1))
 		walk.tween_property(sprite, "position:x", stations[i].x, (7.5 - stations[i].x) / 3.5)
 		walk.tween_callback( func():
-			sprite.frame = 0
+			_stand(sprite, 0)
 			_walkers.erase(sprite))
 	while not _walkers.is_empty():
 		await get_tree().process_frame
 	await _elevator(false)
 	_set_stage("farewell")
-	await _say("MISTY", ["RED! BLUE! GREEN! We saw the roof come down! Are you all right?", "You saved those Pokemon... and the whole city. Thank you."])
+	await _say("MISTY", ["{PLAYER}! {RIVAL}! GREEN! We saw the roof come down! Are you all right?", "You saved those Pokemon... and the whole city. Thank you."])
 	await _say("BROCK", ["The Rocket grunts downstairs are retreating. Silph's staff are safe.", "You three stood together when it mattered. I'm proud of you."])
 	await _say("ERIKA", ["The city feels peaceful again. Those beautiful birds are finally free.", "Silph's staff have arranged a teleport to Saffron's Pokemon Center. Let Nurse Joy look after your team."])
-	await _say("BLUE", ["We make a pretty good team. Don't get used to me saying that!", "See you around, RED. Keep training."])
-	await _say("GREEN", ["Next time, let's pick somewhere with a roof.", "Take care, RED. We'll see each other again soon."])
-	await _say("MISTY", ["We'll help everyone get downstairs. See you soon, RED!"])
+	await _say("BLUE", ["We make a pretty good team. Don't get used to me saying that!", "See you around, {PLAYER}. Keep training."])
+	await _say("GREEN", ["Next time, let's pick somewhere with a roof.", "Take care, {PLAYER}. We'll see each other again soon."])
+	await _say("MISTY", ["We'll help everyone get downstairs. See you soon, {PLAYER}!"])
 	await _say("BROCK", ["Rest up before you face Giovanni. Good luck, my friend."])
-	await _say("ERIKA", ["Until we meet again, RED."])
+	await _say("ERIKA", ["Until we meet again, {PLAYER}."])
 	_set_stage("farewell_departure")
 	var friends: Array = [arena.blue, arena.green]
 	friends.append_array(friendly_leaders.values())
@@ -1002,8 +1033,8 @@ func _legendary_departure() -> void :
 	fight_bodies.clear()
 	await _say("BLUE", ["Look! They're free from Team Rocket's control!"])
 	arena.player.face_toward(Vector3(0, 0, -5))
-	arena.blue.frame = 9
-	arena.green.frame = 9
+	_stand(arena.blue, 3)
+	_stand(arena.green, 3)
 	var flight: = create_tween().set_parallel(true)
 	for i in 3:
 		var bird: Sprite3D = arena.birds[i]
@@ -1045,9 +1076,9 @@ func _battle_ended(result: String) -> void :
 		await _say("KOGA", ["Their spirits could not be bound. We underestimated them... and you."])
 		await _say("LT. SURGE", ["You stood your ground against all three. I'll give you that, kid."])
 		await _say("SABRINA", ["Their minds are free. There is nothing left for us here."])
-		await _say("GIOVANNI", ["Enjoy your victory, RED. You have stopped my plan. You have not defeated me.", "Come to the VIRIDIAN CITY GYM. I'll be waiting for you.", "No machines. No borrowed power. You and me. One final showdown.", "Enough. We're leaving."])
+		await _say("GIOVANNI", ["Enjoy your victory, {PLAYER}. You have stopped my plan. You have not defeated me.", "Come to the VIRIDIAN CITY GYM. I'll be waiting for you.", "No machines. No borrowed power. You and me. One final showdown.", "Enough. We're leaving."])
 		Game.flags[FLAG_SHOWDOWN] = true
-		await _say("SABRINA", ["We will meet again, RED."])
+		await _say("SABRINA", ["We will meet again, {PLAYER}."])
 		_set_stage("departure")
 		await _rocket_depart()
 		await _friendly_epilogue()
@@ -1057,11 +1088,11 @@ func _battle_ended(result: String) -> void :
 		return
 	else:
 		_set_stage("retry")
-		await _say("BLUE", ["We're still with you, RED. Regroup and press %s when you're ready to try again." % Controls.key_label("interact")])
+		await _say("BLUE", [tr("We're still with you, {PLAYER}. Regroup and press %s when you're ready to try again.") % _interaction_key()])
 	Game.cutscene = false
 	arena.player.controls_enabled = true
 
-func _unhandled_key_input(event: InputEvent) -> void :
+func _unhandled_input(event: InputEvent) -> void :
 	if stage in ["arrival", "won"] and event.is_pressed() and not event.is_echo() and event.is_action_pressed("interact")\
 	and _near_lift():
 		_use_elevator()

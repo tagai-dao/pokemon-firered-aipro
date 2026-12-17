@@ -7,7 +7,7 @@ enum Action{NONE, HEAL, SHOP, TUTOR, GIFT, CLUB, SALESMAN, TRADE, DAYCARE}
 const FieldModel := preload("res://scripts/aipro_model_visual.gd")
 const ClassModels := preload("res://scripts/trainer_class_models.gd")
 const Bicycle := preload("res://scripts/aipro_bicycle.gd")
-const CYCLISTS := ["NPC_018_Biker", "NPC_019_Cyclist_M", "NPC_020_Cyclist_F"]
+const CYCLISTS := ["NPC_018_Biker", "NPC_018b_CueBall_Biker", "NPC_019_Cyclist_M", "NPC_020_Cyclist_F"]
 const GYM_LEADERS := ["brock", "misty", "surge", "erika", "koga", "sabrina", "blaine", "giovanni_gym"]
 const FIELD_ROLES := {
 	"Fat Man": "field_fat", "Chef": "field_cook", "Mr. Fuji": "field_fuji",
@@ -26,7 +26,8 @@ const FIELD_MODELS := {
 	"npc_worker": "field_worker", "NPC_080_Worker": "field_worker",
 	"npc_channeler": "field_channeler", "npc_nurse": "field_nurse",
 	"npc_bill": "field_bill", "NPC_149_Gym_Leader_Misty": "field_misty", "NPC_151_Gym_Leader_Erika": "field_erika", "npc_koga": "field_koga", "npc_giovanni": "field_giovanni_gym",
-	"NPC_018_Biker": "field_biker", "NPC_019_Cyclist_M": "field_cyclist_m", "NPC_020_Cyclist_F": "field_cyclist_f",
+	"NPC_018_Biker": "field_biker", "NPC_018b_CueBall_Biker": "field_biker",
+	"NPC_019_Cyclist_M": "field_cyclist_m", "NPC_020_Cyclist_F": "field_cyclist_f",
 	"npc_swimmer_m": "field_swimmer_m", "npc_swimmer_f": "field_swimmer_f", "npc_swimmer_m_land": "field_swimmer_m",
 	"npc_fuji": "field_fuji", "npc_gym_guide": "field_gym_guide", "npc_archer": "field_archer",
 	"npc_brock": "field_brock", "npc_blaine": "field_blaine", "npc_sabrina": "field_sabrina",
@@ -187,6 +188,21 @@ func _ready() -> void :
 	sprite.frame = display_row() * walk_columns
 	if lying:
 		_lie_down()
+	# Swimming trainers are rooted at the water plane, independent of sprite bob.
+	if swim_sink > 0.0:
+		var foam := MeshInstance3D.new()
+		var surface := PlaneMesh.new()
+		surface.size = Vector2(2.15, 2.15)
+		foam.mesh = surface
+		foam.name = "SwimmerFoam"
+		foam.position.y = 0.022
+		foam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		foam.visibility_range_end = 32.0
+		var foam_mat := ShaderMaterial.new()
+		foam_mat.shader = preload("res://shaders/rock_foam.gdshader")
+		foam_mat.set_shader_parameter("strength", 0.58)
+		foam.material_override = foam_mat
+		add_child(foam)
 	_sprite_y = sprite.position.y - swim_sink
 	sprite.position.y = _sprite_y
 
@@ -228,13 +244,16 @@ func _refresh_field_visual() -> void:
 		var height := 1.20 if short_model or sheet in ["npc_kid", "npc_little_girl"] else 1.55
 		_field_visual = FieldModel.attach(sprite, model, height)
 		if _field_visual != null:
+			# Stagger crowds without advancing the gameplay RNG or the walking cycle.
+			var phase := float(hash(Vector2(global_position.x, global_position.z)) & 65535) / 65536.0
+			_field_visual.set_idle_phase(phase)
 			_field_visual.set_enabled(true)
 			if _cycling:
 				_field_visual.position.y = -_sprite_y
-				var bike := Bicycle.new()
+				var bike := Bicycle.new(model)
 				bike.name = "Bicycle"
 				_field_visual.add_child(bike)
-				_field_visual.set_pose_height(0.72)
+				_field_visual.set_pose_height(bike.rider_lift)
 			elif swim_sink > 0.0:
 				_field_visual.set_pose_pitch(-PI * 0.37)
 				_field_visual.set_pose_height(0.15)

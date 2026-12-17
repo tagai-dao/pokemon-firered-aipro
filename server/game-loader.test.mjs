@@ -99,6 +99,69 @@ test('an interrupted bundle keeps the verified prefix and fetches only the missi
     assert.deepEqual(saved,[part.url,next.url]);
 });
 
+test('iOS mounts verified pages directly from IndexedDB and falls back to Cache Storage on quota errors', async () => {
+    const records = new Map(), legacy = new Map(), requests = [];
+    let quotaFull = false;
+    const db = {
+        transaction() {
+            const tx = {objectStore: () => ({
+                get(key) { return {result:records.get(key)}; },
+                put(data, key) {
+                    if (quotaFull) throw Error('Quota exceeded');
+                    records.set(key, data);
+                    return {};
+                },
+                delete(key) { records.delete(key); return {}; },
+            })};
+            queueMicrotask(() => tx.oncomplete?.());
+            return tx;
+        },
+    };
+    const indexedDB = {open() {
+        const request = {result:db};
+        queueMicrotask(() => request.onsuccess());
+        return request;
+    }};
+    const cache = {
+        match:async url => legacy.has(url) ? new Response(legacy.get(url)) : undefined,
+        put:async (url, response) => legacy.set(url, await response.arrayBuffer()),
+        delete:async url => legacy.delete(url),
+    };
+    const next = {...part, url:part.url + '?next', offset:bytes.length};
+    async function start() {
+        const boot = {size:bytes.length * 2, parts:[part,next], bundles:[{first:0,count:2,url:'/batch'}]};
+        const window = {addEventListener(){}, DecompressionStream, pako:{}, aiproMountPack(){},
+            aiproBuildPayload:[{size:0,parts:[]},boot]};
+        const element = {after(){}, setAttribute(){}, removeAttribute(){}};
+        const document = {readyState:'loading', addEventListener(){}, createElement:()=>element, getElementById:()=>element};
+        vm.runInNewContext(loader, {window, document, navigator:{language:'en',userAgent:'iPhone'},
+            location:new URL('https://test.invalid/'), indexedDB, caches:{open:async()=>cache},
+            performance, crypto, URLSearchParams, AbortController, ReadableStream, Response, Uint8Array, console,
+            setTimeout:(...args)=>setTimeout(...args).unref(), clearTimeout, setInterval, clearInterval,
+            fetch:async url => {requests.push(url); return new Response(url === '/batch' ? Buffer.concat([bytes,bytes]) : bytes);}});
+        let pages;
+        await window.aiproStartGame({async init(){}, copyToFS(path, pack){pages=pack.pages;}, async start(){}}, {args:[]}, {});
+        assert.equal(pages.length,2);
+        for (const page of pages) assert.deepEqual(page.bytes,bytes);
+        return pages;
+    }
+    const cold = await start();
+    assert.deepEqual(requests,['/batch']);
+    // The fake DB retains the exact put argument and returns it on get, so both
+    // identity checks detect unnecessary Response conversions around IndexedDB.
+    assert.equal(records.get(part.url),cold[0].bytes.buffer);
+    const warm = await start();
+    assert.equal(warm[1].bytes.buffer,records.get(next.url));
+    assert.deepEqual(requests,['/batch']);
+    records.set(next.url,new ArrayBuffer(bytes.length));
+    quotaFull = true;
+    await start();
+    assert.equal(records.has(next.url),false);
+    assert.equal(legacy.has(next.url),true);
+    await start();
+    assert.deepEqual(requests,['/batch',next.url]);
+});
+
 test('mobile canvas follows browser chrome, safe insets and a stale viewport after rotation', () => {
     const viewport = {width:844, height:340, scale:1, offsetLeft:0, offsetTop:0, addEventListener(){}};
     const canvas = {style:{}};
@@ -139,7 +202,7 @@ test('mobile canvas follows browser chrome, safe insets and a stale viewport aft
     assert.equal(window.aiproCanvasArea.height,735);
 });
 
-test('desktop exit persists offline, warns on return and retries once for the same account', async()=>{
+test('desktop exit persists offline, clears stale warning on return and retries once for the same account', async()=>{
     const events = {};
     const on = (type,fn) => (events[type] ??= []).push(fn);
     const fire = type => events[type]?.forEach(fn=>fn());
@@ -172,7 +235,7 @@ test('desktop exit persists offline, warns on return and retries once for the sa
     navigator.onLine=true; document.hidden=false;
     fire('visibilitychange'); fire('online');
     await new Promise(resolve=>setImmediate(resolve));
-    assert.equal(notices[0].textContent,'网络原因，无法进行云存档');
+    assert.equal(notices.length,0,'successful resume must not replay an offline warning');
     assert.equal(sent.length,1);
     assert.equal(sent[0][0],'/api/saves?action=exit&account='+player);
     assert.equal(sent[0][1].snapshot.saved_at_ms,100);
@@ -184,4 +247,137 @@ test('desktop exit persists offline, warns on return and retries once for the sa
     assert.deepEqual(sent[1][1],request);
     assert.ok(Object.keys(localStorage).some(key=>key.includes(':versioned:')), 'missing revision acknowledgement retains the request');
 
+});
+
+test('native startup reaches the engine before the world and exposes shared area dependencies', async () => {
+    const wire = new Uint8Array(2048).fill(12);
+    const file = url => ({size:wire.length,parts:[{url,offset:0,length:wire.length,bytes:wire.length,
+        gzip:false,sha256:createHash('sha256').update(wire).digest('hex')}]});
+    const window = {addEventListener(){},parent:{postMessage(){}},DecompressionStream,aiproNativeStreaming:true,
+        aiproBuildPayload:[file('engine'),file('opening'),file('world')],
+        aiproRegions:{'zone-town':{...file('area'),requires:['kit-shared']},'kit-shared':file('kit')}};
+    const element = {after(){},setAttribute(){},removeAttribute(){},append(){},addEventListener(){},remove(){},style:{}};
+    let releaseWorld;
+    const worldReady = new Promise(resolve => { releaseWorld=resolve; });
+    const mounted = [], requests = [];
+    let started = false;
+    vm.runInNewContext(loader,{window,document:{createElement:()=>({...element}),getElementById:()=>element,body:{appendChild(){}}},
+        navigator:{language:'en',userAgent:'Chrome'},location:new URL('https://test.invalid/?full=1'),
+        caches:{open:async()=>null},performance,crypto,URLSearchParams,URL,AbortController,Response,Uint8Array,console,
+        setTimeout,clearTimeout,setInterval,clearInterval,
+        fetch:async url => {requests.push(url);if(url==='world') await worldReady;return new Response(wire);}});
+    await window.aiproStartGame({async init(){assert.equal((await (await window.aiproFetchEngine('index.wasm')).arrayBuffer()).byteLength,wire.length);},
+        copyToFS:path=>mounted.push(path),async start(){started=true;}}, {args:[]}, {});
+    assert.equal(started,true);
+    assert.deepEqual(mounted,['index.pck']);
+    assert.equal(window.aiproWorldReady,false);
+    assert.equal(requests.includes('area'),false);
+    assert.equal(requests.includes('kit'),false);
+    assert.deepEqual(Array.from(window.aiproRegionDependencies('zone-town')),['kit-shared']);
+    releaseWorld();
+    for(let i=0;i<30&&!window.aiproWorldReady;i++) await new Promise(resolve=>setTimeout(resolve,5));
+    assert.equal(window.aiproWorldReady,true);
+    assert.deepEqual(mounted,['index.pck','index-world.pck']);
+    assert.equal(requests.includes('index.pck'),false);
+});
+
+test('exit save handles quota fallback, stale/400 cleanup, and suppresses hidden online network warnings', async () => {
+    const events = {};
+    const on = (type, fn) => (events[type] ??= []).push(fn);
+    const fire = type => events[type]?.forEach(fn => fn());
+    const player = 'b'.repeat(64);
+    const window = {aiproPlayer: player, addEventListener: on};
+    let quotaFull = false;
+    const localStorage = {
+        getItem(k) { return this[k] ?? null; },
+        setItem(k, v) { if (quotaFull) throw new Error('QuotaExceededError'); this[k] = v; },
+        removeItem(k) { delete this[k]; },
+    };
+    const notices = [];
+    const document = {
+        hidden: false, addEventListener: on,
+        getElementById: id => id === 'status-progress' ? {after() {}} : null,
+        createElement: () => ({style: {}, setAttribute() {}, remove() {}}),
+        body: {append: n => notices.push(n)},
+    };
+    const navigator = {userAgent: 'Desktop', language: 'zh', onLine: true};
+    const sent = [];
+    let nextStatus = 200;
+    const retries = [];
+    vm.runInNewContext(loader, {
+        window, document, localStorage, navigator, location: {pathname: '/', search: ''},
+        clearTimeout() {}, setTimeout(fn,ms) { retries.push({fn,ms}); return retries.length; }, crypto, Blob, AbortSignal, URLSearchParams,
+        fetch: async (url, options) => {
+            sent.push([url, JSON.parse(options.body)]);
+            if (nextStatus === 0) throw new Error('aborted on pagehide');
+            return new Response(JSON.stringify({ok: nextStatus === 200, revision: JSON.parse(options.body).revision + 1}), {status: nextStatus, headers: {'Content-Type': 'application/json'}});
+        },
+    });
+    await window.aiproStartGame({async startGame() {}}, {}, {});
+
+    // 1. Stale >24h item and 400 response are pruned instead of retrying forever.
+    const staleKey = 'aipro-exit-save:' + player + ':snapshot:0001700000000000:stale';
+    localStorage[staleKey] = JSON.stringify({snapshot: {saved_at_ms: Date.now() - 90000000}, request_id: 'stale'});
+    const badKey = 'aipro-exit-save:' + player + ':snapshot:0001799999999999:bad';
+    localStorage[badKey] = JSON.stringify({snapshot: {saved_at_ms: Date.now()}, request_id: 'bad'});
+    nextStatus = 400;
+    await window.aiproFinishUploads();
+    assert.equal(localStorage[staleKey], undefined);
+    assert.equal(localStorage[badKey], undefined);
+    assert.equal(notices.length, 0);
+
+    // 2. Hidden online fetch abort does NOT persist warningKey for next visit.
+    nextStatus = 0;
+    document.hidden = true;
+    window.aiproQueueExitSave(JSON.stringify({saved_at_ms: Date.now()}));
+    await window.aiproFinishUploads();
+    assert.equal(localStorage['aipro-exit-save:' + player + ':warning'], undefined);
+
+    navigator.onLine = false;
+    const enqueue = (slot,time) => window.aiproQueueVersionedExit(JSON.stringify({
+        snapshot:{saved_at_ms:time,aipro_slot:slot},revision:4,request_id:crypto.randomUUID()
+    }));
+    const now = Date.now();
+    enqueue(0,now);
+    enqueue(2,now+1);
+    enqueue(0,now+2);
+    const pending = () => Object.keys(localStorage).filter(k => k.includes(':versioned:')).sort()
+        .map(k => JSON.parse(localStorage[k]).snapshot.aipro_slot);
+    assert.deepEqual(pending(), [2,0]);
+    const other = 'aipro-exit-save:other:snapshot:1:u';
+    localStorage[other] = 'unrelated';
+    navigator.onLine = true;
+
+    // 3. QuotaExceededError falls back to direct in-memory fetch without spamming storage error.
+    quotaFull = true;
+    nextStatus = 200;
+    document.hidden = false;
+    const before = sent.length;
+    window.aiproQueueExitSave(JSON.stringify({saved_at_ms: Date.now()}));
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(pending(), [2,0]);
+    assert.equal(localStorage[other], 'unrelated');
+    assert.equal(sent.length, before + 1);
+    assert.equal(notices.length, 0);
+    quotaFull = false;
+    await window.aiproFinishUploads();
+    const replay = sent.slice(before + 1).filter(([, body]) => Number.isInteger(body.revision));
+    assert.deepEqual(replay.map(([, body]) => body.snapshot.saved_at_ms), [now + 1, now + 2]);
+    assert.deepEqual(replay.map(([url]) => url), [2,0].map(slot => '/api/saves?slot=' + slot + '&account=' + player));
+    assert.deepEqual(pending(), []);
+    assert.equal(localStorage[other], 'unrelated');
+    // A temporary gateway error is retried without changing the id or losing old versioned progress.
+    nextStatus = 503;
+    enqueue(1,now - 2*86400000);
+    await window.aiproFinishUploads();
+    const original = sent.at(-1);
+    assert.deepEqual(pending(), [1]);
+    assert.equal(notices.length, 0);
+    assert.equal(retries.at(-1).ms, 5000);
+    nextStatus = 200;
+    retries.at(-1).fn();
+    await window.aiproFinishUploads();
+    assert.deepEqual(sent.at(-1),original);
+    assert.deepEqual(pending(), []);
+    assert.equal(localStorage[other], 'unrelated');
 });

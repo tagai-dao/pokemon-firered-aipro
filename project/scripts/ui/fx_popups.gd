@@ -20,7 +20,7 @@ const UI: = preload("res://scripts/ui/ui_draw.gd")
 const Capture: = preload("res://scripts/stats/capture.gd")
 
 const LIFE: = {"damage": 0.75, "crit": 0.8, "super": 0.8, "weak": 0.7, "stat_up": 0.85, "stat_down": 0.85, 
-	"status": 0.85, "move": 0.6, "callout": 1.0, "miss": 0.65, "dodge": 0.8, "interrupted": 0.8, 
+	"status": 0.85, "move": 0.82, "callout": 1.0, "miss": 0.65, "dodge": 0.8, "interrupted": 0.8,
 	"heal": 0.75, "info": 0.8}
 
 
@@ -44,11 +44,16 @@ func _ready() -> void :
 	add_child(_root)
 
 
+func _process(_delta: float) -> void:
+	# This canvas is above the menu backdrop. Suppress transient text while choosing.
+	_root.visible = not Battle.in_battle or not (Battle._battle_paused or Battle._ring_open())
+
+
 
 
 
 func spawn(world: Vector3, text: String, col: Color, scale: = 1.0, style: = "info", n: = 1, 
-		owner_id: = "", ball: = "") -> void :
+		owner_id: = "", ball: = "", hit_id := 0) -> void :
 	var p: = Pop.new()
 	p.world = world
 	p.text = text
@@ -58,6 +63,7 @@ func spawn(world: Vector3, text: String, col: Color, scale: = 1.0, style: = "inf
 	p.n = n
 	p.owner_id = owner_id
 	p.ball = ball
+	p.hit_id = hit_id
 	p.life = LIFE.get(style, 0.8)
 	if owner_id != "":
 		for o in _root.get_children():
@@ -72,6 +78,11 @@ func spawn(world: Vector3, text: String, col: Color, scale: = 1.0, style: = "inf
 		var sp: = cam.unproject_position(world)
 		var new_text: bool = _battle_text(style)
 		for o in _root.get_children():
+			if hit_id != 0:
+				if o.hit_id == hit_id and o.age < o.life - 0.08:
+					var pitch: float = (o.text_height() + p.text_height()) * 0.5
+					p.stack = minf(p.stack, o.stack - pitch - STACK_GAP)
+				continue
 			if o.fast_fade > 0.0 or o.age >= 0.35 or o.screen.distance_to(sp) >= STACK_NEAR:
 				continue
 
@@ -94,7 +105,7 @@ class Pop extends Control:
 	const OUTLINE_NUM: = 12
 	const SKEW: = -0.2
 
-	const MARGIN: = 6.0
+	const MARGIN: = 16.0
 	const CREAM: = Color(0.957, 0.922, 0.765)
 	const CRIT_TXT: = Color(1.0, 0.95, 0.65)
 	const PALEBLUE: = Color(0.7, 0.85, 1.0)
@@ -106,6 +117,7 @@ class Pop extends Control:
 	var style: = "info"
 	var n: = 1
 	var owner_id: = ""
+	var hit_id := 0
 	var ball: = ""
 	var life: = 0.8
 	var age: = 0.0
@@ -118,13 +130,17 @@ class Pop extends Control:
 	var callout_half_width := 0.0
 
 	func _ready() -> void :
+		# This layer belongs to an autoload. Read the cards after the scene HUD
+		# has projected this frame's camera, including fast zooms on send-out.
+		process_priority = 50
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		if style == "callout" or style == "move":
-			var fs := _style_fs()
-			var width := heavy_font().get_string_size(LocalLanguage.text(text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-			if ball != "":
-				width += fs * 0.42 * 2.8
-			callout_half_width = width * 0.5 + OUTLINE + absf(SKEW) * fs
+		var fs := _style_fs()
+		var width := heavy_font().get_string_size(LocalLanguage.text(text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		if ball != "":
+			width += fs * 0.42 * 2.8
+		if style in ["stat_up", "stat_down"]:
+			width += n * (fs * 0.62 + 2.0)
+		callout_half_width = width * 0.5 + OUTLINE_NUM + absf(SKEW) * fs
 		_place()
 
 	func _place() -> void :
@@ -138,14 +154,38 @@ class Pop extends Control:
 
 		var side: = Vector2(46.0, 0.0) if style == "callout" else Vector2.ZERO
 		position = screen + Vector2(jitter, stack - rise) + side
-		if style == "callout" or style == "move":
-			var viewport_width := get_viewport_rect().size.x
-			var inset := minf(viewport_width * 0.5, callout_half_width * _scale() * scale_k + MARGIN)
-			position.x = clampf(position.x, inset, viewport_width - inset)
-			position.y = maxf(position.y, 116.0)
-		else:
-
-			position.y = maxf(position.y, 100.0 + MARGIN)
+		var viewport_width := get_viewport_rect().size.x
+		var inset := minf(viewport_width * 0.5, callout_half_width * _scale() * scale_k + MARGIN)
+		position.x = clampf(position.x, inset, viewport_width - inset)
+		# Damage and status are drawn above the origin. Resolve their visual center.
+		var offset := 0.0
+		if _bottom_aligned():
+			var fs := _style_fs()
+			offset = MARGIN + _scale() * scale_k * (fs * 0.36 + heavy_font().get_descent(fs))
+		var center := Vector2(position.x, maxf(position.y - offset, 116.0))
+		var layout := get_tree().get_first_node_in_group("battle_plate_layout")
+		if layout != null:
+			if style == "move" and not owner_id.is_empty():
+				var source: Vector2 = layout.cast_origin(owner_id, rise)
+				if source.is_finite():
+					center = Vector2(clampf(source.x, inset, viewport_width - inset), maxf(source.y, 116.0))
+				elif Battle.in_battle and not layout.active_fighter(owner_id.to_int()):
+					visible = false
+					return
+			elif hit_id and Battle.in_battle:
+				# A recalled fighter can stay alive in the scene during the ball tween.
+				# Keep lethal hit feedback during fainting, but never on a replacement.
+				if not layout.active_fighter(hit_id):
+					var target := instance_from_id(hit_id)
+					if not is_instance_valid(target) or target.recalling or target.alive():
+						visible = false
+						return
+				var anchor: Vector2 = layout.hit_origin(hit_id, inset)
+				if anchor.is_finite():
+					center = anchor + Vector2(0, -rise * 0.26 - stack)
+			var half_height := maxf(24.0, (_style_fs() * 0.55 + 8.0) * _scale() * scale_k)
+			center = layout.clear_callout(center, inset, half_height, _bottom_aligned())
+		position = center + Vector2(0, offset)
 
 
 	func fade_fast(secs: float) -> void :
@@ -184,7 +224,7 @@ class Pop extends Control:
 			"damage":
 				return 50 if scale_k > 1.45 else 40
 			"weak":
-				return 20
+				return 22
 			"callout":
 				return 26
 			_:
@@ -197,8 +237,10 @@ class Pop extends Control:
 	func _scale() -> float:
 
 		if style == "damage":
-			return lerpf(1.6, 1.0, clampf(age / 0.09, 0.0, 1.0))
+			return lerpf(1.18, 1.0, clampf(age / 0.09, 0.0, 1.0))
 
+		if hit_id != 0 or style in ["move", "callout", "stat_up", "stat_down"]:
+			return 1.0 + 0.06 * sin(PI * clampf(age / 0.14, 0.0, 1.0))
 		if age < 0.07:
 			return lerpf(0.3, 1.25, age / 0.07)
 		if age < 0.14:
@@ -206,7 +248,7 @@ class Pop extends Control:
 		return 1.0
 
 	func _alpha() -> float:
-		var out: = 0.16
+		var out: = 0.045 if hit_id != 0 or style in ["move", "callout"] else 0.16
 		return clampf((life - age) / out, 0.0, 1.0)
 
 	func _draw() -> void :
@@ -227,11 +269,11 @@ class Pop extends Control:
 			"super":
 				_text(Vector2.ZERO, text, 24, Color(1.0, 0.78, 0.15))
 			"weak":
-				_text(Vector2.ZERO, text, 20, Color(0.72, 0.74, 0.8))
+				_text(Vector2.ZERO, text, 22, Color(0.89, 0.94, 1.0))
 			"stat_up":
 				_stat(UI.COL_BUFF, true)
 			"stat_down":
-				_stat(UI.COL_DEBUFF, false)
+				_stat(UI.COL_DEBUFF.lightened(0.32), false)
 			"status":
 				_text(Vector2.ZERO, text, 24, col)
 			"move":
@@ -319,7 +361,14 @@ class Pop extends Control:
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2(s, s))
 			_ball_icon(Vector2(x + br * 1.4, 0.0), br)
 			draw_set_transform_matrix(Transform2D(Vector2(s, 0), Vector2(SKEW * s, s), Vector2.ZERO))
-		_line(Vector2(x + icon_w, fs * 0.36), text, fs, col)
+		if style == "move":
+			var s := _scale() * scale_k
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2(s, s))
+			var badge := Rect2(-tw * 0.5 - 13.0, -18.0, tw + 26.0, 36.0)
+			UI.rounded(self, badge, Color("111a30f5"), 12.0, 2.0, col.lerp(Color.WHITE, 0.26))
+			_line(Vector2(-tw * 0.5, fs * 0.36), text, fs, col.lerp(Color.WHITE, 0.78), 2)
+		else:
+			_line(Vector2(x + icon_w, fs * 0.36), text, fs, col)
 
 	func _ball_icon(c: Vector2, r: float) -> void :
 		var top: = Color(0.89, 0.21, 0.17)

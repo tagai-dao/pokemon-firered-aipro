@@ -182,6 +182,7 @@
    ],
    "level": -0.5,
    "shores": {
+    "e": "bank",
     "w": "bank",
     "n": "bank",
     "s": "bank"
@@ -196,6 +197,7 @@
    ],
    "level": -0.5,
    "shores": {
+    "w": "bank",
     "e": "bank",
     "n": "bank",
     "s": "bank"

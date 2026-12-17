@@ -10,14 +10,16 @@
 [ext_resource type="Script" path="res://scripts/world/story_trigger.gd" id="8"]
 [ext_resource type="Script" path="res://scripts/spawn_point.gd" id="9"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="10"]
+[ext_resource type="Script" path="res://scripts/interiors/league_arena_lighting.gd" id="11"]
 
 [node name="LeagueArena" type="Node3D" unique_id=1546043403]
+script = ExtResource("11")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 504, 0, 0)
 metadata/music = ""
 metadata/env = "res://resources/look/league_arena_env.tres"
 metadata/ambience = ""
 metadata/location_name = "POKEMON LEAGUE"
-metadata/sun_scale = 1.0
+metadata/sun_scale = 0.38
 
 [node name="Room" type="Node3D" parent="." unique_id=987441434]
 script = ExtResource("1")
@@ -50,7 +52,7 @@ walkable_ground = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, 0.75)
 script = ExtResource("5")
 size = Vector3(14, 0.02, 10)
-color = Color(1, 1, 1, 1)
+color = Color(0.91, 0.92, 0.94, 1)
 texture = ExtResource("6")
 uv_fit = true
 collide = false
@@ -336,7 +338,7 @@ color = Color(0, 0, 0, 1)
 [node name="Lamp0" type="OmniLight3D" parent="." unique_id=1824684201]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 2)
 light_color = Color(1, 0.9, 0.76, 1)
-light_energy = 0.4
+light_energy = 0.28
 light_size = 0.5
 omni_range = 26.0
 

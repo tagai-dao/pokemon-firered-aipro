@@ -168,7 +168,7 @@ static func show(c, text: String, type: = "normal") -> void :
 	if not is_instance_valid(c):
 		return
 	var vfx: Node = c._vfx()
-	vfx.popup(c.head_pos(0.7), text, Dex.type_color(type) if type != "normal" else Color.WHITE, 1.0, "status")
+	vfx.popup(c.head_pos(0.7), text, Dex.type_color(type) if type != "normal" else Color.WHITE, 1.0, "status", 1, "", "", c.get_instance_id())
 	vfx.endeavor_aura(c, 0.7, false, type)
 
 
@@ -204,11 +204,11 @@ static func on_contact(user, target, mv: Dictionary) -> void :
 	if pick == "love":
 		if user.combat.infatuate(target):
 			show(target, ability_name(a) + "!", "normal")
-			Vfx.popup(user.head_pos(0.3), "INFATUATED!", Color("f2a9cc"), 1.0, "status")
+			Vfx.popup(user.head_pos(0.3), "INFATUATED!", Color("f2a9cc"), 1.0, "status", 1, "", "", user.get_instance_id())
 		return
 	if user.status == "" and user.apply_status(pick, target):
 		show(target, ability_name(a) + "!", CONTACT_TYPE[a])
-		Vfx.popup(user.head_pos(0.3), STATUS_WORDS.get(pick, pick.to_upper() + "!"), Dex.type_color(CONTACT_TYPE[a]), 1.0, "status")
+		Vfx.popup(user.head_pos(0.3), STATUS_WORDS.get(pick, pick.to_upper() + "!"), Dex.type_color(CONTACT_TYPE[a]), 1.0, "status", 1, "", "", user.get_instance_id())
 
 
 
@@ -219,7 +219,7 @@ static func on_status(c, s: String, source) -> void :
 		return
 	if source.apply_status(s, c):
 		show(c, "SYNCHRONIZE!", "psychic")
-		Vfx.popup(source.head_pos(0.3), STATUS_WORDS.get(s, s.to_upper() + "!"), Dex.type_color("psychic"), 1.0, "status")
+		Vfx.popup(source.head_pos(0.3), STATUS_WORDS.get(s, s.to_upper() + "!"), Dex.type_color("psychic"), 1.0, "status", 1, "", "", source.get_instance_id())
 
 
 

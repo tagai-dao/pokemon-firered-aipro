@@ -32,6 +32,8 @@ const BALL: = 50.0
 const BALL_GAP: = 10.0
 
 const HOLD: = 0.45
+const FIGHTER_X := 0.21
+const STAGE_WIDTH := 0.30
 
 
 class VsBall extends Control:
@@ -84,6 +86,7 @@ func _init() -> void :
 
 
 func play(vs: Dictionary, hero_n: int, foe_n: int) -> void :
+	add_to_group("battle_versus")
 	for path in [String(vs.hero), String(vs.foe), VS_LOGO]:
 		if not path.is_empty():
 			if String(path).begins_with("res://assets/ui/portraits/trainers/"):
@@ -96,7 +99,7 @@ func play(vs: Dictionary, hero_n: int, foe_n: int) -> void :
 	add_child(_root)
 	await get_tree().process_frame
 	var sz: = _root.size
-	_k = sz.y / DESIGN.y
+	_k = minf(sz.y / DESIGN.y, sz.x / 1140.0)
 	_bg = ColorRect.new()
 	_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(_bg)
@@ -119,10 +122,17 @@ func _play_slash(vs: Dictionary, sz: Vector2, theme: Dictionary, hero_n: int, fo
 		foe_accent = t.lightened(0.35)
 	_wedge(sz, true, dots, theme.wedge)
 	_wedge(sz, false, dots, foe_wedge)
+	var div_shadow: = Polygon2D.new()
+	div_shadow.polygon = PackedVector2Array([Vector2(sz.x * 0.59 - 10, -10), Vector2(sz.x * 0.59 + 10, -10),
+		Vector2(sz.x * 0.47 + 10, sz.y + 10), Vector2(sz.x * 0.47 - 10, sz.y + 10)])
+	div_shadow.color = Color(0.02, 0.03, 0.06, 0.62)
+	div_shadow.modulate.a = 0.0
+	_root.add_child(div_shadow)
+	_fx.append(div_shadow)
 	var div: = Polygon2D.new()
 	div.polygon = PackedVector2Array([Vector2(sz.x * 0.59 - 4, -10), Vector2(sz.x * 0.59 + 4, -10), 
 		Vector2(sz.x * 0.47 + 4, sz.y + 10), Vector2(sz.x * 0.47 - 4, sz.y + 10)])
-	div.color = Color(1, 1, 1, 0.95)
+	div.color = Color(1, 1, 1, 0.96)
 	div.modulate.a = 0.0
 	_root.add_child(div)
 	_fx.append(div)
@@ -131,11 +141,12 @@ func _play_slash(vs: Dictionary, sz: Vector2, theme: Dictionary, hero_n: int, fo
 		var w: Node2D = _wedges[i]
 		create_tween().tween_property(w, "position:x", 0.0, 0.28).from((-1.0 if i == 0 else 1.0) * sz.x * 0.6)\
 		.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	create_tween().tween_property(div_shadow, "modulate:a", 1.0, 0.15).set_delay(0.18)
 	create_tween().tween_property(div, "modulate:a", 1.0, 0.15).set_delay(0.18)
 	_streaks(sz)
 
-	_fighter(String(vs.hero), String(vs.get("hero_theme", "red")), sz, 0.27, -1.0, 0.04)
-	_fighter(String(vs.foe), String(vs.get("foe_model", "")), sz, 0.73, 1.0, 0.14)
+	_fighter(String(vs.hero), String(vs.get("hero_theme", "red")), sz, FIGHTER_X, -1.0, 0.04)
+	_fighter(String(vs.foe), String(vs.get("foe_model", "")), sz, 1.0 - FIGHTER_X, 1.0, 0.14)
 	_plate(sz, false, String(vs.get("hero_name", "")), theme.accent, 0.36)
 	_plate(sz, true, String(vs.get("foe_name", "")), foe_accent, 0.42, -1.0, -1.0, String(vs.get("foe_class", "")))
 	_rail(sz, hero_n, foe_n, 0.38)
@@ -189,22 +200,29 @@ func _band(pts: PackedVector2Array, cols: PackedColorArray, dots: Texture2D, dir
 
 
 
-func _small_vs(sz: Vector2) -> void :
+func _logo(sz: Vector2, center_y: float, height: float) -> TextureRect:
 	var tex: Texture2D = _prepared.get(VS_LOGO)
-	var h: = sz.y * 0.26
+	# Leave the portrait stages clear even at the peak of the impact tween.
+	var aspect := float(tex.get_width()) / tex.get_height()
+	var h := minf(sz.y * height, sz.x * 0.23 / aspect)
 	var vs: = TextureRect.new()
 	vs.texture = tex
 	vs.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	vs.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	vs.stretch_mode = TextureRect.STRETCH_SCALE
 	vs.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vs.size = Vector2(h * tex.get_width() / tex.get_height(), h)
-	vs.position = Vector2(sz.x * 0.5 - vs.size.x * 0.5, sz.y * 0.55 - vs.size.y * 0.5)
+	vs.size = Vector2(h * aspect, h)
+	vs.position = sz * Vector2(0.5, center_y) - vs.size * 0.5
 	vs.pivot_offset = vs.size * 0.5
-	vs.scale = Vector2.ONE * 1.8
+	vs.scale = Vector2.ONE * 0.55
 	vs.modulate.a = 0.0
 	_root.add_child(vs)
 	_fx.append(vs)
+	return vs
+
+
+func _small_vs(sz: Vector2) -> void :
+	var vs := _logo(sz, 0.55, 0.26)
 	var tw: = create_tween().set_parallel(true)
 	tw.tween_property(vs, "modulate:a", 1.0, 0.08)
 	tw.tween_property(vs, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -275,14 +293,15 @@ func _streaks(sz: Vector2) -> void :
 
 func _fighter(path: String, model: String, sz: Vector2, cx: float, dir: float, delay: float, tall: = 1.0, bottom: = -1.0) -> void :
 	var tex: Texture2D = _prepared.get(path)
-	var ih: = sz.y * tall
-	var base: = sz.y if bottom < 0.0 else bottom
-	var iw := ih * float(tex.get_width()) / tex.get_height() if tex else ih * 0.58
+	var aspect := float(tex.get_width()) / tex.get_height() if tex else 0.58
+	var ih := minf(sz.y * tall, sz.x * STAGE_WIDTH / aspect)
+	var iw := ih * aspect
+	var center_y := sz.y * 0.46 if bottom < 0.0 else bottom - sz.y * tall * 0.5
 	var stage: = Control.new()
 	stage.clip_contents = true
 	stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.size = Vector2(iw, ih)
-	var home: = Vector2(sz.x * cx - iw * 0.5, base - ih)
+	var home := Vector2(sz.x * cx - iw * 0.5, maxf(0.0, center_y - ih * 0.5))
 	stage.position = home + Vector2(dir * sz.x * 0.6, 0)
 	var img: = TextureRect.new()
 	img.texture = tex
@@ -298,9 +317,20 @@ func _fighter(path: String, model: String, sz: Vector2, cx: float, dir: float, d
 		var portrait := ModelPreview.new()
 		portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		portrait.size = stage.size
+		# Turn each trainer toward the divider. The rival's portrait has
+		# extra space around the imported hair and shoes.
+		portrait.pose_facing = Vector3(0.94 if dir < 0.0 else -0.24, 0, 1)
+		if model == "field_blue":
+			portrait.size *= 1.27
+			portrait.position = (stage.size - portrait.size) * 0.5
 		portrait.full_body = model.begins_with("lets_go_")
 		stage.add_child(portrait)
 		if portrait.show_model(model):
+			# Keep the face readable when turned away from the key on the VS stage.
+			portrait._stage.msaa_3d = Viewport.MSAA_2X
+			portrait._fill_light.rotation_degrees = Vector3(-12, 25, 0)
+			portrait._fill_light.light_energy = 0.80
+			portrait._rim_light.light_energy = 1.24
 			img.hide()
 			art = portrait
 		else:
@@ -318,15 +348,19 @@ func _plate(sz: Vector2, foe: bool, text: String, col: Color, delay: float, cx: 
 		sub: = "", scale: = 1.0) -> void :
 	var w: = 360.0 * _k * scale
 	var h: = 88.0 * _k * scale
-	var c: = (0.73 if foe else 0.27) if cx < 0.0 else cx
-	var x: = sz.x * c - w * 0.5 + (30.0 if foe else -30.0) * _k * (1.0 if cx < 0.0 else 0.0)
-	var y: = 538.0 * _k if py < 0.0 else py
+	var c := (1.0 - FIGHTER_X if foe else FIGHTER_X) if cx < 0.0 else cx
+	var x := sz.x * c - w * 0.5
+	var y := sz.y - (DESIGN.y - 538.0) * _k if py < 0.0 else py
 	var sk: = h * tan(deg_to_rad(14.0))
 	var holder: = Node2D.new()
 	holder.position = Vector2(x, y)
 	holder.modulate.a = 0.0
 	_root.add_child(holder)
 	_fx.append(holder)
+	var shadow: = Polygon2D.new()
+	shadow.polygon = PackedVector2Array([Vector2(sk + 4.0 * _k, 5.0 * _k), Vector2(w + sk + 4.0 * _k, 5.0 * _k), Vector2(w + 4.0 * _k, h + 5.0 * _k), Vector2(4.0 * _k, h + 5.0 * _k)])
+	shadow.color = Color(0.01, 0.02, 0.05, 0.52)
+	holder.add_child(shadow)
 	var body: = Polygon2D.new()
 	body.polygon = PackedVector2Array([Vector2(sk, 0), Vector2(w + sk, 0), Vector2(w, h), Vector2(0, h)])
 	body.color = Color(0.043, 0.055, 0.094, 0.95)
@@ -394,35 +428,21 @@ func _tray(sz: Vector2, foe: bool, n: int, delay: float) -> void :
 		if i >= n:
 			continue
 		var b: = VsBall.new(d)
-		var from_x: = sz.x + 100.0 if foe else -100.0 - d
-		b.position = Vector2(from_x, y)
+		b.position = Vector2(x, y)
+		b.scale = Vector2.ZERO
 		_root.add_child(b)
 		(_balls[1 if foe else 0] as Array).append(b)
-		var turns: = (x - from_x) / (d * 0.5)
+		b.rotation = PI if foe else -PI
 		var tw: = create_tween().set_parallel(true)
-		tw.tween_property(b, "position:x", x, 0.6).set_delay(delay + i * 0.07)\
-		.set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
-		tw.tween_property(b, "rotation", turns, 0.6).set_delay(delay + i * 0.07)\
+		tw.tween_property(b, "scale", Vector2.ONE, 0.24).set_delay(delay + i * 0.05)\
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_property(b, "rotation", 0.0, 0.27).set_delay(delay + i * 0.05)\
 		.set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 
 
 
 func _slam(sz: Vector2) -> void :
-	var tex: Texture2D = _prepared.get(VS_LOGO)
-	var h: = sz.y * 0.62
-	var vs: = TextureRect.new()
-	vs.texture = tex
-	vs.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	vs.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	vs.stretch_mode = TextureRect.STRETCH_SCALE
-	vs.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vs.size = Vector2(h * tex.get_width() / tex.get_height(), h)
-	vs.position = Vector2(sz.x * 0.5 - vs.size.x * 0.5, sz.y * 0.47 - vs.size.y * 0.5)
-	vs.pivot_offset = vs.size * 0.5
-	vs.scale = Vector2.ONE * 3.5
-	vs.modulate.a = 0.0
-	_root.add_child(vs)
-	_fx.append(vs)
+	var vs := _logo(sz, 0.45, 0.39)
 	var flash: = ColorRect.new()
 	flash.color = Color.WHITE
 	flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -431,11 +451,12 @@ func _slam(sz: Vector2) -> void :
 	_root.add_child(flash)
 	var tw: = create_tween().set_parallel(true)
 	tw.tween_property(vs, "modulate:a", 1.0, 0.06)
-	tw.tween_property(vs, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	tw.tween_property(vs, "scale", Vector2.ONE * 1.10, 0.16).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	await tw.finished
 	Audio.play("sfx/battle/fight")
-	flash.modulate.a = 0.8
-	create_tween().tween_property(flash, "modulate:a", 0.0, 0.3)
+	create_tween().tween_property(vs, "scale", Vector2.ONE, 0.13).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	flash.modulate.a = 0.32
+	create_tween().tween_property(flash, "modulate:a", 0.0, 0.18)
 	var shake: = create_tween()
 	for i in 5:
 		shake.tween_property(_root, "position", Vector2(randf_range(-12, 12), randf_range(-8, 8)) * _k * (1.0 - i / 5.0), 0.04)
@@ -476,6 +497,18 @@ func dock() -> void :
 		tw.tween_property(_stages[i], "position", r.position, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 		tw.tween_property(_stages[i], "size", r.size, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 		tw.tween_property(_imgs[i], "size", cut if _imgs[i] is TextureRect else r.size, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+		tw.tween_property(_imgs[i], "position", Vector2.ZERO, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+		if tex != null and _imgs[i] is ModelPreview:
+			# Match the live HUD head crop by the time the stage reaches its slot.
+			var icon := TextureRect.new()
+			icon.texture = tex
+			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon.size = cut
+			icon.modulate.a = 0.0
+			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_stages[i].add_child(icon)
+			tw.tween_property(_imgs[i], "modulate:a", 0.0, 0.12).set_delay(0.38)
+			tw.tween_property(icon, "modulate:a", 1.0, 0.12).set_delay(0.38)
 
 		var side_balls: Array = _balls[1 if foe else 0]
 		for j in side_balls.size():

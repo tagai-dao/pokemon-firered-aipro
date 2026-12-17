@@ -271,9 +271,13 @@ func _draw() -> void :
 			for portrait in _portraits:
 				portrait.hide()
 			return
-		unit = projection.scale
-		frame_origin = projection.origin
-		draw_set_transform(projection.origin, 0.0, Vector2.ONE * projection.scale)
+		# Lift the live 3D pair out of the field view into a stable close-up.
+		var closeup := _ease(time / 0.65)
+		unit = lerpf(float(projection.scale), fit * 1.48, closeup)
+		var anchor := Vector2(size.x * 0.5, size.y * 0.655)
+		frame_origin = lerp(Vector2(projection.feet), anchor, closeup) - Vector2(560, 402) * unit
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0.025, 0.045, 0.11, 0.58 * closeup))
+		draw_set_transform(frame_origin, 0.0, Vector2.ONE * unit)
 	_ellipse(Vector2(560, 409), Vector2(58.0 - s.lift * 0.5, 11), Color("07140c66"))
 	_glow(Vector2(560, 340), 180.0 + 40.0 * s.pulse, s.glow)
 	var t: = time * 1000.0
@@ -299,7 +303,7 @@ func _draw() -> void :
 			portrait.position = ground - Vector2(edge * 0.5, edge * 0.82)
 			portrait.size = Vector2.ONE * edge
 			portrait.modulate = Color(1.0 + s.white * 0.55, 1.0 + s.white * 0.47, 1.0 + s.white * 0.28, opacity)
-			portrait._model.rotation.y = 0.28 + 0.16 * sin(time * 1.4)
+			portrait.pose_facing = Vector3(0.78 + 0.20 * sin(time * 1.4), 0.0, 1.0)
 	if t >= 5450.0 and t < 6500.0:
 		var k: = clampf((t - 5450.0) / 1050.0, 0.0, 1.0)
 		_glow(Vector2(560, 330), 70.0 + _ease(k) * 330.0, sin(k * PI) * 0.8)

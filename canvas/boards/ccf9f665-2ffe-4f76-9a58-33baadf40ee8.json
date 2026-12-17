@@ -1,0 +1,1279 @@
+{
+  "version": 1,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "nodes": [
+    {
+      "id": "tournament-token-rewards",
+      "type": "document",
+      "data": {
+        "documentId": "tournament-token-rewards"
+      },
+      "title": "真人租借赛与官方练习赛代币奖励方案"
+    },
+    {
+      "id": "rig-motion-review",
+      "type": "asset",
+      "data": {
+        "assetId": "rig-motion-review",
+        "mediaType": "image"
+      },
+      "title": "训练家与宝可梦步态实录"
+    },
+    {
+      "id": "jolteon-field-rig",
+      "type": "asset",
+      "data": {
+        "assetId": "jolteon-field-rig",
+        "mediaType": "model"
+      },
+      "title": "雷伊布四足骨架"
+    },
+    {
+      "id": "round12-pause",
+      "type": "asset",
+      "title": "Round 12 · 暂停菜单实机截图",
+      "data": {
+        "assetId": "round12-pause",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round12-party",
+      "type": "asset",
+      "title": "Round 12 · 队伍实机截图",
+      "data": {
+        "assetId": "round12-party",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round12-bag",
+      "type": "asset",
+      "title": "Round 12 · 背包实机截图",
+      "data": {
+        "assetId": "round12-bag",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round13-spray",
+      "type": "asset",
+      "title": "Round 13 · 喷雾瓶 Blender 预览",
+      "data": {
+        "assetId": "round13-spray",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round13-bag-model",
+      "type": "asset",
+      "title": "Round 13 · 背包模型库",
+      "data": {
+        "assetId": "round13-bag-model",
+        "mediaType": "model"
+      }
+    },
+    {
+      "id": "round13-red",
+      "type": "asset",
+      "title": "Round 13 · 训练家网格",
+      "data": {
+        "assetId": "round13-red",
+        "mediaType": "model"
+      }
+    },
+    {
+      "id": "round13-partner",
+      "type": "asset",
+      "title": "Round 13 · 搭档网格",
+      "data": {
+        "assetId": "round13-partner",
+        "mediaType": "model"
+      }
+    },
+    {
+      "id": "round13-pause",
+      "type": "asset",
+      "title": "Round 13 · 暂停实机",
+      "data": {
+        "assetId": "round13-pause",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round13-party",
+      "type": "asset",
+      "title": "Round 13 · 队伍实机",
+      "data": {
+        "assetId": "round13-party",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round13-trainer",
+      "type": "asset",
+      "title": "Round 13 · 训练家转身",
+      "data": {
+        "assetId": "round13-trainer",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round13-bag",
+      "type": "asset",
+      "title": "Round 13 · 背包实机",
+      "data": {
+        "assetId": "round13-bag",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round13-field",
+      "type": "asset",
+      "title": "Round 13 · 野外跟随",
+      "data": {
+        "assetId": "round13-field",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round14-before",
+      "type": "asset",
+      "title": "真新镇 · 路灯遮挡修复前",
+      "data": {
+        "assetId": "round14-before",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round14-after",
+      "type": "asset",
+      "title": "真新镇 · 视线避让",
+      "data": {
+        "assetId": "round14-after",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round14-route",
+      "type": "asset",
+      "title": "1 号道路 · 对话",
+      "data": {
+        "assetId": "round14-route",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round14-gym",
+      "type": "asset",
+      "title": "华蓝道馆 · 调光复评",
+      "data": {
+        "assetId": "round14-gym",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round14-viridian",
+      "type": "asset",
+      "title": "常青市 · 中心与学校",
+      "data": {
+        "assetId": "round14-viridian",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round14-arcade-old",
+      "type": "asset",
+      "title": "游戏厅 · 改造前",
+      "data": {
+        "assetId": "round14-arcade-old",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round14-arcade",
+      "type": "asset",
+      "title": "游戏厅 · 走道",
+      "data": {
+        "assetId": "round14-arcade",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round14-arcade-talk",
+      "type": "asset",
+      "title": "游戏厅 · 近景对话",
+      "data": {
+        "assetId": "round14-arcade-talk",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round15-ride-old",
+      "type": "asset",
+      "title": "地面骑乘 · 修复前",
+      "data": {
+        "assetId": "round15-ride-old",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round15-ride",
+      "type": "asset",
+      "title": "地面骑乘 · 比例校正",
+      "data": {
+        "assetId": "round15-ride",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round15-ride-talk",
+      "type": "asset",
+      "title": "地面骑乘 · 教学镜头",
+      "data": {
+        "assetId": "round15-ride-talk",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round15-flight",
+      "type": "asset",
+      "title": "飞行 · 1 号道路",
+      "data": {
+        "assetId": "round15-flight",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round15-surf-old",
+      "type": "asset",
+      "title": "冲浪 · 海面被草地覆盖",
+      "data": {
+        "assetId": "round15-surf-old",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round15-reflection",
+      "type": "asset",
+      "title": "冲浪 · 旧倒影错位",
+      "data": {
+        "assetId": "round15-reflection",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round15-surf",
+      "type": "asset",
+      "title": "冲浪 · 水面与连续尾迹",
+      "data": {
+        "assetId": "round15-surf",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round16-title-old",
+      "type": "asset",
+      "title": "标题 · 修复前",
+      "data": {
+        "assetId": "round16-title-old",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round16-title",
+      "type": "asset",
+      "title": "标题 · 暮色与动态尾焰",
+      "data": {
+        "assetId": "round16-title",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round16-menu",
+      "type": "asset",
+      "title": "存档 · 双面板",
+      "data": {
+        "assetId": "round16-menu",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round16-intro",
+      "type": "asset",
+      "title": "开场 · 博士介绍",
+      "data": {
+        "assetId": "round16-intro",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round16-evolution",
+      "type": "asset",
+      "title": "进化特写 · 实机",
+      "data": {
+        "assetId": "round16-evolution",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round16-corridor",
+      "type": "asset",
+      "title": "顶楼走廊 · 网页实测",
+      "data": {
+        "assetId": "round16-corridor",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round16-lab",
+      "type": "asset",
+      "title": "实验室对峙 · 网页实测",
+      "data": {
+        "assetId": "round16-lab",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-score",
+      "type": "asset",
+      "title": "联盟冠军积分 · 本地样本",
+      "data": {
+        "assetId": "round17-score",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-battle-before",
+      "type": "asset",
+      "title": "战斗调整前 · 招式遮挡血条",
+      "data": {
+        "assetId": "round17-battle-before",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-rank",
+      "type": "asset",
+      "title": "联盟周榜 · 本地样本",
+      "data": {
+        "assetId": "round17-rank",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-empty",
+      "type": "asset",
+      "title": "大师杯空榜 · 网页实测",
+      "data": {
+        "assetId": "round17-empty",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-offline",
+      "type": "asset",
+      "title": "离线结算 · 网页横屏预览",
+      "data": {
+        "assetId": "round17-offline",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-exit",
+      "type": "asset",
+      "title": "石英高原出口 · 网页实测",
+      "data": {
+        "assetId": "round17-exit",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-sendout",
+      "type": "asset",
+      "title": "决赛开场 · 网页实测",
+      "data": {
+        "assetId": "round17-sendout",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-battle",
+      "type": "asset",
+      "title": "战斗招式与名牌 · 网页实测",
+      "data": {
+        "assetId": "round17-battle",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-pause",
+      "type": "asset",
+      "title": "训练师战暂停 · 网页实测",
+      "data": {
+        "assetId": "round17-pause",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-field",
+      "type": "asset",
+      "title": "联盟近战 · 雷丘脚部定位",
+      "data": {
+        "assetId": "round17-field",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-wheel",
+      "type": "asset",
+      "title": "联盟换人 · 出战状态",
+      "data": {
+        "assetId": "round17-wheel",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-overlap",
+      "type": "asset",
+      "title": "极近战遮挡 · 修复前",
+      "data": {
+        "assetId": "round17-overlap",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-versus",
+      "type": "asset",
+      "title": "决赛对阵 · 网页实测",
+      "data": {
+        "assetId": "round17-versus",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-contact-before",
+      "type": "asset",
+      "title": "特性与伤害文字重叠 · 调整前",
+      "data": {
+        "assetId": "round17-contact-before",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-duel-before",
+      "type": "asset",
+      "title": "近战视线调整前 · 固定站位",
+      "data": {
+        "assetId": "round17-duel-before",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-damage",
+      "type": "asset",
+      "title": "连续三段伤害 · 网页实测",
+      "data": {
+        "assetId": "round17-damage",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-tail-before",
+      "type": "asset",
+      "title": "尾焰材质修正前 · 网页实测",
+      "data": {
+        "assetId": "round17-tail-before",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-duel-near",
+      "type": "asset",
+      "title": "近战侧视 · 贴身",
+      "data": {
+        "assetId": "round17-duel-near",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-duel-far",
+      "type": "asset",
+      "title": "近战侧视 · 后退途中",
+      "data": {
+        "assetId": "round17-duel-far",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round17-duel-back",
+      "type": "asset",
+      "title": "近战侧视 · 再次接近",
+      "data": {
+        "assetId": "round17-duel-back",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round18-sample",
+      "type": "asset",
+      "title": "007 · T4 贴图精修候选（待实机验收）",
+      "data": {
+        "assetId": "round18-sample",
+        "mediaType": "model"
+      }
+    },
+    {
+      "id": "round18-spray-base",
+      "type": "asset",
+      "title": "喷雾瓶 · 原版光追",
+      "data": {
+        "assetId": "round18-spray-base",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round18-spray-soft",
+      "type": "asset",
+      "title": "喷雾瓶 · 柔光材质对照",
+      "data": {
+        "assetId": "round18-spray-soft",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round18-spray-edge",
+      "type": "asset",
+      "title": "喷雾瓶 · 轮廓改进 · 白带接缝待修",
+      "data": {
+        "assetId": "round18-spray-edge",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round18-spray-model",
+      "type": "asset",
+      "title": "喷雾瓶 · 第三版候选模型",
+      "data": {
+        "assetId": "round18-spray-model",
+        "mediaType": "model"
+      }
+    },
+    {
+      "id": "round18-spray-seam",
+      "type": "asset",
+      "title": "喷雾瓶 · 第三版正面",
+      "data": {
+        "assetId": "round18-spray-seam",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round18-spray-side",
+      "type": "asset",
+      "title": "喷雾瓶 · 第三版侧面",
+      "data": {
+        "assetId": "round18-spray-side",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round18-bag",
+      "type": "asset",
+      "title": "喷雾瓶 · Web 背包实测",
+      "data": {
+        "assetId": "round18-bag",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round18-bag-fine",
+      "type": "asset",
+      "title": "喷雾瓶 · Web 背包抗锯齿实测",
+      "data": {
+        "assetId": "round18-bag-fine",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round18-bag-icons",
+      "type": "asset",
+      "title": "背包 · 喷雾瓶小图标及侧光实测",
+      "data": {
+        "assetId": "round18-bag-icons",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round19-spray",
+      "type": "asset",
+      "title": "喷雾瓶 · 低凸刻度模型",
+      "data": {
+        "assetId": "round19-spray",
+        "mediaType": "model"
+      }
+    },
+    {
+      "id": "round19-hero",
+      "type": "asset",
+      "title": "喷雾瓶 · 2048 光追主图",
+      "data": {
+        "assetId": "round19-hero",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round19-turn",
+      "type": "asset",
+      "title": "喷雾瓶 · 八角度光追",
+      "data": {
+        "assetId": "round19-turn",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round19-deep",
+      "type": "asset",
+      "title": "背包 · 快捷栏与刻度实机",
+      "data": {
+        "assetId": "round19-deep",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round20-spray",
+      "type": "asset",
+      "title": "喷雾瓶 · L4 顶点遮蔽",
+      "data": {
+        "assetId": "round20-spray",
+        "mediaType": "model"
+      }
+    },
+    {
+      "id": "round20-bag",
+      "type": "asset",
+      "title": "背包 · L4 接触阴影实测",
+      "data": {
+        "assetId": "round20-bag",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round20-finish",
+      "type": "asset",
+      "title": "背包 · 喷嘴与刻度实测",
+      "data": {
+        "assetId": "round20-finish",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round20-lacquer",
+      "type": "asset",
+      "title": "背包 · 柔光瓶身与哑光标签",
+      "data": {
+        "assetId": "round20-lacquer",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round21-spray",
+      "type": "asset",
+      "title": "喷雾瓶 · L4 扳机重塑",
+      "data": {
+        "assetId": "round21-spray",
+        "mediaType": "model"
+      }
+    },
+    {
+      "id": "round21-bag",
+      "type": "asset",
+      "title": "背包 · 扳机与瓶盖实测",
+      "data": {
+        "assetId": "round21-bag",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round22-spray",
+      "type": "asset",
+      "title": "喷雾瓶 · L4 曲面扳机",
+      "data": {
+        "assetId": "round22-spray",
+        "mediaType": "model"
+      }
+    },
+    {
+      "id": "round22-bag",
+      "type": "asset",
+      "title": "背包 · 加高展示区实测",
+      "data": {
+        "assetId": "round22-bag",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round23-spray",
+      "type": "asset",
+      "title": "喷雾瓶 · L4 平滑曲面",
+      "data": {
+        "assetId": "round23-spray",
+        "mediaType": "model"
+      }
+    },
+    {
+      "id": "round23-bag",
+      "type": "asset",
+      "title": "背包 · 磨砂喷头与亮面瓶身",
+      "data": {
+        "assetId": "round23-bag",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round23-aa",
+      "type": "asset",
+      "title": "背包 · 双倍分辨率抗锯齿",
+      "data": {
+        "assetId": "round23-aa",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round23-ink",
+      "type": "asset",
+      "title": "背包 · 喷嘴内圈与印刷标签",
+      "data": {
+        "assetId": "round23-ink",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round23-rim",
+      "type": "asset",
+      "title": "背包 · 青色扳机与瓶颈反光",
+      "data": {
+        "assetId": "round23-rim",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round23-selected",
+      "type": "asset",
+      "title": "背包 · 当前预览实测",
+      "data": {
+        "assetId": "round23-selected",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round26-bag",
+      "type": "asset",
+      "title": "背包 · 喷雾瓶展示",
+      "data": {
+        "assetId": "round26-bag",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round26-party",
+      "type": "asset",
+      "title": "队伍 · 展示台与操作提示",
+      "data": {
+        "assetId": "round26-party",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round27-party",
+      "type": "asset",
+      "title": "队伍 · 待机角度实测",
+      "data": {
+        "assetId": "round27-party",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round30-party",
+      "type": "asset",
+      "title": "队伍 · L4 高清贴图",
+      "data": {
+        "assetId": "round30-party",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round30-field",
+      "type": "asset",
+      "title": "真新镇 · 广场实测",
+      "data": {
+        "assetId": "round30-field",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round28-rig",
+      "type": "asset",
+      "title": "L4 · 搭档模型",
+      "data": {
+        "assetId": "round28-rig",
+        "mediaType": "model"
+      }
+    },
+    {
+      "id": "round31-party",
+      "type": "asset",
+      "title": "队伍 · 精简空位",
+      "data": {
+        "assetId": "round31-party",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round31-field",
+      "type": "asset",
+      "title": "广场 · 高画质采样",
+      "data": {
+        "assetId": "round31-field",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round35-party",
+      "type": "asset",
+      "title": "队伍 · 招式及肩部姿态",
+      "data": {
+        "assetId": "round35-party",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round34-field",
+      "type": "asset",
+      "title": "真新镇 · 风叶采样",
+      "data": {
+        "assetId": "round34-field",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round33-trainer",
+      "type": "asset",
+      "title": "训练师 · L4 贴图",
+      "data": {
+        "assetId": "round33-trainer",
+        "mediaType": "model"
+      }
+    },
+    {
+      "id": "round39-party",
+      "type": "asset",
+      "title": "队伍 · 柔化自阴影",
+      "data": {
+        "assetId": "round39-party",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round38-field",
+      "type": "asset",
+      "title": "真新镇 · 住宅窗框与植被",
+      "data": {
+        "assetId": "round38-field",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round41-field",
+      "type": "asset",
+      "title": "真新镇 · 树冠与喷泉广场",
+      "data": {
+        "assetId": "round41-field",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round46-field",
+      "type": "asset",
+      "title": "真新镇 · 住宅与广场近景",
+      "data": {
+        "assetId": "round46-field",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round47-field",
+      "type": "asset",
+      "title": "真新镇 · 远景层次",
+      "data": {
+        "assetId": "round47-field",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round49-field",
+      "type": "asset",
+      "title": "真新镇 · 叶簇三向投射",
+      "data": {
+        "assetId": "round49-field",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "leaf-relief48",
+      "type": "asset",
+      "title": "L4 树冠叶簇明暗",
+      "data": {
+        "assetId": "leaf-relief48",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round54-field",
+      "type": "asset",
+      "title": "真新镇 · 分枝与庭院围栏",
+      "data": {
+        "assetId": "round54-field",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round55-field",
+      "type": "asset",
+      "title": "真新镇 · 草坪和路肩",
+      "data": {
+        "assetId": "round55-field",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round56-Charmander",
+      "type": "asset",
+      "title": "真新镇 · 小火龙跟随实测",
+      "data": {
+        "assetId": "round56-Charmander",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round56-Charmeleon",
+      "type": "asset",
+      "title": "真新镇 · 火恐龙跟随实测",
+      "data": {
+        "assetId": "round56-Charmeleon",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round56-Psyduck",
+      "type": "asset",
+      "title": "真新镇 · 可达鸭跟随实测",
+      "data": {
+        "assetId": "round56-Psyduck",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "round57-Pikachu",
+      "type": "asset",
+      "title": "真新镇 · 皮卡丘跟随",
+      "data": {
+        "assetId": "round57-Pikachu",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "bag57-Pikachu",
+      "type": "asset",
+      "title": "背包 · 喷雾取景",
+      "data": {
+        "assetId": "bag57-Pikachu",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "portrait57-Squirtle",
+      "type": "asset",
+      "title": "暂停 · 竖屏布局",
+      "data": {
+        "assetId": "portrait57-Squirtle",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "field58",
+      "type": "asset",
+      "title": "真新镇 · 树冠与路缘复测",
+      "data": {
+        "assetId": "field58",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "pool58",
+      "type": "asset",
+      "title": "真新镇 · 水面与栅栏复测",
+      "data": {
+        "assetId": "pool58",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "town59",
+      "type": "asset",
+      "title": "真新镇 · 林木和远景",
+      "data": {
+        "assetId": "town59",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "grove60",
+      "type": "asset",
+      "title": "常青市 · 林荫道与住宅",
+      "data": {
+        "assetId": "grove60",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "duel61c",
+      "type": "asset",
+      "title": "联盟近战 · 技能实测",
+      "data": {
+        "assetId": "duel61c",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "surf61c",
+      "type": "asset",
+      "title": "19 号水路 · 冲浪实测",
+      "data": {
+        "assetId": "surf61c",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "duel61d",
+      "type": "asset",
+      "title": "联盟近战 · 冷却文字",
+      "data": {
+        "assetId": "duel61d",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "surf61d",
+      "type": "asset",
+      "title": "19 号水路 · 海岸定位",
+      "data": {
+        "assetId": "surf61d",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "ride62b",
+      "type": "asset",
+      "title": "1 号道路 · 陆地骑行",
+      "data": {
+        "assetId": "ride62b",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "surf62c",
+      "type": "asset",
+      "title": "19 号水路 · 礁石航道",
+      "data": {
+        "assetId": "surf62c",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "gym62c",
+      "type": "asset",
+      "title": "水系道馆 · 跳台引导",
+      "data": {
+        "assetId": "gym62c",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "coast63",
+      "type": "asset",
+      "title": "19 号水路 · 西岸山脊与水纹",
+      "data": {
+        "assetId": "coast63",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "gym63",
+      "type": "asset",
+      "title": "水系道馆 · 珊瑚花台与跳台引导",
+      "data": {
+        "assetId": "gym63",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "shelf63",
+      "type": "asset",
+      "title": "19 号水路 · 浅滩与山岸",
+      "data": {
+        "assetId": "shelf63",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "cape64b",
+      "type": "asset",
+      "title": "海角小屋",
+      "data": {
+        "assetId": "cape64b",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "celadon64c",
+      "type": "asset",
+      "title": "玉虹游戏厅",
+      "data": {
+        "assetId": "celadon64c",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "plant64c",
+      "type": "asset",
+      "title": "发电厂",
+      "data": {
+        "assetId": "plant64c",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "bag65",
+      "type": "asset",
+      "title": "背包",
+      "data": {
+        "assetId": "bag65",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "tower64c",
+      "type": "asset",
+      "title": "塔楼",
+      "data": {
+        "assetId": "tower64c",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "cinnabar65b",
+      "type": "asset",
+      "title": "红莲实验室",
+      "data": {
+        "assetId": "cinnabar65b",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "cycling65b",
+      "type": "asset",
+      "title": "骑行路",
+      "data": {
+        "assetId": "cycling65b",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "moon65",
+      "type": "asset",
+      "title": "月见山",
+      "data": {
+        "assetId": "moon65",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "victory65",
+      "type": "asset",
+      "title": "冠军之路",
+      "data": {
+        "assetId": "victory65",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "moon66",
+      "type": "asset",
+      "title": "月见山 · 洞顶与石拱",
+      "data": {
+        "assetId": "moon66",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "moon67b",
+      "type": "asset",
+      "title": "月见山 · 岩壁过渡",
+      "data": {
+        "assetId": "moon67b",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "moon68c",
+      "type": "asset",
+      "title": "月见山 · 拱脚与人物投影",
+      "data": {
+        "assetId": "moon68c",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "victory69b",
+      "type": "asset",
+      "title": "冠军之路 · 入口灯柱与岩地",
+      "data": {
+        "assetId": "victory69b",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "cinnabar69",
+      "type": "asset",
+      "title": "红莲实验室 · 走廊与机柜",
+      "data": {
+        "assetId": "cinnabar69",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "victory69c",
+      "type": "asset",
+      "title": "冠军之路 · 巨石接地和岩台",
+      "data": {
+        "assetId": "victory69c",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "victory69d",
+      "type": "asset",
+      "title": "冠军之路 · 高差与入口",
+      "data": {
+        "assetId": "victory69d",
+        "mediaType": "image"
+      }
+    }
+  ],
+  "edges": [],
+  "id": "ccf9f665-2ffe-4f76-9a58-33baadf40ee8"
+}

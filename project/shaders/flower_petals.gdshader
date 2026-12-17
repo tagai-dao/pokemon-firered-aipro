@@ -19,6 +19,9 @@ uniform float levels = 12.0;
 uniform float bands = 3.0;
 uniform float band_soft = 0.15;
 
+varying float v_height;
+varying float v_distance_fade;
+
 float wind_hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float wind_noise(vec2 p) {
 	vec2 i = floor(p);
@@ -30,8 +33,10 @@ float wind_noise(vec2 p) {
 
 void vertex() {
 	vec2 base = MODEL_MATRIX[3].xz;
+	v_distance_fade = smoothstep(18.0, 34.0, distance(MODEL_MATRIX[3].xyz, CAMERA_POSITION_WORLD));
 	vec2 direction = wind_dir / max(length(wind_dir), 0.001);
 	float height = clamp((VERTEX.y - height_range.x) / max(height_range.y - height_range.x, 0.001), 0.0, 1.0);
+	v_height = height;
 	float tip = smoothstep(0.2, 1.0, height);
 	tip *= tip;
 	float phase = wind_noise(base * 0.57) * 6.283185;
@@ -53,8 +58,27 @@ void fragment() {
 	float warm = smoothstep(0.92, 1.08, original.r / max(original.g, 0.001));
 	float yellow = smoothstep(0.08, 0.2, min(original.r, original.g) - original.b);
 	vec3 recolored = petal_color.rgb * max(original.r, original.g);
-	ALBEDO = mix(original, recolored, warm * yellow * float(recolor_petals));
-	ALBEDO = floor(ALBEDO * levels + 0.5) / levels;
+	vec3 col = mix(original, recolored, warm * yellow * float(recolor_petals));
+	float root_blend = smoothstep(0.0, 0.35, v_height);
+	float root_ao = mix(0.74, 1.0, root_blend);
+	// Blend green blades/stems into sunlit meadow root (#477F30) and tame neon tips toward #72B446.
+	if (col.g > col.r * 1.05 && col.g > col.b * 1.12) {
+		float g_luma = dot(col, vec3(0.299, 0.587, 0.114));
+		col = mix(vec3(g_luma), col, 0.84);
+		col = min(col, vec3(0.19, 0.47, 0.075));
+		col = mix(vec3(0.064, 0.212, 0.030), col, root_blend) * root_ao;
+	} else {
+		// Tone down pure-white flower petals by ~22% (#DDE3D4) so they never clip.
+		float p_luma = dot(col, vec3(0.299, 0.587, 0.114));
+		float sat = max(col.r, max(col.g, col.b)) - min(col.r, min(col.g, col.b));
+		float whiteness = smoothstep(0.32, 0.70, p_luma) * (1.0 - smoothstep(0.08, 0.26, sat));
+		col = mix(col, col * vec3(0.75, 0.79, 0.71), whiteness);
+		col *= mix(0.84, 1.0, smoothstep(0.0, 0.28, v_height));
+		// Let small bright petals settle into the foliage behind the foreground beds.
+		vec3 foliage = OUTPUT_IS_SRGB ? vec3(0.32, 0.56, 0.21) : vec3(0.084, 0.274, 0.036);
+		col = mix(col, foliage, v_distance_fade * (0.46 + 0.26 * whiteness));
+	}
+	ALBEDO = floor(col * levels + 0.5) / levels;
 	ROUGHNESS = 1.0;
 }
 

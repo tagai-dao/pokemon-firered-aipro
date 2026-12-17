@@ -536,6 +536,22 @@ func _back_spans(w: float) -> Array:
 
 
 
+# Non-colliding deck inlays just outside the trampoline band.
+func _pool_markings(root: Node3D, pool: Rect2) -> void:
+	var teal := _mat(null, Color("23566c"))
+	var gold := _mat(null, Color("e39635"))
+	var z := pool.end.y + 0.86
+	var cx := pool.get_center().x
+	for side in [-1.0, 1.0]:
+		_box(root, Vector3(cx + side * pool.size.x * 0.25, 0.006, z), Vector3(pool.size.x * 0.5 - 0.15, 0.01, 0.12), teal, false)
+		var lane: float = cx + side * 2.03
+		for step in 2:
+			for arm in [-1.0, 1.0]:
+				var mark := _box(root, Vector3(lane + arm * 0.18, 0.006, z + 0.48 + step * 0.42), Vector3(0.46, 0.01, 0.13), gold if step == 0 else teal, false)
+				mark.rotation.y = -arm * 0.58
+	_box(root, Vector3(cx, 0.006, z + 1.54), Vector3(pool.size.x, 0.01, 0.055), teal, false)
+
+
 func _floor_with_pools(root: Node3D, fm: Material) -> void :
 	var slabs: Array = [Rect2( - _layout_size() / 2.0, _layout_size())]
 	for r in water + floor_holes:
@@ -694,6 +710,10 @@ func _build() -> void :
 	add_child(root)
 	var fm: = _mat(floor_texture, floor_tint)
 	var wm: = _mat(wall_texture, wall_tint)
+	if wall_texture and wall_texture.resource_path.get_file() == "cave_wall.png" and wall_tint == Color.BLACK:
+		wm.set_shader_parameter("tint", Color("56749b"))
+		wm.set_shader_parameter("tiles_per_meter", 0.26)
+		wm.set_shader_parameter("finish", 6)
 	var trim: = _mat(null, wall_tint.darkened(0.45))
 	var w: = _layout_size().x
 	var d: = _layout_size().y
@@ -706,6 +726,8 @@ func _build() -> void :
 	else:
 		_floor_with_pools(root, fm)
 		_pools(root)
+		if floor_texture and floor_texture.resource_path.ends_with("/floor_pool.png") and water.size() == 1:
+			_pool_markings(root, water[0])
 	if sea_outside:
 		_sea(root)
 	_floor_band(root)

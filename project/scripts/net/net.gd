@@ -406,6 +406,8 @@ func _call(method: int, path: String, body: = {}) -> Dictionary:
 func _http_call(method: int, path: String, body: Dictionary) -> Dictionary:
 	var http: = HTTPRequest.new()
 	http.timeout = 46.0 if path.begins_with("/api/collection") or path.begins_with("/api/session?profile") else HTTP_TIMEOUT
+	if path.begins_with("/api/saves?"):
+		http.timeout = 20.0 # Allow the hosted proxy its full 15-second upstream timeout.
 	add_child(http)
 	var payload: = JSON.stringify(body) if method != HTTPClient.METHOD_GET and method != HTTPClient.METHOD_DELETE else ""
 	var e: = http.request(_server + path, PackedStringArray(["Content-Type: application/json"]), method, payload)

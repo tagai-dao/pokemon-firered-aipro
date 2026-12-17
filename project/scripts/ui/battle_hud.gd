@@ -33,6 +33,7 @@ const PANEL_PAD: = 12.0
 const FOE_BLUE: = Color("#3b82f6")
 
 
+const WINGED := preload("res://scripts/aipro_model_visual.gd").WINGED
 const PLATE_W: = 144.0
 const PLATE_H: = 46.0
 const PLATE_H_FOE: = 34.0
@@ -46,9 +47,9 @@ const PLATE_CATCHUP_MAX: = 0.6
 const PLATE_TELEPORT: = 160.0
 
 
-const MOVE_W: = 128.0
-const MOVE_H: = 46.0
-const MOVE_GAP: = 6.0
+const MOVE_W: = 212.0
+const MOVE_H: = 72.0
+const MOVE_GAP: = 10.0
 
 
 
@@ -67,9 +68,9 @@ const TOUCH_MARGIN: = 26.0
 
 const TOUCH_DIAMOND_X: = 0.56
 const TOUCH_DIAMOND_Y_GAP: = 0.6
-const ACTION_W: = 70.0
-const ACTION_H: = 46.0
-const ACTION_GAP: = 6.0
+const ACTION_W: = 112.0
+const ACTION_H: = MOVE_H
+const ACTION_GAP: = 8.0
 const BAR_LEFT: = 20.0
 const BAR_BOTTOM: = 18.0
 
@@ -92,6 +93,7 @@ var _chip_foe: Control
 var _moves: Array = []
 
 
+var _switch_notice: Control
 var _loadouts: Control
 var _back: Array = []
 const BACK_OFF: = Vector2(12.0, -26.0)
@@ -123,7 +125,63 @@ const POPUP_RISE: = 6.0
 const POPUP_MAX: = 4
 
 
+func cast_origin(id: String, rise: float) -> Vector2:
+	for card in [_player_card, _foe_card, _ally_card]:
+		if is_instance_valid(card) and card.is_visible_in_tree() and is_instance_valid(card.body) and str(card.body.get_instance_id()) == id:
+			var bounds: Rect2 = card.get_global_rect()
+			return Vector2(bounds.get_center().x, bounds.position.y - 28.0 - rise * 0.32)
+	return Vector2.INF
+
+
+func active_fighter(id: int) -> bool:
+	for fighter in Battle.foes() + [Battle.partner, Battle.ai_ally(), Battle.guest_ally()]:
+		if is_instance_valid(fighter) and fighter.get_instance_id() == id:
+			return true
+	return false
+
+
+func hit_origin(id: int, inset: float) -> Vector2:
+	for card in [_player_card, _foe_card, _ally_card]:
+		if not is_instance_valid(card) or not card.is_visible_in_tree() or not is_instance_valid(card.body) or card.body.get_instance_id() != id:
+			continue
+		var bounds: Rect2 = card.get_global_rect()
+		var left := bounds.position.x - inset - 2.0
+		var right := bounds.end.x + inset + 2.0
+		var sides := [left, right] if bounds.get_center().x < size.x * 0.5 else [right, left]
+		for x: float in sides:
+			if x >= inset and x <= size.x - inset:
+				return Vector2(x, bounds.get_center().y)
+	return Vector2.INF
+
+
+func clear_callout(center: Vector2, inset: float, half_height := 24.0, lateral := false) -> Vector2:
+	if not is_visible_in_tree():
+		return center
+	var blocked: Array[Rect2] = []
+	for card in [_player_card, _foe_card, _ally_card]:
+		if is_instance_valid(card) and card.is_visible_in_tree():
+			blocked.append(card.get_global_rect().grow_individual(inset, half_height, inset, half_height + 22.0))
+	# Leave the slot directly above each plate for the move name.
+	if lateral:
+		for bounds in blocked:
+			if not bounds.has_point(center):
+				continue
+			var left := bounds.position.x - 1.0
+			var right := bounds.end.x + 1.0
+			var sides := [left, right] if bounds.get_center().x < size.x * 0.5 else [right, left]
+			for x: float in sides:
+				var candidate := Vector2(x, center.y)
+				if x >= inset and x <= size.x - inset and not blocked.any(func(r: Rect2): return r.has_point(candidate)):
+					return candidate
+	for pass_index in blocked.size():
+		for bounds in blocked:
+			if bounds.has_point(center):
+				center.y = bounds.position.y - 1.0 if bounds.position.y > 116 else bounds.end.y
+	return center
+
+
 func _ready() -> void :
+	add_to_group("battle_plate_layout")
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	modulate.a = 0.0
@@ -184,6 +242,10 @@ func _ready() -> void :
 		bb.z_index = -1
 		_back.append(bb)
 		add_child(bb)
+	_switch_notice = SwitchNotice.new()
+	_switch_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_switch_notice.hide()
+	add_child(_switch_notice)
 	_loadouts = LoadoutStrip.new()
 	add_child(_loadouts)
 	_loadouts.z_index = -1
@@ -319,6 +381,7 @@ func _ui_scale() -> float:
 
 func _layout() -> void :
 	var key: = "%s|%.3f|%.1fx%.1f" % [Controls.device(), _ui_scale(), size.x, size.y]
+	key += "|%s%s%s%s%s" % [_items_btn.visible, _party_btn.visible, _swap_btn.visible, Battle.safari != null, Controls.is_touch()]
 	if key == _layout_key:
 		return
 	_layout_key = key
@@ -336,25 +399,30 @@ func _layout() -> void :
 
 
 func _kb_layout() -> void :
-	var mh: = MOVE_H
-	var y: = - BAR_BOTTOM - mh
-	if _loadouts != null:
-		_put(_loadouts, Vector2(0, 1), Rect2(BAR_LEFT + BACK_OFF.x, y + BACK_OFF.y - LoadoutStrip.CHIP_H - 4.0, 
-			300.0, LoadoutStrip.CHIP_H))
-	for i in 4:
-		var x: = BAR_LEFT + i * (MOVE_W + MOVE_GAP)
-		_put(_moves[i], Vector2(0, 1), Rect2(x, y, MOVE_W, mh))
-		_put(_back[i], Vector2(0, 1), Rect2(Vector2(x, y) + BACK_OFF, Vector2(MOVE_W, mh)))
-	var x: = BAR_LEFT + 4.0 * MOVE_W + 3.0 * MOVE_GAP + 10.0
-	for b: Control in [_jump_btn, _sprint_btn]:
-		_put(b, Vector2(0, 1), Rect2(x, y, ACTION_W, ACTION_H))
+	var buttons: Array[Control] = []
+	var count := 3 if Battle.safari != null else 4
+	for b: Control in [_jump_btn, _sprint_btn, _items_btn, _party_btn, _swap_btn]:
 		b.set("touch_style", false)
-		x += ACTION_W + ACTION_GAP
-	x += 2.0
-	for b: Control in [_items_btn, _party_btn, _swap_btn]:
-		_put(b, Vector2(0, 1), Rect2(x, y, ACTION_W, ACTION_H))
-		b.set("touch_style", false)
-		x += ACTION_W + ACTION_GAP
+		if b.visible:
+			buttons.append(b)
+	var gap := 18.0 if not buttons.is_empty() else 0.0
+	var spaces := MOVE_GAP * (count - 1) + gap + ACTION_GAP * maxi(0, buttons.size() - 1)
+	var available := size.x - BAR_LEFT * 2.0 - spaces
+	var aw := minf(ACTION_W, floorf(available / (1.85 * count + buttons.size())))
+	var mw := minf(MOVE_W, floorf((available - aw * buttons.size()) / count))
+	var x := floorf((size.x - (mw * count + aw * buttons.size() + spaces)) * 0.5)
+	var y := -BAR_BOTTOM - MOVE_H
+	_put(_switch_notice, Vector2(0, 1), Rect2(x, y, mw * count + MOVE_GAP * (count - 1), MOVE_H))
+	_put(_loadouts, Vector2(0, 1), Rect2(x, y - LoadoutStrip.CHIP_H - 9.0, mw * count, LoadoutStrip.CHIP_H))
+	for i in count:
+		var slot := Rect2(x, y, mw, MOVE_H)
+		_put(_moves[i], Vector2(0, 1), slot)
+		_put(_back[i], Vector2(0, 1), Rect2(slot.position + BACK_OFF, slot.size))
+		x += mw + MOVE_GAP
+	x += gap - MOVE_GAP
+	for b in buttons:
+		_put(b, Vector2(0, 1), Rect2(x, y, aw, ACTION_H))
+		x += aw + ACTION_GAP
 
 
 func _touch_layout() -> void :
@@ -367,6 +435,7 @@ func _touch_layout() -> void :
 	var gap: = TOUCH_GAP * ms
 	var margin: = TOUCH_MARGIN * k
 
+	_put(_switch_notice, Vector2(0.5, 1), Rect2(-160, -margin - 58, 320, 58))
 	var dodge: = Rect2( - margin - d, - margin - d, d, d)
 	_put(_sprint_btn, Vector2(1, 1), dodge)
 
@@ -619,9 +688,11 @@ func _process(delta: float) -> void :
 		else:
 			_tw.tween_property(self, "modulate:a", 0.0, 0.3)
 			_tw.chain().tween_callback( func(): visible = _shown)
+	if _shown:
+		# The party wheel has its own HP/PP and action hints.
+		visible = not Battle._ring_open()
 	if not visible:
 		return
-	_layout()
 
 	_player_card.body = Battle.partner if is_instance_valid(Battle.partner) else null
 	_foe_card.body = Battle.wild if is_instance_valid(Battle.wild) else null
@@ -643,13 +714,14 @@ func _process(delta: float) -> void :
 
 	var menu_hide: = _menu_hidden()
 	var touch: = Controls.is_touch()
+	_switch_notice.visible = Battle._switching and not is_instance_valid(Battle.partner) and not menu_hide and not Battle._ending and Battle.safari == null
 	var lo_on: bool = _loadouts != null and _loadouts.shown()
 	if _loadouts != null:
-		_loadouts.visible = not menu_hide and not touch
+		_loadouts.visible = not menu_hide and not touch and lo_on and _loadouts.has_alternate()
 	for b in _back:
-		b.visible = not menu_hide and lo_on and ( not touch or b.move_id() != "")
+		b.visible = not menu_hide and lo_on and _flip >= 0.0 and b.move_id() != ""
 	for b in _moves:
-		b.visible = not menu_hide and ( not touch or b.showing_item or b.move_id() != "")
+		b.visible = not menu_hide and not _switch_notice.visible and ( not touch or b.showing_item or b.move_id() != "")
 	_items_btn.visible = not menu_hide and not Battle.challenge and not Battle.is_spar()
 	_party_btn.visible = not menu_hide and not Battle.is_spar() and ( not Battle.challenge or BattleTower.is_rental(BattleTower.current))
 	_jump_btn.visible = not menu_hide
@@ -659,6 +731,7 @@ func _process(delta: float) -> void :
 
 		for b: Control in [_player_card, _ally_card, _player_panel, _foe_panel, _pips, _items_btn, _jump_btn, _sprint_btn, _party_btn, _swap_btn, _moves[3]]:
 			b.visible = false
+	_layout()
 	for c in get_children():
 		c.queue_redraw()
 
@@ -676,6 +749,8 @@ func _menu_hidden() -> bool:
 func _screen_point(body: Node, cam: Camera3D) -> Vector2:
 	var lbl: Node3D = body.get_node_or_null("Label3D")
 	var top: Vector3 = body.global_position + Vector3(0, (lbl.position.y if lbl else 1.0), 0)
+	if body.has_method("model_nameplate_anchor"):
+		top = body.model_nameplate_anchor()
 	if cam.is_position_behind(top):
 		return Vector2.INF
 	return cam.unproject_position(top)
@@ -734,21 +809,61 @@ func _aim_plate(role: String, c: Control, anchor: Vector2, _opp: Vector2, _delta
 	var teleported: bool = c.last_anchor != Vector2.INF\
 	and anchor.distance_to(c.last_anchor) > PLATE_TELEPORT
 	c.last_anchor = anchor
-	var target: = _clamp_plate(plate_center(anchor, anchor, c.size.y) - c.size * 0.5, c.size.y)
-
-	var cam: = get_viewport().get_camera_3d()
-	if cam:
+	c.leader_tip = Vector2.INF
+	var target := anchor - Vector2(c.size.x * 0.5, c.size.y + 28.0)
+	var cam := get_viewport().get_camera_3d()
+	if cam and anchor.is_finite() and is_instance_valid(c.body):
+		var feet := cam.unproject_position(c.body.global_position)
+		var height := absf(feet.y - anchor.y)
+		# A raised wing can extend above the head anchor. Keep the status row clear too.
+		var winged: bool = c.body.look_species() in WINGED
+		if winged:
+			target.y -= clampf(height * 0.20, 22.0, 42.0)
+		var facing: Vector3 = c.body.facing
+		var wing_span := absf(facing.normalized().dot(cam.global_basis.z.slide(Vector3.UP).normalized()))
+		var radius := clampf(height * (lerpf(0.46, 1.18, wing_span) if winged else 0.52), 32.0, 212.0)
+		var left := minf(anchor.x, feet.x) - radius
+		var right := maxf(anchor.x, feet.x) + radius
+		var blocked := false
+		var closest_x := INF
 		for fighter in [_player_card.body, _foe_card.body, _ally_card.body]:
-			if not is_instance_valid(fighter):
+			if not is_instance_valid(fighter) or fighter == c.body or fighter.mode == 3:
 				continue
-			var head: Vector2 = cam.unproject_position(fighter.head_pos())
-			var feet: Vector2 = cam.unproject_position(fighter.global_position)
-			var sprite_rect: = Rect2(Vector2(minf(head.x, feet.x) - 22, minf(head.y, feet.y) - 8), Vector2(absf(feet.x - head.x) + 44, absf(feet.y - head.y) + 16))
-			if Rect2(target, c.size).intersects(sprite_rect):
-				target.x = sprite_rect.end.x + 8 if anchor.x >= sprite_rect.get_center().x else sprite_rect.position.x - c.size.x - 8
-				target = _clamp_plate(target, c.size.y)
-				if Rect2(target, c.size).intersects(sprite_rect):
-					target.y = sprite_rect.position.y - c.size.y - 16
+			var head := _screen_point(fighter, cam)
+			if not head.is_finite():
+				continue
+			var base: Vector2 = cam.unproject_position(fighter.global_position)
+			var span := clampf(absf(base.y - head.y) * (0.86 if fighter.look_species() in WINGED else 0.48), 30.0, 165.0)
+			var lo := minf(head.x, base.x) - span
+			var hi := maxf(head.x, base.x) + span
+			# Only move the front card sideways when its own overhead slot is occupied.
+			if target.x + c.size.x < lo or target.x > hi or target.y > base.y + 86.0:
+				continue
+			var above_head := target.y + c.size.y + 22.0 < head.y
+			if above_head and (feet.y < base.y - 8.0 or (absf(feet.y - base.y) <= 8.0 and role == "foe")):
+				continue
+			blocked = true
+			left = minf(left, lo)
+			right = maxf(right, hi)
+			if absf(head.x - anchor.x) < absf(closest_x - anchor.x):
+				closest_x = head.x
+		if blocked:
+			var side: int = c.plate_side
+			if side == 0 or absf(anchor.x - closest_x) > 32.0:
+				side = -1 if anchor.x < closest_x or (is_equal_approx(anchor.x, closest_x) and role == "you") else 1
+			if left < c.size.x + 30.0:
+				side = 1
+			elif right > size.x - c.size.x - 30.0:
+				side = -1
+			c.plate_side = side
+			var shoulder := anchor.lerp(feet, 0.39)
+			var edge := minf(right, shoulder.x + radius + 36.0) if side > 0 else maxf(left, shoulder.x - radius - 36.0)
+			target.x = edge + 25.0 if side > 0 else edge - 25.0 - c.size.x
+			target.y = minf(shoulder.y - c.size.y * 0.5 - 16.0, size.y - c.size.y - 155.0)
+			c.leader_tip = shoulder + Vector2(side * radius * 0.64, height * 0.12)
+			c.moving = false
+		else:
+			c.plate_side = 0
 	target = _keep_clear(target, c.size.y)
 	target = _clamp_plate(target, c.size.y)
 	_plate_targets[role] = target
@@ -757,7 +872,7 @@ func _aim_plate(role: String, c: Control, anchor: Vector2, _opp: Vector2, _delta
 		c.set_meta("placed", true)
 		c.moving = false
 		return
-	if teleported:
+	if teleported and not c.leader_tip.is_finite():
 		var dist: = c.position.distance_to(target)
 		c.move_speed = maxf(_base_plate_speed(), dist / PLATE_CATCHUP_MAX)
 		c.moving = true
@@ -1050,18 +1165,20 @@ class FighterCard extends Control:
 	var _level_hold: = false
 	var _level_flash: = 0.0
 	var last_anchor: = Vector2.INF
+	var leader_tip := Vector2.INF
+	var plate_side := 0
 	var moving: = false
 	var move_speed: = PLATE_SPEED
 
-	const HP_ROW_Y: = 26.0
-	const HP_ROW_H: = 4.0
-	const PP_ROW_Y: = 35.0
-	const PP_ROW_H: = 2.0
-	const EXP_ROW_Y: = 43.0
+	const HP_ROW_Y: = 23.0
+	const HP_ROW_H: = 7.0
+	const PP_ROW_Y: = 34.0
+	const PP_ROW_H: = 4.0
+	const EXP_ROW_Y: = 41.0
 	const EXP_ROW_H: = 3.0
 	const EXP_GAP: = 3.0
 	const INNER: = 3.0
-	const HP_WIDTH: = 84.0
+	const HP_WIDTH: = 108.0
 	const PP_WIDTH: = HP_WIDTH
 
 	func _ready() -> void :
@@ -1191,13 +1308,31 @@ class FighterCard extends Control:
 	func _draw() -> void :
 		if not is_instance_valid(body):
 			return
+		if leader_tip.is_finite():
+			var tip := leader_tip - position
+			var start := Vector2(0.0 if plate_side > 0 else size.x, size.y * 0.5)
+			if start.distance_to(tip) < 155.0:
+				var ink := Color("101727")
+				var tint := Color("ffa4ac") if foe else Color("89f9ef")
+				draw_line(start, tip, ink, 5.0, true)
+				draw_line(start, tip, tint, 2.5, true)
+				draw_circle(tip, 4.5, ink)
+				draw_circle(tip, 2.8, tint)
+		# Sleek Switch-era dark-glass backdrop pill with luminous team rim
+		var card_h: = (EXP_ROW_Y + EXP_ROW_H + 5.0) if (not foe and exp_visible()) else ((PP_ROW_Y + PP_ROW_H + 5.0) if not foe else (HP_ROW_Y + HP_ROW_H + 6.0))
+		var card_rect: = Rect2(0.0, 0.0, size.x, card_h)
+		var rim_col: = Color("#fb7185", 0.85) if foe else Color("#34d399", 0.90)
+		UI.rounded(self, Rect2(card_rect.position + Vector2(0.0, 2.5), card_rect.size), Color(0.0, 0.0, 0.0, 0.36), 9.0)
+		UI.rounded(self, card_rect, Color(0.05, 0.09, 0.16, 0.84), 9.0, 1.5, rim_col)
+		draw_line(Vector2(10.0, 2.0), Vector2(size.x - 10.0, 2.0), Color(1.0, 1.0, 1.0, 0.18), 1.0, true)
+
 		var nm: String = body.mon.display_name if body.mon and "display_name" in body.mon else String(body.species)
 		drawn_name = (tr(nm) if nm == String(body.species) else nm).to_upper()
 		var lv: = "· Lv. %d" % (_exp_level if _exp_mon == body.mon else int(body.level))
-		var lv_w: = UI.text_width(lv, 12, UiKit.header_font())
+		var lv_w: = UI.text_width(lv, 13, UiKit.header_font())
 		var name_col: Color = UiKit.WHITE if _level_flash <= 0.0 else Color(1, 0.95, 0.6)
 		var name_width: = size.x - INNER * 2.0 - lv_w - 5.0
-		var font_size: = 14
+		var font_size: = 16
 		while font_size > 10 and UI.text_width(drawn_name, font_size, UiKit.header_font()) > name_width:
 			font_size -= 1
 		var name_text: = drawn_name
@@ -1207,15 +1342,18 @@ class FighterCard extends Control:
 			name_text += "…"
 		var name_w: = UI.text_width(name_text, font_size, UiKit.header_font())
 		var text_x: = (size.x - name_w - 5.0 - lv_w) * 0.5
-		UI.text(self, Vector2(text_x, 17), name_text, font_size, name_col, 2, HORIZONTAL_ALIGNMENT_LEFT, name_width, UiKit.header_font())
+		UI.text(self, Vector2(text_x, 18), name_text, font_size, name_col, 2, HORIZONTAL_ALIGNMENT_LEFT, name_width, UiKit.header_font())
 		tag_rect = Rect2()
-		UI.text(self, Vector2(text_x + name_w + 5, 17), lv, 12, UiKit.WHITE, 2, 
+		UI.text(self, Vector2(text_x + name_w + 5, 18), lv, 13, UiKit.WHITE, 2,
 			HORIZONTAL_ALIGNMENT_LEFT, -1.0, UiKit.header_font())
 		var inner: = size.x - INNER * 2.0
-		hp_bar_rect = Rect2((size.x - HP_WIDTH) * 0.5, HP_ROW_Y, HP_WIDTH, HP_ROW_H)
+		var hp_left := (size.x - HP_WIDTH) * 0.5
+		var pips := Herd.pips(body) if foe else []
+		var pip_space := clampf(pips.size() * 8.0 + 6.0 - hp_left, 0.0, HP_WIDTH * 0.5)
+		hp_bar_rect = Rect2(hp_left + pip_space, HP_ROW_Y, HP_WIDTH - pip_space, HP_ROW_H)
 		UI.bar(self, hp_bar_rect, _hp_ratio, UI.hp_color(_hp_ratio), _ghost, Color(1, 1, 1, 0.75))
 		if foe:
-			UI.herd_pips(self, Vector2(8.0, HP_ROW_Y + HP_ROW_H * 0.5), Herd.pips(body))
+			UI.herd_pips(self, Vector2(6.0, HP_ROW_Y + HP_ROW_H * 0.5), pips)
 		pp_bar_rect = Rect2()
 		exp_bar_rect = Rect2()
 		if not foe:
@@ -1240,23 +1378,27 @@ class FighterCard extends Control:
 				UI.text(self, Vector2(34, HP_ROW_Y + HP_ROW_H + 14.0), st, 10, Color(1.0, 0.85, 0.5) if st == "EATING" else Color(1.0, 0.45, 0.4), 2)
 			_chips = Rect2()
 			return
-		var y: = (EXP_ROW_Y + EXP_ROW_H if exp_visible() else (PP_ROW_Y + PP_ROW_H if not foe else HP_ROW_Y + HP_ROW_H)) + 4.0
+		var y: = (EXP_ROW_Y + EXP_ROW_H if exp_visible() else (PP_ROW_Y + PP_ROW_H if not foe else HP_ROW_Y + HP_ROW_H)) + 7.0
 		var x: = 0.0
-		var sw: float = UI.status_pill(self, Vector2(x, y), body.status, 9)
+		var sw: float = UI.status_pill(self, Vector2(x, y), body.status, 16)
 		if sw > 0.0:
 			x += sw + 4.0
 
 		if body.combat.wet:
-			var ww: float = UI.status_pill(self, Vector2(x, y), "wet", 9)
+			var ww: float = UI.status_pill(self, Vector2(x, y), "wet", 16)
 			if ww > 0.0:
 				x += ww + 4.0
-		var w: float = UI.mod_chips(self, Vector2(x, y), body, 9, inner + 20.0)
-		var total: = x + w - 0.0
-		_chips = Rect2(0.0, y, total, 17.0) if total > 0.5 else Rect2()
+		var fs := 18
+		while fs > 9 and x + UI.mod_chips_width(body, fs) > inner + 6.0:
+			fs -= 1
+		var w: float = UI.mod_chips(self, Vector2(x, y), body, fs, inner + 6.0)
+		var total := x + w
+		_chips = Rect2(0.0, y, total, 22.0) if total > 0.5 else Rect2()
+		var notice_y := y + (40.0 if total > 0.5 else 16.0)
 		if body.stagger_t > 0.0:
-			UI.text(self, Vector2(x + 2, y + 13.0), "STAGGERED", 9, Color(1, 0.55, 0.35), 2)
+			UI.text(self, Vector2(2, notice_y), "STAGGERED", 15, Color(1, 0.55, 0.35), 2)
 		elif body.evolving:
-			UI.text(self, Vector2(x + 2, y + 13.0), "EVOLVING", 9, Color(1, 0.95, 0.6), 2)
+			UI.text(self, Vector2(2, notice_y), "EVOLVING", 15, Color(1, 0.95, 0.6), 2)
 
 	func _draw_level_sparkle(x: float, y: float) -> void :
 		if _level_flash <= 0.0:
@@ -1270,7 +1412,7 @@ class FighterCard extends Control:
 	func name_rect() -> Rect2:
 		if drawn_name == "":
 			return Rect2()
-		var w: = minf(UI.text_width(drawn_name, 14, UiKit.header_font()), size.x - INNER * 2.0 - 40.0)
+		var w: = minf(UI.text_width(drawn_name, 16, UiKit.header_font()), size.x - INNER * 2.0 - 40.0)
 		return Rect2(INNER, 1.0, w, 19.0)
 
 
@@ -1278,10 +1420,20 @@ class FighterCard extends Control:
 
 
 
+class SwitchNotice extends Control:
+	func _draw() -> void:
+		var caption := "正在更换宝可梦…" if TranslationServer.get_locale() == "zh_CN" else "Switching Pokémon…"
+		var center := size * 0.5
+		var start := center.x - (UI.text_width(caption, 22) + 42.0) * 0.5
+		UI.rounded(self, Rect2(Vector2.ZERO, size), Color("141d30", 0.94), 9, 2, Color("8dd8ff"))
+		UI.ball_icon(self, Rect2(start, center.y - 14, 28, 28))
+		UI.text(self, Vector2(start + 42, center.y + 8), caption, 22, Color.WHITE, 0)
+
+
 class LoadoutStrip extends Control:
 	const UI: = preload("res://scripts/ui/ui_draw.gd")
 
-	const CHIP_H: = 19.0
+	const CHIP_H: = 30.0
 
 	var pulse: = 0.0
 
@@ -1315,22 +1467,26 @@ class LoadoutStrip extends Control:
 		if shown():
 			queue_redraw()
 
-	func _draw() -> void :
-		if shown():
-			_draw_chip(0 if partner().mon.loadout(other_loadout()).is_empty() else 1)
+	func has_alternate() -> bool:
+		var p = partner()
+		return p != null and not p.mon.loadout(other_loadout()).is_empty()
 
-	func _draw_chip(n: int) -> void :
-		var label: = "LOADOUT %d" % (other_loadout() + 1)
-		if n == 0:
-			label += " · EMPTY"
-		var keys: String = Controls.key_label("loadout_prev") + " / " + Controls.key_label("loadout_next")\
-		if Controls.key_label("loadout_next") != "" else ""
-		var txt: = "⇄  " + label + ("  ·  " + keys if keys != "" else "")
-		var w: float = UI.text_width(txt, 9) + 18.0
-		var r: = Rect2(0, 0, w, CHIP_H)
-		UI.rounded(self, r, Color(0.031, 0.055, 0.078, 0.9), 99.0, 1.0, 
-			Color(245 / 255.0, 158 / 255.0, 11 / 255.0, 0.45 + 0.55 * pulse))
-		UI.text(self, Vector2(9, 13), txt, 9, Color("ffcf8a"), 2)
+	func _draw() -> void :
+		if shown() and has_alternate():
+			_draw_chip()
+
+	func _draw_chip() -> void :
+		var zh := TranslationServer.get_locale() == "zh_CN"
+		var label := ("技能页 %d" if zh else "LOADOUT %d") % (other_loadout() + 1)
+		var keys := PackedStringArray()
+		for action in ["loadout_prev", "loadout_next"]:
+			var key := Controls.key_label(action)
+			if not key.is_empty():
+				keys.append(key)
+		var txt := label + ("     " + " / ".join(keys) if not keys.is_empty() else "")
+		var w := UI.text_width(txt, 15) + 28.0
+		UI.rounded(self, Rect2(0, 0, w, CHIP_H), Color("141d30"), 9.0, 1.5, Color(1, 0.75, 0.35, 0.6 + 0.4 * pulse))
+		UI.text(self, Vector2(14, 20), txt, 15, Color("ffda98"), 0)
 
 
 class MoveButton extends Control:
@@ -1404,14 +1560,14 @@ class MoveButton extends Control:
 		return not back and Battle.safari == null and is_instance_valid(p) and p.combat.is_mimic_slot(index)
 
 	func mimic_badge_rect() -> Rect2:
-		return Rect2(8, 8, 48, 18) if touch() else Rect2(4, size.y - 18, 43, 14)
+		return Rect2(8, 8, 48, 18) if touch() else Rect2(size.x - 55, size.y - 27, 48, 20)
 
 	func _draw_mimic_badge(alpha: float) -> void :
 		if not is_mimic_slot():
 			return
 		var r: = mimic_badge_rect()
 		UI.rounded(self, r, Color(0.21, 0.14, 0.31, 0.96), 3, 1, Color("c4a0eb"))
-		UI.text_center(self, Vector2(r.get_center().x, r.position.y + r.size.y - 3), "MIMIC", 10 if touch() else 8, Color(0.93, 0.86, 1.0, alpha), 0)
+		UI.text_center(self, Vector2(r.get_center().x, r.position.y + r.size.y - 3), "MIMIC", 10 if touch() else 12, Color(0.93, 0.86, 1.0, alpha), 0)
 
 	func item_id() -> String:
 		return String(Game.quick_slots[index]) if index < Game.quick_slots.size() else ""
@@ -1484,23 +1640,35 @@ class MoveButton extends Control:
 		return Vector3(TOUCH_A_PRESSED if p else TOUCH_A, 1.0 if p else 0.86, 1.0 if p else 0.95)
 
 
-	func _name_fs() -> int:
-		if not touch():
-			return 14
-		var nm: = _name()
-		var maxw: = size.x - 16.0
-		var fs: = 21
-		while fs > 14 and nm != "" and UI.text_width(nm, fs, UiKit.title_font()) > maxw:
+	func _name_left() -> float:
+		return maxf(37.0, UI.text_width(glyph(), _key_fs()) + 24.0)
+
+	func _key_fs() -> int:
+		var fs := 16
+		var key := glyph()
+		while fs > 9 and UI.text_width(key, fs) > size.x * 0.30:
+			fs -= 1
+		return fs
+
+	func _name_width() -> float:
+		return size.x - (16.0 if touch() else _name_left() + 7.0)
+
+	func _name_fs(nm: String = "") -> int:
+		if nm.is_empty():
+			nm = _name()
+		var maxw := _name_width()
+		var fs := 21 if touch() else 22
+		while fs > (12 if touch() else 11) and UI.text_width(nm, fs) > maxw:
 			fs -= 1
 		return fs
 
 	func _fit_name(nm: String) -> String:
-		var fs: = _name_fs()
-		var maxw: = size.x - (16.0 if touch() else 56.0)
-		if UI.text_width(nm, fs, UiKit.title_font()) <= maxw:
+		var fs := _name_fs(nm)
+		var maxw := _name_width()
+		if UI.text_width(nm, fs) <= maxw:
 			return nm
 		var s: = nm
-		while s.length() > 1 and UI.text_width(s + "…", fs, UiKit.title_font()) > maxw:
+		while s.length() > 1 and UI.text_width(s + "…", fs) > maxw:
 			s = s.substr(0, s.length() - 1)
 		return s + "…"
 
@@ -1514,18 +1682,18 @@ class MoveButton extends Control:
 		if nm == "":
 			return Rect2()
 		var cooling: bool = float(cooldown_state()[0]) > 0.0
-		var fs: = (14 if touch() else 10) if cooling else _name_fs()
+		var fs := mini(14, _name_fs()) if touch() and cooling else _name_fs()
 		var s: = _fit_name(nm)
-		var w: = UI.text_width(s, fs, UiKit.title_font())
+		var w := UI.text_width(s, fs)
 		if touch():
 			var y: = 36.0 - fs if cooling else size.y * 0.5 - 18.0
 			return Rect2(size.x * 0.5 - w * 0.5, y, w, fs)
-		return Rect2(28.0, (2.0 if cooling else 4.0), w, float(fs))
+		return Rect2(_name_left(), 27.0 - fs, w, float(fs))
 
 	func pp_center() -> Vector2:
 		if touch():
 			return Vector2(size.x * 0.5, size.y - 14.0)
-		return Vector2(size.x - 29.0 if is_mimic_slot() else 45.0, size.y - 6.0)
+		return Vector2(31.0, size.y - 17.0)
 
 	func _name() -> String:
 		var id: = move_id()
@@ -1603,7 +1771,7 @@ class MoveButton extends Control:
 				s *= 1.0 + 0.12 * _ease_out(r / 0.4)
 			else:
 				s *= 1.12 - 0.12 * _ease_out((r - 0.4) / 0.6)
-		return s
+		return s if touch() else minf(s, 1.035)
 
 	static func _ease_out(x: float) -> float:
 		x = clampf(x, 0.0, 1.0)
@@ -1646,15 +1814,30 @@ class MoveButton extends Control:
 		var st: = cooldown_state()
 		if float(st[0]) <= 0.0:
 			return {}
-		return {"text": "%.1f" % float(st[0]), "x": size.x * (0.75 if is_mimic_slot() and not touch() else 0.5), 
-			"y": size.y * 0.5 + 18.0 if touch() else 32.0, 
-			"fs": 20 if touch() else 14}
+		var label := "%.1f" % float(st[0])
+		var fs := 16 if touch() else 21
+		var available := size.x - 144.0
+		while fs > 14 and not touch() and UI.text_width(label, fs, UiKit.header_font()) > available:
+			fs -= 1
+		return {"text": label, "x": size.x * 0.5 - (0.0 if touch() else 5.0),
+			"y": size.y * 0.5 + 10.0 if touch() else size.y - 11.0,
+			"fs": fs}
+
+	func _draw_timer() -> void:
+		var timer := _cooldown_layout()
+		if timer.is_empty():
+			return
+		var fs := int(timer.fs)
+		var width := UI.text_width(timer.text, fs, UiKit.header_font()) + 10.0
+		var rect := Rect2(timer.x - width * 0.5, timer.y - fs - 1, width, fs + 6)
+		UI.rounded(self, rect, Color("071121"), 6.0, 1.0, Color("f5c972"))
+		UI.text_center(self, Vector2(timer.x, timer.y), timer.text, fs, Color("fff1b7"), 0, UiKit.header_font())
 
 	func cooldown_rect() -> Rect2:
 		var e: = _cooldown_layout()
 		if e.is_empty():
 			return Rect2()
-		var w: = UI.text_width(String(e.text), int(e.fs))
+		var w: = UI.text_width(String(e.text), int(e.fs), UiKit.header_font())
 		return Rect2(float(e.x) - w * 0.5, float(e.y) - int(e.fs), w, float(e.fs))
 
 	func _draw() -> void :
@@ -1705,6 +1888,9 @@ class MoveButton extends Control:
 			r.end - Vector2(2, 2), Vector2(r.position.x + 2, r.end.y - 2)])
 		draw_polygon(pts, PackedColorArray([Color(body0, a.x), Color(body0.lightened(0.08), a.x), 
 			Color(body1, a.x), Color(body1, a.x)]))
+		# Subtle Switch-era top glass sheen
+		var gloss_rect: = Rect2(r.position + Vector2(3.0, 2.0), Vector2(r.size.x - 6.0, r.size.y * 0.36))
+		UI.rounded(self, gloss_rect, Color(1.0, 1.0, 1.0, 0.13 * a.x), maxf(rad - 2.0, 3.0))
 
 		if cooling and afford:
 			_draw_progress(progress(), g0, g1, rad, a.x)
@@ -1714,27 +1900,31 @@ class MoveButton extends Control:
 			var pf: = 1.0 - clampf(float(p.combat.prepare_t) / maxf(Dex.prepare_time(mv), 0.01), 0.0, 1.0)
 			UI.rounded(self, r, Color(1, 1, 1, 0.18 * pf), rad)
 
-		if not touch() and not back:
-			_key_chip(Vector2(3, 3), glyph(), a.z * (0.45 if cooling else 1.0))
+		if not touch() and not back and not cooling:
+			_key_chip(Vector2(7, 7), glyph(), a.z)
 
-		_cat_chip(Vector2(0.0, size.y - (28.0 if touch() else 18.0) - 4.0), category(), a.z)
+		if touch() or not is_mimic_slot():
+			_cat_chip(Vector2(0.0, size.y - (32.0 if touch() else 30.0)), category(), a.z)
 
+		if cooling and not touch():
+			UI.rounded(self, Rect2(4, 4, size.x - 8, 29), Color(0.025, 0.05, 0.10, 0.72), 4)
+			if not back:
+				_key_chip(Vector2(7, 7), glyph(), 1.0)
 		var nm: = _fit_name(_name())
 		var name_col: = Color(0.13, 0.17, 0.24, a.z) if style.dark else Color(1, 1, 1, a.z)
 		if cooling:
-			name_col = Color(0.95, 0.97, 1.0, a.z)
+			name_col = Color(0.98, 0.99, 1.0, maxf(a.z, 0.94))
 		if touch():
 			var ny: = 36.0 if cooling else size.y * 0.5 + 8.0
-			UI.text_center(self, Vector2(size.x * 0.5, ny), nm, 14 if cooling else 21, name_col, 3 if style.dark else 4)
+			UI.text_center(self, Vector2(size.x * 0.5, ny), nm, mini(14, _name_fs()) if cooling else _name_fs(), name_col, 3 if style.dark else 4)
 		else:
-			UI.text(self, Vector2(28, 12 if cooling else 18), nm, 10 if cooling else 14, name_col, 3 if style.dark else 4)
+			UI.text(self, Vector2(_name_left(), 27), nm, _name_fs(), name_col, 0 if style.dark and not cooling else 3)
 
 		_pp_chip(a.z, afford, tired)
-		if float(cst[0]) > 0.0:
-			var cl: = _cooldown_layout()
-			UI.text_center(self, Vector2(cl.x, cl.y), String(cl.text), int(cl.fs), Color(1, 1, 1, a.z), 4)
 		if flash > 0.0:
 			UI.rounded(self, r, Color(1, 1, 1, flash * 0.45), rad)
+		if cooling:
+			_draw_timer()
 		_draw_mimic_badge(a.z)
 
 		if not afford:
@@ -1779,23 +1969,22 @@ class MoveButton extends Control:
 		if not empty:
 			_draw_pattern(style.pat, r, style.dark)
 		if not touch():
-			_key_chip(Vector2(3, 3), glyph(), a.z * (0.45 if cooling else 1.0))
+			_key_chip(Vector2(7, 7), glyph(), a.z)
 		var nm: = _fit_name(_name())
 		var name_col: = Color(0.13, 0.17, 0.24, a.z) if style.dark else Color(1, 1, 1, a.z)
 		if cooling:
-			name_col = Color(0.95, 0.97, 1.0, a.z)
+			name_col = Color(0.98, 0.99, 1.0, maxf(a.z, 0.94))
 		if touch():
-			UI.text_center(self, Vector2(size.x * 0.5, 36.0 if cooling else size.y * 0.5 + 8.0), nm, 14 if cooling else 21, name_col, 3 if style.dark else 4)
+			UI.text_center(self, Vector2(size.x * 0.5, 36.0 if cooling else size.y * 0.5 + 8.0), nm, mini(14, _name_fs()) if cooling else _name_fs(), name_col, 3 if style.dark else 4)
 		else:
-			UI.text(self, Vector2(28, 12 if cooling else 18), nm, 10 if cooling else 14, name_col, 3 if style.dark else 4)
+			UI.text(self, Vector2(_name_left(), 27), nm, _name_fs(), name_col, 0 if style.dark and not cooling else 3)
 		var chip: = String(mv.get("chip", ""))
 		if chip != "":
 			UI.text(self, Vector2(size.x - 8.0 - UI.text_width(chip, 10, UiKit.header_font()), size.y - 6.0), chip, 10, Color(1, 1, 1, a.z), 3, HORIZONTAL_ALIGNMENT_LEFT, -1.0, UiKit.header_font())
-		if float(cst[0]) > 0.0:
-			var cl: = _cooldown_layout()
-			UI.text_center(self, Vector2(cl.x, cl.y), String(cl.text), int(cl.fs), Color(1, 1, 1, a.z), 4)
 		if flash > 0.0:
 			UI.rounded(self, r, Color(1, 1, 1, flash * 0.45), rad)
+		if cooling:
+			_draw_timer()
 		UI.rounded(self, r, Color.TRANSPARENT, rad, 2.0, Color(0.06, 0.09, 0.16, 0.85))
 		if _sweep_t >= 0.0:
 			_draw_sweep()
@@ -1879,21 +2068,22 @@ class MoveButton extends Control:
 	func _key_chip(p: Vector2, label: String, alpha: float) -> void :
 		if label == "":
 			return
-		var fs: = 11
-		var w: = maxf(15.0, UI.text_width(label, fs) + 6.0)
-		UI.rounded(self, Rect2(p, Vector2(w, 15)), Color(UiKit.SLATE_800, alpha), 5, 2.0, Color(UiKit.accent_border(), alpha))
-		UI.text(self, p + Vector2(3.0, 11.0), label, fs, Color(UiKit.accent_border(), alpha), 0)
+		var fs := _key_fs()
+		var w := maxf(24.0, UI.text_width(label, fs) + 10.0)
+		UI.rounded(self, Rect2(p, Vector2(w, 25)), Color(UiKit.SLATE_900, alpha), 6, 1.0, Color(1, 1, 1, 0.7 * alpha))
+		UI.text_center(self, p + Vector2(w * 0.5, 18), label, fs, Color(1, 1, 1, alpha), 0)
 
 	func _cat_chip(p: Vector2, cat: String, alpha: float) -> void :
 		var lbl: = {"physical": "PHYS", "special": "SPEC"}.get(cat, "STAT") as String
-		var fs: = 9 if touch() else 7
-		var h: = 28.0 if touch() else 18.0
-		var w: = UI.text_width(lbl, fs, UiKit.pixel_font()) + h * 0.5 + 12.0
+		var fs := 9 if touch() else (15 if size.x >= 185.0 else 14)
+		var h := 28.0 if touch() else 24.0
+		var font := UiKit.pixel_font() if touch() else UI.font()
+		var w := UI.text_width(lbl, fs, font) + h * 0.5 + 12.0
 		var x: = size.x - w - 3.0
-		UI.rounded(self, Rect2(Vector2(x, p.y), Vector2(w, h)), Color(UiKit.SLATE_900, 0.8 * alpha), 5)
+		UI.rounded(self, Rect2(Vector2(x, p.y), Vector2(w, h)), Color(UiKit.SLATE_900, 0.96 * alpha), 5)
 		_cat_icon(cat, Vector2(x + 4.0 + h * 0.25, p.y + h * 0.5), h * 0.2, alpha)
-		var tc: = {"physical": Color(1.0, 0.65, 0.3), "special": Color(0.55, 0.7, 1.0)}.get(cat, Color(0.8, 0.82, 0.88)) as Color
-		UI.text(self, Vector2(x + 8.0 + h * 0.5, p.y + h * 0.5 + fs * 0.5 - 1.0), lbl, fs, Color(tc, alpha), 0, HORIZONTAL_ALIGNMENT_LEFT, -1.0, UiKit.pixel_font())
+		var tc: = {"physical": Color(1.0, 0.8, 0.56), "special": Color(0.72, 0.86, 1.0)}.get(cat, Color(0.8, 0.82, 0.88)) as Color
+		UI.text(self, Vector2(x + 8.0 + h * 0.5, p.y + h * 0.5 + fs * 0.5 - 1.0), lbl, fs, Color(tc, alpha), 0, HORIZONTAL_ALIGNMENT_LEFT, -1.0, font)
 
 	func _cat_icon(cat: String, c: Vector2, r: float, alpha: float) -> void :
 		var col: = Color(1, 1, 1, alpha)
@@ -1913,14 +2103,15 @@ class MoveButton extends Control:
 
 	func _pp_chip(alpha: float, afford: bool, tired: bool) -> void :
 		var s: = pp_text()
-		var fs: = 9 if touch() else 7
-		var w: = UI.text_width(s, fs, UiKit.pixel_font()) + 10.0
-		var h: = fs + 8.0
-		var x: = size.x * 0.5 - w * 0.5 if touch() else 28.0
-		if is_mimic_slot() and not touch():
-			x = size.x - w - 4.0
-		var y: = size.y - h - 4.0 if touch() else size.y - h - 4.0
-		UI.rounded(self, Rect2(x, y, w, h), Color(UiKit.SLATE_900, 0.82 * alpha), 3)
+		var fs := 9 if touch() else (15 if size.x >= 185.0 else 14)
+		var font := UiKit.pixel_font() if touch() else UI.font()
+		if not touch() and struggling():
+			fs = 10
+		var w := UI.text_width(s, fs, font) + 10.0
+		var h := fs + 8.0 if touch() else 24.0
+		var x := size.x * 0.5 - w * 0.5 if touch() else 6.0
+		var y := size.y - h - (4.0 if touch() else 6.0)
+		UI.rounded(self, Rect2(x, y, w, h), Color(UiKit.SLATE_900, 0.96 * alpha), 5)
 		var col: = Color(0.85, 0.9, 1.0)
 		if struggling():
 			col = Color(1, 0.6, 0.3)
@@ -1928,7 +2119,7 @@ class MoveButton extends Control:
 			col = Color(1, 0.4, 0.35)
 		elif tired:
 			col = Color(1, 0.7, 0.3)
-		UI.text(self, Vector2(x + 5.0, y + h - 3.5), s, fs, Color(col, alpha), 0, HORIZONTAL_ALIGNMENT_LEFT, -1.0, UiKit.pixel_font())
+		UI.text(self, Vector2(x + 5.0, y + (h - 3.5 if touch() else 17.0)), s, fs, Color(col, alpha), 0, HORIZONTAL_ALIGNMENT_LEFT, -1.0, font)
 
 
 	func _draw_pattern(pat: String, r: Rect2, dark: bool) -> void :
@@ -2076,12 +2267,19 @@ class ActionPill extends Control:
 		UI.rounded(self, r, Color(UiKit.SLATE_800, a), rad, 2.0, Color(ring, ring_a if not dim else 0.45))
 		var st: = cooldown_state()
 		var cooling: = float(st[0]) > 0.0
+		var timer_width := 0.0
 		if cooling:
 			var fill: = progress_rect()
 			if fill.has_area():
 				UI.rounded(self, fill, Color(ring, a * 0.65), minf(rad, fill.size.x * 0.5))
-			UI.text_center(self, Vector2(size.x * 0.5 if touch else size.x - 17.0, 
-				size.y * 0.5 + 24.0 if touch else 16.0), "%.1f" % float(st[0]), 14, Color.WHITE, 3)
+			var timer := "%.1f" % float(st[0])
+			if touch:
+				UI.text_center(self, Vector2(size.x * 0.5, size.y * 0.5 + 24.0), timer, 16, Color.WHITE, 3)
+			else:
+				var width := UI.text_width(timer, 18, UiKit.header_font()) + 8.0
+				timer_width = width
+				UI.rounded(self, Rect2(size.x - width - 5, 7, width, 25), Color("091123"), 6.0)
+				UI.text_center(self, Vector2(size.x - width * 0.5 - 5, 25), timer, 18, Color("fff1b7"), 0, UiKit.header_font())
 		if touch:
 			var fs: = 15 if size.y >= 90.0 else 13
 			UI.text_center(self, Vector2(size.x * 0.5, size.y * 0.5 + fs * 0.4 - (10.0 if cooling else 0.0)), label(), fs, 
@@ -2089,12 +2287,18 @@ class ActionPill extends Control:
 			return
 		var g: = glyph()
 		if g != "":
-			var fs2: = 11
-			var gw: = maxf(15.0, UI.text_width(g, fs2) + 6.0)
-			UI.rounded(self, Rect2(4, 3, gw, 15), Color(UiKit.SLATE_900, 0.9), 5, 2.0, Color(ring, 0.9))
-			UI.text(self, Vector2(7, 14), g, fs2, Color(ring, 0.95), 0)
-		UI.text(self, Vector2(4, size.y - 6.0), label(), 13, 
-			Color(1, 1, 1, 1.0 if not dim else 0.45), 3, HORIZONTAL_ALIGNMENT_LEFT, -1.0, UiKit.title_font())
+			var fs2 := 15
+			while fs2 > 9 and UI.text_width(g, fs2) > size.x - (timer_width + 24.0 if cooling else 20.0):
+				fs2 -= 1
+			var gw := maxf(24.0, UI.text_width(g, fs2) + 10.0)
+			var x := 6.0 if cooling else (size.x - gw) * 0.5
+			UI.rounded(self, Rect2(x, 7, gw, 25), Color(UiKit.SLATE_900, 0.9), 6, 1.5, Color(ring, 0.9))
+			UI.text_center(self, Vector2(x + gw * 0.5, 25), g, fs2, Color(ring, 1.0), 0)
+		var fs := 17
+		while fs > 10 and UI.text_width(label(), fs, UiKit.title_font()) > size.x - 8.0:
+			fs -= 1
+		UI.text_center(self, Vector2(size.x * 0.5, size.y - 13.0), label(), fs,
+			Color(1, 1, 1, 1.0 if not dim else 0.65), 2, UiKit.title_font())
 
 
 	func label_center() -> Vector2:
@@ -2169,7 +2373,8 @@ class PartyButton extends ActionPill:
 				UI.text_center(self, Vector2(size.x * 0.5, size.y * 0.5 + 24.0), "%.1f" % free, 14, Color.WHITE, 3)
 			return
 		super._draw()
-		UI.ball_icon(self, Rect2(size.x - 24.0, 2, 22, 22))
+		if free <= 0.0 and UI.text_width(glyph(), 15) < size.x - 62.0:
+			UI.ball_icon(self, Rect2(size.x - 24.0, 10, 18, 18))
 
 
 class SwapButton extends ActionPill:

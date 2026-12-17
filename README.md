@@ -64,6 +64,22 @@ OhMyGame 右侧预览使用根目录的 `npm run dev`。首次启动会用 Godot
 
 在线安卓版使用 Trusted Web Activity 打开同一个网站。APK 包名为 `com.aipro.firered`，和原生离线试玩版分别安装。构建需要 JDK 17、Android SDK Platform 35、Build Tools 35.0.1，以及发布签名。运行 `mobile/android/build.sh /path/to/Pokemon-FireRed-AIPRO-Online.apk`，通过环境变量提供 `JAVA_HOME`、`ANDROID_HOME`、`APK_KEYSTORE` 和 `APK_STORE_PASS`。发布时将签名后的 APK 放到 `server/static/download/`。升级 APK 时继续使用相同签名证书。签名证书的 SHA-256 指纹必须与 `server/pwa.mjs` 中的 Digital Asset Links 一致。
 
+### Studio 按需加载构建
+
+Studio 发布使用 `tagclawgame.json` 中的 `nativeRelease.directory`，当前为 `dist-streamed`。不要再直接发布包含完整 `index.pck` 的原始导出目录。
+
+先使用 `server/export-web.py` 导出经过纹理压缩和地图数据整理的 Web 版本，再运行：
+
+```sh
+node server/prepare-native.mjs /path/to/web-export dist-streamed
+```
+
+输出目录必须为空。更新时使用新的输出目录，验证后再调整 `nativeRelease.directory`，避免旧分包混入新版本。脚本不会修改输入的完整导出。
+
+启动只下载引擎和开场包，进入标题后在后台下载基础场景。地图数据、城市共用模型、人物、宝可梦和音乐由游戏已有的 `WebRegion` 接口按需获取。区域包声明共享模型依赖，先挂载依赖再实例化场景；同一模型包在一次游玩中只加载一次。分包按内容哈希命名，下载后校验 SHA-256；网络中断可续传和重试。构建包含独立的 `streaming-report.json`，记录启动下载量、基础场景下载量和各分包大小。
+
+浏览器验收需要覆盖标题先于基础场景进入、新游戏、旧存档进入不同地区、共享模型挂载、宝可梦与音乐补载，以及下载失败后的重试。测试分包资源完整性可运行 `python3 server/native-split.test.py`，下载器回归可运行 `node --test server/game-loader.test.mjs server/mobile-pack.test.mjs server/native-studio.test.mjs`。
+
 ### v0.2.0 在线数据
 
 AIPRO Worker 使用 TagAI 游戏会话识别玩家。三槽云存档、联盟队伍、每周大师杯、日榜与周榜、每日挑战回放和礼物码存入 AIPRO 的 D1。原有登录、房间与梦幻活动继续使用各自的 Durable Object。离线玩家仍可本机存档和挑战单人联盟。

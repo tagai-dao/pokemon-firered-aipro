@@ -62,6 +62,13 @@ const Props := preload("res://scripts/world/props.gd")
 const CEL_SHADER := preload("res://shaders/aipro_character_cel.gdshader")
 static var _contact_shadow_mat: StandardMaterial3D
 static var _contact_shadow_mesh: PlaneMesh
+# These Kanto imports use +Z as up and -Y as forward. Use the asset number
+# rather than the species so alternate and authored models keep their axes.
+const Z_UP_KANTO := [
+	2, 3, 7, 8, 9, 10, 11, 12, 13, 26, 27, 28, 29, 30, 31, 32, 33, 34, 59, 63, 64, 65,
+	66, 67, 68, 70, 79, 80, 84, 86, 87, 94, 104, 105, 107, 112, 115, 122, 123,
+	127, 129, 130, 137, 138, 139, 142, 145, 151,
+]
 const SMALL_STANCE_HEIGHT := {
 	"Pidgey": 0.86, "Spearow": 0.87, "Rattata": 0.83,
 	"Caterpie": 0.69, "Weedle": 0.72,
@@ -83,9 +90,13 @@ var _layers: int
 var _shadow: GeometryInstance3D.ShadowCastingSetting
 var _animation: AnimationPlayer
 var _motion_profile: StringName
+var _raised_tail_clips := false
+var _native_strike := false
 var _motion: Node3D
 var _clip: StringName
 var _enabled := false
+var _model_ready := false
+var _want_enabled := false
 var _heading := 0.0
 var _bank_roll := 0.0
 var _prev_world_pos := Vector3.ZERO
@@ -93,8 +104,23 @@ var _has_prev_world_pos := false
 var _move_speed := 0.0
 var _accel_pitch := 0.0
 var _idle_breath_t := 0.0
+var _idle_phase := -1.0
 var _base_pose_height := 0.0
 var _cel_mats: Array[ShaderMaterial] = []
+var _sightline := Vector4.ZERO
+var _controlled := false
+
+
+func protect_fighter(point: Vector4, controlled := false) -> void:
+	if controlled != _controlled:
+		_controlled = controlled
+		for mat in _cel_mats:
+			mat.set_shader_parameter("controlled_body", controlled)
+	if point == _sightline:
+		return
+	_sightline = point
+	for mat in _cel_mats:
+		mat.set_shader_parameter("fighter_sightline", point)
 var _hit_flash := 0.0
 var _hit_flash_color := Color(1.0, 0.96, 0.88)
 var _impact_shake_x := 0.0
@@ -102,8 +128,14 @@ var _flame_light: OmniLight3D
 var _flame_t := 0.0
 var display_height := 1.0
 var _rest_scale := Vector3.ONE
+var _cast_multiplier := 1.0
+var _appearance_multiplier := 1.0
 var _rider: RefCounted
 var _trainer_gait := false
+var _field_gait := false
+var _short_gait := false
+var _center_steps := false
+var _contact_shadow: MeshInstance3D
 
 
 
@@ -197,9 +229,9 @@ func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bound
 	_motion = RigMotion.new()
 	_motion.name = "Motion"
 	add_child(_motion)
-	_attach_contact_shadow()
 	_rest_scale = Vector3.ONE * size
 	scale = _rest_scale
+	_attach_contact_shadow()
 	var key := _pack_key(path)
 	if key != "" and WebRegion.available(key) and not WebRegion.mounted.has(key):
 		add_to_group("pending_web_model")
@@ -211,11 +243,28 @@ func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bound
 		return
 	var model := asset.instantiate() as Node3D
 	_motion.add_child(model)
+	var wartortle := path.ends_with("/kanto/8.glb")
 	if fit_bounds:
+		if path.contains("/kanto/") and path.get_file().get_basename().to_int() in Z_UP_KANTO:
+			model.transform = Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3.ZERO) * model.transform
+		model.set_meta(&"upright_fixed", true)
+		preload("res://scripts/field_skin.gd").prepare(model)
 		_fit_imported_model(model)
+		if path == "res://assets/aipro_3d/kanto/26.glb":
+			_center_raichu_stance(model)
+		elif wartortle:
+			# The hanging Tail3 sets the imported floor. Center the fitted feet
+			# over the shadow and lift the curl at its root when binding below.
+			model.position -= Vector3(0.0, 0.25355, 0.11175)
+	else:
+		_fit_contact_shadow(model)
 	_calibrate_materials(model)
 	if shiny_dex > 0 and shiny_dex <= 151:
 		_apply_shiny(model, shiny_dex)
+	if path == "res://assets/aipro_3d/kanto/6.glb":
+		for mesh: MeshInstance3D in Props.meshes(model):
+			if mesh.name in ["Object_10", "Object_11"]:
+				apply_tail_flame(mesh)
 	if authored_rig and not fit_bounds:
 		# Some imported skin bounds describe bind-space geometry only. Keep the
 		# animated character inside the culling bounds in mesh-local coordinates.
@@ -223,16 +272,150 @@ func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bound
 		for mesh: MeshInstance3D in Props.meshes(model):
 			if mesh.skin != null:
 				mesh.custom_aabb = (mesh.global_transform.affine_inverse() * model.global_transform) * extent
-	_motion.bind(model, winged, _motion_profile)
+	# Short forelimbs need clearance above the knee in the neutral stance.
+	var squirtle := path.ends_with("/kanto/7.glb")
+	_motion.bind(model, winged, _motion_profile, 0.39 if squirtle else 0.63, 1.15 if wartortle else 0.0)
+	if _sprite.get_parent() is CharacterBody3D:
+		# Heel/toe pivots and mid-stance in fitted model space. The 008 leg
+		# chain measures 0.173 here compared with 0.248 on 007. Its long
+		# toes need a flatter swing to clear the ground after push-off.
+		if squirtle:
+			_short_gait = _motion.bind_short_legs(-0.066, 0.148, 0.112, 1.0, 0.48)
+		elif wartortle:
+			_short_gait = _motion.bind_short_legs(-0.039, 0.120, 0.048, 0.70, 0.0)
+		elif path.ends_with("/kanto/54.glb"):
+			_short_gait = _motion.bind_webbed_feet()
+		elif path.ends_with("/kanto/4.glb"):
+			# The long toes need to unroll early to clear the ground.
+			_short_gait = _motion.bind_short_legs(-0.066, 0.198, 0.306, 0.90, -0.40, 0.064)
+			_center_steps = _short_gait
+		elif path.ends_with("/kanto/5.glb"):
+			# The heel and the ball share the ground at -0.30 radians.
+			_short_gait = _motion.bind_short_legs(-0.040, 0.145, 0.305, 0.96, 0.23, 0.058, -0.30)
+			_center_steps = _short_gait
+		elif path.ends_with("/lets_go_pikachu.glb"):
+			# The fitted paw rolls on a short rounded heel and elongated toes.
+			_short_gait = _motion.bind_short_legs(-0.019, 0.136, 0.096, 0.99, 0.10)
+			_center_steps = _short_gait
 	_animation = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if _animation:
+		if path == "res://assets/aipro_3d/kanto/149.glb":
+			_native_strike = _animation.has_animation(&"Attack")
+			_keep_clips_in_place(_animation, "pm0149_00_00_78", "origin_67")
+		elif path == "res://assets/aipro_3d/kanto/150.glb":
+			_raised_tail_clips = true
+			_native_strike = _animation.has_animation(&"Attack")
+			_keep_clips_in_place(_animation, "pm0150_00_00_86", "origin_75")
+			_smooth_run_ankles(_animation)
 		for clip in ["Idle", "Walk", "Run", "Fly", "Ride", "Swim"]:
 			if _animation.has_animation(clip):
 				var cycle := _animation.get_animation(clip)
 				cycle.loop_mode = Animation.LOOP_LINEAR
+				if path == "res://assets/aipro_3d/lets_go_red.glb":
+					_restore_finger_tracks(cycle, model)
+					if clip == "Idle":
+						_relax_idle_hands(cycle)
 				if _trainer_gait and clip in ["Walk", "Run"]:
 					_shape_arm_swing(cycle, 1.38 if clip == "Run" else 1.24)
+		# A gallery preview deliberately walks in place. Only field actors have
+		# collision-resolved travel from which to drive the planted foot.
+		if _trainer_gait and _sprite.get_parent() is CharacterBody3D:
+			_field_gait = _motion.bind_trainer(_animation)
+	_model_ready = true
+	if _want_enabled:
+		set_enabled(true)
 	model_loaded.emit()
+
+
+# Symmetric sampling preserves the strike time and wraps the loop boundary.
+# Never filter the shared run a second time when another actor loads it.
+static func _smooth_run_ankles(player: AnimationPlayer) -> void:
+	if not player.has_animation(&"Run"):
+		return
+	var run := player.get_animation(&"Run")
+	if run.has_meta(&"ankle_filter") or run.length <= 0.0:
+		return
+	run.set_meta(&"ankle_filter", true)
+	for track in run.get_track_count():
+		if run.track_get_type(track) != Animation.TYPE_ROTATION_3D:
+			continue
+		var bone := String(run.track_get_path(track).get_concatenated_subnames())
+		if bone not in ["left_foot_51","right_foot_57"]:
+			continue
+		var filtered: Array[Quaternion] = []
+		for i in run.track_get_key_count(track):
+			var t := run.track_get_key_time(track,i)
+			var prev := run.rotation_track_interpolate(track,fposmod(t-0.04,run.length))
+			var next := run.rotation_track_interpolate(track,fposmod(t+0.04,run.length))
+			var q: Quaternion = run.track_get_key_value(track,i)
+			filtered.append(q.slerp(prev.slerp(next,0.5),0.55).normalized())
+		for i in filtered.size():
+			run.track_set_key_value(track,i,filtered[i])
+
+
+static func _keep_clips_in_place(player: AnimationPlayer, root_bone: String, origin_bone: String) -> void:
+	# These two Y-up rigs retain a -90° export rotation and forward travel
+	# in their clips. The actor already owns both facing and displacement.
+	for clip in player.get_animation_list():
+		var animation := player.get_animation(clip)
+		for track in animation.get_track_count():
+			var bone := String(animation.track_get_path(track).get_concatenated_subnames())
+			var type := animation.track_get_type(track)
+			if (type == Animation.TYPE_ROTATION_3D and bone == root_bone) \
+					or (type == Animation.TYPE_POSITION_3D and bone == origin_bone):
+				animation.track_set_enabled(track, false)
+
+
+# Import optimization can omit constant rotations. Restore them on each clip
+# so idle finger curls blend back to the authored rest pose during locomotion.
+func _restore_finger_tracks(cycle: Animation, model: Node3D) -> void:
+	if cycle.has_meta(&"hand_tracks"):
+		return
+	var bones := model.find_children("*", "Skeleton3D", true, false)
+	if bones.is_empty():
+		return
+	var skeleton := bones[0] as Skeleton3D
+	var path := str(_animation.get_node(_animation.root_node).get_path_to(skeleton))
+	for i in skeleton.get_bone_count():
+		var bone := skeleton.get_bone_name(i)
+		if not bone.substr(1).begins_with("Finger") or bone.substr(7, 1) == "A":
+			continue
+		var track_path := NodePath(path + ":" + bone)
+		if cycle.find_track(track_path, Animation.TYPE_ROTATION_3D) >= 0:
+			continue
+		var t := cycle.add_track(Animation.TYPE_ROTATION_3D)
+		cycle.track_set_path(t, track_path)
+		cycle.rotation_track_insert_key(t, 0.0, skeleton.get_bone_rest(i).basis.get_rotation_quaternion())
+	cycle.set_meta(&"hand_tracks", true)
+
+
+# Corrections in the local axes of the existing Red idle tracks. Shared
+# resources are corrected just once, keeping the authored breathing cycle.
+func _relax_idle_hands(cycle: Animation) -> void:
+	if cycle.has_meta(&"relaxed_hands"):
+		return
+	cycle.set_meta(&"relaxed_hands", true)
+	for track in cycle.get_track_count():
+		if cycle.track_get_type(track) != Animation.TYPE_ROTATION_3D:
+			continue
+		var name := String(cycle.track_get_path(track).get_concatenated_subnames())
+		var side := 1.0 if name.begins_with("L") else -1.0
+		var part := name.substr(1)
+		var offset := Quaternion.IDENTITY
+		if part == "Arm":
+			offset = Quaternion(Vector3.BACK, 0.11 * side)
+		elif part == "ForeArm":
+			offset = Quaternion(Vector3.UP, -0.32) * Quaternion(Vector3.BACK, -0.09 * side)
+		elif part == "Hand":
+			offset = Quaternion(Vector3.RIGHT, -0.32 * side) * Quaternion(Vector3.BACK, -0.10 * side)
+		elif part.begins_with("Finger") and part.length() == 8:
+			var curl := 0.0 if part[6] == "A" else (0.44 if part[7] == "1" else 0.64)
+			offset = Quaternion(Vector3.BACK, -side * curl)
+		else:
+			continue
+		for k in cycle.track_get_key_count(track):
+			var original: Quaternion = cycle.track_get_key_value(track, k)
+			cycle.track_set_key_value(track, k, (original * offset).normalized())
 
 
 # Increase the swing around each arm track's authored centre. The leg tracks
@@ -296,6 +479,10 @@ func dress_collection(edition: String, token: String) -> void:
 
 
 func _attach_contact_shadow() -> void:
+	if _contact_shadow != null:
+		return
+	if _sprite != null and _sprite.get_parent() != null and _sprite.get_parent().get_node_or_null("ContactShadow") != null:
+		return
 	if _contact_shadow_mat == null:
 		var img := Image.create(64, 64, false, Image.FORMAT_RGBA8)
 		for y in 64:
@@ -303,9 +490,11 @@ func _attach_contact_shadow() -> void:
 				var dx := (float(x) + 0.5) / 32.0 - 1.0
 				var dy := (float(y) + 0.5) / 32.0 - 1.0
 				var r := sqrt(dx * dx + dy * dy)
-				var a := clampf(1.0 - smoothstep(0.18, 1.0, r), 0.0, 1.0)
-				a = a * a * 0.44
-				img.set_pixel(x, y, Color(0.06, 0.08, 0.14, a))
+				# Grounded soft-core radial falloff: crisp dark core directly under paws/feet,
+				# feathering smoothly out to transparent at the edge.
+				var falloff := clampf(1.0 - smoothstep(0.16, 1.0, r), 0.0, 1.0)
+				var a := pow(falloff, 1.45) * 0.58
+				img.set_pixel(x, y, Color(0.06, 0.08, 0.05, a))
 		var tex := ImageTexture.create_from_image(img)
 		_contact_shadow_mat = StandardMaterial3D.new()
 		_contact_shadow_mat.albedo_texture = tex
@@ -313,7 +502,7 @@ func _attach_contact_shadow() -> void:
 		_contact_shadow_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		_contact_shadow_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 		_contact_shadow_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-		_contact_shadow_mat.render_priority = -1
+		_contact_shadow_mat.render_priority = 1
 		_contact_shadow_mesh = PlaneMesh.new()
 		_contact_shadow_mesh.size = Vector2(1.0, 1.0)
 	var disc := MeshInstance3D.new()
@@ -321,10 +510,38 @@ func _attach_contact_shadow() -> void:
 	disc.mesh = _contact_shadow_mesh
 	disc.material_override = _contact_shadow_mat
 	disc.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var radius := 0.92 if _trainer_gait else 1.08
+	var radius := 0.94 if _trainer_gait else 1.12
 	disc.scale = Vector3(radius, 1.0, radius)
-	disc.position = Vector3(0.0, 0.018, 0.0)
+	disc.position = Vector3(0.0, 0.03 / maxf(_rest_scale.y, 0.25), 0.0)
 	add_child(disc)
+	_contact_shadow = disc
+
+
+func _fit_contact_shadow(model: Node3D) -> void:
+	if _contact_shadow == null or not is_instance_valid(_contact_shadow):
+		return
+	var to_rig := global_transform.affine_inverse()
+	var bounds := AABB()
+	var first := true
+	for mesh: MeshInstance3D in Props.meshes(model):
+		if mesh.mesh == null:
+			continue
+		var mb := (to_rig * mesh.global_transform) * mesh.get_aabb()
+		bounds = mb if first else bounds.merge(mb)
+		first = false
+	var y_lift := 0.03 / maxf(_rest_scale.y, 0.25)
+	if first or bounds.size.length_squared() <= 0.0001:
+		_contact_shadow.position = Vector3(0.0, y_lift, 0.0)
+		return
+	var sx := clampf(bounds.size.x * 1.12, 0.78, 2.20)
+	var sz := clampf(bounds.size.z * 1.12, 0.78, 2.20)
+	if _trainer_gait:
+		var r := clampf(maxf(bounds.size.x, bounds.size.z) * 1.05, 0.85, 1.25)
+		sx = r
+		sz = r
+	var center := bounds.get_center()
+	_contact_shadow.scale = Vector3(sx, 1.0, sz)
+	_contact_shadow.position = Vector3(clampf(center.x, -0.25, 0.25), y_lift, clampf(center.z, -0.25, 0.25))
 
 
 func _calibrate_materials(model: Node3D) -> void:
@@ -335,6 +552,19 @@ func _calibrate_materials(model: Node3D) -> void:
 			var base := mesh.get_active_material(surface) as BaseMaterial3D
 			if base == null:
 				continue
+			# A reversed black outline shell needs its original backface culling.
+			if model.scene_file_path.ends_with("/kanto/95.glb") and mesh.name == &"Object_9_baked":
+				continue
+			if model.scene_file_path.ends_with("/kanto/41.glb") and base.resource_name == "outline":
+				continue
+			if (model.scene_file_path.ends_with("/kanto/126.glb") or model.scene_file_path.ends_with("/kanto/78.glb")) and base.resource_name.begins_with("Fire"):
+				var fire := StandardMaterial3D.new()
+				fire.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+				fire.albedo_color = Color(1,0.78,0.16) if "Core" in base.resource_name else Color(1,0.29,0.035,0.38)
+				if "Sten" in base.resource_name:
+					fire.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+				mesh.set_surface_override_material(surface,fire)
+				continue
 			var mat_name := (base.resource_name + " " + mesh.name).to_lower()
 			var cel := ShaderMaterial.new()
 			cel.shader = CEL_SHADER
@@ -343,7 +573,11 @@ func _calibrate_materials(model: Node3D) -> void:
 			if tex != null:
 				cel.set_shader_parameter("albedo_tex", tex)
 			cel.set_shader_parameter("base_color", base.albedo_color)
-			if mat_name.contains("eye") or mat_name.contains("iris") or mat_name.contains("pupil") or mat_name.contains("cornea"):
+			# Some rigs use numbered materials. Match only dedicated eye atlases,
+			# never a species name or an entire folder in the texture path.
+			var atlas := tex.resource_path.get_file().get_basename().to_lower() if tex != null else ""
+			var eye_atlas := atlas.get_slice("_", atlas.count("_")) in ["eye1", "eyea1", "eyeb1"]
+			if eye_atlas or mat_name.contains("eye") or mat_name.contains("iris") or mat_name.contains("pupil") or mat_name.contains("cornea"):
 				cel.set_shader_parameter("is_eye", true)
 				cel.set_shader_parameter("roughness_val", 0.16)
 				cel.set_shader_parameter("metallic_val", 0.0)
@@ -360,20 +594,21 @@ func _calibrate_materials(model: Node3D) -> void:
 				cel.set_shader_parameter("roughness_val", 0.56)
 				cel.set_shader_parameter("spec_strength", 0.26)
 				cel.set_shader_parameter("rim_strength", 0.30)
-			elif mat_name.contains("skin") or mat_name.contains("face") or mat_name.contains("mouth"):
-				cel.set_shader_parameter("roughness_val", 0.72)
-				cel.set_shader_parameter("spec_strength", 0.12)
-				cel.set_shader_parameter("rim_strength", 0.22)
-				cel.set_shader_parameter("shadow_tint", Color(0.76, 0.56, 0.60))
+			elif mat_name.contains("skin") or mat_name.contains("face") or mat_name.contains("mouth") \
+					or mat_name.contains("forearm") or mat_name.contains("hand") or mat_name.contains("neck"):
+				cel.set_shader_parameter("roughness_val", 0.78)
+				cel.set_shader_parameter("spec_strength", 0.08)
+				cel.set_shader_parameter("rim_strength", 0.14)
+				cel.set_shader_parameter("shadow_tint", Color(0.74, 0.52, 0.50))
 			elif _trainer_gait:
 				cel.set_shader_parameter("roughness_val", 0.78)
-				cel.set_shader_parameter("spec_strength", 0.16)
-				cel.set_shader_parameter("rim_strength", 0.26)
+				cel.set_shader_parameter("spec_strength", 0.14)
+				cel.set_shader_parameter("rim_strength", 0.20)
 			else:
-				# Vibrant Pokemon anime-PBR shading.
-				cel.set_shader_parameter("roughness_val", 0.64)
-				cel.set_shader_parameter("spec_strength", 0.24)
-				cel.set_shader_parameter("rim_strength", 0.30)
+				# Vibrant Pokemon anime-PBR shading with restrained rim so bright creatures never blow out.
+				cel.set_shader_parameter("roughness_val", 0.66)
+				cel.set_shader_parameter("spec_strength", 0.20)
+				cel.set_shader_parameter("rim_strength", 0.20)
 			_cel_mats.append(cel)
 			mesh.set_surface_override_material(surface, cel)
 
@@ -430,11 +665,25 @@ func _apply_shiny(model: Node3D, dex: int) -> void:
 
 
 func _fit_imported_model(model: Node3D) -> void:
-	var to_rig := global_transform.affine_inverse()
+	var to_motion := _motion.global_transform.affine_inverse()
 	var bounds := AABB()
 	var first := true
 	for mesh: MeshInstance3D in Props.meshes(model):
-		var mesh_bounds := (to_rig * mesh.global_transform) * mesh.get_aabb()
+		if mesh.mesh == null:
+			continue
+		var frame := to_motion * mesh.global_transform
+		# Skin vertices live in bind space. These imports share one rest-space
+		# transform across all joints, so a single resolved bind is sufficient.
+		var skeleton := mesh.get_node_or_null(mesh.skeleton) as Skeleton3D
+		if mesh.skin != null and skeleton != null:
+			for i in mesh.skin.get_bind_count():
+				var bone := mesh.skin.get_bind_bone(i)
+				if bone < 0:
+					bone = skeleton.find_bone(mesh.skin.get_bind_name(i))
+				if bone >= 0:
+					frame = frame * skeleton.get_bone_global_rest(bone) * mesh.skin.get_bind_pose(i)
+					break
+		var mesh_bounds := _rest_bounds(mesh.mesh, frame)
 		bounds = mesh_bounds if first else bounds.merge(mesh_bounds)
 		first = false
 	if bounds.size.y <= 0.001:
@@ -444,11 +693,57 @@ func _fit_imported_model(model: Node3D) -> void:
 	# Fit the imported scene beneath Motion so hops and attack lunges keep
 	# their original distance in game units.
 	var normalization := 1.0 / bounds.size.y
+	# Cap wide silhouettes, keeping the ground anchor for the cluster.
+	if model.scene_file_path.ends_with("/kanto/74.glb") or model.scene_file_path.ends_with("/kanto/102.glb"):
+		normalization = minf(normalization, 2.05 / maxf(bounds.size.x, 0.001))
+		if model.scene_file_path.ends_with("/kanto/74.glb"):
+			origin.y -= (1.0 / normalization - bounds.size.y) * 0.64
 	model.position = (model.position - origin) * normalization
 	model.scale *= normalization
+	if _contact_shadow != null:
+		var footprint := bounds.size * normalization
+		_contact_shadow.scale = Vector3(clampf(footprint.x, 0.42, 1.12), 1.0,
+			clampf(footprint.z, 0.55, 1.35))
+
+
+func _center_raichu_stance(model: Node3D) -> void:
+	# The long tail moves the full mesh center behind both feet. Recenter
+	# the standing pose once, keeping the fitted ground plane and height.
+	var skeletons := model.find_children("*", "Skeleton3D", true, false)
+	if skeletons.is_empty():
+		return
+	var skeleton := skeletons[0] as Skeleton3D
+	var left := skeleton.find_bone("LFoot")
+	var right := skeleton.find_bone("RFoot")
+	if left < 0 or right < 0:
+		return
+	var feet := (skeleton.get_bone_global_rest(left).origin + skeleton.get_bone_global_rest(right).origin) * 0.5
+	var offset := _motion.to_local(skeleton.to_global(feet))
+	model.position -= Vector3(offset.x, 0.0, offset.z)
+
+
+static func _rest_bounds(mesh: Mesh, frame: Transform3D) -> AABB:
+	# A rotated box can add empty space below the feet. Only oblique parts
+	# need vertex measurements. Axis swaps and uniform scales stay cheap.
+	for axis: Vector3 in [frame.basis.x, frame.basis.y, frame.basis.z]:
+		var unit := axis.normalized().abs()
+		if unit[unit.max_axis_index()] >= 0.9999999:
+			continue
+		var bounds := AABB()
+		var first := true
+		for surface in mesh.get_surface_count():
+			var points: PackedVector3Array = mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]
+			for point in frame * points:
+				bounds = AABB(point, Vector3.ZERO) if first else bounds.expand(point)
+				first = false
+		return bounds
+	return frame * mesh.get_aabb()
 
 
 func set_enabled(enabled: bool) -> void:
+	_want_enabled = enabled
+	if enabled and not _model_ready:
+		return
 	if _enabled == enabled:
 		return
 	_enabled = enabled
@@ -457,8 +752,15 @@ func set_enabled(enabled: bool) -> void:
 	_sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if enabled else _shadow
 
 
+# Battle size and send-out fades change independently, including on cached rigs.
+func set_cast_multiplier(amount: float) -> void:
+	_cast_multiplier = amount
+	scale = _rest_scale * _cast_multiplier * _appearance_multiplier
+
+
 func set_appearance_scale(amount: float) -> void:
-	scale = _rest_scale * maxf(amount, 0.01)
+	_appearance_multiplier = maxf(amount, 0.01)
+	scale = _rest_scale * _cast_multiplier * _appearance_multiplier
 
 
 static func set_subject_opacity(amount: float, sprite: Sprite3D) -> void:
@@ -467,6 +769,11 @@ static func set_subject_opacity(amount: float, sprite: Sprite3D) -> void:
 	if visual != null and visual._enabled:
 		visual.visible = amount > 0.001
 		visual.set_appearance_scale(amount)
+
+
+func set_idle_phase(phase: float) -> void:
+	_idle_phase = phase
+	_idle_breath_t = phase * TAU / 0.85
 
 
 func set_pose_pitch(pitch: float) -> void:
@@ -491,7 +798,25 @@ func _clip_blend_time(from_clip: StringName, to_clip: StringName) -> float:
 func pose(direction: Vector3, clip: StringName, delta: float, progress := -1.0) -> void:
 	if not _enabled:
 		return
-	_face(direction, delta)
+	var distance := -1.0
+	var center_steps := false
+	if _short_gait or (_motion._field_dex in [111,128,134,136] and _sprite.get_parent() is CharacterBody3D):
+		var actor := _sprite.get_parent() as CharacterBody3D
+		var following := actor.is_in_group("companion") and not actor.is_in_group("combatant")
+		center_steps = _center_steps and following and clip in [&"Idle", &"Walk", &"Run"] and progress < 0.0
+		if following and _has_prev_world_pos and clip in [&"Walk", &"Run"] and progress < 0.0 and delta > 0.0001:
+			var disp := actor.global_position - _prev_world_pos
+			disp.y = 0.0
+			var travel := disp.length()
+			if travel < 0.06 * delta or travel > 16.0 * delta or delta > 0.25:
+				clip = &"Idle"
+			else:
+				distance = travel / global_basis.get_scale().y
+				# Face actual travel through passing turns, including lateral corrections.
+				if _motion.compact_pivot() or _motion._field_dex in [111,128,134,136]:
+					direction = disp / travel
+		_prev_world_pos = actor.global_position
+		_has_prev_world_pos = true
 	if _trainer_gait:
 		var world_pos := global_position
 		var inst_speed := 0.0
@@ -499,8 +824,20 @@ func pose(direction: Vector3, clip: StringName, delta: float, progress := -1.0) 
 			var disp := world_pos - _prev_world_pos
 			disp.y = 0.0
 			inst_speed = disp.length() / delta
+			if _field_gait and clip in [&"Walk", &"Run"] and progress < 0.0:
+				if inst_speed < 0.06 or inst_speed > 16.0:
+					clip = &"Idle"
+				else:
+					direction = disp.normalized()
 		_prev_world_pos = world_pos
 		_has_prev_world_pos = true
+		_face(direction, delta)
+		if _field_gait:
+			if inst_speed > 16.0 or delta > 0.25:
+				inst_speed = 0.0
+				_move_speed = 0.0
+				_accel_pitch = 0.0
+			_motion.trainer_cadence(clip if inst_speed >= 0.06 and progress < 0.0 else &"Idle", inst_speed, delta)
 		var prev_speed := _move_speed
 		_move_speed = lerpf(_move_speed, inst_speed, 1.0 - exp(-10.0 * delta))
 		var accel := (_move_speed - prev_speed) / maxf(delta, 0.001)
@@ -523,41 +860,65 @@ func pose(direction: Vector3, clip: StringName, delta: float, progress := -1.0) 
 			# Subtle speed-matched playback cadence so footsteps never look floaty.
 			var ref_speed := 6.2 if is_run else 3.4
 			var speed_ratio := clampf(_move_speed / ref_speed, 0.82, 1.24) if _move_speed > 0.35 else 1.0
-			_animation.speed_scale = lerpf(_animation.speed_scale, speed_ratio, 1.0 - exp(-8.0 * delta))
+			if not _field_gait:
+				_animation.speed_scale = lerpf(_animation.speed_scale, speed_ratio, 1.0 - exp(-8.0 * delta))
 		elif _animation:
 			_idle_breath_t = fposmod(_idle_breath_t + delta, TAU * 100.0)
 			# Alive subtle idle breathing & gentle weight shift (safe whole-body motion).
 			roll = sin(_idle_breath_t * 0.85) * 0.012
 			breath_scale_y = 1.0 + sin(_idle_breath_t * 2.1) * 0.0085
-			_animation.speed_scale = lerpf(_animation.speed_scale, 1.0, 1.0 - exp(-10.0 * delta))
+			if not _field_gait:
+				_animation.speed_scale = lerpf(_animation.speed_scale, 1.0, 1.0 - exp(-10.0 * delta))
 		var blend := 1.0 - exp(-12.0 * delta)
 		rotation.z = lerpf(rotation.z, roll, blend)
 		rotation.x = lerpf(rotation.x, lean, blend)
 		_motion.position.y = lerpf(_motion.position.y, _base_pose_height + stride_bounce, blend)
 		var inv_xz := 1.0 / sqrt(clampf(breath_scale_y, 0.96, 1.04))
 		_motion.scale = _motion.scale.lerp(Vector3(inv_xz, breath_scale_y, inv_xz), blend)
+	else:
+		_face(direction, delta, 32.0 if distance > 0.0 and _motion.compact_pivot() else 18.0)
+	# 150's rest box reaches the tail tip. In the supplied clips the tail
+	# lifts and both feet start 29.5% above that anchor. Keep combat on the
+	# authored skeleton so a change of action never swaps its ground plane.
+	if _native_strike and clip in [&"Swipe", &"Lunge", &"Cast"]:
+		clip = &"Attack"
+	elif _raised_tail_clips and not _animation.has_animation(clip):
+		clip = &"Idle"
 	if _animation == null or not _animation.has_animation(clip):
 		if _animation != null:
 			_animation.stop()
 		_clip = &""
-		_motion.update_pose(clip, delta, progress)
+		_motion.update_pose(clip, delta, progress, distance, center_steps)
+		if _center_steps and _flame_light:
+			_flame_light.position.z = -0.42 + _motion.position.z
 		return
 	_motion.clear_pose()
+	if _raised_tail_clips:
+		const STANCE_SCALE := 1.396
+		_motion.scale = Vector3.ONE * STANCE_SCALE
+		_motion.position.y = -0.295 * STANCE_SCALE
 	if _clip != clip:
 		var blend_time := _clip_blend_time(_clip, clip)
+		var phase := -1.0
+		if clip == &"Idle" and progress < 0.0 and _trainer_gait:
+			phase = _idle_phase
+		if _field_gait and clip in [&"Walk", &"Run"] and _clip in [&"Walk", &"Run"]:
+			phase = _animation.current_animation_position / _animation.current_animation_length
 		_clip = clip
 		_animation.play(clip, blend_time, 0.0 if progress >= 0.0 else 1.0)
+		if phase >= 0.0:
+			_animation.seek(phase * _animation.current_animation_length)
 	if progress >= 0.0:
 		var length := _animation.get_animation(clip).length
 		_animation.seek(length * clampf(progress, 0.0, 1.0), true)
 
 
-func _face(direction: Vector3, delta: float) -> void:
+func _face(direction: Vector3, delta: float, response := 18.0) -> void:
 	var target_bank := 0.0
 	if Vector2(direction.x, direction.z).length_squared() > 0.001:
 		var desired := atan2(direction.x, direction.z)
 		var prev_heading := _heading
-		_heading = lerp_angle(_heading, desired, 1.0 - exp(-18.0 * delta))
+		_heading = lerp_angle(_heading, desired, 1.0 - exp(-response * delta))
 		var turn_rate := angle_difference(prev_heading, _heading) / maxf(delta, 0.001)
 		target_bank = clampf(-turn_rate * 0.022, -0.11, 0.11)
 		rotation.y = _heading
@@ -578,3 +939,41 @@ func pose_rider(direction: Vector3, flying: bool, delta: float) -> void:
 		_motion.clear_pose()
 		_clip = &"Seated"
 	_rider.apply(self, flying)
+
+static var _tail_shader: Shader
+
+
+# The imported tail has two skinned layers. Preserve rest-space flame height
+# once per instance and share the material setup with transparent UI previews.
+static func apply_tail_flame(mesh: MeshInstance3D) -> void:
+	if mesh.has_meta("tail_fire") or mesh.mesh == null:
+		return
+	if _tail_shader == null:
+		_tail_shader = Shader.new()
+		_tail_shader.code = preload("res://shaders/charizard_flame.gdshader").code.replace("blend_add", "blend_mix")
+	mesh.set_meta("tail_fire", true)
+	var mname := mesh.name.to_lower()
+	var aabb := mesh.get_aabb()
+	var flame_mat := ShaderMaterial.new()
+	flame_mat.shader = _tail_shader
+	flame_mat.set_shader_parameter("flame_y_min", aabb.position.y)
+	flame_mat.set_shader_parameter("flame_y_max", aabb.end.y)
+	var is_outer := mname in ["object_11", "object_4"] or aabb.size.x > 0.155
+	if aabb.size.y > 0.001 and mesh.mesh.get_surface_count() == 1:
+		flame_mat.set_shader_parameter("title_flame", true)
+		# Preserve the original height across bone deformation; the shader
+		# receives skinned positions, not the coordinates in the rest AABB.
+		var surface_data := mesh.mesh.surface_get_arrays(0)
+		var heights := PackedVector2Array()
+		for point: Vector3 in surface_data[Mesh.ARRAY_VERTEX]:
+			heights.append(Vector2(inverse_lerp(aabb.position.y, aabb.end.y, point.y), 0.0))
+		surface_data[Mesh.ARRAY_TEX_UV2] = heights
+		var flame_mesh := ArrayMesh.new()
+		flame_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, surface_data, [], {},
+			mesh.mesh.surface_get_format(0) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS)
+		mesh.mesh = flame_mesh
+	flame_mat.set_shader_parameter("is_outer", 1.0 if is_outer else 0.0)
+	flame_mat.set_shader_parameter("intensity", 1.15)
+	mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for surface in mesh.mesh.get_surface_count():
+		mesh.set_surface_override_material(surface, flame_mat)

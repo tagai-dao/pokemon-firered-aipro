@@ -35,6 +35,24 @@ wainscot_color = Color(0.36, 0.48, 0.62, 1)
 
 [node name="Props" type="Node3D" parent="." unique_id=1227868765]
 
+[node name="WestServiceGrate" type="Node3D" parent="Props"]
+position = Vector3(-21.225, -0.19, 20.5)
+script = ExtResource("4")
+size = Vector3(5.55, 0.16, 5)
+color = Color(0.51, 0.59, 0.66, 1)
+texture = ExtResource("7")
+tex_scale = 0.6
+collide = false
+
+[node name="EastServiceGrate" type="Node3D" parent="Props"]
+position = Vector3(3.15, -0.19, 20.5)
+script = ExtResource("4")
+size = Vector3(37.8, 0.16, 5)
+color = Color(0.51, 0.59, 0.66, 1)
+texture = ExtResource("7")
+tex_scale = 0.6
+collide = false
+
 [node name="Wall0a" type="Node3D" parent="Props" unique_id=1178014843]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0, -16.65)
 script = ExtResource("4")

@@ -7,8 +7,8 @@ signal finished
 
 const ModelVisual := preload("res://scripts/aipro_model_visual.gd")
 const LegendaryAura: = preload("res://scripts/world/legendary_aura.gd")
-const PC: = preload("res://assets/models/gym_kit/pc.glb")
-const SERVER: = preload("res://assets/models/gym_kit/server1.glb")
+const PC_PATH := "res://assets/models/gym_kit/pc.glb"
+const SERVER_PATH := "res://assets/models/gym_kit/server1.glb"
 const GIOVANNI_SHEET: = preload("res://assets/sprites/npc_giovanni.png")
 const SCIENTIST_SHEET: = preload("res://assets/sprites/npc_scientist.png")
 
@@ -505,7 +505,9 @@ func _build_cracks() -> void :
 
 
 func _build_stations() -> void :
-	var spots: = [[-9.0, PC], [-6.2, SERVER], [6.2, SERVER], [9.0, PC]]
+	var pc_scene := load(PC_PATH)
+	var server_scene := load(SERVER_PATH)
+	var spots: = [[-9.0, pc_scene], [-6.2, server_scene], [6.2, server_scene], [9.0, pc_scene]]
 	for i in spots.size():
 		var x: float = spots[i][0]
 		var desk: = _fit(spots[i][1].instantiate(), 2.4)

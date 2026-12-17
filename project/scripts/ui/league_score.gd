@@ -18,6 +18,7 @@ var _root: Control
 var _rays: Node2D
 var _ray_speed: = 0.15
 var _done: = false
+var _waiting := false
 var _auto: = false
 
 
@@ -27,6 +28,7 @@ func _ready() -> void :
 	_vp = get_viewport().get_visible_rect().size
 	_auto = bool(get_node("/root/Debug").get("auto_dialog"))
 	var bg: = ColorRect.new()
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg.color = BG
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
@@ -38,9 +40,11 @@ func _ready() -> void :
 		var a: = TAU * i / 14.0
 		var r: = _vp.length()
 		w.polygon = PackedVector2Array([Vector2.ZERO, Vector2.from_angle(a - 0.09) * r, Vector2.from_angle(a + 0.09) * r])
-		w.color = Color(GOLD, 0.05)
+		w.color = Color(GOLD, 0.16)
+		w.modulate.a = 0.32
 		_rays.add_child(w)
 	_root = Control.new()
+	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.size = _vp
 	add_child(_root)
 
@@ -52,14 +56,46 @@ func _process(delta: float) -> void :
 
 
 func show_score(reply: Dictionary, opponents: Array, cup: bool) -> void :
-	var title: = _label("POKéMON LEAGUE CHAMPION", Vector2(0, _vp.y * 0.05), 52, GOLD)
+	var title: = _label(LocalLanguage.text("POKéMON LEAGUE CHAMPION"), Vector2(0, _vp.y * 0.05), 52, GOLD)
 	await _pop(title, 0.45)
-	_label(("MASTERS CUP" if cup else "INDIGO LEAGUE") + "   ·   TITLE SCORE", Vector2(0, _vp.y * 0.15), 24, PALE)
+	_label(LocalLanguage.text("MASTERS CUP   ·   TITLE SCORE" if cup else "INDIGO LEAGUE   ·   TITLE SCORE"), Vector2(0, _vp.y * 0.15), 28, PALE)
 	var why: = _not_ranked(reply)
 	if why != "":
-		var l: = _label(why, Vector2(0, _vp.y * 0.45), 30, Color.WHITE)
-		await _pop(l, 0.3)
-		await _wait_a()
+		var panel := Panel.new()
+		panel.size = _vp * Vector2(0.8, 0.54)
+		panel.position = _vp * Vector2(0.1, 0.24)
+		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color("251f50")
+		style.border_color = GOLD
+		style.set_border_width_all(2)
+		style.set_corner_radius_all(24)
+		panel.add_theme_stylebox_override("panel", style)
+		_root.add_child(panel)
+		var titles := int(Game.flags.get("cup_titles" if cup else "league_titles", 1))
+		var record := ("第 %d 次夺冠" if TranslationServer.get_locale() == "zh_CN" else "TITLE  #%d") % titles
+		_label(record, Vector2(0, panel.size.y * 0.055), 28, GOLD, panel, panel.size.x)
+		var name_label := _label(Game.hero_name(), Vector2(0, panel.size.y * 0.15), 54, Color.WHITE, panel, panel.size.x)
+		name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		# The local bracket remains available even when the ranking service is offline.
+		var count := mini(opponents.size(), ROUNDS.size())
+		for i in count:
+			var column := panel.size.x * 0.94 / count
+			var left := panel.size.x * 0.03 + i * column
+			var row_y := panel.size.y * 0.414
+			var rule := ColorRect.new()
+			rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			rule.color = Color(GOLD, 0.55)
+			rule.position = Vector2(left + 6, row_y - 6)
+			rule.size = Vector2(column - 12, 2)
+			panel.add_child(rule)
+			_label(LocalLanguage.text(ROUNDS[i]), Vector2(left, row_y), 25, GOLD, panel, column)
+			var rival := _label(String(opponents[i]), Vector2(left + 5, row_y + 40), 31, Color.WHITE, panel, column - 10)
+			rival.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		var note := _label(LocalLanguage.text(why), Vector2(panel.size.x * 0.045, panel.size.y * 0.68), 30, Color.WHITE, panel, panel.size.x * 0.91, HORIZONTAL_ALIGNMENT_CENTER, panel.size.y * 0.30)
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		await _pop(panel, 0.3, 1.04)
+		await _wait_continue()
 		finished.emit()
 		return
 	var points: Array = reply.get("points", [])
@@ -70,9 +106,9 @@ func show_score(reply: Dictionary, opponents: Array, cup: bool) -> void :
 	var rank: = int(reply.get("rank", 0))
 	if rank > 0:
 		var where: = "MASTERS CUP" if cup else "INDIGO LEAGUE"
-		var l: = _label("#%d in this week's %s ranking!" % [rank, where], Vector2(0, _vp.y * 0.86), 30, Color.WHITE)
+		var l: = _label(LocalLanguage.text("#%d in this week's %s ranking!") % [rank, LocalLanguage.text(where)], Vector2(0, _vp.y * 0.79), 28, Color.WHITE)
 		await _pop(l, 0.35)
-	await _wait_a()
+	await _wait_continue()
 	finished.emit()
 
 
@@ -106,9 +142,9 @@ func _round_row(r: int, opp: String, mult: float, pts: float) -> void :
 	panel.size = Vector2(_vp.x * 0.76, _vp.y * 0.075)
 	row.add_child(panel)
 	var h: = panel.size.y
-	_label(ROUNDS[r], Vector2(_vp.x * 0.14, 0), 24, GOLD, row, _vp.x * 0.22, HORIZONTAL_ALIGNMENT_LEFT, h)
-	_label("vs " + opp.to_upper(), Vector2(_vp.x * 0.36, 0), 24, Color.WHITE, row, _vp.x * 0.28, HORIZONTAL_ALIGNMENT_LEFT, h)
-	_label("× %.1f" % mult, Vector2(_vp.x * 0.62, 0), 22, PALE, row, _vp.x * 0.1, HORIZONTAL_ALIGNMENT_CENTER, h)
+	_label(LocalLanguage.text(ROUNDS[r]), Vector2(_vp.x * 0.14, 0), 24, GOLD, row, _vp.x * 0.22, HORIZONTAL_ALIGNMENT_LEFT, h)
+	_label("vs " + opp.to_upper(), Vector2(_vp.x * 0.36, 0), 24, Color.WHITE, row, _vp.x * 0.245, HORIZONTAL_ALIGNMENT_LEFT, h)
+	_label("× %.1f" % mult, Vector2(_vp.x * 0.62, 0), 24, Color.WHITE, row, _vp.x * 0.1, HORIZONTAL_ALIGNMENT_CENTER, h)
 	var num: = _label("0", Vector2(_vp.x * 0.72, 0), 30, GOLD, row, _vp.x * 0.14, HORIZONTAL_ALIGNMENT_RIGHT, h)
 	Audio.play("sfx/battle/bars_slide", -6.0)
 	var tw: = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -120,8 +156,8 @@ func _round_row(r: int, opp: String, mult: float, pts: float) -> void :
 
 
 func _total(score: float) -> void :
-	_label("TOTAL", Vector2(0, _vp.y * 0.63), 28, PALE)
-	var num: = _label("0", Vector2(0, _vp.y * 0.67), 96, GOLD)
+	_label(LocalLanguage.text("TOTAL"), Vector2(0, _vp.y * 0.614), 25, PALE)
+	var num: = _label("0", Vector2(0, _vp.y * 0.65), 70, GOLD)
 	Audio.play("sfx/moves/beam_charge", -4.0)
 	var spin: = create_tween()
 	spin.tween_property(self, "_ray_speed", 1.6, 1.6)
@@ -132,7 +168,7 @@ func _total(score: float) -> void :
 	_flash(Color(1, 1, 1, 0.85), 0.5)
 	_burst(Vector2(_vp.x * 0.5, _vp.y * 0.72))
 	for w in _rays.get_children():
-		(w as Polygon2D).color = Color(GOLD, 0.16)
+		(w as Polygon2D).modulate.a = 1.0
 	_shake(0.45, 18.0)
 	await _pop(num, 0.35, 1.35)
 	var calm: = create_tween()
@@ -188,45 +224,54 @@ func _shake(secs: float, px: float) -> void :
 
 
 func _burst(at: Vector2) -> void :
-	for spec in [[GOLD, 140, 900.0], [Color.WHITE, 60, 650.0]]:
-		var p: = CPUParticles2D.new()
-		p.position = at
-		p.amount = spec[1]
-		p.one_shot = true
-		p.explosiveness = 1.0
-		p.lifetime = 1.6
-		p.spread = 180.0
-		p.direction = Vector2.UP
-		p.initial_velocity_min = float(spec[2]) * 0.35
-		p.initial_velocity_max = float(spec[2])
-		p.gravity = Vector2(0, 900)
-		p.scale_amount_min = 4.0
-		p.scale_amount_max = 9.0
-		p.angular_velocity_min = -400.0
-		p.angular_velocity_max = 400.0
-		p.color = spec[0]
-		add_child(p)
-		p.emitting = true
-		get_tree().create_timer(2.0).timeout.connect(p.queue_free)
+	# Canvas confetti avoids transient multimesh uploads on WebGL.
+	for i in 64:
+		var fleck := ColorRect.new()
+		fleck.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		fleck.size = Vector2(5, 12)
+		fleck.position = at
+		fleck.color = GOLD if i % 3 else Color.WHITE
+		add_child(fleck)
+		var velocity := Vector2.from_angle(TAU * i / 64.0) * randf_range(300, 800) + Vector2.UP * 265
+		var tween := fleck.create_tween()
+		tween.tween_method(func(t: float):
+			fleck.position = at + velocity * t + Vector2.DOWN * 450.0 * t * t
+			fleck.rotation = t * (7 + i % 6)
+			fleck.modulate.a = 1.0 - smoothstep(0.7, 1.4, t)
+		, 0.0, 1.4, 1.4)
+		tween.tween_callback(fleck.queue_free)
 
 
-func _wait_a() -> void :
-	var hint: = _label("A", Vector2(_vp.x * 0.9, _vp.y * 0.92), 22, PALE)
-	var tw: = create_tween().set_loops()
-	tw.tween_property(hint, "modulate:a", 0.2, 0.5)
-	tw.tween_property(hint, "modulate:a", 1.0, 0.5)
+func _wait_continue() -> void :
+	var key := Controls.key_label("interact")
+	var caption := LocalLanguage.text("Continue")
+	if not key.is_empty():
+		caption = "[%s]  %s" % [key, caption]
+	var width := minf(_vp.x * 0.46, 360.0)
+	var hint := _label(caption, Vector2((_vp.x - width) * 0.5, _vp.y * 0.854), 31, BG, null, width, HORIZONTAL_ALIGNMENT_CENTER, _vp.y * 0.116)
+	var chip := StyleBoxFlat.new()
+	chip.bg_color = GOLD
+	chip.set_corner_radius_all(26)
+	hint.add_theme_stylebox_override("normal", chip)
+	hint.add_theme_constant_override("outline_size", 0)
+	hint.add_theme_font_override("font", UiKit.header_font())
 	_done = false
+	_waiting = true
 	var t: = 0.0
 	while not _done and not (_auto and t > 0.5):
 		await get_tree().process_frame
 		t += get_process_delta_time()
-	tw.kill()
+	_waiting = false
+	hint.hide()
 
 
 func _label(t: String, at: Vector2, size: int, c: Color, parent: Node = null, w: = -1.0, 
 		align: = HORIZONTAL_ALIGNMENT_CENTER, h: = -1.0) -> Label:
 	var l: = Label.new()
 	l.text = t
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.clip_text = true
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	l.position = at
 	l.size = Vector2(_vp.x if w < 0 else w, size * 1.5 if h < 0 else h)
 	l.horizontal_alignment = align
@@ -239,7 +284,18 @@ func _label(t: String, at: Vector2, size: int, c: Color, parent: Node = null, w:
 	return l
 
 
+func _input(e: InputEvent) -> void:
+	if not _waiting:
+		return
+	if (e is InputEventScreenTouch and e.pressed) or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
+		if absf(e.position.x - _vp.x * 0.5) < _vp.x * 0.24 and e.position.y >= _vp.y * 0.85:
+			get_viewport().set_input_as_handled()
+			_done = true
+
+
 func _unhandled_input(e: InputEvent) -> void :
+	if not _waiting:
+		return
 	if e.is_action_pressed("pk_ok") or e.is_action_pressed("interact") or e.is_action_pressed("ui_accept") or e.is_action_pressed("confirm"):
 		get_viewport().set_input_as_handled()
 		_done = true

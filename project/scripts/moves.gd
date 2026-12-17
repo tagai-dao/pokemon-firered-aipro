@@ -190,9 +190,11 @@ func _status_say(user: Node, line: String, col: Color, delay: = 0.0) -> void :
 	if delay <= 0.0:
 		Vfx.popup(user.global_position + Vector3(0, 0.8, 0), line, col, 1.0, "status")
 		return
+	var user_ref: WeakRef = weakref(user)
 	get_tree().create_timer(delay).timeout.connect( func():
-		if is_instance_valid(user):
-			Vfx.popup(user.global_position + Vector3(0, 0.8, 0), line, col, 1.0, "status"))
+		var current := user_ref.get_ref() as Node3D
+		if current != null and current.is_inside_tree():
+			Vfx.popup(current.global_position + Vector3(0, 0.8, 0), line, col, 1.0, "status"))
 
 
 
@@ -1512,11 +1514,11 @@ func hit(user: Node, target: Node, mv: Dictionary, dir: Vector3, power_scale: = 
 		var col: = Color(1, 0.75, 0.15) if eff > 1.0 else (Color(0.55, 0.58, 0.66) if eff < 1.0 else Color(0.9, 0.25, 0.22))
 		if crit:
 			col = Color(1, 0.45, 0.25)
-		Vfx.popup(head, str(dmg), col, 1.5 if crit else 1.0, "damage")
+		Vfx.popup(head, str(dmg), col, 1.5 if crit else 1.0, "damage", 1, "", "", target.get_instance_id())
 		if grip_hit:
 			_grip_hit_fx(user, target, mv, dir, crit)
 		if crit:
-			Vfx.popup(head, "CRITICAL!", Color(1, 0.55, 0.3), 1.0, "crit")
+			Vfx.popup(head, "CRITICAL!", Color(1, 0.55, 0.3), 1.0, "crit", 1, "", "", target.get_instance_id())
 
 
 
@@ -1701,9 +1703,9 @@ func hit(user: Node, target: Node, mv: Dictionary, dir: Vector3, power_scale: = 
 		if multi and not final:
 			pass
 		elif eff > 1.0:
-			Vfx.popup(head, "SUPER EFFECTIVE!", Color(1, 0.8, 0.2), 1.0, "super", 2)
+			Vfx.popup(head, "SUPER EFFECTIVE!", Color(1, 0.8, 0.2), 1.0, "super", 2, "", "", target.get_instance_id())
 		elif eff < 1.0:
-			Vfx.popup(head, "Not very effective", Color(0.7, 0.7, 0.8), 1.0, "weak")
+			Vfx.popup(head, "Not very effective", Color(0.7, 0.7, 0.8), 1.0, "weak", 1, "", "", target.get_instance_id())
 		if _legacy_fx(mv) and not style_a:
 			Vfx.burst(target.global_position + Vector3(0, 0.6, 0), Dex.type_color(mv.type), 12, 0.35, 3.5)
 	if target.has_meta("substitute_decoy"):
@@ -1743,7 +1745,7 @@ func hit(user: Node, target: Node, mv: Dictionary, dir: Vector3, power_scale: = 
 			if STATUS_IMMUNE.get(st, "") in target.types:
 				Vfx.popup(head, "Immune to %s" % st, Color(0.8, 0.8, 0.8))
 			elif (target.combat.make_toxic(user) if ef.get("toxic", false) else target.apply_status(st, user)):
-				Vfx.popup(head, "BADLY POISONED!" if ef.get("toxic", false) else STATUS_WORDS.get(st, st.to_upper() + "!"), _status_color(st), 1.0, "status")
+				Vfx.popup(head, "BADLY POISONED!" if ef.get("toxic", false) else STATUS_WORDS.get(st, st.to_upper() + "!"), _status_color(st), 1.0, "status", 1, "", "", target.get_instance_id())
 				info["status"] = st
 				effect_applied.emit(user, target, String(mv.id), "status_" + st, 1)
 	hit_landed.emit(user, target, info)
@@ -1847,7 +1849,7 @@ func _change_stage(c: Node, stat_k: String, delta_s: int, source: = "", user: No
 	if nv == cur:
 		if source == "rage":
 			return
-		Vfx.popup(head, "%s won't go any %s!" % [name, "higher" if delta_s > 0 else "lower"], Color(0.8, 0.8, 0.8))
+		Vfx.popup(head, "%s won't go any %s!" % [name, "higher" if delta_s > 0 else "lower"], Color.WHITE, 1.0, "status", 1, "", "", c.get_instance_id())
 		return
 	c.stages[stat_k] = nv
 	effect_applied.emit(user if is_instance_valid(user) else c, c, source, "stage_" + stat_k, nv - cur)
@@ -1858,7 +1860,7 @@ func _change_stage(c: Node, stat_k: String, delta_s: int, source: = "", user: No
 		Audio.play_at("sfx/battle/rage_build", c.global_position, -3.0, 1.0, true)
 		return
 	Audio.play_at("sfx/battle/stat_up" if delta_s > 0 else "sfx/battle/stat_down", c.global_position)
-	Vfx.popup(head, name.to_upper(), Color.WHITE, 1.0, "stat_up" if delta_s > 0 else "stat_down", 1 if source == "belly_drum" else absi(nv - cur))
+	Vfx.popup(head, name.to_upper(), Color.WHITE, 1.0, "stat_up" if delta_s > 0 else "stat_down", 1 if source == "belly_drum" else absi(nv - cur), "", "", c.get_instance_id())
 	if (source in Combatant.STATUS_GESTURES or source in ["sand_attack", "sweet_scent", "string_shot", "rock_tomb", "psych_up", "kinesis", "fake_tears"]) and delta_s < 0:
 		Vfx.stat_down_arrows(c)
 		if source == "sand_attack":

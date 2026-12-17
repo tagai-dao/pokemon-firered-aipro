@@ -244,6 +244,8 @@ func _build() -> void :
 	if model_stretch != Vector3.ONE:
 		inst.scale = Vector3.ONE * model_scale * model_stretch
 	inst.name = "_gen_model"
+	if model.begins_with("hgss/mt_moon/wall") or model == "rock-arch" or name.begins_with("TunnelStone"):
+		_cave_stone(inst)
 	if collide and collider_size != Vector3.ZERO:
 		var sb: = StaticBody3D.new()
 		var cs: = CollisionShape3D.new()
@@ -260,6 +262,8 @@ func _build() -> void :
 	var fixture := Furniture.fixture(base, model)
 	if not fixture.is_empty():
 		Furniture.replace_fixture(inst, fixture)
+	if model == "furniture/stoolBar" and get_parent().get_parent().name == &"CeladonGameCorner" and not Engine.is_editor_hint():
+		Props.register_sight_prop(inst)
 
 
 
@@ -299,6 +303,44 @@ func _register_fader() -> void :
 	Props.register_fader(self, rect)
 
 
+
+
+func _cave_stone(inst: Node3D) -> void:
+	# Share each adjusted surface within this room, never mutate the imported resource.
+	var props := get_parent()
+	if not props.has_meta("cave_stone"):
+		props.set_meta("cave_stone", {})
+	var cache: Dictionary = props.get_meta("cave_stone")
+	for mi: MeshInstance3D in Props.meshes(inst):
+		for i in mi.mesh.get_surface_count():
+			var source := mi.get_active_material(i)
+			if source == null:
+				continue
+			var arch := model == "rock-arch"
+			if not arch and props.get_parent().name == "MtMoonB2F" and mi.get_aabb().end.y > 0.99 and mi.get_aabb().end.y < 1.01:
+				if not cache.has(&"rim"):
+					var rim := ShaderMaterial.new()
+					rim.shader = preload("res://shaders/moon_rim.gdshader")
+					rim.set_shader_parameter("rock", load("res://assets/textures/interior/cave_wall.png"))
+					cache[&"rim"] = rim
+				mi.set_surface_override_material(i, cache[&"rim"])
+				continue
+			var key: Variant = source if arch else &"wall"
+			if not cache.has(key):
+				var stone := StandardMaterial3D.new()
+				stone.roughness = 0.96
+				if arch and source is ShaderMaterial:
+					stone.albedo_texture = source.get_shader_parameter("albedo_tex")
+					stone.albedo_color = Color("768392")
+				else:
+					# Project continuous rock grain across adjacent low-resolution wall tiles.
+					stone.albedo_texture = load("res://assets/textures/interior/cave_wall.png")
+					stone.albedo_color = Color("9dc3ee")
+					stone.uv1_triplanar = true
+					stone.uv1_world_triplanar = true
+					stone.uv1_scale = Vector3.ONE * 0.42
+				cache[key] = stone
+			mi.set_surface_override_material(i, cache[key])
 
 
 func _uv_scale(inst: Node3D) -> void :

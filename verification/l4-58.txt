@@ -1,0 +1,7 @@
+GPU NVIDIA L4
+RESULT lets_go_pikachu 4750 0 0
+RESULT lets_go_partner_eevee 3631 0 0
+RESULT lets_go_brock 4396 0 0
+RESULT lets_go_blue 5020 0 0
+RESULT lets_go_camper 5717 0 1
+RESULT lets_go_bug_catcher 6739 0 0

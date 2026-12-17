@@ -26,6 +26,8 @@
     "lab_door"
    ],
    "look": {
+    "fog_scale": 0.52,
+    "camera_distance": 9.2,
     "path_edge_depth": 0.75,
     "path_edge_warp": 0.22,
     "fireflies": "lamps"

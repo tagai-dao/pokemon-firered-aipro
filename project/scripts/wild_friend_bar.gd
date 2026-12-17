@@ -203,10 +203,21 @@ func _follow() -> void :
 
 
 
+func _is_dialogue_active() -> bool:
+	if Game.talking:
+		return true
+	var h := Dialogue.hud()
+	return h != null and h.has_method("is_dialog_open") and bool(h.is_dialog_open())
+
+
 func _sync() -> void :
 	var raw = body.get("friend")
 	var f: int = int(raw) if raw != null else -1
-	if f < 0:
+	if f < 0 or _is_dialogue_active():
+		visible = false
+		return
+	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	if cam != null and cam.global_position.distance_squared_to(global_position) > 144.0:
 		visible = false
 		return
 	visible = true

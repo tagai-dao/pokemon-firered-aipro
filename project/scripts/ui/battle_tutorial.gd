@@ -50,15 +50,15 @@ const TITLES: = {
 	"catch_throw": "Throw the ball", 
 }
 const BODIES: = {
-	"start": "Battles happen in real time! Move your Pokémon with WASD and keep your distance.\nPress Q, E, R or F to use a move — Space repeats the last one.", 
+	"start": "Battles happen in real time! Keep moving and use %s to choose a move.",
 	"cooldown": "Every move spends stamina (the bright part of the PP bar), then cools down: its button stays dark until it's ready. After any move, all your moves rest for a moment, so you can't fire two at once. Spend too much and your Pokémon staggers!", 
-	"dodge": "Incoming! Tap Shift while moving to dodge with brief protection. It costs a fifth of your stamina, so save it for the hits that matter.", 
+	"dodge": "Press %s while moving to dodge. You get brief protection at the cost of one fifth of your stamina.",
 	"stat": "▼ chips under the HP bar show lowered stats, ▲ raised ones. They reset when the battle ends.", 
 	"stamina": "Your stamina is almost gone. Hold off for a moment and it refills by itself. Every dodge costs a fifth of it.", 
-	"hp": "Your Pokémon is hurt! Later you can heal mid-battle with Potions in the quick slots (Z X C V).", 
+	"hp": "Your Pokémon is hurt! Hold %s and press the slot key to use a Potion from a quick slot.",
 	"catch_weaken": "A Pokémon at full health breaks out of the ball. Knock its HP into the yellow or red — but don't make it faint!", 
 	"catch_status": "A sleeping or paralysed Pokémon is much easier to catch. Moves like Sleep Powder or Thunder Wave are a trainer's best friends.", 
-	"catch_throw": "Pick a ball in a quick slot and press its key (Z X C V) to throw it. Better balls, better odds!", 
+	"catch_throw": "Hold %s and press the slot key to throw a ball. Better balls improve your odds!",
 }
 
 const TOUCH_BODIES: = {
@@ -354,7 +354,7 @@ func _show(id: String) -> void :
 	shown.append(id)
 	shown_at[id] = maxf(0.0, (Time.get_ticks_msec() - _t0) / 1000.0)
 	Game.flags["tut_" + id] = true
-	_title.text = String(TITLES.get(id, ""))
+	_title.text = LocalLanguage.text(String(TITLES.get(id, "")))
 	_body.text = _body_for(id)
 	if _hint:
 		_hint.text = _dismiss_hint()
@@ -381,23 +381,25 @@ func _close() -> void :
 
 
 func _body_for(id: String) -> String:
+	var body := LocalLanguage.text(String(BODIES.get(id, "")))
+	if Controls.is_touch() and TOUCH_BODIES.has(id):
+		return LocalLanguage.text(TOUCH_BODIES[id])
 	match id:
+		"start":
+			return body % " / ".join([_move_key(0), _move_key(1), _move_key(2), _move_key(3)])
+		"dodge":
+			return body % Controls.key_label("sprint")
 		"stat":
-			var sp: = "The foe"
-			if is_instance_valid(Battle.wild):
-				sp = Battle.wild.species
-			return "%s used %s!" % [sp, _stat_name] + "\n" + String(BODIES.get(id, ""))
+			var sp: String = Battle.wild.species if is_instance_valid(Battle.wild) else "The foe"
+			return LocalLanguage.text("%s used %s!") % [LocalLanguage.text(sp), LocalLanguage.text(_stat_name)] + "\n" + body
 		"hp":
 			var q: Array = Game.quick_slots
 			if Game.item_count("potion") > 0 and not q.is_empty() and String(q[0]) == "potion":
-				if Controls.is_touch():
-					return "Your Pokémon is hurt! Tap Items to open the quick slots, then tap the Potion to heal."
-				return "Your Pokémon is hurt! Press Z to use a Potion from your quick slots. Items share a short cooldown."
-	if Controls.is_touch() and TOUCH_BODIES.has(id):
-		return String(TOUCH_BODIES[id])
-	return String(BODIES.get(id, ""))
-
-
+				return LocalLanguage.text("Hold %s and press %s to use a Potion. Items share a short cooldown.") % [Controls.key_label("items_page"), _move_key(0)]
+			return body % Controls.key_label("items_page")
+		"catch_throw":
+			return body % Controls.key_label("items_page")
+	return body
 
 
 func _process(delta: float) -> void :
@@ -434,8 +436,8 @@ func _dismiss_pressed() -> bool:
 
 func _dismiss_hint() -> String:
 	if Controls.is_touch():
-		return "Tap A to continue"
-	return "[%s] OK" % Controls.key_label("confirm")
+		return LocalLanguage.text("Tap A to continue")
+	return LocalLanguage.text("[%s] OK") % Controls.key_label("confirm")
 
 
 
@@ -632,24 +634,25 @@ func _process_arrow() -> void :
 func _lesson_line(step: String) -> String:
 	match step:
 		"intro":
-			return "Battles here don't wait their turn — they happen in real time. You move, and so does your Pokémon."
+			return LocalLanguage.text("Battles here happen in real time. You control how your Pokémon moves and when it attacks.")
 		"your_hp":
-			return "Down here is your Pokémon's health. If that bar empties, it's out of the fight."
+			return LocalLanguage.text("This bar shows your Pokémon’s HP. If it runs out, your Pokémon faints.")
 		"foe_hp":
-			return "Up here is your opponent's health — that's what you're trying to empty."
+			return LocalLanguage.text("This is your opponent’s HP. Bring it down to zero to win.")
 		"moves":
 			if _status_slot < 0:
-				return "These are your four moves — %s." % ("tap one" if Controls.is_touch() else "one key each")
-			return "These are your four moves — %s. Start with %s: %s" % [
-				"tap one" if Controls.is_touch() else "one key each", _move_name(_status_slot), _stat_line(_status_slot)]
+				return LocalLanguage.text("Choose a move from the four slots below.")
+			var move := _move_name(_status_slot)
+			var prompt := LocalLanguage.text("Tap %s.") % move if Controls.is_touch() else LocalLanguage.text("Press %s to use %s.") % [_move_key(_status_slot), move]
+			return prompt + " " + _stat_line(_status_slot)
 		"stat":
-			return "See the ▼? The foe's %s is down — and that lasts for the rest of the battle." % _stat_word(_status_slot)
+			return LocalLanguage.text("See the ▼? Your opponent’s %s has dropped.") % _stat_word(_status_slot)
 		"attack":
 			if _attack_slot < 0:
-				return "Now hit it!"
+				return LocalLanguage.text("Now hit it!")
 			if Controls.is_touch():
-				return "Now hit it. Walk in close, then tap %s." % _move_name(_attack_slot)
-			return "Now hit it. Walk in close, then press %s to use %s." % [_move_key(_attack_slot), _move_name(_attack_slot)]
+				return LocalLanguage.text("Move closer, then tap %s to attack.") % _move_name(_attack_slot)
+			return LocalLanguage.text("Move closer, then press %s to use %s.") % [_move_key(_attack_slot), _move_name(_attack_slot)]
 	return ""
 
 
@@ -661,27 +664,27 @@ func _move_def(slot: int) -> Dictionary:
 
 func _move_name(slot: int) -> String:
 	var mv: = _move_def(slot)
-	return String(mv.get("name", "your move"))
+	return LocalLanguage.text(String(mv.get("name", "your move")))
 
 
 
 func _stat_line(slot: int) -> String:
 	var w: = _stat_word(slot)
-	return "it lowers the foe's %s." % w if w != "" else "it weakens the foe."
+	return LocalLanguage.text("It lowers your opponent’s %s.") % w if w != "" else LocalLanguage.text("It weakens your opponent.")
 
 
 func _stat_word(slot: int) -> String:
 	match String(_move_def(slot).get("stat", "")):
 		"atk":
-			return "Attack"
+			return LocalLanguage.text("Attack")
 		"def":
-			return "Defense"
+			return LocalLanguage.text("Defense")
 		"spa":
-			return "Sp. Atk"
+			return LocalLanguage.text("Sp. Atk")
 		"spd":
-			return "Sp. Def"
+			return LocalLanguage.text("Sp. Def")
 		"spe":
-			return "Speed"
+			return LocalLanguage.text("Speed")
 	return ""
 
 

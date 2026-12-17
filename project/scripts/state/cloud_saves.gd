@@ -82,12 +82,18 @@ static func automatic() -> bool:
 	return bool(option("automatic", true))
 
 static func retry() -> void:
-	if account.is_empty() or viewing or not automatic():
+	_retry_pending(preload("res://scripts/league/league_net.gd").retry_hosted, automatic(), flush)
+
+static func _retry_pending(retry_scores: Callable, backup_enabled: bool, upload: Callable) -> void:
+	if account.is_empty() or viewing:
+		return
+	retry_scores.call(account)
+	if not backup_enabled:
 		return
 	for slot in SaveGame.SLOTS:
 		if viewing:
 			return
-		var code := await flush(slot)
+		var code: int = await upload.call(slot)
 		if slot == SaveGame.slot and code == 200 and is_instance_valid(Game.get_hud()):
 			Game.get_hud().show_toast("Synced to account.")
 
@@ -104,6 +110,9 @@ static func flush(slot: int) -> int:
 	busy[p] = true
 	var response: Dictionary = await Net.api.call(HTTPClient.METHOD_POST, url("slot=" + str(slot)), request)
 	var code := int(response.code)
+	# Both the original commit and an idempotent replay acknowledge exactly one revision.
+	if code == 200 and (not response.get("body") is Dictionary or response.body.get("revision") != request.revision + 1):
+		code = 0
 	cfg = read(p)
 	# A second manual save can be queued while the first upload is in flight.
 	if code == 200:
@@ -137,3 +146,20 @@ static func protected_restore(slot: int, snapshot: Dictionary) -> bool:
 		return true
 	SaveGame.set_slot(original)
 	return false
+
+# Summaries are display-only. Continue always retrieves the full snapshot and revision.
+static func menu_slots(local: Array, reply: Dictionary) -> Array:
+	var slots := local.duplicate()
+	var rows: Variant = reply.get("body", {}).get("slots") if reply.get("body") is Dictionary else null
+	if reply.get("code") != 200 or not rows is Array:
+		for i in slots.size():
+			if slots[i].is_empty():
+				slots[i] = {"cloud_status":"checking" if reply.get("code") == -1 else "retry"}
+		return slots
+	for row in rows:
+		if not row is Dictionary:
+			continue
+		var i := int(row.get("slot", -1))
+		if i >= 0 and i < slots.size() and slots[i].is_empty():
+			slots[i] = {"cloud_status":"ready", "location":str(row.get("location","KANTO"))}
+	return slots

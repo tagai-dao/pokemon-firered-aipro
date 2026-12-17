@@ -34,6 +34,7 @@ func _ready() -> void :
 		if battle != null:
 			battle.wild_frame_pad = WILD_FRAME_PAD
 	_build_motes()
+	_build_memorials()
 	_build_mist()
 
 
@@ -149,7 +150,7 @@ func _build_mist() -> void :
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.vertex_color_use_as_albedo = true
 	m.albedo_texture = _glow_texture()
-	m.albedo_color = Color(mist_color.r, mist_color.g, mist_color.b, 0.18)
+	m.albedo_color = Color(mist_color.r, mist_color.g, mist_color.b, 0.105)
 	m.no_depth_test = false
 	q.material = m
 	p.draw_pass_1 = q
@@ -423,3 +424,118 @@ func _process(_delta: float) -> void :
 	for i in _souls.size():
 		if is_instance_valid(_souls[i]):
 			_souls[i].position.y = _base_y[i] + sin(t * 0.9 + _phases[i]) * 0.12
+
+
+# Combine the stone moulding and brass inlay into one shared draw surface.
+func _memorial_trim(offering: int) -> ArrayMesh:
+	var parts := [
+		[Vector3(0, 0.80, 0), Vector3(0.45, 0.052, 0.19), Color("b7b4c6")],
+		[Vector3(0, 0.75, 0), Vector3(0.42, 0.048, 0.158), Color("524f68")],
+		[Vector3(0, 0.11, 0), Vector3(0.49, 0.046, 0.20), Color("858395")],
+		[Vector3(0, 0.60, 0.075), Vector3(0.077, 0.077, 0.019), Color("e3c184")],
+		[Vector3(0, 0.423, 0.085), Vector3(0.144, 0.016, 0.012), Color("615671")],
+		[Vector3(0, 0.365, 0.085), Vector3(0.091, 0.014, 0.012), Color("615671")],
+	]
+	if offering == 1:
+		parts.append_array([
+			[Vector3(-0.17, 0.06, 0.18), Vector3(0.115, 0.12, 0.10), Color("bd8561")],
+			[Vector3(-0.17, 0.15, 0.18), Vector3(0.155, 0.075, 0.095), Color("619877")],
+			[Vector3(-0.12, 0.22, 0.17), Vector3(0.089, 0.09, 0.088), Color("fff5cb")],
+			[Vector3(-0.205, 0.20, 0.19), Vector3(0.10, 0.086, 0.091), Color("f391ae")],
+			[Vector3(-0.18, 0.245, 0.145), Vector3(0.079, 0.075, 0.069), Color("ffc2d9")],
+		])
+	elif offering == 2:
+		parts.append_array([
+			[Vector3(0.16, 0.025, 0.18), Vector3(0.14, 0.05, 0.12), Color("b68850")],
+			[Vector3(0.16, 0.103, 0.18), Vector3(0.078, 0.115, 0.078), Color("ffe2ad")],
+			[Vector3(0.16, 0.206, 0.18), Vector3(0.047, 0.077, 0.047), Color(2.0, 1.48, 0.65)],
+		])
+	return _stone_parts(parts, true)
+
+
+func _stone_parts(parts: Array, shadow: bool = false) -> ArrayMesh:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	if shadow:
+		# A flattened contact patch shares the trim surface and its arena visibility.
+		for i in 16:
+			for point in [Vector3.ZERO, Vector3.RIGHT.rotated(Vector3.UP, -TAU * i / 16.0), Vector3.RIGHT.rotated(Vector3.UP, -TAU * (i + 1) / 16.0)]:
+				surface.set_color(Color("0d091c") if point == Vector3.ZERO else Color("595564"))
+				surface.set_normal(Vector3.UP)
+				surface.add_vertex(point * Vector3(0.42, 0, 0.275) + Vector3(0, 0.006, 0.036))
+	var box := BoxMesh.new()
+	for part in parts:
+		box.size = part[1]
+		var arrays := box.get_mesh_arrays()
+		for index in arrays[Mesh.ARRAY_INDEX]:
+			surface.set_color(part[2])
+			surface.set_normal(arrays[Mesh.ARRAY_NORMAL][index])
+			surface.add_vertex(arrays[Mesh.ARRAY_VERTEX][index] + part[0])
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.vertex_color_is_srgb = true
+	surface.set_material(mat)
+	return surface.commit()
+
+
+func _build_memorials() -> void:
+	var props := get_node_or_null("../Props")
+	if not props:
+		return
+	var trims := [_memorial_trim(0), _memorial_trim(1), _memorial_trim(2)]
+	var finishes := {}
+	var index := 0
+	for node in props.get_children():
+		if node.get("model") == "lavender_town/stone":
+			var detail := MeshInstance3D.new()
+			detail.name = "MemorialTrim"
+			detail.mesh = trims[[0, 1, 0, 0, 2, 0, 1][index % 7]]
+			var tint: Color = [Color("aaa5be"), Color("e7d9cd"), Color.WHITE, Color("bebdd2"), Color("ced4dc")][index % 5]
+			index += 1
+			for mesh in node.find_children("*", "MeshInstance3D", true, false):
+				for i in mesh.mesh.get_surface_count():
+					var original := mesh.get_active_material(i) as StandardMaterial3D
+					if original == null:
+						continue
+					var key := [original, tint]
+					if not finishes.has(key):
+						var variant := original.duplicate() as StandardMaterial3D
+						variant.albedo_color *= tint
+						finishes[key] = variant
+					mesh.set_surface_override_material(i, finishes[key])
+			detail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			node.add_child(detail)
+		elif node.name in [&"Wall1a", &"Wall2a"] and is_equal_approx(node.size.z, 14.4) and node.size.y <= 1.0:
+			_add_inlay(node)
+		elif node.name.match("Stairs*Pit") or node.name.match("Stairs*Step0"):
+			var light := OmniLight3D.new()
+			light.name = "LandingGlow"
+			light.light_color = Color("ffd896")
+			light.light_energy = 2.0
+			light.omni_range = 2.45
+			light.position.y = 1.05
+			node.add_child(light)
+
+
+func _add_inlay(wall: Node3D) -> void:
+	var size: Vector3 = wall.get("size")
+	var side := signf(wall.position.x)
+	var edge := -side * size.x * 0.5
+	var bronze := Color("af966e")
+	var parts := [
+		[Vector3(edge + side * 0.24, size.y + 0.02, 0), Vector3(0.46, 0.04, size.z), Color("49445e")],
+		[Vector3(edge + side * 0.065, size.y + 0.055, 0), Vector3(0.06, 0.035, size.z), bronze],
+		[Vector3(edge + side * 0.39, size.y + 0.055, 0), Vector3(0.038, 0.035, size.z), bronze],
+	]
+	for i in roundi(size.z / 1.8):
+		var z := -size.z * 0.5 + 0.9 + i * 1.8
+		parts.append([Vector3(edge + side * 0.23, size.y + 0.066, z), Vector3(0.19, 0.046, 0.19), bronze])
+		parts.append([Vector3(edge + side * 0.23, size.y + 0.091, z), Vector3(0.102, 0.018, 0.102), Color("756387")])
+	# Border the open aisle. Stop short of the stair opening and the rear tombs.
+	for offset in [1.04, 1.15]:
+		parts.append([Vector3(edge - side * offset, 0.006, 1.8), Vector3(0.034, 0.008, 7.15), bronze])
+	var band := MeshInstance3D.new()
+	band.name = "AisleInlay"
+	band.mesh = _stone_parts(parts)
+	band.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	wall.add_child(band)

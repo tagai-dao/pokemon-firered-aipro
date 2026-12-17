@@ -4,6 +4,10 @@ func _initialize() -> void:
 	call_deferred("run")
 
 func run() -> void:
+	# Hold scene dependencies before threaded transitions on headless Godot.
+	var _scene_overworld = load("res://scenes/world/overworld.tscn")
+	var _scene_door = load("res://scenes/door.tscn")
+	var _scene_pallet_town_interiors = load("res://scenes/interiors/pallet_town_interiors.tscn")
 	var game = root.get_node("Game")
 	root.get_node("Debug").fps_on = false
 	await game.start_checkpoint("pallet")
@@ -17,10 +21,12 @@ func run() -> void:
 	player.global_position = door.global_position + Vector3(0, 0.05, 1.4)
 	await create_timer(0.3).timeout
 	player.debug_move = Vector2(0, -1)
-	for i in range(45):
+	# Threaded scene loads use wall time even when --fixed-fps accelerates simulation.
+	var entry_deadline := Time.get_ticks_msec() + 20000
+	while Time.get_ticks_msec() < entry_deadline:
 		if current_scene != null and current_scene.scene_file_path.ends_with("pallet_town_interiors.tscn"):
 			break
-		await create_timer(0.1).timeout
+		await process_frame
 	if current_scene == null or not current_scene.scene_file_path.ends_with("pallet_town_interiors.tscn"):
 		printerr("LAB CHECK FAILED: walking into original door did not enter")
 		quit(1)

@@ -38,6 +38,7 @@ func _draw() -> void :
 	var translated := LocalLanguage.text(title)
 	var w: = f.get_string_size(translated, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 34.0
 	var tab: = Rect2(Vector2(20, - fs * 0.9), Vector2(w, fs + 14))
+	UiKit.skew_rect(self, Rect2(tab.position + Vector2(0, 3), tab.size), Color(0, 0, 0, 0.18))
 	UiKit.skew_rect(self, tab, UiKit.accent(), UiKit.accent_border())
 
 	draw_string(f, tab.position + Vector2(17 + UiKit.skew_dx(tab.size.y) * 0.5, fs + 5), 

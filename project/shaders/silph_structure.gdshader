@@ -3,7 +3,7 @@ render_mode diffuse_lambert, specular_disabled;
 // Object-space, hand-sized pixel clusters. No time/no screen filter: patterns stay on the mesh.
 uniform vec4 base_color : source_color = vec4(0.25,0.3,0.33,1.0);
 uniform int surface_kind = 0; // steel, concrete, painted cladding, broken aggregate
-instance uniform vec3 half_extents = vec3(1.0);
+uniform vec3 half_extents = vec3(1.0);
 varying vec3 object_pos;
 varying vec3 object_normal;
 float hash(vec2 p) { return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }

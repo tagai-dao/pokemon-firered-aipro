@@ -34,6 +34,64 @@ static var _warm_textures: = {}
 static var _warm_resources: = {}
 
 
+func _ready() -> void:
+	Moves.effect_applied.connect(_on_whirlwind)
+
+
+func _on_whirlwind(user, target, move_id: String, effect: String, _value: int) -> void:
+	if move_id != "whirlwind" or effect != "force_switch":
+		return
+	# Recall frees the target. Keep the last world position for the trailing wind.
+	var wind := Whirlwind.new()
+	wind.origin = user.global_position + Vector3.UP * user.look_height() * 0.55
+	wind.point = target.global_position
+	wind.height = clampf(target.look_height(), 0.7, 1.35)
+	_ensure_style_a_layer()
+	_sa_root.add_child(wind)
+
+
+class Whirlwind extends Control:
+	const GUST := preload("res://assets/vfx/pmd/gust_wind.png")
+	const LIFE := 0.68
+	var origin: Vector3
+	var point: Vector3
+	var height: float
+	var age := 0.0
+
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	func _process(delta: float) -> void:
+		age += delta * Battle.fight_speed()
+		if age >= LIFE or not Battle.in_battle:
+			queue_free()
+			return
+		queue_redraw()
+
+	func _draw() -> void:
+		var cam := get_viewport().get_camera_3d()
+		if not cam or cam.is_position_behind(point) or cam.is_position_behind(origin):
+			return
+		# Two staggered spirals sweep across the gap and widen as they rise.
+		for i in 2:
+			var t := (age - i * 0.10) / (LIFE - 0.10)
+			if t < 0.0 or t >= 1.0:
+				continue
+			var at := origin.lerp(point, 1.0 - pow(1.0 - minf(t * 1.9, 1.0), 2))
+			at.y += height * (0.12 + 0.78 * t)
+			var p := cam.unproject_position(at)
+			var unit := p.distance_to(cam.unproject_position(at + cam.global_basis.x * height))
+			var width := unit * (0.76 + t * 1.12)
+			var size_px := Vector2(width, width * 0.66)
+			var src := Rect2(floorf(t * 12.0) * 48.0, 0, 48, 48)
+			var dest := Rect2(p - size_px * 0.5, size_px)
+			var alpha := smoothstep(0.0, 0.10, t) * (1.0 - smoothstep(0.62, 1.0, t))
+			var rim := Rect2(dest.position + Vector2.DOWN * unit * 0.026, size_px)
+			draw_texture_rect_region(GUST, rim, src, Color(0.10, 0.35, 0.65, alpha * 0.40))
+			draw_texture_rect_region(GUST, dest, src, Color(0.85, 1.3, 1.55, alpha * 0.54))
+
+
 
 
 
@@ -80,13 +138,13 @@ func root() -> Node:
 
 
 func popup(pos: Vector3, text: String, col: = Color.WHITE, scale: = 1.0, style: = "", n: = 1, 
-		owner: = "", ball: = "") -> void :
+		owner: = "", ball: = "", hit_id := 0) -> void :
 	if style == "":
 		style = _guess_style(text)
 	if not is_instance_valid(_fx):
 		_fx = FxPopups.new()
 		add_child(_fx)
-	_fx.spawn(pos, LocalLanguage.text(text), col, scale, style, n, owner, ball)
+	_fx.spawn(pos, LocalLanguage.text(text), col, scale, style, n, owner, ball, hit_id)
 
 
 func _guess_style(text: String) -> String:
@@ -2325,10 +2383,12 @@ func timed_aura(body: Node3D, key: String, secs: float) -> void :
 	LegendaryAuraFx.setup(body.sprite, key)
 	var gen: = Time.get_ticks_msec()
 	body.set_meta("fire_aura_gen", gen)
+	var body_ref: WeakRef = weakref(body)
 	get_node("/root/Battle").fight_timer(secs).timeout.connect( func():
-		if is_instance_valid(body) and body.sprite != null and int(body.get_meta("fire_aura_gen", 0)) == gen:
-			body.set_meta("fire_aura_gen", 0)
-			aura_base(body))
+		var current := body_ref.get_ref() as Node3D
+		if current != null and current.sprite != null and int(current.get_meta("fire_aura_gen", 0)) == gen:
+			current.set_meta("fire_aura_gen", 0)
+			aura_base(current))
 
 
 

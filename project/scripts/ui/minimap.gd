@@ -109,6 +109,8 @@ var _root: Node3D
 var _proxies: = {}
 var _sync_t: = 0.0
 var _update_t: = 0.0
+var _terrain_dirty := true
+var _last_center := Vector2.INF
 var _streamer: Node
 var _arrow_deg: = 0.0
 
@@ -132,7 +134,8 @@ func _ready() -> void :
 	_view.transparent_bg = true
 	_view.msaa_3d = Viewport.MSAA_DISABLED
 	_view.disable_3d = false
-	_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	visibility_changed.connect(_reset_terrain)
 	add_child(_view)
 	_root = Node3D.new()
 	_view.add_child(_root)
@@ -202,14 +205,20 @@ func _draw_ring() -> void :
 	_ring.draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2], pts[3], pts[0]]), UiKit.SLATE_950, 1.5, true)
 
 
+func _reset_terrain() -> void:
+	_terrain_dirty = true
+	_update_t = 0.0
+	_sync_t = 0.0
+	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+
+
 func _process(delta: float) -> void :
 	_refresh_visible()
-	if not visible:
+	if not is_visible_in_tree():
 		return
 	var p: = Game.get_player()
 	if p == null:
 		return
-	_cam.global_position = Vector3(p.global_position.x, CAM_H, p.global_position.z)
 	var fv: Vector3 = p.facing_vector() if p.has_method("facing_vector") else Vector3.ZERO
 	if fv.length_squared() > 0.001:
 		var deg: = rad_to_deg(atan2(fv.x, - fv.z))
@@ -220,11 +229,21 @@ func _process(delta: float) -> void :
 	if _sync_t <= 0.0:
 		_sync_t = SYNC_S
 		_sync_zones()
-	if UPDATE_HZ > 0.0:
-		_update_t -= delta
-		_view.render_target_update_mode = SubViewport.UPDATE_ONCE if _update_t <= 0.0 else SubViewport.UPDATE_DISABLED
-		if _update_t <= 0.0:
-			_update_t = 1.0 / UPDATE_HZ
+	# Facing and meal indicators draw separately. Only the static terrain
+	# texture needs refreshing when the center moves or loaded zones change.
+	_update_t = maxf(0.0, _update_t - delta)
+	var center := Vector2(p.global_position.x, p.global_position.z)
+	# Show the coast across wide sea channels even from mid-route.
+	var span := 116.0 if String(_streamer.active) in ["route_19", "route_20", "route_21"] else VIEW_M
+	if _update_t <= 0.0 and (_terrain_dirty or center != _last_center or _cam.size != span):
+		_cam.size = span
+		_cam.global_position = Vector3(center.x, CAM_H, center.y)
+		_last_center = center
+		_terrain_dirty = false
+		_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+		_update_t = 1.0 / UPDATE_HZ if UPDATE_HZ > 0.0 else 0.0
+	else:
+		_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 
 
 func _refresh_visible() -> void :
@@ -234,8 +253,6 @@ func _refresh_visible() -> void :
 	and String(_streamer.active) != ""
 	if want != visible:
 		visible = want
-		if _view != null:
-			_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS if want else SubViewport.UPDATE_DISABLED
 
 
 
@@ -247,11 +264,13 @@ func _sync_zones() -> void :
 			zone.add_child(_build_zone(_data[id]))
 			_root.add_child(zone)
 			_proxies[id] = zone
+			_terrain_dirty = true
 			_build_trees(zone, _data[id].get("trees", []))
 	for id in _proxies.keys():
 		if not loaded.has(id):
 			_proxies[id].queue_free()
 			_proxies.erase(id)
+			_terrain_dirty = true
 
 
 
@@ -298,7 +317,19 @@ func _build_zone(d: Dictionary) -> MeshInstance3D:
 	for r in d.get("paths", []):
 		_quad(st, r, Y_PATH, C_PATH)
 	for r in d.get("walls", []):
-		_quad(st, _grow(r, 0.4), Y_CLIFF + 0.01, C_CLIFF)
+		# Small submerged collision boxes mark the reefs on the sea routes.
+		var center := Vector2(r[0] + r[2] * 0.5, r[1] + r[3] * 0.5)
+		var reef := false
+		if maxf(r[2], r[3]) <= 2.0:
+			for water in d.get("water", []):
+				if Rect2(water[0], water[1], water[2], water[3]).has_point(center):
+					reef = true
+					break
+		if reef:
+			_quad(st, _grow(r, 0.36), Y_LEDGE, Color("91cacc"))
+			_quad(st, r, Y_LEDGE + 0.01, Color("d9bc89"))
+		else:
+			_quad(st, _grow(r, 0.4), Y_CLIFF + 0.01, C_CLIFF)
 	for r in d.get("bridges", []):
 		_quad(st, r, Y_PATH_EDGE + 0.01, C_BRIDGE)
 	for q in d.get("rocks", []):
@@ -328,6 +359,7 @@ func _build_trees(zone: Node3D, trees: Array) -> void :
 			_disc(st, t[0], t[1], 1.4, Y_TREE, C_TREE)
 			_disc(st, t[0] - 0.3, t[1] - 0.3, 0.8, Y_TREE + 0.02, C_TREE_HI)
 		zone.add_child(_to_instance(st))
+		_terrain_dirty = true
 		i = end
 		if i < trees.size():
 			await get_tree().process_frame

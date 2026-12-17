@@ -220,7 +220,7 @@ const CHECKPOINTS: = {
 		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "boulder_badge", "cascade_badge", 
 			"gyarados_done", "cape_scene_seen", 
 			"thunder_badge", "rainbow_badge", "soul_badge", "marsh_badge", "volcano_badge", "earth_badge"], 
-		"bag": {"hyper_potion": 10, "revive": 6, "full_heal": 10}}, 
+		"bag": {"hyper_potion": 10, "revive": 6, "full_heal": 10, "silph_key_red": 1, "silph_key_blue": 1, "silph_key_gold": 1}},
 	"silph_battle": {"label": "Silph Co. / legendary battle ready", "spawn": "RooftopBattleArrival", 
 		"scene": "res://scenes/interiors/saffron/SilphFinalFloor.tscn", "trainer_level": 15, 
 		"party": [["Charizard", 60], ["Pikachu", 60]], 
@@ -3270,6 +3270,13 @@ func _release_body(i: int, sent_mon: RefCounted, target: Vector3) -> CreatureDef
 	var c: = Encounters.spawn_mon(sent_mon, p.get_parent(), target, false)
 	if Battle.in_battle:
 		Battle.fit_cast(c)
+		if is_instance_valid(Battle.wild):
+			var toward: Vector3 = Battle.wild.global_position - target
+			toward.y = 0.0
+			if toward.length_squared() > 0.001:
+				c.facing = toward.normalized()
+				if is_instance_valid(c._model_visual):
+					c._model_visual.pose(c.facing, &"Idle", 1.0)
 	_restore_cooldowns(c, sent_mon)
 	Audio.cry(sent_mon.species, target)
 	c.mode = CreatureDef.Mode.IDLE

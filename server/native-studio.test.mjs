@@ -47,3 +47,10 @@ test('collection POST preserves decimal token ID and save binding',async()=>{
     await window.fetch(api+'collection',{method:'POST',body:new TextEncoder().encode(JSON.stringify(body))});
     assert.deepEqual(JSON.parse(JSON.stringify(requests.at(-1))),{method:'POST',path:'/api/collection',body});
 });
+test('relative /api/saves exit upload routes through TagClaw backend',async()=>{
+    const {window,requests}=await boot();
+    const body={snapshot:{saved_at_ms:123},request_id:'c'.repeat(32)};
+    const res = await window.fetch('/api/saves?action=exit&account='+'a'.repeat(64),{method:'POST',body:JSON.stringify(body)});
+    assert.equal(res.status,200);
+    assert.deepEqual(JSON.parse(JSON.stringify(requests.at(-1))),{method:'POST',path:'/api/saves?action=exit&account='+'a'.repeat(64),body});
+});

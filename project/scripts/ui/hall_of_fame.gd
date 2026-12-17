@@ -35,7 +35,12 @@ static func record(team: Array) -> Dictionary:
 	hof.append(entry)
 	Game.flags["hall_of_fame"] = hof
 	var q: Array = Game.flags.get("hof_upload_queue", [])
-	q.append(entry)
+	# Keep retry metadata out of the displayed Hall of Fame.
+	var pending := entry.duplicate()
+	BattleTower._identity()
+	pending["_owner"] = BattleTower.player_id
+	pending["_submission"] = JSON.stringify(entry).sha256_text()
+	q.append(pending)
 	Game.flags["hof_upload_queue"] = q
 	return entry
 
@@ -53,7 +58,7 @@ func show_team(team: Array) -> void :
 	add_child(_root)
 	Audio.push_music("hall_of_fame", Audio.resolve(MUSIC), 0.5)
 	var vp: = get_viewport().get_visible_rect().size
-	_label("HALL OF FAME", Vector2(0, vp.y * 0.06), vp.x, 46, GOLD)
+	_label(LocalLanguage.text("HALL OF FAME"), Vector2(0, vp.y * 0.06), vp.x, 46, GOLD)
 	for m in _team:
 		await _card(m, vp)
 	await _group(vp)
@@ -67,10 +72,11 @@ func _card(m, vp: Vector2) -> void :
 	card.modulate.a = 0.0
 	var extent := vp.y * 0.5
 	_portrait(m, Vector2((vp.x - extent) * 0.5, vp.y * 0.16), extent, card)
-	var nm: = String(m.nickname) if String(m.nickname) != "" else String(m.species)
-	_label(LocalLanguage.text(nm), Vector2(0, vp.y * 0.7), vp.x, 40, Color.WHITE, card)
-	_label("%s   Lv %d" % [LocalLanguage.text(String(m.species)), m.level], Vector2(0, vp.y * 0.78), vp.x, 26, GOLD, card)
-	_label("OT  %s" % Game.hero_name().to_upper(), Vector2(0, vp.y * 0.84), vp.x, 22, Color(0.8, 0.8, 0.95), card)
+	var species := LocalLanguage.text(String(m.species))
+	var nm := String(m.nickname) if String(m.nickname) != "" else species
+	_label(nm, Vector2(0, vp.y * 0.7), vp.x, 40, Color.WHITE, card)
+	_label("%s   Lv %d" % [species, m.level], Vector2(0, vp.y * 0.78), vp.x, 26, GOLD, card)
+	_label("OT  %s" % Game.hero_name(), Vector2(0, vp.y * 0.84), vp.x, 22, Color(0.8, 0.8, 0.95), card)
 	var tw: = create_tween()
 	tw.tween_property(card, "modulate:a", 1.0, 0.35)
 	await tw.finished
@@ -88,8 +94,8 @@ func _group(vp: Vector2) -> void :
 	var s: float = min(w, vp.y * 0.3)
 	for i in _team.size():
 		_portrait(_team[i], Vector2(vp.x * 0.07 + w * i + (w - s) * 0.5, vp.y * 0.22), s, _root)
-	_label("POKéMON LEAGUE CHAMPION", Vector2(0, vp.y * 0.62), vp.x, 34, GOLD)
-	_label(Game.hero_name().to_upper(), Vector2(0, vp.y * 0.7), vp.x, 48, Color.WHITE)
+	_label(LocalLanguage.text("POKéMON LEAGUE CHAMPION"), Vector2(0, vp.y * 0.62), vp.x, 34, GOLD)
+	_label(Game.hero_name(), Vector2(0, vp.y * 0.7), vp.x, 48, Color.WHITE)
 	_done = false
 	var d: = Time.get_datetime_dict_from_system()
 	_label("%04d-%02d-%02d" % [d.year, d.month, d.day], Vector2(0, vp.y * 0.8), vp.x, 22, Color(0.8, 0.8, 0.95))
@@ -102,7 +108,9 @@ func _group(vp: Vector2) -> void :
 
 func _label(t: String, at: Vector2, w: float, size: int, c: Color, parent: Node = null) -> Label:
 	var l: = Label.new()
-	l.text = LocalLanguage.text(t)
+	# Only callers know whether a label contains a catalog string or a custom name.
+	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	l.text = t
 	l.position = at
 	l.size = Vector2(w, size * 1.6)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

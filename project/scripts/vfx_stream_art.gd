@@ -109,6 +109,10 @@ func _process(delta: float) -> void :
 	if not is_instance_valid(user):
 		queue_free()
 		return
+	# The recall animation keeps the actor alive after control has moved on.
+	# Hide its projected stream immediately, leaving combat timing to Moves.
+	if user.recalling:
+		hide()
 	if _fl >= 0.0 and not _finished:
 		if not user.alive() or (_had_target and ( not get_node("/root/Moves")._stream_target_live(target))):
 			finish(true)
@@ -176,7 +180,7 @@ func _foe_centre() -> Vector3:
 
 func _draw() -> void :
 	var cam: = _cam()
-	if cam == null or user.sprite == null:
+	if cam == null or not is_instance_valid(user) or user.recalling or user.sprite == null:
 		return
 	if clash_hide:
 		return
@@ -663,7 +667,9 @@ func _alpha_at(u: float, tail: float, head: float, h: float) -> float:
 
 func _jet(from: Vector2, to: Vector2, h: float, idx: int) -> void :
 	var dv: = to - from
-	var lax: = maxf(dv.length(), 1.0)
+	var lax := dv.length()
+	if not dv.is_finite() or not from.is_finite() or not is_finite(h) or h <= 0.0 or lax < 0.5:
+		return
 	var ux: = dv / lax
 	var nx: = Vector2( - ux.y, ux.x)
 	var ltot: = lax + h * 0.1
@@ -672,22 +678,35 @@ func _jet(from: Vector2, to: Vector2, h: float, idx: int) -> void :
 	if head <= tail + 2.0:
 		return
 	var hw: = h * float(cfg.get("hw", 0.3)) * (1.0 + 0.06 * sin(_fl * 60.0))
-	var n: = maxi(2, int((head - tail) / 3.0))
+	# The opacity profile is linear at each end and flat between them.
+	# Use convex strips so the renderer never has to triangulate long collinear edges.
+	var span := head - tail
+	var cuts := PackedFloat32Array([tail])
+	if span > h * 1.1 + 1.0:
+		cuts.append(tail + h * 0.6)
+		cuts.append(head - h * 0.5)
+	else:
+		# Overlapping fades multiply into a curve while the jet grows or retracts.
+		var segments := clampi(ceili(span / 3.0), 2, 10)
+		for j in range(1, segments):
+			cuts.append(tail + span * j / segments)
+	cuts.append(head)
 	for layer in cfg.get("layers", []):
-		var w: = float(layer[0])
-		var col: = Color(String(layer[1]))
-		var base_a: = float(layer[2])
-		var pts: = PackedVector2Array()
-		var cols: = PackedColorArray()
-		for i in n + 1:
-			var u: = tail + (head - tail) * i / n
-			pts.append(from + ux * u - nx * hw * w)
-			cols.append(Color(col, base_a * _alpha_at(u, tail, head, h)))
-		for i in range(n, -1, -1):
-			var u2: = tail + (head - tail) * i / n
-			pts.append(from + ux * u2 + nx * hw * w)
-			cols.append(Color(col, base_a * _alpha_at(u2, tail, head, h)))
-		draw_polygon(pts, cols)
+		var half_width := hw * float(layer[0])
+		if half_width < 0.01:
+			continue
+		var edge := nx * half_width
+		var col := Color(String(layer[1]))
+		var base_a := float(layer[2])
+		var start := from + ux * tail
+		var a := Color(col, base_a * _alpha_at(tail, tail, head, h))
+		for j in range(1, cuts.size()):
+			var finish := from + ux * cuts[j]
+			var b := Color(col, base_a * _alpha_at(cuts[j], tail, head, h))
+			draw_polygon(PackedVector2Array([start - edge, finish - edge, finish + edge, start + edge]),
+				PackedColorArray([a, b, b, a]))
+			start = finish
+			a = b
 	var stripes: = int(cfg.get("stripes", 0))
 	for i in stripes:
 		var ph: = i * TAU / stripes - _fl * float(cfg.get("spin", 12.0))

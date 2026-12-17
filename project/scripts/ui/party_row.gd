@@ -15,8 +15,8 @@ const PpWarning: = preload("res://scripts/ui/pp_warning.gd")
 
 const CARD_H: = 178.0
 const CARD_PAD: = 16.0
-const PORTRAIT_SIZE := Vector2(76, 80)
-const VITALS_X := 112.0
+const PORTRAIT_SIZE := Vector2(96, 96)
+const VITALS_X := 126.0
 
 
 const SPRITE_ROW_UI: = 7
@@ -123,15 +123,15 @@ func _layout_card() -> void :
 	var lift: = -2.0 if selected else 0.0
 	_badge.size = Vector2(bw, PkBadge.HEIGHT)
 	_badge.position = Vector2(size.x - CARD_PAD - bw, 11.0 + lift)
-	_hp_bar.position = Vector2(VITALS_X, 84.0 + lift)
+	_hp_bar.position = Vector2(VITALS_X, 73.0 + lift)
 	_hp_bar.size = Vector2(maxf(60.0, size.x - VITALS_X - CARD_PAD), PkStatBar.HEIGHT)
 
 	var right: = size.x - CARD_PAD
 	var split: = VITALS_X + (right - VITALS_X) * 0.45
 	var vy: = _vitals_y() + lift
-	_pp_bar.position = Vector2(VITALS_X, vy + 14.0)
+	_pp_bar.position = Vector2(VITALS_X, vy + 17.0)
 	_pp_bar.size = Vector2(maxf(40.0, split - 8.0 - VITALS_X), 6.0)
-	_sta_bar.position = Vector2(split + 8.0, vy + 14.0)
+	_sta_bar.position = Vector2(split + 8.0, vy + 17.0)
 	_sta_bar.size = Vector2(maxf(40.0, right - split - 8.0), 6.0)
 	_sync_bars()
 	_sync_portrait(lift)
@@ -146,20 +146,24 @@ func _sync_portrait(lift: float) -> void:
 		return
 	if _portrait == null:
 		_portrait = ModelPreview.new()
+		# Studio framing excludes the contact shadow from the model bounds.
+		_portrait.studio_portrait = true
+		_portrait.pose_facing = Vector3(0.28, 0.0, 1.0)
 		_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(_portrait)
 	var art := _portrait_rect(lift).grow(-5.0)
 	_portrait.position = art.position
 	_portrait.size = art.size
-	_portrait.visible = _portrait.show_model(String(mon.art_species), mon.shiny)
+	_portrait.visible = _portrait.show_model(String(mon.art_species), mon.shiny,
+			str(mon.collection.get("edition", "")), str(mon.collection.get("id", "")))
 
 
 func _portrait_rect(lift: float) -> Rect2:
-	return Rect2(Vector2(CARD_PAD, 51.0 + lift), PORTRAIT_SIZE)
+	return Rect2(Vector2(CARD_PAD, 45.0 + lift), PORTRAIT_SIZE)
 
 
 func _vitals_y() -> float:
-	return size.y - 84.0
+	return size.y - 87.0
 
 
 
@@ -275,6 +279,9 @@ func _draw_default_tags(f: Font, x: float, y: float, fs: int, h: float) -> float
 func _draw_card() -> void :
 	var lift: = -2.0 if selected else 0.0
 	var r: = Rect2(Vector2(0, lift), size)
+	if mon == null:
+		_draw_empty(r)
+		return
 	if source:
 
 		var pulse: = 0.5 + 0.5 * sin(_t * TAU / 1.2)
@@ -284,14 +291,11 @@ func _draw_card() -> void :
 	elif selected:
 		var sb: = _card_box(UiKit.card_highlight(), UiKit.accent_border(), 16, 3)
 		sb.shadow_color = UiKit.accent_glow()
-		sb.shadow_size = 14
-		sb.shadow_offset = Vector2(0, 6)
+		sb.shadow_size = 7
+		sb.shadow_offset = Vector2(0, 3)
 		draw_style_box(sb, r)
 	else:
 		draw_style_box(_card_box(UiKit.PAPER, UiKit.SLATE_300, 16, 2), r)
-	if mon == null:
-		_draw_empty(r)
-		return
 	var m = mon
 	var fainted: bool = int(m.hp) <= 0
 	var ink: = UiKit.SLATE_500 if fainted else UiKit.INK
@@ -303,11 +307,11 @@ func _draw_card() -> void :
 	if fainted:
 		tint = Color(0.45, 0.45, 0.45)
 	var dst := frame.grow(-5.0)
-	if (not is_instance_valid(_portrait) or not _portrait.visible) and not PokemonSprites.draw_pmd(
+	if (not is_instance_valid(_portrait) or not _portrait.visible or not _portrait.portrait_ready()) and not PokemonSprites.draw_pmd(
 			self, m.art_species, dst, Time.get_ticks_msec() / 1000.0, tint, fainted, m.shiny, true):
 		var icon: = PokemonSprites.icon_fitted(m.art_species, 64, 0.95, m.shiny)
 		if icon:
-			draw_texture_rect(icon, Rect2(frame.get_center() - Vector2(32, 32), Vector2(64, 64)), false, tint)
+			draw_texture_rect(icon, Rect2(dst.position, dst.size), false, tint)
 
 	var name_s: String = String(m.display_name).to_upper()
 	draw_string(UiKit.header_font(), Vector2(CARD_PAD, 32.0 + lift), LocalLanguage.text(name_s), 
@@ -327,7 +331,7 @@ func _draw_card() -> void :
 			draw_line(center + Vector2(-3, 7), center + Vector2(3, 7), color, 1.6, true)
 
 	var hx: = VITALS_X
-	var hy: = 72.0 + lift
+	var hy: = 64.0 + lift
 	draw_string(UiKit.small_font(), Vector2(hx, hy), LocalLanguage.text("HP"), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UiKit.SLATE_500)
 	draw_string(UiKit.body_font(), Vector2(CARD_PAD, hy), LocalLanguage.text("%d / %d" % [maxi(m.hp, 0), m.max_hp]), 
 		HORIZONTAL_ALIGNMENT_RIGHT, size.x - CARD_PAD * 2.0, 17, ink)
@@ -339,19 +343,19 @@ func _draw_card() -> void :
 	for id in m.moves:
 		pp_costs.append(Dex.pp_cost(Dex.move(String(id))))
 	draw_string(UiKit.small_font(), Vector2(VITALS_X, vy + 11.0), LocalLanguage.text("PP"), HORIZONTAL_ALIGNMENT_LEFT, 
-		-1, 12, UiKit.accent_dark())
+		-1, 14, UiKit.SLATE_700)
 	draw_string(UiKit.small_font(), Vector2(VITALS_X, vy + 11.0), LocalLanguage.text("%d / %d" % [int(round(m.pp)), 
-		int(round(m.pp_base))]), HORIZONTAL_ALIGNMENT_RIGHT, split - 8.0 - VITALS_X, 12, 
+		int(round(m.pp_base))]), HORIZONTAL_ALIGNMENT_RIGHT, split - 8.0 - VITALS_X, 14,
 		_pp_colour(pp_costs))
 	draw_string(UiKit.small_font(), Vector2(split + 8.0, vy + 11.0), LocalLanguage.text("STAMINA"), 
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UiKit.accent_dark())
+		HORIZONTAL_ALIGNMENT_LEFT, -1, 14, UiKit.SLATE_700)
 	if stamina >= 0.0:
 		draw_string(UiKit.small_font(), Vector2(split + 8.0, vy + 11.0), 
 			LocalLanguage.text("%d / %d" % [int(round(stamina)), int(round(m.pp_base))]), 
-			HORIZONTAL_ALIGNMENT_RIGHT, right - split - 8.0, 12, UiKit.INK)
+			HORIZONTAL_ALIGNMENT_RIGHT, right - split - 8.0, 14, UiKit.INK)
 	else:
-		draw_string(UiKit.small_font(), Vector2(split + 8.0, vy + 11.0), LocalLanguage.text("rests in ball"), 
-			HORIZONTAL_ALIGNMENT_RIGHT, right - split - 8.0, 12, UiKit.DIM)
+		draw_string(UiKit.small_font(), Vector2(split + 8.0, vy + 11.0), "球内休息" if TranslationServer.get_locale().begins_with("zh") else "In ball",
+			HORIZONTAL_ALIGNMENT_RIGHT, right - split - 8.0, 14, UiKit.SLATE_700)
 
 	var mx: = VITALS_X
 	var my: = _pills_y() + lift
@@ -385,9 +389,11 @@ func _draw_card() -> void :
 
 
 func _draw_empty(r: Rect2) -> void :
-	draw_style_box(UiKit.pill(Color(UiKit.SLATE_200, 0.5), Color(UiKit.SLATE_300, 0.7), 16), r)
-	draw_string(UiKit.header_font(), Vector2(0, r.get_center().y + 6), LocalLanguage.text("EMPTY SLOT"), 
-		HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 18, UiKit.DIM)
+	var center := r.get_center()
+	var extent := Vector2(minf(148.0, r.size.x), 36.0)
+	draw_style_box(UiKit.pill(Color(UiKit.SLATE_200, 0.48), Color(UiKit.SLATE_300, 0.6), 18), Rect2(center - extent * 0.5, extent))
+	draw_string(UiKit.header_font(), Vector2(0, r.get_center().y + 6), "空位" if TranslationServer.get_locale().begins_with("zh") else "EMPTY SLOT",
+		HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 14, UiKit.SLATE_500)
 
 
 func _card_box(bg: Color, border: Color, radius: int, width: int) -> StyleBoxFlat:

@@ -239,7 +239,8 @@ var script_speed: = 0.0
 @onready var sprite: Sprite3D = $Sprite3D
 @onready var alert: Label3D = $Alert
 var _model_visual: Node3D
-var _bicycle_visual: Node3D
+const Bicycle := preload("res://scripts/aipro_bicycle.gd")
+var _bicycle_visual: Bicycle
 
 
 
@@ -802,7 +803,7 @@ func set_cover_outline(active: bool) -> void:
 		return
 	if active and _cover_meshes.is_empty():
 		for mesh in preload("res://scripts/world/props.gd").meshes(_model_visual):
-			if mesh.material_overlay == null:
+			if mesh.name != &"ContactShadow" and mesh.material_overlay == null:
 				_cover_meshes.append(mesh)
 		if _cover_meshes.is_empty():
 			return
@@ -821,7 +822,7 @@ func _update_model_visual(delta: float, moving: bool) -> void:
 	var riding_3d: bool = mount != null and mount.uses_model()
 	var biking_3d: bool = mount == null and Game.biking
 	if biking_3d and _bicycle_visual == null:
-		_bicycle_visual = preload("res://scripts/aipro_bicycle.gd").new()
+		_bicycle_visual = Bicycle.new("green" if Game.state.is_green() else "red")
 		_bicycle_visual.name = "Bicycle"
 		_model_visual.add_child(_bicycle_visual)
 	if _bicycle_visual != null:
@@ -838,8 +839,8 @@ func _update_model_visual(delta: float, moving: bool) -> void:
 	if seated:
 		_model_visual.pose_rider(mount.rider_facing(), bool(mount.air), delta)
 	else:
-		_model_visual.pose(facing, clip, delta)
-	_model_visual.set_pose_height(0.72 if biking_3d else 0.0)
+		_model_visual.pose(mount.rider_facing() if riding_3d else facing, clip, delta)
+	_model_visual.set_pose_height(_bicycle_visual.rider_lift if biking_3d else 0.0)
 
 
 
@@ -1261,6 +1262,14 @@ func dismount(force: = false) -> void :
 		if was_air:
 			c.global_position = _beside(land_to)
 			Transitions.reset_interp(c)
+		elif _ride_mode == "land" and c.global_position.distance_to(global_position) > 2.5:
+			# A fast mount can outrun its hidden follower. Resume on the rider's
+			# traversed path so a quick remount cannot rewind the whole journey.
+			var behind := trail_point(1.2)
+			if behind.distance_to(global_position) <= 2.5 and _ground_at(behind.x, behind.z):
+				c.global_position = behind
+				c.velocity = Vector3.ZERO
+				Transitions.reset_interp(c)
 		c.visible = true
 		c.set_physics_process(true)
 	if _ride_mode != "land":

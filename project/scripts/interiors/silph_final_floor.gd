@@ -44,7 +44,7 @@ var camera: Camera3D
 const GAME_CAMERA_OFFSET: = Vector3(0, 6.359, 10.177)
 const AIM_CLOSE: = Vector3(0, 0.6, 5.5)
 const CAMERA_CLOSE: = AIM_CLOSE + GAME_CAMERA_OFFSET
-const CAMERA_WIDE: = Vector3(0, 14, 19)
+const CAMERA_WIDE: = Vector3(0, 15, 22)
 const AIM_WIDE: = Vector3(0, 2, -3)
 var camera_home: = CAMERA_CLOSE
 var skyline: Node3D
@@ -74,7 +74,9 @@ func _ready() -> void :
 		if arg == "--preview" or arg.begins_with("--shots="):
 			story_enabled = false
 	if story_enabled:
-		preview_layer.hide()
+		for overlay in preview_layer.get_children():
+			if overlay is Label:
+				overlay.hide()
 		director = preload("res://scripts/story/silph_finale.gd").new()
 		director.name = "Finale"
 		add_child(director)
@@ -225,7 +227,7 @@ func _environment() -> void :
 	city_backdrop.mesh = quad
 	var painting: = StandardMaterial3D.new()
 	painting.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	painting.albedo_texture = preload("res://assets/textures/silph/saffron_backdrop.png")
+	painting.albedo_texture = load("res://assets/textures/silph/saffron_backdrop.png")
 	painting.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	painting.disable_fog = true
 	city_backdrop.material_override = painting
@@ -457,7 +459,11 @@ func _person(parent: Node3D, texture_path: String, at: Vector3, back: = false) -
 	var model := ModelVisual.attach(sprite, models.get(filename, ""), 1.65)
 	if model != null:
 		model.set_enabled(true)
-		model.pose(Vector3.FORWARD if back else Vector3.BACK, &"Idle", 1.0)
+		var facing := Vector3.FORWARD if back else Vector3.BACK
+		if model.visible:
+			model.pose(facing, &"Idle", 1.0)
+		else:
+			model.model_loaded.connect(model.pose.bind(facing, &"Idle", 1.0), CONNECT_ONE_SHOT)
 	return sprite
 
 func _build_cast() -> void :
@@ -719,7 +725,7 @@ func _update_release_visuals() -> void :
 	var reveal: = smoothstep(SWAP_TIME + 0.2, REVEAL_END, elapsed)
 	var pan: = smoothstep(0.0, RELEASE_END, elapsed)
 	var close_aim: = _release_focus_from.lerp(AIM_WIDE, pan)
-	var staged_position: = AIM_WIDE + GAME_CAMERA_OFFSET * 1.65
+	var staged_position: = AIM_WIDE + GAME_CAMERA_OFFSET * 2.05
 	camera_home = _release_camera_from.lerp(staged_position, pan).lerp(CAMERA_WIDE, reveal)
 	camera.position = camera_home + Vector3(sin(elapsed * 63), cos(elapsed * 71), 0) * shake
 	camera.fov = lerpf(_release_fov_from, 42.0, reveal)

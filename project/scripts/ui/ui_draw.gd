@@ -256,18 +256,28 @@ static func _ball(ci: CanvasItem, r: Rect2, top: Color, accent: Color, mod: Colo
 static func _spray(ci: CanvasItem, r: Rect2, col: Color, mod: Color) -> void :
 	var s: = minf(r.size.x, r.size.y)
 	var o: = r.get_center() - Vector2(s, s) * 0.5
-	var body: = Rect2(o + Vector2(s * 0.24, s * 0.36), Vector2(s * 0.52, s * 0.56))
-	rounded(ci, Rect2(body.position + Vector2(0, s * 0.03), body.size), Color(0, 0, 0, 0.35 * mod.a), s * 0.12)
-	rounded(ci, body, col, s * 0.12, maxf(1.0, s * 0.03), col.darkened(0.45))
-	rounded(ci, Rect2(body.position + Vector2(s * 0.06, s * 0.17), Vector2(s * 0.4, s * 0.2)), COL_WHITE * mod, s * 0.04)
-	ci.draw_line(body.position + Vector2(s * 0.12, s * 0.27), body.position + Vector2(s * 0.4, s * 0.27), col.darkened(0.2), maxf(1.0, s * 0.04))
-	var neck: = Rect2(o + Vector2(s * 0.38, s * 0.24), Vector2(s * 0.24, s * 0.13))
-	rounded(ci, neck, Color(0.55, 0.57, 0.62) * mod, s * 0.03)
-	var head: = Rect2(o + Vector2(s * 0.3, s * 0.1), Vector2(s * 0.42, s * 0.15))
-	rounded(ci, head, Color(0.72, 0.74, 0.78) * mod, s * 0.05, 1.0, Color(0.3, 0.32, 0.36) * mod)
-	ci.draw_line(o + Vector2(s * 0.3, s * 0.17), o + Vector2(s * 0.18, s * 0.2), Color(0.55, 0.57, 0.62) * mod, maxf(1.5, s * 0.05))
-	rounded(ci, Rect2(body.position + Vector2(s * 0.05, s * 0.05), Vector2(s * 0.07, s * 0.36)), Color(1, 1, 1, 0.35 * mod.a), s * 0.03)
-
+	# Match the model's right-facing nozzle and keep the badge legible at 16 px.
+	var ink := Color("#203552") * mod
+	var pearl := Color("#edf7ff") * mod
+	var teal := Color("#007887") * mod
+	var edge := maxf(1.0, s * 0.043)
+	var body := Rect2(o + Vector2(0.17, 0.31) * s, Vector2(0.64, 0.65) * s)
+	rounded(ci, Rect2(o + Vector2(0.34, 0.19) * s, Vector2(0.29, 0.2) * s), ink, s * 0.04)
+	rounded(ci, body, col, s * 0.18, edge, ink)
+	if s >= 24.0:
+		rounded(ci, Rect2(o + Vector2(0.24, 0.54) * s, Vector2(0.50, 0.22) * s), pearl, 1.0)
+		ci.draw_line(o + Vector2(0.31, 0.47) * s, o + Vector2(0.39, 0.42) * s, col.lightened(0.62), edge, true)
+	var center := (o + Vector2(0.49, 0.65) * s).round()
+	ci.draw_circle(center, s * 0.197, teal, true, -1.0, true)
+	var arm := maxf(1.0, roundf(s * 0.13))
+	var stroke := maxf(1.0, roundf(s * 0.094))
+	for axis in [Vector2.RIGHT, Vector2.DOWN]:
+		ci.draw_line(center - axis * arm, center + axis * arm, pearl, stroke)
+	ci.draw_line(o + Vector2(0.69, 0.17) * s, o + Vector2(0.86, 0.35) * s, teal, maxf(1.4, s * 0.09), true)
+	rounded(ci, Rect2(o + Vector2(0.26, 0.035) * s, Vector2(0.54, 0.20) * s), pearl, s * 0.075, edge, ink)
+	rounded(ci, Rect2(o + Vector2(0.73, 0.06) * s, Vector2(0.165, 0.16) * s), teal, s * 0.04)
+	if s >= 24.0:
+		ci.draw_circle(o + Vector2(0.62, 0.135) * s, s * 0.043, ink, true, -1.0, true)
 
 
 static func _vial(ci: CanvasItem, r: Rect2, col: Color, mod: Color) -> void :
@@ -392,18 +402,19 @@ const COL_DEBUFF: = Color(0.93, 0.33, 0.3)
 
 
 
+static func _stage_text(label: String, stage: int) -> String:
+	return "%s %+d" % [label, stage]
+
+
 static func mod_chips_width(body: Object, fs: = 10) -> float:
-	var w: = 0.0
-	var tri: = fs * 0.62
+	var w := 0.0
 	for k in STAGE_ORDER:
-		var s: int = int(body.stages.get(k, 0))
-		if s != 0:
-			w += text_width(STAGE_SHORT[k], fs) + 10.0 + absi(s) * (tri + 1.5) + 2.0 + 4.0
+		var stage := int(body.stages.get(k, 0))
+		if stage != 0:
+			w += text_width(_stage_text(STAGE_SHORT[k], stage), fs) + 16.0
 	if body.evasion_t > 0.0:
-		w += text_width("EVA", fs) + 10.0 + (tri + 1.5) + 2.0 + 4.0
+		w += text_width(_stage_text("EVA", 1), fs) + 16.0
 	return w
-
-
 
 
 static func mod_chips(ci: CanvasItem, pos: Vector2, body: Object, fs: = 10, max_x: = INF) -> float:
@@ -417,22 +428,13 @@ static func mod_chips(ci: CanvasItem, pos: Vector2, body: Object, fs: = 10, max_
 		chips.append(["EVA", 1])
 	var h: = fs + 6.0
 	for c in chips:
-		var label: String = c[0]
-		var s: int = c[1]
-		var n: = absi(s)
-		var tri: = fs * 0.62
-		var w: = text_width(label, fs) + 10.0 + n * (tri + 1.5) + 2.0
+		var stage: int = c[1]
+		var label := _stage_text(c[0], stage)
+		var w := text_width(label, fs) + 12.0
 		if x + w > max_x:
 			break
-		var col: = COL_BUFF if s > 0 else COL_DEBUFF
-		rounded(ci, Rect2(Vector2(x, pos.y), Vector2(w, h)), col.darkened(0.25), 4, 1.0, col.lightened(0.3))
-		ci.draw_string(font(), Vector2(x + 5, pos.y + h - 4.5), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, COL_WHITE)
-		var tx: = x + 7.0 + text_width(label, fs)
-		var cy: = pos.y + h * 0.5
-		for i in n:
-			var p: = Vector2(tx + i * (tri + 1.5), cy)
-			var pts: = PackedVector2Array([p + Vector2(0, tri * 0.45), p + Vector2(tri, tri * 0.45), p + Vector2(tri * 0.5, - tri * 0.45)]) if s > 0\
-			else PackedVector2Array([p + Vector2(0, - tri * 0.45), p + Vector2(tri, - tri * 0.45), p + Vector2(tri * 0.5, tri * 0.45)])
-			ci.draw_colored_polygon(pts, COL_WHITE)
+		var col := COL_BUFF if stage > 0 else COL_DEBUFF
+		rounded(ci, Rect2(Vector2(x, pos.y), Vector2(w, h)), col.darkened(0.44), 6, 1.0, col.lightened(0.3))
+		ci.draw_string(font(), Vector2(x + 6, pos.y + h - 5), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, COL_WHITE)
 		x += w + 4.0
 	return x - pos.x

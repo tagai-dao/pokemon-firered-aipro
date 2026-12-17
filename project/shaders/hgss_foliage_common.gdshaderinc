@@ -14,13 +14,17 @@ global uniform float cast_shrink;
 // Camera position is used only to fade plants extremely close to the lens, never for orientation.
 global uniform vec3 main_cam_pos;
 
+#ifdef MEADOW_MIPS
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_disable;
+#else
 uniform sampler2D albedo_tex : source_color, filter_nearest;
+#endif
 uniform vec4 tint : source_color = vec4(1.0);
 // Optional sprite palette matching. Existing HGSS materials leave this disabled.
 uniform bool match_leaf_palette = false;
-uniform vec4 leaf_shadow : source_color = vec4(0.345, 0.604, 0.188, 1.0);
-uniform vec4 leaf_mid : source_color = vec4(0.475, 0.741, 0.102, 1.0);
-uniform vec4 leaf_light : source_color = vec4(0.584, 0.847, 0.098, 1.0);
+uniform vec4 leaf_shadow : source_color = vec4(0.24, 0.46, 0.18, 1.0);
+uniform vec4 leaf_mid : source_color = vec4(0.32, 0.56, 0.21, 1.0);
+uniform vec4 leaf_light : source_color = vec4(0.41, 0.66, 0.26, 1.0);
 // UV sub-rect (u0, v0, u1, v1) sampled by the card. A DS card texture carries transparent
 // margins, so a card maps just the drawn mass onto its quad instead of floating in them.
 uniform vec4 uv_rect = vec4(0.0, 0.0, 1.0, 1.0);
@@ -206,11 +210,45 @@ bool tree_leaf(vec4 c) {
 	return c.a > 0.5 && c.g > c.r * 1.08 && c.g > c.b * 1.12;
 }
 
+// The roadside atlases have no mipmaps. Sample a rotated grid inside the pixel
+// footprint, weighting by coverage so transparent texels don't darken the edges.
+vec4 plant_tap(vec2 uv) {
+	vec4 t = texture(albedo_tex, clamp(uv, uv_rect.xy, uv_rect.zw));
+	return vec4(t.rgb * t.a, t.a);
+}
+
+vec4 plant_sample(vec2 uv) {
+	vec2 dx = dFdx(uv);
+	vec2 dy = dFdy(uv);
+	vec2 texels = vec2(textureSize(albedo_tex, 0));
+#ifdef MEADOW_MIPS
+	// Cap the footprint so adjacent atlas frames never bleed into small flowers.
+	float span = max(length(dx * texels), length(dy * texels));
+	float level = clamp(log2(max(span, 1.0)) - 0.35, 0.0, 4.0);
+	vec2 pad = min(0.45 * (uv_rect.zw - uv_rect.xy), vec2(exp2(ceil(level))) / texels);
+	return textureLod(albedo_tex, clamp(uv, uv_rect.xy + pad, uv_rect.zw - pad), level);
+#else
+	if (max(length(dx * texels), length(dy * texels)) < 1.4) {
+		return texture(albedo_tex, uv);
+	}
+	vec2 a = 0.375 * dx + 0.125 * dy;
+	vec2 b = 0.375 * dy - 0.125 * dx;
+	vec4 taps = plant_tap(uv - a) + plant_tap(uv + a) + plant_tap(uv - b) + plant_tap(uv + b);
+	return vec4(taps.rgb / max(taps.a, 0.001), taps.a * 0.25);
+#endif
+}
+
 void fragment() {
 	vec2 uv = vec2(mix(uv_rect.x, uv_rect.z, UV.x), mix(uv_rect.y, uv_rect.w, UV.y));
-	vec4 c = texture(albedo_tex, uv);
+	vec4 c = match_leaf_palette ? plant_sample(uv) : texture(albedo_tex, uv);
 	if (blade) {
-		ALBEDO = c.rgb * COLOR.rgb;
+		float blade_tip = 1.0 - UV.y;
+		float blade_root = smoothstep(0.0, 0.40, blade_tip);
+		vec3 meadow_root = OUTPUT_IS_SRGB ? vec3(0.14, 0.33, 0.11) : vec3(0.066, 0.228, 0.031);
+		vec3 blade_col = c.rgb * COLOR.rgb * 0.88;
+		float b_luma = dot(blade_col, vec3(0.299, 0.587, 0.114));
+		blade_col = mix(vec3(b_luma), blade_col, 0.86);
+		ALBEDO = mix(meadow_root, blade_col, blade_root) * mix(0.80, 1.0, blade_root);
 		ALPHA = c.a;
 		// Not in the see-through tree twin: any write to the threshold turns scissor on for the
 		// whole shader, so a faded tree (alpha 0.35) would be discarded instead of blended.
@@ -233,22 +271,52 @@ void fragment() {
 		if (tree_volume_normals) {
 			// This is a geometric normal map evaluated in the shader, not from albedo luma.
 			vec3 n = tree_normal(UV, c.rgb);
+			if (tree_leaf(c)) {
+				float crown = smoothstep(0.25, 0.95, dot(n, normalize(vec3(-0.45, 0.85, 0.28))));
+				c.rgb *= vec3(1.0) + vec3(0.16, 0.085, 0.01) * crown * foliage_mult.r;
+			}
 			mat3 card_basis = mat3(vec3(1.0, 0.0, 0.0),
 				vec3(0.0, cos(card_pitch), -sin(card_pitch)),
 				vec3(0.0, sin(card_pitch), cos(card_pitch)));
 			NORMAL = normalize(mat3(VIEW_MATRIX) * card_basis * n);
 		}
 		if (match_leaf_palette) {
+			float card_tip = 1.0 - UV.y;
+			float root_blend = smoothstep(0.0, 0.34, card_tip);
+			float root_ao = mix(0.86, 1.0, root_blend);
+			vec3 meadow_root = OUTPUT_IS_SRGB ? vec3(0.14, 0.33, 0.11) : vec3(0.066, 0.228, 0.031);
+			float distant = smoothstep(0.055, 0.17, length(fwidth(UV)));
+			#ifdef MEADOW_MIPS
+				// Also quiet tall clumps that still cover many pixels behind the houses.
+				distant = max(distant, smoothstep(18.0, 34.0, distance(world_pos, main_cam_pos)));
+			#endif
 			if (c.g > c.r * 1.06 && c.g > c.b * 1.12) {
 				float source_value = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
-				float value = sqrt(clamp((source_value - 0.02) / 0.16, 0.0, 1.0));
-				c.rgb = value < 0.5 ? mix(leaf_shadow.rgb, leaf_mid.rgb, value * 2.0)
-					: mix(leaf_mid.rgb, leaf_light.rgb, (value - 0.5) * 2.0);
-				c.rgb *= mix(0.55, 1.0, smoothstep(0.02, 0.035, source_value));
+				// Compatibility samples in sRGB. Its mid-greens otherwise all hit the lightest swatch.
+				float value = OUTPUT_IS_SRGB ? smoothstep(0.14, 0.56, source_value)
+					: smoothstep(0.018, 0.26, source_value);
+				value = mix(value, 0.44, distant * 0.42);
+				vec3 calmed_mid = leaf_mid.rgb * 0.90;
+				vec3 calmed_light = leaf_light.rgb * 0.84;
+				vec3 leaf_col = value < 0.5 ? mix(leaf_shadow.rgb, calmed_mid, value * 2.0)
+					: mix(calmed_mid, calmed_light, (value - 0.5) * 2.0);
+				float l_luma = dot(leaf_col, vec3(0.299, 0.587, 0.114));
+				leaf_col = mix(vec3(l_luma), leaf_col, 0.88);
+				c.rgb = mix(meadow_root, leaf_col, root_blend) * root_ao;
 			} else {
-				// Keep white, pink and lavender petals, with the livelier saturation of the town.
+				// Preserve pastel pink/yellow/lavender petals while toning down pure-white flowers by ~22% (#DDE3D4).
 				float gray = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
-				c.rgb = clamp(mix(vec3(gray), c.rgb, 1.25) * 1.18, vec3(0.0), vec3(1.0));
+				float sat = max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b));
+				float whiteness = smoothstep(0.32, 0.70, gray) * (1.0 - smoothstep(0.08, 0.26, sat));
+				vec3 petal = clamp(mix(vec3(gray), c.rgb, 1.12) * 0.96, vec3(0.0), vec3(0.86));
+				petal = mix(petal, petal * vec3(0.75, 0.79, 0.71), whiteness);
+				// Keep tiny pale blooms from turning entire distant hedges white.
+				#ifdef MEADOW_MIPS
+					petal = mix(petal, leaf_mid.rgb, distant * (0.48 + 0.26 * whiteness));
+				#else
+					petal = mix(petal, leaf_mid.rgb, distant * (0.18 + 0.23 * whiteness));
+				#endif
+				c.rgb = petal * mix(0.84, 1.0, smoothstep(0.0, 0.28, card_tip));
 			}
 		}
 		ALBEDO = c.rgb * tint.rgb * foliage_mult;

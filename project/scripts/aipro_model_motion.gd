@@ -6,7 +6,16 @@ var _joints: Array[Dictionary] = []
 var _profile: StringName
 var _winged := false
 var _quadruped := false
+var _heavy_tail := false
+var _species_id := 0
+var _boxing := false
+var _hoofed := false
+var _stance_opening := 0.0
+var _field_dex := 0
 var _phase := 0.0
+# Fractional-frequency secondary motion must not reset on a stride boundary.
+var _soft_phase := 0.0
+var _ear_phase := 0.0
 var _idle_time := 0.0
 var _personality_seed := 0.0
 var _fidget_timer := 4.0
@@ -15,16 +24,282 @@ var _fidget_t := 0.0
 var _active := false
 var _stride_weight := 0.0
 
+# The lower-body solver uses the imported proportions in the model's frame.
+class Leg:
+	var thigh: int
+	var shin: int
+	var foot: int
+	var upper: Vector3
+	var lower: Vector3
+	var ankle: Vector3
+	var thigh_rest: Quaternion
+	var shin_rest: Quaternion
+	var foot_rest: Quaternion
+	var planted := false
+	var anchor := Vector3.ZERO
+	var turn_offset := Vector3.ZERO
 
-func bind(model: Node3D, winged: bool, profile := &"ground") -> void:
+var _legs: Array[Leg] = []
+var _cycles: AnimationPlayer
+var _leg_length := 0.0
+var _travel := 0.0
+var _step_phase := 0.0
+var _step_weight := 0.0
+var _stepping := false
+var _paw_anchors := {}
+var _paw_pivot := 0.0
+var _paw_heading := 0.0
+var _cycle_distance := 1.10
+var _step_scale := 1.0
+var _heel := 0.0
+var _toe := 0.0
+var _stance_z := 0.0
+var _swing_pitch := 0.0
+var _webbed_feet := false
+
+
+# 054 has numbered joints and attaches each foot directly to the thigh.
+# Use the roles resolved by bind() so the export prefixes don't matter.
+func bind_webbed_feet() -> bool:
+	if not _skeleton:
+		return false
+	var frame := global_transform.affine_inverse() * _skeleton.global_transform
+	for joint in _joints:
+		if joint.role != "foot":
+			continue
+		var leg := Leg.new()
+		leg.foot = joint.index
+		leg.thigh = _skeleton.get_bone_parent(leg.foot)
+		if leg.thigh < 0 or not String(_skeleton.get_bone_name(leg.thigh)).ends_with("Thigh"):
+			return false
+		var hip := frame * _skeleton.get_bone_global_rest(leg.thigh)
+		var foot := frame * _skeleton.get_bone_global_rest(leg.foot)
+		leg.upper = foot.origin - hip.origin
+		if leg.upper.length() < 0.001:
+			return false
+		leg.ankle = foot.origin
+		leg.thigh_rest = hip.basis.get_rotation_quaternion()
+		leg.foot_rest = foot.basis.get_rotation_quaternion()
+		if joint.side > 0:
+			_legs.push_front(leg)
+		else:
+			_legs.append(leg)
+	if _legs.size() != 2:
+		return false
+	_webbed_feet = true
+	# Heel and toe are measured from the ankle at the lowest sole vertices.
+	_heel = -0.076935
+	_toe = 0.217062
+	_stance_z = 0.018
+	_step_scale = 0.96
+	_swing_pitch = -0.25
+	return true
+
+
+func bind_legs() -> bool:
+	if not _skeleton:
+		return false
+	var frame := global_transform.affine_inverse() * _skeleton.global_transform
+	for side in ["L", "R"]:
+		var leg := Leg.new()
+		leg.thigh = _skeleton.find_bone(side + "Thigh")
+		leg.shin = _skeleton.find_bone(side + "Leg")
+		leg.foot = _skeleton.find_bone(side + "Foot")
+		if mini(leg.thigh, mini(leg.shin, leg.foot)) < 0:
+			return false
+		var hip := frame * _skeleton.get_bone_global_rest(leg.thigh)
+		var knee := frame * _skeleton.get_bone_global_rest(leg.shin)
+		var foot := frame * _skeleton.get_bone_global_rest(leg.foot)
+		leg.upper = knee.origin - hip.origin
+		leg.lower = foot.origin - knee.origin
+		if minf(leg.upper.length(), leg.lower.length()) < 0.001:
+			return false
+		leg.ankle = foot.origin
+		leg.thigh_rest = hip.basis.get_rotation_quaternion()
+		leg.shin_rest = knee.basis.get_rotation_quaternion()
+		leg.foot_rest = foot.basis.get_rotation_quaternion()
+		_legs.append(leg)
+	_leg_length = _legs[0].upper.length() + _legs[0].lower.length()
+	return true
+
+
+func bind_trainer(player: AnimationPlayer) -> bool:
+	if not player.has_animation(&"Walk") or not player.has_animation(&"Run") or not bind_legs():
+		return false
+	_cycles = player
+	_cycles.mixer_applied.connect(_place_feet)
+	return true
+
+
+# A compact heel can pivot quickly without sweeping a long contact arc.
+func compact_pivot() -> bool:
+	return _toe > 0.0 and absf(_heel) < 0.2 * _toe
+
+
+func bind_short_legs(heel: float, toe: float, stance_z: float, step_scale: float, swing_pitch: float,
+		sole_depth := 0.0, sole_pitch := 0.0) -> bool:
+	if not bind_legs():
+		return false
+	# Some fitted rigs stand on the tips of their toes in the bind pose.
+	# Level their soles for the step solver only, leaving the skeleton intact.
+	if sole_depth > 0.0:
+		for leg in _legs:
+			leg.ankle.y = sole_depth
+			leg.foot_rest = Quaternion(Vector3.RIGHT, sole_pitch) * leg.foot_rest
+	_heel = heel
+	_toe = toe
+	_stance_z = stance_z
+	_step_scale = step_scale
+	_swing_pitch = swing_pitch
+	return true
+
+
+# Travel per cycle in leg lengths. Shorten the stride at analog speeds and
+# allow an airborne interval at running speed instead of speeding up forever.
+func trainer_cadence(clip: StringName, speed: float, delta: float) -> void:
+	_stepping = clip in [&"Walk", &"Run"]
+	if not _stepping:
+		_cycles.speed_scale = 1.0
+		_step_weight = move_toward(_step_weight, 0.0, delta * 8.0) if clip == &"Idle" else 0.0
+		return
+	var rate := speed / (_leg_length * global_basis.get_scale().y)
+	var frequency := clampf(rate / (1.2 + 0.32 * rate), 0.8, 2.65)
+	_travel = minf(rate / frequency, 6.0)
+	_step_weight = move_toward(_step_weight, 1.0, delta * 12.0)
+	_cycles.speed_scale = frequency * _cycles.get_animation(clip).length
+
+
+func _place_feet() -> void:
+	if _step_weight <= 0.0:
+		return
+	if _stepping:
+		_step_phase = _cycles.current_animation_position / _cycles.current_animation_length
+	# Work in a level, forward-facing frame so banking does not tilt the floor.
+	var visual := get_parent() as Node3D
+	var tilt := Basis(Vector3.UP, -visual.rotation.y) * visual.basis.orthonormalized()
+	var frame := Transform3D(tilt, Vector3.ZERO) * (visual.global_transform.affine_inverse() * _skeleton.global_transform)
+	var stride := smoothstep(1.9, 4.9, _travel)
+	var reach := minf(_travel * 0.25, 0.39)
+	var support := reach / _travel
+	var lift := sin(TAU * _step_phase)
+	var drop := lerpf(0.03 + 0.10 * lift * lift, 0.14 - 0.11 * lift * lift, stride)
+	var hips := _skeleton.get_bone_parent(_legs[0].thigh)
+	var pelvis := frame * _skeleton.get_bone_global_pose(hips)
+	var center := frame * ((_skeleton.get_bone_global_pose(_legs[0].thigh).origin + _skeleton.get_bone_global_pose(_legs[1].thigh).origin) * 0.5)
+	var dy := (_legs[0].ankle.y + _leg_length * (1.0 - drop) - center.y) * _step_weight
+	position.y += dy / tilt.y.y
+	frame.origin += tilt.y * (dy / tilt.y.y)
+	for i in 2:
+		# Left hand swings back in the first half, so left foot swings forward.
+		var t := fposmod(_step_phase + 0.5 * i, 1.0) - 0.5
+		var travel := -t * _travel
+		var height := 0.0
+		var pitch := 0.0
+		if absf(t) > support:
+			# Cubic swing matches the backward speed at toe-off and touchdown.
+			var u := (fposmod(t, 1.0) - support) / (1.0 - 2.0 * support)
+			travel = lerpf(-reach, reach, smoothstep(0.0, 1.0, u)) - (_travel - 2.0 * reach) * u * (1.0 - u) * (1.0 - 2.0 * u)
+			height = sin(PI * u) * (1.0 + 0.32 * cos(PI * u)) * lerpf(0.22, 0.46, stride)
+			pitch = sin(TAU * u) * lerpf(0.28, 0.48, stride)
+		var leg := _legs[i]
+		var hip := frame * _skeleton.get_bone_global_pose(leg.thigh).origin
+		var target := Vector3(leg.ankle.x, leg.ankle.y + height * _leg_length, hip.z + travel * _leg_length)
+		_bend_leg(leg, target - hip, pelvis.basis.get_rotation_quaternion().inverse(), pitch)
+
+
+func _bend_leg(leg: Leg, offset: Vector3, parent_inverse: Quaternion, pitch: float) -> void:
+	var axis := offset.normalized()
+	if _webbed_feet:
+		# Without a knee joint the ankle retracts into the round body
+		# during recovery. Never extend it beyond the imported leg length.
+		var thigh := Quaternion(leg.upper.normalized(), axis) * leg.thigh_rest
+		_blend_joint(leg.thigh, parent_inverse * thigh)
+		_blend_joint(leg.foot, thigh.inverse() * Quaternion(Vector3.RIGHT, pitch) * leg.foot_rest)
+		var rest := _skeleton.get_bone_rest(leg.foot).origin
+		var reach := minf(1.0, offset.length() / leg.upper.length())
+		_skeleton.set_bone_pose_position(leg.foot, rest * lerpf(1.0, reach, _step_weight))
+		return
+	var distance := minf(offset.length(), _leg_length * 0.999)
+	var along := (leg.upper.length_squared() - leg.lower.length_squared() + distance * distance) / (2.0 * distance)
+	var bend := sqrt(maxf(0.0, leg.upper.length_squared() - along * along))
+	var knee := axis * along + Vector3.BACK.slide(axis).normalized() * bend
+	var upper := Quaternion(leg.upper.normalized(), knee.normalized()) * leg.thigh_rest
+	var lower := Quaternion(leg.lower.normalized(), (axis * distance - knee).normalized()) * leg.shin_rest
+	_blend_joint(leg.thigh, parent_inverse * upper)
+	_blend_joint(leg.shin, upper.inverse() * lower)
+	_blend_joint(leg.foot, lower.inverse() * Quaternion(Vector3.RIGHT, pitch) * leg.foot_rest)
+
+
+func _blend_joint(index: int, target: Quaternion) -> void:
+	_skeleton.set_bone_pose_rotation(index, _skeleton.get_bone_pose_rotation(index).slerp(target.normalized(), _step_weight))
+
+
+func _place_short_steps() -> void:
+	var stride := _cycle_distance
+	var run := smoothstep(1.1, 1.55, stride)
+	var support := minf(0.235, lerpf(0.245, 0.215, run) / stride)
+	var visual := get_parent() as Node3D
+	var frame := visual.global_transform.affine_inverse() * _skeleton.global_transform
+	var pelvis := frame * _skeleton.get_bone_global_pose(_skeleton.get_bone_parent(_legs[0].thigh))
+	_step_weight = _stride_weight
+	for i in 2:
+		var leg := _legs[i]
+		var t := fposmod(_phase / TAU + 0.5 * (i + 1), 1.0) - 0.5
+		var travel := -t * stride
+		var height := 0.0
+		var pitch := 0.82 * t * absf(t) / (support * support)
+		var release := 1.0
+		if absf(t) > support:
+			var u := (fposmod(t, 1.0) - support) / (1.0 - 2.0 * support)
+			# The foot still moves backwards relative to the body as it lifts.
+			var swing := u * u * u * (10.0 + u * (6.0 * u - 15.0))
+			travel = stride * (swing - fposmod(t, 1.0))
+			pitch = 0.82 * cos(PI * u) + _swing_pitch * sin(TAU * u)
+			height = sin(PI * u) * lerpf(0.09, 0.115, run) * _step_scale
+			release = 1.0 - smoothstep(0.0, 0.45, u)
+			leg.planted = false
+		# During a turn the body can rotate above the supporting foot.
+		# Keep the footprint fixed until the leg reaches its lateral limit.
+		var sole := Vector3(leg.ankle.x, height, position.z + _stance_z + travel * _step_scale)
+		if absf(t) <= support:
+			if not leg.planted:
+				leg.anchor = visual.to_global(sole)
+				leg.planted = true
+			leg.turn_offset = (visual.to_local(leg.anchor) - sole).slide(Vector3.UP).limit_length(0.11 * _step_scale)
+		pitch *= minf(1.0, stride)
+		if _webbed_feet:
+			# The long webbed toes roll through a shallower angle than the heel.
+			pitch *= 0.40 if pitch > 0.0 else 0.78
+		# Roll around the point touching the ground, measured from each rig's ankle.
+		var pivot := Vector3(0.0, -leg.ankle.y, _toe if pitch > 0.0 else _heel)
+		var hip := frame * _skeleton.get_bone_global_pose(leg.thigh).origin
+		var target := sole + release * leg.turn_offset + Vector3.BACK * pivot.z - pivot.rotated(Vector3.RIGHT, pitch)
+		target.y = minf(target.y, hip.y - 0.014 * _step_scale)
+		_bend_leg(leg, target - hip, pelvis.basis.get_rotation_quaternion().inverse(), pitch)
+
+
+func bind(model: Node3D, winged: bool, profile := &"ground", arm_drop := 0.63, tail_lift := 0.0) -> void:
 	_profile = profile
 	_winged = winged
 	# Unique per-instance personality offset so nearby wild Pokemon never move in robotic lockstep.
 	_personality_seed = fposmod(float(get_instance_id() % 997) * 0.6180339, 1.0)
 	_idle_time = _personality_seed * TAU * 7.0
 	_phase = _personality_seed * TAU
+	_soft_phase = 0.75 * _phase
+	_ear_phase = 0.6 * _phase
 	_fidget_timer = 2.5 + _personality_seed * 4.5
 	var skeletons := model.find_children("*", "Skeleton3D", true, false)
+	var dex := model.scene_file_path.get_file().get_basename().to_int() if "/kanto/" in model.scene_file_path else 0
+	_heavy_tail = dex == 112
+	if _heavy_tail:
+		tail_lift = 0.18
+	var spread := dex in [31,34,52,55,56,57,61,62,66,67,68,74,75,76,104,105,107,112,115,122,123,127]
+	if spread and dex not in [74,75]:
+		_profile = &"biped"
+	if skeletons.is_empty():
+		_field_dex = dex
+		preload("res://scripts/field_skin.gd").attach(model, dex)
+		skeletons = model.find_children("*", "Skeleton3D", true, false)
 	if skeletons.is_empty():
 		return
 	_skeleton = skeletons[0] as Skeleton3D
@@ -42,7 +317,46 @@ func bind(model: Node3D, winged: bool, profile := &"ground") -> void:
 		var side := -1.0 if bone.begins_with("r") else 1.0
 		var axis := Vector3.RIGHT
 		var segment := maxi(1, bone.to_int())
-		if bone in ["lthigh", "rthigh"]:
+		if bone in ["crestleft","crestright"]:
+			role = "crest"
+			side = 1.0 if bone == "crestleft" else -1.0
+		elif bone in ["hindleft","hindright"]:
+			role = "step"
+			side = -1.0 if bone.ends_with("left") else 1.0
+		elif bone in ["relaxleft","relaxright","stepleft","stepright"]:
+			role = "relax" if bone.begins_with("relax") else "step"
+			side = 1.0 if bone.ends_with("left") else -1.0
+		elif bone in ["springleft","springright"]:
+			role = "spring"
+			side = 1.0 if bone.ends_with("left") else -1.0
+		elif bone.begins_with("coil"):
+			role = "coil"
+		elif bone == "flex":
+			role = "cluster" if dex == 102 else "flex"
+		elif bone in ["finleft","finright"]:
+			role = "fin"
+			side = 1.0 if bone == "finleft" else -1.0
+		elif dex in [23,24] and bone in ["root","spine","head","tail1","tail2","tail3"]:
+			role = "serpent"
+			segment = ["root","spine","head","tail1","tail2","tail3"].find(bone)+1
+		elif dex == 43 and "feeler" in bone:
+			role = "leaf"
+		elif dex in [68,75] and bone in ["larm2", "rarm2", "lforearm2", "rforearm2"]:
+			role = "elbow" if "fore" in bone else "arm"
+		elif dex == 84 and bone in ["lhead", "rhead"]:
+			role = "head"
+			segment = 1 if side > 0 else 2
+		elif dex == 132 and bone in ["arml", "armr"]:
+			role = "arm"
+			side = -1.0 if bone == "armr" else 1.0
+		elif dex == 145 and bone in ["lshoulder", "rshoulder"]:
+			role = "wing"
+		elif dex == 51 and bone in ["heada", "headb", "headc"]:
+			role = "head"
+			segment = ["heada", "headb", "headc"].find(bone) + 1
+		elif dex in [72, 73] and (bone.begins_with("lfeeler") or bone.begins_with("rfeeler")) and bone.to_int() > 0:
+			role = "feeler"
+		elif bone in ["lthigh", "rthigh"]:
 			role = "leg"
 		elif bone in ["lforearm", "rforearm"]:
 			role = "elbow"
@@ -72,19 +386,48 @@ func bind(model: Node3D, winged: bool, profile := &"ground") -> void:
 			continue
 		var basis := (skeleton_to_model * _skeleton.get_bone_global_rest(index).basis).orthonormalized()
 		var neutral := _skeleton.get_bone_pose_rotation(index)
+		if dex == 107 and role == "elbow":
+			var wrist := _skeleton.find_bone("LHand" if side > 0 else "RHand")
+			if wrist >= 0:
+				var forearm := skeleton_to_model * (_skeleton.get_bone_global_rest(wrist).origin - _skeleton.get_bone_global_rest(index).origin)
+				var hinge := forearm.cross(Vector3.BACK)
+				if not hinge.is_zero_approx():
+					axis = hinge.normalized()
+		if role == "relax":
+			var shoulder: Vector3 = preload("res://scripts/field_skin.gd").ARMS[dex]
+			neutral *= Quaternion(basis.inverse()*Vector3.BACK,-side*shoulder.z)
+		if tail_lift != 0.0 and role == "tail" and segment == 1:
+			neutral = (neutral * Quaternion(basis.inverse() * Vector3.RIGHT, tail_lift)).normalized()
+			_skeleton.set_bone_pose_rotation(index, neutral)
 		# These biped rigs are bound with their arms held out for skinning.
-		if _profile in [&"partner_mouse", &"biped"] and role == "arm":
-			var elbow := _skeleton.find_bone("LForeArm" if side > 0 else "RForeArm")
+		if (_profile in [&"partner_mouse", &"biped"] or spread) and role == "arm":
+			var elbow := -1
+			var expected := "lforearm" if side > 0 else "rforearm"
+			if dex in [68,75] and segment == 2:
+				expected += "2"
+			for child in _skeleton.get_bone_children(index):
+				var label := _skeleton.get_bone_name(child).to_lower().strip_edges()
+				if label == expected or label.ends_with(" " + expected):
+					elbow = child
+					break
 			if elbow >= 0:
 				var limb := _skeleton.get_bone_global_rest(elbow).origin - _skeleton.get_bone_global_rest(index).origin
 				var direction := (skeleton_to_model * limb).normalized()
-				var lower := Quaternion(direction, direction.slerp(Vector3.DOWN, 0.52 if _profile == &"partner_mouse" else 0.63).normalized())
+				var lower := Quaternion(direction, direction.slerp(Vector3.DOWN, 0.52 if _profile == &"partner_mouse" else (0.62 if spread else arm_drop)).normalized())
 				var frame := basis.get_rotation_quaternion()
 				neutral = neutral * frame.inverse() * lower * frame
+				# Horizontal and forward-raised bind arms need a shoulder
+				# swing in the model frame after the arms have been lowered.
+				if spread or _profile == &"partner_mouse" or absf(direction.x) > 0.99:
+					axis = lower.inverse() * Vector3.RIGHT
 		_joints.append({
 			"index": index, "role": role, "side": side,
+			"outward": signf((skeleton_to_model * _skeleton.get_bone_global_rest(index).origin).x),
+			"soft_arm": dex in [132, 138, 139],
+			"chain_length": 6 if dex == 72 else 5,
+			"offset": float(bone.unicode_at(7) - 97) * 0.41 if role == "feeler" and dex == 73 and bone.length() > 8 else 0.0,
 			"axis": basis.inverse() * axis,
-			"axis_x": (basis.inverse() * Vector3.RIGHT).normalized(),
+			"axis_x": (basis.inverse() * (axis if spread and role == "arm" else Vector3.RIGHT)).normalized(),
 			"axis_y": (basis.inverse() * Vector3.UP).normalized(),
 			"axis_z": (basis.inverse() * Vector3.BACK).normalized(),
 			"neutral": neutral, "segment": segment,
@@ -98,7 +441,14 @@ func bind(model: Node3D, winged: bool, profile := &"ground") -> void:
 			has_arm = true
 		elif j.role == "leg":
 			has_leg = true
-	_quadruped = _profile == &"ground" and not _winged and has_arm and has_leg
+	# Arms and legs alone cannot distinguish a standing rig from a four-foot gait.
+	var four_feet := dex in [1, 2, 3, 19, 20, 29, 30, 32, 33, 37, 38, 46, 47, 53, 58, 59, 77, 78, 79, 86, 98, 99, 111, 128, 133, 134, 135, 136] or "partner_eevee" in model.scene_file_path
+	_species_id = dex
+	_boxing = dex == 107
+	_hoofed = dex in [77,78]
+	# Small outward hip rotation keeps the two feet distinct in three-quarter views.
+	_stance_opening = 0.30 if dex == 106 else (0.31 if dex == 107 else 0.0)
+	_quadruped = four_feet and _profile == &"ground" and not _winged and has_arm and has_leg
 
 
 func clear_pose() -> void:
@@ -112,6 +462,8 @@ func clear_pose() -> void:
 	for joint in _joints:
 		joint.current = joint.rest
 		_skeleton.set_bone_pose_rotation(joint.index, joint.rest)
+		if _webbed_feet and joint.role == "foot":
+			_skeleton.set_bone_pose_position(joint.index, _skeleton.get_bone_rest(joint.index).origin)
 
 
 # Wind-up (anticipation) -> explosive strike -> damped recovery curve in [-0.35, 1.0].
@@ -127,7 +479,7 @@ func _attack_curve(t: float) -> float:
 		return cos(u * PI * 0.5) * exp(-1.6 * u)
 
 
-func update_pose(clip: StringName, delta: float, progress: float) -> void:
+func update_pose(clip: StringName, delta: float, progress: float, distance := -1.0, center_steps := false) -> void:
 	_active = true
 	var running := clip == &"Run"
 	var moving := running or clip == &"Walk"
@@ -135,7 +487,34 @@ func update_pose(clip: StringName, delta: float, progress: float) -> void:
 	var striking := clip in [&"Attack", &"Swipe", &"Lunge", &"Cast"]
 	var hurting := clip == &"Hurt"
 	var speed := 15.5 if running else (9.5 if moving else (12.5 if flying else 3.2))
+	if moving and _profile == &"biped":
+		speed = 18.8 if running else 14.4
+	var paw_rig := _field_dex in [111,128,134,136]
+	var paw_step := paw_rig and moving and distance >= 0.0
+	if paw_step and delta > 0.0:
+		speed = TAU * distance / (1.1 * delta)
+	var short_steps := not paw_rig and moving and distance >= 0.0 and delta > 0.0
+	if short_steps:
+		# Change cycle length gradually, preserving the planted foot's distance
+		# from mid-stance as the companion accelerates to catch up.
+		distance /= _step_scale
+		var stride := clampf(0.58 + 0.11 * distance / delta, 0.64, 1.58)
+		var next := lerpf(_cycle_distance, stride, 1.0 - exp(-9.0 * delta))
+		_phase += (fposmod(_phase + PI * 0.5, PI) - PI * 0.5) * (_cycle_distance / next - 1.0)
+		_cycle_distance = next
+		speed = TAU * distance / (_cycle_distance * delta)
+	elif _step_weight > 0.0 and not _cycles:
+		# A stop can arrive anywhere in the swing. Ease out of the actual pose.
+		_step_weight = 0.0
+		for leg in _legs:
+			leg.planted = false
+			leg.turn_offset = Vector3.ZERO
+		for joint in _joints:
+			if joint.role in ["leg", "knee", "foot"]:
+				joint.current = _skeleton.get_bone_pose_rotation(joint.index)
 	_phase = fposmod(_phase + delta * speed, TAU)
+	_soft_phase = fposmod(_soft_phase + 0.75 * delta * speed, TAU)
+	_ear_phase = fposmod(_ear_phase + (1.0 if moving else 0.6) * delta * speed, TAU)
 	_idle_time = fposmod(_idle_time + delta, TAU * 100.0)
 	# Organic ecological idle fidgets (playful hop, curious head-cock, ear twitch & chirp).
 	var fidget_hop := 0.0
@@ -201,6 +580,21 @@ func update_pose(clip: StringName, delta: float, progress: float) -> void:
 	else:
 		stretch_y = 1.0 + sin(_idle_time * 2.4) * 0.022 + fidget_hop * 0.085
 	match _profile:
+		&"biped", &"partner_mouse":
+			# Long tails pull the mesh center behind the feet. Turn around
+			# mid-stance and retain that center when coming to rest.
+			if center_steps:
+				target_pos.z = -_stance_z
+			if short_steps:
+				# The partner's heel follows the shin as well as the foot.
+				# Keep the hips high enough to clear it during push-off.
+				var stance_height := 0.024 if _profile == &"partner_mouse" else -0.012
+				target_pos.y = (stance_height - 0.022 * wave * wave) * _step_scale
+				target_rot.x = 0.14
+				target_rot.z = 0.017 * wave
+				stretch_y = 1.0
+			elif moving and _profile == &"biped":
+				target_pos.y -= (0.028 if running else 0.015) * _stride_weight
 		&"hover":
 			target_pos.y = 0.028 * (1.0 + wave)
 			target_rot.z = 0.036 * sin(_phase - 0.5)
@@ -226,45 +620,146 @@ func update_pose(clip: StringName, delta: float, progress: float) -> void:
 		&"Hurt":
 			target_pos.z = -0.16 * accent
 			target_rot.z = -0.13 * accent
-	if _joints.is_empty() and moving and _profile == &"ground":
+	if (_joints.is_empty() or _skeleton.name == &"FieldSkeleton") and moving and _profile == &"ground":
 		# Baked single-mesh species carry their weight over the planted side.
 		var swing := wave * _stride_weight
 		target_pos.x = 0.045 * swing
 		target_rot.z = 0.095 * swing
 		target_rot.x = 0.055 * cos(2.0 * _phase) * _stride_weight
 		stretch_y = 1.0 - 0.035 * cos(2.0 * _phase) * _stride_weight
+	if _species_id in [10,13]:
+		var crawl := 0.10 * wave * _stride_weight
+		target_rot.x += 0.62 + crawl
+		target_pos.y *= 0.18
+	elif _species_id in [137,138]:
+		target_rot.x += (0.30 if running else 0.14) * _stride_weight
+		target_pos.z += 0.10 * wave * _stride_weight
+	if _species_id in [116,117,131]:
+		var push := (0.19 if running else 0.11) * _stride_weight
+		target_rot.x += push * (0.7 + 0.45 * cos(_phase))
+		target_rot.z += push * sin(_phase - 0.55)
+		target_pos.y += 0.4 * push * (1.0 + cos(_phase - 0.35))
+	elif _species_id in [41,49]:
+		target_rot.z += 0.15 * wave * _stride_weight
+		target_pos.y += 0.10 * (1.0 - cos(_phase)) * _stride_weight
+	elif _species_id == 20:
+		target_rot.x += 0.13 + 0.09 * _stride_weight
+		target_pos.y += 0.075
+	elif _species_id == 138 and moving:
+		target_pos.x = 0.065 * wave * _stride_weight
+		target_rot.z = 0.14 * wave * _stride_weight
+		target_rot.y = 0.19 * cos(_phase) * _stride_weight
+		target_pos.y = 0.055 * absf(wave)
+	elif _species_id == 23:
+		target_pos.y -= 0.065
+		target_rot.y += 0.25 * sin(_phase)
+	if _boxing and moving:
+		target_pos.x = -0.039 * cos(_phase) * _stride_weight
+		target_rot.x = 0.12 * _stride_weight
+		target_pos.y *= 0.48
+	if _field_dex == 106 and moving:
+		target_pos.x = -0.067 * cos(_phase) * _stride_weight
+		target_rot.z = 0.08 * cos(_phase) * _stride_weight
+		target_rot.y = 0.12 * wave * _stride_weight
+		target_rot.x = 0.14 + 0.07 * sin(2.0 * _phase)
+	if _field_dex in [109,110] and moving:
+		target_pos.y = 0.075 + 0.073 * sin(_phase)
+		target_rot.x = 0.18 + 0.075 * cos(_phase)
+		target_rot.z = 0.12 * sin(_phase - 0.6)
+	if _field_dex in [100,101] and moving:
+		# A single forward bound with a short compression on contact.
+		var lift := maxf(0.0, 0.58 - 0.58 * cos(_phase) - 0.16)
+		target_pos = Vector3(0.0, lift * (0.29 if running else 0.18), -0.048 * wave) * _stride_weight
+		target_rot = Vector3(-wave * 0.47, 0.0, 0.02 * wave) * _stride_weight
+		stretch_y = 1.0 - 0.085 * maxf(0.0,cos(_phase)) * _stride_weight
+	if _heavy_tail and clip == &"Walk":
+		# Compensate the bind envelope beneath the raised tail during stance.
+		target_pos.y -= (0.044 - 0.015 * cos(2.0 * _phase)) * smoothstep(0.4, 0.95, _stride_weight)
+	if _hoofed and moving:
+		target_pos.y = 0.04 * wave * wave * _stride_weight
+		target_rot.x += 0.055 * sin(2.0*_phase) * _stride_weight
+	if _field_dex in [96,97,106,125,126] and moving:
+		target_rot.z *= 0.42
+		target_rot.x *= 0.3
+		target_pos.y *= 0.22
+	if paw_rig:
+		var heading: float = get_parent().rotation.y
+		var yaw_rate := absf(angle_difference(_paw_heading,heading)) / maxf(delta,0.001)
+		_paw_heading = heading
+		# Gather the feet into a short pivot bound when reversing direction.
+		_paw_pivot = move_toward(_paw_pivot,smoothstep(1.5,5.0,yaw_rate) if paw_step else 0.0,delta*16.0)
+	if paw_step:
+		target_rot = Vector3.ZERO
+		target_pos = Vector3.UP * 0.115 * _paw_pivot
+		stretch_y = 1.0
 	position = position.lerp(target_pos, root_blend)
 	rotation = rotation.lerp(target_rot, root_blend)
 	var inv_xz := 1.0 / sqrt(clampf(stretch_y, 0.82, 1.22))
 	scale = scale.lerp(Vector3(inv_xz, stretch_y, inv_xz), root_blend)
 	var bone_blend := 1.0 - exp(-(22.0 if striking or hurting else 16.0) * delta)
 	for joint in _joints:
+		if short_steps and joint.role in ["leg", "knee", "foot"]:
+			continue
 		var amount := 0.0
 		var stride := wave * float(joint.side)
+		# A planted leg travels toward the tail while its opposite clears the ground.
+		var biped_step := _profile == &"biped" and moving
+		var swing := maxf(0.0, -cos(_phase) * float(joint.side)) if biped_step else 0.0
+		if biped_step and running:
+			# Accelerate through contact, easing out before the leg reverses.
+			stride *= 1.0 + 0.40 * (1.0 - stride * stride) * (1.0 - swing)
 		var front_stride := (diag_wave if _quadruped else -wave) * float(joint.side)
+		if joint.segment == 2 and joint.role in ["arm", "elbow"]:
+			front_stride = -front_stride * 0.72
 		var lag := float(joint.segment - 1)
 		var rot_q := Quaternion.IDENTITY
 		match joint.role:
 			"leg":
 				amount = stride * (0.82 if running else 0.48) * _stride_weight
+				if _species_id == 20:
+					amount = 0.39 + 0.58 * stride * _stride_weight
+				if _hoofed:
+					amount *= 1.27
+				if biped_step:
+					amount = (stride * (0.91 if running else 0.67) - 0.35 * swing) * _stride_weight
+				if _boxing and biped_step:
+					amount = (stride * (0.64 if running else 0.41) - 0.27 * swing) * _stride_weight
 				rot_q = Quaternion(joint.axis, amount)
+				if _stance_opening > 0.0:
+					rot_q = Quaternion(joint.axis_z, float(joint.outward) * _stance_opening * _stride_weight) * rot_q
 			"knee":
 				amount = maxf(0.0, -stride) * (0.92 if running else 0.56) * _stride_weight
+				if biped_step:
+					amount = swing * (1.03 if running else 0.82) * _stride_weight
 				rot_q = Quaternion(joint.axis, amount)
 			"foot":
+				if _webbed_feet:
+					var rest := _skeleton.get_bone_rest(joint.index).origin
+					var ankle := _skeleton.get_bone_pose_position(joint.index)
+					_skeleton.set_bone_pose_position(joint.index, ankle.lerp(rest, bone_blend))
 				amount = -0.26 * maxf(0.0, -stride) * _stride_weight
+				if biped_step:
+					amount = (-0.48 * stride - 0.32 * swing) * _stride_weight
 				rot_q = Quaternion(joint.axis, amount)
 			"elbow":
 				amount = -0.28 * maxf(0.0, -front_stride) * _stride_weight - 0.22 * impact
+				if _boxing and (moving or clip == &"Idle"):
+					amount = lerpf(amount, 1.32 + 0.24 * front_stride, _stride_weight)
 				rot_q = Quaternion(joint.axis, amount)
 			"arm":
 				if _quadruped:
-					amount = front_stride * (0.74 if running else 0.46) * _stride_weight - 0.28 * accent
+					amount = front_stride * (1.30 if _hoofed else 1.0) * (0.74 if running else 0.46) * _stride_weight - 0.28 * accent
 				else:
 					amount = front_stride * (0.64 if running else 0.42) * _stride_weight - 0.38 * accent
+				if biped_step:
+					amount -= 0.19 + 0.12 * swing
+				if _boxing and (moving or clip == &"Idle"):
+					amount = lerpf(amount, -0.63 + 0.38 * front_stride, _stride_weight)
+				if joint.soft_arm:
+					amount += 0.09 * sin(_soft_phase + float(joint.side) * 0.8) * (1.0 - _stride_weight)
 				if clip == &"Swipe":
 					amount += float(joint.side) * 1.10 * accent
-				rot_q = Quaternion(joint.axis, amount)
+				rot_q = Quaternion(joint.axis if short_steps or _boxing else joint.axis_x, amount)
 			"wing":
 				var flap_amp := 0.54 if flying else (0.28 if moving else (0.11 + fidget_hop * 0.36))
 				var flap_phase := _phase - lag * 0.38
@@ -277,28 +772,140 @@ func update_pose(clip: StringName, delta: float, progress: float) -> void:
 			"tail":
 				# Expressive 3D figure-8 tail wag!
 				var tail_amp := (0.28 if running else (0.22 if moving else (0.14 + fidget_hop * 0.16)))
+				if _species_id == 20:
+					tail_amp *= 0.52
+				if _species_id in [10,13]:
+					tail_amp *= 0.45
 				var yaw_t := sin(_phase - lag * 0.48) * tail_amp / (1.0 + lag * 0.20)
 				var pitch_t := sin(2.0 * _phase - lag * 0.6) * (tail_amp * 0.45) / (1.0 + lag * 0.22) + (0.18 * accent if striking else 0.0)
+				if _species_id in [10,13]:
+					pitch_t += (0.92 if lag < 1 else 0.06) + 0.14 * sin(_phase - lag) * _stride_weight
 				rot_q = Quaternion(joint.axis_y, yaw_t) * Quaternion(joint.axis_x, pitch_t)
 			"ear":
-				var ear_bounce := (0.12 if running else 0.075) * sin(_phase * (1.0 if moving else 0.6) - lag * 0.45 + joint.side)
+				var ear_bounce := (0.12 if running else 0.075) * sin(_ear_phase - lag * 0.45 + joint.side)
 				amount = float(joint.side) * (0.22 * impact + ear_bounce + fidget_chirp * 0.24)
 				rot_q = Quaternion(joint.axis, amount)
 			"chest":
 				var breath := sin(_idle_time * 2.4) * 0.045 * (1.0 - _stride_weight)
 				var pitch_c := (0.045 if moving else 0.0) * wave + breath - 0.18 * accent
-				var yaw_c := sin(_phase) * 0.085 * _stride_weight
+				var yaw_c := sin(_phase) * (0.18 if biped_step else 0.085) * _stride_weight
 				rot_q = Quaternion(joint.axis_x, pitch_c) * Quaternion(joint.axis_y, yaw_c)
 			"jaw":
 				amount = 0.54 * maxf(0.0, accent) if clip == &"Cast" else (0.08 * maxf(0.0, wave) if running else (0.03 * maxf(0.0, sin(_idle_time * 2.4)) + fidget_chirp * 0.28))
 				rot_q = Quaternion(joint.axis, amount)
+			"crest":
+				var spread := 0.48 + 0.10 * sin(_phase + float(joint.side))
+				rot_q = Quaternion(joint.axis_z,-float(joint.side) * spread) * Quaternion(joint.axis_y,0.22 * float(joint.side) + 0.16 * sin(_phase + 1.8 * float(joint.side))) * Quaternion(joint.axis_x,0.14 * float(joint.side) + 0.095 * cos(_phase))
+			"cluster":
+				rot_q = Quaternion(joint.axis_x, 0.12 + 0.035 * sin(_phase)) * Quaternion(joint.axis_y, 0.08 * wave)
+			"relax":
+				var swing_arm := -stride * (0.31 if _field_dex == 97 else 0.42) * _stride_weight + sin(_phase + float(joint.side)) * 0.085 - accent * 0.48
+				if _field_dex == 106:
+					swing_arm += (-0.41 - 0.34 * stride) * _stride_weight
+				rot_q = Quaternion(joint.neutral.inverse() * joint.axis_x, swing_arm)
+			"spring":
+				var lift := maxf(0.0, cos(_phase) * float(joint.side))
+				rot_q = Quaternion(joint.axis_x, lift * 1.5 * _stride_weight)
+			"step":
+				if _field_dex in [111,128,134,136]:
+					# Flatten projected paw speed through stance, preserving full reach.
+					var flatten := 0.294 if running else 0.2765
+					stride *= 1.0 - flatten * (1.0 - stride * stride)
+				var lift := maxf(0.0, cos(_phase) * float(joint.side)) if _field_dex == 106 else 0.0
+				rot_q = Quaternion(joint.axis_x, (stride * (0.55 if running else 0.39) - 1.12 * lift) * _stride_weight)
+				if _stance_opening > 0.0:
+					rot_q = Quaternion(joint.axis_z, float(joint.outward) * _stance_opening * _stride_weight) * rot_q
+			"serpent":
+				# Keep the head level while opposing bends travel along the spine.
+				var bend := 0.30 + (0.035 + 0.055 * _stride_weight) * sin(_phase)
+				if _species_id in [23,24]:
+					bend = 0.53 + (0.07 + 0.15 * _stride_weight) * sin(_phase)
+				var arc := [-bend, 1.9*bend, -0.9*bend, -0.32, 0.45, 0.65]
+				if _species_id in [23,24]:
+					var travel := 0.11 + 0.23 * _stride_weight
+					var spine := travel * sin(_phase - 1.2)
+					var neck := travel * sin(_phase + 0.35)
+					arc = [-bend+spine, 1.52*bend+neck-spine, -0.52*bend-neck,
+						-0.16+travel*sin(_phase-2.5)-spine, 0.44+travel*cos(_phase-2.1), 0.54+travel*sin(_phase-4.6)]
+				var roll := float(arc[int(lag)])
+				if _species_id == 24:
+					roll += (0.26 if running else 0.15) * _stride_weight * sin(_phase - lag * 1.45)
+				if lag >= 3:
+					roll += 0.19 * sin(_phase - lag * 0.78)
+				rot_q = Quaternion(joint.axis_z, roll) * Quaternion(joint.axis_x, -accent * 0.15 if lag == 1 else 0.0)
+			"coil":
+				var ripple := _phase - lag * (0.74 if _field_dex == 148 else 0.55)
+				# Relative arc angles sum to zero so the head stays upright.
+				const CURVE := [-0.70,-0.32,0.08,0.31,0.47,0.52,0.36,0.16,-0.08,-0.25,-0.31,-0.24]
+				const LONG_CURVE := [0.75,0.43,-0.14,-0.52,-0.66,-0.45,-0.10,0.25,0.43,0.28,-0.07,-0.20]
+				var curl := float(LONG_CURVE[int(lag)] if _field_dex == 148 else CURVE[int(lag)]) + sin(ripple) * (0.05 + 0.06 * _stride_weight)
+				if _field_dex == 95:
+					curl = (0.035 + (0.18 if running else 0.125) * _stride_weight) * sin(_phase - lag * PI / 3.0)
+				rot_q = Quaternion(joint.axis_z,curl) * Quaternion(joint.axis_x,0.045 * cos(ripple) - 0.02 * accent)
+			"flex":
+				var bend := 0.035 + 0.055 * _stride_weight
+				if _profile in [&"swim", &"slither"]:
+					bend *= 1.6
+				if _species_id in [60,116,117,131]:
+					bend += (0.23 if running else 0.12) * _stride_weight
+				var twist := sin(_phase - 0.48) * bend
+				rot_q = Quaternion(joint.axis_y, twist) * Quaternion(joint.axis_x, 0.024 * cos(_phase) - accent * 0.11)
+				if _species_id == 60:
+					rot_q = Quaternion(joint.axis_z,0.68 + 0.23 * wave) * Quaternion(joint.axis_x,0.12 * cos(_phase) * _stride_weight)
+			"fin":
+				var span := 0.26 if flying else (0.055 + (0.38 if running else 0.21) * _stride_weight)
+				rot_q = Quaternion(joint.axis_z, float(joint.side) * (sin(_phase - 0.2) * span + 0.12 * accent))
+			"leaf":
+				var sway := sin(_soft_phase - lag * 0.55 + float(joint.side) * 0.6)
+				var fold := (0.065 * sway + 0.17 * impact) / (1.0 + lag)
+				rot_q = Quaternion(joint.axis_z, fold * float(joint.side))
+			"feeler":
+				# Fitted to the five/six-link rest lengths for ~16% tip travel.
+				var long_chain: bool = joint.chain_length == 6
+				var lag_angle := lag * (0.4 if long_chain else 0.5)
+				var bend := (0.069 if long_chain else 0.073) / (1.0 + 0.18 * lag)
+				if _species_id == 72:
+					bend *= 1.0 + 1.2 * _stride_weight
+				var ripple: float = _phase - lag_angle + joint.offset
+				rot_q = Quaternion(joint.axis_z, sin(ripple) * bend * float(joint.side)) * Quaternion(joint.axis_x, cos(ripple) * bend * 0.35)
 			"head":
 				# Curious alive head-look & playful cocked tilt in Idle; dynamic pitch in combat/run.
 				var idle_w := 1.0 - _stride_weight
-				var glance_y := (sin(_idle_time * 0.72) * 0.16 + sin(_idle_time * 1.35) * 0.06) * idle_w + fidget_cock * 0.22
+				var glance_y := (sin(_idle_time * 0.72 + lag * 2.094) * 0.16 + sin(_idle_time * 1.35) * 0.06) * idle_w + fidget_cock * 0.22
 				var tilt_z := sin(_idle_time * 0.52) * 0.075 * idle_w + fidget_cock * 0.28
 				var pitch_h := -0.16 * accent + sin(_phase - 0.52) * (0.055 if moving else 0.038)
 				rot_q = Quaternion(joint.axis_x, pitch_h) * Quaternion(joint.axis_y, glance_y) * Quaternion(joint.axis_z, tilt_z)
+		if paw_rig and joint.role == "step":
+			var rest := _skeleton.get_bone_rest(joint.index).origin
+			if paw_step:
+				# Opposite diagonal pairs share stance. Match backward travel to actor displacement.
+				var paw_phase := fposmod(_phase / TAU + (0.5 if joint.side > 0 else 0.0),1.0) - 0.5
+				var z := -1.1 * paw_phase
+				var y := 0.0
+				if absf(paw_phase) > 0.25:
+					var u := (fposmod(paw_phase,1.0)-0.25)*2.0
+					z += 1.1 * (smoothstep(0.0,1.0,u) - (1.0 if paw_phase < 0 else 0.0))
+					y = 0.11 * sin(PI*u)
+				var frame: Transform3D = get_parent().global_transform.affine_inverse() * _skeleton.global_transform * _skeleton.get_bone_global_pose(0)
+				rest += frame.basis.inverse() * Vector3(0,y,z * (1.0 - 0.32 * _paw_pivot))
+				rot_q = Quaternion.IDENTITY
+				var world: Transform3D = get_parent().global_transform
+				var paw := world * (frame * rest)
+				if absf(paw_phase) <= 0.25 and _paw_pivot < 0.25:
+					if not _paw_anchors.has(joint.index):
+						_paw_anchors[joint.index] = paw
+					var adjust: Vector3 = _paw_anchors[joint.index] - paw
+					rest += (world.basis * frame.basis).inverse() * adjust.slide(Vector3.UP).limit_length(0.14)
+				else:
+					_paw_anchors.erase(joint.index)
+			else:
+				_paw_anchors.erase(joint.index)
+			_skeleton.set_bone_pose_position(joint.index,rest)
 		var target_q: Quaternion = (joint.neutral * rot_q).normalized()
-		joint.current = (joint.current as Quaternion).slerp(target_q, bone_blend).normalized()
+		var response := 1.0 - exp(-(26.0 if running and not short_steps else 48.0) * delta) if biped_step and joint.role in ["leg", "knee", "foot", "arm"] else bone_blend
+		if short_steps and joint.role == "arm":
+			response = 1.0 - exp(-76.0 * delta)
+		joint.current = (joint.current as Quaternion).slerp(target_q, response).normalized()
 		_skeleton.set_bone_pose_rotation(joint.index, joint.current)
+	if short_steps:
+		_place_short_steps()

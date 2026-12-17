@@ -74,7 +74,7 @@ func _ready() -> void :
 	mobile_web = OS.has_feature("web_ios") or (OS.has_feature("web") and bool(JavaScriptBridge.eval("!!window.aiproMobileGraphics")))
 	if mobile_web:
 		Engine.max_fps = 30
-	if OS.has_feature("mobile") or "--mobile-physics-cap" in OS.get_cmdline_user_args():
+	if mobile_web or OS.has_feature("mobile") or "--mobile-physics-cap" in OS.get_cmdline_user_args():
 		Engine.max_physics_steps_per_frame = MOBILE_MAX_PHYSICS_STEPS
 	if mobile_physics():
 		Engine.physics_ticks_per_second = MOBILE_PHYSICS_HZ
@@ -95,6 +95,26 @@ func _ready() -> void :
 
 
 
+# Sustained slow frames reduce only the scene buffer. Recover more slowly
+# to avoid reallocating the viewport around the 30 Hz frame boundary.
+var _scene_factor := 1.0
+var _slow_time := 0.0
+var _fast_time := 0.0
+
+func _process(delta: float) -> void:
+	if not mobile_web or delta <= 0.0 or delta > 0.25:
+		return
+	_slow_time = maxf(0.0,_slow_time + (delta if delta > 0.046 else -delta))
+	_fast_time = maxf(0.0,_fast_time + (delta if delta < 0.037 else -delta*4.0))
+	if _slow_time >= 2.5 or _fast_time >= 12.0:
+		var next := clampf(_scene_factor + (-0.12 if _slow_time >= 2.5 else 0.12),0.76,1.0)
+		_slow_time = 0.0
+		_fast_time = 0.0
+		if not is_equal_approx(next,_scene_factor):
+			_scene_factor = next
+			apply_render_scale()
+
+
 func render_scale(short_edge: float) -> float:
 	var edge: = maxf(short_edge, 1.0)
 	if mobile_web:
@@ -102,7 +122,7 @@ func render_scale(short_edge: float) -> float:
 		# budget independently of the sharper HUD and the phone orientation.
 		var compact := OS.has_feature("web") and bool(JavaScriptBridge.eval("!!(window.aiproCompactScene?.())"))
 		var pixels := maxf(1.0, float(get_window().size.x) * get_window().size.y)
-		return minf(LOW_RENDER_SCALE, LOW_RENDER_SCALE * sqrt((320000.0 if compact else 650000.0) / pixels))
+		return _scene_factor * minf(LOW_RENDER_SCALE, LOW_RENDER_SCALE * sqrt((320000.0 if compact else 650000.0) / pixels))
 	if resolution > 0 and not OS.has_feature("mobile"):
 		return minf(1.0, RESOLUTION_HEIGHTS[resolution] / edge)
 	if is_high():
@@ -115,6 +135,11 @@ func apply_render_scale() -> void :
 	var vp: = get_viewport()
 	if vp == null:
 		return
+	# Portrait menus scale up inside an expanded 1280-unit canvas. Rasterize
+	# glyphs above the subpixel default without changing 3D render resolution.
+	var window := get_window()
+	var portrait := window.size.y > window.size.x and window.size.x < 1280
+	window.oversampling_override = 1.25 if portrait else 0.0
 	vp.scaling_3d_scale = render_scale(float(mini(get_window().size.x, get_window().size.y)))
 
 	var fsr: = not mobile_web and vp.scaling_3d_scale < 1.0 and RenderingServer.get_current_rendering_method() == "forward_plus"
@@ -136,7 +161,7 @@ func display_summary() -> String:
 
 
 func mobile_physics() -> bool:
-	return OS.has_feature("mobile") or "--physics-30" in OS.get_cmdline_user_args()
+	return mobile_web or OS.has_feature("mobile") or "--physics-30" in OS.get_cmdline_user_args()
 
 
 func _on_node_added(n: Node) -> void :

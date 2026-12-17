@@ -5,6 +5,8 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	# Hold scene dependencies before threaded transitions on headless Godot.
+	var _scene_overworld = load("res://scenes/world/overworld.tscn")
 	var game = root.get_node("Game")
 	var debug = root.get_node("Debug")
 	var story = root.get_node("Story")

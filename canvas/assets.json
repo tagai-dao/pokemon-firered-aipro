@@ -1,0 +1,565 @@
+{
+  "version": 1,
+  "assets": {
+    "rig-motion-review": {
+      "name": "训练家与宝可梦步态实录",
+      "path": "verification/trainer-pokemon-motion.gif"
+    },
+    "jolteon-field-rig": {
+      "name": "雷伊布四足骨架",
+      "path": "project/assets/aipro_3d/kanto/135.glb"
+    },
+    "round12-pause": {
+      "name": "Round 12 · 暂停菜单实机截图",
+      "path": "verification/round12-pause.jpg"
+    },
+    "round12-party": {
+      "name": "Round 12 · 队伍实机截图",
+      "path": "verification/round12-party.jpg"
+    },
+    "round12-bag": {
+      "name": "Round 12 · 背包实机截图",
+      "path": "verification/round12-bag.jpg"
+    },
+    "round13-spray": {
+      "name": "Round 13 · 喷雾瓶 Blender 预览",
+      "path": "art/spray.png"
+    },
+    "round13-bag-model": {
+      "name": "Round 13 · 背包模型库",
+      "path": "project/assets/models/bag_items.glb"
+    },
+    "round13-red": {
+      "name": "Round 13 · 训练家网格",
+      "path": "project/assets/aipro_3d/lets_go_red.glb"
+    },
+    "round13-partner": {
+      "name": "Round 13 · 搭档网格",
+      "path": "project/assets/aipro_3d/kanto/7.glb"
+    },
+    "round13-pause": {
+      "name": "Round 13 · 暂停实机",
+      "path": "verification/round13-pause.jpg"
+    },
+    "round13-party": {
+      "name": "Round 13 · 队伍实机",
+      "path": "verification/round13-party.jpg"
+    },
+    "round13-trainer": {
+      "name": "Round 13 · 训练家转身",
+      "path": "verification/round13-trainer.jpg"
+    },
+    "round13-bag": {
+      "name": "Round 13 · 背包实机",
+      "path": "verification/round13-bag.jpg"
+    },
+    "round13-field": {
+      "name": "Round 13 · 野外跟随",
+      "path": "verification/round13-field.jpg"
+    },
+    "round14-before": {
+      "name": "真新镇 · 路灯遮挡修复前",
+      "path": "verification/round14-before.jpg"
+    },
+    "round14-after": {
+      "name": "真新镇 · 视线避让",
+      "path": "verification/round14-after.jpg"
+    },
+    "round14-route": {
+      "name": "1 号道路 · 对话",
+      "path": "verification/round14-route.jpg"
+    },
+    "round14-gym": {
+      "name": "华蓝道馆 · 调光复评",
+      "path": "verification/round14-gym.jpg"
+    },
+    "round14-viridian": {
+      "name": "常青市 · 中心与学校",
+      "path": "verification/round14-viridian.jpg"
+    },
+    "round14-arcade-old": {
+      "name": "游戏厅 · 改造前",
+      "path": "verification/round14-arcade-old.jpg"
+    },
+    "round14-arcade": {
+      "name": "游戏厅 · 走道",
+      "path": "verification/round14-arcade.jpg"
+    },
+    "round14-arcade-talk": {
+      "name": "游戏厅 · 近景对话",
+      "path": "verification/round14-arcade-talk.jpg"
+    },
+    "round15-ride-old": {
+      "name": "地面骑乘 · 修复前",
+      "path": "verification/round15-ride-old.jpg"
+    },
+    "round15-ride": {
+      "name": "地面骑乘 · 比例校正",
+      "path": "verification/round15-ride.jpg"
+    },
+    "round15-ride-talk": {
+      "name": "地面骑乘 · 教学镜头",
+      "path": "verification/round15-ride-talk.jpg"
+    },
+    "round15-flight": {
+      "name": "飞行 · 1 号道路",
+      "path": "verification/round15-flight.jpg"
+    },
+    "round15-surf-old": {
+      "name": "冲浪 · 海面被草地覆盖",
+      "path": "verification/round15-surf-old.jpg"
+    },
+    "round15-reflection": {
+      "name": "冲浪 · 旧倒影错位",
+      "path": "verification/round15-reflection.jpg"
+    },
+    "round15-surf": {
+      "name": "冲浪 · 水面与连续尾迹",
+      "path": "verification/round15-surf.jpg"
+    },
+    "round16-title-old": {
+      "name": "标题 · 修复前",
+      "path": "verification/round16-title-old.jpg"
+    },
+    "round16-title": {
+      "name": "标题 · 暮色与动态尾焰",
+      "path": "verification/round16-title.jpg"
+    },
+    "round16-menu": {
+      "name": "存档 · 双面板",
+      "path": "verification/round16-menu.jpg"
+    },
+    "round16-intro": {
+      "name": "开场 · 博士介绍",
+      "path": "verification/round16-intro.jpg"
+    },
+    "round16-evolution": {
+      "name": "进化特写 · 实机",
+      "path": "verification/round16-evolution.jpg"
+    },
+    "round16-corridor": {
+      "name": "顶楼走廊 · 网页实测",
+      "path": "verification/round16-corridor.jpg"
+    },
+    "round16-lab": {
+      "name": "实验室对峙 · 网页实测",
+      "path": "verification/round16-lab.jpg"
+    },
+    "round17-score": {
+      "name": "联盟冠军积分 · 本地样本",
+      "path": "verification/round17-score.jpg"
+    },
+    "round17-battle-before": {
+      "name": "战斗调整前 · 招式遮挡血条",
+      "path": "verification/round17-battle-before.jpg"
+    },
+    "round17-rank": {
+      "name": "联盟周榜 · 本地样本",
+      "path": "verification/round17-rank.jpg"
+    },
+    "round17-empty": {
+      "name": "大师杯空榜 · 网页实测",
+      "path": "verification/round17-empty.jpg"
+    },
+    "round17-offline": {
+      "name": "离线结算 · 网页横屏预览",
+      "path": "verification/round17-offline.jpg"
+    },
+    "round17-exit": {
+      "name": "石英高原出口 · 网页实测",
+      "path": "verification/round17-exit.jpg"
+    },
+    "round17-sendout": {
+      "name": "决赛开场 · 网页实测",
+      "path": "verification/round17-sendout.jpg"
+    },
+    "round17-battle": {
+      "name": "战斗招式与名牌 · 网页实测",
+      "path": "verification/round17-battle.jpg"
+    },
+    "round17-pause": {
+      "name": "训练师战暂停 · 网页实测",
+      "path": "verification/round17-pause.jpg"
+    },
+    "round17-field": {
+      "name": "联盟近战 · 雷丘脚部定位",
+      "path": "verification/round17-field.jpg"
+    },
+    "round17-wheel": {
+      "name": "换人轮盘 · 网页实测",
+      "path": "verification/round17-wheel.jpg"
+    },
+    "round17-overlap": {
+      "name": "极近战遮挡 · 修复前",
+      "path": "verification/round17-overlap.jpg"
+    },
+    "round17-versus": {
+      "name": "决赛对阵 · 网页实测",
+      "path": "verification/round17-versus.jpg"
+    },
+    "round17-contact-before": {
+      "name": "特性与伤害文字重叠 · 调整前",
+      "path": "verification/round17-contact-before.jpg"
+    },
+    "round17-duel-before": {
+      "name": "近战视线调整前 · 固定站位",
+      "path": "verification/round17-duel-before.jpg"
+    },
+    "round17-damage": {
+      "name": "连续三段伤害 · 网页实测",
+      "path": "verification/round17-damage.jpg"
+    },
+    "round17-tail-before": {
+      "name": "尾焰材质修正前 · 网页实测",
+      "path": "verification/round17-tail-before.jpg"
+    },
+    "round17-duel-near": {
+      "name": "近战侧视 · 贴身",
+      "path": "verification/round17-duel-near.jpg"
+    },
+    "round17-duel-far": {
+      "name": "近战侧视 · 后退途中",
+      "path": "verification/round17-duel-far.jpg"
+    },
+    "round17-duel-back": {
+      "name": "近战侧视 · 再次接近",
+      "path": "verification/round17-duel-back.jpg"
+    },
+    "round18-sample": {
+      "name": "007 · T4 贴图精修候选（待实机验收）",
+      "path": "verification/round18-007-textures.glb"
+    },
+    "round18-spray-base": {
+      "name": "喷雾瓶 · 原版光追",
+      "path": "verification/round18-spray-base.png"
+    },
+    "round18-spray-soft": {
+      "name": "喷雾瓶 · 柔光材质对照",
+      "path": "verification/round18-spray-soft.png"
+    },
+    "round18-spray-edge": {
+      "name": "喷雾瓶 · 轮廓改进 · 白带接缝待修",
+      "path": "verification/round18-spray-edge.png"
+    },
+    "round18-spray-model": {
+      "name": "喷雾瓶 · 第三版候选模型",
+      "path": "verification/round18-spray.glb"
+    },
+    "round18-spray-seam": {
+      "name": "喷雾瓶 · 第三版正面",
+      "path": "verification/round18-spray-seam.png"
+    },
+    "round18-spray-side": {
+      "name": "喷雾瓶 · 第三版侧面",
+      "path": "verification/round18-spray-side.png"
+    },
+    "round18-bag": {
+      "name": "喷雾瓶 · Web 背包实测",
+      "path": "verification/round18-bag.jpg"
+    },
+    "round18-bag-fine": {
+      "name": "喷雾瓶 · Web 背包抗锯齿实测",
+      "path": "verification/round18-bag-fine.jpg"
+    },
+    "round18-bag-icons": {
+      "name": "背包 · 喷雾瓶小图标及侧光实测",
+      "path": "verification/round18-bag-icons.jpg"
+    },
+    "round19-spray": {
+      "name": "喷雾瓶 · 低凸刻度模型",
+      "path": "verification/round19-spray.glb"
+    },
+    "round19-hero": {
+      "name": "喷雾瓶 · 2048 光追主图",
+      "path": "verification/round19-hero.png"
+    },
+    "round19-turn": {
+      "name": "喷雾瓶 · 八角度光追",
+      "path": "verification/round19-turn.png"
+    },
+    "round19-deep": {
+      "name": "背包 · 快捷栏与刻度实机",
+      "path": "verification/round19-deep.jpg"
+    },
+    "round20-spray": {
+      "name": "喷雾瓶 · L4 顶点遮蔽",
+      "path": "verification/round20-spray.glb"
+    },
+    "round20-bag": {
+      "name": "背包 · L4 接触阴影实测",
+      "path": "verification/round20-bag.jpg"
+    },
+    "round20-finish": {
+      "name": "背包 · 喷嘴与刻度实测",
+      "path": "verification/round20-finish.jpg"
+    },
+    "round20-lacquer": {
+      "name": "背包 · 柔光瓶身与哑光标签",
+      "path": "verification/round20-lacquer.jpg"
+    },
+    "round21-spray": {
+      "name": "喷雾瓶 · L4 扳机重塑",
+      "path": "verification/round21-spray.glb"
+    },
+    "round21-bag": {
+      "name": "背包 · 扳机与瓶盖实测",
+      "path": "verification/round21-bag.jpg"
+    },
+    "round22-spray": {
+      "name": "喷雾瓶 · L4 曲面扳机",
+      "path": "verification/round22-spray.glb"
+    },
+    "round22-bag": {
+      "name": "背包 · 加高展示区实测",
+      "path": "verification/round22-bag.jpg"
+    },
+    "round23-spray": {
+      "name": "喷雾瓶 · L4 平滑曲面",
+      "path": "verification/round23-spray.glb"
+    },
+    "round23-bag": {
+      "name": "背包 · 磨砂喷头与亮面瓶身",
+      "path": "verification/round23-bag.jpg"
+    },
+    "round23-aa": {
+      "name": "背包 · 双倍分辨率抗锯齿",
+      "path": "verification/round23-aa.jpg"
+    },
+    "round23-ink": {
+      "name": "背包 · 喷嘴内圈与印刷标签",
+      "path": "verification/round23-ink.jpg"
+    },
+    "round23-rim": {
+      "name": "背包 · 青色扳机与瓶颈反光",
+      "path": "verification/round23-rim.jpg"
+    },
+    "round23-selected": {
+      "name": "背包 · 当前预览实测",
+      "path": "verification/round23-selected.jpg"
+    },
+    "round26-bag": {
+      "name": "背包 · 喷雾瓶展示",
+      "path": "verification/round26-bag.jpg"
+    },
+    "round26-party": {
+      "name": "队伍 · 展示台与操作提示",
+      "path": "verification/round26-party.jpg"
+    },
+    "round27-party": {
+      "name": "队伍 · 待机角度实测",
+      "path": "verification/round27-party.jpg"
+    },
+    "round30-party": {
+      "name": "队伍 · L4 高清贴图",
+      "path": "verification/round30-party.jpg"
+    },
+    "round30-field": {
+      "name": "真新镇 · 广场实测",
+      "path": "verification/round30-field.jpg"
+    },
+    "round28-rig": {
+      "name": "L4 · 搭档模型",
+      "path": "project/assets/aipro_3d/kanto/7.glb"
+    },
+    "round31-party": {
+      "name": "队伍 · 精简空位",
+      "path": "verification/round31-party.jpg"
+    },
+    "round31-field": {
+      "name": "广场 · 高画质采样",
+      "path": "verification/round31-field.jpg"
+    },
+    "round35-party": {
+      "name": "队伍 · 招式及肩部姿态",
+      "path": "verification/round35-party.jpg"
+    },
+    "round34-field": {
+      "name": "真新镇 · 风叶采样",
+      "path": "verification/round34-field.jpg"
+    },
+    "round33-trainer": {
+      "name": "训练师 · L4 贴图",
+      "path": "project/assets/aipro_3d/lets_go_red.glb"
+    },
+    "round39-party": {
+      "name": "队伍 · 柔化自阴影",
+      "path": "verification/round39-party.jpg"
+    },
+    "round38-field": {
+      "name": "真新镇 · 住宅窗框与植被",
+      "path": "verification/round38-field.jpg"
+    },
+    "round41-field": {
+      "name": "真新镇 · 树冠与喷泉广场",
+      "path": "verification/round41-field.jpg"
+    },
+    "round46-field": {
+      "name": "真新镇 · 住宅与广场近景",
+      "path": "verification/round46-field.jpg"
+    },
+    "round47-field": {
+      "name": "真新镇 · 远景层次",
+      "path": "verification/round47-field.jpg"
+    },
+    "round49-field": {
+      "name": "真新镇 · 叶簇三向投射",
+      "path": "verification/round49-field.jpg"
+    },
+    "leaf-relief48": {
+      "name": "L4 树冠叶簇明暗",
+      "path": "project/assets/textures/leaf_relief.png"
+    },
+    "round54-field": {
+      "name": "真新镇 · 分枝与庭院围栏",
+      "path": "verification/round54-field.jpg"
+    },
+    "round55-field": {
+      "name": "真新镇 · 草坪和路肩",
+      "path": "verification/round55-field.jpg"
+    },
+    "round56-Charmander": {
+      "name": "真新镇 · 小火龙跟随实测",
+      "path": "verification/round56-Charmander.jpg"
+    },
+    "round56-Charmeleon": {
+      "name": "真新镇 · 火恐龙跟随实测",
+      "path": "verification/round56-Charmeleon.jpg"
+    },
+    "round56-Psyduck": {
+      "name": "真新镇 · 可达鸭跟随实测",
+      "path": "verification/round56-Psyduck.jpg"
+    },
+    "round57-Pikachu": {
+      "name": "真新镇 · 皮卡丘跟随",
+      "path": "verification/round57-Pikachu.jpg"
+    },
+    "bag57-Pikachu": {
+      "name": "背包 · 喷雾取景",
+      "path": "verification/bag57-Pikachu.jpg"
+    },
+    "portrait57-Squirtle": {
+      "name": "暂停 · 竖屏布局",
+      "path": "verification/portrait57-Squirtle.jpg"
+    },
+    "field58": {
+      "name": "真新镇 · 树冠与路缘复测",
+      "path": "verification/field58.jpg"
+    },
+    "pool58": {
+      "name": "真新镇 · 水面与栅栏复测",
+      "path": "verification/pool58.jpg"
+    },
+    "town59": {
+      "name": "真新镇 · 林木和远景",
+      "path": "verification/town59.jpg"
+    },
+    "grove60": {
+      "name": "常青市 · 林荫道与住宅",
+      "path": "verification/grove60.jpg"
+    },
+    "duel61c": {
+      "name": "联盟近战 · 技能实测",
+      "path": "verification/duel61c.jpg"
+    },
+    "surf61c": {
+      "name": "19 号水路 · 冲浪实测",
+      "path": "verification/surf61c.jpg"
+    },
+    "duel61d": {
+      "name": "联盟近战 · 冷却文字",
+      "path": "verification/duel61d.jpg"
+    },
+    "surf61d": {
+      "name": "19 号水路 · 海岸定位",
+      "path": "verification/surf61d.jpg"
+    },
+    "ride62b": {
+      "name": "1 号道路 · 陆地骑行",
+      "path": "verification/ride62b.jpg"
+    },
+    "surf62c": {
+      "name": "19 号水路 · 礁石航道",
+      "path": "verification/surf62c.jpg"
+    },
+    "gym62c": {
+      "name": "水系道馆 · 跳台引导",
+      "path": "verification/gym62c.jpg"
+    },
+    "coast63": {
+      "name": "19 号水路 · 西岸山脊与水纹",
+      "path": "verification/coast63.jpg"
+    },
+    "gym63": {
+      "name": "水系道馆 · 珊瑚花台与跳台引导",
+      "path": "verification/gym63.jpg"
+    },
+    "shelf63": {
+      "name": "19 号水路 · 浅滩与山岸",
+      "path": "verification/shelf63.jpg"
+    },
+    "cape64b": {
+      "name": "海角小屋",
+      "path": "verification/cape64b.jpg"
+    },
+    "celadon64c": {
+      "name": "玉虹游戏厅",
+      "path": "verification/celadon64c.jpg"
+    },
+    "plant64c": {
+      "name": "发电厂",
+      "path": "verification/plant64c.jpg"
+    },
+    "bag65": {
+      "name": "背包",
+      "path": "verification/bag65.jpg"
+    },
+    "tower64c": {
+      "name": "塔楼",
+      "path": "verification/tower64c.jpg"
+    },
+    "cinnabar65b": {
+      "name": "红莲实验室",
+      "path": "verification/cinnabar65b.jpg"
+    },
+    "cycling65b": {
+      "name": "骑行路",
+      "path": "verification/cycling65b.jpg"
+    },
+    "moon65": {
+      "name": "月见山",
+      "path": "verification/moon65.jpg"
+    },
+    "victory65": {
+      "name": "冠军之路",
+      "path": "verification/victory65.jpg"
+    },
+    "moon66": {
+      "name": "月见山 · 洞顶与石拱",
+      "path": "verification/moon66.jpg"
+    },
+    "moon67b": {
+      "name": "月见山 · 岩壁过渡",
+      "path": "verification/moon67b.jpg"
+    },
+    "moon68c": {
+      "name": "月见山 · 拱脚与人物投影",
+      "path": "verification/moon68c.jpg"
+    },
+    "victory69b": {
+      "name": "冠军之路 · 入口灯柱与岩地",
+      "path": "verification/victory69b.jpg"
+    },
+    "cinnabar69": {
+      "name": "红莲实验室 · 走廊与机柜",
+      "path": "verification/cinnabar69.jpg"
+    },
+    "victory69c": {
+      "name": "冠军之路 · 巨石接地和岩台",
+      "path": "verification/victory69c.jpg"
+    },
+    "victory69d": {
+      "name": "冠军之路 · 高差与入口",
+      "path": "verification/victory69d.jpg"
+    }
+  }
+}

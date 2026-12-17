@@ -81,7 +81,7 @@ func _run() -> void:
 	battle.start_trainer_battle(leader, leader.npc_name, leader._mons(), opts)
 	for i in range(45):
 		await create_timer(0.12).timeout
-		if current_scene.find_child("GymStageLight", true, false) != null:
+		if current_scene.find_child("GymStageLight", true, false) != null and game.get_camera_rig()._gym_shot > 0.1:
 			break
 	var light := current_scene.find_child("GymStageLight", true, false)
 	_check(battle.in_battle and is_instance_valid(light), "original gym battle creates the 3D stage")

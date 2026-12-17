@@ -244,12 +244,12 @@ static func unskew_origin(centre: Vector2, deg: = SKEW_DEG) -> Vector2:
 static func window_box() -> StyleBoxFlat:
 	var sb: = StyleBoxFlat.new()
 	sb.bg_color = PAPER
-	sb.border_color = RIM
+	sb.border_color = Color("#d4d8df")
 	sb.set_border_width_all(2)
 	sb.set_corner_radius_all(16)
-	sb.shadow_color = Color(0, 0, 0, 0.28)
-	sb.shadow_size = 10
-	sb.shadow_offset = Vector2(0, 4)
+	sb.shadow_color = Color(0.05, 0.06, 0.12, 0.26)
+	sb.shadow_size = 14
+	sb.shadow_offset = Vector2(0, 6)
 	sb.set_content_margin_all(14)
 	sb.anti_aliasing = true
 	return sb

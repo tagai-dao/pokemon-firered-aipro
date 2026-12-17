@@ -30,6 +30,8 @@ var _assets_ready: = false
 var _t: = 0.0
 var _done: = false
 var _layer: CanvasLayer
+var _locked_player: Node
+var _hidden_hud: CanvasLayer
 var _label: RichTextLabel
 var _visual: Control
 var _committed: = false
@@ -89,6 +91,14 @@ func _ready() -> void :
 
 
 func _build_ui() -> void :
+	var player = Game.get_player()
+	if is_instance_valid(player) and "controls_enabled" in player and player.controls_enabled:
+		_locked_player = player
+		player.controls_enabled = false
+	var hud := Game.get_hud() as CanvasLayer
+	if hud != null and hud.visible:
+		_hidden_hud = hud
+		hud.hide()
 	_layer = CanvasLayer.new()
 	_layer.layer = 5
 	add_child(_layer)
@@ -158,7 +168,7 @@ func _process(delta: float) -> void :
 		return
 	_t += delta
 	if cancellable and owned and not _committed\
-	and ((debug_cancel_at >= 0.0 and _t >= debug_cancel_at) or Input.is_action_pressed("evo_cancel")):
+	and ((debug_cancel_at >= 0.0 and _t >= debug_cancel_at) or Input.is_action_pressed("evo_cancel") or (Controls.is_touch() and Input.is_action_pressed("pk_back"))):
 		_cancel()
 		return
 	if _t >= Visual.RELEASE and not _committed:
@@ -233,6 +243,10 @@ func _restore() -> void :
 		return
 	_restored = true
 	remove_from_group("evolution")
+	if is_instance_valid(_locked_player):
+		_locked_player.set("controls_enabled", true)
+	if is_instance_valid(_hidden_hud):
+		_hidden_hud.show()
 	if is_instance_valid(_visual):
 		_visual.release_world()
 	if is_instance_valid(Audio) and Audio.is_inside_tree():
