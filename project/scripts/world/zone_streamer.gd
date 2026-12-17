@@ -19,10 +19,10 @@ signal zone_changed(zone_id: String, zone_name: String)
 @export_file("*.json") var world_file: = "res://data/world.json"
 
 
-@export var neighbor_range: = 40.0
+@export var neighbor_range: = 64.0
 
 
-@export var unload_margin: = 14.0
+@export var unload_margin: = 18.0
 
 const URGENT_RANGE: = 14.0
 
@@ -60,8 +60,8 @@ func _exit_tree() -> void :
 func _ready() -> void :
 	add_to_group("zone_streamer")
 	if Settings.mobile_web:
-		neighbor_range = minf(neighbor_range, 24.0)
-		unload_margin = minf(unload_margin, 8.0)
+		neighbor_range = minf(neighbor_range, 36.0)
+		unload_margin = minf(unload_margin, 10.0)
 	var title_layer: = CanvasLayer.new()
 	title_layer.layer = 5
 	add_child(title_layer)

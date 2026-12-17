@@ -711,14 +711,28 @@
         const regionRetries = new Map();
         const regions = window.aiproRegions || {};
         window.aiproRegionDependencies = key => regions[key]?.requires || [];
-        const queue = [];
+        const urgentQueue = [];
+        const prefetchQueue = [];
         const speculative = new Set();
         let active = 0;
-        const maxActive = mobileWeb ? 2 : 4;
+        const maxActive = mobileWeb ? 2 : 6;
         const regionLanes = mobileWeb ? 2 : 4;
+        function nextKey() {
+            if (urgentQueue.length) return urgentQueue.shift();
+            if (prefetchQueue.length) return prefetchQueue.shift();
+            return null;
+        }
+        function enqueueUrgent(key) {
+            const prefIdx = prefetchQueue.indexOf(key);
+            if (prefIdx !== -1) prefetchQueue.splice(prefIdx, 1);
+            if (urgentQueue.includes(key)) return;
+            if (/^(town|zone)-/.test(key)) urgentQueue.unshift(key);
+            else urgentQueue.push(key);
+        }
         function pump() {
-            while (active < maxActive && queue.length) {
-                const key = queue.shift();
+            while (active < maxActive && (urgentQueue.length || prefetchQueue.length)) {
+                const key = nextKey();
+                if (!key) break;
                 const pack = (mobileWeb && regions['mobile-' + key]) || regions[key];
                 pack.paged = pagePacks;
                 active++;
@@ -737,7 +751,7 @@
                         regionRetries.set(key, tried);
                         setTimeout(() => {
                             if (states.get(key) === 'loading') {
-                                queue.unshift(key);
+                                enqueueUrgent(key);
                                 pump();
                             }
                         }, 1200 * tried);
@@ -769,18 +783,24 @@
             if (mobileWeb || !regions[key] || states.has(key)) return;
             speculative.add(key);
             states.set(key,'loading');
-            queue.push(key);
+            if (/^(town|zone)-/.test(key)) prefetchQueue.unshift(key);
+            else prefetchQueue.push(key);
             pump();
         };
         window.aiproRegionStatus = key => {
-            speculative.delete(key);
+            const wasSpeculative = speculative.delete(key);
             const pack = regions[key];
             if (!pack) return 'bundled';
             if (!states.has(key)) {
                 states.set(key,'loading');
-                if (/^(town|zone)-/.test(key)) queue.unshift(key);
-                else queue.push(key);
+                enqueueUrgent(key);
                 pump();
+            } else if (wasSpeculative && states.get(key) === 'loading') {
+                const prefIdx = prefetchQueue.indexOf(key);
+                if (prefIdx !== -1) {
+                    enqueueUrgent(key);
+                    pump();
+                }
             }
             return states.get(key);
         };
