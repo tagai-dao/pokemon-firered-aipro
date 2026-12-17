@@ -23,6 +23,20 @@ static func prefetch(key: String) -> void:
 				window.aiproPrefetchRegion(dep)
 	window.aiproPrefetchRegion(key)
 
+# Confirmed destinations use the demand queue even on mobile. Download only;
+# ensure() still owns dependency ordering and mounting.
+static func request_destination(key: String) -> void:
+	if mounted.has(key) or not available(key):
+		return
+	var window := JavaScriptBridge.get_interface("window")
+	window.aiproRegionStatus(key)
+	if window.aiproRegionDependencies:
+		var deps = window.aiproRegionDependencies(key)
+		for i in int(deps.length):
+			var dep := str(deps[i])
+			if not mounted.has(dep):
+				window.aiproRegionStatus(dep)
+
 static func ensure(key: String) -> void:
 	if mounted.has(key) or not OS.has_feature("web"):
 		return

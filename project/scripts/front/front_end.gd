@@ -820,6 +820,7 @@ func new_game(slot: = 0, collection_card := {}) -> void :
 	_menu.visible = false
 	_hints.visible = false
 	Audio.set_area_music("music/oak", 0.5)
+	WebRegion.request_destination("zone-pallet_town")
 	await _run_intro()
 	await _wait_for_web_world()
 	SaveGame.enabled = true
