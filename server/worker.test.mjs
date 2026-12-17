@@ -78,7 +78,9 @@ test('login binds the redirect to the originating browser, and two players excha
     const nativeFlow = new URL((await nativeStart.json()).login).searchParams.get('state');
     const cookies = nativeStart.headers.getSetCookie().map(v=>v.split(';')[0]).join('; ');
     assert.equal((await call('/auth/app-finish','POST',null,env.GAME_ORIGIN,cookies)).status,202);
-    assert.equal((await call('/auth/authorize','POST',{flow:nativeFlow,twitterId:'1',accessToken:'test',privyAccessToken:'test'},env.TAGAI_ORIGIN)).status,200);
+    const approval = await call('/auth/authorize','POST',{flow:nativeFlow,twitterId:'1',accessToken:'test',privyAccessToken:'test'},env.TAGAI_ORIGIN);
+    assert.equal(approval.status,200);
+    assert.deepEqual(await approval.json(),{native:true});
     const nativeFinish = await call('/auth/app-finish','POST',null,env.GAME_ORIGIN,cookies);
     assert.deepEqual(await nativeFinish.json(),{action:'native',accountId:'17'});
     const nativeSession = nativeFinish.headers.getSetCookie()[0].split(';')[0];

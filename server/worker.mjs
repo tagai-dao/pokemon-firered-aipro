@@ -373,7 +373,8 @@ export default {
                 const accountId = flowInfo.action === 'native' ? await nativeAccountId(env.TAGAI_API,twitterId,accessToken) : undefined;
                 const code = crypto.randomUUID();
                 const stored = await flowState.fetch('https://state/issue', {method: 'POST', body: JSON.stringify({player, code, wallet, checkoutWallet, twitterId, accountId})});
-                return stored.ok ? json({code}, 200, cors) : json({error: 'expired'}, 410, cors);
+                // The community opener redeems via its bound app cookie, never a URL fragment.
+                return stored.ok ? json(flowInfo.action === 'native' ? {native:true} : {code}, 200, cors) : json({error: 'expired'}, 410, cors);
             } catch {
                 return json({error: 'identity_unavailable'}, 502, cors);
             }
