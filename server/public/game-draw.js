@@ -119,3 +119,90 @@
         }, 0);
     };
 })();
+
+(function installIdentityShopPanel() {
+    const shopUrl = 'https://nutbox.app/bsc/community/0x67DdB10B8F15a1D87a2237d9b51b97fc00e1FC7F';
+    let panel, frame, status, opening = false;
+    function close() {
+        if (!panel?.open) return;
+        panel.close();
+        document.querySelector('canvas')?.focus({preventScroll:true});
+    }
+    function openExternal() {
+        const popup = window.open('about:blank', '_blank');
+        if (popup) {
+            popup.opener = null;
+            popup.location.replace(shopUrl);
+        }
+    }
+    function mountFrame() {
+        status.textContent = '正在加载 Nutbox AMM 交易界面…';
+        const next = document.createElement('iframe');
+        next.title = '身份 NFT 商铺 · Nutbox AMM';
+        next.allow = 'clipboard-read; clipboard-write';
+        next.style.cssText = 'display:block;width:100%;height:min(76dvh,720px);border:0;border-radius:6px;background:#fff9e6';
+        next.src = shopUrl;
+        next.addEventListener('load', () => {
+            if (frame === next) status.textContent = '';
+        });
+        const previous = frame;
+        frame = next;
+        if (previous) previous.replaceWith(next);
+        else panel.append(next);
+    }
+    function show() {
+        if (panel?.open) return;
+        if (document.pointerLockElement) document.exitPointerLock();
+        if (!panel) {
+            panel = document.createElement('dialog');
+            panel.setAttribute('aria-label', '身份 NFT 商铺 · Nutbox AMM');
+            panel.style.cssText = 'width:min(96vw,980px);max-height:92dvh;overflow:auto;box-sizing:border-box;margin:auto;padding:12px;border:4px double #364857;border-radius:10px;background:#fff9e6;color:#243441';
+            const bar = document.createElement('div');
+            bar.style.cssText = 'position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:8px;background:#fff9e6';
+            const title = document.createElement('strong');
+            title.textContent = '身份 NFT 商铺 · AIPRO NFT (Nutbox AMM)';
+            title.style.cssText = 'font-size:15px;color:#243441';
+            const actions = document.createElement('div');
+            actions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
+            const reload = document.createElement('button');
+            reload.textContent = '重新加载';
+            reload.type = 'button';
+            reload.style.cssText = 'padding:6px 12px;touch-action:manipulation;cursor:pointer';
+            reload.onclick = mountFrame;
+            const ext = document.createElement('button');
+            ext.textContent = '新标签页打开';
+            ext.type = 'button';
+            ext.style.cssText = 'padding:6px 12px;touch-action:manipulation;cursor:pointer';
+            ext.onclick = openExternal;
+            const back = document.createElement('button');
+            back.textContent = '返回游戏';
+            back.type = 'button';
+            back.style.cssText = 'padding:6px 16px;touch-action:manipulation;cursor:pointer';
+            back.onclick = close;
+            back.addEventListener('pointerdown', event => {
+                if (event.button === 0) {event.preventDefault();event.stopPropagation();close();}
+            });
+            actions.append(reload, ext, back);
+            bar.append(title, actions);
+            status = document.createElement('p');
+            status.setAttribute('role', 'status');
+            status.style.cssText = 'margin:0 0 6px;font-size:13px;color:#546777';
+            panel.append(bar, status);
+            panel.addEventListener('cancel', e => {e.preventDefault();close();});
+            document.body.append(panel);
+        }
+        panel.showModal();
+        if (!frame) mountFrame();
+        frame?.focus();
+    }
+    window.aiproIdentityShopOpen = () => opening || Boolean(panel?.open);
+    window.aiproOpenIdentityShop = () => {
+        if (opening || panel?.open) return true;
+        opening = true;
+        setTimeout(() => {
+            try { show(); }
+            finally { opening = false; }
+        }, 0);
+        return true;
+    };
+})();

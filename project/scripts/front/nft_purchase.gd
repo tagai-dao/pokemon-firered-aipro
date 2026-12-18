@@ -1,18 +1,17 @@
 extends RefCounted
 
-const CHECKOUT := "https://pokemon.tagai.fun/checkout"
+const CHECKOUT := "https://nutbox.app/bsc/community/0x67DdB10B8F15a1D87a2237d9b51b97fc00e1FC7F"
 
 
 static func open() -> bool:
 	if OS.has_feature("web"):
 		return bool(JavaScriptBridge.eval("""
 			(() => {
-				if (window.aiproNative && window.TagClawPlayer?.backend?.openIdentityShop) {
-					window.TagClawPlayer.backend.openIdentityShop().catch(console.error);
-					return true;
+				if (typeof window.aiproOpenIdentityShop === 'function') {
+					return Boolean(window.aiproOpenIdentityShop());
 				}
-				const url = 'https://pokemon.tagai.fun/checkout';
-				const popup = window.open('about:blank', '_blank', 'popup,width=480,height=680');
+				const url = 'https://nutbox.app/bsc/community/0x67DdB10B8F15a1D87a2237d9b51b97fc00e1FC7F';
+				const popup = window.open('about:blank', '_blank');
 				if (popup) {
 					popup.opener = null;
 					popup.location.replace(url);

@@ -16,8 +16,8 @@ const SLOTS := SaveGame.SLOTS
 const SIDE_ITEMS: = [
 	{"id": "language", "label": "English / 简体中文"},
 	{"id": "local_backup", "label": "DEVICE BACKUP"},
-	{"id": "options", "label": "OPTIONS"},
 	{"id": "nft_shop", "label": "NFT SHOP"},
+	{"id": "options", "label": "OPTIONS"},
 	{"id": "gift", "label": "MYSTERY GIFT"}, 
 	{"id": "quit", "label": "QUIT"}, 
 ]
@@ -190,7 +190,6 @@ func _init() -> void :
 func open(peeks: Array) -> void :
 	var items := SIDE_ITEMS.duplicate()
 	if OS.has_feature("web") and str(JavaScriptBridge.eval("window.aiproPlayer || ''")).length() == 64:
-		items.insert(1, {"id":"pvp","label":"ONLINE PVP"})
 		items.insert(1, {"id":"trial","label":"OFFICIAL TRIAL"})
 		items = items.filter(func(item): return item.id != "local_backup")
 		items.insert(1, {"id": "cloud", "label": "OTHER SAVES"})
