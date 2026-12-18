@@ -493,7 +493,7 @@ func _unhandled_input(e: InputEvent) -> void :
 
 func daily_server() -> String:
 	if OS.has_feature("web") and OS.has_feature("daily_tower_build"):
-		return String(JavaScriptBridge.eval("window.location.origin")).trim_suffix("/")
+		return String(JavaScriptBridge.get_interface("window").location.origin).trim_suffix("/")
 	var cfg: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/net.json"))
 	return String(cfg.get("daily_server", "")).trim_suffix("/")
 

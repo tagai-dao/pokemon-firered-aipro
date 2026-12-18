@@ -47,7 +47,7 @@ static var _sending := {}
 static func retry_hosted(account: String) -> void:
 	if account.length() != 64 or not SaveGame.enabled or Debug.checkpoint != "":
 		return
-	if not OS.has_feature("web") or str(JavaScriptBridge.eval("window.aiproPlayer || ''")) != account:
+	if not OS.has_feature("web") or str(JavaScriptBridge.get_interface("window").aiproPlayer if JavaScriptBridge.get_interface("window").aiproPlayer != null else "") != account:
 		return
 	await retry_one(("aipro-board:" + account).sha256_text().left(24))
 

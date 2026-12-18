@@ -113,14 +113,14 @@ func _init() -> void :
 	if OS.has_feature("mobile"):
 		rows.erase(_resolution)
 		_resolution.free()
-	if OS.has_feature("web") and bool(JavaScriptBridge.eval("typeof window.aiproLogout === 'function'")):
+	if OS.has_feature("web") and bool((JavaScriptBridge.get_interface("window").aiproLogout != null)):
 		_account = Label.new()
 		_account.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_account.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		col.add_child(_account)
 		col.move_child(_account, 0)
 		var logout := PkOptionRow.make("退出游戏登录", PkOptionRow.Kind.ACTION, 0)
-		logout.activated.connect(func(): JavaScriptBridge.eval("window.aiproLogout()"))
+		logout.activated.connect(func(): JavaScriptBridge.get_interface("window").aiproLogout())
 		rows.append(logout)
 	for r in rows:
 		_list.add_row(r)

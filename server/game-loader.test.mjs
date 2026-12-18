@@ -256,15 +256,19 @@ test('native startup reaches the engine before the world and exposes shared area
     const window = {addEventListener(){},parent:{postMessage(){}},DecompressionStream,aiproNativeStreaming:true,
         aiproBuildPayload:[file('engine'),file('opening'),file('world')],
         aiproRegions:{'zone-town':{...file('area'),requires:['kit-shared']},'kit-shared':file('kit')}};
-    const element = {after(){},setAttribute(){},removeAttribute(){},append(){},addEventListener(){},remove(){},style:{}};
+    const events = {}, panels = [];
+    let timeout, removed = false;
+    const element = {after(){},setAttribute(){},removeAttribute(){},append(){},addEventListener(type,fn){events[type]=fn;},remove(){removed=true;},style:{}};
     let releaseWorld;
     const worldReady = new Promise(resolve => { releaseWorld=resolve; });
     const mounted = [], requests = [];
     let started = false;
-    vm.runInNewContext(loader,{window,document:{createElement:()=>({...element}),getElementById:()=>element,body:{appendChild(){}}},
+    vm.runInNewContext(loader,{window,document:{createElement:()=>({...element}),getElementById:id=>id==='aipro-context-recovery'?null:element,
+        body:{appendChild(node){panels.push(node);},append(node){panels.push(node);}}},
         navigator:{language:'en',userAgent:'Chrome'},location:new URL('https://test.invalid/?full=1'),
         caches:{open:async()=>null},performance,crypto,URLSearchParams,URL,AbortController,Response,Uint8Array,console,
-        setTimeout,clearTimeout,setInterval,clearInterval,
+        setTimeout(fn,ms){if(ms===60000){timeout=fn;return -1;}return setTimeout(fn,ms);},
+        clearTimeout(id){if(id===-1) timeout=null;else clearTimeout(id);},setInterval,clearInterval,
         fetch:async url => {requests.push(url);if(url==='world') await worldReady;return new Response(wire);}});
     await window.aiproStartGame({async init(){assert.equal((await (await window.aiproFetchEngine('index.wasm')).arrayBuffer()).byteLength,wire.length);},
         copyToFS:path=>mounted.push(path),async start(){started=true;}}, {args:[]}, {});
@@ -279,6 +283,17 @@ test('native startup reaches the engine before the world and exposes shared area
     assert.equal(window.aiproWorldReady,true);
     assert.deepEqual(mounted,['index.pck','index-world.pck']);
     assert.equal(requests.includes('index.pck'),false);
+    window.aiproArrival(true);
+    window.aiproArrival(false);
+    assert.equal(timeout,null);
+    window.aiproArrival(true);
+    timeout();
+    assert.equal(panels.length,1);
+    removed=false;
+    window.aiproArrival(false);
+    assert.equal(removed,true);
+    events.webglcontextlost({preventDefault(){}});
+    assert.equal(panels.at(-1).id,'aipro-context-recovery');
 });
 
 test('exit save handles quota fallback, stale/400 cleanup, and suppresses hidden online network warnings', async () => {

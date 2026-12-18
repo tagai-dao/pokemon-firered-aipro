@@ -87,11 +87,21 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 		if Game.is_out(i):
 			out_idx.append(i)
 			out_nodes.append(Game.companions[i])
+	var entering_world := OS.has_feature("web") and scene_path == "res://scenes/world/overworld.tscn" and not _same_scene(scene_path) and fade_time > 0.0
+	if entering_world:
+		# Draw together with the fade, before the single-threaded web scene load.
+		_loading.begin()
+		_loading.visible = true
+		if JavaScriptBridge.get_interface("window").aiproArrival != null:
+			JavaScriptBridge.get_interface("window").aiproArrival(true)
 	if fade_time > 0.0:
 		var _p1_fade: = Time.get_ticks_usec()
 		await fade(1.0, fade_time)
 		P1Prof.span("go_to %s fade-out" % _p1_tag, Time.get_ticks_usec() - _p1_fade)
-		_loading.begin()
+		if entering_world:
+			await RenderingServer.frame_post_draw
+		else:
+			_loading.begin()
 
 
 	if ride_slot >= 0 and p != null and p.has_method("stow_mount"):
@@ -180,6 +190,9 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 		await fade(0.0, fade_time)
 		P1Prof.span("go_to %s fade-in" % _p1_tag, Time.get_ticks_usec() - _p1_fin)
 	_loading.end()
+	if entering_world:
+		if JavaScriptBridge.get_interface("window").aiproArrival != null:
+			JavaScriptBridge.get_interface("window").aiproArrival(false)
 	if p and not Game.cutscene:
 		p.controls_enabled = true
 	_transitioning = false
