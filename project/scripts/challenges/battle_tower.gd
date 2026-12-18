@@ -303,7 +303,7 @@ func public_name() -> String:
 
 func _identity() -> void :
 	if OS.has_feature("web"):
-		var account := str(JavaScriptBridge.eval("window.aiproPlayer || ''"))
+		var account := str(JavaScriptBridge.get_interface("window").aiproPlayer if JavaScriptBridge.get_interface("window").aiproPlayer != null else "")
 		if account.length() == 64 and account.is_valid_hex_number(false):
 			player_id = ("aipro-board:" + account).sha256_text().left(24)
 			_credential = ""

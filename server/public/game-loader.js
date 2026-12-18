@@ -1,5 +1,8 @@
 (() => {
     'use strict';
+    window.aiproLocalPreview = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+    window.aiproPreviewParam = key => key === 'gait' && !window.aiproLocalPreview ? '' :
+        new URLSearchParams(location.search).get(key) || '';
     const output = document.createElement('div');
     output.className = 'aipro-load-detail';
     output.setAttribute('role', 'status');
@@ -244,19 +247,43 @@
         window.addEventListener('pagehide', flush);
         window.addEventListener('pageshow', () => { flushed = false; resume(); });
         window.addEventListener('online', resume);
+        window.aiproFlushOnDisplayLoss = flush;
         resume();
-        if (!mobileWeb) return;
+    }
+
+    function setupDisplayRecovery() {
+        let timer, notice;
+        window.aiproArrival = active => {
+            clearTimeout(timer);
+            notice?.remove();
+            notice = null;
+            if (!active) return;
+            timer = setTimeout(() => {
+                notice = document.createElement('div');
+                notice.setAttribute('role', 'status');
+                notice.style.cssText = 'position:fixed;z-index:9;top:5%;left:50%;transform:translateX(-50%);width:min(85%,28rem);padding:14px;background:#19172f;color:white;border-radius:12px;font:16px system-ui;text-align:center';
+                notice.append(message('地图加载时间较长。可继续等待，重新加载会丢失未保存的进度。', 'Map loading is taking longer. You can wait or reload and lose unsaved progress.'));
+                const reload = document.createElement('button');
+                reload.textContent = message('重新加载', 'Reload');
+                reload.style.cssText = 'display:block;margin:10px auto 0;padding:8px 16px';
+                reload.onclick = () => location.reload();
+                notice.append(reload);
+                document.body.appendChild(notice);
+            }, 60000);
+        };
         const canvas = document.getElementById('canvas');
+        if (!canvas?.addEventListener) return;
         canvas.addEventListener('webglcontextlost', event => {
             event.preventDefault();
-            flush();
+            window.aiproArrival(false);
+            window.aiproFlushOnDisplayLoss?.();
             if (document.getElementById('aipro-context-recovery')) return;
             markLaunch(false);
             const panel = document.createElement('div');
             panel.id = 'aipro-context-recovery';
             panel.setAttribute('role', 'alert');
             panel.style.cssText = 'position:fixed;z-index:20;inset:0;display:grid;place-content:center;gap:16px;text-align:center;background:#19172f;color:white;font:16px system-ui;padding:24px';
-            panel.append(message('游戏画面已中断。可以从最近的存档继续。', 'The game display was interrupted. Continue from your latest save.'));
+            panel.append(message('画面已中断，请重新加载。未保存的进度可能丢失。', 'Display interrupted. Reload to continue. Unsaved progress may be lost.'));
             const retry = document.createElement('button');
             retry.type = 'button';
             retry.textContent = message('恢复游戏', 'Resume game');
@@ -893,6 +920,7 @@
         const progress = document.getElementById('status-progress');
         progress.after(output);
         setupRecovery();
+        setupDisplayRecovery();
         if (hasInterruptedLaunch()) {
             throw new Error(message('手机上次中断了游戏启动。请点下方重试。', 'The previous mobile launch was interrupted. Select Retry loading to try again.'));
         }

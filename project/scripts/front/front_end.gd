@@ -61,15 +61,15 @@ func _ready() -> void :
 	theme = UiKit.theme()
 	UiKit.setup_input()
 	SaveGame.enabled = false
-	_hosted = OS.has_feature("web") and bool(JavaScriptBridge.eval("location.hostname === 'pokemon.tagai.fun' || window.aiproNative === true"))
+	_hosted = OS.has_feature("web") and (JavaScriptBridge.get_interface("window").location.hostname == "pokemon.tagai.fun" or JavaScriptBridge.get_interface("window").aiproNative == true)
 	if _hosted:
-		var account := str(JavaScriptBridge.eval("window.aiproPlayer || ''"))
+		var account := str(JavaScriptBridge.get_interface("window").aiproPlayer if JavaScriptBridge.get_interface("window").aiproPlayer != null else "")
 		_has_game_session = RegEx.create_from_string("^[0-9a-f]{64}$").search(account) != null
 		if _has_game_session:
 			SaveGame.path = "user://pokemon-" + account + ".json"
 			Cloud.bind(account)
 			SaveGame.set_slot(int(Cloud.option("last_slot", 0)))
-			SaveGame.web_recovery = bool(JavaScriptBridge.eval("!!window.aiproRecoveryEnabled"))
+			SaveGame.web_recovery = (JavaScriptBridge.get_interface("window").aiproRecoveryEnabled == true)
 			if SaveGame.web_recovery:
 				Game.bind_web_checkpoint()
 				SaveGame.recover_web_checkpoint()
@@ -154,8 +154,8 @@ func _ready() -> void :
 		_title.show_instant()
 		_title.show_press_start(true)
 		if _has_game_session:
-			var action := str(JavaScriptBridge.eval("window.aiproLaunchAction || ''"))
-			JavaScriptBridge.eval("delete window.aiproLaunchAction")
+			var action := str(JavaScriptBridge.get_interface("window").aiproLaunchAction if JavaScriptBridge.get_interface("window").aiproLaunchAction != null else "")
+			JavaScriptBridge.get_interface("window").aiproLaunchAction = ""
 			if action in ["continue", "cloud", "collection"]:
 				await _wait_for_web_world()
 				if SaveGame.web_recovery:
@@ -814,7 +814,7 @@ func new_game(slot: = 0, collection_card := {}) -> void :
 			_hints.visible = true
 			return
 	if SaveGame.web_recovery:
-		JavaScriptBridge.eval("window.aiproClearCheckpoint()")
+		JavaScriptBridge.get_interface("window").aiproClearCheckpoint()
 	Game.state.reset_new_game()
 	Game.start_night_prologue()
 	_menu.visible = false
@@ -928,21 +928,21 @@ func continue_game(slot: = 0) -> void :
 
 
 static func _staged_web() -> bool:
-	return OS.has_feature("web") and bool(JavaScriptBridge.eval("!!window.aiproStagedWorld"))
+	return OS.has_feature("web") and (JavaScriptBridge.get_interface("window").aiproStagedWorld == true)
 
 
 func _wait_for_web_world() -> void:
 	if not _staged_web() or OS.get_meta(&"aipro_world_loaded", false):
 		return
 	state = S.BUSY
-	JavaScriptBridge.eval("window.aiproRequireWorld()")
-	while not bool(JavaScriptBridge.eval("window.aiproWorldReady === true")):
+	JavaScriptBridge.get_interface("window").aiproRequireWorld()
+	while not (JavaScriptBridge.get_interface("window").aiproWorldReady == true):
 		await get_tree().process_frame
 	if ProjectSettings.load_resource_pack("/index-world.pck", false):
 		OS.set_meta(&"aipro_world_loaded", true)
-		JavaScriptBridge.eval("window.aiproWorldMounted()")
+		JavaScriptBridge.get_interface("window").aiproWorldMounted()
 	else:
-		JavaScriptBridge.eval("window.aiproWorldMountFailed()")
+		JavaScriptBridge.get_interface("window").aiproWorldMountFailed()
 		# Keep the transition paused while the player retries with the full pack.
 		while is_inside_tree():
 			await get_tree().process_frame

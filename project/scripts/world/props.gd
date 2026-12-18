@@ -402,7 +402,17 @@ static func place(parent: Node, id: String, pos: Vector3, opts: = {}) -> Node3D:
 	var pallet_kit: = id.begins_with("pallet_kit/")
 	var authored_kit: = pallet_kit or id.begins_with("viridian_kit/") or id.begins_with("pewter_kit/") or id.begins_with("cerulean_kit/") or id.begins_with("rock_kit/") or id.begins_with("forest_kit/") or id.begins_with("indigo_kit/") or id.begins_with("vermilion_kit/") or id.begins_with("celadon_kit/")
 	var low_foliage: = id in ["pallet_kit/berry_bush_full", "pallet_kit/hedge_full", "pallet_kit/grass_low", "pallet_kit/grass_tall", "pallet_kit/flowers_white", "pallet_kit/flowers_yellow"]
-	var inst: Node3D = _scene(model_path(id, String(opts.get("root", "")))).instantiate()
+	var path := model_path(id, String(opts.get("root", "")))
+	var packed := _scene(path) if ResourceLoader.exists(path) else null
+	var inst := packed.instantiate() as Node3D if packed != null and packed.can_instantiate() else null
+	if inst == null:
+		_scenes.erase(path)
+		push_warning("Unavailable prop: " + path)
+		# Keep a valid transform for attached signs and other child nodes.
+		inst = Node3D.new()
+		parent.add_child(inst)
+		inst.global_position = pos
+		return inst
 	inst.name = id.get_file().validate_node_name()
 	parent.add_child(inst)
 	var s: = float(opts.get("scale", 1.0))

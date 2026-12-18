@@ -12,10 +12,8 @@ static func requested() -> String:
 		return "route1"
 	if not OS.has_feature("web"):
 		return ""
-	var preview := str(JavaScriptBridge.eval(
-		"new URLSearchParams(window.location.search).get('preview') || ''", true
-	))
-	if preview == "duel" and not JavaScriptBridge.eval("['localhost','127.0.0.1','[::1]'].includes(location.hostname)", true):
+	var preview := str(JavaScriptBridge.get_interface("window").aiproPreviewParam("preview"))
+	if preview == "duel" and not JavaScriptBridge.get_interface("window").aiproLocalPreview:
 		return ""
 	return preview if (preview in ["cast", "score", "score_offline", "ranking"] or CHECKPOINTS.has(preview)) else ""
 
@@ -66,8 +64,7 @@ func _run(preview: String) -> void:
 	var player := Game.get_player()
 	# Local movement checks use the same field actors and controls as a normal send-out.
 	if preview == "red" and OS.has_feature("web"):
-		var sample := str(JavaScriptBridge.eval(
-			"['localhost','127.0.0.1','[::1]'].includes(location.hostname) && new URLSearchParams(location.search).get('gait') || ''", true))
+		var sample := str(JavaScriptBridge.get_interface("window").aiproPreviewParam("gait"))
 		if sample in ["Squirtle", "Wartortle", "Charmander", "Charmeleon", "Psyduck", "Pikachu"]:
 			SaveGame.enabled = false
 			Game.party[0] = preload("res://scripts/stats/mon.gd").create(sample, 5)

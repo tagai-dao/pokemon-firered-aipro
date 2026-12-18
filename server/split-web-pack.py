@@ -79,6 +79,10 @@ def split(source, output_dir=None, local=False, native=False):
         kits = [p.name for p in (project / "assets/models").iterdir() if p.is_dir()]
         for map_path in (project / "data/maps").glob("*.json"):
             text = map_path.read_text()
+            # Signposts and other placed props are exported on scene nodes.
+            scene = project / "scenes/world/zones" / (map_path.stem + ".tscn")
+            if scene.is_file():
+                text += "\n" + scene.read_text()
             for kit in kits:
                 if kit + "/" in text:
                     native_kits[kit].add("zone-" + map_path.stem)

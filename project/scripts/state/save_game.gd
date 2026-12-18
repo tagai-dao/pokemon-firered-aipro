@@ -309,7 +309,7 @@ static func write(d: Dictionary, recovering := false) -> bool:
 static func recover_web_checkpoint() -> void:
 	if not web_recovery:
 		return
-	var raw := str(JavaScriptBridge.eval("window.aiproReadCheckpoint()"))
+	var raw := str(JavaScriptBridge.get_interface("window").aiproReadCheckpoint())
 	if raw.is_empty():
 		return
 	var recovered: Variant = JSON.parse_string(raw)
@@ -352,7 +352,8 @@ static func save_on_exit() -> bool:
 		if not write(data):
 			return false
 	elif web_recovery:
-		var recovered: Variant = JSON.parse_string(str(JavaScriptBridge.eval("window.aiproReadCheckpoint() || 'null'")))
+		var checkpoint := str(JavaScriptBridge.get_interface("window").aiproReadCheckpoint())
+		var recovered: Variant = JSON.parse_string(checkpoint) if not checkpoint.is_empty() else null
 		if recovered is Dictionary and int(recovered.get("aipro_slot", -1)) == slot and compatible(recovered) and _saved_at_ms(recovered) > _saved_at_ms(data):
 			data = recovered
 			if not write(data, true):

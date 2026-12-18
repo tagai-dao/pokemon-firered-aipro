@@ -711,7 +711,7 @@ func _load_data() -> void :
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
 	if parsed is Dictionary:
 		var tower_web: = OS.has_feature("web") and OS.has_feature("daily_tower_build")
-		var origin: = String(JavaScriptBridge.eval("window.location.origin")) if tower_web else ""
+		var origin: = String(JavaScriptBridge.get_interface("window").location.origin) if tower_web else ""
 		data = config_for_build(parsed, OS.has_feature("web"), OS.has_feature("daily_tower_build"), origin)
 	max_batch = maxi(1, int(data.get("max_batch", 50)))
 	flush_secs = maxf(1.0, float(data.get("flush_secs", 30)))

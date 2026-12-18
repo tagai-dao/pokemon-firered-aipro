@@ -32,6 +32,9 @@ def read_pack(path):
 class NativeSplitTests(unittest.TestCase):
     def test_native_maps_and_import_companions_leave_boot_without_changing_content(self):
         files = {
+            'assets/models/pallet_kit/town_sign.glb.import': b'path="res://.godot/imported/town_sign.scn"',
+            '.godot/imported/town_sign.scn': b'town sign',
+            'data/maps/pallet_town.json': b'{"map":"pallet"}',
             'assets/models/ship_kit/plant01.glb.import': b'path="res://.godot/imported/plant01.scn"',
             '.godot/imported/plant01.scn': b'corridor plant',
             'project.binary': b'opening configuration',
@@ -68,6 +71,9 @@ class NativeSplitTests(unittest.TestCase):
             self.assertIn('data/maps/fuchsia_city.json', packs['zone-fuchsia_city'])
             self.assertIn('.godot/imported/banner.ctex', packs['kit-cerulean_gym_kit'])
             dependencies = json.loads((root/'native-dependencies.json').read_text())
+            self.assertIn('kit-pallet_kit', dependencies['zone-pallet_town'])
+            self.assertIn('assets/models/pallet_kit/town_sign.glb.import', packs['kit-pallet_kit'])
+            self.assertIn('.godot/imported/town_sign.scn', packs['kit-pallet_kit'])
             self.assertIn('kit-ship_kit', dependencies['town-saffron'])
             self.assertIn('.godot/imported/plant01.scn', packs['kit-ship_kit'])
             self.assertIn('kit-cerulean_gym_kit', dependencies['town-cerulean'])

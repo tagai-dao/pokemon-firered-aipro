@@ -52,10 +52,10 @@ func interact(_player: Node3D) -> void:
 	window.queue_free()
 	if pick != "draw":
 		return
-	if OS.has_feature("web") and JavaScriptBridge.eval("typeof window.aiproOpenDrawPanel === 'function'"):
+	if OS.has_feature("web") and (JavaScriptBridge.get_interface("window").aiproOpenDrawPanel != null):
 		Input.action_release("pk_ok")
-		JavaScriptBridge.eval("window.aiproOpenDrawPanel()")
-		while JavaScriptBridge.eval("window.aiproDrawPanelOpen()"):
+		JavaScriptBridge.get_interface("window").aiproOpenDrawPanel()
+		while JavaScriptBridge.get_interface("window").aiproDrawPanelOpen():
 			await get_tree().create_timer(0.12).timeout
 		Input.action_release("pk_ok")
 	else:

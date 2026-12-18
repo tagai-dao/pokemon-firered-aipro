@@ -74,7 +74,7 @@ func _ready() -> void :
 			_server = String(d.get("server", _server))
 			if typeof(d.get("stun")) == TYPE_ARRAY:
 				_stun = d["stun"]
-	if OS.has_feature("web") and bool(JavaScriptBridge.eval("location.hostname === 'pokemon.tagai.fun' || window.aiproNative === true")):
+	if OS.has_feature("web") and (JavaScriptBridge.get_interface("window").location.hostname == "pokemon.tagai.fun" or JavaScriptBridge.get_interface("window").aiproNative == true):
 		_hosted_web = true
 		_server = "https://pokemon.tagai.fun"
 	if not api.is_valid():
