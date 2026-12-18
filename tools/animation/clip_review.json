@@ -1,0 +1,8855 @@
+{
+ "summary": {
+  "models": 258,
+  "embedded": 104,
+  "clips": 460,
+  "channels": 89697,
+  "invalid_tracks": 0,
+  "moving_clips": 460,
+  "moving_by_name": {
+   "Attack": 34,
+   "Hurt": 34,
+   "Idle": 104,
+   "Run": 104,
+   "Walk": 104,
+   "Ride": 75,
+   "Swim": 4,
+   "Fly": 1
+  },
+  "locomotion": 104,
+  "battle": 34,
+  "five": 34
+ },
+ "models": [
+  {
+   "path": "kanto/1.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/2.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/3.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/4.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/5.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/6.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/7.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/8.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/9.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/10.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/11.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/12.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/13.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/14.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/15.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/16.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/17.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/18.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/19.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/20.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/21.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/22.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/23.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/24.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/25.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/26.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/27.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/28.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/29.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/30.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/31.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/32.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/33.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/34.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/35.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/36.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/37.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/38.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/39.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/40.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/41.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/42.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/43.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/44.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/45.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/46.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/47.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/48.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/49.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/50.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/51.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/52.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/53.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/54.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/55.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/56.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/57.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/58.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/59.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/60.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/61.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/62.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/63.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/64.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/65.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/66.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/67.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/68.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/69.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/70.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/71.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/72.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/73.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/74.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/75.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/76.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/77.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/78.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/79.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/80.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/81.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/82.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/83.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/84.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/85.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/86.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/87.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/88.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/89.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/90.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/91.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/92.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/93.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/94.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/95.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/96.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/97.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/98.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/99.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/100.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/101.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/102.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/103.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/104.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/105.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/106.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/107.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/108.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/109.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/110.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/111.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/112.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/113.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/114.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/115.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/116.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/117.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/118.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/119.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/120.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/121.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/122.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/123.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/124.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/125.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/126.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/127.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/128.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/129.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/130.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/131.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/132.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/133.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/134.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/135.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/136.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/137.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/138.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/139.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/140.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/141.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/142.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/143.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/144.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/145.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/146.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/147.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/148.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/149.glb",
+   "clips": [
+    {
+     "name": "Attack",
+     "seconds": 2.2083332538604736,
+     "channels": 240,
+     "interpolation": {
+      "STEP": 49,
+      "LINEAR": 191
+     },
+     "moving": {
+      "translation": 5,
+      "rotation": 52
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.7083333134651184,
+     "channels": 240,
+     "interpolation": {
+      "STEP": 45,
+      "LINEAR": 195
+     },
+     "moving": {
+      "translation": 5,
+      "rotation": 52
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.5416667461395264,
+     "channels": 240,
+     "interpolation": {
+      "STEP": 46,
+      "LINEAR": 194
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 45
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 240,
+     "interpolation": {
+      "STEP": 44,
+      "LINEAR": 196
+     },
+     "moving": {
+      "translation": 2,
+      "rotation": 47
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.5833333730697632,
+     "channels": 240,
+     "interpolation": {
+      "STEP": 46,
+      "LINEAR": 194
+     },
+     "moving": {
+      "translation": 2,
+      "rotation": 53
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/150.glb",
+   "clips": [
+    {
+     "name": "Hurt",
+     "seconds": 0.7083333134651184,
+     "channels": 264,
+     "interpolation": {
+      "STEP": 193,
+      "LINEAR": 71
+     },
+     "moving": {
+      "translation": 13,
+      "rotation": 64
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 2.2083332538604736,
+     "channels": 264,
+     "interpolation": {
+      "STEP": 188,
+      "LINEAR": 76
+     },
+     "moving": {
+      "translation": 11,
+      "rotation": 65
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 264,
+     "interpolation": {
+      "STEP": 194,
+      "LINEAR": 70
+     },
+     "moving": {
+      "translation": 15,
+      "rotation": 55
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.625,
+     "channels": 264,
+     "interpolation": {
+      "STEP": 210,
+      "LINEAR": 54
+     },
+     "moving": {
+      "translation": 8,
+      "rotation": 46
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 3.0416667461395264,
+     "channels": 264,
+     "interpolation": {
+      "STEP": 211,
+      "LINEAR": 53
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 52
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "kanto/151.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "bulbasaur.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 3,
+     "interpolation": {
+      "LINEAR": 3
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 2
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 7,
+     "interpolation": {
+      "LINEAR": 7
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 6
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 7,
+     "interpolation": {
+      "LINEAR": 7
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 6
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "dragonite_flight.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_aide.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_biker.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.375,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_bill.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_blaine.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_blue.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_brock.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_bug_catcher.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_camper.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_channeler.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_clerk.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_cyclist_f.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.375,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_cyclist_m.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.375,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_elder.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_erika.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_giovanni_gym.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_kid.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_koga.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_misty.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_nurse.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_oak.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_resident.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_rocket.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_rocket_f.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_sabrina.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_surge.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_swimmer_f.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Swim",
+     "seconds": 1.375,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_swimmer_m.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Swim",
+     "seconds": 1.375,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "field_worker.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_ace_trainer_female.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 303,
+     "interpolation": {
+      "STEP": 296,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 303,
+     "interpolation": {
+      "STEP": 288,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 303,
+     "interpolation": {
+      "STEP": 288,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 303,
+     "interpolation": {
+      "STEP": 299,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_ace_trainer_male.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 270,
+     "interpolation": {
+      "STEP": 263,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 270,
+     "interpolation": {
+      "STEP": 255,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 270,
+     "interpolation": {
+      "STEP": 255,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 270,
+     "interpolation": {
+      "STEP": 266,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_agatha.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 447,
+     "interpolation": {
+      "STEP": 440,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 447,
+     "interpolation": {
+      "STEP": 432,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 447,
+     "interpolation": {
+      "STEP": 432,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 447,
+     "interpolation": {
+      "STEP": 443,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_archer.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 266,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 258,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 258,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 269,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_beauty.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 324,
+     "interpolation": {
+      "STEP": 317,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 324,
+     "interpolation": {
+      "STEP": 309,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 324,
+     "interpolation": {
+      "STEP": 309,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 324,
+     "interpolation": {
+      "STEP": 320,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_bill.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 279,
+     "interpolation": {
+      "STEP": 272,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 279,
+     "interpolation": {
+      "STEP": 264,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 279,
+     "interpolation": {
+      "STEP": 264,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 279,
+     "interpolation": {
+      "STEP": 275,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_bird_keeper.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 282,
+     "interpolation": {
+      "STEP": 275,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 282,
+     "interpolation": {
+      "STEP": 267,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 282,
+     "interpolation": {
+      "STEP": 267,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 282,
+     "interpolation": {
+      "STEP": 278,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_black_belt.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 288,
+     "interpolation": {
+      "STEP": 281,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 288,
+     "interpolation": {
+      "STEP": 273,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 288,
+     "interpolation": {
+      "STEP": 273,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 288,
+     "interpolation": {
+      "STEP": 284,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_blaine.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 339,
+     "interpolation": {
+      "STEP": 332,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 339,
+     "interpolation": {
+      "STEP": 324,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 339,
+     "interpolation": {
+      "STEP": 324,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 339,
+     "interpolation": {
+      "STEP": 335,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_blue.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 330,
+     "interpolation": {
+      "STEP": 322,
+      "LINEAR": 8
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 7
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 330,
+     "interpolation": {
+      "STEP": 326,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 330,
+     "interpolation": {
+      "STEP": 314,
+      "LINEAR": 16
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 15
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 330,
+     "interpolation": {
+      "STEP": 314,
+      "LINEAR": 16
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 15
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_brock.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 266,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 258,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 258,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 269,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_bruno.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 321,
+     "interpolation": {
+      "STEP": 314,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 321,
+     "interpolation": {
+      "STEP": 306,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 321,
+     "interpolation": {
+      "STEP": 306,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 321,
+     "interpolation": {
+      "STEP": 317,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_bug_catcher.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 303,
+     "interpolation": {
+      "STEP": 296,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 303,
+     "interpolation": {
+      "STEP": 288,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 303,
+     "interpolation": {
+      "STEP": 288,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 303,
+     "interpolation": {
+      "STEP": 299,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_burglar.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 291,
+     "interpolation": {
+      "STEP": 284,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 291,
+     "interpolation": {
+      "STEP": 276,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 291,
+     "interpolation": {
+      "STEP": 276,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 291,
+     "interpolation": {
+      "STEP": 287,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_camper.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 279,
+     "interpolation": {
+      "STEP": 272,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 279,
+     "interpolation": {
+      "STEP": 264,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 279,
+     "interpolation": {
+      "STEP": 264,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 279,
+     "interpolation": {
+      "STEP": 275,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_captain.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 279,
+     "interpolation": {
+      "STEP": 272,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 279,
+     "interpolation": {
+      "STEP": 264,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 279,
+     "interpolation": {
+      "STEP": 264,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 279,
+     "interpolation": {
+      "STEP": 275,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_channeler.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 417,
+     "interpolation": {
+      "STEP": 410,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 417,
+     "interpolation": {
+      "STEP": 402,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 417,
+     "interpolation": {
+      "STEP": 402,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 417,
+     "interpolation": {
+      "STEP": 413,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_chase.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 309,
+     "interpolation": {
+      "STEP": 301,
+      "LINEAR": 8
+     },
+     "moving": {
+      "rotation": 7,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 309,
+     "interpolation": {
+      "STEP": 293,
+      "LINEAR": 16
+     },
+     "moving": {
+      "rotation": 15,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 309,
+     "interpolation": {
+      "STEP": 293,
+      "LINEAR": 16
+     },
+     "moving": {
+      "rotation": 15,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 309,
+     "interpolation": {
+      "STEP": 305,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_clerk_female.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 315,
+     "interpolation": {
+      "STEP": 308,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 315,
+     "interpolation": {
+      "STEP": 300,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 315,
+     "interpolation": {
+      "STEP": 300,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 315,
+     "interpolation": {
+      "STEP": 311,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_clerk_male.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 318,
+     "interpolation": {
+      "STEP": 311,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 318,
+     "interpolation": {
+      "STEP": 303,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 318,
+     "interpolation": {
+      "STEP": 303,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 318,
+     "interpolation": {
+      "STEP": 314,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_collector_articuno.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_collector_pikachu.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_cook.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 306,
+     "interpolation": {
+      "STEP": 299,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 306,
+     "interpolation": {
+      "STEP": 291,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 306,
+     "interpolation": {
+      "STEP": 291,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 306,
+     "interpolation": {
+      "STEP": 302,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_elaine.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 354,
+     "interpolation": {
+      "STEP": 347,
+      "LINEAR": 7
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 6
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 354,
+     "interpolation": {
+      "STEP": 350,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 354,
+     "interpolation": {
+      "STEP": 339,
+      "LINEAR": 15
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 14
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 354,
+     "interpolation": {
+      "STEP": 339,
+      "LINEAR": 15
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 14
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_engineer.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 282,
+     "interpolation": {
+      "STEP": 275,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 282,
+     "interpolation": {
+      "STEP": 267,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 282,
+     "interpolation": {
+      "STEP": 267,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 282,
+     "interpolation": {
+      "STEP": 278,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_erika.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 369,
+     "interpolation": {
+      "STEP": 362,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 369,
+     "interpolation": {
+      "STEP": 354,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 369,
+     "interpolation": {
+      "STEP": 354,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 369,
+     "interpolation": {
+      "STEP": 365,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_fat.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 276,
+     "interpolation": {
+      "STEP": 269,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 276,
+     "interpolation": {
+      "STEP": 261,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 276,
+     "interpolation": {
+      "STEP": 261,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 276,
+     "interpolation": {
+      "STEP": 272,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_fisherman.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 306,
+     "interpolation": {
+      "STEP": 299,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 306,
+     "interpolation": {
+      "STEP": 291,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 306,
+     "interpolation": {
+      "STEP": 291,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 306,
+     "interpolation": {
+      "STEP": 302,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_gamer.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 306,
+     "interpolation": {
+      "STEP": 299,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 306,
+     "interpolation": {
+      "STEP": 291,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 306,
+     "interpolation": {
+      "STEP": 291,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 306,
+     "interpolation": {
+      "STEP": 302,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_gentleman.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 288,
+     "interpolation": {
+      "STEP": 281,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 288,
+     "interpolation": {
+      "STEP": 273,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 288,
+     "interpolation": {
+      "STEP": 273,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 288,
+     "interpolation": {
+      "STEP": 284,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_giovanni.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 266,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 258,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 258,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 269,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_green.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 333,
+     "interpolation": {
+      "STEP": 326,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 333,
+     "interpolation": {
+      "STEP": 318,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 333,
+     "interpolation": {
+      "STEP": 318,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 333,
+     "interpolation": {
+      "STEP": 329,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_guard.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 267,
+     "interpolation": {
+      "STEP": 260,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 267,
+     "interpolation": {
+      "STEP": 252,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 267,
+     "interpolation": {
+      "STEP": 252,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 267,
+     "interpolation": {
+      "STEP": 263,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_gym_guide.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 276,
+     "interpolation": {
+      "STEP": 269,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 276,
+     "interpolation": {
+      "STEP": 261,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 276,
+     "interpolation": {
+      "STEP": 261,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 276,
+     "interpolation": {
+      "STEP": 272,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_hiker.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 306,
+     "interpolation": {
+      "STEP": 298,
+      "LINEAR": 8
+     },
+     "moving": {
+      "rotation": 7,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 306,
+     "interpolation": {
+      "STEP": 290,
+      "LINEAR": 16
+     },
+     "moving": {
+      "rotation": 15,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 306,
+     "interpolation": {
+      "STEP": 290,
+      "LINEAR": 16
+     },
+     "moving": {
+      "rotation": 15,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 306,
+     "interpolation": {
+      "STEP": 302,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_james.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 291,
+     "interpolation": {
+      "STEP": 284,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 291,
+     "interpolation": {
+      "STEP": 276,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 291,
+     "interpolation": {
+      "STEP": 276,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 291,
+     "interpolation": {
+      "STEP": 287,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_jessie.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 321,
+     "interpolation": {
+      "STEP": 314,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 321,
+     "interpolation": {
+      "STEP": 306,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 321,
+     "interpolation": {
+      "STEP": 306,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 321,
+     "interpolation": {
+      "STEP": 317,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_juggler.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 348,
+     "interpolation": {
+      "STEP": 341,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 348,
+     "interpolation": {
+      "STEP": 333,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 348,
+     "interpolation": {
+      "STEP": 333,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 348,
+     "interpolation": {
+      "STEP": 344,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_koga.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 312,
+     "interpolation": {
+      "STEP": 305,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 312,
+     "interpolation": {
+      "STEP": 297,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 312,
+     "interpolation": {
+      "STEP": 297,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 312,
+     "interpolation": {
+      "STEP": 308,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_lance.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 363,
+     "interpolation": {
+      "STEP": 356,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 363,
+     "interpolation": {
+      "STEP": 348,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 363,
+     "interpolation": {
+      "STEP": 348,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 363,
+     "interpolation": {
+      "STEP": 359,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_lass.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 330,
+     "interpolation": {
+      "STEP": 323,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 330,
+     "interpolation": {
+      "STEP": 315,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 330,
+     "interpolation": {
+      "STEP": 315,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 330,
+     "interpolation": {
+      "STEP": 326,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_lorelei.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 363,
+     "interpolation": {
+      "STEP": 356,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 363,
+     "interpolation": {
+      "STEP": 348,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 363,
+     "interpolation": {
+      "STEP": 348,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 363,
+     "interpolation": {
+      "STEP": 359,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_lt_surge.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 266,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 258,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 258,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 269,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_mina.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 318,
+     "interpolation": {
+      "STEP": 310,
+      "LINEAR": 8
+     },
+     "moving": {
+      "rotation": 7,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 318,
+     "interpolation": {
+      "STEP": 302,
+      "LINEAR": 16
+     },
+     "moving": {
+      "rotation": 15,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 318,
+     "interpolation": {
+      "STEP": 302,
+      "LINEAR": 16
+     },
+     "moving": {
+      "rotation": 15,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 318,
+     "interpolation": {
+      "STEP": 314,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_misty.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 282,
+     "interpolation": {
+      "STEP": 275,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 282,
+     "interpolation": {
+      "STEP": 267,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 282,
+     "interpolation": {
+      "STEP": 267,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 282,
+     "interpolation": {
+      "STEP": 278,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_mother.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 309,
+     "interpolation": {
+      "STEP": 302,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 309,
+     "interpolation": {
+      "STEP": 294,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 309,
+     "interpolation": {
+      "STEP": 294,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 309,
+     "interpolation": {
+      "STEP": 305,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_mr_fuji.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 270,
+     "interpolation": {
+      "STEP": 263,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 270,
+     "interpolation": {
+      "STEP": 255,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 270,
+     "interpolation": {
+      "STEP": 255,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 270,
+     "interpolation": {
+      "STEP": 266,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_muscle.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 270,
+     "interpolation": {
+      "STEP": 263,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 270,
+     "interpolation": {
+      "STEP": 255,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 270,
+     "interpolation": {
+      "STEP": 255,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 270,
+     "interpolation": {
+      "STEP": 266,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_nurse_joy.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 324,
+     "interpolation": {
+      "STEP": 317,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 324,
+     "interpolation": {
+      "STEP": 309,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 324,
+     "interpolation": {
+      "STEP": 309,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 324,
+     "interpolation": {
+      "STEP": 320,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_oak.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 321,
+     "interpolation": {
+      "STEP": 314,
+      "LINEAR": 7
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 6
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 321,
+     "interpolation": {
+      "STEP": 317,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 321,
+     "interpolation": {
+      "STEP": 306,
+      "LINEAR": 15
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 14
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 321,
+     "interpolation": {
+      "STEP": 306,
+      "LINEAR": 15
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 14
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_officer_jenny.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 309,
+     "interpolation": {
+      "STEP": 302,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 309,
+     "interpolation": {
+      "STEP": 294,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 309,
+     "interpolation": {
+      "STEP": 294,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 309,
+     "interpolation": {
+      "STEP": 305,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_partner_eevee.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_picnicker.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 294,
+     "interpolation": {
+      "STEP": 287,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 294,
+     "interpolation": {
+      "STEP": 279,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 294,
+     "interpolation": {
+      "STEP": 279,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 294,
+     "interpolation": {
+      "STEP": 290,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_pikachu.glb",
+   "clips": [],
+   "locomotion": false,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_poke_maniac.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 276,
+     "interpolation": {
+      "STEP": 269,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 276,
+     "interpolation": {
+      "STEP": 261,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 276,
+     "interpolation": {
+      "STEP": 261,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 276,
+     "interpolation": {
+      "STEP": 272,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_president.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 276,
+     "interpolation": {
+      "STEP": 269,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 276,
+     "interpolation": {
+      "STEP": 261,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 276,
+     "interpolation": {
+      "STEP": 261,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 276,
+     "interpolation": {
+      "STEP": 272,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_psychic.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 387,
+     "interpolation": {
+      "STEP": 380,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 387,
+     "interpolation": {
+      "STEP": 372,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 387,
+     "interpolation": {
+      "STEP": 372,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 387,
+     "interpolation": {
+      "STEP": 383,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_punk_guy.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 285,
+     "interpolation": {
+      "STEP": 278,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 285,
+     "interpolation": {
+      "STEP": 270,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 285,
+     "interpolation": {
+      "STEP": 270,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 285,
+     "interpolation": {
+      "STEP": 281,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_red.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 321,
+     "interpolation": {
+      "STEP": 314,
+      "LINEAR": 7
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 6
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 321,
+     "interpolation": {
+      "STEP": 317,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 321,
+     "interpolation": {
+      "STEP": 306,
+      "LINEAR": 15
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 14
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 321,
+     "interpolation": {
+      "STEP": 306,
+      "LINEAR": 15
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 14
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_rocker.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 291,
+     "interpolation": {
+      "STEP": 284,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 291,
+     "interpolation": {
+      "STEP": 276,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 291,
+     "interpolation": {
+      "STEP": 276,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 291,
+     "interpolation": {
+      "STEP": 287,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_roughneck.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 270,
+     "interpolation": {
+      "STEP": 263,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 270,
+     "interpolation": {
+      "STEP": 255,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 270,
+     "interpolation": {
+      "STEP": 255,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 270,
+     "interpolation": {
+      "STEP": 266,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_sabrina.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 327,
+     "interpolation": {
+      "STEP": 320,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 327,
+     "interpolation": {
+      "STEP": 312,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 327,
+     "interpolation": {
+      "STEP": 312,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 327,
+     "interpolation": {
+      "STEP": 323,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_sailor.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 291,
+     "interpolation": {
+      "STEP": 284,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 291,
+     "interpolation": {
+      "STEP": 276,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 291,
+     "interpolation": {
+      "STEP": 276,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 291,
+     "interpolation": {
+      "STEP": 287,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_scientist.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 315,
+     "interpolation": {
+      "STEP": 308,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 315,
+     "interpolation": {
+      "STEP": 300,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 315,
+     "interpolation": {
+      "STEP": 300,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 315,
+     "interpolation": {
+      "STEP": 311,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_scientist_trainer.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 315,
+     "interpolation": {
+      "STEP": 308,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 315,
+     "interpolation": {
+      "STEP": 300,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 315,
+     "interpolation": {
+      "STEP": 300,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 315,
+     "interpolation": {
+      "STEP": 311,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_super_nerd.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 303,
+     "interpolation": {
+      "STEP": 296,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 303,
+     "interpolation": {
+      "STEP": 288,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 303,
+     "interpolation": {
+      "STEP": 288,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 303,
+     "interpolation": {
+      "STEP": 299,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_swimmer_female.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 267,
+     "interpolation": {
+      "STEP": 260,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 267,
+     "interpolation": {
+      "STEP": 252,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 267,
+     "interpolation": {
+      "STEP": 252,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 267,
+     "interpolation": {
+      "STEP": 263,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Swim",
+     "seconds": 1.375,
+     "channels": 267,
+     "interpolation": {
+      "STEP": 258,
+      "LINEAR": 9
+     },
+     "moving": {
+      "rotation": 8,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_swimmer_male.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 266,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 258,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 258,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 269,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Swim",
+     "seconds": 1.375,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 264,
+      "LINEAR": 9
+     },
+     "moving": {
+      "rotation": 8,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_tamer.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 333,
+     "interpolation": {
+      "STEP": 326,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 333,
+     "interpolation": {
+      "STEP": 318,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 333,
+     "interpolation": {
+      "STEP": 318,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 333,
+     "interpolation": {
+      "STEP": 329,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_team_rocket_grunt_female.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 300,
+     "interpolation": {
+      "STEP": 293,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 300,
+     "interpolation": {
+      "STEP": 285,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 300,
+     "interpolation": {
+      "STEP": 285,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 300,
+     "interpolation": {
+      "STEP": 296,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_team_rocket_grunt_male.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 266,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 258,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 258,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 273,
+     "interpolation": {
+      "STEP": 269,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_trace.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 303,
+     "interpolation": {
+      "STEP": 296,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 303,
+     "interpolation": {
+      "STEP": 288,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 303,
+     "interpolation": {
+      "STEP": 288,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 303,
+     "interpolation": {
+      "STEP": 299,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_warden.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 285,
+     "interpolation": {
+      "STEP": 278,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 285,
+     "interpolation": {
+      "STEP": 270,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 285,
+     "interpolation": {
+      "STEP": 270,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 285,
+     "interpolation": {
+      "STEP": 281,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "lets_go_youngster.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 282,
+     "interpolation": {
+      "STEP": 275,
+      "LINEAR": 7
+     },
+     "moving": {
+      "rotation": 6,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2083333730697632,
+     "channels": 282,
+     "interpolation": {
+      "STEP": 267,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.875,
+     "channels": 282,
+     "interpolation": {
+      "STEP": 267,
+      "LINEAR": 15
+     },
+     "moving": {
+      "rotation": 14,
+      "translation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.2083333730697632,
+     "channels": 282,
+     "interpolation": {
+      "STEP": 278,
+      "LINEAR": 4
+     },
+     "moving": {
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": false,
+   "five": false,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "pidgey.glb",
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 3,
+     "interpolation": {
+      "LINEAR": 3
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 2
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 7,
+     "interpolation": {
+      "LINEAR": 7
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 6
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 7,
+     "interpolation": {
+      "LINEAR": 7
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 6
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Fly",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "trainer.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.375,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  },
+  {
+   "path": "trainer_green.glb",
+   "clips": [
+    {
+     "name": "Walk",
+     "seconds": 1.0416666269302368,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7083333134651184,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.7916666865348816,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Hurt",
+     "seconds": 0.5833333134651184,
+     "channels": 5,
+     "interpolation": {
+      "LINEAR": 5
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 4
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Ride",
+     "seconds": 1.375,
+     "channels": 6,
+     "interpolation": {
+      "LINEAR": 6
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 5
+     },
+     "errors": [],
+     "valid_motion": true
+    },
+    {
+     "name": "Idle",
+     "seconds": 2.0416667461395264,
+     "channels": 2,
+     "interpolation": {
+      "LINEAR": 2
+     },
+     "moving": {
+      "translation": 1,
+      "rotation": 1
+     },
+     "errors": [],
+     "valid_motion": true
+    }
+   ],
+   "locomotion": true,
+   "battle": true,
+   "five": true,
+   "visual_certification": "unverified"
+  }
+ ]
+}

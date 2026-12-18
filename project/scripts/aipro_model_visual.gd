@@ -299,6 +299,9 @@ func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bound
 			_center_steps = _short_gait
 	_animation = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if _animation:
+		# Rigid node hierarchies cannot articulate through the procedural skeleton.
+		# Reuse their existing strike when no more specific action exists.
+		_native_strike = not _trainer_gait and _motion._joints.is_empty() and _animation.has_animation(&"Attack")
 		if path == "res://assets/aipro_3d/kanto/149.glb":
 			_native_strike = _animation.has_animation(&"Attack")
 			_keep_clips_in_place(_animation, "pm0149_00_00_78", "origin_67")
@@ -880,7 +883,7 @@ func pose(direction: Vector3, clip: StringName, delta: float, progress := -1.0) 
 	# 150's rest box reaches the tail tip. In the supplied clips the tail
 	# lifts and both feet start 29.5% above that anchor. Keep combat on the
 	# authored skeleton so a change of action never swaps its ground plane.
-	if _native_strike and clip in [&"Swipe", &"Lunge", &"Cast"]:
+	if _native_strike and clip in [&"Swipe", &"Lunge", &"Cast"] and not _animation.has_animation(clip):
 		clip = &"Attack"
 	elif _raised_tail_clips and not _animation.has_animation(clip):
 		clip = &"Idle"
@@ -897,20 +900,17 @@ func pose(direction: Vector3, clip: StringName, delta: float, progress := -1.0) 
 		const STANCE_SCALE := 1.396
 		_motion.scale = Vector3.ONE * STANCE_SCALE
 		_motion.position.y = -0.295 * STANCE_SCALE
-	if _clip != clip:
-		var blend_time := _clip_blend_time(_clip, clip)
-		var phase := -1.0
+	var changed := _clip != clip
+	var phase := -1.0
+	var blend_time := 0.0
+	if changed:
+		blend_time = _clip_blend_time(_clip, clip)
 		if clip == &"Idle" and progress < 0.0 and _trainer_gait:
 			phase = _idle_phase
-		if _field_gait and clip in [&"Walk", &"Run"] and _clip in [&"Walk", &"Run"]:
-			phase = _animation.current_animation_position / _animation.current_animation_length
+		if _field_gait and clip in [&"Walk", &"Run"] and _clip in [&"Walk", &"Run"] and _animation.is_playing():
+			phase = _animation.current_animation_position / maxf(_animation.current_animation_length, 0.00001)
 		_clip = clip
-		_animation.play(clip, blend_time, 0.0 if progress >= 0.0 else 1.0)
-		if phase >= 0.0:
-			_animation.seek(phase * _animation.current_animation_length)
-	if progress >= 0.0:
-		var length := _animation.get_animation(clip).length
-		_animation.seek(length * clampf(progress, 0.0, 1.0), true)
+	preload("res://scripts/clip_clock.gd").apply(_animation, clip, changed, blend_time, phase, progress)
 
 
 func _face(direction: Vector3, delta: float, response := 18.0) -> void:

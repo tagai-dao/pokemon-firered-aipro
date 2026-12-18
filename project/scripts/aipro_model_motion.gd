@@ -47,6 +47,9 @@ var _step_phase := 0.0
 var _step_weight := 0.0
 var _stepping := false
 var _paw_anchors := {}
+var _paw_release := {}
+var _drive := 0.0
+var _load_pitch := 0.0
 var _paw_pivot := 0.0
 var _paw_heading := 0.0
 var _cycle_distance := 1.10
@@ -57,6 +60,40 @@ var _stance_z := 0.0
 var _swing_pitch := 0.0
 var _webbed_feet := false
 
+
+# Analytic two-stage response to changes in gait. A constant speed has no
+# residual pitch, while braking naturally produces the opposite transient.
+func _transfer_load(target: float, delta: float) -> float:
+	if delta > 0.25:
+		_drive = target
+		_load_pitch = 0.0
+	else:
+		var decay := exp(-12.0 * delta)
+		var gap := target - _drive
+		_load_pitch = (_load_pitch + gap * 12.0 * delta) * decay
+		_drive = target - gap * decay
+	return 0.12 * _load_pitch
+
+
+# Keep corrections in world space through lift-off. Fade before midswing.
+func _support_offset(index: int, paw: Vector3, phase: float, pivot: float) -> Vector3:
+	if absf(phase) <= 0.25 and pivot < 0.25:
+		if not _paw_anchors.has(index):
+			_paw_anchors[index] = paw
+		var correction: Vector3 = _paw_anchors[index] - paw
+		# A warp must not pull a planted foot back toward the previous tile.
+		if correction.slide(Vector3.UP).length_squared() > 0.36:
+			_paw_anchors[index] = paw
+			_paw_release.erase(index)
+			return Vector3.ZERO
+		var offset := correction.slide(Vector3.UP).limit_length(0.14) * (1.0 - smoothstep(0.1, 0.25, pivot))
+		_paw_release[index] = offset
+		return offset
+	_paw_anchors.erase(index)
+	if phase > 0.25 and phase < 0.45 and pivot < 0.25:
+		return _paw_release.get(index, Vector3.ZERO) * (1.0 - smoothstep(0.25, 0.45, phase))
+	_paw_release.erase(index)
+	return Vector3.ZERO
 
 # 054 has numbered joints and attaches each foot directly to the thigh.
 # Use the roles resolved by bind() so the export prefixes don't matter.
@@ -455,6 +492,14 @@ func clear_pose() -> void:
 	if not _active:
 		return
 	_active = false
+	_drive = 0.0
+	_load_pitch = 0.0
+	_paw_anchors.clear()
+	_paw_release.clear()
+	_paw_pivot = 0.0
+	for leg in _legs:
+		leg.planted = false
+		leg.turn_offset = Vector3.ZERO
 	_stride_weight = 0.0
 	position = Vector3.ZERO
 	rotation = Vector3.ZERO
@@ -462,7 +507,7 @@ func clear_pose() -> void:
 	for joint in _joints:
 		joint.current = joint.rest
 		_skeleton.set_bone_pose_rotation(joint.index, joint.rest)
-		if _webbed_feet and joint.role == "foot":
+		if (_webbed_feet and joint.role == "foot") or joint.role == "step":
 			_skeleton.set_bone_pose_position(joint.index, _skeleton.get_bone_rest(joint.index).origin)
 
 
@@ -470,16 +515,22 @@ func clear_pose() -> void:
 func _attack_curve(t: float) -> float:
 	if t < 0.24:
 		var u := t / 0.24
-		return -0.32 * sin(u * PI)
+		return -0.32 * sin(u * PI) ** 2
 	elif t < 0.56:
 		var u := (t - 0.24) / 0.32
-		return sin(u * PI * 0.5)
+		return smoothstep(0.0, 1.0, u)
 	else:
 		var u := (t - 0.56) / 0.44
-		return cos(u * PI * 0.5) * exp(-1.6 * u)
+		return (1.0 - smoothstep(0.0, 1.0, u)) * exp(-2.4 * u * u)
 
 
 func update_pose(clip: StringName, delta: float, progress: float, distance := -1.0, center_steps := false) -> void:
+	if delta > 0.25:
+		_paw_anchors.clear()
+		_paw_release.clear()
+		for leg in _legs:
+			leg.planted = false
+			leg.turn_offset = Vector3.ZERO
 	_active = true
 	var running := clip == &"Run"
 	var moving := running or clip == &"Walk"
@@ -692,19 +743,26 @@ func update_pose(clip: StringName, delta: float, progress: float, distance := -1
 		target_rot = Vector3.ZERO
 		target_pos = Vector3.UP * 0.115 * _paw_pivot
 		stretch_y = 1.0
+	var load_pitch := _transfer_load(1.0 if running else (0.46 if moving else 0.0), delta)
+	if not paw_step and not flying and not striking and not hurting and _profile in [&"ground", &"biped"]:
+		target_rot.x += load_pitch
 	position = position.lerp(target_pos, root_blend)
 	rotation = rotation.lerp(target_rot, root_blend)
 	var inv_xz := 1.0 / sqrt(clampf(stretch_y, 0.82, 1.22))
 	scale = scale.lerp(Vector3(inv_xz, stretch_y, inv_xz), root_blend)
 	var bone_blend := 1.0 - exp(-(22.0 if striking or hurting else 16.0) * delta)
+	# Shared by every joint of this actor, including Web builds.
+	var biped_step := _profile == &"biped" and moving
+	var swing_cos := -cos(_phase) if biped_step else 0.0
+	var limb_response := 1.0 - exp(-(26.0 if running and not short_steps else 48.0) * delta) if biped_step else bone_blend
+	var arm_response := 1.0 - exp(-76.0 * delta) if short_steps else bone_blend
 	for joint in _joints:
 		if short_steps and joint.role in ["leg", "knee", "foot"]:
 			continue
 		var amount := 0.0
 		var stride := wave * float(joint.side)
 		# A planted leg travels toward the tail while its opposite clears the ground.
-		var biped_step := _profile == &"biped" and moving
-		var swing := maxf(0.0, -cos(_phase) * float(joint.side)) if biped_step else 0.0
+		var swing := maxf(0.0, swing_cos * float(joint.side)) if biped_step else 0.0
 		if biped_step and running:
 			# Accelerate through contact, easing out before the leg reverses.
 			stride *= 1.0 + 0.40 * (1.0 - stride * stride) * (1.0 - swing)
@@ -891,20 +949,17 @@ func update_pose(clip: StringName, delta: float, progress: float, distance := -1
 				rot_q = Quaternion.IDENTITY
 				var world: Transform3D = get_parent().global_transform
 				var paw := world * (frame * rest)
-				if absf(paw_phase) <= 0.25 and _paw_pivot < 0.25:
-					if not _paw_anchors.has(joint.index):
-						_paw_anchors[joint.index] = paw
-					var adjust: Vector3 = _paw_anchors[joint.index] - paw
-					rest += (world.basis * frame.basis).inverse() * adjust.slide(Vector3.UP).limit_length(0.14)
-				else:
-					_paw_anchors.erase(joint.index)
+				var offset := _support_offset(joint.index, paw, paw_phase, _paw_pivot)
+				if not offset.is_zero_approx():
+					rest += (world.basis * frame.basis).inverse() * offset
 			else:
 				_paw_anchors.erase(joint.index)
+				_paw_release.erase(joint.index)
 			_skeleton.set_bone_pose_position(joint.index,rest)
 		var target_q: Quaternion = (joint.neutral * rot_q).normalized()
-		var response := 1.0 - exp(-(26.0 if running and not short_steps else 48.0) * delta) if biped_step and joint.role in ["leg", "knee", "foot", "arm"] else bone_blend
+		var response := limb_response if biped_step and joint.role in ["leg", "knee", "foot", "arm"] else bone_blend
 		if short_steps and joint.role == "arm":
-			response = 1.0 - exp(-76.0 * delta)
+			response = arm_response
 		joint.current = (joint.current as Quaternion).slerp(target_q, response).normalized()
 		_skeleton.set_bone_pose_rotation(joint.index, joint.current)
 	if short_steps:

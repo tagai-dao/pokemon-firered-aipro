@@ -1,0 +1,518 @@
+﻿编号,角色,分类,状态,步,面A,面B,方向数,表面A,表面B,相对分离距离,独立面验证通过
+2,Ivysaur,分离后外露,Cast,25,2800,4090,3,Ivysaur#0:2800,Ivysaur#2:698,0.0028624853514947883,True
+2,Ivysaur,分离后外露,Hurt,10,2807,4084,2,Ivysaur#0:2807,Ivysaur#2:692,0.004066874188900336,True
+2,Ivysaur,分离后外露,Hurt,5,2800,4090,1,Ivysaur#0:2800,Ivysaur#2:698,0.004268178219186688,True
+2,Ivysaur,分离后外露,Hurt,15,2794,4101,4,Ivysaur#0:2794,Ivysaur#2:709,0.0019563831002728754,True
+2,Ivysaur,分离后外露,Hurt,20,2817,4084,3,Ivysaur#0:2817,Ivysaur#2:692,0.003403835140150151,True
+2,Ivysaur,分离后外露,Hurt,15,2807,4086,2,Ivysaur#0:2807,Ivysaur#2:694,0.002882665263574706,True
+5,Charmeleon,分离后外露,Run,5,4061,4234,2,Charmeleon#0:4061,Charmeleon#0:4234,0.0014302669723020834,True
+5,Charmeleon,分离后外露,Run,10,4059,4236,3,Charmeleon#0:4059,Charmeleon#0:4236,0.0012482724476977523,True
+5,Charmeleon,分离后外露,Hurt,20,2500,4610,3,Charmeleon#0:2500,Charmeleon#0:4610,0.0021623331703479573,True
+5,Charmeleon,分离后外露,Hurt,15,2501,4610,3,Charmeleon#0:2501,Charmeleon#0:4610,0.0020732047321378884,True
+5,Charmeleon,分离后外露,Hurt,20,2441,4609,2,Charmeleon#0:2441,Charmeleon#0:4609,0.0025312031747478495,True
+5,Charmeleon,分离后外露,Hurt,15,2481,4617,3,Charmeleon#0:2481,Charmeleon#0:4617,0.0011905864922893874,True
+7,Squirtle,分离后外露,Cast,20,4025,7732,4,Squirtle#0:4025,Squirtle#0:7732,0.0008620108772842074,True
+7,Squirtle,分离后外露,Cast,30,4030,7732,3,Squirtle#0:4030,Squirtle#0:7732,0.0009662277530290738,True
+7,Squirtle,分离后外露,Cast,30,3961,7740,6,Squirtle#0:3961,Squirtle#0:7740,0.0025344781219350638,True
+7,Squirtle,分离后外露,Cast,30,3964,7736,6,Squirtle#0:3964,Squirtle#0:7736,0.001312173126895512,True
+7,Squirtle,分离后外露,Cast,25,4031,7736,3,Squirtle#0:4031,Squirtle#0:7736,0.0019650984778325493,True
+7,Squirtle,分离后外露,Cast,30,3947,7747,6,Squirtle#0:3947,Squirtle#0:7747,0.000995317692119903,True
+7,Squirtle,分离后外露,Hurt,10,4018,7765,2,Squirtle#0:4018,Squirtle#0:7765,0.0013185160993253613,True
+7,Squirtle,分离后外露,Hurt,25,4020,7733,1,Squirtle#0:4020,Squirtle#0:7733,0.0014262376876930639,True
+7,Squirtle,分离后外露,Hurt,5,3947,7747,6,Squirtle#0:3947,Squirtle#0:7747,0.003507909636860322,True
+7,Squirtle,分离后外露,Hurt,5,3973,7729,4,Squirtle#0:3973,Squirtle#0:7729,0.0020499778896945577,True
+7,Squirtle,分离后外露,Hurt,25,4023,7729,4,Squirtle#0:4023,Squirtle#0:7729,0.0008197757869093545,True
+7,Squirtle,分离后外露,Hurt,10,3952,7743,6,Squirtle#0:3952,Squirtle#0:7743,0.002303387562973382,True
+7,Squirtle,分离后外露,Hurt,0,3961,7740,6,Squirtle#0:3961,Squirtle#0:7740,0.0026576625044533375,True
+7,Squirtle,分离后外露,Hurt,5,3964,7736,6,Squirtle#0:3964,Squirtle#0:7736,0.0031916109651145544,True
+7,Squirtle,分离后外露,Hurt,10,3963,7730,6,Squirtle#0:3963,Squirtle#0:7730,0.0015600475149467681,True
+7,Squirtle,分离后外露,Hurt,15,3939,8164,6,Squirtle#0:3939,Squirtle#0:8164,0.0012910197833124032,True
+7,Squirtle,分离后外露,Hurt,10,4023,7728,3,Squirtle#0:4023,Squirtle#0:7728,0.002394906922248776,True
+7,Squirtle,分离后外露,Hurt,10,3939,8166,5,Squirtle#0:3939,Squirtle#0:8166,0.0009337041074587179,True
+7,Squirtle,分离后外露,Hurt,15,3952,7746,5,Squirtle#0:3952,Squirtle#0:7746,0.0016707884865409068,True
+7,Squirtle,分离后外露,Hurt,10,3932,8170,5,Squirtle#0:3932,Squirtle#0:8170,0.0007558943399207231,True
+7,Squirtle,分离后外露,Hurt,15,4023,7727,3,Squirtle#0:4023,Squirtle#0:7727,0.0019241482319166498,True
+7,Squirtle,分离后外露,Hurt,10,3952,7740,5,Squirtle#0:3952,Squirtle#0:7740,0.0008330273761348771,True
+7,Squirtle,分离后外露,Hurt,10,3942,8166,5,Squirtle#0:3942,Squirtle#0:8166,0.0014310293908009115,True
+7,Squirtle,分离后外露,Hurt,20,3973,7730,5,Squirtle#0:3973,Squirtle#0:7730,0.0011046074889946456,True
+7,Squirtle,分离后外露,Hurt,5,3964,7730,7,Squirtle#0:3964,Squirtle#0:7730,0.0009297948477546287,True
+7,Squirtle,分离后外露,Hurt,10,4022,7733,2,Squirtle#0:4022,Squirtle#0:7733,0.0014054250257206273,True
+7,Squirtle,分离后外露,Hurt,15,3980,7729,4,Squirtle#0:3980,Squirtle#0:7729,0.0010223123776701142,True
+7,Squirtle,分离后外露,Hurt,10,3971,7730,6,Squirtle#0:3971,Squirtle#0:7730,0.0008534617229046478,True
+7,Squirtle,分离后外露,Hurt,10,4020,7765,2,Squirtle#0:4020,Squirtle#0:7765,0.0005271232177567797,True
+7,Squirtle,分离后外露,Hurt,15,4022,7728,2,Squirtle#0:4022,Squirtle#0:7728,0.00030062096985405127,True
+9,Blastoise,分离后外露,Run,15,1489,3816,3,Blastoise#1:1285,Blastoise#2:1834,0.0027690539854608523,True
+9,Blastoise,分离后外露,Run,15,1489,3813,3,Blastoise#1:1285,Blastoise#2:1831,0.001178420901252591,True
+9,Blastoise,分离后外露,Swipe,30,1488,3826,3,Blastoise#1:1284,Blastoise#2:1844,0.0029969186424440865,True
+9,Blastoise,分离后外露,Swipe,20,1481,3832,2,Blastoise#1:1277,Blastoise#2:1850,0.003939572705207185,True
+9,Blastoise,分离后外露,Swipe,25,1500,3811,2,Blastoise#1:1296,Blastoise#2:1829,0.0026470425608521764,True
+9,Blastoise,分离后外露,Swipe,15,1501,3806,1,Blastoise#1:1297,Blastoise#2:1824,0.001793789408179473,True
+9,Blastoise,分离后外露,Lunge,20,1488,3821,3,Blastoise#1:1284,Blastoise#2:1839,0.0042079560261538,True
+9,Blastoise,分离后外露,Lunge,0,1488,3820,3,Blastoise#1:1284,Blastoise#2:1838,0.003478187755483651,True
+9,Blastoise,分离后外露,Lunge,20,1481,3830,4,Blastoise#1:1277,Blastoise#2:1848,0.007059373608607056,True
+9,Blastoise,分离后外露,Lunge,15,3791,4653,2,Blastoise#2:1809,Blastoise#2:2671,0.0018199276803344394,True
+9,Blastoise,分离后外露,Lunge,0,1488,3826,4,Blastoise#1:1284,Blastoise#2:1844,0.003478187755483651,True
+9,Blastoise,分离后外露,Lunge,25,3785,4654,1,Blastoise#2:1803,Blastoise#2:2672,0.0038487675928726905,True
+9,Blastoise,分离后外露,Lunge,25,1500,3818,3,Blastoise#1:1296,Blastoise#2:1836,0.0018082679417397815,True
+9,Blastoise,分离后外露,Lunge,10,1497,3818,4,Blastoise#1:1293,Blastoise#2:1836,0.0037111968694411965,True
+9,Blastoise,分离后外露,Lunge,20,1481,3833,4,Blastoise#1:1277,Blastoise#2:1851,0.0026928716314158973,True
+9,Blastoise,分离后外露,Cast,5,4081,4624,2,Blastoise#2:2099,Blastoise#2:2642,0.004385852084212088,True
+9,Blastoise,分离后外露,Cast,5,1489,3816,3,Blastoise#1:1285,Blastoise#2:1834,0.0045783683066790955,True
+9,Blastoise,分离后外露,Cast,10,1488,3814,3,Blastoise#1:1284,Blastoise#2:1832,0.002895144910198113,True
+9,Blastoise,分离后外露,Cast,5,1500,3814,3,Blastoise#1:1296,Blastoise#2:1832,0.0027208990010971885,True
+9,Blastoise,分离后外露,Cast,5,1488,3813,3,Blastoise#1:1284,Blastoise#2:1831,0.002789672496649039,True
+9,Blastoise,分离后外露,Cast,0,3785,4654,1,Blastoise#2:1803,Blastoise#2:2672,0.00429301539768619,True
+9,Blastoise,分离后外露,Cast,5,4083,4622,2,Blastoise#2:2101,Blastoise#2:2640,0.004460830240999242,True
+9,Blastoise,分离后外露,Cast,25,668,4068,5,Blastoise#1:464,Blastoise#2:2086,0.003764262881163087,True
+9,Blastoise,分离后外露,Cast,0,1497,3814,3,Blastoise#1:1293,Blastoise#2:1832,0.0017046858544030466,True
+9,Blastoise,分离后外露,Cast,0,1500,3811,3,Blastoise#1:1296,Blastoise#2:1829,0.0014176343358380146,True
+9,Blastoise,分离后外露,Cast,15,1496,3811,1,Blastoise#1:1292,Blastoise#2:1829,0.004510094344678229,True
+9,Blastoise,分离后外露,Cast,25,1495,3811,1,Blastoise#1:1291,Blastoise#2:1829,0.0011538978981129608,True
+9,Blastoise,分离后外露,Cast,20,1494,3811,2,Blastoise#1:1290,Blastoise#2:1829,0.0021326582042950825,True
+9,Blastoise,分离后外露,Hurt,5,1489,3814,3,Blastoise#1:1285,Blastoise#2:1832,0.004576358442067675,True
+9,Blastoise,分离后外露,Hurt,10,3807,4650,2,Blastoise#2:1825,Blastoise#2:2668,0.001635188976431099,True
+9,Blastoise,分离后外露,Hurt,15,560,4331,8,Blastoise#1:356,Blastoise#2:2349,0.0021392163081747216,True
+9,Blastoise,分离后外露,Hurt,15,1489,3813,2,Blastoise#1:1285,Blastoise#2:1831,0.003568657229902878,True
+9,Blastoise,分离后外露,Hurt,20,3809,4650,1,Blastoise#2:1827,Blastoise#2:2668,0.005564580434700976,True
+9,Blastoise,分离后外露,Hurt,15,1481,3828,6,Blastoise#1:1277,Blastoise#2:1846,0.0035638951679161372,True
+9,Blastoise,分离后外露,Hurt,5,599,3835,5,Blastoise#1:395,Blastoise#2:1853,0.0042263299034084574,True
+9,Blastoise,分离后外露,Hurt,10,599,3832,5,Blastoise#1:395,Blastoise#2:1850,0.006081928706136964,True
+9,Blastoise,分离后外露,Hurt,15,1482,3825,2,Blastoise#1:1278,Blastoise#2:1843,0.005188365577246458,True
+9,Blastoise,分离后外露,Hurt,10,1481,3825,5,Blastoise#1:1277,Blastoise#2:1843,0.0022522785235144175,True
+9,Blastoise,分离后外露,Hurt,15,659,4057,6,Blastoise#1:455,Blastoise#2:2075,0.004043088074128734,True
+9,Blastoise,分离后外露,Hurt,5,560,4265,8,Blastoise#1:356,Blastoise#2:2283,0.002346678148275521,True
+9,Blastoise,分离后外露,Hurt,20,1491,3813,1,Blastoise#1:1287,Blastoise#2:1831,0.003013621544736568,True
+9,Blastoise,分离后外露,Hurt,15,1491,3814,3,Blastoise#1:1287,Blastoise#2:1832,0.0004725182795917598,True
+9,Blastoise,分离后外露,IdleReturn,25,592,4325,2,Blastoise#1:388,Blastoise#2:2343,0.005223264942484862,True
+9,Blastoise,分离后外露,IdleReturn,15,586,4319,2,Blastoise#1:382,Blastoise#2:2337,0.0017394160924710863,True
+9,Blastoise,分离后外露,IdleReturn,20,665,4131,2,Blastoise#1:461,Blastoise#2:2149,0.004143088659978122,True
+9,Blastoise,分离后外露,IdleReturn,0,691,4264,3,Blastoise#1:487,Blastoise#2:2282,0.0012204550613672549,True
+9,Blastoise,分离后外露,IdleReturn,0,710,3572,3,Blastoise#1:506,Blastoise#2:1590,0.003468472501777182,True
+9,Blastoise,分离后外露,IdleReturn,0,3595,4614,1,Blastoise#2:1613,Blastoise#2:2632,0.0011151201367186837,True
+9,Blastoise,分离后外露,IdleReturn,5,3593,4614,1,Blastoise#2:1611,Blastoise#2:2632,0.0009125125449258456,True
+21,Spearow,分离后外露,IdleReturn,10,1768,3090,2,Spearow#0:1768,Spearow#2:246,0.0029305051251939194,True
+21,Spearow,分离后外露,IdleReturn,10,914,3090,5,Spearow#0:914,Spearow#2:246,0.0026686449145362787,True
+21,Spearow,分离后外露,IdleReturn,15,915,3090,5,Spearow#0:915,Spearow#2:246,0.003926565427227331,True
+21,Spearow,分离后外露,IdleReturn,10,911,3090,2,Spearow#0:911,Spearow#2:246,0.0005110339807567958,True
+21,Spearow,分离后外露,IdleReturn,20,912,3090,4,Spearow#0:912,Spearow#2:246,0.003927098192659554,True
+21,Spearow,分离后外露,IdleReturn,15,913,3090,5,Spearow#0:913,Spearow#2:246,0.003926565427227331,True
+27,Sandshrew,分离后外露,Hurt,10,3308,4871,7,Sandshrew#0:3308,Sandshrew_Roll#0:921,0.0024256795262334505,True
+28,Sandslash,分离后外露,Hurt,15,3442,5121,1,Sandslash#2:214,Sandslash#2:1893,0.0029367281262494896,True
+28,Sandslash,分离后外露,Hurt,20,3442,5082,2,Sandslash#2:214,Sandslash#2:1854,0.005579863172847669,True
+34,Nidoking,分离后外露,Cast,20,901,1150,1,Nidoking#0:901,Nidoking#0:1150,0.0026435904530806484,True
+34,Nidoking,分离后外露,Cast,10,901,5555,2,Nidoking#0:901,Nidoking#2:2201,0.002387064235977872,True
+34,Nidoking,分离后外露,Hurt,15,910,1150,2,Nidoking#0:910,Nidoking#0:1150,0.0009937309051978053,True
+36,Clefable,分离后外露,Hurt,20,426,4424,2,Clefable#0:426,Clefable#0:4424,0.0018568859821959023,True
+36,Clefable,分离后外露,Hurt,10,430,4431,1,Clefable#0:430,Clefable#0:4431,0.0035580945442832616,True
+47,Parasect,分离后外露,Hurt,5,2395,4766,5,Parasect#0:2395,Parasect#1:374,0.0022089615222083037,True
+47,Parasect,分离后外露,Hurt,15,2174,4761,5,Parasect#0:2174,Parasect#1:369,0.003193188286053636,True
+47,Parasect,分离后外露,Hurt,15,2393,4766,5,Parasect#0:2393,Parasect#1:374,0.0037086482218449844,True
+47,Parasect,分离后外露,Hurt,25,2176,4761,5,Parasect#0:2176,Parasect#1:369,0.0032831315644511203,True
+47,Parasect,分离后外露,Hurt,10,2388,4766,6,Parasect#0:2388,Parasect#1:374,0.004517130840992175,True
+47,Parasect,分离后外露,Hurt,5,2161,4761,7,Parasect#0:2161,Parasect#1:369,0.004404409275916563,True
+47,Parasect,分离后外露,Hurt,15,2160,4761,6,Parasect#0:2160,Parasect#1:369,0.0009588863968795426,True
+47,Parasect,分离后外露,IdleReturn,5,2317,4765,3,Parasect#0:2317,Parasect#1:373,0.002286031587803343,True
+48,Venonat,分离后外露,Lunge,15,807,2575,4,Venonat#0:807,Venonat#0:2575,0.003756044761314489,True
+48,Venonat,分离后外露,Cast,5,1735,2261,5,Venonat#0:1735,Venonat#0:2261,0.0031357417331263934,True
+48,Venonat,分离后外露,Hurt,20,809,2575,4,Venonat#0:809,Venonat#0:2575,0.0005961300112504673,True
+52,Meowth,分离后外露,Hurt,10,1577,4995,1,Meowth#1:1385,Meowth#1:4803,0.004213320275567222,True
+52,Meowth,分离后外露,Hurt,10,3050,3086,1,Meowth#1:2858,Meowth#1:2894,0.004212261530492327,True
+58,Growlithe,分离后外露,Hurt,10,4095,4448,4,Growlithe#0:4095,Growlithe#1:170,0.0036923234306100593,True
+58,Growlithe,分离后外露,Hurt,10,3917,4424,4,Growlithe#0:3917,Growlithe#1:146,0.0036953386776699456,True
+59,Arcanine,分离后外露,Hurt,10,2424,5115,3,Arcanine#0:2424,Arcanine#2:767,0.002004117919653532,True
+59,Arcanine,分离后外露,Hurt,15,2424,5114,3,Arcanine#0:2424,Arcanine#2:766,0.0013195499058208232,True
+59,Arcanine,分离后外露,Hurt,15,2424,5116,4,Arcanine#0:2424,Arcanine#2:768,0.005186731283490933,True
+61,Poliwhirl,分离后外露,Hurt,20,421,3479,1,Poliwhirl#0:421,Poliwhirl#0:3479,0.004389507004090925,True
+61,Poliwhirl,分离后外露,Hurt,20,975,2628,1,Poliwhirl#0:975,Poliwhirl#0:2628,0.00438793309168299,True
+64,Kadabra,分离后外露,Cast,10,1913,3424,3,KadabraF#1:447,KadabraF#1:1958,0.0016021120056984501,True
+64,Kadabra,分离后外露,Cast,15,1915,3424,5,KadabraF#1:449,KadabraF#1:1958,0.0015451939068426865,True
+65,Alakazam,分离后外露,Lunge,5,1038,3842,6,AlakazamF#0:1038,AlakazamF#0:3842,0.0036186405058071056,True
+65,Alakazam,分离后外露,Lunge,20,1046,3873,6,AlakazamF#0:1046,AlakazamF#0:3873,0.004160758488483662,True
+65,Alakazam,分离后外露,Lunge,5,1034,3845,6,AlakazamF#0:1034,AlakazamF#0:3845,0.006024339971553577,True
+65,Alakazam,分离后外露,Lunge,10,1034,3931,5,AlakazamF#0:1034,AlakazamF#0:3931,0.004611949775380607,True
+65,Alakazam,分离后外露,Lunge,10,1038,3843,6,AlakazamF#0:1038,AlakazamF#0:3843,0.0016281696498076136,True
+65,Alakazam,分离后外露,Hurt,20,157,3723,6,AlakazamF#0:157,AlakazamF#0:3723,0.0044578697142968965,True
+65,Alakazam,分离后外露,Hurt,20,149,4035,5,AlakazamF#0:149,AlakazamF#0:4035,0.007180649284022762,True
+65,Alakazam,分离后外露,Hurt,15,157,3721,6,AlakazamF#0:157,AlakazamF#0:3721,0.004639647072551899,True
+65,Alakazam,分离后外露,Hurt,25,149,4033,6,AlakazamF#0:149,AlakazamF#0:4033,0.005812044345157556,True
+65,Alakazam,分离后外露,Hurt,20,162,4498,3,AlakazamF#0:162,AlakazamF#0:4498,0.0034164820467806113,True
+65,Alakazam,分离后外露,IdleReturn,30,151,3725,5,AlakazamF#0:151,AlakazamF#0:3725,0.004152346401704055,True
+65,Alakazam,分离后外露,IdleReturn,20,162,3732,5,AlakazamF#0:162,AlakazamF#0:3732,0.0071508499379256685,True
+65,Alakazam,分离后外露,IdleReturn,20,157,3727,5,AlakazamF#0:157,AlakazamF#0:3727,0.006206820492076997,True
+65,Alakazam,分离后外露,IdleReturn,15,149,3698,6,AlakazamF#0:149,AlakazamF#0:3698,0.008560727846854592,True
+65,Alakazam,分离后外露,IdleReturn,25,158,3731,3,AlakazamF#0:158,AlakazamF#0:3731,0.006213357643895325,True
+65,Alakazam,分离后外露,IdleReturn,0,157,3725,6,AlakazamF#0:157,AlakazamF#0:3725,0.005735833978967186,True
+65,Alakazam,分离后外露,IdleReturn,30,137,4033,3,AlakazamF#0:137,AlakazamF#0:4033,0.007052336505989559,True
+65,Alakazam,分离后外露,IdleReturn,15,151,3706,5,AlakazamF#0:151,AlakazamF#0:3706,0.006317121922523783,True
+65,Alakazam,分离后外露,IdleReturn,10,139,4033,5,AlakazamF#0:139,AlakazamF#0:4033,0.004389745089562321,True
+65,Alakazam,分离后外露,IdleReturn,30,139,3698,6,AlakazamF#0:139,AlakazamF#0:3698,0.0055076558819558315,True
+65,Alakazam,分离后外露,IdleReturn,30,149,3706,6,AlakazamF#0:149,AlakazamF#0:3706,0.003300855044535796,True
+65,Alakazam,分离后外露,IdleReturn,30,157,3728,5,AlakazamF#0:157,AlakazamF#0:3728,0.003788843234843072,True
+65,Alakazam,分离后外露,IdleReturn,0,151,3705,5,AlakazamF#0:151,AlakazamF#0:3705,0.0032657213288416714,True
+65,Alakazam,分离后外露,IdleReturn,0,149,3699,6,AlakazamF#0:149,AlakazamF#0:3699,0.004896734667520165,True
+65,Alakazam,分离后外露,IdleReturn,10,162,3731,5,AlakazamF#0:162,AlakazamF#0:3731,0.0037771289208520147,True
+65,Alakazam,分离后外露,IdleReturn,30,151,3727,5,AlakazamF#0:151,AlakazamF#0:3727,0.003065420843893404,True
+65,Alakazam,分离后外露,IdleReturn,30,149,3705,6,AlakazamF#0:149,AlakazamF#0:3705,0.004981044026674796,True
+65,Alakazam,分离后外露,IdleReturn,30,139,3699,6,AlakazamF#0:139,AlakazamF#0:3699,0.002574828351649287,True
+65,Alakazam,分离后外露,IdleReturn,15,137,4032,4,AlakazamF#0:137,AlakazamF#0:4032,0.0013339318155397126,True
+65,Alakazam,分离后外露,IdleReturn,20,138,4031,3,AlakazamF#0:138,AlakazamF#0:4031,0.0008320583351370079,True
+68,Machamp,分离后外露,Hurt,5,1671,5274,1,Machamp#0:1671,Machamp#1:2207,0.001888066316305386,True
+68,Machamp,分离后外露,Hurt,5,2260,4055,1,Machamp#0:2260,Machamp#1:988,0.0018896441586318024,True
+68,Machamp,分离后外露,Hurt,20,3743,4772,1,Machamp#1:676,Machamp#1:1705,0.0013334635760851956,True
+68,Machamp,分离后外露,Hurt,20,3745,4765,1,Machamp#1:678,Machamp#1:1698,0.0016201465348834496,True
+68,Machamp,分离后外露,Hurt,20,3717,4679,8,Machamp#1:650,Machamp#1:1612,0.0007744701330542466,True
+68,Machamp,分离后外露,Hurt,20,3327,5383,8,Machamp#1:260,Machamp#1:2316,0.0007732282854641436,True
+73,Tentacruel,分离后外露,Swipe,10,2226,2286,1,Tentacruel#1:198,Tentacruel#1:258,0.0020983557991767444,True
+73,Tentacruel,分离后外露,Swipe,15,2231,2294,6,Tentacruel#1:203,Tentacruel#1:266,0.0041479364221084876,True
+73,Tentacruel,分离后外露,Swipe,15,2049,2472,4,Tentacruel#1:21,Tentacruel#1:444,0.004435738541275249,True
+73,Tentacruel,分离后外露,Swipe,15,2233,2293,6,Tentacruel#1:205,Tentacruel#1:265,0.0046137862559045475,True
+73,Tentacruel,分离后外露,Swipe,10,2043,2473,3,Tentacruel#1:15,Tentacruel#1:445,0.004917931484444004,True
+73,Tentacruel,分离后外露,Swipe,15,2053,2455,2,Tentacruel#1:25,Tentacruel#1:427,0.0025707950596234146,True
+73,Tentacruel,分离后外露,Swipe,20,2041,2476,5,Tentacruel#1:13,Tentacruel#1:448,0.005687428869594304,True
+73,Tentacruel,分离后外露,Swipe,15,2052,2458,2,Tentacruel#1:24,Tentacruel#1:430,0.005135119493705844,True
+73,Tentacruel,分离后外露,Swipe,20,2043,2472,3,Tentacruel#1:15,Tentacruel#1:444,0.00010034998072961786,True
+73,Tentacruel,分离后外露,Swipe,20,2233,2294,4,Tentacruel#1:205,Tentacruel#1:266,0.00010157002222532461,True
+73,Tentacruel,分离后外露,Swipe,10,2052,2455,1,Tentacruel#1:24,Tentacruel#1:427,0.00010023051379179671,True
+73,Tentacruel,分离后外露,Cast,5,2236,2283,6,Tentacruel#1:208,Tentacruel#1:255,0.002696463399820701,True
+73,Tentacruel,分离后外露,Cast,10,2241,2278,6,Tentacruel#1:213,Tentacruel#1:250,0.00110328200598713,True
+73,Tentacruel,分离后外露,Cast,15,2241,2283,6,Tentacruel#1:213,Tentacruel#1:255,0.0001016417236321567,True
+73,Tentacruel,分离后外露,IdleReturn,10,2231,2294,6,Tentacruel#1:203,Tentacruel#1:266,0.004667947779353247,True
+73,Tentacruel,分离后外露,IdleReturn,10,2233,2293,6,Tentacruel#1:205,Tentacruel#1:265,0.005233328525239865,True
+73,Tentacruel,分离后外露,IdleReturn,15,2043,2473,3,Tentacruel#1:15,Tentacruel#1:445,0.005057789374987873,True
+73,Tentacruel,分离后外露,IdleReturn,5,2041,2476,4,Tentacruel#1:13,Tentacruel#1:448,0.005431682843550129,True
+73,Tentacruel,分离后外露,IdleReturn,10,2233,2294,6,Tentacruel#1:205,Tentacruel#1:266,0.00010141757484692399,True
+75,Graveler,分离后外露,Hurt,10,948,3015,2,Graveler#1:804,Graveler#2:461,0.0035062112302478555,True
+75,Graveler,分离后外露,Hurt,10,1575,4315,5,Graveler#1:1431,Graveler#2:1761,0.005948403544275906,True
+76,Golem,分离后外露,Hurt,5,95,859,3,Golem#0:95,Golem#0:859,0.0030506604952793993,True
+76,Golem,分离后外露,Hurt,5,1443,1864,1,Golem#0:1443,Golem#0:1864,0.003051772479125848,True
+76,Golem,分离后外露,Hurt,15,1445,1865,1,Golem#0:1445,Golem#0:1865,0.0031202273142496777,True
+76,Golem,分离后外露,Hurt,15,97,779,1,Golem#0:97,Golem#0:779,0.0031191647198483734,True
+76,Golem,分离后外露,Hurt,15,1443,1868,1,Golem#0:1443,Golem#0:1868,0.0024742447694747084,True
+76,Golem,分离后外露,Hurt,15,95,860,2,Golem#0:95,Golem#0:860,0.002473213942287777,True
+84,Doduo,分离后外露,Swipe,15,5075,5112,3,DoduoF#1:65,DoduoF#1:102,0.0007018558679047285,True
+84,Doduo,分离后外露,Swipe,30,5087,5092,5,DoduoF#1:77,DoduoF#1:82,0.0021023804300287323,True
+84,Doduo,分离后外露,Swipe,30,5076,5111,3,DoduoF#1:66,DoduoF#1:101,0.0027136611820287038,True
+84,Doduo,分离后外露,Swipe,20,5074,5112,2,DoduoF#1:64,DoduoF#1:102,0.0020951646324281073,True
+84,Doduo,分离后外露,Swipe,25,4942,5087,4,DoduoF#0:4942,DoduoF#1:77,0.0037953843884025646,True
+84,Doduo,分离后外露,Swipe,30,5079,5119,4,DoduoF#1:69,DoduoF#1:109,0.00402365180758125,True
+84,Doduo,分离后外露,Swipe,30,5079,5117,3,DoduoF#1:69,DoduoF#1:107,0.002127895885202071,True
+84,Doduo,分离后外露,Swipe,20,5075,5117,4,DoduoF#1:65,DoduoF#1:107,0.00126456667738187,True
+84,Doduo,分离后外露,Lunge,20,5076,5111,2,DoduoF#1:66,DoduoF#1:101,0.0016882110866242809,True
+84,Doduo,分离后外露,Lunge,10,4183,5111,2,DoduoF#0:4183,DoduoF#1:101,0.002401261743652667,True
+84,Doduo,分离后外露,Lunge,0,5074,5112,2,DoduoF#1:64,DoduoF#1:102,0.004079520712848005,True
+84,Doduo,分离后外露,Lunge,5,5079,5119,4,DoduoF#1:69,DoduoF#1:109,0.004399933928549469,True
+84,Doduo,分离后外露,Lunge,0,5075,5112,2,DoduoF#1:65,DoduoF#1:102,0.0034269070916311452,True
+84,Doduo,分离后外露,Lunge,0,4942,5087,6,DoduoF#0:4942,DoduoF#1:77,0.0024573993681177952,True
+84,Doduo,分离后外露,Lunge,10,5079,5117,4,DoduoF#1:69,DoduoF#1:107,0.0037907501154995893,True
+84,Doduo,分离后外露,Lunge,20,5076,5112,3,DoduoF#1:66,DoduoF#1:102,0.0018643859689494576,True
+84,Doduo,分离后外露,Lunge,10,3929,4942,5,DoduoF#0:3929,DoduoF#0:4942,0.0018470725426133546,True
+85,Dodrio,分离后外露,Swipe,20,4840,5140,2,DodrioF_baked#0:4840,DodrioF_baked#0:5140,0.003261984183074652,True
+104,Cubone,分离后外露,Lunge,5,1205,4651,1,Cubone#1:1125,Cubone#1:4571,0.003828552611639112,True
+104,Cubone,分离后外露,Hurt,5,1243,3388,3,Cubone#1:1163,Cubone#1:3308,0.004493714310661558,True
+104,Cubone,分离后外露,Hurt,10,100,3937,4,Cubone#1:20,Cubone#1:3857,0.0031338744064759636,True
+104,Cubone,分离后外露,Hurt,20,92,3937,2,Cubone#1:12,Cubone#1:3857,0.002350756588097293,True
+104,Cubone,分离后外露,Hurt,15,367,3944,5,Cubone#1:287,Cubone#1:3864,0.003088037586060257,True
+104,Cubone,分离后外露,Hurt,20,368,3938,3,Cubone#1:288,Cubone#1:3858,0.0024421114206211168,True
+104,Cubone,分离后外露,Hurt,10,368,3944,4,Cubone#1:288,Cubone#1:3864,0.0024444800806248486,True
+104,Cubone,分离后外露,Hurt,20,4149,4465,1,Cubone#1:4069,Cubone#1:4385,0.0010027984228280946,True
+104,Cubone,分离后外露,Hurt,20,2619,3912,1,Cubone#1:2539,Cubone#1:3832,0.0010098872655977087,True
+104,Cubone,分离后外露,Hurt,15,1869,3410,1,Cubone#1:1789,Cubone#1:3330,0.002610679814973957,True
+104,Cubone,分离后外露,Hurt,10,99,3937,2,Cubone#1:19,Cubone#1:3857,0.0020049115093620853,True
+115,Kangaskhan,分离后外露,Hurt,15,1915,2805,2,Kangaskhan#0:1915,Kangaskhan#0:2805,0.004992875807967164,True
+115,Kangaskhan,分离后外露,Hurt,15,1282,1663,2,Kangaskhan#0:1282,Kangaskhan#0:1663,0.004990176218185823,True
+115,Kangaskhan,分离后外露,Hurt,20,1922,2786,2,Kangaskhan#0:1922,Kangaskhan#0:2786,0.003439061211513102,True
+115,Kangaskhan,分离后外露,Hurt,20,1270,1660,2,Kangaskhan#0:1270,Kangaskhan#0:1660,0.003440091595703069,True
+122,Mr. Mime,分离后外露,Swipe,30,646,4879,3,MrMime#1:406,MrMime#1:4639,0.0042436548623277295,True
+122,Mr. Mime,分离后外露,Lunge,20,646,4879,3,MrMime#1:406,MrMime#1:4639,0.0035029606167939382,True
+122,Mr. Mime,分离后外露,Lunge,0,2657,4565,3,MrMime#1:2417,MrMime#1:4325,0.005434133040499974,True
+122,Mr. Mime,分离后外露,Lunge,15,2561,4661,3,MrMime#1:2321,MrMime#1:4421,0.0034302773907400807,True
+122,Mr. Mime,分离后外露,Cast,0,646,4879,4,MrMime#1:406,MrMime#1:4639,0.004342529131755978,True
+122,Mr. Mime,分离后外露,Cast,0,2657,4569,3,MrMime#1:2417,MrMime#1:4329,0.0032117165873633215,True
+122,Mr. Mime,分离后外露,Cast,15,2657,4565,4,MrMime#1:2417,MrMime#1:4325,0.0004346101311394318,True
+122,Mr. Mime,分离后外露,Cast,0,127,533,2,MrMime#0:127,MrMime#1:293,0.0036059731522936917,True
+122,Mr. Mime,分离后外露,Cast,5,237,546,1,MrMime#0:237,MrMime#1:306,0.002914497715121619,True
+122,Mr. Mime,分离后外露,Hurt,10,2658,4581,2,MrMime#1:2418,MrMime#1:4341,0.0028288402940805095,True
+122,Mr. Mime,分离后外露,Hurt,10,2569,4661,3,MrMime#1:2329,MrMime#1:4421,0.0034176323510063775,True
+122,Mr. Mime,分离后外露,Hurt,10,2574,4664,2,MrMime#1:2334,MrMime#1:4424,0.0010518755309451536,True
+122,Mr. Mime,分离后外露,Hurt,10,2668,4581,3,MrMime#1:2428,MrMime#1:4341,0.002690634688843266,True
+122,Mr. Mime,分离后外露,IdleReturn,0,2657,4581,3,MrMime#1:2417,MrMime#1:4341,0.0019525726026092581,True
+126,Magmar,分离后外露,Hurt,10,5084,7840,1,Object_6#0:382,Object_6#0:3138,0.001887046903470869,True
+126,Magmar,分离后外露,Hurt,10,7840,7972,1,Object_6#0:3138,Object_6#0:3270,0.001887046903470869,True
+126,Magmar,分离后外露,Hurt,5,4951,5077,1,Object_6#0:249,Object_6#0:375,0.0014230061142551278,True
+126,Magmar,分离后外露,Hurt,5,5077,7839,1,Object_6#0:375,Object_6#0:3137,0.0014230061142551278,True
+126,Magmar,分离后外露,Hurt,5,4925,5071,1,Object_6#0:223,Object_6#0:369,0.00151417668868433,True
+126,Magmar,分离后外露,Hurt,5,5071,7813,1,Object_6#0:369,Object_6#0:3111,0.00151417668868433,True
+145,Zapdos,分离后外露,Swipe,15,4256,4515,1,Zapdos#0:4256,Zapdos#1:185,0.000644742605229273,True
+145,Zapdos,分离后外露,Swipe,20,4252,4515,3,Zapdos#0:4252,Zapdos#1:185,0.0012426056670701573,True
+145,Zapdos,分离后外露,Swipe,15,4255,4515,2,Zapdos#0:4255,Zapdos#1:185,0.0010843406398854908,True
+145,Zapdos,分离后外露,Cast,20,3887,4837,1,Zapdos#0:3887,Zapdos#1:507,0.004831437135188306,True
+145,Zapdos,分离后外露,Cast,15,3888,4761,3,Zapdos#0:3888,Zapdos#1:431,0.003642865588691749,True
+145,Zapdos,分离后外露,Cast,20,3896,4762,2,Zapdos#0:3896,Zapdos#1:432,0.004717872964672285,True
+145,Zapdos,分离后外露,Cast,25,3888,4838,6,Zapdos#0:3888,Zapdos#1:508,0.003735231281085552,True
+145,Zapdos,分离后外露,Cast,15,3888,4840,3,Zapdos#0:3888,Zapdos#1:510,0.001994291438622728,True
+145,Zapdos,分离后外露,Cast,15,3891,4836,2,Zapdos#0:3891,Zapdos#1:506,0.0033311808201974893,True
+145,Zapdos,分离后外露,Cast,20,3891,4828,2,Zapdos#0:3891,Zapdos#1:498,0.0008279998311661376,True
+145,Zapdos,分离后外露,Cast,15,3887,4759,5,Zapdos#0:3887,Zapdos#1:429,0.0036442141187839477,True
+145,Zapdos,分离后外露,Cast,20,3897,4840,4,Zapdos#0:3897,Zapdos#1:510,0.0058466423360679,True
+145,Zapdos,分离后外露,Cast,0,3887,4840,1,Zapdos#0:3887,Zapdos#1:510,0.0013339680607082646,True
+145,Zapdos,分离后外露,Cast,10,3892,4837,1,Zapdos#0:3892,Zapdos#1:507,0.0064892959704918995,True
+145,Zapdos,分离后外露,Cast,15,3892,4759,3,Zapdos#0:3892,Zapdos#1:429,0.0033961434660274696,True
+145,Zapdos,分离后外露,Cast,25,3887,4761,3,Zapdos#0:3887,Zapdos#1:431,0.0012061799524070314,True
+145,Zapdos,分离后外露,Cast,0,3888,4841,4,Zapdos#0:3888,Zapdos#1:511,0.004171791590686743,True
+145,Zapdos,分离后外露,Cast,15,3890,4836,5,Zapdos#0:3890,Zapdos#1:506,0.006066205383594419,True
+145,Zapdos,分离后外露,Cast,10,3892,4761,3,Zapdos#0:3892,Zapdos#1:431,0.0010566614186562383,True
+145,Zapdos,分离后外露,Cast,15,3889,4761,1,Zapdos#0:3889,Zapdos#1:431,0.002896605196930982,True
+145,Zapdos,分离后外露,Cast,25,3889,4838,4,Zapdos#0:3889,Zapdos#1:508,0.0034452968073702913,True
+145,Zapdos,分离后外露,Cast,20,3899,4840,4,Zapdos#0:3899,Zapdos#1:510,0.004607732318216732,True
+145,Zapdos,分离后外露,Cast,10,3891,4761,1,Zapdos#0:3891,Zapdos#1:431,0.003582020139608476,True
+145,Zapdos,分离后外露,Cast,25,3888,4749,1,Zapdos#0:3888,Zapdos#1:419,0.0034593582057148714,True
+145,Zapdos,分离后外露,Cast,5,3890,4838,4,Zapdos#0:3890,Zapdos#1:508,0.0040993530442003275,True
+145,Zapdos,分离后外露,Cast,25,3890,4828,4,Zapdos#0:3890,Zapdos#1:498,0.0015472865071054981,True
+145,Zapdos,分离后外露,Cast,20,3892,4443,1,Zapdos#0:3892,Zapdos#1:113,0.0032440117842036935,True
+145,Zapdos,分离后外露,Cast,20,3888,4443,2,Zapdos#0:3888,Zapdos#1:113,0.005240304034665138,True
+145,Zapdos,分离后外露,Cast,20,3887,4443,1,Zapdos#0:3887,Zapdos#1:113,0.005656611508475364,True
+145,Zapdos,分离后外露,Cast,0,3889,4841,5,Zapdos#0:3889,Zapdos#1:511,0.002924825152898152,True
+145,Zapdos,分离后外露,Cast,10,3890,4761,2,Zapdos#0:3890,Zapdos#1:431,0.00203732673967973,True
+145,Zapdos,分离后外露,Cast,20,3891,4443,1,Zapdos#0:3891,Zapdos#1:113,0.004778810004114488,True
+145,Zapdos,分离后外露,Cast,20,3889,4443,2,Zapdos#0:3889,Zapdos#1:113,0.004294305450997144,True
+145,Zapdos,分离后外露,Cast,20,3890,4443,2,Zapdos#0:3890,Zapdos#1:113,0.004483404299827516,True
+145,Zapdos,分离后外露,Hurt,20,3888,4762,5,Zapdos#0:3888,Zapdos#1:432,0.0045016422087745065,True
+145,Zapdos,分离后外露,Hurt,10,3887,4837,1,Zapdos#0:3887,Zapdos#1:507,0.0051131618899046775,True
+145,Zapdos,分离后外露,Hurt,20,3892,4760,3,Zapdos#0:3892,Zapdos#1:430,0.0031053851330962666,True
+145,Zapdos,分离后外露,Hurt,5,3888,4838,5,Zapdos#0:3888,Zapdos#1:508,0.002872980693094419,True
+145,Zapdos,分离后外露,Hurt,5,3892,4836,1,Zapdos#0:3892,Zapdos#1:506,0.00652135563979747,True
+145,Zapdos,分离后外露,Hurt,15,3888,4840,4,Zapdos#0:3888,Zapdos#1:510,0.002225193946078931,True
+145,Zapdos,分离后外露,Hurt,15,3892,4759,2,Zapdos#0:3892,Zapdos#1:429,0.004041255327792199,True
+145,Zapdos,分离后外露,Hurt,10,3888,4761,3,Zapdos#0:3888,Zapdos#1:431,0.004519241538005324,True
+145,Zapdos,分离后外露,Hurt,20,3891,4837,2,Zapdos#0:3891,Zapdos#1:507,0.004508691536483519,True
+145,Zapdos,分离后外露,Hurt,15,3892,4837,1,Zapdos#0:3892,Zapdos#1:507,0.004729297802704717,True
+145,Zapdos,分离后外露,Hurt,20,3892,4835,1,Zapdos#0:3892,Zapdos#1:505,0.004258794343363024,True
+145,Zapdos,分离后外露,Hurt,10,3888,4443,2,Zapdos#0:3888,Zapdos#1:113,0.00508790450213475,True
+145,Zapdos,分离后外露,Hurt,15,3892,4443,1,Zapdos#0:3892,Zapdos#1:113,0.0018655197660928824,True
+145,Zapdos,分离后外露,Hurt,15,3887,4759,4,Zapdos#0:3887,Zapdos#1:429,0.0010650362913140299,True
+145,Zapdos,分离后外露,Hurt,10,3890,4836,5,Zapdos#0:3890,Zapdos#1:506,0.004807641778518018,True
+145,Zapdos,分离后外露,Hurt,30,3890,4840,4,Zapdos#0:3890,Zapdos#1:510,0.005791886001469705,True
+145,Zapdos,分离后外露,Hurt,25,3892,4758,4,Zapdos#0:3892,Zapdos#1:428,0.001999020922867299,True
+145,Zapdos,分离后外露,Hurt,5,3889,4838,5,Zapdos#0:3889,Zapdos#1:508,0.002872980693094419,True
+145,Zapdos,分离后外露,Hurt,20,3889,4840,5,Zapdos#0:3889,Zapdos#1:510,0.0034937149554692764,True
+145,Zapdos,分离后外露,Hurt,10,3891,4759,1,Zapdos#0:3891,Zapdos#1:429,0.0014809278210643302,True
+145,Zapdos,分离后外露,Hurt,15,3887,4443,1,Zapdos#0:3887,Zapdos#1:113,0.004724124151957756,True
+145,Zapdos,分离后外露,Hurt,20,3889,4763,2,Zapdos#0:3889,Zapdos#1:433,0.003007222230047599,True
+145,Zapdos,分离后外露,Hurt,20,3891,4761,1,Zapdos#0:3891,Zapdos#1:431,0.0023315235246279525,True
+145,Zapdos,分离后外露,Hurt,10,3891,4443,1,Zapdos#0:3891,Zapdos#1:113,0.0026735897133816815,True
+145,Zapdos,分离后外露,Hurt,25,3890,4763,2,Zapdos#0:3890,Zapdos#1:433,0.0017510804585028647,True
+145,Zapdos,分离后外露,Hurt,15,3890,4761,1,Zapdos#0:3890,Zapdos#1:431,0.003430886818613712,True
+145,Zapdos,分离后外露,Hurt,10,3892,4467,3,Zapdos#0:3892,Zapdos#1:137,0.0034773519723261107,True
+145,Zapdos,分离后外露,Hurt,10,3888,4467,6,Zapdos#0:3888,Zapdos#1:137,0.006156789428866512,True
+145,Zapdos,分离后外露,Hurt,10,3887,4467,6,Zapdos#0:3887,Zapdos#1:137,0.005409534416721975,True
+145,Zapdos,分离后外露,Hurt,10,3889,4443,2,Zapdos#0:3889,Zapdos#1:113,0.00508790450213475,True
+145,Zapdos,分离后外露,Hurt,10,3890,4443,2,Zapdos#0:3890,Zapdos#1:113,0.004188331565511054,True
+145,Zapdos,分离后外露,Hurt,10,3891,4467,1,Zapdos#0:3891,Zapdos#1:137,0.00473260395640042,True
+145,Zapdos,分离后外露,Hurt,10,3889,4836,5,Zapdos#0:3889,Zapdos#1:506,0.0008290227160758979,True
+145,Zapdos,分离后外露,Hurt,10,3889,4467,3,Zapdos#0:3889,Zapdos#1:137,0.005927812038175322,True
+145,Zapdos,分离后外露,Hurt,10,3890,4467,2,Zapdos#0:3890,Zapdos#1:137,0.005634786698606987,True
+145,Zapdos,分离后外露,IdleReturn,5,3888,4840,5,Zapdos#0:3888,Zapdos#1:510,0.0063276054359281755,True
+145,Zapdos,分离后外露,IdleReturn,10,3892,4763,2,Zapdos#0:3892,Zapdos#1:433,0.004904439369347381,True
+145,Zapdos,分离后外露,IdleReturn,0,3891,4763,1,Zapdos#0:3891,Zapdos#1:433,0.002049072868067804,True
+145,Zapdos,分离后外露,IdleReturn,0,3890,4763,2,Zapdos#0:3890,Zapdos#1:433,0.002049072868067804,True
+145,Zapdos,分离后外露,IdleReturn,5,3889,4763,2,Zapdos#0:3889,Zapdos#1:433,0.00421526217568087,True
+149,Dragonite,分离后外露,Hurt,15,4700,5591,1,Object_8#0:2272,Object_11#0:26,0.0008711072641458272,True
+149,Dragonite,分离后外露,Hurt,20,2359,4178,1,Object_7#0:2359,Object_8#0:1750,0.0024454931536145265,True
+149,Dragonite,分离后外露,Hurt,5,4549,5589,1,Object_8#0:2121,Object_11#0:24,0.0008513868319341652,True
+149,Dragonite,分离后外露,Hurt,10,4366,4556,3,Object_8#0:1938,Object_8#0:2128,0.0006812132583276166,True
+149,Dragonite,分离后外露,Hurt,5,4613,4729,7,Object_8#0:2185,Object_8#0:2301,0.0003010617458593388,True
+149,Dragonite,分离后外露,Hurt,15,4514,4700,2,Object_8#0:2086,Object_8#0:2272,0.0008098994554234962,True
+149,Dragonite,分离后外露,Hurt,10,4512,4550,4,Object_8#0:2084,Object_8#0:2122,0.00107427562953591,True
+149,Dragonite,分离后外露,Hurt,5,4356,4365,5,Object_8#0:1928,Object_8#0:1937,0.00030207110220619647,True
+149,Dragonite,分离后外露,Hurt,5,4345,4578,6,Object_8#0:1917,Object_8#0:2150,0.0002950652377581558,True
+149,Dragonite,分离后外露,Hurt,15,4550,5589,2,Object_8#0:2122,Object_11#0:24,0.0007500041430456608,True
+149,Dragonite,分离后外露,Hurt,15,4549,5590,2,Object_8#0:2121,Object_11#0:25,0.0007994566603733818,True
+149,Dragonite,分离后外露,Hurt,10,4366,4555,4,Object_8#0:1938,Object_8#0:2127,0.00047076650579045277,True
+149,Dragonite,分离后外露,Hurt,5,4593,5483,1,Object_8#0:2165,Object_10#0:52,0.0009099492509190544,True
+149,Dragonite,分离后外露,Hurt,15,4549,5591,2,Object_8#0:2121,Object_11#0:26,0.0004163063576979387,True
+149,Dragonite,分离后外露,Hurt,15,4513,4550,2,Object_8#0:2085,Object_8#0:2122,0.0007895545567165789,True
+173,field_oak,分离后外露,Walk,15,10975,18435,4,Tapered trousers#0:127,Lab coat tails#0:51,0.012699283981646147,True
+173,field_oak,分离后外露,Walk,10,10973,18435,4,Tapered trousers#0:125,Lab coat tails#0:51,0.004735565226715029,True
+173,field_oak,分离后外露,Walk,5,10977,18435,4,Tapered trousers#0:129,Lab coat tails#0:51,0.010989179129679562,True
+192,lets_go_brock,分离后外露,Run,30,2491,2507,2,tr0008_00_bottomsSkin#0:545,tr0008_00_bottomsSkin#0:561,0.0058021049434349055,True
+192,lets_go_brock,分离后外露,Run,0,2490,2516,2,tr0008_00_bottomsSkin#0:544,tr0008_00_bottomsSkin#0:570,0.006696253337615477,True
+192,lets_go_brock,分离后外露,Run,20,2496,2518,7,tr0008_00_bottomsSkin#0:550,tr0008_00_bottomsSkin#0:572,0.0016683911694797713,True
+192,lets_go_brock,分离后外露,Run,25,2490,2507,5,tr0008_00_bottomsSkin#0:544,tr0008_00_bottomsSkin#0:561,0.005745585243323244,True
+203,lets_go_collector_pikachu,分离后外露,Lunge,25,3012,25617,4,bd0001_00_bodySkin#0:3012,bd0001_00_tailSkin_vis#0:377,0.0011281920125188621,True
+203,lets_go_collector_pikachu,分离后外露,Hurt,5,781,25615,5,bd0001_00_bodySkin#0:781,bd0001_00_tailSkin_vis#0:375,0.002389066827348569,True
+203,lets_go_collector_pikachu,分离后外露,Hurt,10,790,25615,5,bd0001_00_bodySkin#0:790,bd0001_00_tailSkin_vis#0:375,0.004079796887894467,True
+203,lets_go_collector_pikachu,分离后外露,Hurt,10,788,25351,2,bd0001_00_bodySkin#0:788,bd0001_00_tailSkin_vis#0:111,0.0048801649778813325,True
+203,lets_go_collector_pikachu,分离后外露,Hurt,15,788,25615,5,bd0001_00_bodySkin#0:788,bd0001_00_tailSkin_vis#0:375,0.0033512125189443637,True
+233,lets_go_partner_eevee,分离后外露,Cast,5,2585,3146,3,pm0133_00_Skin#2:2469,pm0133_00_Skin#2:3030,0.002777017298280327,True
+233,lets_go_partner_eevee,分离后外露,Cast,15,2798,3241,2,pm0133_00_Skin#2:2682,pm0133_00_Skin#2:3125,0.0013515785890095972,True
+233,lets_go_partner_eevee,分离后外露,Cast,5,2585,3226,3,pm0133_00_Skin#2:2469,pm0133_00_Skin#2:3110,0.004332577648457171,True
+233,lets_go_partner_eevee,分离后外露,Cast,15,2793,3241,1,pm0133_00_Skin#2:2677,pm0133_00_Skin#2:3125,0.0007780894843736715,True
+233,lets_go_partner_eevee,分离后外露,Hurt,5,2707,4080,7,pm0133_00_Skin#2:2591,pm0133_00_Skin#2:3964,0.001972061276532572,True
+235,lets_go_pikachu,分离后外露,Hurt,20,797,6337,4,bd0001_00_bodySkin#0:797,bd0001_00_tailSkin_vis#0:27,0.0014967796928316997,True
+235,lets_go_pikachu,分离后外露,Hurt,20,797,6403,3,bd0001_00_bodySkin#0:797,bd0001_00_tailSkin_vis#0:93,0.00779274861398642,True
+235,lets_go_pikachu,分离后外露,Hurt,10,800,6403,5,bd0001_00_bodySkin#0:800,bd0001_00_tailSkin_vis#0:93,0.009566761208396148,True
+235,lets_go_pikachu,分离后外露,Hurt,10,794,6403,5,bd0001_00_bodySkin#0:794,bd0001_00_tailSkin_vis#0:93,0.010410185254374612,True
+235,lets_go_pikachu,分离后外露,Hurt,15,804,6403,5,bd0001_00_bodySkin#0:804,bd0001_00_tailSkin_vis#0:93,0.011224284126807586,True
+235,lets_go_pikachu,分离后外露,Hurt,10,800,6337,2,bd0001_00_bodySkin#0:800,bd0001_00_tailSkin_vis#0:27,0.009646897611618584,True
+235,lets_go_pikachu,分离后外露,Hurt,10,794,6337,2,bd0001_00_bodySkin#0:794,bd0001_00_tailSkin_vis#0:27,0.009320461647758757,True
+235,lets_go_pikachu,分离后外露,Hurt,15,804,6337,2,bd0001_00_bodySkin#0:804,bd0001_00_tailSkin_vis#0:27,0.00699487960826516,True
+256,pidgey,分离后外露,Walk,10,10170,12701,5,Mantle#0:50,Wing cover#0:381,0.0071966861235518795,True
+256,pidgey,分离后外露,Walk,10,10180,12436,1,Mantle#0:60,Wing cover#0:116,0.0068559154751104325,True
+256,pidgey,分离后外露,Walk,20,10164,12704,6,Mantle#0:44,Wing cover#0:384,0.007894881507569805,True
+256,pidgey,分离后外露,Walk,5,10269,14630,1,Mantle#0:149,Wing cover_001#0:110,0.001995964126298129,True
+256,pidgey,分离后外露,Walk,5,10170,12704,7,Mantle#0:50,Wing cover#0:384,0.0039198252068830715,True
+256,pidgey,分离后外露,Walk,20,10288,14763,1,Mantle#0:168,Wing cover_001#0:243,0.006099595999433958,True
+256,pidgey,分离后外露,Walk,5,10270,14628,1,Mantle#0:150,Wing cover_001#0:108,0.004736722511486126,True
+256,pidgey,分离后外露,Walk,20,10180,12437,1,Mantle#0:60,Wing cover#0:117,0.005583888193833315,True
+256,pidgey,分离后外露,Walk,10,10467,14583,5,Mantle#0:347,Wing cover_001#0:63,0.00344618430317039,True
+256,pidgey,分离后外露,Walk,5,10467,14567,7,Mantle#0:347,Wing cover_001#0:47,0.010947888605381817,True
+256,pidgey,分离后外露,Walk,30,10269,14627,1,Mantle#0:149,Wing cover_001#0:107,0.0073620953723742616,True
+256,pidgey,分离后外露,Walk,5,10467,14574,7,Mantle#0:347,Wing cover_001#0:54,0.008499210429236589,True
+256,pidgey,分离后外露,Walk,10,10180,12435,1,Mantle#0:60,Wing cover#0:115,0.004397528982378842,True
+256,pidgey,分离后外露,Walk,30,10270,14624,1,Mantle#0:150,Wing cover_001#0:104,0.007337529002052816,True
+256,pidgey,分离后外露,Walk,20,10179,12442,2,Mantle#0:59,Wing cover#0:122,0.005484187053860165,True
+256,pidgey,分离后外露,Walk,15,10182,12681,4,Mantle#0:62,Wing cover#0:361,0.0024049683370133326,True
+256,pidgey,分离后外露,Walk,20,10464,14634,2,Mantle#0:344,Wing cover_001#0:114,0.004903062923958593,True
+256,pidgey,分离后外露,Walk,5,10182,12691,3,Mantle#0:62,Wing cover#0:371,0.008071335834028465,True
+256,pidgey,分离后外露,Walk,30,10465,14890,4,Mantle#0:345,Wing cover_001#0:370,0.0026117647712324576,True
+256,pidgey,分离后外露,Walk,20,10180,12439,1,Mantle#0:60,Wing cover#0:119,0.003756187463712488,True
+256,pidgey,分离后外露,Walk,15,10366,12467,1,Mantle#0:246,Wing cover#0:147,0.0013760828990691753,True
+256,pidgey,分离后外露,Walk,5,10465,14895,4,Mantle#0:345,Wing cover_001#0:375,0.005614494006209355,True
+256,pidgey,分离后外露,Walk,15,10288,14610,1,Mantle#0:168,Wing cover_001#0:90,0.0013784835079200725,True
+256,pidgey,分离后外露,Walk,30,10177,12439,1,Mantle#0:57,Wing cover#0:119,0.005780350888418968,True
+256,pidgey,分离后外露,Walk,20,10467,14575,5,Mantle#0:347,Wing cover_001#0:55,0.0009791328790664485,True
+256,pidgey,分离后外露,Walk,20,10179,12681,3,Mantle#0:59,Wing cover#0:361,0.002109422441697675,True
+256,pidgey,分离后外露,Walk,15,10288,14602,1,Mantle#0:168,Wing cover_001#0:82,0.0046434965724271,True
+256,pidgey,分离后外露,Walk,5,10270,14633,2,Mantle#0:150,Wing cover_001#0:113,0.005164817283180983,True
+256,pidgey,分离后外露,Walk,20,10288,14599,1,Mantle#0:168,Wing cover_001#0:79,0.00949980708021431,True
+256,pidgey,分离后外露,Walk,20,10464,14587,3,Mantle#0:344,Wing cover_001#0:67,0.002279738942136167,True
+256,pidgey,分离后外露,Walk,25,10367,12476,1,Mantle#0:247,Wing cover#0:156,0.008258230589816846,True
+256,pidgey,分离后外露,Walk,5,10182,12688,2,Mantle#0:62,Wing cover#0:368,0.008071335834028465,True
+256,pidgey,分离后外露,Walk,20,10170,12700,5,Mantle#0:50,Wing cover#0:380,0.003837136103194255,True
+256,pidgey,分离后外露,Walk,5,10465,14889,3,Mantle#0:345,Wing cover_001#0:369,0.006960232097537703,True
+256,pidgey,分离后外露,Walk,15,10288,14764,1,Mantle#0:168,Wing cover_001#0:244,0.003523515543857505,True
+256,pidgey,分离后外露,Walk,10,10466,14560,6,Mantle#0:346,Wing cover_001#0:40,0.0019168620006775028,True
+256,pidgey,分离后外露,Walk,10,10161,12707,6,Mantle#0:41,Wing cover#0:387,0.001914493098454489,True
+256,pidgey,分离后外露,Walk,10,10467,14565,6,Mantle#0:347,Wing cover_001#0:45,0.003567126425945946,True
+256,pidgey,分离后外露,Walk,10,10179,12443,1,Mantle#0:59,Wing cover#0:123,0.0039020458028809477,True
+256,pidgey,分离后外露,Walk,20,10179,12692,3,Mantle#0:59,Wing cover#0:372,0.0017637063227049486,True
+256,pidgey,分离后外露,Walk,25,10279,14627,1,Mantle#0:159,Wing cover_001#0:107,0.0019957898515359273,True
+256,pidgey,分离后外露,Walk,30,10457,14633,2,Mantle#0:337,Wing cover_001#0:113,0.004138622864886827,True
+256,pidgey,分离后外露,Walk,20,10288,14605,1,Mantle#0:168,Wing cover_001#0:85,0.006353575324844822,True
+256,pidgey,分离后外露,Walk,20,10270,14627,1,Mantle#0:150,Wing cover_001#0:107,0.0037553133564082377,True
+256,pidgey,分离后外露,Walk,20,10366,12465,1,Mantle#0:246,Wing cover#0:145,0.00501339062379569,True
+256,pidgey,分离后外露,Walk,5,10465,14893,4,Mantle#0:345,Wing cover_001#0:373,0.00806939271518937,True
+256,pidgey,分离后外露,Walk,20,10170,12692,3,Mantle#0:50,Wing cover#0:372,0.003600729346945894,True
+256,pidgey,分离后外露,Walk,5,10465,14634,2,Mantle#0:345,Wing cover_001#0:114,0.003389340903668626,True
+256,pidgey,分离后外露,Walk,25,10366,12474,1,Mantle#0:246,Wing cover#0:154,0.003074604029777517,True
+256,pidgey,分离后外露,Walk,15,10366,12458,1,Mantle#0:246,Wing cover#0:138,0.0011081533142234862,True
+256,pidgey,分离后外露,Walk,20,10457,14634,2,Mantle#0:337,Wing cover_001#0:114,0.002778930971835924,True
+256,pidgey,分离后外露,Walk,20,10171,12692,3,Mantle#0:51,Wing cover#0:372,0.002278708684602563,True
+256,pidgey,分离后外露,Walk,20,10467,14587,3,Mantle#0:347,Wing cover_001#0:67,0.002157131188483739,True
+256,pidgey,分离后外露,Walk,20,10467,14584,3,Mantle#0:347,Wing cover_001#0:64,0.001799792557162532,True
+256,pidgey,分离后外露,Walk,25,10464,14889,3,Mantle#0:344,Wing cover_001#0:369,0.0020189108979572165,True
+256,pidgey,分离后外露,Walk,30,10288,14613,1,Mantle#0:168,Wing cover_001#0:93,0.0008728547365204652,True
+256,pidgey,分离后外露,Run,5,10170,12701,5,Mantle#0:50,Wing cover#0:381,0.0072515329195189495,True
+256,pidgey,分离后外露,Run,5,10180,12436,1,Mantle#0:60,Wing cover#0:116,0.006310213356039533,True
+256,pidgey,分离后外露,Run,15,10164,12704,6,Mantle#0:44,Wing cover#0:384,0.007999231787330224,True
+256,pidgey,分离后外露,Run,5,10177,12438,1,Mantle#0:57,Wing cover#0:118,0.008698471098085102,True
+256,pidgey,分离后外露,Run,15,10180,12437,1,Mantle#0:60,Wing cover#0:117,0.004776534862602584,True
+256,pidgey,分离后外露,Run,15,10288,14763,1,Mantle#0:168,Wing cover_001#0:243,0.007008042967201036,True
+256,pidgey,分离后外露,Run,25,10467,14583,5,Mantle#0:347,Wing cover_001#0:63,0.003302901353661988,True
+256,pidgey,分离后外露,Run,0,10269,14627,1,Mantle#0:149,Wing cover_001#0:107,0.007440496016707664,True
+256,pidgey,分离后外露,Run,20,10270,14624,1,Mantle#0:150,Wing cover_001#0:104,0.00731171030111988,True
+256,pidgey,分离后外露,Run,15,10179,12442,2,Mantle#0:59,Wing cover#0:122,0.004724033558151025,True
+256,pidgey,分离后外露,Run,30,10279,14629,1,Mantle#0:159,Wing cover_001#0:109,0.00525576217305972,True
+256,pidgey,分离后外露,Run,5,10270,14628,1,Mantle#0:150,Wing cover_001#0:108,0.009532833881707413,True
+256,pidgey,分离后外露,Run,15,10467,14567,6,Mantle#0:347,Wing cover_001#0:47,0.004756537331022131,True
+256,pidgey,分离后外露,Run,10,10182,12681,4,Mantle#0:62,Wing cover#0:361,0.0024389608002222053,True
+256,pidgey,分离后外露,Run,15,10180,12439,1,Mantle#0:60,Wing cover#0:119,0.0029730727735339637,True
+256,pidgey,分离后外露,Run,15,10464,14634,2,Mantle#0:344,Wing cover_001#0:114,0.004215598242439748,True
+256,pidgey,分离后外露,Run,20,10465,14890,4,Mantle#0:345,Wing cover_001#0:370,0.0025853748329824496,True
+256,pidgey,分离后外露,Run,5,10177,12440,1,Mantle#0:57,Wing cover#0:120,0.006035363356563809,True
+256,pidgey,分离后外露,Run,10,10366,12467,1,Mantle#0:246,Wing cover#0:147,0.0012333118404713238,True
+256,pidgey,分离后外露,Run,5,10467,14574,7,Mantle#0:347,Wing cover_001#0:54,0.006275003177698192,True
+256,pidgey,分离后外露,Run,10,10288,14610,1,Mantle#0:168,Wing cover_001#0:90,0.0012357056713992534,True
+256,pidgey,分离后外露,Run,20,10177,12439,1,Mantle#0:57,Wing cover#0:119,0.005695676666439046,True
+256,pidgey,分离后外露,Run,15,10288,14599,1,Mantle#0:168,Wing cover_001#0:79,0.010366063726152935,True
+256,pidgey,分离后外露,Run,15,10467,14575,5,Mantle#0:347,Wing cover_001#0:55,0.0007395347766379972,True
+256,pidgey,分离后外露,Run,10,10279,14630,1,Mantle#0:159,Wing cover_001#0:110,0.003034096716223495,True
+256,pidgey,分离后外露,Run,10,10288,14602,1,Mantle#0:168,Wing cover_001#0:82,0.004503791513632932,True
+256,pidgey,分离后外露,Run,15,10464,14587,3,Mantle#0:344,Wing cover_001#0:67,0.002412901095273966,True
+256,pidgey,分离后外露,Run,5,10182,12691,3,Mantle#0:62,Wing cover#0:371,0.004250854535122345,True
+256,pidgey,分离后外露,Run,15,10170,12700,5,Mantle#0:50,Wing cover#0:380,0.004090537741066941,True
+256,pidgey,分离后外露,Run,10,10288,14764,1,Mantle#0:168,Wing cover_001#0:244,0.003395298199463215,True
+256,pidgey,分离后外露,Run,5,10170,12704,7,Mantle#0:50,Wing cover#0:384,0.004189351667115646,True
+256,pidgey,分离后外露,Run,5,10466,14560,6,Mantle#0:346,Wing cover_001#0:40,0.001954739698975314,True
+256,pidgey,分离后外露,Run,5,10161,12707,6,Mantle#0:41,Wing cover#0:387,0.001952352972726367,True
+256,pidgey,分离后外露,Run,15,10367,12476,1,Mantle#0:247,Wing cover#0:156,0.009408399529434149,True
+256,pidgey,分离后外露,Run,5,10467,14565,6,Mantle#0:347,Wing cover_001#0:45,0.0035853934555498544,True
+256,pidgey,分离后外露,Run,5,10179,12443,1,Mantle#0:59,Wing cover#0:123,0.0038890360946133014,True
+256,pidgey,分离后外露,Run,5,10465,14895,4,Mantle#0:345,Wing cover_001#0:375,0.003089791793877534,True
+256,pidgey,分离后外露,Run,15,10288,14605,1,Mantle#0:168,Wing cover_001#0:85,0.007243860201920133,True
+256,pidgey,分离后外露,Run,15,10179,12692,3,Mantle#0:59,Wing cover#0:372,0.0019241577081866984,True
+256,pidgey,分离后外露,Run,5,10180,12442,1,Mantle#0:60,Wing cover#0:122,0.0033829922527492044,True
+256,pidgey,分离后外露,Run,5,10270,14633,2,Mantle#0:150,Wing cover_001#0:113,0.004238333373670186,True
+256,pidgey,分离后外露,Run,20,10457,14633,2,Mantle#0:337,Wing cover_001#0:113,0.004157498273660243,True
+256,pidgey,分离后外露,Run,15,10270,14627,1,Mantle#0:150,Wing cover_001#0:107,0.002972185182730798,True
+256,pidgey,分离后外露,Run,15,10170,12692,3,Mantle#0:50,Wing cover#0:372,0.003942095646389037,True
+256,pidgey,分离后外露,Run,5,10465,14889,4,Mantle#0:345,Wing cover_001#0:369,0.003019343057698752,True
+256,pidgey,分离后外露,Run,5,10179,12691,3,Mantle#0:59,Wing cover#0:371,0.0016815140008523285,True
+256,pidgey,分离后外露,Run,5,10464,14895,4,Mantle#0:344,Wing cover_001#0:375,0.0016814273517341042,True
+256,pidgey,分离后外露,Run,15,10457,14634,2,Mantle#0:337,Wing cover_001#0:114,0.003053421444419084,True
+256,pidgey,分离后外露,Run,5,10182,12688,3,Mantle#0:62,Wing cover#0:368,0.004250854535122345,True
+256,pidgey,分离后外露,Run,15,10366,12474,1,Mantle#0:246,Wing cover#0:154,0.0022633917484172713,True
+256,pidgey,分离后外露,Run,15,10467,14587,3,Mantle#0:347,Wing cover_001#0:67,0.0023973562468273036,True
+256,pidgey,分离后外露,Run,15,10171,12692,3,Mantle#0:51,Wing cover#0:372,0.0024118418882886654,True
+256,pidgey,分离后外露,Run,15,10467,14584,3,Mantle#0:347,Wing cover_001#0:64,0.0017183973573605385,True
+256,pidgey,分离后外露,Run,5,10465,14893,4,Mantle#0:345,Wing cover_001#0:373,0.004249731056074097,True
+256,pidgey,分离后外露,Hurt,25,10164,12704,6,Mantle#0:44,Wing cover#0:384,0.008168534869729745,True
+256,pidgey,分离后外露,Hurt,20,10170,12701,5,Mantle#0:50,Wing cover#0:381,0.006928802594789563,True
+256,pidgey,分离后外露,Hurt,15,10269,14627,1,Mantle#0:149,Wing cover_001#0:107,0.007654985762788738,True
+256,pidgey,分离后外露,Hurt,15,10270,14624,1,Mantle#0:150,Wing cover_001#0:104,0.008664732501513733,True
+256,pidgey,分离后外露,Hurt,15,10180,12436,1,Mantle#0:60,Wing cover#0:116,0.007655768312014557,True
+256,pidgey,分离后外露,Hurt,15,10180,12437,1,Mantle#0:60,Wing cover#0:117,0.006334795999262923,True
+256,pidgey,分离后外露,Hurt,15,10467,14567,7,Mantle#0:347,Wing cover_001#0:47,0.008704123048681135,True
+256,pidgey,分离后外露,Hurt,25,10182,12681,4,Mantle#0:62,Wing cover#0:361,0.002347227193562983,True
+256,pidgey,分离后外露,Hurt,25,10179,12442,2,Mantle#0:59,Wing cover#0:122,0.008965663737233929,True
+256,pidgey,分离后外露,Hurt,15,10177,12439,1,Mantle#0:57,Wing cover#0:119,0.006500492335285751,True
+256,pidgey,分离后外露,Hurt,5,10464,14634,2,Mantle#0:344,Wing cover_001#0:114,0.006120667403926443,True
+256,pidgey,分离后外露,Hurt,15,10170,12704,7,Mantle#0:50,Wing cover#0:384,0.007521178755399999,True
+256,pidgey,分离后外露,Hurt,20,10465,14890,4,Mantle#0:345,Wing cover_001#0:370,0.0026225223693825787,True
+256,pidgey,分离后外露,Hurt,30,10180,12435,1,Mantle#0:60,Wing cover#0:115,0.004998952435972369,True
+256,pidgey,分离后外露,Hurt,15,10366,12467,1,Mantle#0:246,Wing cover#0:147,0.001177399127647215,True
+256,pidgey,分离后外露,Hurt,15,10467,14574,7,Mantle#0:347,Wing cover_001#0:54,0.008704123048681135,True
+256,pidgey,分离后外露,Hurt,15,10288,14610,1,Mantle#0:168,Wing cover_001#0:90,0.001179987586689263,True
+256,pidgey,分离后外露,Hurt,10,10366,12476,1,Mantle#0:246,Wing cover#0:156,0.0040805633939974125,True
+256,pidgey,分离后外露,Hurt,30,10279,14630,1,Mantle#0:159,Wing cover_001#0:110,0.0025853121914163044,True
+256,pidgey,分离后外露,Hurt,25,10270,14628,1,Mantle#0:150,Wing cover_001#0:108,0.007998239465659678,True
+256,pidgey,分离后外露,Hurt,15,10288,14602,1,Mantle#0:168,Wing cover_001#0:82,0.003666682673481436,True
+256,pidgey,分离后外露,Hurt,25,10180,12439,1,Mantle#0:60,Wing cover#0:119,0.004691851948484824,True
+256,pidgey,分离后外露,Hurt,25,10270,14627,1,Mantle#0:150,Wing cover_001#0:107,0.007193999526957148,True
+256,pidgey,分离后外露,Hurt,20,10279,14629,1,Mantle#0:159,Wing cover_001#0:109,0.0025857665351064862,True
+256,pidgey,分离后外露,Hurt,25,10170,12692,3,Mantle#0:50,Wing cover#0:372,0.003199361622665867,True
+256,pidgey,分离后外露,Hurt,25,10288,14763,1,Mantle#0:168,Wing cover_001#0:243,0.0026800925490124724,True
+256,pidgey,分离后外露,Hurt,15,10366,12458,1,Mantle#0:246,Wing cover#0:138,0.0019377093516528482,True
+256,pidgey,分离后外露,Hurt,20,10288,14764,1,Mantle#0:168,Wing cover_001#0:244,0.0035125393244091543,True
+256,pidgey,分离后外露,Hurt,15,10288,14620,1,Mantle#0:168,Wing cover_001#0:100,0.0019392919946585045,True
+256,pidgey,分离后外露,Hurt,25,10170,12700,5,Mantle#0:50,Wing cover#0:380,0.003199361622665867,True
+256,pidgey,分离后外露,Hurt,15,10367,12476,1,Mantle#0:247,Wing cover#0:156,0.004202691643746789,True
+256,pidgey,分离后外露,Hurt,25,10467,14565,6,Mantle#0:347,Wing cover_001#0:45,0.0032392102794975793,True
+256,pidgey,分离后外露,Hurt,10,10288,14599,1,Mantle#0:168,Wing cover_001#0:79,0.007070597431468793,True
+256,pidgey,分离后外露,Hurt,15,10179,12443,2,Mantle#0:59,Wing cover#0:123,0.0036101369908052385,True
+256,pidgey,分离后外露,Hurt,25,10466,14560,6,Mantle#0:346,Wing cover_001#0:40,0.0018208901803834516,True
+256,pidgey,分离后外露,Hurt,25,10161,12707,6,Mantle#0:41,Wing cover#0:387,0.0018186474978736384,True
+256,pidgey,分离后外露,Hurt,30,10457,14633,2,Mantle#0:337,Wing cover_001#0:113,0.004121569608352231,True
+256,pidgey,分离后外露,Hurt,20,10182,12691,4,Mantle#0:62,Wing cover#0:371,0.0021791499640425164,True
+256,pidgey,分离后外露,Hurt,15,10177,12438,1,Mantle#0:57,Wing cover#0:118,0.002649474395797853,True
+256,pidgey,分离后外露,Hurt,20,10465,14895,4,Mantle#0:345,Wing cover_001#0:375,0.0020595188945864125,True
+256,pidgey,分离后外露,Hurt,10,10366,12474,1,Mantle#0:246,Wing cover#0:154,0.0023912343270274003,True
+256,pidgey,分离后外露,Hurt,15,10177,12440,1,Mantle#0:57,Wing cover#0:120,0.002649474395797853,True
+256,pidgey,分离后外露,Hurt,25,10465,14889,4,Mantle#0:345,Wing cover_001#0:369,0.0008096523678486131,True
+256,pidgey,分离后外露,Hurt,30,10179,12691,4,Mantle#0:59,Wing cover#0:371,0.0009197424549358025,True
+256,pidgey,分离后外露,Hurt,30,10464,14895,4,Mantle#0:344,Wing cover_001#0:375,0.0009195300110490063,True
+256,pidgey,分离后外露,Hurt,5,10288,14605,1,Mantle#0:168,Wing cover_001#0:85,0.0024953911266190564,True
+256,pidgey,分离后外露,Hurt,25,10182,12688,4,Mantle#0:62,Wing cover#0:368,0.002465183048441406,True
+256,pidgey,分离后外露,Hurt,25,10465,14893,4,Mantle#0:345,Wing cover_001#0:373,0.0024641502254935978,True
+256,pidgey,分离后外露,Hurt,25,10288,14613,1,Mantle#0:168,Wing cover_001#0:93,0.000892950902306088,True
+256,pidgey,分离后外露,Hurt,25,10366,12465,1,Mantle#0:246,Wing cover#0:145,0.0008912834579063346,True

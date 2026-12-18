@@ -1,0 +1,1610 @@
+{
+  "bulbasaur.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "dragonite_flight.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_aide.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_biker.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_bill.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_blaine.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_blue.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_brock.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_bug_catcher.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_camper.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_channeler.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_clerk.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_cyclist_f.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_cyclist_m.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_elder.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_erika.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_giovanni_gym.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_kid.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_koga.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_misty.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_nurse.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_oak.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_resident.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_rocket.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_rocket_f.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_sabrina.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_surge.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_swimmer_f.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_swimmer_m.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "field_worker.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/1.glb": {
+    "vertices": 2851,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.2665987014770508e-07
+  },
+  "kanto/10.glb": {
+    "vertices": 2771,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 6.705522537231445e-08
+  },
+  "kanto/100.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/101.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/102.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/103.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/104.glb": {
+    "vertices": 3117,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "kanto/105.glb": {
+    "vertices": 3109,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.313225746154785e-08
+  },
+  "kanto/106.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/107.glb": {
+    "vertices": 3662,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.313225746154785e-08
+  },
+  "kanto/108.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/109.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/11.glb": {
+    "vertices": 2268,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "kanto/110.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/111.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/112.glb": {
+    "vertices": 3427,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1548399925231934e-07
+  },
+  "kanto/113.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/114.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/115.glb": {
+    "vertices": 4314,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.0523945093154907e-07
+  },
+  "kanto/116.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/117.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/118.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/119.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/12.glb": {
+    "vertices": 2398,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 5.960464477539063e-08
+  },
+  "kanto/120.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/121.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/122.glb": {
+    "vertices": 3077,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "kanto/123.glb": {
+    "vertices": 3666,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1175870895385742e-07
+  },
+  "kanto/124.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/125.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/126.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/127.glb": {
+    "vertices": 3451,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.685754776000977e-08
+  },
+  "kanto/128.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/129.glb": {
+    "vertices": 2293,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1362135410308838e-07
+  },
+  "kanto/13.glb": {
+    "vertices": 2615,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 2.0489096641540527e-08
+  },
+  "kanto/130.glb": {
+    "vertices": 3785,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "kanto/131.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/132.glb": {
+    "vertices": 9212,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1920928955078125e-07
+  },
+  "kanto/133.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/134.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/135.glb": {
+    "vertices": 2823,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 4.079629434272647e-08
+  },
+  "kanto/136.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/137.glb": {
+    "vertices": 236,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/138.glb": {
+    "vertices": 2730,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.0617077350616455e-07
+  },
+  "kanto/139.glb": {
+    "vertices": 3156,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.2293457984924316e-07
+  },
+  "kanto/14.glb": {
+    "vertices": 2325,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 2.9802322387695312e-08
+  },
+  "kanto/140.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/141.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/142.glb": {
+    "vertices": 3519,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.0244548320770264e-07
+  },
+  "kanto/143.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/144.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/145.glb": {
+    "vertices": 3822,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "kanto/146.glb": {
+    "vertices": 5482,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "kanto/147.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/148.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/149.glb": {
+    "vertices": 16911,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.0244548320770264e-07
+  },
+  "kanto/15.glb": {
+    "vertices": 3096,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 5.960464477539063e-08
+  },
+  "kanto/150.glb": {
+    "vertices": 29061,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1920928955078125e-07
+  },
+  "kanto/151.glb": {
+    "vertices": 2914,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.685754776000977e-08
+  },
+  "kanto/16.glb": {
+    "vertices": 3619,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1920928955078125e-07
+  },
+  "kanto/17.glb": {
+    "vertices": 4068,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.0710209608078003e-07
+  },
+  "kanto/18.glb": {
+    "vertices": 4367,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.0244548320770264e-07
+  },
+  "kanto/19.glb": {
+    "vertices": 2760,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.313225746154785e-08
+  },
+  "kanto/2.glb": {
+    "vertices": 4171,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1920928955078125e-07
+  },
+  "kanto/20.glb": {
+    "vertices": 3550,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.0244548320770264e-07
+  },
+  "kanto/21.glb": {
+    "vertices": 3438,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "kanto/22.glb": {
+    "vertices": 4819,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1920928955078125e-07
+  },
+  "kanto/23.glb": {
+    "vertices": 1245,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 4.190951585769653e-08
+  },
+  "kanto/24.glb": {
+    "vertices": 2135,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 4.470348358154297e-08
+  },
+  "kanto/25.glb": {
+    "vertices": 2866,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.0058283805847168e-07
+  },
+  "kanto/26.glb": {
+    "vertices": 2956,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "kanto/27.glb": {
+    "vertices": 3293,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1175870895385742e-07
+  },
+  "kanto/28.glb": {
+    "vertices": 3777,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.685754776000977e-08
+  },
+  "kanto/29.glb": {
+    "vertices": 2786,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "kanto/3.glb": {
+    "vertices": 4333,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.12696123123169e-08
+  },
+  "kanto/30.glb": {
+    "vertices": 3231,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.685754776000977e-08
+  },
+  "kanto/31.glb": {
+    "vertices": 3261,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.313225746154785e-08
+  },
+  "kanto/32.glb": {
+    "vertices": 2959,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1175870895385742e-07
+  },
+  "kanto/33.glb": {
+    "vertices": 3247,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.685754776000977e-08
+  },
+  "kanto/34.glb": {
+    "vertices": 3736,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.2665987014770508e-07
+  },
+  "kanto/35.glb": {
+    "vertices": 1386,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 4.563480615615845e-08
+  },
+  "kanto/36.glb": {
+    "vertices": 2770,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "kanto/37.glb": {
+    "vertices": 3569,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "kanto/38.glb": {
+    "vertices": 4453,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1920928955078125e-07
+  },
+  "kanto/39.glb": {
+    "vertices": 2405,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "kanto/4.glb": {
+    "vertices": 3034,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.685754776000977e-08
+  },
+  "kanto/40.glb": {
+    "vertices": 2495,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 4.470348358154297e-08
+  },
+  "kanto/41.glb": {
+    "vertices": 4231,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 4.470348358154297e-08
+  },
+  "kanto/42.glb": {
+    "vertices": 1124,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 4.0978193283081055e-08
+  },
+  "kanto/43.glb": {
+    "vertices": 2277,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 5.960464477539063e-08
+  },
+  "kanto/44.glb": {
+    "vertices": 3045,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "kanto/45.glb": {
+    "vertices": 2804,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "kanto/46.glb": {
+    "vertices": 3123,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 5.960464477539063e-08
+  },
+  "kanto/47.glb": {
+    "vertices": 3202,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "kanto/48.glb": {
+    "vertices": 2788,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.2293457984924316e-07
+  },
+  "kanto/49.glb": {
+    "vertices": 3214,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 7.450580596923828e-08
+  },
+  "kanto/5.glb": {
+    "vertices": 3417,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "kanto/50.glb": {
+    "vertices": 995,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 5.960464477539063e-08
+  },
+  "kanto/51.glb": {
+    "vertices": 2826,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "kanto/52.glb": {
+    "vertices": 3659,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "kanto/53.glb": {
+    "vertices": 3207,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "kanto/54.glb": {
+    "vertices": 2810,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.685754776000977e-08
+  },
+  "kanto/55.glb": {
+    "vertices": 3773,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.0058283805847168e-07
+  },
+  "kanto/56.glb": {
+    "vertices": 2775,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.195638656616211e-08
+  },
+  "kanto/57.glb": {
+    "vertices": 2543,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.313225746154785e-08
+  },
+  "kanto/58.glb": {
+    "vertices": 3589,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1362135410308838e-07
+  },
+  "kanto/59.glb": {
+    "vertices": 4845,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "kanto/6.glb": {
+    "vertices": 4464,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.0058283805847168e-07
+  },
+  "kanto/60.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/61.glb": {
+    "vertices": 2721,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "kanto/62.glb": {
+    "vertices": 2926,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.2665987014770508e-07
+  },
+  "kanto/63.glb": {
+    "vertices": 3027,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.195638656616211e-08
+  },
+  "kanto/64.glb": {
+    "vertices": 3773,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1920928955078125e-07
+  },
+  "kanto/65.glb": {
+    "vertices": 3478,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 7.078051567077637e-08
+  },
+  "kanto/66.glb": {
+    "vertices": 2989,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.126900315284729e-07
+  },
+  "kanto/67.glb": {
+    "vertices": 3590,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "kanto/68.glb": {
+    "vertices": 3930,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "kanto/69.glb": {
+    "vertices": 2341,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1548399925231934e-07
+  },
+  "kanto/7.glb": {
+    "vertices": 8525,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.685754776000977e-08
+  },
+  "kanto/70.glb": {
+    "vertices": 1938,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "kanto/71.glb": {
+    "vertices": 2295,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1175870895385742e-07
+  },
+  "kanto/72.glb": {
+    "vertices": 2592,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 6.705522537231445e-08
+  },
+  "kanto/73.glb": {
+    "vertices": 2983,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1548399925231934e-07
+  },
+  "kanto/74.glb": {
+    "vertices": 2727,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "kanto/75.glb": {
+    "vertices": 3126,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "kanto/76.glb": {
+    "vertices": 3478,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 7.450580596923828e-08
+  },
+  "kanto/77.glb": {
+    "vertices": 9709,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 4.470348358154297e-08
+  },
+  "kanto/78.glb": {
+    "vertices": 4283,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 4.470348358154297e-08
+  },
+  "kanto/79.glb": {
+    "vertices": 2446,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.341104507446289e-07
+  },
+  "kanto/8.glb": {
+    "vertices": 3226,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.210719347000122e-07
+  },
+  "kanto/80.glb": {
+    "vertices": 3329,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.96515154838562e-08
+  },
+  "kanto/81.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/82.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/83.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/84.glb": {
+    "vertices": 3275,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1920928955078125e-07
+  },
+  "kanto/85.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/86.glb": {
+    "vertices": 2786,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.0803341865539551e-07
+  },
+  "kanto/87.glb": {
+    "vertices": 2833,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "kanto/88.glb": {
+    "vertices": 2736,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1920928955078125e-07
+  },
+  "kanto/89.glb": {
+    "vertices": 3352,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1920928955078125e-07
+  },
+  "kanto/9.glb": {
+    "vertices": 4312,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1175870895385742e-07
+  },
+  "kanto/90.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/91.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/92.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/93.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/94.glb": {
+    "vertices": 2638,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.126900315284729e-07
+  },
+  "kanto/95.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/96.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/97.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/98.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "kanto/99.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "lets_go_ace_trainer_female.glb": {
+    "vertices": 6169,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.313225746154785e-08
+  },
+  "lets_go_ace_trainer_male.glb": {
+    "vertices": 5707,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_agatha.glb": {
+    "vertices": 7990,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.313225746154785e-08
+  },
+  "lets_go_archer.glb": {
+    "vertices": 5366,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "lets_go_beauty.glb": {
+    "vertices": 6262,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_bill.glb": {
+    "vertices": 5752,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "lets_go_bird_keeper.glb": {
+    "vertices": 6443,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_black_belt.glb": {
+    "vertices": 5970,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "lets_go_blaine.glb": {
+    "vertices": 6358,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.0058283805847168e-07
+  },
+  "lets_go_blue.glb": {
+    "vertices": 5020,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 4.6566128730773926e-08
+  },
+  "lets_go_brock.glb": {
+    "vertices": 4396,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_bruno.glb": {
+    "vertices": 8488,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_bug_catcher.glb": {
+    "vertices": 6739,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "lets_go_burglar.glb": {
+    "vertices": 6456,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "lets_go_camper.glb": {
+    "vertices": 5717,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.89413058757782e-08
+  },
+  "lets_go_captain.glb": {
+    "vertices": 5442,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.685754776000977e-08
+  },
+  "lets_go_channeler.glb": {
+    "vertices": 6270,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1175870895385742e-07
+  },
+  "lets_go_chase.glb": {
+    "vertices": 5094,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.685754776000977e-08
+  },
+  "lets_go_clerk_female.glb": {
+    "vertices": 5776,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1920928955078125e-07
+  },
+  "lets_go_clerk_male.glb": {
+    "vertices": 6065,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_collector_articuno.glb": {
+    "vertices": 15102,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 2.9802322387695312e-08
+  },
+  "lets_go_collector_pikachu.glb": {
+    "vertices": 16096,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.499490261077881e-08
+  },
+  "lets_go_cook.glb": {
+    "vertices": 4795,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.2293457984924316e-07
+  },
+  "lets_go_elaine.glb": {
+    "vertices": 5839,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 4.470348358154297e-08
+  },
+  "lets_go_engineer.glb": {
+    "vertices": 5921,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.685754776000977e-08
+  },
+  "lets_go_erika.glb": {
+    "vertices": 5993,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.313225746154785e-08
+  },
+  "lets_go_fat.glb": {
+    "vertices": 4476,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.2665987014770508e-07
+  },
+  "lets_go_fisherman.glb": {
+    "vertices": 8347,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "lets_go_gamer.glb": {
+    "vertices": 5759,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_gentleman.glb": {
+    "vertices": 6804,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.685754776000977e-08
+  },
+  "lets_go_giovanni.glb": {
+    "vertices": 4654,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_green.glb": {
+    "vertices": 5736,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.313225746154785e-08
+  },
+  "lets_go_guard.glb": {
+    "vertices": 4699,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1920928955078125e-07
+  },
+  "lets_go_gym_guide.glb": {
+    "vertices": 5840,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "lets_go_hiker.glb": {
+    "vertices": 7604,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1920928955078125e-07
+  },
+  "lets_go_james.glb": {
+    "vertices": 6605,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "lets_go_jessie.glb": {
+    "vertices": 5375,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_juggler.glb": {
+    "vertices": 6637,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1920928955078125e-07
+  },
+  "lets_go_koga.glb": {
+    "vertices": 5004,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "lets_go_lance.glb": {
+    "vertices": 6599,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "lets_go_lass.glb": {
+    "vertices": 5626,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_lorelei.glb": {
+    "vertices": 6758,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_lt_surge.glb": {
+    "vertices": 5963,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "lets_go_mina.glb": {
+    "vertices": 6395,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_misty.glb": {
+    "vertices": 5702,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.568167686462402e-08
+  },
+  "lets_go_mother.glb": {
+    "vertices": 5343,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_mr_fuji.glb": {
+    "vertices": 4206,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_muscle.glb": {
+    "vertices": 3858,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_nurse_joy.glb": {
+    "vertices": 6077,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1734664440155029e-07
+  },
+  "lets_go_oak.glb": {
+    "vertices": 6013,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.0058283805847168e-07
+  },
+  "lets_go_officer_jenny.glb": {
+    "vertices": 6162,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_partner_eevee.glb": {
+    "vertices": 3631,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "lets_go_picnicker.glb": {
+    "vertices": 5984,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.313225746154785e-08
+  },
+  "lets_go_pikachu.glb": {
+    "vertices": 4750,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 5.960464477539063e-08
+  },
+  "lets_go_poke_maniac.glb": {
+    "vertices": 5139,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "lets_go_president.glb": {
+    "vertices": 5601,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.754432201385498e-08
+  },
+  "lets_go_psychic.glb": {
+    "vertices": 6998,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_punk_guy.glb": {
+    "vertices": 5927,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1455267667770386e-07
+  },
+  "lets_go_red.glb": {
+    "vertices": 13633,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 4.842877388000488e-08
+  },
+  "lets_go_rocker.glb": {
+    "vertices": 6204,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1455267667770386e-07
+  },
+  "lets_go_roughneck.glb": {
+    "vertices": 5846,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.987262845039368e-08
+  },
+  "lets_go_sabrina.glb": {
+    "vertices": 6077,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_sailor.glb": {
+    "vertices": 5049,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 9.685754776000977e-08
+  },
+  "lets_go_scientist.glb": {
+    "vertices": 5311,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.2293457984924316e-07
+  },
+  "lets_go_scientist_trainer.glb": {
+    "vertices": 5838,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.1920928955078125e-07
+  },
+  "lets_go_super_nerd.glb": {
+    "vertices": 5692,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.89413058757782e-08
+  },
+  "lets_go_swimmer_female.glb": {
+    "vertices": 5664,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_swimmer_male.glb": {
+    "vertices": 5353,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "lets_go_tamer.glb": {
+    "vertices": 7177,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_team_rocket_grunt_female.glb": {
+    "vertices": 5131,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_team_rocket_grunt_male.glb": {
+    "vertices": 4669,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "lets_go_trace.glb": {
+    "vertices": 5448,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.940696716308594e-08
+  },
+  "lets_go_warden.glb": {
+    "vertices": 5301,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 1.043081283569336e-07
+  },
+  "lets_go_youngster.glb": {
+    "vertices": 5154,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 8.754432201385498e-08
+  },
+  "pidgey.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "remaster_buildings/gatehouse.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "remaster_buildings/gym.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "remaster_buildings/house_blue.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "remaster_buildings/house_red.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "remaster_buildings/museum.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "remaster_buildings/oaks_lab.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "remaster_buildings/pokecenter.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "remaster_buildings/pokemart.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "remaster_buildings/tree_oak_3d.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "remaster_buildings/tree_pine_3d.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "trainer.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  },
+  "trainer_green.glb": {
+    "vertices": 0,
+    "invalid": 0,
+    "drift": 0,
+    "max_error": 0.0
+  }
+}

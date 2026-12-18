@@ -1,0 +1,259 @@
+﻿序号,名称,项目模型,同名工程候选,工程骨名数,GLB关节名数,相同骨名数,本机目录候选
+1,Bulbasaur,project/assets/aipro_3d/kanto/1.glb,,0,9,0,
+2,Ivysaur,project/assets/aipro_3d/kanto/2.glb,,0,39,0,
+3,Venusaur,project/assets/aipro_3d/kanto/3.glb,,0,55,0,
+4,Charmander,project/assets/aipro_3d/kanto/4.glb,,0,45,0,
+5,Charmeleon,project/assets/aipro_3d/kanto/5.glb,,0,30,0,
+6,Charizard,project/assets/aipro_3d/kanto/6.glb,,0,72,0,
+7,Squirtle,project/assets/aipro_3d/kanto/7.glb,,0,26,0,
+8,Wartortle,project/assets/aipro_3d/kanto/8.glb,,0,31,0,
+9,Blastoise,project/assets/aipro_3d/kanto/9.glb,,0,42,0,
+10,Caterpie,project/assets/aipro_3d/kanto/10.glb,,0,16,0,
+11,Metapod,project/assets/aipro_3d/kanto/11.glb,,0,6,0,
+12,Butterfree,project/assets/aipro_3d/kanto/12.glb,,0,39,0,
+13,Weedle,project/assets/aipro_3d/kanto/13.glb,,0,25,0,
+14,Kakuna,project/assets/aipro_3d/kanto/14.glb,,0,2,0,
+15,Beedrill,project/assets/aipro_3d/kanto/15.glb,,0,49,0,
+16,Pidgey,project/assets/aipro_3d/kanto/16.glb,,0,40,0,
+17,Pidgeotto,project/assets/aipro_3d/kanto/17.glb,,0,41,0,
+18,Pidgeot,project/assets/aipro_3d/kanto/18.glb,,0,70,0,
+19,Rattata,project/assets/aipro_3d/kanto/19.glb,,0,40,0,
+20,Raticate,project/assets/aipro_3d/kanto/20.glb,,0,50,0,
+21,Spearow,project/assets/aipro_3d/kanto/21.glb,,0,39,0,
+22,Fearow,project/assets/aipro_3d/kanto/22.glb,,0,66,0,
+23,Ekans,project/assets/aipro_3d/kanto/23.glb,,0,7,0,
+24,Arbok,project/assets/aipro_3d/kanto/24.glb,,0,7,0,
+25,Pikachu,project/assets/aipro_3d/kanto/25.glb,,0,45,0,
+26,Raichu,project/assets/aipro_3d/kanto/26.glb,,0,33,0,
+27,Sandshrew,project/assets/aipro_3d/kanto/27.glb,,0,32,0,
+28,Sandslash,project/assets/aipro_3d/kanto/28.glb,,0,57,0,
+29,Nidoran F,project/assets/aipro_3d/kanto/29.glb,,0,32,0,
+30,Nidorina,project/assets/aipro_3d/kanto/30.glb,,0,34,0,
+31,Nidoqueen,project/assets/aipro_3d/kanto/31.glb,,0,37,0,
+32,Nidoran M,project/assets/aipro_3d/kanto/32.glb,,0,30,0,
+33,Nidorino,project/assets/aipro_3d/kanto/33.glb,,0,29,0,
+34,Nidoking,project/assets/aipro_3d/kanto/34.glb,,0,39,0,
+35,Clefairy,project/assets/aipro_3d/kanto/35.glb,,0,9,0,
+36,Clefable,project/assets/aipro_3d/kanto/36.glb,,0,42,0,
+37,Vulpix,project/assets/aipro_3d/kanto/37.glb,,0,53,0,
+38,Ninetales,project/assets/aipro_3d/kanto/38.glb,,0,110,0,
+39,Jigglypuff,project/assets/aipro_3d/kanto/39.glb,,0,15,0,
+40,Wigglytuff,project/assets/aipro_3d/kanto/40.glb,,0,9,0,
+41,Zubat,project/assets/aipro_3d/kanto/41.glb,,0,12,0,
+42,Golbat,project/assets/aipro_3d/kanto/42.glb,,0,12,0,
+43,Oddish,project/assets/aipro_3d/kanto/43.glb,,0,23,0,
+44,Gloom,project/assets/aipro_3d/kanto/44.glb,,0,40,0,
+45,Vileplume,project/assets/aipro_3d/kanto/45.glb,,0,25,0,
+46,Paras,project/assets/aipro_3d/kanto/46.glb,,0,26,0,
+47,Parasect,project/assets/aipro_3d/kanto/47.glb,,0,27,0,
+48,Venonat,project/assets/aipro_3d/kanto/48.glb,,0,47,0,
+49,Venomoth,project/assets/aipro_3d/kanto/49.glb,,0,32,0,
+50,Diglett,project/assets/aipro_3d/kanto/50.glb,,0,6,0,
+51,Dugtrio,project/assets/aipro_3d/kanto/51.glb,,0,17,0,
+52,Meowth,project/assets/aipro_3d/kanto/52.glb,,0,58,0,
+53,Persian,project/assets/aipro_3d/kanto/53.glb,,0,46,0,
+54,Psyduck,project/assets/aipro_3d/kanto/54.glb,,0,33,0,
+55,Golduck,project/assets/aipro_3d/kanto/55.glb,,0,49,0,
+56,Mankey,project/assets/aipro_3d/kanto/56.glb,,0,36,0,
+57,Primeape,project/assets/aipro_3d/kanto/57.glb,,0,28,0,
+58,Growlithe,project/assets/aipro_3d/kanto/58.glb,,0,43,0,
+59,Arcanine,project/assets/aipro_3d/kanto/59.glb,,0,51,0,
+60,Poliwag,project/assets/aipro_3d/kanto/60.glb,,0,0,0,
+61,Poliwhirl,project/assets/aipro_3d/kanto/61.glb,,0,25,0,
+62,Poliwrath,project/assets/aipro_3d/kanto/62.glb,,0,30,0,
+63,Abra,project/assets/aipro_3d/kanto/63.glb,,0,50,0,
+64,Kadabra,project/assets/aipro_3d/kanto/64.glb,,0,53,0,
+65,Alakazam,project/assets/aipro_3d/kanto/65.glb,,0,53,0,
+66,Machop,project/assets/aipro_3d/kanto/66.glb,,0,51,0,
+67,Machoke,project/assets/aipro_3d/kanto/67.glb,,0,50,0,
+68,Machamp,project/assets/aipro_3d/kanto/68.glb,,0,85,0,
+69,Bellsprout,project/assets/aipro_3d/kanto/69.glb,,0,52,0,
+70,Weepinbell,project/assets/aipro_3d/kanto/70.glb,,0,28,0,
+71,Victreebel,project/assets/aipro_3d/kanto/71.glb,,0,40,0,
+72,Tentacool,project/assets/aipro_3d/kanto/72.glb,,0,13,0,
+73,Tentacruel,project/assets/aipro_3d/kanto/73.glb,,0,53,0,
+74,Geodude,project/assets/aipro_3d/kanto/74.glb,,0,37,0,
+75,Graveler,project/assets/aipro_3d/kanto/75.glb,,0,44,0,
+76,Golem,project/assets/aipro_3d/kanto/76.glb,,0,32,0,
+77,Ponyta,project/assets/aipro_3d/kanto/77.glb,,0,9,0,
+78,Rapidash,project/assets/aipro_3d/kanto/78.glb,,0,9,0,
+79,Slowpoke,project/assets/aipro_3d/kanto/79.glb,,0,31,0,
+80,Slowbro,project/assets/aipro_3d/kanto/80.glb,,0,34,0,
+81,Magnemite,project/assets/aipro_3d/kanto/81.glb,,0,0,0,
+82,Magneton,project/assets/aipro_3d/kanto/82.glb,,0,0,0,
+83,Farfetch'd,project/assets/aipro_3d/kanto/83.glb,,0,0,0,
+84,Doduo,project/assets/aipro_3d/kanto/84.glb,,0,38,0,
+85,Dodrio,project/assets/aipro_3d/kanto/85.glb,,0,0,0,
+86,Seel,project/assets/aipro_3d/kanto/86.glb,,0,30,0,
+87,Dewgong,project/assets/aipro_3d/kanto/87.glb,,0,23,0,
+88,Grimer,project/assets/aipro_3d/kanto/88.glb,,0,68,0,
+89,Muk,project/assets/aipro_3d/kanto/89.glb,,0,57,0,
+90,Shellder,project/assets/aipro_3d/kanto/90.glb,,0,0,0,
+91,Cloyster,project/assets/aipro_3d/kanto/91.glb,,0,0,0,
+92,Gastly,project/assets/aipro_3d/kanto/92.glb,,0,0,0,
+93,Haunter,project/assets/aipro_3d/kanto/93.glb,,0,0,0,
+94,Gengar,project/assets/aipro_3d/kanto/94.glb,,0,31,0,
+95,Onix,project/assets/aipro_3d/kanto/95.glb,,0,0,0,
+96,Drowzee,project/assets/aipro_3d/kanto/96.glb,,0,0,0,
+97,Hypno,project/assets/aipro_3d/kanto/97.glb,,0,0,0,
+98,Krabby,project/assets/aipro_3d/kanto/98.glb,,0,0,0,
+99,Kingler,project/assets/aipro_3d/kanto/99.glb,,0,0,0,
+100,Voltorb,project/assets/aipro_3d/kanto/100.glb,,0,0,0,
+101,Electrode,project/assets/aipro_3d/kanto/101.glb,,0,0,0,
+102,Exeggcute,project/assets/aipro_3d/kanto/102.glb,,0,0,0,
+103,Exeggutor,project/assets/aipro_3d/kanto/103.glb,,0,0,0,
+104,Cubone,project/assets/aipro_3d/kanto/104.glb,,0,31,0,
+105,Marowak,project/assets/aipro_3d/kanto/105.glb,,0,33,0,
+106,Hitmonlee,project/assets/aipro_3d/kanto/106.glb,,0,0,0,
+107,Hitmonchan,project/assets/aipro_3d/kanto/107.glb,,0,27,0,
+108,Lickitung,project/assets/aipro_3d/kanto/108.glb,,0,0,0,
+109,Koffing,project/assets/aipro_3d/kanto/109.glb,,0,0,0,
+110,Weezing,project/assets/aipro_3d/kanto/110.glb,,0,0,0,
+111,Rhyhorn,project/assets/aipro_3d/kanto/111.glb,,0,0,0,
+112,Rhydon,project/assets/aipro_3d/kanto/112.glb,,0,41,0,
+113,Chansey,project/assets/aipro_3d/kanto/113.glb,,0,0,0,
+114,Tangela,project/assets/aipro_3d/kanto/114.glb,,0,0,0,
+115,Kangaskhan,project/assets/aipro_3d/kanto/115.glb,,0,71,0,
+116,Horsea,project/assets/aipro_3d/kanto/116.glb,,0,0,0,
+117,Seadra,project/assets/aipro_3d/kanto/117.glb,,0,0,0,
+118,Goldeen,project/assets/aipro_3d/kanto/118.glb,,0,0,0,
+119,Seaking,project/assets/aipro_3d/kanto/119.glb,,0,0,0,
+120,Staryu,project/assets/aipro_3d/kanto/120.glb,,0,0,0,
+121,Starmie,project/assets/aipro_3d/kanto/121.glb,,0,0,0,
+122,Mr. Mime,project/assets/aipro_3d/kanto/122.glb,,0,43,0,
+123,Scyther,project/assets/aipro_3d/kanto/123.glb,,0,24,0,
+124,Jynx,project/assets/aipro_3d/kanto/124.glb,,0,0,0,
+125,Electabuzz,project/assets/aipro_3d/kanto/125.glb,,0,0,0,
+126,Magmar,project/assets/aipro_3d/kanto/126.glb,,0,0,0,
+127,Pinsir,project/assets/aipro_3d/kanto/127.glb,,0,46,0,
+128,Tauros,project/assets/aipro_3d/kanto/128.glb,,0,0,0,
+129,Magikarp,project/assets/aipro_3d/kanto/129.glb,,0,23,0,
+130,Gyarados,project/assets/aipro_3d/kanto/130.glb,,0,40,0,
+131,Lapras,project/assets/aipro_3d/kanto/131.glb,,0,0,0,
+132,Ditto,project/assets/aipro_3d/kanto/132.glb,,0,18,0,
+133,Eevee,project/assets/aipro_3d/kanto/133.glb,,0,0,0,
+134,Vaporeon,project/assets/aipro_3d/kanto/134.glb,,0,0,0,
+135,Jolteon,project/assets/aipro_3d/kanto/135.glb,,0,13,0,
+136,Flareon,project/assets/aipro_3d/kanto/136.glb,,0,0,0,
+137,Porygon,project/assets/aipro_3d/kanto/137.glb,,0,5,0,
+138,Omanyte,project/assets/aipro_3d/kanto/138.glb,,0,24,0,
+139,Omastar,project/assets/aipro_3d/kanto/139.glb,,0,42,0,
+140,Kabuto,project/assets/aipro_3d/kanto/140.glb,,0,0,0,
+141,Kabutops,project/assets/aipro_3d/kanto/141.glb,,0,0,0,
+142,Aerodactyl,project/assets/aipro_3d/kanto/142.glb,,0,44,0,
+143,Snorlax,project/assets/aipro_3d/kanto/143.glb,,0,0,0,
+144,Articuno,project/assets/aipro_3d/kanto/144.glb,,0,0,0,
+145,Zapdos,project/assets/aipro_3d/kanto/145.glb,,0,54,0,
+146,Moltres,project/assets/aipro_3d/kanto/146.glb,,0,22,0,
+147,Dratini,project/assets/aipro_3d/kanto/147.glb,,0,0,0,
+148,Dragonair,project/assets/aipro_3d/kanto/148.glb,,0,0,0,
+149,Dragonite,project/assets/aipro_3d/kanto/149.glb,,0,80,0,
+150,Mewtwo,project/assets/aipro_3d/kanto/150.glb,,0,88,0,
+151,Mew,project/assets/aipro_3d/kanto/151.glb,,0,28,0,
+152,bulbasaur,project/assets/aipro_3d/bulbasaur.glb,,0,0,0,
+153,dragonite_flight,project/assets/aipro_3d/dragonite_flight.glb,,0,0,0,
+154,field_aide,project/assets/aipro_3d/field_aide.glb,art/field_aide.blend,0,0,0,
+155,field_biker,project/assets/aipro_3d/field_biker.glb,art/field_biker.blend,0,0,0,
+156,field_bill,project/assets/aipro_3d/field_bill.glb,art/field_bill.blend,0,0,0,
+157,field_blaine,project/assets/aipro_3d/field_blaine.glb,art/field_blaine.blend,0,0,0,
+158,field_blue,project/assets/aipro_3d/field_blue.glb,art/field_blue.blend,0,0,0,
+159,field_brock,project/assets/aipro_3d/field_brock.glb,art/field_brock.blend,0,0,0,
+160,field_bug_catcher,project/assets/aipro_3d/field_bug_catcher.glb,art/field_bug_catcher.blend,0,0,0,
+161,field_camper,project/assets/aipro_3d/field_camper.glb,art/field_camper.blend,0,0,0,
+162,field_channeler,project/assets/aipro_3d/field_channeler.glb,art/field_channeler.blend,0,0,0,
+163,field_clerk,project/assets/aipro_3d/field_clerk.glb,art/field_clerk.blend,0,0,0,
+164,field_cyclist_f,project/assets/aipro_3d/field_cyclist_f.glb,art/field_cyclist_f.blend,0,0,0,
+165,field_cyclist_m,project/assets/aipro_3d/field_cyclist_m.glb,art/field_cyclist_m.blend,0,0,0,
+166,field_elder,project/assets/aipro_3d/field_elder.glb,art/field_elder.blend,0,0,0,
+167,field_erika,project/assets/aipro_3d/field_erika.glb,art/field_erika.blend,0,0,0,
+168,field_giovanni_gym,project/assets/aipro_3d/field_giovanni_gym.glb,art/field_giovanni_gym.blend,0,0,0,
+169,field_kid,project/assets/aipro_3d/field_kid.glb,art/field_kid.blend,0,0,0,
+170,field_koga,project/assets/aipro_3d/field_koga.glb,art/field_koga.blend,0,0,0,
+171,field_misty,project/assets/aipro_3d/field_misty.glb,art/field_misty.blend,0,0,0,
+172,field_nurse,project/assets/aipro_3d/field_nurse.glb,art/field_nurse.blend,0,0,0,
+173,field_oak,project/assets/aipro_3d/field_oak.glb,art/field_oak.blend,0,0,0,
+174,field_resident,project/assets/aipro_3d/field_resident.glb,art/field_resident.blend,0,0,0,
+175,field_rocket,project/assets/aipro_3d/field_rocket.glb,art/field_rocket.blend,0,0,0,
+176,field_rocket_f,project/assets/aipro_3d/field_rocket_f.glb,art/field_rocket_f.blend,0,0,0,
+177,field_sabrina,project/assets/aipro_3d/field_sabrina.glb,art/field_sabrina.blend,0,0,0,
+178,field_surge,project/assets/aipro_3d/field_surge.glb,art/field_surge.blend,0,0,0,
+179,field_swimmer_f,project/assets/aipro_3d/field_swimmer_f.glb,art/field_swimmer_f.blend,0,0,0,
+180,field_swimmer_m,project/assets/aipro_3d/field_swimmer_m.glb,art/field_swimmer_m.blend,0,0,0,
+181,field_worker,project/assets/aipro_3d/field_worker.glb,art/field_worker.blend,0,0,0,
+182,lets_go_ace_trainer_female,project/assets/aipro_3d/lets_go_ace_trainer_female.glb,art/lets-go-trainers/Ace Trainer Female.blend,101,101,101,Ace Trainer (Female)/tr0030_00_elitef.smd | Ace Trainer (Female)/tr0030_00_elitef.dae | Ace Trainer (Female)/tr0030_00_elitefOpenCollada.dae
+183,lets_go_ace_trainer_male,project/assets/aipro_3d/lets_go_ace_trainer_male.glb,art/lets-go-trainers/Ace Trainer Male.blend,90,90,90,Ace Trainer (Male)/tr0029_00_elitemOpenCollada.dae | Ace Trainer (Male)/tr0029_00_elitem.smd | Ace Trainer (Male)/tr0029_00_elitem.dae
+184,lets_go_agatha,project/assets/aipro_3d/lets_go_agatha.glb,art/lets-go-trainers/Agatha.blend,149,149,149,Agatha/tr0020_00_ghostOpenCollada.dae | Agatha/tr0020_00_ghost.dae | Agatha/tr0020_00_ghost.smd
+185,lets_go_archer,project/assets/aipro_3d/lets_go_archer.glb,art/lets-go-trainers/Archer.blend,91,91,91,Archer/tr0085_00_rocketcheif.dae | Archer/tr0085_00_rocketcheifOpenCollada.dae | Archer/tr0085_00_rocketcheif.smd
+186,lets_go_beauty,project/assets/aipro_3d/lets_go_beauty.glb,art/lets-go-trainers/Beauty.blend,108,108,108,Beauty/tr0033_00_woman.dae | Beauty/tr0033_00_woman.smd | Beauty/tr0033_00_womanOpenCollada.dae
+187,lets_go_bill,project/assets/aipro_3d/lets_go_bill.glb,art/lets-go-trainers/Bill.blend,93,93,93,Bill/tr0006_00_masaki.smd | Bill/tr0006_00_masaki.dae | Bill/tr0006_00_masakiOpenCollada.dae
+188,lets_go_bird_keeper,project/assets/aipro_3d/lets_go_bird_keeper.glb,art/lets-go-trainers/Bird Keeper.blend,94,94,94,Bird Keeper/tr0043_00_birdkeeperOpenCollada.dae | Bird Keeper/tr0043_00_birdkeeper.smd | Bird Keeper/tr0043_00_birdkeeper.dae
+189,lets_go_black_belt,project/assets/aipro_3d/lets_go_black_belt.glb,art/lets-go-trainers/Black Belt.blend,96,96,96,Black Belt/tr0031_00_karate.smd | Black Belt/tr0031_00_karate.dae | Black Belt/tr0031_00_karateOpenCollada.dae
+190,lets_go_blaine,project/assets/aipro_3d/lets_go_blaine.glb,art/lets-go-trainers/Blaine.blend,113,113,113,Blaine/tr0014_00_fire.smd | Blaine/tr0014_00_fire.dae | Blaine/tr0014_00_fireOpenCollada.dae
+191,lets_go_blue,project/assets/aipro_3d/lets_go_blue.glb,art/lets-go-trainers/Blue.blend,110,110,110,Blue/tr0023_00_green.fbx | Blue/tr0023_00_green.dae
+192,lets_go_brock,project/assets/aipro_3d/lets_go_brock.glb,art/lets-go-trainers/Brock.blend,91,91,91,Brock/tr0008_00_rock.dae | Brock/tr0008_00_rock.smd | Brock/tr0008_00_rockOpenCollada.dae
+193,lets_go_bruno,project/assets/aipro_3d/lets_go_bruno.glb,art/lets-go-trainers/Bruno.blend,107,107,107,Bruno/tr0019_00_combat.dae | Bruno/tr0019_00_combat.smd | Bruno/tr0019_00_combatOpenCollada.dae
+194,lets_go_bug_catcher,project/assets/aipro_3d/lets_go_bug_catcher.glb,art/lets-go-trainers/Bug Catcher.blend,101,101,101,Bug Catcher/tr0026_00_bugcatcher.dae | Bug Catcher/tr0026_00_bugcatcher.smd | Bug Catcher/tr0026_00_bugcatcherOpenCollada.dae
+195,lets_go_burglar,project/assets/aipro_3d/lets_go_burglar.glb,art/lets-go-trainers/Burglar.blend,97,97,97,Burglar/tr0038_00_thiefOpenCollada.dae | Burglar/tr0038_00_thief.dae | Burglar/tr0038_00_thief.smd
+196,lets_go_camper,project/assets/aipro_3d/lets_go_camper.glb,art/lets-go-trainers/Camper.blend,93,93,93,Camper/tr0034_00_boyscout.smd | Camper/tr0034_00_boyscout.dae | Camper/tr0034_00_boyscoutOpenCollada.dae
+197,lets_go_captain,project/assets/aipro_3d/lets_go_captain.glb,art/lets-go-trainers/Captain.blend,93,93,93,
+198,lets_go_channeler,project/assets/aipro_3d/lets_go_channeler.glb,art/lets-go-trainers/Channeler.blend,139,139,139,Channeler/tr0050_00_shaman.dae | Channeler/tr0050_00_shaman.smd | Channeler/tr0050_00_shamanOpenCollada.dae
+199,lets_go_chase,project/assets/aipro_3d/lets_go_chase.glb,art/lets-go-trainers/Chase.blend,103,103,103,Chase/tr0001_00_hero.dae | Chase/tr0001_00_hero.FBX
+200,lets_go_clerk_female,project/assets/aipro_3d/lets_go_clerk_female.glb,art/lets-go-trainers/Clerk Female.blend,105,105,105,
+201,lets_go_clerk_male,project/assets/aipro_3d/lets_go_clerk_male.glb,art/lets-go-trainers/Clerk Male.blend,106,106,106,
+202,lets_go_collector_articuno,project/assets/aipro_3d/lets_go_collector_articuno.glb,,0,5,0,
+203,lets_go_collector_pikachu,project/assets/aipro_3d/lets_go_collector_pikachu.glb,,0,119,0,
+204,lets_go_cook,project/assets/aipro_3d/lets_go_cook.glb,art/lets-go-trainers/Cook.blend,102,102,102,
+205,lets_go_elaine,project/assets/aipro_3d/lets_go_elaine.glb,art/lets-go-trainers/Elaine.blend,118,118,118,Elaine/tr0002_00_heroine.dae | Elaine/tr0002_00_heroine.fbx
+206,lets_go_engineer,project/assets/aipro_3d/lets_go_engineer.glb,art/lets-go-trainers/Engineer.blend,94,94,94,Engineer/tr0042_00_engineer.dae | Engineer/tr0042_00_engineer.smd | Engineer/tr0042_00_engineerOpenCollada.dae
+207,lets_go_erika,project/assets/aipro_3d/lets_go_erika.glb,art/lets-go-trainers/Erika.blend,123,123,123,Erika/tr0011_00_grass.smd | Erika/tr0011_00_grassOpenColladae.dae | Erika/tr0011_00_grass.dae
+208,lets_go_fat,project/assets/aipro_3d/lets_go_fat.glb,art/lets-go-trainers/Fat.blend,92,92,92,
+209,lets_go_fisherman,project/assets/aipro_3d/lets_go_fisherman.glb,art/lets-go-trainers/Fisherman.blend,102,102,102,Fisherman/tr0040_00_anglerOpenCollada.dae | Fisherman/tr0040_00_angler.dae | Fisherman/tr0040_00_angler.smd
+210,lets_go_gamer,project/assets/aipro_3d/lets_go_gamer.glb,art/lets-go-trainers/Gamer.blend,102,102,102,Gamer/tr0051_00_gambler.dae | Gamer/tr0051_00_gamblerOpenCollada.dae | Gamer/tr0051_00_gambler.smd
+211,lets_go_gentleman,project/assets/aipro_3d/lets_go_gentleman.glb,art/lets-go-trainers/Gentleman.blend,96,96,96,Gentleman/tr0053_00_gentleman.smd | Gentleman/tr0053_00_gentleman.dae | Gentleman/tr0053_00_gentlemanOpenCollada.dae
+212,lets_go_giovanni,project/assets/aipro_3d/lets_go_giovanni.glb,art/lets-go-trainers/Giovanni.blend,91,91,91,Giovanni/tr0015_00_rocketboss.smd | Giovanni/tr0015_00_rocketbossOpenCollada.dae | Giovanni/tr0015_00_rocketboss.dae
+213,lets_go_green,project/assets/aipro_3d/lets_go_green.glb,art/lets-go-trainers/Green.blend,111,111,111,Green/tr0089_00_blue.dae | Green/tr0089_00_blue.fbx
+214,lets_go_guard,project/assets/aipro_3d/lets_go_guard.glb,art/lets-go-trainers/Guard.blend,89,89,89,
+215,lets_go_gym_guide,project/assets/aipro_3d/lets_go_gym_guide.glb,art/lets-go-trainers/Gym Guide.blend,92,92,92,Gym Guide/tr0070_00_gymOpenCollada.dae | Gym Guide/tr0070_00_gym.dae | Gym Guide/tr0070_00_gym.smd
+216,lets_go_hiker,project/assets/aipro_3d/lets_go_hiker.glb,art/lets-go-trainers/Hiker.blend,102,102,102,Hiker/tr0032_00_wondervogelOpenCollada.dae | Hiker/tr0032_00_wondervogel.dae | Hiker/tr0032_00_wondervogel.smd
+217,lets_go_james,project/assets/aipro_3d/lets_go_james.glb,art/lets-go-trainers/James.blend,97,97,97,James/tr0017_00_kojiro.dae | James/tr0017_00_kojiro.smd | James/tr0017_00_kojiroOpenCollada.dae
+218,lets_go_jessie,project/assets/aipro_3d/lets_go_jessie.glb,art/lets-go-trainers/Jessie.blend,107,107,107,Jessie/tr0016_00_musashiOpenCollada.dae | Jessie/tr0016_00_musashi.smd | Jessie/tr0016_00_musashi.dae
+219,lets_go_juggler,project/assets/aipro_3d/lets_go_juggler.glb,art/lets-go-trainers/Juggler.blend,116,116,116,Juggler/tr0052_00_jugglerOpenCollada.dae | Juggler/tr0052_00_juggler.smd | Juggler/tr0052_00_juggler.dae
+220,lets_go_koga,project/assets/aipro_3d/lets_go_koga.glb,art/lets-go-trainers/Koga.blend,104,104,104,Koga/tr0012_00_poison.smd | Koga/tr0012_00_poison.dae | Koga/tr0012_00_poisonOpenCollada.dae
+221,lets_go_lance,project/assets/aipro_3d/lets_go_lance.glb,art/lets-go-trainers/Lance.blend,121,121,121,Lance/tr0021_00_dragonOpenCollada.dae | Lance/tr0021_00_dragon.smd | Lance/tr0021_00_dragon.dae
+222,lets_go_lass,project/assets/aipro_3d/lets_go_lass.glb,art/lets-go-trainers/Lass.blend,110,110,110,Lass/tr0028_00_miniskirtOpenCollada.dae | Lass/tr0028_00_miniskirt.dae | Lass/tr0028_00_miniskirt.smd
+223,lets_go_lorelei,project/assets/aipro_3d/lets_go_lorelei.glb,art/lets-go-trainers/Lorelei.blend,121,121,121,Lorelei/tr0018_00_iceOpenCollada.dae | Lorelei/tr0018_00_ice.dae | Lorelei/tr0018_00_ice.smd
+224,lets_go_lt_surge,project/assets/aipro_3d/lets_go_lt_surge.glb,art/lets-go-trainers/Lt Surge.blend,91,91,91,Lt. Surge/tr0010_00_volt.smd | Lt. Surge/tr0010_00_volt.dae | Lt. Surge/tr0010_00_voltOpenCollada.dae
+225,lets_go_mina,project/assets/aipro_3d/lets_go_mina.glb,art/lets-go-trainers/Mina.blend,106,106,106,Mina/tr0090_00_fairy.dae | Mina/tr0090_00_fairy.smd | Mina/tr0090_00_fairyOpenColleda.dae
+226,lets_go_misty,project/assets/aipro_3d/lets_go_misty.glb,art/lets-go-trainers/Misty.blend,94,94,94,Misty/tr0009_00_water.dae | Misty/tr0009_00_water.smd | Misty/tr0009_00_waterOpenCollada.dae
+227,lets_go_mother,project/assets/aipro_3d/lets_go_mother.glb,art/lets-go-trainers/Mother.blend,103,103,103,
+228,lets_go_mr_fuji,project/assets/aipro_3d/lets_go_mr_fuji.glb,art/lets-go-trainers/Mr Fuji.blend,90,90,90,Mr Fuji/tr0007_00_fujiOpenCollada.DAE | Mr Fuji/tr0007_00_fuji.dae | Mr Fuji/tr0007_00_fuji.smd
+229,lets_go_muscle,project/assets/aipro_3d/lets_go_muscle.glb,art/lets-go-trainers/Muscle.blend,90,90,90,
+230,lets_go_nurse_joy,project/assets/aipro_3d/lets_go_nurse_joy.glb,art/lets-go-trainers/Nurse Joy.blend,108,108,108,Nurse Joy/tr0069_00_pcOpenCollada.dae | Nurse Joy/tr0069_00_pc.smd | Nurse Joy/tr0069_00_pc.dae
+231,lets_go_oak,project/assets/aipro_3d/lets_go_oak.glb,art/lets-go-trainers/Oak.blend,107,107,107,
+232,lets_go_officer_jenny,project/assets/aipro_3d/lets_go_officer_jenny.glb,art/lets-go-trainers/Officer Jenny.blend,103,103,103,Officer Jenny/tr0074_00_policefOpenCollada.dae | Officer Jenny/tr0074_00_policef.dae | Officer Jenny/tr0074_00_policef.smd
+233,lets_go_partner_eevee,project/assets/aipro_3d/lets_go_partner_eevee.glb,art/lets-go-trainers/Partner Eevee.blend,55,55,55,Partner Eevee/Partner Eevee 1/pm0133_00.dae | Partner Eevee/Partner Eevee 2/Partner Eevee 2.dae
+234,lets_go_picnicker,project/assets/aipro_3d/lets_go_picnicker.glb,art/lets-go-trainers/Picnicker.blend,98,98,98,Picnicker/tr0035_00_girlscout.dae | Picnicker/tr0035_00_girlscout.smd | Picnicker/tr0035_00_girlscoutOpenCollada.dae
+235,lets_go_pikachu,project/assets/aipro_3d/lets_go_pikachu.glb,art/lets-go-trainers/Pikachu.blend,119,119,119,Pikachu/bd0001_00_pikachu_colOpenCollada.dae | Pikachu/bd0001_00_pikachuOpenCollada.dae | Pikachu/bd0001_00_pikachu.FBX | Pikachu/bd0001_00_pikachu_col.FBX | Pikachu/bd0001_00_pikachu.dae | Pikachu/bd0001_00_pikachu_col.dae
+236,lets_go_poke_maniac,project/assets/aipro_3d/lets_go_poke_maniac.glb,art/lets-go-trainers/Poke Maniac.blend,92,92,92,
+237,lets_go_president,project/assets/aipro_3d/lets_go_president.glb,art/lets-go-trainers/President.blend,92,92,92,
+238,lets_go_psychic,project/assets/aipro_3d/lets_go_psychic.glb,art/lets-go-trainers/Psychic.blend,129,129,129,Psychic/tr0049_00_psychic.dae | Psychic/tr0049_00_psychic.smd | Psychic/tr0049_00_psychicOpenCollada.dae
+239,lets_go_punk_guy,project/assets/aipro_3d/lets_go_punk_guy.glb,art/lets-go-trainers/Punk Guy.blend,95,95,95,Punk Guy/tr0046_00_gang.dae | Punk Guy/tr0046_00_gangOpenCollada.dae | Punk Guy/tr0046_00_gang.smd
+240,lets_go_red,project/assets/aipro_3d/lets_go_red.glb,art/lets-go-trainers/Red.blend,107,107,107,Red/tr0022_00_red.fbx | Red/tr0022_00_red.dae
+241,lets_go_rocker,project/assets/aipro_3d/lets_go_rocker.glb,art/lets-go-trainers/Rocker.blend,97,97,97,Rocker/tr0041_00_denkigroupOpenCollada.dae | Rocker/tr0041_00_denkigroup.dae | Rocker/tr0041_00_denkigroup.smd
+242,lets_go_roughneck,project/assets/aipro_3d/lets_go_roughneck.glb,art/lets-go-trainers/Roughneck.blend,90,90,90,Roughneck/tr0047_00_skinhead.dae | Roughneck/tr0047_00_skinheadOpenCollada.dae | Roughneck/tr0047_00_skinhead.smd
+243,lets_go_sabrina,project/assets/aipro_3d/lets_go_sabrina.glb,art/lets-go-trainers/Sabrina.blend,109,109,109,Sabrina/tr0013_00_esper.smd | Sabrina/tr0013_00_esper.dae | Sabrina/tr0013_00_esperOpenCollada.dae
+244,lets_go_sailor,project/assets/aipro_3d/lets_go_sailor.glb,art/lets-go-trainers/Sailor.blend,97,97,97,Sailor/tr0045_00_sailor.smd | Sailor/tr0045_00_sailorOpenCollada.dae | Sailor/tr0045_00_sailor.dae
+245,lets_go_scientist,project/assets/aipro_3d/lets_go_scientist.glb,art/lets-go-trainers/Scientist.blend,105,105,105,Scientist/tr0044_00_researcherOpenCollada.dae | Scientist/tr0044_00_researcher.dae | Scientist/tr0044_00_researcher.smd
+246,lets_go_scientist_trainer,project/assets/aipro_3d/lets_go_scientist_trainer.glb,art/lets-go-trainers/Scientist Trainer.blend,105,105,105,
+247,lets_go_super_nerd,project/assets/aipro_3d/lets_go_super_nerd.glb,art/lets-go-trainers/Super Nerd.blend,101,101,101,Super Nerd/tr0054_00_scientist.dae | Super Nerd/tr0054_00_scientist.smd | Super Nerd/tr0054_00_scientistOpenCollada.dae
+248,lets_go_swimmer_female,project/assets/aipro_3d/lets_go_swimmer_female.glb,art/lets-go-trainers/Swimmer Female.blend,89,89,89,Swimmer (Female)/tr0037_00_swimmerfOpenCollada.dae | Swimmer (Female)/tr0037_00_swimmerf.dae | Swimmer (Female)/tr0037_00_swimmerf.smd
+249,lets_go_swimmer_male,project/assets/aipro_3d/lets_go_swimmer_male.glb,art/lets-go-trainers/Swimmer Male.blend,91,91,91,Swimmer (Male)/tr0036_00_swimmerm.dae | Swimmer (Male)/tr0036_00_swimmermOpenCollada.dae | Swimmer (Male)/tr0036_00_swimmerm.smd
+250,lets_go_tamer,project/assets/aipro_3d/lets_go_tamer.glb,art/lets-go-trainers/Tamer.blend,111,111,111,Tamer/tr0048_00_beasttamer.smd | Tamer/tr0048_00_beasttamerOpenCollada.dae | Tamer/tr0048_00_beasttamer.dae
+251,lets_go_team_rocket_grunt_female,project/assets/aipro_3d/lets_go_team_rocket_grunt_female.glb,art/lets-go-trainers/Team Rocket Grunt Female.blend,100,100,100,Team Rocket Grunt (Female)/tr0056_00_rocketfOpenCollada.dae | Team Rocket Grunt (Female)/tr0056_00_rocketf.dae | Team Rocket Grunt (Female)/tr0056_00_rocketf.smd
+252,lets_go_team_rocket_grunt_male,project/assets/aipro_3d/lets_go_team_rocket_grunt_male.glb,art/lets-go-trainers/Team Rocket Grunt Male.blend,91,91,91,Team Rocket Grunt (Male)/tr0055_00_rocketm.dae | Team Rocket Grunt (Male)/tr0055_00_rocketm.smd | Team Rocket Grunt (Male)/tr0055_00_rocketmOpenCollada.dae
+253,lets_go_trace,project/assets/aipro_3d/lets_go_trace.glb,art/lets-go-trainers/Trace.blend,101,101,101,Trace/tr0003_00_rivalOpenCollada.dae | Trace/tr0003_00_rival.dae | Trace/tr0003_00_rival.smd
+254,lets_go_warden,project/assets/aipro_3d/lets_go_warden.glb,art/lets-go-trainers/Warden.blend,95,95,95,
+255,lets_go_youngster,project/assets/aipro_3d/lets_go_youngster.glb,art/lets-go-trainers/Youngster.blend,94,94,94,Youngster/tr0027_00_shortpants.dae | Youngster/tr0027_00_shortpantsOpenCollada.dae | Youngster/tr0027_00_shortpants.smd
+256,pidgey,project/assets/aipro_3d/pidgey.glb,,0,0,0,
+257,trainer,project/assets/aipro_3d/trainer.glb,art/trainer.blend,0,0,0,
+258,trainer_green,project/assets/aipro_3d/trainer_green.glb,art/trainer_green.blend,0,0,0,
