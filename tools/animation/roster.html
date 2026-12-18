@@ -1,0 +1,38 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>角色外观复核</title>
+<style>body{margin:0;background:#121c29;color:#ddd;font:12px system-ui}nav{overflow:auto;white-space:nowrap;height:32px;display:flex;align-items:center;gap:12px;padding-left:8px}a{color:#86f6d2;text-decoration:none}main{display:grid;grid-template-columns:repeat(10,1fr);gap:2px}main a{background:#344453;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}canvas{display:block;width:100%;height:calc((100vh - 165px)/7);object-fit:contain}@media(max-width:720px){main{grid-template-columns:repeat(4,1fr)}canvas{height:22vw}}</style>
+<nav><a href="rig_review.html">动作复核</a><a href="index.html">动画审阅</a><a href="?p=0">1–70</a><a href="?p=1">71–140</a><a href="?p=2">141–210</a><a href="?p=3">211–258</a><a href="?changed=1">修订</a><output></output></nav><main></main>
+<script type=importmap>{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type=module>
+import * as T from 'three'
+const upright=new Set(await (await fetch('upright.json')).json())
+import {GLTFLoader} from './vendor/addons/loaders/GLTFLoader.js'
+const query=new URLSearchParams(location.search)
+const edits=query.has('changed')?await (await fetch('optimized.json')).json():null
+const rows=(await (await fetch('report.json')).json()).filter(x=>x.url.startsWith('models/')&&(!edits||Object.hasOwn(edits,'kanto/'+x.url.slice(7))||Object.hasOwn(edits,x.url.slice(7))))
+const r=new T.WebGLRenderer({antialias:true,alpha:true}), s=new T.Scene(), cam=new T.OrthographicCamera(-1,1,1,-1,.01,100)
+r.setSize(192,192)
+cam.position.z=10
+const light=new T.DirectionalLight(0xfff4e6,2)
+light.position.set(3,5,5);s.add(light,new T.HemisphereLight(0xffffff,0xbdd4f7,1.8))
+const start=70*Number(new URLSearchParams(location.search).get('p')||0)
+let failed=0
+for(let i=start;i<Math.min(start+70,rows.length);i++){
+ const row=rows[i],a=document.createElement('a'),c=document.createElement('canvas')
+ c.width=c.height=192;a.href='index.html?asset='+encodeURIComponent(row.url);a.title=row.url
+ a.append(c,(edits?(row.url.match(/\/(\d+)\.glb$/)?.[1]||''):(i+1))+' '+row.name.replace(/^(lets_go_|field_)/,''));document.querySelector('main').append(a)
+ try{
+ const o=(await new GLTFLoader().loadAsync(row.url)).scene
+ const group=new T.Group();group.add(o);s.add(group)
+ group.rotation.order='YXZ';group.rotation.y=row.url==='models/136.glb'?2.41:.36;if(upright.has(row.url))group.rotation.x=-Math.PI/2
+ group.updateMatrixWorld(true)
+ const b=new T.Box3().setFromObject(group,true),v=b.getSize(new T.Vector3()),scale=1.85/Math.max(v.x,v.y)
+ if(!Number.isFinite(scale))throw Error('empty')
+ group.scale.setScalar(scale);group.position.copy(b.getCenter(new T.Vector3())).multiplyScalar(-scale)
+ r.render(s,cam);c.getContext('2d').drawImage(r.domElement,0,0)
+ s.remove(group)
+ o.traverse(n=>{n.geometry?.dispose();n.skeleton?.dispose();for(const m of [n.material].flat())if(m){for(const t of Object.values(m))if(t?.isTexture)t.dispose();m.dispose()}})
+ }catch(e){a.textContent=(i+1)+' '+e.message;failed++}
+ document.querySelector('output').textContent=(i+1)+' / '+rows.length+' · '+failed+' 异常'
+}
+</script>

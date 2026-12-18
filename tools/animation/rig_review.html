@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>动作与相交复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#e4edf5;font:14px/1.55 system-ui}main{width:min(1200px,95%);margin:24px auto}h1{font-size:22px;margin:0}a,summary{color:#7aeace;cursor:pointer}p{color:#adbdcb}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header a{margin-left:auto}input,select,button{color:inherit;background:#223644;border:1px solid #4b6575;border-radius:6px;padding:9px;min-width:0;font:inherit}button{cursor:pointer}section{margin-top:16px;background:#17252f;border-radius:10px;overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}td,th{padding:10px 14px;border-bottom:1px solid #293f4e}th{color:#a6bbcc}b{color:#ffca8a}details table{font-variant-numeric:tabular-nums}small{display:block;color:#afc4d4}output{color:#7aeace}
+</style>
+<main><header><h1>动作与相交复核</h1><a href="roster.html">返回角色列表</a><a href="rig_review.csv" download>下载 CSV</a><a href="contact_pairs.csv" download>下载相交面明细</a></header>
+<p id="intro"></p><p>每个动作采样 7 次。持续候选指相对基准新增、连续至少 3 次出现的三角面对，可能包含接缝。位移以基准包围盒对角线为单位。跨面要求相交双方各自越过对方平面超过基准对角线的 0.05%。内部变化扣除了整体仿射变换，低于 0.0001 时列入筛查。外露按交线最长采样的中点从 16 个方向探测。先看“分离后外露”，再检查关节连接处，不能据此直接认定穿模。</p>
+<nav><input type="search" placeholder="编号或角色名称" aria-label="搜索"><select aria-label="筛选"><option>全部</option><option>战斗动作</option><option>有持续跨面</option><option>极低位移</option><option>内部变化极低</option><option>直接加载</option><option>分离后外露</option><option>有外露</option><option>微小交线</option><option>不满足持续条件</option></select><button>优先分离后外露</button><output></output></nav>
+<section><table><thead><tr><th>角色</th><th>入口</th><th>持续跨面峰值</th><th>动作明细</th><th>视觉</th></tr></thead><tbody id="body"></tbody></table></section></main>
+<script type=module>
+const $=q=>document.querySelector(q),{summary:s,rows}=await (await fetch('rig_report.json')).json()
+$('#intro').textContent=s.models+' 份模型 · '+s.frames.toLocaleString()+' 个采样姿态 · '+s.routes.production+' 份正式入口 · '+s.routes.direct+' 份直接加载'
+const contacts=(await (await fetch('contact_summary.json')).json()).rows
+for(const item of contacts)rows[item.id-1].review=item
+const priority=r=>r.review?.counts['分离后外露']||0
+let sorted=false
+const cell=(tr,v)=>{const td=tr.insertCell();if(v instanceof Node)td.append(v);else td.textContent=v;return td}
+function show(){
+ const term=$('input').value.trim().toLowerCase(),f=$('select').selectedIndex
+ const data=rows.filter(r=>(!term||String(r.id)===term||r.name.toLowerCase().includes(term))&&[true,r.states.Swipe,r.cross_pairs,r.still.length,r.rigid.length,r.route==='direct',priority(r),r.review?.exposed,r.review?.counts['微小交线'],r.review?.counts['不满足持续条件']][f])
+ if(sorted)data.sort((a,b)=>priority(b)-priority(a)||b.cross_pairs-a.cross_pairs)
+ $('output').textContent=data.length+' 项'
+ const body=$('#body');body.replaceChildren()
+ for(const r of data){
+  const tr=body.insertRow(),link=document.createElement('a')
+  link.href='index.html?asset='+encodeURIComponent(r.preview);link.textContent=r.id+' · '+r.name
+  cell(tr,link);cell(tr,r.route==='direct'?'直接加载':'正式入口')
+  const peak=cell(tr,r.cross_pairs?r.cross_peak+' · '+r.cross_pairs:'0')
+  if(r.review){
+   const line=document.createElement('small')
+   line.textContent='外露 '+r.review.exposed+' / '+r.review.total+' · 分离后 '+priority(r)
+   peak.append(line)
+  }
+  const d=document.createElement('details'),label=document.createElement('summary')
+  label.textContent=Object.keys(r.states).length+' 项'+(r.still.length?' · 极低位移':'')
+  d.append(label);cell(tr,d);cell(tr,r.visual)
+  d.addEventListener('toggle',()=>{
+   if(!d.open){if(tr.nextElementSibling?.className==='metrics')tr.nextElementSibling.remove();return}
+   const line=document.createElement('tr');line.className='metrics';tr.after(line)
+   const box=document.createElement('div');box.style='max-width: min(86vw,1070px);overflow:auto'
+   cell(line,box).colSpan=5
+   if(r.review){
+    const [task,state,step,a,b,seen,len,reason,gap,meshA,meshB]=r.review.top
+    const note=document.createElement('p')
+    note.textContent=task+' · '+state+' · '+(step<0?'采样待核':'第 '+step+' 步')+' · 面 '+a+' / '+b+' · '+meshA+' ↔ '+meshB+' · '+(seen<0?'方向待核':seen+'/16 个方向')+' · '+reason
+    box.append(note)
+   }
+   const t=document.createElement('table');box.append(t)
+   const head=t.insertRow();for(const h of ['动作','相交分类','最大位移','内部变化','逐次新增','持续','持续跨面','跨面编号示例'])cell(head,h)
+   for(const [k,v] of Object.entries(r.states)){
+    const line=t.insertRow()
+    for(const value of [k,Object.entries(r.review?.states[k]||{}).map(([key,n])=>key+' '+n).join(' · ')||'—',v.max_displacement,v.internal_motion,v.new_pairs.join(' · '),v.sustained,v.crossings,v.cross_examples.map(pair=>pair.join('/')).join(' ')])cell(line,value)
+   }
+  })
+ }
+}
+$('input').oninput=$('select').onchange=show
+$('button').onclick=()=>{sorted=!sorted;$('button').textContent=sorted?'恢复编号顺序':'优先分离后外露';show()}
+show()
+</script></html>

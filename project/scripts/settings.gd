@@ -393,7 +393,13 @@ func apply_quality_to(env: Environment, sun: Node = null, attrs: CameraAttribute
 
 
 
-		d.directional_shadow_max_distance = 24.0
+		# A single WebGL shadow pass keeps nearby actor shadows without
+		# resubmitting dense scenery for every cascade.
+		if OS.has_feature("web") and high:
+			d.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+			d.directional_shadow_max_distance = 19.0
+		else:
+			d.directional_shadow_max_distance = 24.0
 		d.shadow_blur = 0.25
 		d.light_angular_distance = 0.05
 	if attrs is CameraAttributesPractical:

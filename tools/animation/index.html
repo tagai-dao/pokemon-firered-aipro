@@ -1,0 +1,103 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIPRO Animation Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#edf3fb;font:14px system-ui;display:grid;grid-template-columns:min(320px,35vw) 1fr;height:100dvh}aside{background:#17232d;padding:18px;display:flex;flex-direction:column;gap:10px;overflow:auto}b{letter-spacing:3px;color:#64e7c3}main{position:relative;min-width:0;min-height:0;background:radial-gradient(#354958,#101820)}canvas{position:absolute;width:100%;height:100%;touch-action:none}input,button,select,a{font:inherit;color:inherit;min-width:0;background:#243744;padding:9px;border:0;border-radius:5px;accent-color:#64e7c3}button,select{cursor:pointer}option{padding:6px}#list{flex:1;min-height:105px}footer,header{position:absolute;left:5%;right:5%;display:flex;gap:7px;align-items:center;flex-wrap:wrap}footer{bottom:4%}header{top:4%;pointer-events:none}#seek{flex:1}#info{color:#a4c1d5;line-height:1.8;overflow-wrap:anywhere}#clip{max-width:40%}@media(max-width:650px){body{grid-template-columns:1fr;grid-template-rows:35% 65%}aside{padding:8px;gap:4px}#list{min-height:36px}#info{line-height:1.2}}
+header{flex-direction:column;align-items:flex-start;text-shadow:0 1px 4px #000}#stats,#peak{color:#8eecd7}#peak{font-size:12px}button:active{background:#32685e}footer{background:#101820aa;border-radius:8px;padding:5px}#seek{min-width:70px}@media(max-width:650px){aside{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min-content}#list{height:80px;grid-row:span 2}#info{font-size:11px}#clip{max-width:30%}footer{bottom:1%}header{top:1%}button,select,input,a{font-size:12px;padding:7px}}
+</style>
+<aside><b>AIPRO / MOTION</b><a href="roster.html">角色外观复核 ↗</a>
+<input id="search" placeholder="编号 / 名称 / samples">
+<select id="list" size="12"></select><div id="info"></div>
+<button id="peak" hidden></button><button id="bones">显示 / 隐藏骨骼</button><a href="report.json" download>下载检测报告 ↓</a></aside>
+<main><canvas></canvas><header><span id="status"></span><small id="stats"></small></header><footer>
+<select id="clip"></select><button id="play">暂停</button><button id="step">+1 帧</button><select id="speed"><option>1</option><option>0.5</option><option>0.25</option><option>2</option></select>×
+<input type=range min=0 max=1 step=.001 id="seek" value=0></footer></main>
+<script type=importmap>{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type=module>
+import * as T from 'three'
+const upright=new Set(await (await fetch('upright.json')).json())
+import {GLTFLoader} from './vendor/addons/loaders/GLTFLoader.js'
+const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
+renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.01,100),light=new T.DirectionalLight(0xffecd6,2)
+light.position.set(3,6,4);scene.add(light,new T.HemisphereLight(0xffffff,0xb3cadd,1.8))
+const rows=await (await fetch('report.json')).json(),list=$('list'),clip=$('clip'),seek=$('seek')
+let obj,helper,mix,groups,duration=0,time=0,playing=true,zoom=1,yaw=0,pitch=.12,seq=0
+const contacts=await fetch('mesh_contacts.json').then(r=>r.json()).catch(()=>({}))
+let dirty=true,intervals=[],renders=0,peakFrame=0
+function invalidate(){dirty=true}
+function release(o){o.traverse(n=>{n.skeleton?.dispose();n.geometry?.dispose();for(const m of [n.material].flat())if(m){for(const v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose()}})}
+function filter(){
+ list.replaceChildren()
+ rows.forEach((r,i)=>{if((r.url+' '+r.name).toLowerCase().includes($('search').value.toLowerCase()))list.add(new Option((r.url.startsWith('samples')?'◆ ':r.url.match(/\/(\d+)\./)?.[1]||'')+' '+r.name+' · '+r.clips.length,i))})
+ if(list.length){list.selectedIndex=0;load()}
+}
+function start(){
+ invalidate();mix.stopAllAction();time=duration=0
+ for(const a of groups[clip.selectedIndex]||[]){mix.clipAction(a).play();duration=Math.max(duration,a.duration)}
+ mix.setTime(0)
+}
+async function load(){
+ const id=++seq,r=rows[list.value]
+ $('status').textContent='正在读取…'
+ try{
+ const g=await new GLTFLoader().loadAsync(r.url)
+ if(id!==seq)return release(g.scene)
+ if(obj){mix.stopAllAction();mix.uncacheRoot(mix.getRoot());scene.remove(obj);if(helper){scene.remove(helper);helper.dispose();helper=null}release(obj)}
+ obj=new T.Group();obj.add(g.scene)
+ const box=new T.Box3().setFromObject(g.scene,true),size=box.getSize(new T.Vector3()).length()
+ const pivot=new T.Group();pivot.add(g.scene);pivot.position.copy(box.getCenter(new T.Vector3())).negate();obj.add(pivot);if(upright.has(r.url)||r.url==='samples/Arcanine.glb'){obj.rotation.order='YXZ';obj.rotation.x=-Math.PI/2;obj.rotation.y=.85}
+ obj.scale.setScalar(3/size);scene.add(obj)
+ $('bones').disabled=!r.bones.length
+ const result=r.url.startsWith('samples/') && contacts[r.name]
+ $('peak').hidden=!result
+ if(result){
+  const [f,count]=Object.entries(result.new_pairs_per_frame).sort((a,b)=>b[1]-a[1])[0]
+  peakFrame=Number(f)
+  $('peak').textContent='定位重叠候选峰值 · 第 '+f+' 帧 ('+count+' 对)'
+ }
+ intervals=[];renders=0
+ mix=new T.AnimationMixer(g.scene);groups=g.animations.map(a=>[a])
+ if(r.url==='samples/Dragonite.glb')groups=[g.animations]
+ clip.replaceChildren(...(groups.length?groups.map(a=>new Option(a.map(x=>x.name).join(' + '))):[new Option('静态')]))
+ clip.selectedIndex=0;start();zoom=1;yaw=r.url==='models/136.glb'?-2.41:0;pitch=.12
+ $('info').textContent=r.url+' · '+r.bones.length+' 关节 · '+r.tri.toLocaleString()+' 三角面 · '+Math.round(r.size/1024)+' KB'
+ $('status').textContent=r.name+'　/　拖动旋转 · 滚轮缩放'
+ }catch(e){$('status').textContent=e.message}
+}
+$('search').oninput=filter;list.onchange=load;clip.onchange=start
+$('bones').onclick=()=>{if(!obj)return
+ if(!helper){helper=new T.SkeletonHelper(obj);helper.material.depthTest=false;helper.renderOrder=10;scene.add(helper)}
+ else {scene.remove(helper);helper.dispose();helper=null}
+ invalidate()}
+$('peak').onclick=()=>{toggle(false);time=(peakFrame-1)/30}
+function toggle(v){invalidate();playing=v;$('play').textContent=v?'暂停':'播放'}
+$('play').onclick=()=>toggle(!playing)
+$('step').onclick=()=>{toggle(false);time+=1/30}
+seek.oninput=()=>{toggle(false);time=seek.value*duration}
+canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){invalidate();yaw-=e.movementX*.012;pitch=T.MathUtils.clamp(pitch+e.movementY*.01,-1.5,1.5)}}
+canvas.onwheel=e=>{invalidate();zoom=T.MathUtils.clamp(zoom*Math.exp(e.deltaY*.001),.28,3)}
+let last=performance.now()
+function frame(t){
+ const w=canvas.clientWidth,h=canvas.clientHeight
+ const active=playing&&duration>0
+ if(w&&h&&!document.hidden&&(dirty||active)){
+ if(active&&!dirty&&t>last){intervals.push(t-last);if(intervals.length>120)intervals.shift()}
+ dirty=false
+ cam.aspect=w/h;cam.updateProjectionMatrix()
+ cam.position.setFromSphericalCoords(5*zoom/Math.min(1,cam.aspect),Math.PI/2-pitch,yaw);cam.lookAt(0,0,0)
+ if(duration){if(playing)time+=Math.min(.1,(t-last)/1000)*$('speed').value;time%=duration;mix.setTime(time);seek.value=time/duration}
+ renderer.render(scene,cam);renders++
+ if(!active||renders%20===1){
+  const sorted=intervals.slice().sort((a,b)=>a-b)
+  const perf=sorted.length?Math.round(sorted.length*1000/sorted.reduce((a,b)=>a+b))+' FPS · P95 '+sorted[Math.floor(sorted.length*.95)].toFixed(1)+' ms':'采样中'
+  $('stats').textContent=(active?perf:'已停绘 · 第 '+(1+Math.round(time*30))+' 帧')+' · '+renderer.info.render.calls+' 次绘制 · '+renderer.info.memory.textures+' 纹理'
+ }
+ }
+ last=t;requestAnimationFrame(frame)
+}
+document.onvisibilitychange=()=>{last=performance.now();intervals=[];invalidate()}
+new ResizeObserver(()=>{invalidate();renderer.setSize(canvas.clientWidth,canvas.clientHeight,false)}).observe(canvas)
+const initial=new URLSearchParams(location.search).get('asset')
+if(initial)$('search').value=initial
+filter();requestAnimationFrame(frame)
+</script>

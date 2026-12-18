@@ -1,0 +1,187 @@
+{
+  "bulbasaur.glb": [
+    458144,
+    70760,
+    "21b07a46e83444bb469c5803c53f4fc30223a4fa8f389717c374312cdc4ec8fb"
+  ],
+  "dragonite_flight.glb": [
+    240408,
+    61220,
+    "09fbc5f50b6236f3b159001774308c598571f0a5f5ab75c96db93239d31bdd79"
+  ],
+  "field_aide.glb": [
+    334032,
+    58724,
+    "aaa4960cbcdb4cae7e5a36435798c2cae6bb05797b1766840c6d5411b2b05ecd"
+  ],
+  "field_biker.glb": [
+    313036,
+    52608,
+    "f7659599d9d1899667f90325e445b7e3620d2abb87bc0807cdd97123fa633b3c"
+  ],
+  "field_bill.glb": [
+    302384,
+    53916,
+    "afa3af975040071d6d9a61b55f8522c347b08f483f18aaf59a55834982e8bbdf"
+  ],
+  "field_blaine.glb": [
+    331256,
+    52696,
+    "4272330b155296e77e66d824a5a288f9f1e025bfc8df3f1ec146e0f127b36ecc"
+  ],
+  "field_blue.glb": [
+    453584,
+    96780,
+    "06e9041dae0337d676f49b6eb9b788b32cd21539bc3dc3def024439634d32418"
+  ],
+  "field_brock.glb": [
+    409204,
+    94268,
+    "243bb13cc2747e18fbc857dc66f66376fc0982c606fa9c6f33041ab8a250821f"
+  ],
+  "field_bug_catcher.glb": [
+    311772,
+    54612,
+    "362c460584a5a1640441a07a41d85e543e7ba034c8cc035a35b55f7a9dec4a3b"
+  ],
+  "field_camper.glb": [
+    308988,
+    48564,
+    "344315d608c4aa87327f3820ced1291700b9eb2b3161e0e7e14eab6528508d1e"
+  ],
+  "field_channeler.glb": [
+    311832,
+    54664,
+    "3d6ed0a33e95e92381d557f81b114f6e537ee415c4f64b35dc193ec628895f0c"
+  ],
+  "field_clerk.glb": [
+    308984,
+    48564,
+    "78f8ca5ffd428e85985b7ae7ff524af776a44b10bd97044a695259d9c0df05cc"
+  ],
+  "field_cyclist_f.glb": [
+    322480,
+    53368,
+    "2b2c7713bcde3155454655a034110bceb756975052b97fcebdbaf26a5579b94b"
+  ],
+  "field_cyclist_m.glb": [
+    313040,
+    52612,
+    "b9905aeb83d70100890a545739ac3be8794d7f50f0a8b4701eb2f3f8c68c75fb"
+  ],
+  "field_elder.glb": [
+    299604,
+    47864,
+    "1b72725b1816e3a4876b521fb19b2fa5bd884e5b6998f1c85aada90e1c138f99"
+  ],
+  "field_erika.glb": [
+    311824,
+    54656,
+    "582868c0d9347a8ef822cd6eea6e2870e6801f4f6907e8eae7101c1f3241f62c"
+  ],
+  "field_giovanni_gym.glb": [
+    302392,
+    53904,
+    "e66bd13f6453b9d494037c452d1c736e8b06c2a345a959b7e664e1ae94f82dca"
+  ],
+  "field_kid.glb": [
+    308984,
+    48560,
+    "2be39bd6376a026889bf4287fbda1fbb0ddba80d013e3c90bc7182ff5d425f8b"
+  ],
+  "field_koga.glb": [
+    302384,
+    53896,
+    "8cc4f843ee86a1368ccfc5a371c914be27530b6d08eb850e4d3863426456e771"
+  ],
+  "field_misty.glb": [
+    491728,
+    96936,
+    "fe34af697cc4027c407f8facf6f44b22796b90a705f0c2db855ad137a9c77f86"
+  ],
+  "field_nurse.glb": [
+    498192,
+    101932,
+    "643f5b245c2a58428a5f62bae9e38ef49e7120671e9cab25c8a9f2235c78fd51"
+  ],
+  "field_oak.glb": [
+    460324,
+    101992,
+    "65c81c2d7854a0ae4be37b3c1c770bd7474580fadc43652f7054b6a0d9a7ba46"
+  ],
+  "field_resident.glb": [
+    299608,
+    47868,
+    "cc136afbc2406f445e5edd492943d93f38dff9de0e9cc0d319355fa5f43b5029"
+  ],
+  "field_rocket.glb": [
+    313456,
+    56288,
+    "e12db32a57708d3880d39255ee1ee263ded54a46688c41d7384f886a091b71d8"
+  ],
+  "field_rocket_f.glb": [
+    322916,
+    57084,
+    "117a5045dde896a7288009d4cc1f8193291d49e15141181e7cded76690996aa0"
+  ],
+  "field_sabrina.glb": [
+    311824,
+    54656,
+    "f06cdb8aea69fad1e0773bfa5f83bad498e81b133d1d8778a099df012b81a305"
+  ],
+  "field_surge.glb": [
+    302388,
+    53900,
+    "5d7f60bec2a6f5f0b5869634d4776817d7cb9eb41eeac4725744d8fd6026ba0a"
+  ],
+  "field_swimmer_f.glb": [
+    316520,
+    56088,
+    "960141900511a339302355c7415a791aa39e4553f88fa127740e4c0f35199831"
+  ],
+  "field_swimmer_m.glb": [
+    304304,
+    52556,
+    "078d70310d417a1e18bb0786a5b39ce469904e4ce727fb4fa61498f7f6724e4f"
+  ],
+  "field_worker.glb": [
+    311768,
+    51344,
+    "da8b89d4e1f512337cf2aa9f457d4cf992003c07471e82399906f15f69a74ca8"
+  ],
+  "kanto/110.glb": [
+    7524752,
+    6117968,
+    "3315e121e375e9ad0d10091b8fa288fc7b03fa18cfb9ec93affe9ec6ddc24d38"
+  ],
+  "kanto/126.glb": [
+    430180,
+    430376,
+    "0601b07cb55e365f7780b62a71384227bf2ca8b5a5df536e730520b4786a295e"
+  ],
+  "kanto/78.glb": [
+    303432,
+    303628,
+    "ccf6230c59f29703d0db0ae2f92c0a07db613a3900fd9aa2cd92fe304b9b243a"
+  ],
+  "pidgey.glb": [
+    350544,
+    64064,
+    "a3758118d030ddac902703336d972405aae4359d5bd415c3595376ce213117b3"
+  ],
+  "trainer.glb": [
+    542604,
+    108452,
+    "95e0c50f8772b7cecfaecceed8298fe09e774d786447dddfdcc3b73d011da039"
+  ],
+  "trainer_green.glb": [
+    583248,
+    117640,
+    "b574336d7ff5bda68842e69aa64556dc40992da1774be8b1b1f8aa4250efae87"
+  ],
+  "kanto/136.glb": [
+    195388,
+    195392,
+    "06f7d70f6593409080f4fdb6622013fe1e363fceed4a9ce7824e59deec619ede"
+  ]
+}
