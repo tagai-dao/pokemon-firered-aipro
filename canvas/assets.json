@@ -560,6 +560,30 @@
     "victory69d": {
       "name": "冠军之路 · 高差与入口",
       "path": "verification/victory69d.jpg"
+    },
+    "sky-title": {
+      "name": "晴空启程",
+      "path": "project/assets/audio/music/title.ogg"
+    },
+    "sky-oak": {
+      "name": "研究手记",
+      "path": "project/assets/audio/music/oak.ogg"
+    },
+    "sky-pallet_town": {
+      "name": "风过屋顶",
+      "path": "project/assets/audio/music/pallet_town.ogg"
+    },
+    "sky-route_1": {
+      "name": "踏风单车",
+      "path": "project/assets/audio/music/route_1.ogg"
+    },
+    "sky-battle_wild": {
+      "name": "草丛闪光",
+      "path": "project/assets/audio/music/battle_wild.ogg"
+    },
+    "sky-battle_trainer": {
+      "name": "虹色对决",
+      "path": "project/assets/audio/music/battle_trainer.ogg"
     }
   }
 }

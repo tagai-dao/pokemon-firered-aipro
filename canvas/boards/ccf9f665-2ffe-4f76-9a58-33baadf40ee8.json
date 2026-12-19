@@ -1272,6 +1272,60 @@
         "assetId": "victory69d",
         "mediaType": "image"
       }
+    },
+    {
+      "id": "sky-title",
+      "type": "asset",
+      "title": "晴空启程",
+      "data": {
+        "assetId": "sky-title",
+        "mediaType": "audio"
+      }
+    },
+    {
+      "id": "sky-oak",
+      "type": "asset",
+      "title": "研究手记",
+      "data": {
+        "assetId": "sky-oak",
+        "mediaType": "audio"
+      }
+    },
+    {
+      "id": "sky-pallet_town",
+      "type": "asset",
+      "title": "风过屋顶",
+      "data": {
+        "assetId": "sky-pallet_town",
+        "mediaType": "audio"
+      }
+    },
+    {
+      "id": "sky-route_1",
+      "type": "asset",
+      "title": "踏风单车",
+      "data": {
+        "assetId": "sky-route_1",
+        "mediaType": "audio"
+      }
+    },
+    {
+      "id": "sky-battle_wild",
+      "type": "asset",
+      "title": "草丛闪光",
+      "data": {
+        "assetId": "sky-battle_wild",
+        "mediaType": "audio"
+      }
+    },
+    {
+      "id": "sky-battle_trainer",
+      "type": "asset",
+      "title": "虹色对决",
+      "data": {
+        "assetId": "sky-battle_trainer",
+        "mediaType": "audio"
+      }
     }
   ],
   "edges": [],
