@@ -98,6 +98,8 @@
   "Other saves": "其他存档",
   "Manage saves": "管理存档",
   "Continue cloud save": "继续云端进度",
+  "Saved locally. Sign in to sync.": "已保存至本机，登录后可同步。",
+  "Saved locally. Use Sync Save above.": "已保存至本机，请点击上方「同步存档」。",
   "Synced to account.": "已同步到账号，可以换设备继续。",
   "Wallet": "钱包",
   "Log out": "退出账号",

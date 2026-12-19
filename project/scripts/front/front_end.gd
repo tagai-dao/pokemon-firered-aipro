@@ -156,6 +156,12 @@ func _ready() -> void :
 		if _has_game_session:
 			var action := str(JavaScriptBridge.get_interface("window").aiproLaunchAction if JavaScriptBridge.get_interface("window").aiproLaunchAction != null else "")
 			JavaScriptBridge.get_interface("window").aiproLaunchAction = ""
+			if action == "trainer":
+				var target := int(JavaScriptBridge.get_interface("window").aiproTrainerSlot)
+				if target >= 0 and target < SaveGame.SLOTS:
+					_title.show_press_start(false)
+					await _cloud_slot(target, true)
+					return
 			if action in ["continue", "cloud", "collection"]:
 				await _wait_for_web_world()
 				if SaveGame.web_recovery:

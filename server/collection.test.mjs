@@ -55,7 +55,18 @@ test('two devices share one claim, old trainers and transferred tokens cannot en
     assert.equal((await run('claim',b)).status,403);
     const retry=await Promise.all([run('claim',a),run('claim',a)]);
     assert.deepEqual(retry.map(r=>r.data.revision),[1,1]);
-    assert.equal((await run('claim',a,0)).data.error,'original_save');
+    const conflict={error:'original_save',slot:2};
+    assert.deepEqual((await run('claim',a,0)).data,conflict);
+    sqlite.exec('CREATE TABLE saves(player TEXT,slot INTEGER,snapshot TEXT)');
+    const save=(player,trainer,name)=>sqlite.prepare('INSERT INTO saves VALUES(?,2,?)').run(player,
+        JSON.stringify({state:{trainer_id:trainer,started_at:123,player_name:name}}));
+    save(b,'t','OTHER');
+    save(a,'wrong','RED');
+    assert.deepEqual((await run('claim',a,0)).data,conflict);
+    sqlite.prepare('DELETE FROM saves WHERE player=?').run(a);
+    save(a,'t','IANYIN');
+    assert.deepEqual((await run('claim',a,0)).data,{...conflict,trainerName:'IANYIN'});
+    assert.deepEqual((await run('verify',a,0)).data,{...conflict,trainerName:'IANYIN'});
     assert.equal((await run('verify',a,2,()=>{throw Error('offline')})).status,503);
     assert.equal((await run('verify',a)).status,200);
     owner=b; block++;

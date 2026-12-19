@@ -88,7 +88,21 @@ export async function collection(request, env, session, body, json, read=finaliz
         const row=await db.prepare('SELECT player,wallet,trainer,slot,edition,species,revision,block FROM collection_partners WHERE token=?').bind(id).first();
         if (row && row.block>snap.block) return json({error:'collection_unavailable'},503);
         if (!row || row.player!==session.player || row.wallet!==wallet) return json({error:'claim_required'},409);
-        if (row.trainer!==trainer || row.slot!==slot) return json({error:'original_save',slot:row.slot},409);
+        if (row.trainer!==trainer || row.slot!==slot) {
+            // Never use the requesting trainer's name or another player's save.
+            const conflict={error:'original_save',slot:row.slot};
+            try {
+                const saved=await db.prepare('SELECT snapshot FROM saves WHERE player=? AND slot=?')
+                    .bind(session.player,row.slot).first();
+                const state=saved && JSON.parse(saved.snapshot)?.state;
+                if (state && typeof state.trainer_id==='string' && Number.isSafeInteger(state.started_at)
+                    && state.trainer_id+':'+state.started_at===row.trainer && typeof state.player_name==='string') {
+                    const name=state.player_name.trim();
+                    if (/^[\p{L}\p{N} .,'’-]{1,24}$/u.test(name)) conflict.trainerName=name;
+                }
+            } catch { /* A missing or unreadable save must still deny this claim. */ }
+            return json(conflict,409);
+        }
         const access=sceneAccessFor(snap.asset,'partners',input.op==='claim'?'role':'battle',{edition:row.edition});
         if (!access || access.model!==row.edition) return json({error:'unsupported'},422);
         return json({id,edition:access.model,species:row.species,revision:row.revision},200);
