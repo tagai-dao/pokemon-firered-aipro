@@ -78,6 +78,18 @@ static func enqueue(slot: int, snapshot: Dictionary) -> bool:
 		cfg.set_value("queue", "request", {"revision":base, "snapshot":snapshot, "request_id":request_id()})
 	return store(p, cfg)
 
+static func local_only() -> bool:
+	return OS.has_feature("web") and JavaScriptBridge.get_interface("window").aiproLocalSaves == true
+
+static func save_notice(device_only: bool, signed_in: bool) -> String:
+	if not device_only:
+		return "Synced to account."
+	return "Saved locally. Use Sync Save above." if signed_in else "Saved locally. Sign in to sync."
+
+static func completed_notice() -> String:
+	var device_only := local_only()
+	return save_notice(device_only, device_only and JavaScriptBridge.get_interface("window").TagClawPlayer.signedIn == true)
+
 static func automatic() -> bool:
 	return bool(option("automatic", true))
 
@@ -95,7 +107,7 @@ static func _retry_pending(retry_scores: Callable, backup_enabled: bool, upload:
 			return
 		var code: int = await upload.call(slot)
 		if slot == SaveGame.slot and code == 200 and is_instance_valid(Game.get_hud()):
-			Game.get_hud().show_toast("Synced to account.")
+			Game.get_hud().show_toast(completed_notice(), 4)
 
 static func flush(slot: int) -> int:
 	var p := meta_path(slot)

@@ -7,6 +7,12 @@ window.prepareNativeStudioGame = async function () {
     if (session.code !== 200 || !/^[a-f0-9]{64}$/.test(session.body?.player))
         throw Error("游戏账号尚未连接，请返回作品页重新授权。");
     window.aiproNative = true;
+    // A live account connection unlocks inventory but does not change the save destination.
+    window.aiproLocalSaves = session.body.guest === true;
+    if (!window.aiproLocalSaves && /^#trainer-slot=[123]$/.test(location.hash)) {
+        window.aiproLaunchAction = "trainer";
+        window.aiproTrainerSlot = Number(location.hash.slice(-1)) - 1;
+    }
     window.aiproPlayer = session.body.player;
     const address = /^0x[0-9a-f]{40}$/i.test(session.body.address) ? session.body.address : "";
     const shortAddress = address && address.slice(0,8)+"…"+address.slice(-6);

@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 
 const source = readFileSync(new URL('./public/native-studio.js',import.meta.url),'utf8');
-async function boot() {
+async function boot(guest=false,hash="") {
     const notices = [], requests = [];
     const document = {
         body:{append(dialog){ notices.push(dialog.textContent); }},
@@ -13,12 +13,12 @@ async function boot() {
     const backend = {
         async request(method,path,body) {
             requests.push({method,path,body});
-            return {code:200,body:{player:'a'.repeat(64),address:'0x'+'ab'.repeat(20)}};
+            return {code:200,body:{guest,player:'a'.repeat(64),address:'0x'+'ab'.repeat(20)}};
         },
         async openGacha(){return true;}
     };
     const window = {fetch,TagClawPlayer:{backend,tagai:{async getAccount(){return {name:'测试玩家'};}}}};
-    vm.runInNewContext(source,{window,document,URL,Request,Response,location:{href:'https://play.tagclaw.com/'}});
+    vm.runInNewContext(source,{window,document,URL,Request,Response,location:{hash,href:'https://play.tagclaw.com/'}});
     await window.prepareNativeStudioGame();
     return {window,backend,notices,requests};
 }
@@ -53,4 +53,17 @@ test('relative /api/saves exit upload routes through TagClaw backend',async()=>{
     const res = await window.fetch('/api/saves?action=exit&account='+'a'.repeat(64),{method:'POST',body:JSON.stringify(body)});
     assert.equal(res.status,200);
     assert.deepEqual(JSON.parse(JSON.stringify(requests.at(-1))),{method:'POST',path:'/api/saves?action=exit&account='+'a'.repeat(64),body});
+});
+
+test('only account playback can open a validated trainer slot',async()=>{
+    const guest=(await boot(true,'#trainer-slot=2')).window;
+    assert.equal(guest.aiproLocalSaves,true);
+    assert.equal(guest.aiproLaunchAction,undefined);
+    for(const slot of [1,2,3]){
+        const {window}=await boot(false,'#trainer-slot='+slot);
+        assert.equal(window.aiproLocalSaves,false);
+        assert.equal(window.aiproLaunchAction,'trainer');
+        assert.equal(window.aiproTrainerSlot,slot-1);
+    }
+    assert.equal((await boot(false,'#trainer-slot=4')).window.aiproLaunchAction,undefined);
 });

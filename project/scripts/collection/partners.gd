@@ -13,7 +13,10 @@ static func trainer_key(state) -> String:
 static func status(reply: Dictionary) -> String:
 	match str(reply.body.get("error", "")):
 		"not_owner": return "当前钱包已不再持有这张卡。"
-		"original_save": return "伙伴已绑定训练家，请恢复原存档（槽 %d）。" % (int(reply.body.slot) + 1)
+		"original_save":
+			var trainer := str(reply.body.get("trainerName", "")).strip_edges()
+			var label := "训练师 " + trainer if not trainer.is_empty() else "另一名训练师"
+			return "该伙伴已绑定%s（存档 %d），请在原存档中使用。" % [label, int(reply.body.slot) + 1]
 		"unsupported": return "这个卡版尚未开放。"
 		"claim_required": return "请先在收藏伙伴菜单领取这张卡。"
 	return "请登录已绑定钱包的 TagAI 账户。" if reply.code == 401 else "暂时无法核验收藏，请稍后重试。"

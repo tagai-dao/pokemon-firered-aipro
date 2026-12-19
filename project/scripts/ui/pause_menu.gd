@@ -698,11 +698,12 @@ func _save() -> void :
 	if not Cloud.enqueue(slot, SaveGame.peek_slot(slot)):
 		hud.show_toast("Saved locally. Could not queue cloud backup.")
 		return
-	hud.show_toast("Saved locally. Cloud backup pending.")
+	if not Cloud.local_only():
+		hud.show_toast("Saved locally. Cloud backup pending.")
 	var result := await Cloud.flush(slot)
 	if is_instance_valid(hud):
 		if result == 200:
-			hud.show_toast("Synced to account.")
+			hud.show_toast(Cloud.completed_notice(), 4)
 		elif result not in [0, 202, 503]:
 			hud.show_toast(Cloud.error_text(result), 4)
 

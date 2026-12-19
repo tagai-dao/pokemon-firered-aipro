@@ -13,6 +13,14 @@ func check(ok,msg):
 		printerr("CHECK FAILED ",msg)
 func run():
 	var partners=load("res://scripts/collection/partners.gd")
+	var cloud=load("res://scripts/state/cloud_saves.gd")
+	check(cloud.save_notice(true,false)=="Saved locally. Sign in to sync.","guest save")
+	check(cloud.save_notice(true,true)=="Saved locally. Use Sync Save above.","signed local save")
+	check(cloud.save_notice(false,true)=="Synced to account.","account save")
+	var bound={"code":409,"body":{"error":"original_save","slot":0,"trainerName":"IANYIN"}}
+	check("IANYIN（存档 1）" in partners.status(bound),"bound trainer")
+	bound.body.erase("trainerName")
+	check("另一名训练师（存档 1）" in partners.status(bound),"unknown name")
 	var g=root.get_node("Game")
 	await g.start_checkpoint("mount")
 	var state=g.state
