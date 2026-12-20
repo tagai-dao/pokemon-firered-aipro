@@ -29,7 +29,7 @@ test('Burning Shadows #40 Pikachu is claimable only for the matching vaulted edi
     for (const change of [{'Card Number':'41'},{Year:'2018'},{Status:'REDEEMED'}])
         assert.equal(identify(change).edition,undefined);
 });
-test('two devices share one claim, old trainers and transferred tokens cannot enter battle',async()=>{
+test('one reusable partner across saves and devices, isolated by player and finalized owner',async()=>{
     const sqlite=new DatabaseSync(':memory:');
     sqlite.exec(readFileSync(new URL('./migrations/0012_collection_partners.sql',import.meta.url),'utf8'));
     const env={GAME_ORIGIN:origin,LEAGUE_DB:{prepare(sql){const st=sqlite.prepare(sql);return {bind(...a){
@@ -49,28 +49,26 @@ test('two devices share one claim, old trainers and transferred tokens cannot en
             return '0x'+owner.slice(2).padStart(64,'0');
         });
     };
-    const run=(op,wallet,slot=2,reader=read)=>collection(new Request(origin,{method:'POST',headers:{Origin:origin}}),
-        env,{player:wallet,wallet},async()=>({op,id,slot,trainer:'t:123'}),(data,status)=>({data,status}),
+    const run=(op,wallet,slot=2,reader=read,player=wallet)=>collection(new Request(origin,{method:'POST',headers:{Origin:origin}}),
+        env,{player,wallet},async()=>({op,id,slot,trainer:slot===2?'RED:123':'IANYIN:456'}),(data,status)=>({data,status}),
         reader,async token=>identifyCard(sample(token),token));
     assert.equal((await run('claim',b)).status,403);
     const retry=await Promise.all([run('claim',a),run('claim',a)]);
     assert.deepEqual(retry.map(r=>r.data.revision),[1,1]);
-    const conflict={error:'original_save',slot:2};
-    assert.deepEqual((await run('claim',a,0)).data,conflict);
-    sqlite.exec('CREATE TABLE saves(player TEXT,slot INTEGER,snapshot TEXT)');
-    const save=(player,trainer,name)=>sqlite.prepare('INSERT INTO saves VALUES(?,2,?)').run(player,
-        JSON.stringify({state:{trainer_id:trainer,started_at:123,player_name:name}}));
-    save(b,'t','OTHER');
-    save(a,'wrong','RED');
-    assert.deepEqual((await run('claim',a,0)).data,conflict);
-    sqlite.prepare('DELETE FROM saves WHERE player=?').run(a);
-    save(a,'t','IANYIN');
-    assert.deepEqual((await run('claim',a,0)).data,{...conflict,trainerName:'IANYIN'});
-    assert.deepEqual((await run('verify',a,0)).data,{...conflict,trainerName:'IANYIN'});
+    const first=sqlite.prepare('SELECT * FROM collection_partners').get();
+    for(const op of ['claim','verify']){
+        assert.deepEqual(await run(op,a,0),retry[0]);
+        assert.equal((await run(op,a,0,read,'another-player')).status,409);
+    }
+    assert.deepEqual(sqlite.prepare('SELECT * FROM collection_partners').get(),first);
+    block--;
+    assert.equal((await run('verify',a,0)).status,503);
+    block++;
     assert.equal((await run('verify',a,2,()=>{throw Error('offline')})).status,503);
     assert.equal((await run('verify',a)).status,200);
     owner=b; block++;
     assert.equal((await run('verify',a)).status,403);
+    assert.equal((await run('verify',a,0)).status,403);
     assert.equal((await run('verify',b)).status,409);
     assert.equal((await run('claim',b,0)).data.revision,2);
     assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM collection_partners').get().n,1);
