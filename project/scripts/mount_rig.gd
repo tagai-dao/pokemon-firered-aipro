@@ -80,6 +80,8 @@ var _row_bob: = [false, false, false, false, false, false, false, false]
 var _seat_now: = Vector3.ZERO
 var _model_visual: Node3D
 var _model_height_ratio := MODEL_RIDE_SCALE
+var _flex_meshes: Array[MeshInstance3D] = []
+var _flight_bank := 0.0
 var _dragon: Node3D
 var _flight_seat: Node3D
 var _wings: Array[Node3D] = []
@@ -153,6 +155,9 @@ func _ready() -> void:
 				var pivot := _dragon.find_child(name_hint, true, false) as Node3D
 				if pivot != null:
 					_wings.append(pivot)
+			for part in _dragon.find_children("*","MeshInstance3D",true,false):
+				if part.get_blend_shape_count() == 2:
+					_flex_meshes.append(part)
 			_sprite.hide()
 			_foreground.hide()
 			return
@@ -176,6 +181,10 @@ func _straddle_mount(rider: Node3D) -> void:
 	if is_queued_for_deletion() or rider._clip != &"Ride":
 		return
 	var basis := rider.global_basis.orthonormalized()
+	var phase: float = _model_visual._motion._phase
+	var flex: float = 0.09 * sin(phase - 0.8) * _model_visual._motion._stride_weight
+	_saddle_pose._tilt("Spine2", basis.x, 0.11 + flex)
+	_saddle_pose._tilt("Head", basis.x, -0.07 - flex * 0.72)
 	for side in ["L", "R"]:
 		var x := 1.0 if side == "L" else -1.0
 		_saddle_pose._aim(side + "Thigh", side + "Leg", basis * Vector3(x * 0.84, -0.32, 0.44))
@@ -260,10 +269,22 @@ func tick(delta: float, dir: Vector3, moving: bool) -> void :
 			_heading = atan2(dir.x, dir.z)
 		if Vector2(dir.x, dir.z).length_squared() > .001:
 			_heading = lerp_angle(_heading, atan2(dir.x, dir.z), 1.0 - exp(-7.0 * delta))
-		_dragon.rotation.y = _heading
-		_dragon.position.y = .09 * sin(_t * 7.0)
+		var turn := angle_difference(_dragon.rotation.y, _heading) / maxf(delta, 0.001)
+		_flight_bank = lerpf(_flight_bank, clampf(-turn * 0.11, -0.34, 0.34), 1.0-exp(-5.5*delta))
+		var beat := _t * 6.4 + 0.22 * sin(_t * 6.4)
+		var glide := smoothstep(0.2, 0.85, sin(_t * 1.17 - 1.5))
+		_dragon.rotation = Vector3(0.042 * cos(beat - 0.4) * (1.0-glide), _heading, _flight_bank + 0.026 * sin(_t * 1.8))
+		_dragon.position.y = 0.115 * sin(beat - 0.92) * (1.0-glide) + 0.048 * sin(_t * 2.34)
+		for part in _flex_meshes:
+			var tail := part.name == "Tail"
+			var angle := _t * 2.7 if tail else beat
+			var amp := 1.0 if tail else 1.0 - 0.88 * glide
+			part.set_blend_shape_value(0,cos(angle)*amp)
+			part.set_blend_shape_value(1,sin(angle)*amp)
 		for i in _wings.size():
-			_wings[i].rotation.z = sin(_t * 7.0) * (.37 if i == 0 else -.37)
+			var side := 1.0 if i == 0 else -1.0
+			_wings[i].rotation.z = side * lerpf(0.64 * sin(beat), 0.13, glide)
+			_wings[i].rotation.x = 0.13 * cos(beat - 0.24) * (1.0-glide)
 	var d2: = Vector2(dir.x, dir.z)
 	if d2.length() > 0.1:
 		_row = posmod(int(round(atan2(d2.x, d2.y) / (PI / 4.0))), 8) % int(_anim.get("dirs", 8))
@@ -284,6 +305,8 @@ func tick(delta: float, dir: Vector3, moving: bool) -> void :
 		_model_visual.set_enabled(true)
 		_model_visual.position.y = -sink()
 		_model_visual.pose(dir, &"Fly" if air or surfing else (&"Run" if moving else &"Idle"), delta)
+		if species == "Arcanine":
+			_gallop(delta, moving)
 		_foreground.visible = false
 
 	var off: Array = _seat[_row]
@@ -378,3 +401,69 @@ func _update_foreground(anchor: Vector2, w: int, h: int, frame_index: int) -> vo
 	var center: = region.get_center()
 	_foreground.offset = _sprite.offset + Vector2(center.x - w / 2.0, h / 2.0 - center.y)
 	_foreground.modulate = _sprite.modulate
+
+# World-speed matched support with knee pole in the sagittal plane.
+var _last_paw_origin := Vector3.INF
+var _gallop_weight := 0.0
+var _gallop_phase := 0.0
+var _limbs := []
+
+func _gallop(dt: float, moving: bool) -> void:
+	var rig = _model_visual._motion
+	var sk: Skeleton3D = rig._skeleton
+	if not sk: return
+	if _limbs.is_empty():
+		for side in ["L","R"]:
+			for fore in [true,false]:
+				var ids := PackedInt32Array()
+				for label in (["Arm","ForeArm","Hand"] if fore else ["Thigh","Leg","Foot"]):
+					ids.append(sk.find_bone(side + label))
+				if -1 in ids: return
+				_limbs.append([ids,fore,(0.0 if fore else 0.49)+(0.17 if side=="R" else 0.0)])
+	_gallop_weight = move_toward(_gallop_weight,1.0 if moving else 0.0,dt*6.0)
+	var travel := speed * dt
+	if _last_paw_origin.is_finite():
+		travel = minf(travel*1.25, (global_position-_last_paw_origin).slide(Vector3.UP).length())
+	_last_paw_origin = global_position
+	if _gallop_weight <= 0.0:
+		for chain in _limbs:
+			var wrist: int = chain[0][2]
+			sk.set_bone_pose_rotation(wrist, sk.get_bone_rest(wrist).basis.get_rotation_quaternion())
+		return
+	var cycle := 3.28
+	_gallop_phase = fposmod(_gallop_phase + travel / cycle,1.0)
+	rig.position.y = lerpf(rig.position.y, -0.087 + 0.020*cos(4.0*PI*(_gallop_phase-0.34)), _gallop_weight)
+	rig.rotation.x = lerpf(rig.rotation.x, 0.030*cos(TAU*(_gallop_phase+0.08)), _gallop_weight)
+	var f: Transform3D = _model_visual.global_transform.orthonormalized().affine_inverse() * sk.global_transform
+	var inv := f.affine_inverse()
+	for chain in _limbs:
+		var ids: PackedInt32Array = chain[0]
+		var fore: bool = chain[1]
+		var phase := fposmod(_gallop_phase + float(chain[2])+0.5,1.0)-0.5
+		var u := clampf((fposmod(phase,1.0)-0.083)/0.834,0.0,1.0)
+		var swing := sin(PI*u)
+		var z := -cycle * (fposmod(phase,1.0)-smoothstep(0.065,0.935,u))
+		var foot := f * sk.get_bone_global_rest(ids[2])
+		var hip := f * sk.get_bone_global_pose(ids[0])
+		var target := Vector3(foot.origin.x,(0.134 if fore else 0.311)+0.24*swing*swing,(0.92 if fore else 0.10)+z)
+		var a := sk.get_bone_rest(ids[1]).origin.length()
+		var b := sk.get_bone_rest(ids[2]).origin.length()
+		var origin := inv*hip.origin
+		var axis := inv*target-origin
+		var length := clampf(axis.length(),absf(a-b)+0.001,a+b-0.001)
+		axis=axis.normalized()
+		var pole := (inv.basis*Vector3(0,0,-1 if fore else 1)).slide(axis).normalized()
+		var along := (a*a-b*b+length*length)/(2.0*length)
+		var elbow := origin + axis*along + pole*sqrt(maxf(0.0,a*a-along*along))
+		for k in 2:
+			var j := ids[k]
+			var pose := sk.get_bone_global_pose(j)
+			var parent := sk.get_bone_global_pose(sk.get_bone_parent(j)).basis.orthonormalized()
+			var aim := (elbow if k==0 else origin+axis*length)-pose.origin
+			var limb := pose.basis*sk.get_bone_rest(ids[k+1]).origin
+			var correction := Quaternion((parent.inverse()*limb).normalized(),(parent.inverse()*aim).normalized())
+			var base := sk.get_bone_pose_rotation(j)
+			sk.set_bone_pose_rotation(j,base.slerp(correction*base,_gallop_weight).normalized())
+		var foot_parent := sk.get_bone_global_pose(ids[1]).basis.orthonormalized()
+		var level := (foot_parent.inverse()*sk.get_bone_global_rest(ids[2]).basis.orthonormalized()).get_rotation_quaternion()
+		sk.set_bone_pose_rotation(ids[2],sk.get_bone_pose_rotation(ids[2]).slerp(level,_gallop_weight).normalized())

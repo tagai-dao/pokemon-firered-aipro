@@ -78,9 +78,9 @@ func _process(delta: float) -> void :
 	modulate.a = minf(clampf(elapsed / 0.8, 0.0, 1.0), clampf((4.2 - elapsed) / 1.0, 0.0, 1.0))
 	var font_size: = mini(48, int(size.x * 0.86 / maxf(title.text.length(), 1)))
 	title.add_theme_font_size_override("font_size", font_size)
-	title.position = Vector2(0, size.y * 0.44 - 32)
+	title.position = Vector2(0, maxf(108.0, size.y * 0.18) - 32)
 	title.size = Vector2(size.x, 70)
-	region.position = Vector2(0, size.y * 0.44 - 67)
+	region.position = Vector2(0, maxf(108.0, size.y * 0.18) - 67)
 	region.size = Vector2(size.x, 24)
 	queue_redraw()
 
@@ -88,7 +88,7 @@ func _process(delta: float) -> void :
 func _draw() -> void :
 
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.025, 0.045, 0.065, 0.18))
-	var center: = Vector2(floorf(size.x / 2), floorf(size.y * 0.44))
+	var center: = Vector2(floorf(size.x / 2), floorf(maxf(108.0, size.y * 0.18)))
 	_draw_lights(center)
 	for y in [-94, 65]:
 		var p: = center + Vector2(0, y)
