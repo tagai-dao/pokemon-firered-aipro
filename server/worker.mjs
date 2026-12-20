@@ -430,3 +430,30 @@ async function iceServers(env) {
         return res.ok && Array.isArray(iceServers) ? iceServers : stun;
     } catch { return stun; }
 }
+
+// No HTTP route. A previously paired native session establishes the immutable
+// Privy player mapping. Never infer that mapping from an address or save name.
+export async function exchangePlayIdentity(env, {accountId, wallet, proof, legacy}) {
+    if (!/^[1-9]\d{0,19}$/.test(accountId) || !/^0x[0-9a-f]{40}$/.test(wallet) || /^0x0+$/.test(wallet)) return null;
+    const key = await signKey(env);
+    const sign = async input => base64(await crypto.subtle.sign('HMAC', key, enc.encode(input)));
+    const domain = 'tagclaw:pokemon:link:v1:';
+    let link;
+    if (proof) {
+        try {
+            const [data, signature, extra] = proof.split('.');
+            if (extra !== undefined || !await crypto.subtle.verify('HMAC',key,unbase64(signature),enc.encode(domain+data))) return null;
+            link = JSON.parse(new TextDecoder().decode(unbase64(data)));
+        } catch { return null; }
+    } else if (legacy) {
+        const original = await readSession(new Request(env.GAME_ORIGIN,{headers:{Cookie:legacy}}),env);
+        if (!original || original.playOnly || original.accountId!==accountId ||
+            (original.wallet ?? original.checkoutWallet)?.toLowerCase()!==wallet) return null;
+        link = {player:original.player,accountId,wallet:original.wallet,checkoutWallet:original.checkoutWallet,twitterId:original.twitterId};
+        const data = base64(enc.encode(JSON.stringify(link)));
+        proof = data+'.'+await sign(domain+data);
+    }
+    if (!link || link.accountId!==accountId || (link.wallet ?? link.checkoutWallet)?.toLowerCase()!==wallet) return null;
+    const payload = base64(enc.encode(JSON.stringify({...link,playOnly:true,exp:Date.now()+3600000})));
+    return {proof,cookie:sessionName+'='+payload+'.'+await sign(payload)};
+}

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {builds} from './build-manifest.mjs';
 const [release]=Object.keys(builds);
-import worker, {GameState} from './worker.mjs';
+import worker, {exchangePlayIdentity, GameState} from './worker.mjs';
 
 test('login binds the redirect to the originating browser, and two players exchange room data', async (t) => {
     const states = new Map();
@@ -87,6 +87,17 @@ test('login binds the redirect to the originating browser, and two players excha
     const nativePlayer = await (await call('/api/session','GET',null,undefined,nativeSession)).json();
     assert.equal(nativePlayer.address,'0x'+'ab'.repeat(20));
     assert.match(nativePlayer.player,/^[0-9a-f]{64}$/);
+    const identity={accountId:'17',wallet:nativePlayer.address};
+    const paired=await exchangePlayIdentity(env,{...identity,legacy:nativeSession});
+    const again=await exchangePlayIdentity(env,{...identity,proof:paired.proof});
+    assert.equal((await (await call('/api/session','GET',null,undefined,again.cookie)).json()).player,nativePlayer.player);
+    for(const change of [{accountId:'18'},{wallet:'0x'+'cd'.repeat(20)}]){
+        assert.equal(await exchangePlayIdentity(env,{...identity,...change,legacy:nativeSession}),null);
+        assert.equal(await exchangePlayIdentity(env,{...identity,...change,proof:paired.proof}),null);
+    }
+    assert.equal(await exchangePlayIdentity(env,{...identity,proof:paired.proof+'x'}),null);
+    assert.equal(await exchangePlayIdentity(env,{...identity,legacy:again.cookie}),null);
+    assert.equal((await call('/api/session','GET',null,undefined,'__Host-pokemon='+paired.proof)).status,401);
 
     for (const path of ['/game','/game/']) assert.equal((await call(path)).headers.get('Location'),'/');
     assert.equal((await call('/checkout')).status,200);
