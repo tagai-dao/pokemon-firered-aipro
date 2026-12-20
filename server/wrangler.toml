@@ -1,5 +1,5 @@
 name = "pokemon-firered-aipro"
-main = "worker.mjs"
+main = "play-service.mjs"
 compatibility_date = "2026-11-14"
 workers_dev = false
 
