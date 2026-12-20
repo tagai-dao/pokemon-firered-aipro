@@ -60,7 +60,7 @@ export async function collection(request, env, session, body, json, read=finaliz
             !Number.isInteger(slot) || slot<0 || slot>2 || typeof trainer!=='string' ||
             !trainer.length || trainer.length>128) return json({},400);
         // The collection grant checks ownership only. Card edition, vault status,
-        // trainer and save binding remain independent game requirements.
+        // and the authenticated game account remain independent requirements.
         const snap=await read(env,async (block,_call,_balance,_gas,rpc)=>{
             const asset=await entitlement('renaiss_partner',wallet,id,rpc);
             if (asset && (asset.assetId!=='56:'+contract+':'+id || asset.blockHash!==block.hash))
@@ -85,24 +85,11 @@ export async function collection(request, env, session, body, json, read=finaliz
         // cannot replace a claim after a newer ownership observation.
         await db.prepare('UPDATE collection_partners SET block=? WHERE token=? AND player=? AND wallet=? AND block<?')
             .bind(snap.block,id,session.player,wallet,snap.block).run();
-        const row=await db.prepare('SELECT player,wallet,trainer,slot,edition,species,revision,block FROM collection_partners WHERE token=?').bind(id).first();
+        const row=await db.prepare('SELECT player,wallet,edition,species,revision,block FROM collection_partners WHERE token=?').bind(id).first();
         if (row && row.block>snap.block) return json({error:'collection_unavailable'},503);
         if (!row || row.player!==session.player || row.wallet!==wallet) return json({error:'claim_required'},409);
-        if (row.trainer!==trainer || row.slot!==slot) {
-            // Never use the requesting trainer's name or another player's save.
-            const conflict={error:'original_save',slot:row.slot};
-            try {
-                const saved=await db.prepare('SELECT snapshot FROM saves WHERE player=? AND slot=?')
-                    .bind(session.player,row.slot).first();
-                const state=saved && JSON.parse(saved.snapshot)?.state;
-                if (state && typeof state.trainer_id==='string' && Number.isSafeInteger(state.started_at)
-                    && state.trainer_id+':'+state.started_at===row.trainer && typeof state.player_name==='string') {
-                    const name=state.player_name.trim();
-                    if (/^[\p{L}\p{N} .,'’-]{1,24}$/u.test(name)) conflict.trainerName=name;
-                }
-            } catch { /* A missing or unreadable save must still deny this claim. */ }
-            return json(conflict,409);
-        }
+        // One reusable partner per token. Trainer and slot record first use for
+        // this owner only. Never rebind or mint a second grant on a save switch.
         const access=sceneAccessFor(snap.asset,'partners',input.op==='claim'?'role':'battle',{edition:row.edition});
         if (!access || access.model!==row.edition) return json({error:'unsupported'},422);
         return json({id,edition:access.model,species:row.species,revision:row.revision},200);
