@@ -89,6 +89,7 @@ var _sprite: Sprite3D
 var _layers: int
 var _shadow: GeometryInstance3D.ShadowCastingSetting
 var _animation: AnimationPlayer
+var _secondary_dex := 0
 var _motion_profile: StringName
 var _raised_tail_clips := false
 var _native_strike := false
@@ -201,6 +202,8 @@ static func attach(sprite: Sprite3D, species: String, height: float, shiny := fa
 	var rig: Node3D = new()
 	rig.name = "AIPROModel"
 	rig._trainer_gait = not fit_bounds and dex_number == 0
+	if dex_number > 0 and dex_number not in [9,18,25,59,149]:
+		rig._secondary_dex = dex_number
 	rig.display_height = height
 	if enable_when_loaded:
 		rig.model_loaded.connect(rig.set_enabled.bind(true), CONNECT_ONE_SHOT)
@@ -274,6 +277,7 @@ func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bound
 				mesh.custom_aabb = (mesh.global_transform.affine_inverse() * model.global_transform) * extent
 	# Short forelimbs need clearance above the knee in the neutral stance.
 	var squirtle := path.ends_with("/kanto/7.glb")
+	_motion._secondary_dex = _secondary_dex
 	_motion.bind(model, winged, _motion_profile, 0.39 if squirtle else 0.63, 1.15 if wartortle else 0.0)
 	if _sprite.get_parent() is CharacterBody3D:
 		# Heel/toe pivots and mid-stance in fitted model space. The 008 leg
@@ -910,6 +914,11 @@ func pose(direction: Vector3, clip: StringName, delta: float, progress := -1.0) 
 		if _field_gait and clip in [&"Walk", &"Run"] and _clip in [&"Walk", &"Run"] and _animation.is_playing():
 			phase = _animation.current_animation_position / maxf(_animation.current_animation_length, 0.00001)
 		_clip = clip
+	if _secondary_dex > 0 and not _raised_tail_clips:
+		# Preserve the native bone tracks and ground plane.
+		var hit := sin(PI * clampf(progress,0.0,1.0)) if progress >= 0.0 else 0.0
+		var bank := 0.55 * _bank_roll if clip in [&"Run",&"Walk"] else 0.0
+		_motion.rotation.z = lerpf(_motion.rotation.z,bank+hit*0.065,1.0-exp(-16.0*delta))
 	preload("res://scripts/clip_clock.gd").apply(_animation, clip, changed, blend_time, phase, progress)
 
 
@@ -939,6 +948,12 @@ func pose_rider(direction: Vector3, flying: bool, delta: float) -> void:
 		_motion.clear_pose()
 		_clip = &"Seated"
 	_rider.apply(self, flying)
+	if flying:
+		_idle_breath_t = fposmod(_idle_breath_t + delta, TAU * 100.0)
+		var flex := 0.064 * sin(_idle_breath_t * 6.4 - 0.94)
+		_rider._tilt("Spine2", global_basis.x.normalized(), flex)
+		_rider._tilt("Head", global_basis.x.normalized(), -0.7 * flex)
+		_rider._tilt("Head", global_basis.y.normalized(), 0.19 * sin(_idle_breath_t * 1.44))
 
 static var _tail_shader: Shader
 
