@@ -431,13 +431,16 @@ async function iceServers(env) {
     } catch { return stun; }
 }
 
-// No HTTP route. A previously paired native session establishes the immutable
-// Privy player mapping. Never infer that mapping from an address or save name.
-export async function exchangePlayIdentity(env, {accountId, wallet, proof, legacy}) {
+// Private Play binding only. The verified subject comes from TagAI's
+// Privy verification during login, never a client field or a save name.
+export async function exchangePlayIdentity(env, {accountId, wallet, proof, legacy, verified}) {
     if (!/^[1-9]\d{0,19}$/.test(accountId) || !/^0x[0-9a-f]{40}$/.test(wallet) || /^0x0+$/.test(wallet)) return null;
     const key = await signKey(env);
     const sign = async input => base64(await crypto.subtle.sign('HMAC', key, enc.encode(input)));
     const domain = 'tagclaw:pokemon:link:v1:';
+    if (verified && (!/^[a-f0-9]{64}$/.test(verified.player) ||
+        typeof verified.subject!=='string' || !verified.subject || verified.subject.length>254 ||
+        verified.accountId!==accountId || verified.wallet!==wallet)) return null;
     let link;
     if (proof) {
         try {
@@ -450,6 +453,12 @@ export async function exchangePlayIdentity(env, {accountId, wallet, proof, legac
         if (!original || original.playOnly || original.accountId!==accountId ||
             (original.wallet ?? original.checkoutWallet)?.toLowerCase()!==wallet) return null;
         link = {player:original.player,accountId,wallet:original.wallet,checkoutWallet:original.checkoutWallet,twitterId:original.twitterId};
+    } else if (verified) {
+        link={player:verified.player,accountId,wallet,twitterId:verified.subject};
+    }
+    if (verified && (link?.player!==verified.player || link.wallet!==wallet ||
+        String(link.twitterId).toLowerCase()!==verified.subject.toLowerCase())) return null;
+    if (!proof && link) {
         const data = base64(enc.encode(JSON.stringify(link)));
         proof = data+'.'+await sign(domain+data);
     }

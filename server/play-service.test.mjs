@@ -19,3 +19,17 @@ test('linked checkout wallet stays checkout-only after session renewal', async()
     assert.equal(session.checkoutWallet,identity.wallet);
     assert.equal(session.wallet,undefined);
 });
+test("first Play visit restores the same Privy player without a native cookie, refuses subject drift",async()=>{
+    const env={GAME_ORIGIN:'https://pokemon.tagai.fun',SESSION_SECRET:crypto.randomUUID()};
+    const identity={accountId:'17',wallet:'0x'+'ab'.repeat(20)};
+    const verified={...identity,subject:'100',player:'8'.repeat(64)};
+    const first=await exchangePlayIdentity(env,{...identity,verified});
+    assert.ok(first);
+    const state=JSON.parse(Buffer.from(first.cookie.split('=')[1].split('.')[0],'base64url'));
+    assert.equal(state.player,verified.player);
+    assert.equal(state.playOnly,true);
+    assert.ok(await exchangePlayIdentity(env,{...identity,proof:first.proof,verified}));
+    for(const change of [{subject:'200'},{player:'7'.repeat(64)},{accountId:'20'},{wallet:'0x'+'bc'.repeat(20)}])
+        assert.equal(await exchangePlayIdentity(env,{...identity,proof:first.proof,verified:{...verified,...change}}),null);
+    assert.equal(await exchangePlayIdentity(env,{...identity,verified:{...verified,player:'RED'}}),null);
+});
