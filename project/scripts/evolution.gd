@@ -220,6 +220,8 @@ func _complete() -> void :
 	var congrats: = LocalLanguage.text("Congratulations! Your [b]%s[/b] evolved into [b]%s[/b]!") % [LocalLanguage.text(_old_name), LocalLanguage.text(into)]
 	if not owned:
 		congrats = LocalLanguage.text("[b]%s[/b] evolved into [b]%s[/b]!") % [LocalLanguage.text(_old_name), LocalLanguage.text(into)]
+	if owned:
+		Game.moment("evolution", "宝可梦进化成功", 5)
 	_finish(true, congrats)
 
 

@@ -57,6 +57,7 @@ var _login_failed: JavaScriptObject
 
 
 func _ready() -> void :
+	Game.moments_playing(false)
 	add_to_group("front_end")
 	theme = UiKit.theme()
 	UiKit.setup_input()
