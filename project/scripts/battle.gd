@@ -3583,6 +3583,8 @@ func end_battle(result: String) -> void :
 		"lost": Audio.jingle("music/defeat")
 		"fled": Audio.play("sfx/battle/flee")
 	Audio.pop_music("battle", 1.0 if result == "fled" or result == "aborted" else 0.6)
+	if result == "won" and not trainer_battle.is_empty() and not is_spar():
+		Game.moment("trainer_victory", "击败训练家", 4)
 	print("[battle] end: ", result)
 
 	var defeat: Array = trainer_battle.get("defeat", [])

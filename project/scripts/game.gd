@@ -1463,7 +1463,19 @@ var _evolving: Dictionary:
 
 
 
+func moments_playing(active: bool) -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.TagClawPlayer?.moments?.setGameplay(%s)" % JSON.stringify(active))
+
+
+func moment(event: String, title: String, priority: int) -> void:
+	if OS.has_feature("web"):
+		var payload := JSON.stringify({"event": event, "title": title, "priority": priority})
+		JavaScriptBridge.eval("window.TagClawPlayer?.moments?.capture(%s)" % payload)
+
+
 func _ready() -> void :
+	moments_playing(false)
 	ControlsScript.setup(MAX_PARTY)
 	party_changed.connect(_refresh_trail_slots)
 
@@ -3011,6 +3023,7 @@ func receive_starter(sp_name: String, lv: = 5, m = null) -> void :
 		return
 	var mon = state.add_starter(sp_name, lv, m)
 	state.mark_caught(sp_name)
+	moment("starter_received", "获得初始伙伴", 4)
 	_msg("You received %s!" % sp_name, 3.0)
 	Audio.jingle("music/item_get")
 	print("[story] starter: %s Lv%d (%s)" % [sp_name, lv, mon.nature])

@@ -265,6 +265,7 @@ var _catch_flow: = false
 
 
 func _after_catches(m: RefCounted, first: bool) -> void :
+	Game.moment("pokemon_caught", "捕获野生宝可梦", 4)
 	_catch_queue.append([m, first])
 	if _catch_flow:
 		while _catch_flow:

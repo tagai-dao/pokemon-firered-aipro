@@ -65,6 +65,7 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 	var _p1_all: = Time.get_ticks_usec()
 	P1Prof.note("go_to %s spawn=%s BEGIN" % [_p1_tag, spawn])
 	_transitioning = true
+	Game.moments_playing(false)
 	if OS.has_feature("web") and not pending_point.is_finite():
 		if scene_path == "res://scenes/world/overworld.tscn" and FileAccess.file_exists("res://data/world.json"):
 			var atlas = JSON.parse_string(FileAccess.get_file_as_string("res://data/world.json"))
@@ -190,6 +191,8 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 		await fade(0.0, fade_time)
 		P1Prof.span("go_to %s fade-in" % _p1_tag, Time.get_ticks_usec() - _p1_fin)
 	_loading.end()
+	if is_instance_valid(p):
+		Game.moments_playing(true)
 	if entering_world:
 		if JavaScriptBridge.get_interface("window").aiproArrival != null:
 			JavaScriptBridge.get_interface("window").aiproArrival(false)
