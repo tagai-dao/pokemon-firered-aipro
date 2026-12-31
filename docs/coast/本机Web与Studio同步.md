@@ -1,5 +1,15 @@
 # 本机 Web 与 Studio 同步复查
 
+## 同步远程改动后的复测
+
+[PR #79 合并前记录](local-sync/merge.json)针对游戏提交 `66c0f0d4`，基于 `c5fbbed8`。下文的旧版对照和 69 项服务测试来自此前的本机工作区，不能代表 PR 的实际提交范围。
+
+从 Git 暂存快照检出隔离副本，复用 Godot 导入缓存，重新导入后核对正式入口。176 个场景模型和 151 种腕表伙伴通过。保留远程 Moments 上报和本地初始伙伴提示翻译。17 组 Godot 回归、6 项 Python 测试、48 项离线 Node 测试和 SQLite 迁移检查通过。账号、交易后端与生产发布配置没有进入本次改动。未连接生产服务。
+
+隔离构建的 Web 主包为 971,834,171 字节，Studio 下载块合计 955,954,167 字节。两端核对了 28,323 个资源条目、60 张地图和 66 份植被数据。未挂载测试脚本的 Web 桌面入口和 Studio 模拟触屏入口均从开场进入真新镇。本轮没有重测所有历史机位，未做真机或外网验收。源文件与测试记录纳入版本控制，编译产物留在版本库之外。请用下方独立目录构建命令检验新导出。`check_local.py` 及 `release_checks.py --verify` 依赖特定的本地安装快照。
+
+## 同步前的安装记录
+
 2026-12-31 · Godot 4.7.1 · Apple M1 · 仅限本机
 
 本机正式项目、`web`、`dist-preview`、`dist` 和 `dist-streamed-0.2.18` 已核对。后面三个是相同的 Studio 成品。重新从本机 Web 生成 Studio 后，484 个文件逐一比对一致。旧版四个目录保存在 `~/Library/Application Support/FireRed-AIPRO/Local-build-backups/before-stability-20261231`。
