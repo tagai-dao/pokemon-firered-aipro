@@ -93,6 +93,19 @@ var _prompt_tw: Tween
 const PROMPT_LIFT: = 14.0
 
 
+class FieldHints extends HintBar:
+	func _draw() -> void:
+		if not show_background or get_child_count() == 0:
+			return
+		var line := Color("ffe3a8bc") if world_interaction else Color("95e3d88e")
+		var bg := UiKit.pill(Color("092e38df"),line,19)
+		bg.set_border_width_all(1)
+		bg.shadow_color = Color("0a252b44")
+		bg.shadow_size = 7
+		bg.shadow_offset = Vector2(0,3)
+		draw_style_box(bg,Rect2(Vector2.ZERO,size).grow_individual(15.,8.,15.,8.))
+
+
 class CompactPartyOrbs extends PartyOrbs:
 	var dialog_hidden := false
 
@@ -131,7 +144,7 @@ class CompactPartyOrbs extends PartyOrbs:
 		if count <= 0:
 			return
 		var k := scale_factor()
-		var sb := UiKit.pill(Color(0.98, 0.97, 0.93, clampf(panel_alpha(), 0.84, 0.92)), Color(0.84, 0.78, 0.65, 0.78), 12)
+		var sb := UiKit.pill(Color(Color("092e38"),clampf(panel_alpha(),.72,.86)),Color("b9ecd294"),20)
 		sb.border_width_left = 1
 		sb.border_width_right = 1
 		sb.border_width_top = 1
@@ -143,10 +156,19 @@ class CompactPartyOrbs extends PartyOrbs:
 		for i in count:
 			_draw_slot(i, slot_center(i), k)
 
+	func _number_cap(at: Vector2, label: String, k: float) -> void:
+		if label.is_empty():
+			return
+		var f := UiKit.header_font()
+		var w := 14.*k
+		var c := at+Vector2(.5,.57)*w
+		draw_circle(c,7.65*k,Color("ffe3a6"),true,-1.,true)
+		draw_string(f,Vector2(at.x,c.y+4.*k),label,HORIZONTAL_ALIGNMENT_CENTER,w,int(11.*k),Color("193032"))
+
 	func _draw_level_tag(level: int, at: Vector2, fainted: bool, k: float) -> void:
-		var f := UiKit.pixel_font()
-		var s := "L%d" % level
-		var fs := int(8.0 * k)
+		var f := UiKit.header_font()
+		var s := "Lv.%d" % level
+		var fs := int(10.0 * k)
 		var w := maxf(18.0 * k, f.get_string_size(LocalLanguage.text(s), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 8.0 * k)
 		var h := 14.0 * k
 		var r := Rect2(Vector2(at.x - w, at.y - 2.0 * k), Vector2(w, h))
@@ -160,17 +182,18 @@ class SwitchZonePill extends ZonePill:
 		super._init()
 		var pad := StyleBoxFlat.new()
 		pad.bg_color = Color.TRANSPARENT
-		pad.content_margin_left = 20.0
-		pad.content_margin_right = 24.0
+		pad.content_margin_left = 58.0
+		pad.content_margin_right = 20.0
 		pad.content_margin_top = 8.0
 		pad.content_margin_bottom = 8.0
 		add_theme_stylebox_override("panel", pad)
-		name_label.add_theme_color_override("font_color", Color(0.14, 0.18, 0.24, 1.0))
-		clock_label.add_theme_color_override("font_color", Color(0.36, 0.40, 0.48, 0.95))
-		safari_label.add_theme_color_override("font_color", Color(0.76, 0.42, 0.08, 1.0))
+		name_label.add_theme_color_override("font_color", Color("fff9e8"))
+		clock_label.add_theme_color_override("font_color", Color("a9e5d6"))
+		clock_label.add_theme_font_size_override("font_size",14)
+		safari_label.add_theme_color_override("font_color", Color("ffda81"))
 
 	func _draw() -> void:
-		var bg := UiKit.pill(Color(0.98, 0.97, 0.93, 0.90), Color(0.84, 0.78, 0.65, 0.80), 14)
+		var bg := UiKit.pill(Color("0a3541d1"),Color("cde7c890"),21)
 		bg.border_width_left = 1
 		bg.border_width_right = 1
 		bg.border_width_top = 1
@@ -179,10 +202,18 @@ class SwitchZonePill extends ZonePill:
 		bg.shadow_size = 10
 		bg.shadow_offset = Vector2(0, 3)
 		draw_style_box(bg, Rect2(Vector2.ZERO, size))
-		var accent_col := UiKit.accent().lerp(Color("f59e0b"), 0.25)
-		var bar_h := maxf(size.y - 20.0, 6.0)
-		var bar := UiKit.pill(accent_col, Color.TRANSPARENT, 2)
-		draw_style_box(bar, Rect2(Vector2(size.x - 9.0, (size.y - bar_h) * 0.5), Vector2(3.5, bar_h)))
+		var c := Vector2(30.,size.y*.5)
+		var ink := Color("ffda87")
+		draw_arc(c,17.5,0.,TAU,42,Color("92d9cb8b"),1.,true)
+		if Clock.minutes < 360 or Clock.minutes >= 1110:
+			draw_circle(c,10.,ink,true,-1.,true)
+			draw_circle(c+Vector2(4,-3),8.,Color("153e50"),true,-1.,true)
+			draw_circle(c+Vector2(6,-7),1.8,ink)
+		else:
+			draw_circle(c,7.3,ink,true,-1.,true)
+			for n in 8:
+				var v := Vector2.from_angle(TAU*n/8.)
+				draw_line(c+v*10.,c+v*13.5,ink,2.,true)
 
 
 var _ow_hud_hidden: = false
@@ -237,6 +268,7 @@ func _ready() -> void :
 	_build_dialog()
 	pause_menu = PauseMenu.new()
 	add_child(pause_menu)
+	add_child(preload("res://scripts/coast/watch_launcher.gd").new())
 
 
 	touch_controls = get_node_or_null("/root/Touch")
@@ -329,8 +361,8 @@ func _refresh_clock() -> void :
 
 
 func _build_hint() -> void :
-	_hint = HintBar.new()
-	_hint.light_theme = true
+	_hint = FieldHints.new()
+	_hint.light_theme = false
 	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hint.anchor_left = 0.0
 	_hint.anchor_right = 0.0
@@ -465,6 +497,9 @@ func _interior_location() -> String:
 func _on_zone_changed(_zone_id: String, zone_name: String) -> void :
 	_loc_zone = zone_name
 	_refresh_location()
+	if _zone_id=="windward_cape" and not Game.flags.get("place_discovered_windward_cape",false):
+		Game.flags["place_discovered_windward_cape"]=true
+		preload("res://scripts/coast/impression.gd").new().present(self,-1)
 
 
 
@@ -518,10 +553,25 @@ func _refresh_hint() -> void :
 			hints.append(["ride", "Ride"])
 		_hint.set_hints(hints)
 	elif _riding:
-
-		_hint.set_hints([["pk_pause", "Menu"], ["ride", "Stop Riding"]])
+		var seat:=Game.get_player()
+		var zh:=TranslationServer.get_locale().begins_with("zh")
+		var verb:="下骑" if zh else "Dismount"
+		if seat and seat.rides_water() and not seat.mount.air:verb="近岸下骑" if zh else "Dismount by shore"
+		var ride_hints:=[["pk_pause","Menu"],["ride",verb]]
+		if seat and seat.mount and seat.mount.uses_model() and not Game.daily_build:
+			ride_hints.append(["wrist" if Controls.is_pad() else "photo","合影" if zh else "Photo"])
+		var travel:=get_tree().get_first_node_in_group("travel_book")
+		if travel and travel.here>=travel.Tour.FIELD_START:
+			ride_hints.append(["LB+Back" if Controls.is_pad() else "M","手册" if zh else "Travel"])
+		_hint.set_hints(ride_hints)
 	else:
-		_hint.set_hints([["pk_pause", "Menu"], [run, "Run"], ["party_ring", "Pokémon", "ball"]])
+		var hints: Array = [["pk_pause", "Menu"], [run, "Run"], ["party_ring", "Pokémon", "ball"]]
+		if not Game.night_prologue_active() and not Game.biking:
+			var zh := TranslationServer.get_locale().begins_with("zh")
+			hints.append(["wrist", "腕表" if zh else "Watch"])
+			hints.append(["greet", "挥手" if zh else "Wave"])
+			if not Controls.is_pad():hints.append(["photo","合影" if zh else "Photo"])
+		_hint.set_hints(hints)
 	var m: Vector2 = _hint.get_combined_minimum_size()
 	_hint.offset_left = HINT_INSET
 	_hint.offset_right = HINT_INSET + m.x
@@ -930,8 +980,8 @@ func show_interact_prompt(target: Node3D) -> void :
 		return
 	_prompt_target = target
 	if _prompt == null:
-		_prompt = HintBar.new()
-		_prompt.light_theme = true
+		_prompt = FieldHints.new()
+		_prompt.light_theme = false
 		_prompt.world_interaction = true
 		_prompt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(_prompt)
@@ -952,7 +1002,10 @@ func show_interact_prompt(target: Node3D) -> void :
 		_prompt_inspect = inspect
 		_prompt_ride = ride
 		_prompt_pilot = pilot
-		var hints: Array = [["interact", verb]]
+		var label := verb
+		if TranslationServer.get_locale().begins_with("zh"):
+			label = String({"PET":"摸摸","TALK":"交谈","READ":"查看","OPEN":"打开","ENTER":"进入"}.get(verb.to_upper(),verb))
+		var hints: Array = [["interact", label]]
 		if ride != "":
 			hints.append(["ride", "Ride"])
 		if pilot:
@@ -1103,6 +1156,14 @@ func _on_party_ring_held(slot: int) -> void :
 
 func _process(delta: float) -> void :
 
+	# A pat can also unlock a breeder level on this frame. Stack both
+	# notifications so the second card remains legible.
+	if is_instance_valid(_notice):
+		var level_up:bool=is_instance_valid(level_card) and level_card.is_showing()
+		var top:=123. if level_up else 24.
+		if _notice.visible:_notice.offset_top=lerpf(_notice.offset_top,top,1.-exp(-19.*delta))
+		else:_notice.offset_top=top
+		_notice.offset_bottom=_notice.offset_top+86.
 	var night: = Game.night_prologue_active()
 	if night != _night_hidden:
 		_night_hidden = night

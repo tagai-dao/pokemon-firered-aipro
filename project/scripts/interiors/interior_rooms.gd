@@ -53,7 +53,11 @@ func _ready() -> void :
 
 
 func _process(_delta: float) -> void :
-	sync_rooms()
+	# During a scene change the new player can spend a frame at the origin.
+	# The transition already owns the requested room and will place the actor
+	# there. Do not stream a second room from that temporary coordinate.
+	if not Transitions.busy():
+		sync_rooms()
 
 
 
@@ -130,6 +134,8 @@ func prepare_arrival_async(spawn: = "", point: = Vector3.INF) -> void :
 	if rooms.is_empty():
 		_load_manifest()
 	await _prepare_entries(rooms.values(), spawn, point)
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
 	prepare_arrival(spawn, point)
 	set_process(was_processing)
 
@@ -142,8 +148,12 @@ func _prepare_and_own(room_name: String) -> void :
 	await _prepare_entries(rooms.values(), "", Vector3(r[0] + r[2] * 0.5, 0, r[1] + r[3] * 0.5))
 	if _preparing != room_name:
 		return
-	_own(room_name)
 	_preparing = ""
+	if not is_inside_tree() or is_queued_for_deletion() or Transitions.busy():
+		return
+	if not is_instance_valid(_player) or room_at(_player.global_position) != room_name:
+		return
+	_own(room_name)
 
 
 
@@ -244,7 +254,12 @@ func ensure_room(room_name: String) -> Node3D:
 		_failed[room_name] = true
 		return null
 	live = scene.instantiate()
+	preload("res://scripts/coast/salon.gd").install(live, path)
+	preload("res://scripts/coast/pavilion.gd").install(live, path)
+	if live.has_method("configure_light"):
+		live.configure_light()
 	add_child(live)
+	preload("res://scripts/coast/stone_pass.gd").install(live, path)
 	built[room_name] = live
 	return live
 

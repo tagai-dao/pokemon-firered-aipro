@@ -173,6 +173,9 @@ func _on_node_added(n: Node) -> void :
 
 func _apply_env_node(n: Node) -> void :
 	if is_instance_valid(n) and n is WorldEnvironment and (n as WorldEnvironment).environment:
+		# Transparent model previews use their own light rig, and cannot use SSR.
+		if n.get_viewport().transparent_bg or n.has_meta("independent_lighting"):
+			return
 		apply_quality_env((n as WorldEnvironment).environment)
 
 
@@ -348,18 +351,26 @@ func apply_quality_to(env: Environment, sun: Node = null, attrs: CameraAttribute
 	var method: = RenderingServer.get_current_rendering_method()
 	var forward_plus: = method == "forward_plus"
 	var rd: = method != "gl_compatibility"
+	# The outdoor sky already supplies a fill light and the clock drives aerial fog.
+	# Stacking the default 0.05 volumetric medium over it obscured the far shore.
+	var outside := env.resource_path == "res://resources/look/overworld_env.tres"
+	var atrium := env.resource_path == "res://resources/look/coast_room.tres"
 	env.ssao_enabled = high and forward_plus
-	env.ssil_enabled = high and forward_plus
+	if outside:
+		env.ssao_radius = 0.62
+		env.ssao_intensity = 1.6
+		env.ssao_detail = 0.35
+	env.ssil_enabled = high and forward_plus and not outside and not atrium
 
 
-	env.ssr_enabled = high and forward_plus
+	env.ssr_enabled = high and forward_plus and not outside and not atrium
 	if env.ssr_enabled:
 		env.ssr_max_steps = 96
 		env.ssr_fade_in = 0.1
 		env.ssr_fade_out = 8.0
 		env.ssr_depth_tolerance = 0.3
 	env.glow_enabled = high and rd
-	env.volumetric_fog_enabled = high and forward_plus
+	env.volumetric_fog_enabled = high and forward_plus and not outside and not atrium
 
 
 
@@ -398,6 +409,13 @@ func apply_quality_to(env: Environment, sun: Node = null, attrs: CameraAttribute
 		if OS.has_feature("web") and high:
 			d.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 			d.directional_shadow_max_distance = 19.0
+		elif atrium:
+			d.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+			d.directional_shadow_max_distance = 22.0
+		elif outside:
+			d.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+			d.directional_shadow_split_1 = 0.32
+			d.directional_shadow_max_distance = 29.0
 		else:
 			d.directional_shadow_max_distance = 24.0
 		d.shadow_blur = 0.25
@@ -434,7 +452,7 @@ func apply_quality() -> void :
 
 
 func _walk(n: Node) -> void :
-	if n is WorldEnvironment and n.environment:
+	if n is WorldEnvironment and n.environment and not n.get_viewport().transparent_bg and not n.has_meta("independent_lighting"):
 		apply_quality_to(n.environment, _sun_under(get_tree().root), _camera_attrs())
 	for c in n.get_children():
 		_walk(c)

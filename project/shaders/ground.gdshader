@@ -121,12 +121,12 @@ void fragment() {
 		vec2 edge = min(world_pos.xz - garden_bounds.xy, garden_bounds.zw - world_pos.xz);
 		float garden = smoothstep(0.0, 5.5, min(edge.x, edge.y));
 		vec3 spring = OUTPUT_IS_SRGB ? vec3(0.164, 0.115, 0.072) : vec3(0.088, 0.098, 0.034);
-		grass_col += spring * garden * detail_var * (0.88 + 0.26 * sun_dapple - 0.38 * shade_dapple);
+		grass_col += spring * .28 * garden * detail_var * (0.88 + 0.26 * sun_dapple - 0.38 * shade_dapple);
 		// Soften the lawn without flattening the broad shadows or tinting roads.
 		float lawn_value = dot(grass_col, vec3(0.299, 0.587, 0.114));
-		grass_col = mix(grass_col, lawn_value * vec3(1.04, 1.0, 0.89), garden * meadow_weight * 0.23);
+		grass_col = mix(grass_col, lawn_value * vec3(1.04, 1.0, 0.89), garden * meadow_weight * 0.06);
 	}
-	ALBEDO = grass_col;
+	ALBEDO = grass_col * mix(vec3(1.), vec3(.88,.74,.62), meadow_weight);
 	if (biome_strength > 0.0) {
 		float biome = clamp((biome_z.x - dot(world_pos.xz, biome_axis)) / max(biome_z.x - biome_z.y, 0.01), 0.0, 1.0);
 		biome = smoothstep(0.0, 1.0, biome) * biome_strength;

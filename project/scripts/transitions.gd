@@ -57,7 +57,7 @@ func fade(to: float, secs: float) -> void :
 
 
 
-func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) -> void :
+func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3, reload_player := false) -> void :
 	if (Game.is_busy() and not force) or not ResourceLoader.exists(scene_path):
 		return
 
@@ -115,7 +115,7 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 
 
 
-	if _same_scene(scene_path) and (not pending_point.is_finite() or (Settings.mobile_web and get_tree().current_scene.has_method("prepare_arrival_async"))):
+	if not reload_player and _same_scene(scene_path) and (not pending_point.is_finite() or (Settings.mobile_web and get_tree().current_scene.has_method("prepare_arrival_async"))):
 		P1Prof.note("go_to %s same scene: keep instance" % _p1_tag)
 		for c in out_nodes:
 			if is_instance_valid(c):
@@ -151,7 +151,9 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3) 
 
 	var _p1_prep: = Time.get_ticks_usec()
 	var streamer: = get_tree().get_first_node_in_group("zone_streamer")
-	if streamer and not pending_point.is_finite():
+	# Coordinate arrivals also skip the streamer's deferred boot while busy.
+	# Let it load the zone at pending_point before placing the trainer.
+	if streamer:
 		_loading.stage(0.5)
 		pending_spawn = await streamer.prepare(pending_spawn, _loading.stage)
 	P1Prof.span("go_to %s streamer.prepare" % _p1_tag, Time.get_ticks_usec() - _p1_prep)
@@ -240,6 +242,7 @@ func _change_scene(scene_path: String) -> void :
 		var town := "town-" + scene_path.trim_prefix("res://scenes/interiors/").get_slice("/", 0)
 		if WebRegion.available(town):
 			await WebRegion.ensure(town)
+	var _code := await AsyncAssets.prime_scene_scripts(scene_path)
 	if ResourceLoader.load_threaded_request(scene_path) != OK:
 		get_tree().change_scene_to_file(scene_path)
 		return

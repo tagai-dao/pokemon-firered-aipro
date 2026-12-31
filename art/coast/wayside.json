@@ -1,0 +1,37 @@
+{
+  "ranger": {
+    "parts": 3,
+    "triangles": 50052,
+    "bytes": 3324676
+  },
+  "skywatch": {
+    "parts": 3,
+    "triangles": 61996,
+    "bytes": 4036384
+  },
+  "underpass": {
+    "parts": 3,
+    "triangles": 22670,
+    "bytes": 1400428
+  },
+  "dawnmarket": {
+    "parts": 3,
+    "triangles": 28272,
+    "bytes": 1704972
+  },
+  "twilightmarket": {
+    "parts": 3,
+    "triangles": 27896,
+    "bytes": 1743612
+  },
+  "herbmarket": {
+    "parts": 3,
+    "triangles": 27456,
+    "bytes": 1686828
+  },
+  "posthouse": {
+    "parts": 3,
+    "triangles": 23428,
+    "bytes": 1412100
+  }
+}

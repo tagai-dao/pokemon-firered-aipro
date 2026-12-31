@@ -17,6 +17,7 @@ const ACTION_LABELS: = {
 	"move_left": "Move left", "move_right": "Move right", 
 	"move_up": "Move up", "move_down": "Move down", 
 	"run": "Run", "jump": "Fly / Land", "sprint": "Dodge (tap)", 
+	"greet": "Wave to partner", "wrist": "Wristwatch / relay", "photo": "Field camera",
 	"interact": "Interact", "ride": "Ride / stop riding", "pilot": "Control your Pokémon", "flashlight": "Flashlight",
 	"registered": "Registered item / flashlight", 
 	"feed": "Feed", "inspect": "Observe (hold)", "party_ring": "Party ring", 
@@ -46,6 +47,9 @@ const LEFT_LAYOUT: = [
 	{"label": "Move", "actions": ["move_up", "move_left", "move_down", "move_right"]}, 
 	{"actions": ["run"]}, 
 	{"actions": ["interact"]}, 
+	{"actions": ["greet"]},
+	{"actions": ["wrist"]},
+	{"actions": ["photo"]},
 	{"actions": ["ride"]}, 
 	{"actions": ["pilot"]},
 	{"actions": ["inspect"]}, 
@@ -310,11 +314,13 @@ func _show_page(i: int) -> void :
 	_page = wrapi(i, 0, _pages.size())
 	for c in _left.get_children():
 		_left.remove_child(c)
+		c.queue_free()
 	for c in _right.get_children():
 		_right.remove_child(c)
-	for c in _pages[_page].left:
+		c.queue_free()
+	for c in _build_controls(_pages[_page].left):
 		_left.add_child(c)
-	for c in _pages[_page].right:
+	for c in _build_controls(_pages[_page].right):
 		_right.add_child(c)
 	_page_label.text = tr("PAGE %d / %d") % [_page + 1, _pages.size()]
 
@@ -349,8 +355,8 @@ func _build_pages() -> void :
 	var right: = _paginate(_entries(RIGHT_LAYOUT))
 	for i in maxi(left.size(), right.size()):
 		_pages.append({
-			"left": _build_controls(left[i]) if i < left.size() else [], 
-			"right": _build_controls(right[i]) if i < right.size() else [], 
+			"left": left[i] if i < left.size() else [],
+			"right": right[i] if i < right.size() else [],
 		})
 
 

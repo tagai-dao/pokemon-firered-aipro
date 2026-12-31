@@ -1,0 +1,69 @@
+{
+  "academy": [
+    "fuchsia_city",
+    "viridian_city"
+  ],
+  "ajisai": [
+    "pallet_town",
+    "pewter_city",
+    "viridian_city"
+  ],
+  "apricot": [
+    "celadon_city",
+    "cerulean_city",
+    "cinnabar_island",
+    "fuchsia_city",
+    "indigo_plateau",
+    "saffron_city",
+    "vermilion_city"
+  ],
+  "arena": [
+    "celadon_city",
+    "cerulean_city",
+    "cinnabar_island",
+    "fuchsia_city",
+    "pewter_city",
+    "saffron_city",
+    "vermilion_city",
+    "viridian_city"
+  ],
+  "clinic": [
+    "celadon_city",
+    "cerulean_city",
+    "cinnabar_island",
+    "fuchsia_city",
+    "indigo_plateau",
+    "lavender_town",
+    "pewter_city",
+    "route_10",
+    "route_3",
+    "saffron_city",
+    "vermilion_city",
+    "viridian_city"
+  ],
+  "museum": [
+    "pewter_city"
+  ],
+  "observatory": [
+    "cinnabar_island",
+    "pallet_town"
+  ],
+  "qing": [
+    "pallet_town",
+    "viridian_city"
+  ],
+  "song": [
+    "cerulean_city",
+    "fuchsia_city",
+    "pallet_town",
+    "pewter_city",
+    "vermilion_city",
+    "viridian_city"
+  ],
+  "teahouse": [
+    "cerulean_city",
+    "lavender_town",
+    "pewter_city",
+    "viridian_city"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "studio": true,
+  "mobile": true,
+  "touch": true,
+  "arrived": true,
+  "checkpoint": "",
+  "variant": "touch",
+  "entrySha256": "28387714388df8967bbe4eaa9d2d8f831ef7f94f84a83bfec0920e183186f925",
+  "requests": 63,
+  "shots": [
+    {
+      "name": "01-opening",
+      "world": false,
+      "status": "",
+      "canvas": [
+        844,
+        390
+      ],
+      "requests": 41
+    },
+    {
+      "name": "02-title",
+      "world": true,
+      "status": "",
+      "canvas": [
+        844,
+        390
+      ],
+      "requests": 41
+    },
+    {
+      "name": "03-slots",
+      "world": true,
+      "status": "",
+      "canvas": [
+        844,
+        390
+      ],
+      "requests": 41
+    },
+    {
+      "name": "04-welcome",
+      "world": true,
+      "status": "",
+      "canvas": [
+        844,
+        390
+      ],
+      "requests": 47
+    },
+    {
+      "name": "06-field",
+      "world": true,
+      "status": "",
+      "canvas": [
+        844,
+        390
+      ],
+      "requests": 59
+    }
+  ],
+  "play": [],
+  "story": [],
+  "journey": {
+    "woods": false,
+    "night": false,
+    "wake": false
+  },
+  "packs": [
+    "actor-lets_go_fisherman",
+    "actor-lets_go_scientist_trainer",
+    "actor-lets_go_swimmer_female",
+    "actor-lets_go_swimmer_male",
+    "boot",
+    "dex-130",
+    "dex-16",
+    "dex-29",
+    "dex-32",
+    "dex-41",
+    "dex-43",
+    "dex-52",
+    "engine",
+    "kit-coast-ajisai",
+    "kit-coast-observatory",
+    "kit-coast-qing",
+    "kit-coast-song",
+    "kit-pallet_kit",
+    "mobile-zone-pallet_town",
+    "mobile-zone-pallet_woods",
+    "mobile-zone-route_1",
+    "music-pallet_town",
+    "world",
+    "zone-route_21"
+  ],
+  "errors": [],
+  "blockedOrigins": []
+}

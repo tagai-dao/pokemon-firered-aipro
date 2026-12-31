@@ -1,0 +1,16 @@
+{
+  "opening": [
+    -1.125,
+    1.125,
+    0.099,
+    2.68
+  ],
+  "footprint": [
+    -3.165,
+    3.165,
+    -6.17
+  ],
+  "triangles": 58780,
+  "paint": "joinery",
+  "gate": true
+}

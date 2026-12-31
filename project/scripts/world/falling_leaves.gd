@@ -5,7 +5,7 @@ extends Node3D
 
 const MAX_LEAVES: = 12
 const RADIUS: = 15.0
-const LEAF_SIZE: = 0.22
+const LEAF_SIZE: = 0.108
 
 var _mesh: QuadMesh
 var _base_mat: StandardMaterial3D
@@ -28,7 +28,7 @@ func _ready() -> void :
 	_base_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	_base_mat.billboard_keep_scale = true
 	_base_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_base_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	_base_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 	_base_mat.albedo_color = Color.WHITE
 	for i in 3:
 		_tex.append(load("res://assets/textures/fx/leaf_green_%d.png" % i))
@@ -104,6 +104,9 @@ func _update(delta: float, g: float) -> void :
 			fade = clampf((p.y - leaf.ground) / 0.15, 0.0, 1.0)
 		if leaf.age > leaf.life - 1.0:
 			fade = minf(fade, clampf(leaf.life - leaf.age, 0.0, 1.0))
+		var cam := get_viewport().get_camera_3d()
+		if cam:
+			fade *= smoothstep(2.2, 4.1, cam.global_position.distance_to(p))
 		var mat: StandardMaterial3D = leaf.mat
 		var c: = mat.albedo_color
 		c.a = fade

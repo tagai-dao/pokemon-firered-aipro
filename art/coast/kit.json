@@ -1,0 +1,32 @@
+{
+  "elm_0": {
+    "parts": 1,
+    "triangles": 1762,
+    "bytes": 75552
+  },
+  "elm_1": {
+    "parts": 1,
+    "triangles": 308,
+    "bytes": 18944
+  },
+  "elm_2": {
+    "parts": 1,
+    "triangles": 110,
+    "bytes": 10532
+  },
+  "fir_0": {
+    "parts": 1,
+    "triangles": 1160,
+    "bytes": 78756
+  },
+  "fir_1": {
+    "parts": 1,
+    "triangles": 460,
+    "bytes": 34808
+  },
+  "fir_2": {
+    "parts": 1,
+    "triangles": 92,
+    "bytes": 7036
+  }
+}

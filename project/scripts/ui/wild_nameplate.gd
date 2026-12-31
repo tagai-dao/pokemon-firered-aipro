@@ -115,7 +115,7 @@ static func _is_dialogue_active() -> bool:
 
 func _evaluate(camera: Camera3D, vp_rect: Rect2) -> Dictionary:
 	visible = false
-	if Game.night_prologue_active() or _is_dialogue_active():
+	if Game.night_prologue_active() or _is_dialogue_active() or (Battle.in_battle and body==Battle.wild):
 		return {}
 	if not requested or not is_instance_valid(body) or not body.is_visible_in_tree():
 		return {}

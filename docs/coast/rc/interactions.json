@@ -1,0 +1,696 @@
+{
+  "web": "887e8d2a51c5d3c23342ffdc63bc75d405ad508246892c613be9d6f7c86857f0",
+  "studio": "b63d5856036c5f1a052a09f4f194b91ff34dda137e9bc8bfdc1562764a8af777",
+  "Native": {
+    "logs": {
+      "wrist": "a1464d54c8dd8e4b05a38c8c799285cd410fcf48b9b708f2566abcaaad442dad",
+      "volt": "5e1f9430b38c1de8f0bc657d46a7511da6db41aecef211791de63cdb6a0c6fa8",
+      "sign": "2fd5cc9204ea3376458e8a37b339bb8ab2922fc3faeb9add269342cef52a77ec",
+      "cape": "2e120f32e0bbd69ea106d8ebfe599519a06227a432069a630a678b09b2559538"
+    },
+    "wrist": [
+      "six party members",
+      "saves off",
+      "player skeleton bound",
+      "wrist controller ready",
+      "exploration active",
+      "legacy Tab migration avoids occupied I",
+      "Tab leaves field free",
+      "I opens watch",
+      "Tab cannot close the watch",
+      "direct slot 1",
+      "direct slot 2",
+      "direct slot 3",
+      "direct slot 4",
+      "direct slot 5",
+      "direct slot 6",
+      "direct slot 1",
+      "left wraps",
+      "right wraps",
+      "next",
+      "previous",
+      "menu navigation",
+      "shortcut leaves menu",
+      "S carries fourth selection to party",
+      "party direct slot 1",
+      "party direct slot 2",
+      "party direct slot 3",
+      "party direct slot 4",
+      "keypad",
+      "S opens selected actions",
+      "actions keep selection",
+      "back retains party selection",
+      "touch selects fourth partner",
+      "touch returns to first partner",
+      "greeting",
+      "field controls restored",
+      "party and field unchanged",
+      "empty slot ignored",
+      "empty party is safe",
+      "Esc closes watch"
+    ],
+    "electric": {
+      "thunder_shock dodge": [
+        "thunder_shock Q fired",
+        "grazing contact started",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunder_shock moving": [
+        "thunder_shock Q fired",
+        "grazing contact started",
+        "caster moved",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunder_shock depart": [
+        "thunder_shock Q fired",
+        "grazing contact started",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunder_shock pause": [
+        "thunder_shock Q fired",
+        "pause preserves flight",
+        "grazing contact started",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunder_shock hit": [
+        "thunder_shock Q fired",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "normal direct hit"
+      ],
+      "thunderbolt dodge": [
+        "thunderbolt Q fired",
+        "grazing contact started",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunderbolt moving": [
+        "thunderbolt Q fired",
+        "grazing contact started",
+        "caster moved",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunderbolt depart": [
+        "thunderbolt Q fired",
+        "grazing contact started",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunderbolt pause": [
+        "thunderbolt Q fired",
+        "pause preserves flight",
+        "grazing contact started",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunderbolt hit": [
+        "thunderbolt Q fired",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "normal direct hit"
+      ]
+    },
+    "field": true,
+    "signs": {
+      "viridian-ViridianSign": [
+        "zh_CN 常青市",
+        "en VIRIDIANCITY",
+        "zh_CN 常青市"
+      ],
+      "pallet-PalletSign": [
+        "zh_CN 真新镇",
+        "en PALLETTOWN",
+        "zh_CN 真新镇"
+      ],
+      "cerulean-CeruleanSign": [
+        "zh_CN 华蓝市",
+        "en CERULEANCITY",
+        "zh_CN 华蓝市"
+      ],
+      "cerulean-CeruleanSouthSign": [
+        "zh_CN 华蓝市",
+        "en CERULEANCITY",
+        "zh_CN 华蓝市"
+      ],
+      "cerulean-CampGateSign": [
+        "zh_CN 华蓝训练营",
+        "en CERULEANTRAININGCAMP",
+        "zh_CN 华蓝训练营"
+      ],
+      "vermilion-CitySign": [
+        "zh_CN 枯叶市",
+        "en VERMILIONCITY",
+        "zh_CN 枯叶市"
+      ],
+      "lavender-CitySign": [
+        "zh_CN 紫苑镇",
+        "en LAVENDERTOWN",
+        "zh_CN 紫苑镇"
+      ]
+    },
+    "pavilion": {
+      "samples": 554,
+      "faded": 0,
+      "worst": 0.0,
+      "entrances": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exits": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "orbit": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  },
+  "Web": {
+    "logs": {
+      "wrist": "07e7985742c2c1611e4aa4d51009e22106e06722e7f4c3e5826b39356ef58bf3",
+      "volt": "8a70146bbe0b45be359dc662e2d70784a930528c51d13f5853e622ff14138388",
+      "sign": "5ed979423ce81bb1546005c294406bf533e9c1801795143db027cf7e8ff8afc0",
+      "cape": "8dc8a236a675331dcada23e23b0d7a88425ab24d0bc48b5d406dcd780ebacbc3",
+      "night": "ba6e6dc8b30a8603a70e22479be4e3cc836c63686c0ff2029f2c2fe72902933c"
+    },
+    "wrist": [
+      "six party members",
+      "saves off",
+      "player skeleton bound",
+      "wrist controller ready",
+      "exploration active",
+      "legacy Tab migration avoids occupied I",
+      "Tab leaves field free",
+      "I opens watch",
+      "Tab cannot close the watch",
+      "direct slot 1",
+      "direct slot 2",
+      "direct slot 3",
+      "direct slot 4",
+      "direct slot 5",
+      "direct slot 6",
+      "direct slot 1",
+      "left wraps",
+      "right wraps",
+      "next",
+      "previous",
+      "menu navigation",
+      "shortcut leaves menu",
+      "S carries fourth selection to party",
+      "party direct slot 1",
+      "party direct slot 2",
+      "party direct slot 3",
+      "party direct slot 4",
+      "keypad",
+      "S opens selected actions",
+      "actions keep selection",
+      "back retains party selection",
+      "touch selects fourth partner",
+      "touch returns to first partner",
+      "greeting",
+      "field controls restored",
+      "party and field unchanged",
+      "empty slot ignored",
+      "empty party is safe",
+      "Esc closes watch"
+    ],
+    "electric": {
+      "thunder_shock dodge": [
+        "thunder_shock Q fired",
+        "grazing contact started",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunder_shock moving": [
+        "thunder_shock Q fired",
+        "grazing contact started",
+        "caster moved",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunder_shock depart": [
+        "thunder_shock Q fired",
+        "grazing contact started",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunder_shock pause": [
+        "thunder_shock Q fired",
+        "pause preserves flight",
+        "grazing contact started",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunder_shock hit": [
+        "thunder_shock Q fired",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "normal direct hit"
+      ],
+      "thunderbolt dodge": [
+        "thunderbolt Q fired",
+        "grazing contact started",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunderbolt moving": [
+        "thunderbolt Q fired",
+        "grazing contact started",
+        "caster moved",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunderbolt depart": [
+        "thunderbolt Q fired",
+        "grazing contact started",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunderbolt pause": [
+        "thunderbolt Q fired",
+        "pause preserves flight",
+        "grazing contact started",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunderbolt hit": [
+        "thunderbolt Q fired",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "normal direct hit"
+      ]
+    },
+    "field": true,
+    "signs": {
+      "viridian-ViridianSign": [
+        "zh_CN 常青市",
+        "en VIRIDIANCITY",
+        "zh_CN 常青市"
+      ],
+      "pallet-PalletSign": [
+        "zh_CN 真新镇",
+        "en PALLETTOWN",
+        "zh_CN 真新镇"
+      ],
+      "cerulean-CeruleanSign": [
+        "zh_CN 华蓝市",
+        "en CERULEANCITY",
+        "zh_CN 华蓝市"
+      ],
+      "cerulean-CeruleanSouthSign": [
+        "zh_CN 华蓝市",
+        "en CERULEANCITY",
+        "zh_CN 华蓝市"
+      ],
+      "cerulean-CampGateSign": [
+        "zh_CN 华蓝训练营",
+        "en CERULEANTRAININGCAMP",
+        "zh_CN 华蓝训练营"
+      ],
+      "vermilion-CitySign": [
+        "zh_CN 枯叶市",
+        "en VERMILIONCITY",
+        "zh_CN 枯叶市"
+      ],
+      "lavender-CitySign": [
+        "zh_CN 紫苑镇",
+        "en LAVENDERTOWN",
+        "zh_CN 紫苑镇"
+      ]
+    },
+    "signPhotos": {
+      "viridian-ViridianSign": "b5b7a2bf30b0285ed8300085ef50c8f0a3f454c8f58f276ca9560ea02112163d",
+      "pallet-PalletSign": "f73f608b712bb27dd533124555cb8a4a9b027c403b64179b585f0f1093501553",
+      "cerulean-CeruleanSign": "39393771fdb49ce07351696bfd9637bc0aa6a98023529b2a86776b78c6328100",
+      "cerulean-CeruleanSouthSign": "96ea6a12020b05bc864b299258781b96d5d62c7309255ad81b6ef052e8808ae7",
+      "cerulean-CampGateSign": "199ea1c098933cb7316ffe8bf45b3ffe9f1e5e30327f56680f7e21edc09554b7",
+      "vermilion-CitySign": "435f751bc8a928ac56a878e2f94e26054c20aa37d55a066bb65005da120be645",
+      "lavender-CitySign": "333ec0f25a5e0327b422fe62181075701d237235f6e2cd91da2bc0b85569a2ee"
+    },
+    "pavilion": {
+      "samples": 556,
+      "faded": 0,
+      "worst": 0.0,
+      "entrances": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exits": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "orbit": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "photos": {
+        "approach": "f9c7d1c39d3811431566e09fb93453af27c7082cc6503ae81f33c19bd633e91d",
+        "inside": "49321896ab93acadda0affb3d8b27af32c7c4ff31108d1cef47b6d3dfffbe069",
+        "orbit": "6f2fa26db0327b544753297547062f5f83b2d267dfca493a1591301b9769d303",
+        "exit": "577f9a2e1afecc75acc47903abec3ce03960e6e79a56c1790d5b319b8bd36376"
+      }
+    },
+    "pavilion-night": {
+      "samples": 556,
+      "faded": 0,
+      "worst": 0.0,
+      "entrances": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exits": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "orbit": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "photos": {
+        "approach": "f10f381fa8e46639b47fd24df1df82f974cb614253925381ed7ffb3656e64f30",
+        "inside": "45e3b61531d83d876357d78ae51f3fe4a8ba03e51be2897c720a717c3cb2205d",
+        "orbit": "5f0d1331a7fb0dff26358050f72a104ade6b550ad67fa15761a948d5de714287",
+        "exit": "2ab0d454c305a5a91c72c877a3c78ebe1ca292eb96800fbf0806fe1ed2f1dce7"
+      }
+    }
+  },
+  "Studio": {
+    "logs": {
+      "wrist": "ce9eeeda815e138ec54dabc11cb47f79db579b380fe9e4570286b00dd0b0fd07",
+      "volt": "09bc7f1f1ee41154a97bad80cb65d2a55169cbbc5155401a625499436786e105",
+      "sign": "5e3b3d3910fb9ec8e13a50d2fb70bf412ba42bec3f1009686414a0984f981662",
+      "cape": "afc900161e6f5c25a7109dff20e1e6eb8ea32178d9de7396c2dc5b8576afcf35",
+      "night": "afc900161e6f5c25a7109dff20e1e6eb8ea32178d9de7396c2dc5b8576afcf35"
+    },
+    "wrist": [
+      "six party members",
+      "saves off",
+      "player skeleton bound",
+      "wrist controller ready",
+      "exploration active",
+      "legacy Tab migration avoids occupied I",
+      "Tab leaves field free",
+      "I opens watch",
+      "Tab cannot close the watch",
+      "direct slot 1",
+      "direct slot 2",
+      "direct slot 3",
+      "direct slot 4",
+      "direct slot 5",
+      "direct slot 6",
+      "direct slot 1",
+      "left wraps",
+      "right wraps",
+      "next",
+      "previous",
+      "menu navigation",
+      "shortcut leaves menu",
+      "S carries fourth selection to party",
+      "party direct slot 1",
+      "party direct slot 2",
+      "party direct slot 3",
+      "party direct slot 4",
+      "keypad",
+      "S opens selected actions",
+      "actions keep selection",
+      "back retains party selection",
+      "touch selects fourth partner",
+      "touch returns to first partner",
+      "greeting",
+      "field controls restored",
+      "party and field unchanged",
+      "empty slot ignored",
+      "empty party is safe",
+      "Esc closes watch"
+    ],
+    "electric": {
+      "thunder_shock dodge": [
+        "thunder_shock Q fired",
+        "grazing contact started",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunder_shock moving": [
+        "thunder_shock Q fired",
+        "grazing contact started",
+        "caster moved",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunder_shock depart": [
+        "thunder_shock Q fired",
+        "grazing contact started",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunder_shock pause": [
+        "thunder_shock Q fired",
+        "pause preserves flight",
+        "grazing contact started",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunder_shock hit": [
+        "thunder_shock Q fired",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "normal direct hit"
+      ],
+      "thunderbolt dodge": [
+        "thunderbolt Q fired",
+        "grazing contact started",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunderbolt moving": [
+        "thunderbolt Q fired",
+        "grazing contact started",
+        "caster moved",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunderbolt depart": [
+        "thunderbolt Q fired",
+        "grazing contact started",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunderbolt pause": [
+        "thunderbolt Q fired",
+        "pause preserves flight",
+        "grazing contact started",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "no phantom damage"
+      ],
+      "thunderbolt hit": [
+        "thunderbolt Q fired",
+        "projectile released",
+        "cooldown started",
+        "electric effect retired",
+        "normal direct hit"
+      ]
+    },
+    "field": true,
+    "signs": {
+      "viridian-ViridianSign": [
+        "zh_CN 常青市",
+        "en VIRIDIANCITY",
+        "zh_CN 常青市"
+      ],
+      "pallet-PalletSign": [
+        "zh_CN 真新镇",
+        "en PALLETTOWN",
+        "zh_CN 真新镇"
+      ],
+      "cerulean-CeruleanSign": [
+        "zh_CN 华蓝市",
+        "en CERULEANCITY",
+        "zh_CN 华蓝市"
+      ],
+      "cerulean-CeruleanSouthSign": [
+        "zh_CN 华蓝市",
+        "en CERULEANCITY",
+        "zh_CN 华蓝市"
+      ],
+      "cerulean-CampGateSign": [
+        "zh_CN 华蓝训练营",
+        "en CERULEANTRAININGCAMP",
+        "zh_CN 华蓝训练营"
+      ],
+      "vermilion-CitySign": [
+        "zh_CN 枯叶市",
+        "en VERMILIONCITY",
+        "zh_CN 枯叶市"
+      ],
+      "lavender-CitySign": [
+        "zh_CN 紫苑镇",
+        "en LAVENDERTOWN",
+        "zh_CN 紫苑镇"
+      ]
+    },
+    "signPhotos": {
+      "viridian-ViridianSign": "aaab1c8287408a0a39f1c7dee5e0e23b6c4cdbc0c0c35a2650c18f9424a29d29",
+      "pallet-PalletSign": "f04a241a1bfec9dc5a49a2f71760bed00cc21f4a5606e0cc2e1e58513e6e4665",
+      "cerulean-CeruleanSign": "6692410067fa580dd45e9f172ee244067ca5d99b17f57e0f319fbe7bcf3878bd",
+      "cerulean-CeruleanSouthSign": "51e5f6066f777f3cfae8aa0b651f98d3f25d510e778d6841cfd2dd3159bf8329",
+      "cerulean-CampGateSign": "a36919672a98c50a0eaac16161e961aace20e7be78f1b2a580454cfb0ed1b9a9",
+      "vermilion-CitySign": "09e888bbdd2bfba868ffee06d02e46e3045742fbe2dede07288b59c069348ebd",
+      "lavender-CitySign": "a29e3831635195faadeca8952e7a22bb803727052bb98f784179aaa2b236d316"
+    },
+    "pavilion": {
+      "samples": 559,
+      "faded": 0,
+      "worst": 0.0,
+      "entrances": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exits": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "orbit": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "photos": {
+        "approach": "754f96e2f5e35415e3c3afe50d534b6dc36c42b54e2b7f415d2c8d909ff4d65f",
+        "inside": "1f18e619ce7203549849de895063df28dda5aa69ece00b21625e05d464d29565",
+        "orbit": "cd3d68767cdc5c68300be8b45c0efd3fe02e14c4844f5f32c0091f299f45553a",
+        "exit": "199579877100ebdaac74c74cff2589eac5d03d9a70669826804dd54ee9248ea3"
+      }
+    },
+    "pavilion-night": {
+      "samples": 559,
+      "faded": 0,
+      "worst": 0.0,
+      "entrances": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exits": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "orbit": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "photos": {
+        "approach": "5b2a338e47042b5fe3961a391de35d23db777fd9cd138e2191eaa529808ed5c9",
+        "inside": "1b03f13341186001961f640a1dfddd5247960f7590524397035440bc3cf63ff1",
+        "orbit": "e5efdb437c112e2ddb2f80661548b8fe2c02c72330984e7f3bac51e081d347cd",
+        "exit": "9a068c95d4749aaa4472efb74b0e472897d172ba719e44a4d9b8fee6daee58c3"
+      }
+    }
+  }
+}

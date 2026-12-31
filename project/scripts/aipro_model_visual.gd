@@ -96,8 +96,12 @@ var _native_strike := false
 var _motion: Node3D
 var _clip: StringName
 var _enabled := false
+const CloseMesh:=preload("res://scripts/coast/close_mesh.gd")
+var _close_mesh:CloseMesh
+var _listening := false
 var _model_ready := false
 var _want_enabled := false
+var _subject_visible := true
 var _heading := 0.0
 var _bank_roll := 0.0
 var _prev_world_pos := Vector3.ZERO
@@ -110,6 +114,14 @@ var _base_pose_height := 0.0
 var _cel_mats: Array[ShaderMaterial] = []
 var _sightline := Vector4.ZERO
 var _controlled := false
+var _dissolve:=0.
+
+
+func clear_sight(amount:float)->void:
+	if absf(amount-_dissolve)<.003 and (amount>0. or _dissolve==0.):return
+	_dissolve=amount
+	for mat in _cel_mats:
+		mat.set_shader_parameter("crowd_fade",amount)
 
 
 func protect_fighter(point: Vector4, controlled := false) -> void:
@@ -132,7 +144,9 @@ var _rest_scale := Vector3.ONE
 var _cast_multiplier := 1.0
 var _appearance_multiplier := 1.0
 var _rider: RefCounted
+var _rider_active := false
 var _trainer_gait := false
+var expression:=preload("res://scripts/coast/expression.gd").new()
 var _field_gait := false
 var _short_gait := false
 var _center_steps := false
@@ -205,8 +219,8 @@ static func attach(sprite: Sprite3D, species: String, height: float, shiny := fa
 	if dex_number > 0 and dex_number not in [9,18,25,59,149]:
 		rig._secondary_dex = dex_number
 	rig.display_height = height
-	if enable_when_loaded:
-		rig.model_loaded.connect(rig.set_enabled.bind(true), CONNECT_ONE_SHOT)
+	# A later disable during a streamed load must supersede this initial choice.
+	rig._want_enabled = enable_when_loaded
 	rig._motion_profile = &"hover" if species in FLOATING else &"ground"
 	if edition == "fossil" and species == "Articuno":
 		rig._motion_profile = &"collector_bird"
@@ -218,6 +232,8 @@ static func attach(sprite: Sprite3D, species: String, height: float, shiny := fa
 		rig._motion_profile = &"swim"
 	elif species in SERPENTINE:
 		rig._motion_profile = &"slither"
+	if edition == "prism":
+		rig.set_meta("prism_species",species)
 	rig._setup(sprite, path, height / asset_height, species in WINGED, fit_bounds, authored_rig, dex_number if shiny else 0)
 	if species in FIRE_GLOW:
 		rig._attach_flame_glow()
@@ -240,6 +256,8 @@ func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bound
 		add_to_group("pending_web_model")
 		await WebRegion.ensure(key)
 		remove_from_group("pending_web_model")
+		if is_queued_for_deletion() or not is_instance_valid(_sprite) or get_parent() != _sprite:
+			return
 	var asset := load(path) as PackedScene
 	if not asset:
 		push_error("Unable to load model " + path)
@@ -252,16 +270,25 @@ func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bound
 			model.transform = Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3.ZERO) * model.transform
 		model.set_meta(&"upright_fixed", true)
 		preload("res://scripts/field_skin.gd").prepare(model)
+		preload("res://scripts/coast/model_finish.gd").apply(model)
 		_fit_imported_model(model)
 		if path == "res://assets/aipro_3d/kanto/26.glb":
 			_center_raichu_stance(model)
-		elif wartortle:
-			# The hanging Tail3 sets the imported floor. Center the fitted feet
-			# over the shadow and lift the curl at its root when binding below.
-			model.position -= Vector3(0.0, 0.25355, 0.11175)
 	else:
+		preload("res://scripts/coast/model_finish.gd").apply(model)
 		_fit_contact_shadow(model)
+	if path.ends_with("lets_go_collector_articuno.glb"):
+		_curve_collector_tail(model)
 	_calibrate_materials(model)
+	# Sightline and control normally only write on change. The values may
+	# already be current even though these materials did not exist yet.
+	if _controlled or _sightline != Vector4.ZERO:
+		for mat in _cel_mats:
+			mat.set_shader_parameter("controlled_body", _controlled)
+			mat.set_shader_parameter("fighter_sightline", _sightline)
+	if _hit_flash > 0.0:
+		trigger_hit_flash(_hit_flash, _hit_flash_color)
+	expression.mount(model)
 	if shiny_dex > 0 and shiny_dex <= 151:
 		_apply_shiny(model, shiny_dex)
 	if path == "res://assets/aipro_3d/kanto/6.glb":
@@ -277,6 +304,9 @@ func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bound
 				mesh.custom_aabb = (mesh.global_transform.affine_inverse() * model.global_transform) * extent
 	# Short forelimbs need clearance above the knee in the neutral stance.
 	var squirtle := path.ends_with("/kanto/7.glb")
+	# The lifted tail is the lowest point in the bind pose. Set the
+	# standing plane before measuring the heel for the foot solver.
+	if wartortle:model.position.y-=.265
 	_motion._secondary_dex = _secondary_dex
 	_motion.bind(model, winged, _motion_profile, 0.39 if squirtle else 0.63, 1.15 if wartortle else 0.0)
 	if _sprite.get_parent() is CharacterBody3D:
@@ -314,6 +344,7 @@ func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bound
 			_native_strike = _animation.has_animation(&"Attack")
 			_keep_clips_in_place(_animation, "pm0150_00_00_86", "origin_75")
 			_smooth_run_ankles(_animation)
+			_animation.mixer_applied.connect(_settle_raised_heel)
 		for clip in ["Idle", "Walk", "Run", "Fly", "Ride", "Swim"]:
 			if _animation.has_animation(clip):
 				var cycle := _animation.get_animation(clip)
@@ -328,6 +359,8 @@ func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bound
 		# collision-resolved travel from which to drive the planted foot.
 		if _trainer_gait and _sprite.get_parent() is CharacterBody3D:
 			_field_gait = _motion.bind_trainer(_animation)
+	var closer:=CloseMesh.new()
+	if closer.bind(model):_close_mesh=closer
 	_model_ready = true
 	if _want_enabled:
 		set_enabled(true)
@@ -449,12 +482,29 @@ func _shape_arm_swing(cycle: Animation, gain: float) -> void:
 
 
 func dress_collection(edition: String, token: String) -> void:
-	if edition not in ["ash","tea","burning_shadows","fossil"]:
+	if edition not in ["ash","tea","burning_shadows","fossil","mew_v","prism"]:
 		return
 	if _motion.get_child_count() == 0:
 		model_loaded.connect(dress_collection.bind(edition, token), CONNECT_ONE_SHOT)
 		return
+	if edition == "prism":
+		var badge := preload("res://scripts/collection/prism.gd").new()
+		add_child(badge)
+		var species: String = get_meta("prism_species","")
+		if species == "Mewtwo":
+			badge.position.z = 0.55
+			if _contact_shadow:
+				_contact_shadow.position.z = 0.55
+		badge.build(token,species)
+		if species != "Pikachu": return
+		var old := _motion.find_child("TokenCrown",true,false)
+		if old: old.free()
 	var ornament := preload("res://scripts/collection/edition_model.gd").new()
+	if edition == "mew_v":
+		_motion.add_child(ornament)
+		ornament.position = Vector3(0,0.49,0.74)
+		ornament.build(edition,token)
+		return
 	var skeleton := _motion.find_children("*","Skeleton3D",true,false)
 	var anchor: Node3D = _motion
 	var head := -1
@@ -468,6 +518,7 @@ func dress_collection(edition: String, token: String) -> void:
 			var joint := BoneAttachment3D.new()
 			rig.add_child(joint)
 			joint.bone_idx = head
+			if edition == "prism": joint.name = "TokenCrown"
 			anchor = joint
 	anchor.add_child(ornament)
 	if head >= 0:
@@ -480,9 +531,20 @@ func dress_collection(edition: String, token: String) -> void:
 	else:
 		ornament.position.y = 0.84
 		if edition == "fossil":
-			ornament.position.x = 0.035
-			ornament.scale *= 0.52
+			# The baked bird has only body and wing bones. Its long tail
+			# shifts the fitted center far behind the head.
+			ornament.position = Vector3(0,0.937,0.323)
+			ornament.scale *= 0.255
 	ornament.build(edition, token)
+	var variant := int(ornament.STYLES.get(token,-1))
+	if edition == "fossil" and variant >= 0:
+		var overlay := ShaderMaterial.new()
+		overlay.shader=preload("res://shaders/collector_plumage.gdshader")
+		overlay.set_shader_parameter("accent",Color(ornament.ACCENTS[variant]))
+		overlay.set_shader_parameter("pattern",float(variant))
+		for part in Props.meshes(_motion.get_child(0)):
+			if part.mesh and part.mesh.get_surface_count()==3:
+				part.material_overlay=overlay
 
 
 func _attach_contact_shadow() -> void:
@@ -551,7 +613,36 @@ func _fit_contact_shadow(model: Node3D) -> void:
 	_contact_shadow.position = Vector3(clampf(center.x, -0.25, 0.25), y_lift, clampf(center.z, -0.25, 0.25))
 
 
+# Bend the baked ribbon below the feet, leaving the bind pose, wings
+# and shared imported mesh untouched.
+static func _curve_collector_tail(model: Node3D) -> void:
+	for mesh: MeshInstance3D in Props.meshes(model):
+		var source := mesh.mesh as ArrayMesh
+		if source == null or source.get_surface_count() != 3:
+			continue
+		var curved := ArrayMesh.new()
+		for i in 3:
+			var arrays := source.surface_get_arrays(i)
+			if i != 1:
+				var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+				for j in vertices.size():
+					var v := vertices[j]
+					if v.z > 0.0 and v.y < 1.35:
+						v.x += signf(v.x)*0.16*(1.0-smoothstep(0.65,1.35,v.y))
+					var t := clampf((-v.z - 0.6) / 7.92,0,1)
+					v.x = v.x * (1.0+0.48*sin(PI*t)) + 1.22*sin(TAU*t)*sin(PI*t)
+					v.y += 0.55*t*t
+					vertices[j] = v
+				arrays[Mesh.ARRAY_VERTEX] = vertices
+			curved.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+			curved.surface_set_material(i,source.surface_get_material(i))
+		mesh.mesh = curved
+
+
+const Surfaces := preload("res://scripts/coast/surfaces.gd")
+
 func _calibrate_materials(model: Node3D) -> void:
+	var finish := Surfaces.profile(model)
 	for mesh: MeshInstance3D in Props.meshes(model):
 		if mesh.mesh == null:
 			continue
@@ -572,23 +663,56 @@ func _calibrate_materials(model: Node3D) -> void:
 					fire.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 				mesh.set_surface_override_material(surface,fire)
 				continue
-			var mat_name := (base.resource_name + " " + mesh.name).to_lower()
+			# "Skin" at the end of a skinned clothing node is not a skin material.
+			var part:=String(base.resource_name).to_lower()
+			var mat_name:=(part+" "+String(mesh.name).to_lower().trim_suffix("skin"))
 			var cel := ShaderMaterial.new()
 			cel.shader = CEL_SHADER
+			if _trainer_gait and String(mesh.name).to_lower().get_slice("_", 2) in [
+					"backclothskin", "coatinskin", "topsinskin", "skirtbackskin", "topsbackskin", "topsbackclothskin"]:
+				cel.set_shader_parameter("lining", true)
 			var tex := base.albedo_texture
 			cel.set_shader_parameter("use_tex", tex != null)
 			if tex != null:
 				cel.set_shader_parameter("albedo_tex", tex)
-			cel.set_shader_parameter("base_color", base.albedo_color)
+			# The imported gas clouds are transparent volumes. Alpha clipping
+			# their skin at .45 hides the actor inside the purple shell.
+			var mist := (model.scene_file_path.ends_with("/kanto/92.glb") and part in ["palettematerial005","palettematerial006"]) or (model.scene_file_path.ends_with("/kanto/109.glb") and part=="palettematerial002")
+			var ember := model.scene_file_path.ends_with("/kanto/146.glb") and part=="fire_01"
+			if (mist or ember) and tex:
+				var vapour := ShaderMaterial.new()
+				vapour.shader=preload("res://shaders/coast_vapour.gdshader")
+				vapour.set_shader_parameter("albedo_tex",tex)
+				vapour.set_shader_parameter("ember",ember)
+				vapour.set_shader_parameter("crowd_fade",_dissolve)
+				mesh.set_surface_override_material(surface,vapour)
+				mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if mesh.mesh.get_surface_count()==1 else mesh.cast_shadow
+				_cel_mats.append(vapour)
+				continue
+			var collector = get_meta("prism_species","")
+			if collector == "Lapras":
+				cel.set_shader_parameter("atlas_edges",true)
+			cel.set_shader_parameter("base_color", base.albedo_color * (Color(0.96,0.89,0.86) if collector == "Flareon" else Color.WHITE))
+			# This small, separate pupil mask is pure white plus alpha.
+			if model.scene_file_path.ends_with("/kanto/46.glb") and part=="bodyb":
+				cel.set_shader_parameter("base_color",Color("351b1f"))
 			# Some rigs use numbered materials. Match only dedicated eye atlases,
 			# never a species name or an entire folder in the texture path.
 			var atlas := tex.resource_path.get_file().get_basename().to_lower() if tex != null else ""
+			var face_role := expression.sheet_role(model,atlas)
+			if face_role>=6:expression.bind(model,mat_name,cel,face_role)
 			var eye_atlas := atlas.get_slice("_", atlas.count("_")) in ["eye1", "eyea1", "eyeb1"]
-			if eye_atlas or mat_name.contains("eye") or mat_name.contains("iris") or mat_name.contains("pupil") or mat_name.contains("cornea"):
+			var optical := face_role in [1,2,3,4,5] or eye_atlas or mat_name.contains("eye") or mat_name.contains("iris") or mat_name.contains("pupil") or mat_name.contains("cornea")
+			if optical:
 				cel.set_shader_parameter("is_eye", true)
+				if _trainer_gait:
+					# The eye sheet also covers the bridge and temples.
+					cel.set_shader_parameter("flesh",true)
+					cel.set_shader_parameter("shadow_tint",Color(.74,.52,.50))
+				expression.bind(model,mat_name,cel,face_role)
 				cel.set_shader_parameter("roughness_val", 0.16)
 				cel.set_shader_parameter("metallic_val", 0.0)
-				cel.set_shader_parameter("spec_strength", 1.15)
+				cel.set_shader_parameter("spec_strength", 0.74)
 				cel.set_shader_parameter("rim_strength", 0.18)
 			elif mat_name.contains("metal") or mat_name.contains("steel") or mat_name.contains("iron") \
 					or mat_name.contains("gold") or mat_name.contains("silver") or mat_name.contains("buckle") \
@@ -598,6 +722,7 @@ func _calibrate_materials(model: Node3D) -> void:
 				cel.set_shader_parameter("spec_strength", 0.95)
 				cel.set_shader_parameter("rim_strength", 0.48)
 			elif mat_name.contains("hair"):
+				cel.set_shader_parameter("finish_kind", Surfaces.Finish.HAIR)
 				cel.set_shader_parameter("roughness_val", 0.56)
 				cel.set_shader_parameter("spec_strength", 0.26)
 				cel.set_shader_parameter("rim_strength", 0.30)
@@ -607,8 +732,11 @@ func _calibrate_materials(model: Node3D) -> void:
 				cel.set_shader_parameter("spec_strength", 0.08)
 				cel.set_shader_parameter("rim_strength", 0.14)
 				cel.set_shader_parameter("shadow_tint", Color(0.74, 0.52, 0.50))
+				if _trainer_gait:cel.set_shader_parameter("flesh", true)
 			elif _trainer_gait:
-				cel.set_shader_parameter("roughness_val", 0.78)
+				var leather:=part in ["bag","shoes","obj","boots"]
+				cel.set_shader_parameter("textile", 2. if leather else 1.)
+				cel.set_shader_parameter("roughness_val", .573 if leather else .842)
 				cel.set_shader_parameter("spec_strength", 0.14)
 				cel.set_shader_parameter("rim_strength", 0.20)
 			else:
@@ -616,11 +744,26 @@ func _calibrate_materials(model: Node3D) -> void:
 				cel.set_shader_parameter("roughness_val", 0.66)
 				cel.set_shader_parameter("spec_strength", 0.20)
 				cel.set_shader_parameter("rim_strength", 0.20)
+			if not _trainer_gait:
+				Surfaces.finish(cel,finish,optical or face_role>0,part)
+			cel.set_shader_parameter("crowd_fade",_dissolve)
 			_cel_mats.append(cel)
 			mesh.set_surface_override_material(surface, cel)
 
 
 func _process(delta: float) -> void:
+	if visible:
+		expression.tick(delta)
+		if not _trainer_gait and not _listening and _model_ready and _sprite and not Battle.in_battle:
+			var subject := _sprite.get_parent() as CharacterBody3D
+			if subject and subject.is_in_group("companion") and not subject.is_in_group("combatant"):
+				_listening = true
+				var gaze := preload("res://scripts/coast/companion_gaze.gd").new()
+				if gaze.bind(subject,self):
+					_motion.follows_trainer = true
+				else:
+					gaze.free()
+		if _close_mesh:_close_mesh.tick(self,display_height*_cast_multiplier,delta)
 	if _hit_flash > 0.0:
 		_hit_flash = maxf(_hit_flash - delta * 8.5, 0.0)
 		for m in _cel_mats:
@@ -657,6 +800,12 @@ func set_impact_shake(offset_x: float) -> void:
 
 
 func _apply_shiny(model: Node3D, dex: int) -> void:
+	var lut := load("res://assets/aipro_3d/shiny_palette.png") as Texture2D
+	for cel: ShaderMaterial in _cel_mats:
+		cel.set_shader_parameter("shiny_lut", lut)
+		cel.set_shader_parameter("shiny_dex", dex)
+		cel.set_meta("shiny_variant", true)
+	# A few special effects intentionally keep their original standard material.
 	for mesh: MeshInstance3D in Props.meshes(model):
 		for surface in mesh.mesh.get_surface_count():
 			var original := mesh.get_active_material(surface) as BaseMaterial3D
@@ -664,7 +813,7 @@ func _apply_shiny(model: Node3D, dex: int) -> void:
 				continue
 			var material := ShaderMaterial.new()
 			material.shader = preload("res://shaders/aipro_shiny.gdshader")
-			material.set_shader_parameter("palette", load("res://assets/aipro_3d/shiny_palette.png"))
+			material.set_shader_parameter("palette", lut)
 			material.set_shader_parameter("dex", dex)
 			material.set_shader_parameter("body", original.albedo_texture)
 			material.set_shader_parameter("base", original.albedo_color)
@@ -700,12 +849,21 @@ func _fit_imported_model(model: Node3D) -> void:
 	# Fit the imported scene beneath Motion so hops and attack lunges keep
 	# their original distance in game units.
 	var normalization := 1.0 / bounds.size.y
-	# Cap wide silhouettes, keeping the ground anchor for the cluster.
-	if model.scene_file_path.ends_with("/kanto/74.glb") or model.scene_file_path.ends_with("/kanto/102.glb"):
-		normalization = minf(normalization, 2.05 / maxf(bounds.size.x, 0.001))
-		if model.scene_file_path.ends_with("/kanto/74.glb"):
-			origin.y -= (1.0 / normalization - bounds.size.y) * 0.64
 	model.position = (model.position - origin) * normalization
+	# Preserve the wide models' footprint without shrinking their height.
+	# Scale both horizontal axes equally to retain their top-down silhouette.
+	if model.scene_file_path.get_file().get_basename().to_int() in [74, 102] and model.scene_file_path.contains("/kanto/"):
+		var horizontal := minf(1.0, 2.05 / maxf(bounds.size.x * normalization, 0.001))
+		model.position.x *= horizontal
+		model.position.z *= horizontal
+		model.scale.x *= horizontal
+		model.scale.z *= horizontal
+	# A long tail can put the actual feet well beyond the collision body.
+	# Correct the field origin in fitted metres. Studio rigs intentionally
+	# rotate around the complete silhouette, including the tail.
+	if _sprite.get_parent() is CharacterBody3D and model.scene_file_path.contains("/kanto/"):
+		var anchor:float={8:.11175,38:.584,149:.339,150:.536}.get(model.scene_file_path.get_file().get_basename().to_int(),.0)
+		model.position.z-=anchor
 	model.scale *= normalization
 	if _contact_shadow != null:
 		var footprint := bounds.size * normalization
@@ -754,9 +912,18 @@ func set_enabled(enabled: bool) -> void:
 	if _enabled == enabled:
 		return
 	_enabled = enabled
-	visible = enabled
+	visible = enabled and _subject_visible
+	# Godot 4.7 can keep stale light pairs when an indexed mesh switches
+	# layers (godotengine/godot#121989). Unindex only the sprite's RID.
+	# Hiding its Node3D would also hide this rig and all its children.
+	var indexed := _sprite.is_visible_in_tree()
+	var instance := _sprite.get_instance()
+	if indexed:
+		RenderingServer.instance_set_visible(instance, false)
 	_sprite.layers = 0 if enabled else _layers
 	_sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if enabled else _shadow
+	if indexed:
+		RenderingServer.instance_set_visible(instance, true)
 
 
 # Battle size and send-out fades change independently, including on cached rigs.
@@ -773,8 +940,9 @@ func set_appearance_scale(amount: float) -> void:
 static func set_subject_opacity(amount: float, sprite: Sprite3D) -> void:
 	sprite.modulate.a = amount
 	var visual := sprite.get_node_or_null("AIPROModel")
-	if visual != null and visual._enabled:
-		visual.visible = amount > 0.001
+	if visual != null:
+		visual._subject_visible = amount > 0.001
+		visual.visible = visual._enabled and visual._subject_visible
 		visual.set_appearance_scale(amount)
 
 
@@ -805,6 +973,9 @@ func _clip_blend_time(from_clip: StringName, to_clip: StringName) -> float:
 func pose(direction: Vector3, clip: StringName, delta: float, progress := -1.0) -> void:
 	if not _enabled:
 		return
+	if _rider_active:
+		_rider_active = false
+		_clip = &""
 	var distance := -1.0
 	var center_steps := false
 	if _short_gait or (_motion._field_dex in [111,128,134,136] and _sprite.get_parent() is CharacterBody3D):
@@ -901,10 +1072,10 @@ func pose(direction: Vector3, clip: StringName, delta: float, progress := -1.0) 
 		return
 	_motion.clear_pose()
 	if _raised_tail_clips:
-		const STANCE_SCALE := 1.396
 		_motion.scale = Vector3.ONE * STANCE_SCALE
-		_motion.position.y = -0.295 * STANCE_SCALE
+		_motion.position.y = TOE_PLANE + (_motion._support.shift if _motion._support else .0)
 	var changed := _clip != clip
+	var first_pose := _clip == &"" and _trainer_gait and progress < 0.
 	var phase := -1.0
 	var blend_time := 0.0
 	if changed:
@@ -920,6 +1091,23 @@ func pose(direction: Vector3, clip: StringName, delta: float, progress := -1.0) 
 		var bank := 0.55 * _bank_roll if clip in [&"Run",&"Walk"] else 0.0
 		_motion.rotation.z = lerpf(_motion.rotation.z,bank+hit*0.065,1.0-exp(-16.0*delta))
 	preload("res://scripts/clip_clock.gd").apply(_animation, clip, changed, blend_time, phase, progress)
+	# Play starts on the next idle tick. A freshly instantiated actor can be
+	# drawn this frame (dialogue, party preview and streamed NPCs).
+	if first_pose:
+		_animation.advance(0.)
+
+
+const STANCE_SCALE := 1.396
+const TOE_PLANE := -0.295 * STANCE_SCALE
+
+# This rig plays its supplied walk and run directly. Read the new bone
+# transforms after the animation mixer, avoiding one-frame ankle lag.
+func _settle_raised_heel() -> void:
+	if not _enabled or not _motion._support or not _raised_tail_clips:
+		return
+	_motion.position.y = TOE_PLANE
+	var moving := _clip in [&"Idle", &"Walk", &"Run"]
+	_motion.position.y += _motion._support.solve(_motion._skeleton, _motion.transform, moving, get_process_delta_time())
 
 
 func _face(direction: Vector3, delta: float, response := 18.0) -> void:
@@ -934,26 +1122,39 @@ func _face(direction: Vector3, delta: float, response := 18.0) -> void:
 	_bank_roll = lerpf(_bank_roll, target_bank, 1.0 - exp(-10.0 * delta))
 
 
-func pose_rider(direction: Vector3, flying: bool, delta: float) -> void:
-	_face(direction, delta)
+func pose_rider(direction: Vector3, flying: bool, delta: float, ride: Node3D = null) -> void:
+	# The mount has already filtered the turn. A second lag here makes the
+	# rider overshoot both stirrups on switchbacks.
+	if ride and ride.gear:
+		_heading = atan2(direction.x, direction.z)
+		rotation.y = _heading
+	else:
+		_face(direction, delta)
 	if _motion.get_child_count() == 0:
 		return
 	if _rider == null:
 		_rider = preload("res://scripts/aipro_rider_pose.gd").new(self)
-	if _clip != &"Seated":
+	if not _rider_active:
 		rotation.x = 0.0
 		rotation.z = 0.0
 		if _animation != null:
 			_animation.stop()
 		_motion.clear_pose()
-		_clip = &"Seated"
+		_rider_active = true
+		# This is the saddle-specific Ride pose, built on the rider skeleton.
+		_clip = &"Ride"
 	_rider.apply(self, flying)
-	if flying:
+	if ride and ride.species == "Arcanine":
+		_rider.gallop(self, ride)
+	elif flying:
 		_idle_breath_t = fposmod(_idle_breath_t + delta, TAU * 100.0)
 		var flex := 0.064 * sin(_idle_breath_t * 6.4 - 0.94)
 		_rider._tilt("Spine2", global_basis.x.normalized(), flex)
 		_rider._tilt("Head", global_basis.x.normalized(), -0.7 * flex)
 		_rider._tilt("Head", global_basis.y.normalized(), 0.19 * sin(_idle_breath_t * 1.44))
+
+	if ride and ride.gear:
+		_rider.brace(ride)
 
 static var _tail_shader: Shader
 

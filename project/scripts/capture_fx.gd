@@ -323,7 +323,7 @@ static func release(host: Node, ball: Node3D, w: Node3D, spr_pos: Vector3) -> vo
 
 
 
-static func send_out(host: Node, parent: Node3D, from: Vector3, to: Vector3, ball_id: String) -> void :
+static func send_out(host: Node, parent: Node3D, from: Vector3, to: Vector3, ball_id: String, species := "") -> void :
 	var held: Node3D = null
 	if Battle.in_battle:
 		for orb in host.get_tree().get_nodes_in_group("recall_ball"):
@@ -344,6 +344,13 @@ static func send_out(host: Node, parent: Node3D, from: Vector3, to: Vector3, bal
 		var fx := host.get_node_or_null("/root/Vfx")
 		if fx:
 			fx.shockwave(to, 0.72, Color("63c9ff"), 0.075)
+	var sparks: MeshInstance3D
+	if DisplayServer.get_name() != "headless":
+		sparks = Battle._arena.get_node_or_null("CombatEffects") if is_instance_valid(Battle._arena) else null
+		if not sparks:
+			sparks = preload("res://scripts/coast/combat_effects.gd").new()
+			parent.add_child(sparks)
+		sparks.launch(to, species, ball)
 	var land: = to + Vector3(0, (R + 0.25) * k, 0)
 	await fly(host, ball, from, func() -> Vector3: return land, 0.35, 1.4 * k, held)
 	if not is_instance_valid(ball):
@@ -354,7 +361,8 @@ static func send_out(host: Node, parent: Node3D, from: Vector3, to: Vector3, bal
 		return
 	var mv: = host.get_node_or_null("/root/Vfx")
 	if mv:
-		mv.ball_open_flash(land, 0.75 if Battle.in_battle else 0.55)
+		if is_instance_valid(sparks):sparks.blossom(to)
+		mv.ball_open_flash(land, 0.62 if Battle.in_battle else 0.55)
 		if Battle.in_battle:
 			mv.shockwave(to, 0.84, Color("83deff"), 0.075)
 	glow(ball, Color(1, 1, 0.9), 4.0)

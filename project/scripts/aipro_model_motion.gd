@@ -13,6 +13,8 @@ var _boxing := false
 var _hoofed := false
 var _stance_opening := 0.0
 var _field_dex := 0
+const Sole := preload("res://scripts/coast/sole_contact.gd")
+var _support: Sole
 var _phase := 0.0
 # Fractional-frequency secondary motion must not reset on a stride boundary.
 var _soft_phase := 0.0
@@ -54,6 +56,9 @@ var _load_pitch := 0.0
 var _paw_pivot := 0.0
 var _paw_heading := 0.0
 var _cycle_distance := 1.10
+const GATHER_SECS := .27
+var _landing_time := 0.0
+var _landing_lift := 0.0
 var _step_scale := 1.0
 var _heel := 0.0
 var _toe := 0.0
@@ -420,6 +425,8 @@ func bind(model: Node3D, winged: bool, profile := &"ground", arm_drop := 0.63, t
 		elif dex == 132 and bone in ["arml", "armr"]:
 			role = "arm"
 			side = -1.0 if bone == "armr" else 1.0
+		elif dex == 146 and bone in ["lupperarm", "rupperarm"]:
+			role = "wing"
 		elif dex == 145 and bone in ["lshoulder", "rshoulder"]:
 			role = "wing"
 		elif dex == 51 and bone in ["heada", "headb", "headc"]:
@@ -467,6 +474,23 @@ func bind(model: Node3D, winged: bool, profile := &"ground", arm_drop := 0.63, t
 		if role == "relax":
 			var shoulder: Vector3 = preload("res://scripts/field_skin.gd").ARMS[dex]
 			neutral *= Quaternion(basis.inverse()*Vector3.BACK,-side*shoulder.z)
+		if dex == 83 and role == "relax":
+			# Bend the stalk-holding wing forward and the free wing back.
+			neutral *= Quaternion(basis.inverse()*Vector3.UP,-1.174 if side>0 else -1.31) * Quaternion(basis.inverse()*Vector3.BACK,-.088 if side>0 else .337)
+		if dex in [86,87] and role == "arm":
+			neutral *= Quaternion(basis.inverse()*Vector3.UP,side*(.71 if dex==86 else .903)) * Quaternion(basis.inverse()*Vector3.BACK,-side*(.484 if dex==86 else .357))
+		if dex == 38 and role=="tail":
+			# Stagger the nine chains across the rear fan and raise each
+			# through an arc. Their source bind pose is a horizontal sheet.
+			var row:=0 if bone.begins_with("tail") else clampi(bone.unicode_at(5)-96,1,4)
+			var yaw:float=[.0,.088,.123,.152,.239][row]
+			var elevation:float=[1.17,1.03,.946,.73,.527][row]
+			var bank:float=[.023,.19,.34,.246,.123][row]
+			var amount:float=[.0,.245,.396,.262,.153,-.122,-.228,-.175][mini(segment,7)]
+			var twist:float=[.0,.88,.364,.087,-.17,-.21,-.202,-.127][mini(segment,7)]
+			neutral *= Quaternion(basis.inverse()*Vector3.UP,side*yaw*twist)
+			neutral *= Quaternion(basis.inverse()*Vector3.RIGHT,elevation*amount)
+			neutral *= Quaternion(basis.inverse()*Vector3.BACK,side*bank*amount)
 		if tail_lift != 0.0 and role == "tail" and segment == 1:
 			neutral = (neutral * Quaternion(basis.inverse() * Vector3.RIGHT, tail_lift)).normalized()
 			_skeleton.set_bone_pose_rotation(index, neutral)
@@ -484,7 +508,13 @@ func bind(model: Node3D, winged: bool, profile := &"ground", arm_drop := 0.63, t
 			if elbow >= 0:
 				var limb := _skeleton.get_bone_global_rest(elbow).origin - _skeleton.get_bone_global_rest(index).origin
 				var direction := (skeleton_to_model * limb).normalized()
-				var lower := Quaternion(direction, direction.slerp(Vector3.DOWN, 0.52 if _profile == &"partner_mouse" else (0.62 if spread else arm_drop)).normalized())
+				# Long rock arms start nearly horizontal. The normal biped
+				# shoulder drop puts the knuckles through the floor.
+				var drop := 0.52 if _profile == &"partner_mouse" else (0.62 if spread else arm_drop)
+				if dex == 74:drop = -.136
+				elif dex == 75:drop = .421 if segment==1 else .435
+				elif dex == 127:drop = .338
+				var lower := Quaternion(direction, direction.slerp(Vector3.DOWN, drop).normalized())
 				var frame := basis.get_rotation_quaternion()
 				neutral = neutral * frame.inverse() * lower * frame
 				# Horizontal and forward-raised bind arms need a shoulder
@@ -515,6 +545,8 @@ func bind(model: Node3D, winged: bool, profile := &"ground", arm_drop := 0.63, t
 	# Arms and legs alone cannot distinguish a standing rig from a four-foot gait.
 	var four_feet := dex in [1, 2, 3, 19, 20, 29, 30, 32, 33, 37, 38, 46, 47, 53, 58, 59, 77, 78, 79, 86, 98, 99, 111, 128, 133, 134, 135, 136] or "partner_eevee" in model.scene_file_path
 	_species_id = dex
+	var contact_id := 133 if model.scene_file_path.ends_with("/lets_go_partner_eevee.glb") else dex
+	_support = Sole.fit(self, _skeleton, contact_id)
 	_boxing = dex == 107
 	_hoofed = dex in [77,78]
 	# Small outward hip rotation keeps the two feet distinct in three-quarter views.
@@ -522,6 +554,8 @@ func bind(model: Node3D, winged: bool, profile := &"ground", arm_drop := 0.63, t
 	_quadruped = four_feet and _profile == &"ground" and not _winged and has_arm and has_leg
 
 
+var in_portrait := false
+var follows_trainer := false
 var _attention := 0.0
 var _resting := 0.0
 var _barrels := []
@@ -547,6 +581,7 @@ func clear_pose() -> void:
 		return
 	if _species_id == 9: _cannon_pose(0.0,false)
 	_active = false
+	if _support: _support.shift = 0.
 	_drive = 0.0
 	_load_pitch = 0.0
 	_paw_anchors.clear()
@@ -556,6 +591,10 @@ func clear_pose() -> void:
 		leg.planted = false
 		leg.turn_offset = Vector3.ZERO
 	_stride_weight = 0.0
+	_landing_time = 0.0
+	_landing_lift = 0.0
+	if not _cycles:
+		_step_weight = 0.0
 	position = Vector3.ZERO
 	rotation = Vector3.ZERO
 	scale = Vector3.ONE
@@ -587,6 +626,11 @@ func update_pose(clip: StringName, delta: float, progress: float, distance := -1
 			leg.planted = false
 			leg.turn_offset = Vector3.ZERO
 	_active = true
+	if _support: position.y -= _support.shift
+	position.y -= _landing_lift
+	_landing_lift = 0.0
+	if not center_steps or clip != &"Idle":
+		_landing_time = 0.0
 	var running := clip == &"Run"
 	var moving := running or clip == &"Walk"
 	var flying := clip == &"Fly"
@@ -611,6 +655,10 @@ func update_pose(clip: StringName, delta: float, progress: float, distance := -1
 		speed = TAU * distance / (_cycle_distance * delta)
 	elif _step_weight > 0.0 and not _cycles:
 		# A stop can arrive anywhere in the swing. Ease out of the actual pose.
+		# Gather the short paws in a final bound before turning to the trainer.
+		# Only full running strides qualify, never a tap, walk or battle pose.
+		if _profile == &"partner_mouse" and center_steps and clip == &"Idle" and _step_weight > .85 and _cycle_distance > 1.2:
+			_landing_time = GATHER_SECS
 		_step_weight = 0.0
 		for leg in _legs:
 			leg.planted = false
@@ -671,10 +719,12 @@ func update_pose(clip: StringName, delta: float, progress: float, distance := -1
 	var diag_wave := sin(_phase + PI * 0.85)
 	_stride_weight = lerpf(_stride_weight, 1.0 if moving else 0.0, 1.0 - exp(-14.0 * delta))
 	var t := clampf(progress, 0.0, 1.0)
-	if mouse:
+	if mouse and not in_portrait and not follows_trainer:
 		_resting = _resting + delta if clip == &"Idle" else 0.0
 		var check_in := smoothstep(0.08,0.39,_resting) * (1.0 - smoothstep(1.1,1.58,_resting))
 		_attention = lerpf(_attention,check_in,1.0-exp(-12.0*delta))
+	elif follows_trainer:
+		_attention = 0.0
 	var pounce := sin(PI * smoothstep(0.08,0.94,t)) if striking else 0.0
 	var load_up := sin(PI * smoothstep(0.0,0.38,t)) if striking else 0.0
 	var attack_envelope := _attack_curve(t) if striking else 0.0
@@ -749,28 +799,36 @@ func update_pose(clip: StringName, delta: float, progress: float, distance := -1
 		var crawl := 0.10 * wave * _stride_weight
 		target_rot.x += 0.62 + crawl
 		target_pos.y *= 0.18
+		target_pos.y -= (.275 if _species_id == 10 else .178) - .009 * _stride_weight
 	elif _species_id in [137,138]:
-		target_rot.x += (0.30 if running else 0.14) * _stride_weight
+		target_rot.x += (0.093 if running else 0.071) * _stride_weight
+		if _species_id == 138 and moving:target_pos.y+=.042 if running else .021
 		target_pos.z += 0.10 * wave * _stride_weight
 	if _species_id in [116,117,131]:
 		var push := (0.19 if running else 0.11) * _stride_weight
 		target_rot.x += push * (0.7 + 0.45 * cos(_phase))
 		target_rot.z += push * sin(_phase - 0.55)
 		target_pos.y += 0.4 * push * (1.0 + cos(_phase - 0.35))
+		if _species_id == 131 and moving:
+			target_rot.z *= .34
+			target_rot.x *= .36
+			target_pos.y = .033+.014*wave
 	elif _species_id in [41,49]:
 		target_rot.z += 0.15 * wave * _stride_weight
 		target_pos.y += 0.10 * (1.0 - cos(_phase)) * _stride_weight
 	elif _species_id == 20:
 		target_rot.x += 0.13 + 0.09 * _stride_weight
-		target_pos.y += 0.075
+		target_pos.y += 0.154 + .038 * _stride_weight
 	elif _species_id == 138 and moving:
 		target_pos.x = 0.065 * wave * _stride_weight
 		target_rot.z = 0.14 * wave * _stride_weight
 		target_rot.y = 0.19 * cos(_phase) * _stride_weight
 		target_pos.y = 0.055 * absf(wave)
 	elif _species_id == 23:
-		target_pos.y -= 0.065
+		target_pos.y -= 0.033
 		target_rot.y += 0.25 * sin(_phase)
+	elif _species_id == 24:
+		target_pos.y -= .03
 	if _boxing and moving:
 		target_pos.x = -0.039 * cos(_phase) * _stride_weight
 		target_rot.x = 0.12 * _stride_weight
@@ -850,6 +908,40 @@ func update_pose(clip: StringName, delta: float, progress: float, distance := -1
 		target_rot.x += 0.105 * sin(_phase - 0.48)
 		target_pos.y = 0.008 + 0.032 * (1.0 - cos(_phase - 0.45))
 		stretch_y = 1.0
+	if _species_id == 102:
+		target_pos.y += .12
+	elif _species_id == 137:
+		target_pos.y += .048
+	if _species_id == 74:
+		target_pos.y += .124+.056*sin(_idle_time*2.14)
+	elif _species_id == 151:
+		target_pos.y += .077+.032*sin(_idle_time*2.62)+.051*_stride_weight
+	# The long toe pads extend beyond each leg's procedural pivot. Lift
+	# into forward reach and settle back over the sole between strides.
+	if _field_dex in [125,126]:
+		target_pos.y += (.024 + (.148 if running else .113)*absf(wave)) * _stride_weight
+	elif _species_id in [26,44,52,62,63,64,123]:
+		# Long feet roll over the toe at mid-stance. Fade the clearance
+		# with stride to keep the idle pose and the battle stance grounded.
+		var transfer := absf(cos(_phase))
+		var reach := .018 if _species_id in [26,63,64] else .004
+		target_pos.y += (reach+(.051 if running else .028)*transfer)*_stride_weight
+		if _species_id==26:target_pos.y+=.016
+		if moving:target_rot.x*=.38
+	elif _species_id in [3,19,46,79]:
+		target_pos.y += (.029 if _species_id in [3,46,79] else .015) + .008*_stride_weight
+		if _species_id == 46:
+			target_pos.y -= (.081 if running else .052)*_stride_weight
+		if moving:target_rot.x *= .23
+	elif _species_id in [98,99,95]:
+		target_rot.z *= .42
+		if moving:target_rot.x *= .19
+	elif paw_rig and not paw_step:
+		var pad := (.022+(.071 if running else .047)*absf(wave))
+		if _field_dex == 128:pad*=.16
+		if _field_dex == 136:pad*=.73
+		target_pos.y += pad*_stride_weight
+		if moving:target_rot.x *= .25
 	position = position.lerp(target_pos, root_blend)
 	rotation = rotation.lerp(target_rot, root_blend)
 	var inv_xz := 1.0 / sqrt(clampf(stretch_y, 0.82, 1.22))
@@ -921,6 +1013,12 @@ func update_pose(clip: StringName, delta: float, progress: float, distance := -1
 					amount -= 0.19 + 0.12 * swing
 				if _boxing and (moving or clip == &"Idle"):
 					amount = lerpf(amount, -0.63 + 0.38 * front_stride, _stride_weight)
+				if _species_id == 46:
+					# Large pincers pivot above their tips. Open the elbow on
+					# the forward beat instead of driving the claw down.
+					amount = minf(.018,amount*.52) - .047*_stride_weight
+				elif _species_id in [3,19,79] and moving:
+					amount = minf(.123,amount*.84)
 				if joint.soft_arm:
 					amount += 0.09 * sin(_soft_phase + float(joint.side) * 0.8) * (1.0 - _stride_weight)
 				if clip == &"Swipe":
@@ -938,12 +1036,23 @@ func update_pose(clip: StringName, delta: float, progress: float, distance := -1
 			"tail":
 				# Expressive 3D figure-8 tail wag!
 				var tail_amp := (0.28 if running else (0.22 if moving else (0.14 + fidget_hop * 0.16)))
+				if has_meta("collector_tail"):
+					tail_amp *= 0.18
 				if _species_id == 20:
 					tail_amp *= 0.52
+				if _species_id == 38:
+					tail_amp *= .272
 				if _species_id in [10,13]:
 					tail_amp *= 0.45
 				var yaw_t := sin(_phase - lag * 0.48) * tail_amp / (1.0 + lag * 0.20)
+				if has_meta("collector_tail"):
+					yaw_t += 0.151 / (1.0 + lag * 0.20)
 				var pitch_t := sin(2.0 * _phase - lag * 0.6) * (tail_amp * 0.45) / (1.0 + lag * 0.22) + (0.18 * accent if striking else 0.0)
+				if has_meta("collector_tail"):
+					pitch_t -= 0.021 / (1.0 + lag * 0.20)
+				if _species_id in [6,151]:
+					pitch_t *= .68
+					if lag<1.:pitch_t += .126 if _species_id == 6 else .147
 				if _species_id in [10,13]:
 					pitch_t += (0.92 if lag < 1 else 0.06) + 0.14 * sin(_phase - lag) * _stride_weight
 				rot_q = Quaternion(joint.axis_y, yaw_t) * Quaternion(joint.axis_x, pitch_t)
@@ -1007,6 +1116,7 @@ func update_pose(clip: StringName, delta: float, progress: float, distance := -1
 				var curl := float(LONG_CURVE[int(lag)] if _field_dex == 148 else CURVE[int(lag)]) + sin(ripple) * (0.05 + 0.06 * _stride_weight)
 				if _field_dex == 95:
 					curl = (0.035 + (0.18 if running else 0.125) * _stride_weight) * sin(_phase - lag * PI / 3.0)
+					if lag<1.:curl*=.3
 				rot_q = Quaternion(joint.axis_z,curl) * Quaternion(joint.axis_x,0.045 * cos(ripple) - 0.02 * accent)
 			"flex":
 				var bend := 0.035 + 0.055 * _stride_weight
@@ -1020,7 +1130,13 @@ func update_pose(clip: StringName, delta: float, progress: float, distance := -1
 					rot_q = Quaternion(joint.axis_z,0.68 + 0.23 * wave) * Quaternion(joint.axis_x,0.12 * cos(_phase) * _stride_weight)
 			"fin":
 				var span := 0.26 if flying else (0.055 + (0.38 if running else 0.21) * _stride_weight)
-				rot_q = Quaternion(joint.axis_z, float(joint.side) * (sin(_phase - 0.2) * span + 0.12 * accent))
+				if _field_dex in [98,99]:
+					# These two lateral chains are pincers and legs. Keep
+					# their tips planted and alternate the leading side.
+					span = .019+.045*_stride_weight
+					rot_q = Quaternion(joint.axis_z,sin(_phase-.2)*span) * Quaternion(joint.axis_x,.13*wave*float(joint.side)*_stride_weight)
+				else:
+					rot_q = Quaternion(joint.axis_z, float(joint.side) * (sin(_phase - 0.2) * span + 0.12 * accent))
 			"leaf":
 				var sway := sin(_soft_phase - lag * 0.55 + float(joint.side) * 0.6)
 				var fold := (0.065 * sway + 0.17 * impact) / (1.0 + lag)
@@ -1110,7 +1226,16 @@ func update_pose(clip: StringName, delta: float, progress: float, distance := -1
 		var response := limb_response if biped_step and joint.role in ["leg", "knee", "foot", "arm"] else bone_blend
 		if short_steps and joint.role == "arm":
 			response = arm_response
+		if _landing_time > 0.0 and joint.role in ["leg", "knee", "foot"]:
+			# Hold the push-off pose until the sole clears the ground.
+			response *= smoothstep(0.0, .10, GATHER_SECS - _landing_time)
 		joint.current = (joint.current as Quaternion).slerp(target_q, response).normalized()
 		_skeleton.set_bone_pose_rotation(joint.index, joint.current)
 	if short_steps:
 		_place_short_steps()
+	if _landing_time > 0.0:
+		_landing_time = maxf(0.0, _landing_time - delta)
+		_landing_lift = 4.9 * _landing_time * (GATHER_SECS - _landing_time)
+		position.y += _landing_lift
+	if _support:
+		position.y += _support.solve(_skeleton, transform, moving or clip == &"Idle", delta)

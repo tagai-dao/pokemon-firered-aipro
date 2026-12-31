@@ -49,6 +49,7 @@ const PIVOTS := {
 }
 # Shoulder height, half-width and relaxed arm angle, in the aligned model frame.
 const ARMS := {
+	83: Vector3(.486,.108,.0),
 	106: Vector3(0.79,0.145,1.05), 108: Vector3(0.61,0.25,0.65),
 	96: Vector3(0.59,0.18,0.86), 97: Vector3(0.67,0.17,0.85),
 	143: Vector3(0.60,0.25,0.56), 124: Vector3(0.51,0.18,0.89),
@@ -178,6 +179,10 @@ static func attach(model: Node3D, dex: int) -> void:
 					var leg := steps and h < hip + 0.02
 					if arms:
 						side = smoothstep(shoulder.y-0.015,shoulder.y+0.10,absf(x)) * (1.0-smoothstep(0.12,0.235,absf(h-shoulder.x)))
+					if dex == 83:
+						# Wings and the stalk travel together as rigid pieces.
+						# Stay off the two feet and the beak at the midline.
+						side = smoothstep(.105,.157,absf(x))
 					if leg:
 						side = (1.0-smoothstep(hip*0.55,hip+0.02,h))*smoothstep(0.0,0.018 if dex == 106 else 0.055,absf(x))
 					var flex := 1.0 if rigid else smoothstep(pivot-0.2,pivot+0.2,h)
@@ -243,7 +248,9 @@ static func prepare(model: Node3D) -> void:
 	var id := model.scene_file_path.get_file().get_basename().to_int()
 	if id == 136:
 		model.rotate_y(2.05)
-	if id not in [23,78,97,126,136]:
+	elif id == 92:
+		model.rotate_y(2.89)
+	if id not in [23,46,78,97,126,136]:
 		return
 	for part: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
 		if id == 136 and part.name not in [&"Object_86_baked",&"Object_82_baked"]:
@@ -261,6 +268,15 @@ static func prepare(model: Node3D) -> void:
 		for s in src.get_surface_count():
 			var a := src.surface_get_arrays(s)
 			var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+			if id == 46 and src.surface_get_material(s).resource_name=="BodyB":
+				# The pupil decal intersects the white eyeball in the source rest
+				# pose. Separate it along its normals and bring the gaze forward.
+				var normals:PackedVector3Array=a[Mesh.ARRAY_NORMAL]
+				var uv:PackedVector2Array=a[Mesh.ARRAY_TEX_UV]
+				for j in v.size():
+					v[j]+=normals[j]*.00265
+					uv[j]+=Vector2(-.024,-.152)
+				a[Mesh.ARRAY_TEX_UV]=uv
 			if id == 23 and part.skin and part.skin.get_bind_count() == 7:
 				# The baked spine mixes tail and head on adjacent vertices.
 				# Blend adjacent links only, with a rigid head above the neck.

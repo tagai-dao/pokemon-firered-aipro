@@ -1,0 +1,83 @@
+{
+  "academy": {
+    "bytes": 37638352,
+    "playable_faces": 55752,
+    "reduced_sha256": "bbf07dc3caa58a4239f2b0990ea8b962b8f1d71ac2cf4573b03a6fee835caf32",
+    "se": 0.009,
+    "si": 0.123,
+    "source_sha256": "35b75b5c3a586c75e8fd0ca90fcfd529fc562b35c5c03e7a7455bf202ad8bf05",
+    "triangles": 436046
+  },
+  "apricot": {
+    "bytes": 33064208,
+    "playable_faces": 61766,
+    "reduced_sha256": "20c165f3d802bd7f77b3cef8d3fd5bf3c3d72f890f406d461ca01bff2253e0f7",
+    "se": 0.009,
+    "si": 0.122,
+    "source_sha256": "415ccde571a96ade240e2bae2663d95807106be607d94c89836bc4e324d9d5a4",
+    "triangles": 490442
+  },
+  "arena": {
+    "bytes": 38530168,
+    "playable_faces": 59793,
+    "reduced_sha256": "136537f1a2b01336503b093834462b54d9c1fd9cab791010b2fdcb1c8f20a1f2",
+    "se": 0.009,
+    "si": 0.127,
+    "source_sha256": "9b6173290f6eff2e127d5311cc89d096080cca2c6a3d6d8f627f12778c3123be",
+    "triangles": 457486
+  },
+  "clinic": {
+    "bytes": 34086232,
+    "playable_faces": 53527,
+    "reduced_sha256": "0aaa2ee6cf4724263d64d2c3fbcaa7fe01b95d50206ac695992a9ed35dc7bf29",
+    "se": 0.009,
+    "si": 0.115,
+    "source_sha256": "d1cad9acd6454f9e6a5ca9f4a96b3a4b026972f3262006024ec8a11ce30d2e4d",
+    "triangles": 443198
+  },
+  "museum": {
+    "bytes": 36094716,
+    "playable_faces": 67382,
+    "reduced_sha256": "5272c63c9c043eb40bacad7a928126a3d0dbadee343883f07c3f20eb60ac3e4d",
+    "se": 0.009,
+    "si": 0.149,
+    "source_sha256": "a3328339f2cc873ef55da160e7cf411c06e25901e0c9249b382bf1221289a9bc",
+    "triangles": 439010
+  },
+  "observatory": {
+    "bytes": 161182280,
+    "playable_faces": 93898,
+    "reduced_sha256": "039c85057a378c7f3c6a7f78d6a943c000085e3e7111b2f91f9f0e9363ce8ff7",
+    "se": 0.008,
+    "si": 0.011,
+    "source_sha256": "4fc67d89da7b3c8ab5d27ca41016a22b62f03b964e597e75a410089d0be36d4d",
+    "triangles": 4969936
+  },
+  "qing": {
+    "bytes": 195613060,
+    "playable_faces": 121458,
+    "reduced_sha256": "9478a8123b1d1fb18364673d4c03c3fd1980ecfe952288899aeb73f22043fb57",
+    "se": 0.008,
+    "si": 0.009,
+    "source_sha256": "b9d271fdaff3a49aa5212d4b4c87458d5177a0c11fb51d5f201b4089e0aa90d5",
+    "triangles": 4941756
+  },
+  "song": {
+    "bytes": 188987308,
+    "playable_faces": 82671,
+    "reduced_sha256": "04be292fe4e98dc1e9585c3a1ebf9492388c61f09faaa84569551070dbd48818",
+    "se": 0.008,
+    "si": 0.009,
+    "source_sha256": "c5ee34251595ecc3554bba6c4446704059a280df8ab634b0dd792c145d46b3b0",
+    "triangles": 4790988
+  },
+  "teahouse": {
+    "bytes": 38199356,
+    "playable_faces": 52976,
+    "reduced_sha256": "87fed0341b3d814dba4ac52e6a6a1c1bd93115bfb844acaa29e010c0f7404f31",
+    "se": 0.009,
+    "si": 0.115,
+    "source_sha256": "d5390b6f5dd6ad68ee5dc7f23dbdb8d2d9feaaf04fcd8844225eaeaae55791de",
+    "triangles": 442842
+  }
+}

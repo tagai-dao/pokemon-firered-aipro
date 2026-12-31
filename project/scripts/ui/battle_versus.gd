@@ -16,6 +16,7 @@ const BattleHud: = preload("res://scripts/ui/battle_hud.gd")
 const RED_WEDGE: = [Color("ff5a3c"), Color("c4261f"), Color("4a0c14"), Color("4a0c14")]
 const BLUE_WEDGE: = [Color("4a82ff"), Color("2549bc"), Color("091238"), Color("091238")]
 
+const CastNames := preload("res://scripts/coast/cast_names.gd")
 const ModelPreview := preload("res://scripts/ui/pokemon_model_preview.gd")
 const VS_LOGO: = "res://assets/ui/portraits/vs.png"
 const GREEN_WEDGE: = [Color("5fe07a"), Color("2a9a44"), Color("0a3a1c"), Color("0a3a1c")]
@@ -73,8 +74,11 @@ var _balls: Array = [[], []]
 var _slots: Array[Control] = []
 var _bg: ColorRect
 var _docked: = false
+var _court := false
+var _quick := false
 var _dock_t: = 0.0
 var _released: = false
+var _faces:Array[Texture2D]=[null,null]
 
 
 func _init() -> void :
@@ -87,11 +91,26 @@ func _init() -> void :
 
 func play(vs: Dictionary, hero_n: int, foe_n: int) -> void :
 	add_to_group("battle_versus")
+	# A streamed actor must be ready before the short card starts. The
+	# same cast may already be mounted for the field encounter.
+	var actors:Array[String]=[]
+	if OS.has_feature("web"):
+		for side in ["hero_cast","foe_cast"]:
+			var id:=str(vs.get(side,""))
+			if id.is_empty():continue
+			var key:="actor-"+id
+			if WebRegion.available(key) and not WebRegion.mounted.has(key):
+				actors.append(key)
+				WebRegion.prefetch(key)
 	for path in [String(vs.hero), String(vs.foe), VS_LOGO]:
 		if not path.is_empty():
 			if String(path).begins_with("res://assets/ui/portraits/trainers/"):
 				await WebRegion.ensure("portrait-" + String(path).get_file().get_basename())
 			_prepared[path] = await AsyncAssets.resource(path)
+	for key in actors:await WebRegion.ensure(key)
+	for i in 2:
+		var face:=str(vs.get("hero_face" if i==0 else "foe_face",""))
+		if not face.is_empty() and ResourceLoader.exists(face):_faces[i]=load(face)
 	var theme: Dictionary = THEMES.get(String(vs.get("hero_theme", "red")), THEMES["red"])
 	_root = Control.new()
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -103,12 +122,57 @@ func play(vs: Dictionary, hero_n: int, foe_n: int) -> void :
 	_bg = ColorRect.new()
 	_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(_bg)
-	if bool(vs.get("light", false)):
+	_quick = bool(vs.get("light",false))
+	_court = vs.has("hero_model") and _faces[0]!=null
+	if _court:
+		await _play_court(vs,sz,hero_n,foe_n)
+	elif _quick:
 		await _play_light(vs, sz, theme, hero_n, foe_n)
 	else:
 		await _play_slash(vs, sz, theme, hero_n, foe_n)
 
 
+
+func _play_court(vs: Dictionary, sz: Vector2, hero_n: int, foe_n: int) -> void:
+	var silk:=ShaderMaterial.new()
+	silk.shader=preload("res://shaders/duel_valley.gdshader")
+	silk.set_shader_parameter("aspect",sz.aspect())
+	var color:Color={"chase":Color("cd5929"),"green":Color("bd4758"),"lets_go_green":Color("b4523b")}.get(vs.hero_model,Color("c93f29"))
+	silk.set_shader_parameter("west",color)
+	var opp:=Color("137389")
+	if vs.has("foe_tint"):
+		opp=opp.lerp(Color(str(vs.foe_tint)),.48)
+	silk.set_shader_parameter("east",opp)
+	_bg.color=Color.WHITE
+	_bg.material=silk
+	Audio.play("sfx/battle/bars_slide",-5.)
+	_fighter(str(vs.hero),str(vs.hero_model),sz,.244,-1.,.012)
+	_fighter(str(vs.foe),str(vs.get("foe_model","")),sz,.756,1.,.048 if _quick else .106)
+	var panel:=preload("res://scripts/coast/duel_court.gd").new()
+	panel.quick=_quick
+	panel.ink=silk
+	var foe:=str(vs.get("foe_name",""))
+	var rival:=CastNames.rival(vs,foe)
+	var label:=str(vs.get("foe_class",""))
+	var zh:=TranslationServer.get_locale().begins_with("zh")
+	panel.labels.assign([str(vs.get("hero_name","")),CastNames.opponent(vs,foe)])
+	if label.is_empty():label=("劲敌" if zh else "RIVAL") if rival else ("挑战者" if zh else "CHALLENGER")
+	panel.captions.assign(["训练家" if zh else "TRAINER",CastNames.local(label)])
+	_root.add_child(panel)
+	_fx.append(panel)
+	_tray(sz,false,hero_n,.135 if _quick else .293)
+	_tray(sz,true,foe_n,.186 if _quick else .315)
+	await get_tree().create_timer(.34 if _quick else .778).timeout
+	if _quick:
+		var seal:=_logo(sz,.434,.237)
+		var tw:=create_tween().set_parallel(true)
+		tw.tween_property(seal,"modulate:a",1.,.07)
+		tw.tween_property(seal,"scale",Vector2.ONE,.17).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		await get_tree().create_timer(.51).timeout
+	else:
+		await _slam(sz)
+		await get_tree().create_timer(.622).timeout
+	panel.advance=false
 
 func _play_slash(vs: Dictionary, sz: Vector2, theme: Dictionary, hero_n: int, foe_n: int) -> void :
 	_bg.color = Color(0.01, 0.01, 0.02)
@@ -145,7 +209,7 @@ func _play_slash(vs: Dictionary, sz: Vector2, theme: Dictionary, hero_n: int, fo
 	create_tween().tween_property(div, "modulate:a", 1.0, 0.15).set_delay(0.18)
 	_streaks(sz)
 
-	_fighter(String(vs.hero), String(vs.get("hero_theme", "red")), sz, FIGHTER_X, -1.0, 0.04)
+	_fighter(String(vs.hero), String(vs.get("hero_model", vs.get("hero_theme", "red"))), sz, FIGHTER_X, -1.0, 0.04)
 	_fighter(String(vs.foe), String(vs.get("foe_model", "")), sz, 1.0 - FIGHTER_X, 1.0, 0.14)
 	_plate(sz, false, String(vs.get("hero_name", "")), theme.accent, 0.36)
 	_plate(sz, true, String(vs.get("foe_name", "")), foe_accent, 0.42, -1.0, -1.0, String(vs.get("foe_class", "")))
@@ -171,7 +235,7 @@ func _play_light(vs: Dictionary, sz: Vector2, theme: Dictionary, hero_n: int, fo
 	_band(PackedVector2Array([Vector2(sz.x * 0.6, top), Vector2(sz.x, top), Vector2(sz.x, bottom), Vector2(sz.x * 0.56, bottom)]), 
 		PackedColorArray([tint.lightened(0.15), tint, tint.darkened(0.55), tint.darkened(0.55)]), dots, 1.0, sz)
 	Audio.play("sfx/battle/bars_slide", -8.0)
-	_fighter(String(vs.hero), String(vs.get("hero_theme", "red")), sz, 0.2, -1.0, 0.03, 0.8, bottom)
+	_fighter(String(vs.hero), String(vs.get("hero_model", vs.get("hero_theme", "red"))), sz, 0.2, -1.0, 0.03, 0.8, bottom)
 	_fighter(String(vs.foe), String(vs.get("foe_model", "")), sz, 0.8, 1.0, 0.09, 0.8, bottom)
 	_plate(sz, false, String(vs.get("hero_name", "")), theme.accent, 0.24, 0.2, bottom - 76.0 * _k, "TRAINER", 0.7)
 	_plate(sz, true, String(vs.get("foe_name", "")), tint.lightened(0.35), 0.28, 0.8, bottom - 76.0 * _k, 
@@ -296,13 +360,18 @@ func _fighter(path: String, model: String, sz: Vector2, cx: float, dir: float, d
 	var aspect := float(tex.get_width()) / tex.get_height() if tex else 0.58
 	var ih := minf(sz.y * tall, sz.x * STAGE_WIDTH / aspect)
 	var iw := ih * aspect
+	if _court and not model.is_empty():
+		ih=minf(sz.y,sz.x*1.02)
+		iw=minf(sz.x*.47,ih*.91)
 	var center_y := sz.y * 0.46 if bottom < 0.0 else bottom - sz.y * tall * 0.5
 	var stage: = Control.new()
 	stage.clip_contents = true
 	stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.size = Vector2(iw, ih)
 	var home := Vector2(sz.x * cx - iw * 0.5, maxf(0.0, center_y - ih * 0.5))
-	stage.position = home + Vector2(dir * sz.x * 0.6, 0)
+	if _court:
+		home.y=sz.y*.5-ih*.5 if sz.y>sz.x else .0
+	stage.position = home + Vector2(dir * sz.x * (.37 if _court else .6), 0)
 	var img: = TextureRect.new()
 	img.texture = tex
 	img.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
@@ -314,23 +383,27 @@ func _fighter(path: String, model: String, sz: Vector2, cx: float, dir: float, d
 	_root.add_child(stage)
 	var art: Control = img
 	if not model.is_empty():
-		var portrait := ModelPreview.new()
+		var portrait:ModelPreview=preload("res://scripts/coast/duel_portrait.gd").new() if _court else ModelPreview.new()
+		if _court:
+			portrait.set("opponent",dir>0.)
+			portrait.set("short_intro",_quick)
 		portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		portrait.size = stage.size
 		# Turn each trainer toward the divider. The rival's portrait has
 		# extra space around the imported hair and shoes.
 		portrait.pose_facing = Vector3(0.94 if dir < 0.0 else -0.24, 0, 1)
-		if model == "field_blue":
+		if model == "field_blue" and not _court:
 			portrait.size *= 1.27
 			portrait.position = (stage.size - portrait.size) * 0.5
-		portrait.full_body = model.begins_with("lets_go_")
+		portrait.full_body = dir > 0.0 and model.begins_with("lets_go_")
 		stage.add_child(portrait)
 		if portrait.show_model(model):
 			# Keep the face readable when turned away from the key on the VS stage.
-			portrait._stage.msaa_3d = Viewport.MSAA_2X
-			portrait._fill_light.rotation_degrees = Vector3(-12, 25, 0)
-			portrait._fill_light.light_energy = 0.80
-			portrait._rim_light.light_energy = 1.24
+			if not _court:
+				portrait._stage.msaa_3d = Viewport.MSAA_2X
+				portrait._fill_light.rotation_degrees = Vector3(-12, 25, 0)
+				portrait._fill_light.light_energy = 0.80
+				portrait._rim_light.light_energy = 1.24
 			img.hide()
 			art = portrait
 		else:
@@ -384,7 +457,12 @@ func _plate(sz: Vector2, foe: bool, text: String, col: Color, delay: float, cx: 
 	s.outline_size = int(12.0 * _k)
 	s.outline_color = Color(0.02, 0.02, 0.05, 0.95)
 	l.label_settings = s
-	l.text = LocalLanguage.text(text).to_upper()
+	l.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
+	l.text = text if not foe or Battle.online or Battle.online_guest else CastNames.local(text)
+	while s.font_size>maxi(12,roundi(18.*_k)) and s.font.get_string_size(l.text,HORIZONTAL_ALIGNMENT_LEFT,-1,s.font_size).x>w-50.*_k:
+		s.font_size-=1
+	l.clip_text=true
+	l.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if foe else HORIZONTAL_ALIGNMENT_LEFT
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -400,7 +478,8 @@ func _plate(sz: Vector2, foe: bool, text: String, col: Color, delay: float, cx: 
 		cs.outline_size = int(6.0 * _k)
 		cs.outline_color = Color(0.02, 0.02, 0.05, 0.95)
 		cl.label_settings = cs
-		cl.text = LocalLanguage.text(sub)
+		cl.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
+		cl.text = CastNames.local(sub)
 		cl.horizontal_alignment = l.horizontal_alignment
 		cl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cl.size = Vector2(w - 50.0 * _k, 24.0 * _k)
@@ -442,7 +521,7 @@ func _tray(sz: Vector2, foe: bool, n: int, delay: float) -> void :
 
 
 func _slam(sz: Vector2) -> void :
-	var vs := _logo(sz, 0.45, 0.39)
+	var vs := _logo(sz, .434 if _court else .45, .245 if _court else .39)
 	var flash: = ColorRect.new()
 	flash.color = Color.WHITE
 	flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -455,7 +534,7 @@ func _slam(sz: Vector2) -> void :
 	await tw.finished
 	Audio.play("sfx/battle/fight")
 	create_tween().tween_property(vs, "scale", Vector2.ONE, 0.13).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	flash.modulate.a = 0.32
+	flash.modulate.a = .14 if _court else .32
 	create_tween().tween_property(flash, "modulate:a", 0.0, 0.18)
 	var shake: = create_tween()
 	for i in 5:
@@ -478,7 +557,7 @@ func dock() -> void :
 	for i in _stages.size():
 		var foe: bool = _stage_foe[i]
 		var r: = BattleHud.chip_rect(foe, sz.x).grow(-3.0)
-		var tex: = _texs[i]
+		var tex:Texture2D = _faces[i] if _faces[i] else _texs[i]
 		var frame: = Panel.new()
 		var sb: = StyleBoxFlat.new()
 		sb.bg_color = Color(UiKit.SLATE_900, 0.9)

@@ -19,6 +19,8 @@ const PER_MON_AUTO: = 0.2
 var _team: Array = []
 var _root: Control
 var _done: = false
+const AwardStage := preload("res://scripts/coast/honour_stage.gd")
+var _hall: AwardStage
 
 
 
@@ -58,12 +60,42 @@ func show_team(team: Array) -> void :
 	add_child(_root)
 	Audio.push_music("hall_of_fame", Audio.resolve(MUSIC), 0.5)
 	var vp: = get_viewport().get_visible_rect().size
-	_label(LocalLanguage.text("HALL OF FAME"), Vector2(0, vp.y * 0.06), vp.x, 46, GOLD)
-	for m in _team:
-		await _card(m, vp)
-	await _group(vp)
+	var scene := AwardStage.new()
+	_root.add_child(scene)
+	if scene.setup(_team):
+		_hall = scene
+		await _ceremony()
+	else:
+		scene.hide()
+		scene.queue_free()
+		_label(LocalLanguage.text("HALL OF FAME"), Vector2(0, vp.y * 0.06), vp.x, 46, GOLD)
+		for m in _team:
+			await _card(m, vp)
+		await _group(vp)
 	Audio.pop_music("hall_of_fame", 1.5)
 	finished.emit()
+
+
+func _ceremony() -> void:
+	var auto := bool(get_node("/root/Debug").get("auto_dialog"))
+	for i in _team.size():
+		_hall.modulate.a = 0.
+		_hall.reveal(i)
+		var fade := create_tween()
+		fade.tween_property(_hall,"modulate:a",1.,.35)
+		await fade.finished
+		Audio.cry(_team[i].species)
+		await get_tree().create_timer(PER_MON_AUTO if auto else PER_MON).timeout
+		fade = create_tween()
+		fade.tween_property(_hall,"modulate:a",0.,.30)
+		await fade.finished
+	_hall.reveal(-1)
+	create_tween().tween_property(_hall,"modulate:a",1.,.35)
+	_done = false
+	var time := 0.
+	while not _done and not (auto and time > 1.5):
+		await get_tree().process_frame
+		time += get_process_delta_time()
 
 
 func _card(m, vp: Vector2) -> void :
@@ -124,6 +156,10 @@ func _label(t: String, at: Vector2, w: float, size: int, c: Color, parent: Node 
 
 func _unhandled_input(e: InputEvent) -> void :
 	if _root == null:
+		return
+	if _hall and _hall.lineup and ((e is InputEventScreenTouch and e.pressed) or (e is InputEventMouseButton and e.pressed and e.button_index==MOUSE_BUTTON_LEFT)):
+		get_viewport().set_input_as_handled()
+		_done = true
 		return
 	if e.is_action_pressed("pk_ok") or e.is_action_pressed("interact") or e.is_action_pressed("ui_accept") or e.is_action_pressed("confirm"):
 		get_viewport().set_input_as_handled()

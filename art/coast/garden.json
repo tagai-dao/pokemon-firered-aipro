@@ -1,0 +1,17 @@
+{
+  "garden_pavilion": {
+    "parts": 5,
+    "triangles": 128161,
+    "bytes": 8112288
+  },
+  "garden_ball": {
+    "parts": 2,
+    "triangles": 4392,
+    "bytes": 210640
+  },
+  "garden_koi": {
+    "parts": 1,
+    "triangles": 328,
+    "bytes": 12048
+  }
+}

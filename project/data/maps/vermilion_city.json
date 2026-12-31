@@ -5166,7 +5166,7 @@
    "node": "NPC_VmMole",
    "sprite": "npc_little_girl.png",
    "pos": [
-    458.5,
+    457.38,
     -63.0
    ],
    "wander": 0.0,
@@ -5174,19 +5174,19 @@
    "routine_stops": [
     {
      "pos": [
-      458.5,
+      457.38,
       -63.0
      ],
      "wait": 3.0,
-     "facing": 0.0
+     "facing": 1.0
     },
     {
      "pos": [
-      458.5,
-      -55.6
+      457.38,
+      -57.65
      ],
      "wait": 5.0,
-     "facing": 0.0
+     "facing": 1.0
     }
    ],
    "start_delay": 0.8,

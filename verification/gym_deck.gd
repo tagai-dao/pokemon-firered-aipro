@@ -34,4 +34,5 @@ func run():
 		quit(1)
 		return
 	print("GYM DECK PASS")
+	await preload("compact.gd").settle(self)
 	quit()

@@ -511,6 +511,8 @@ func remove_from_party(i: int):
 			rekeyed[k] = companions[k]
 		elif k > i:
 			rekeyed[k - 1] = companions[k]
+			if "follow_slot" in companions[k]:
+				companions[k].follow_slot = k - 1
 	companions = rekeyed
 	party.remove_at(i)
 	return m

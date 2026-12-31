@@ -40,6 +40,20 @@ CHECKS = {
     "bag_catalog": "BAG CATALOG PASS",
     "mobile_controls": "all four skill hit targets passed.",
     "battle_pause": "BATTLE PAUSE passed",
+    "battle_interrupt": "SWITCH_DONE failures=0",
+    "deployment_recovery": "DEPLOY_DONE failures=0",
+    "electric_recovery": "VOLT_DONE failures=0",
+    "sprint_stream": "SPRINT_STREAM failures=0",
+    "sprint_mobile": "SPRINT_STREAM failures=0",
+    "sprint_single": "SPRINT_STREAM failures=0",
+    "wrist_controls": "COAST_FIELD_DONE failures=0",
+    "town_signs": "SIGNS_DONE readings=21 failures=0",
+    "cape_pavilion": "PAVILION_DONE failures=0",
+    "png_uids": "PNG_CHECK 44 failures=0",
+    "braking_phases": "BRAKING_DONE phases=48 failed=false",
+    "model_stream_state": "MODEL_STREAM_STATE failures=0",
+    "close_check": "COMPLETE actors=214 / 214 failures=0",
+    "species_motion": "TOTAL 151 animated=151 failed=false",
     "surf_reflections": "DONE REFLECTION errors=0",
     "dialogue_locale": "Dialogue tests passed for zh_CN and en",
 }
@@ -54,25 +68,40 @@ def run(name, home):
     marker = CHECKS[name]
     species = BIPEDS.get(name.removesuffix("_turn"))
     script = "companion_motion" if species else name
-    # Leave room for 3300 prologue frames or both Route 1 battle and capture waits.
-    frame_limit = 30000 if name == "league_forfeit" else 4500 if name in {"battle_pause", "night_prologue", "route1"} else 3000
-    args = [GODOT, "--headless", "--fixed-fps", "60", "--path", str(ROOT / "project"),
-            "--script", str(ROOT / "verification" / (script + ".gd")), "--quit-after", str(frame_limit)]
+    if name in {"sprint_mobile", "sprint_single"}:
+        script = "sprint_stream"
+    frame_limit = 30000 if name in {"league_forfeit", "electric_recovery"} else 6000
+    args = [GODOT, "--headless", "--audio-driver", "Dummy", "--fixed-fps", "60", "--path", str(ROOT / "project"),
+            "--script", str(ROOT / "verification" / (script + ".gd")), "--quit-after", str(frame_limit), "--"]
     if species:
-        args.extend(["--", species])
+        args.append(species)
         if name.endswith("_turn"):
             args.extend(["green", "short"])
     elif name == "route1":
-        args.extend(["--", "models", "follower"])
+        args.extend(["models", "follower"])
+    elif name == "close_check":
+        args.extend([home, "quick"])
+    elif name in {"wrist_controls", "town_signs", "cape_pavilion", "png_uids"}:
+        args.append(str(Path(home) / name))
+        if name == "wrist_controls":
+            args.extend(["watch", "fast"])
+    elif name in {"sprint_mobile", "sprint_single"}:
+        args.append("--mobile-build")
+        if name == "sprint_single":
+            args.append("--single-stream")
+    args.extend(["--no-analytics", "--sound-test"])
+    env = dict(os.environ, HOME=home, CFFIXED_USER_HOME=home, TMPDIR=home + os.sep,
+               XDG_DATA_HOME=home + "/data", XDG_CONFIG_HOME=home + "/config", XDG_CACHE_HOME=home + "/cache")
     try:
-        result = subprocess.run(args, cwd=ROOT, env=dict(os.environ, HOME=home),
+        result = subprocess.run(args, cwd=ROOT, env=env,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                 text=True, timeout=240)
     except subprocess.TimeoutExpired:
         print("TIMEOUT", name)
         return False
     log = result.stdout
-    errors = ("SCRIPT ERROR:", "SHADER ERROR:", "Failed loading resource:", "Parse Error:")
+    errors = ("ERROR:", "Failed loading resource:", "Parse Error:", "FATAL:",
+              "ObjectDB instances leaked", "in use at exit")
     ok = result.returncode == 0 and marker in log and not any(e in log for e in errors)
     print("PASS" if ok else "FAIL", name, flush=True)
     if script == "companion_motion":
@@ -84,6 +113,8 @@ def run(name, home):
     return ok
 
 if __name__ == "__main__":
-    with tempfile.TemporaryDirectory() as home:
-        results = [run(name, home) for name in (sys.argv[1:] or CHECKS)]
+    results = []
+    for name in sys.argv[1:] or CHECKS:
+        with tempfile.TemporaryDirectory() as home:
+            results.append(run(name, home))
     sys.exit(0 if all(results) else 1)

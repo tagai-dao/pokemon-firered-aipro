@@ -247,9 +247,11 @@ func run() -> void:
 	await game.start_checkpoint("pallet")
 	root.get_node("Clock").set_time(0, 12, 0)
 	var player = game.get_player()
-	player.global_position = Vector3(-10.7, 0, -0.9)
+	# The lab's rear wall reaches z=-0.98. Use the clear east-west lane
+	# through the same plaza for the full run and return with both colliders.
+	player.global_position = Vector3(-10.7, 0, -2.28)
 	for arg in args:
-		if arg not in ["green", "short", "trace"]:
+		if not arg.begins_with("--") and arg not in ["green", "short", "trace"]:
 			game.party[0] = load("res://scripts/stats/mon.gd").create(arg, 5)
 			game.party[0].owner = "player"
 	var buddy = await game.send_out(0, player.global_position + Vector3.LEFT)
@@ -321,4 +323,5 @@ func run() -> void:
 	unload_current_scene()
 	await process_frame
 	await load("res://scripts/async_assets.gd").release_abandoned()
+	await preload("compact.gd").settle(self)
 	quit(1 if failed else 0)

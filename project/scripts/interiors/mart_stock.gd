@@ -19,7 +19,12 @@ func _ready() -> void :
 	strip.ids = items
 	viewport.add_child(strip)
 
-	await get_tree().process_frame
+	# Rooms are removed before queue_free. A streamed exit can happen during
+	# any yield, even before the first icon atlas has finished drawing.
+	var tree := get_tree()
+	await tree.process_frame
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
 	var room: = get_parent()
 	var shelves: Array[Node3D] = []
 	for id in ["WallShelfW", "WallShelfE", "IslandA", "IslandB"]:
@@ -31,8 +36,10 @@ func _ready() -> void :
 				if body is StaticBody3D:
 					body.collision_layer = 16
 					body.collision_mask = 0
-	await get_tree().physics_frame
-	await get_tree().physics_frame
+	for tick in 2:
+		await tree.physics_frame
+		if not is_inside_tree() or is_queued_for_deletion():
+			return
 	var space: = get_world_3d().direct_space_state
 	var index: = 0
 	for shelf in shelves:

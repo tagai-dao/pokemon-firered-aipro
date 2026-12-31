@@ -1,0 +1,12 @@
+{
+  "harbour_beacon": {
+    "parts": 3,
+    "triangles": 73252,
+    "bytes": 4847960
+  },
+  "citrus_bar": {
+    "parts": 15,
+    "triangles": 68772,
+    "bytes": 2942744
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "broth.png": {
+    "cooking": "uid://cp68sqct1wokb",
+    "sha256": "7f96ec5d3c85092b11dd373fc5609886daa2c825b9c13fdc4fd30ae2f9575c27"
+  },
+  "curry.png": {
+    "cooking": "uid://p0lkqmw8rr7o",
+    "sha256": "53293213c8f9685c410a5da3a51693f035a8419109244f2a6c635875983843dd"
+  },
+  "feast.png": {
+    "cooking": "uid://cma3ysyr6wv34",
+    "sha256": "4ed60cd0a00003dce5b44929de2b6127877c4b8bab624f62d53b7be5cf749480"
+  },
+  "gratin.png": {
+    "cooking": "uid://7jld6bbuir34",
+    "sha256": "640f0b24c6b10fc1edc3e8ebac7be9523e2be1453b3eb902d347256913209c25"
+  },
+  "icons/broth.png": {
+    "cooking": "uid://c7yl5dlh37hch",
+    "sha256": "6efd31d9b8c735fe4971655d14d81a69ff513b41ec41ac9f49b539e57e1e23ee"
+  },
+  "icons/curry.png": {
+    "cooking": "uid://7rtkktbrwn6j",
+    "sha256": "710b89e9b35b82b1d363b85496b3a63e45991ab065fef0dea87621cad016107d"
+  },
+  "icons/feast.png": {
+    "cooking": "uid://mkcer8qgfdoa",
+    "sha256": "ac6d20594f706b3b84034bd503470ff113c2cbebe59610647537dac50efa193b"
+  },
+  "icons/gratin.png": {
+    "cooking": "uid://dhko73qrx21dr",
+    "sha256": "130bfe2ee6cc483da753b7f364146934fab68648c7b137b7c94aeb8a56a6e86b"
+  },
+  "icons/porridge.png": {
+    "cooking": "uid://0ddadpt75wxc",
+    "sha256": "ab5093223e1b85c5bd5f806a5b516dea6c2f530211ba1f506e33864b3a2b2118"
+  },
+  "icons/stew.png": {
+    "cooking": "uid://b8dr4lxm4rcr4",
+    "sha256": "409b75c7dffa7ff6232fe2fae99e01a5f24997a537cda03883d82d6df5c15b8c"
+  },
+  "icons/tisane.png": {
+    "cooking": "uid://cigklkc1wojnp",
+    "sha256": "7f89c657344b115ac4f9d142ce5d78f09dd2f17e4197428fdcf5f09b2935b0c5"
+  },
+  "icons/vegetables.png": {
+    "cooking": "uid://bdvhb4jmju5xh",
+    "sha256": "39c5807026e82e5c2b8343acf60b23d13ecd695574b5a9054967963e8c701c24"
+  },
+  "ingredients/bitter_herbs.png": {
+    "cooking": "uid://bq4pi3qphtky5",
+    "sha256": "3b821b029f48be02eebd9b33fe4b69178d58fc5cfb01fba50d8cd0f5e549bc2f"
+  },
+  "ingredients/honey.png": {
+    "cooking": "uid://d01oi5xqhf8m1",
+    "sha256": "43cd3ffe708d6e4be60b9d953a8d2f008ae9eeec9c1595af1a098dd9a1507107"
+  },
+  "ingredients/milk.png": {
+    "cooking": "uid://cga13pb24t76h",
+    "sha256": "644e75bd36a28bcdc0907d22cf6afcb0e173179efd4ece0c621b224802c307bf"
+  },
+  "ingredients/rice.png": {
+    "cooking": "uid://1xufb6no6wqo",
+    "sha256": "679e8a400e3536c902e90ff4293f8407541ff327883caf7d61f1cf1a1e44dff5"
+  },
+  "ingredients/salt.png": {
+    "cooking": "uid://bp7sb1b86e87b",
+    "sha256": "b9b89a1e592963697256e9cc0b02ca2cef90fcd45d8bb0914cb5bdaec6689fd9"
+  },
+  "ingredients/spices.png": {
+    "cooking": "uid://c5wi4tjl0g7sr",
+    "sha256": "6b978c05107672582d192b40db4f0c5ede98c9a80c520fa1d6201a6baa4069a7"
+  },
+  "porridge.png": {
+    "cooking": "uid://dijmgfdykwccu",
+    "sha256": "11e5027adf5676ec1af2f37ee8453d43292367faabba8d1b5b7f2479a6f8a774"
+  },
+  "stew.png": {
+    "cooking": "uid://bbilt2s16w57o",
+    "sha256": "2ccaa62d74f0c4bd905dfcd327d8f3e75573f6c64935fc702005fe7a86994a20"
+  },
+  "tisane.png": {
+    "cooking": "uid://cds3fag2hefg5",
+    "sha256": "1a5ec5ad26f810969b34b4f3af52b93cd1c1af2c89d800f29c28667e7d0c45e4"
+  },
+  "vegetables.png": {
+    "cooking": "uid://giiw00g05qod",
+    "sha256": "6bd9e0559e675a5ac3ed4c493a2d1de2623c38c537bf162bc5615cab015dea24"
+  }
+}

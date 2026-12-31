@@ -1,6 +1,7 @@
 extends Node3D
 
 const Props: = preload("res://scripts/world/props.gd")
+const Meadow := preload("res://scripts/coast/meadow.gd")
 const SHADER: = preload("res://shaders/hgss_foliage.gdshader")
 const GRASS: = "res://assets/sprites/foliage/pallet_roadside_atlas_v1.png"
 const BUSHES: = "res://assets/sprites/foliage/pallet_bushes_atlas_v1.png"
@@ -108,6 +109,16 @@ static func _sort(data: Dictionary) -> Dictionary:
 
 func build(prop_root: Node3D, data: Dictionary, tick: = Callable(), off_thread: = Callable()) -> void :
 	var sorted: = {}
+	var coastal_road:bool=data.get("id","") in preload("res://scripts/coast/littoral.gd").ROADS
+	if data.get("id","") in preload("res://scripts/coast/districts.gd").GREEN:
+		var mobile := Settings.mobile_web
+		if off_thread.is_valid():
+			if not await off_thread.call(func() -> void: sorted.merge(Meadow.sample(data, mobile))):
+				return
+		else:
+			sorted = Meadow.sample(data,mobile)
+		count = await Meadow.display(self,sorted,tick)
+		return
 	if off_thread.is_valid():
 		if not await off_thread.call( func() -> void : sorted.merge(_sort(data))): return
 	else:
@@ -135,6 +146,11 @@ func build(prop_root: Node3D, data: Dictionary, tick: = Callable(), off_thread: 
 		node.material_override = frame.material
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		node.extra_cull_margin = 0.5
+		if coastal_road:
+			# The eight-metre panels are centred in their own local cells.
+			# Beyond this distance their individual blades are under two pixels.
+			node.visibility_range_end=37.
+			node.visibility_range_end_margin=3.
 		Props.pallet_decor(node, true)
 		add_child(node)
 		count += mm.instance_count
@@ -163,6 +179,9 @@ func build(prop_root: Node3D, data: Dictionary, tick: = Callable(), off_thread: 
 		bush.material_override = frame.material
 		bush.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		bush.extra_cull_margin = 0.6
+		if coastal_road:
+			bush.visibility_range_end=49.
+			bush.visibility_range_end_margin=3.
 		Props.pallet_decor(bush, true)
 		old.add_child(bush)
 		bushes += 1

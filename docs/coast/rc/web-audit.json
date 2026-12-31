@@ -1,0 +1,1173 @@
+{
+  "pck": "887e8d2a51c5d3c23342ffdc63bc75d405ad508246892c613be9d6f7c86857f0",
+  "checks": {
+    "walk": {
+      "script": "player_views",
+      "options": "towns coast roads",
+      "fps": 18,
+      "log": "42e01cd2ef18849c6878e4b71e7aee2d9d475afd17d204a4800df4cca9419fbf",
+      "case": "e76db6a8f3a28b947dd7e6df5e74a099cef1e828d08a690c8a793aa6eb4615b3",
+      "inGame": 93,
+      "inspection": 0
+    },
+    "harbour": {
+      "script": "live_activities",
+      "options": "harbour wrist rides returns mounts",
+      "fps": 18,
+      "log": "34b5c671ac6eca8788c4c2b9f11622b949f6a5a035c0d3863490445c3035188a",
+      "case": "7905776036769792a52c3a51c194fbb6795b18dc7faf9a3a9611423657c583d1",
+      "inGame": 17,
+      "inspection": 7
+    },
+    "dress": {
+      "script": "style_story",
+      "options": "portraits",
+      "fps": 20,
+      "log": "ffd429779c21bf4d203e9c4d3bfa299cd6960de2eb9d2daaac770f9d95bda782",
+      "case": "da43ef7652f82d36546a2b27727fb3d47b193b8ab577f759c43d2d9df1cdfe22",
+      "inGame": 5,
+      "inspection": 0
+    },
+    "gear": {
+      "script": "kit_views",
+      "options": "hd visual travel proof",
+      "fps": 20,
+      "log": "d479258ee819faddfa1d7cbfb4c0b18e173d9b02d738ba30d137ed32ccf2d60b",
+      "case": "4b0453d6f69824b30b9d774208200948f58ccc3a8f744608641a876c57880cf4",
+      "inGame": 2,
+      "inspection": 0
+    },
+    "coast": {
+      "script": "natural_routes",
+      "options": "hd loft coast all_wings race ocean",
+      "fps": 21,
+      "log": "d502443ed0745411aec7d009d191dadbbfb3af10d49cddbee865b5ff2623280a",
+      "case": "f3ee0f93a1a3e7391165995d83ba293f6275d611115fb94611703f2d5cf20cc6",
+      "inGame": 16,
+      "inspection": 0
+    },
+    "relay": {
+      "script": "live_pass",
+      "options": "race",
+      "fps": 18,
+      "log": "16c477022668013b2c8ef6cf713b2f10000f59b97380c4d9abde1b56ce858924",
+      "case": "a30cd986030cd714a9d832380a0f7ad95da5b6d242a1d1d90a22b21c9aef9cc4",
+      "inGame": 4,
+      "inspection": 1
+    },
+    "enter": {
+      "script": "player_views",
+      "options": "rooms shops",
+      "fps": 18,
+      "log": "dc1662a69790585436a58f1b47a81968a0b6e9dd3740f59829a7452b3c0ecb39",
+      "case": "ec8f0be403010bb95dd6c5c956f8496a72785876fbec0246d653ef3eac018f11",
+      "inGame": 45,
+      "inspection": 0
+    },
+    "approach": {
+      "script": "field_visit",
+      "options": "hd",
+      "fps": 20,
+      "log": "e061d3573606050c7d0c61e2a47887620d2590f1f20bba2413358aef386dd832",
+      "case": "cd0bda21621cccefdf4ac6cae43e16adfa953eb5f53f1532e51228853532b8fc",
+      "inGame": 12,
+      "inspection": 0
+    }
+  },
+  "missing": [],
+  "failed": [],
+  "evidence": {
+    "academy": {
+      "case": "walk",
+      "pixels": 17345,
+      "visible": "14b847aac40b16c004de663f0869f5d90c2d1c0d2de05af7141d065bfd651f83",
+      "hidden": "6a9fcb782448b821807067866ea5629db6847ff4334fad3348c3a5ce879d1c30"
+    },
+    "ajisai": {
+      "case": "walk",
+      "pixels": 1824,
+      "visible": "6fa915e2b9c33829473cfd9785f2ca7b955c38b03154be3d730dc5b9f128f1b4",
+      "hidden": "e7e44718b67b49803e54bac3875e25e1f8daf9b94c466c4d266668cb6c5d73b9"
+    },
+    "ajisai_near": {
+      "case": "walk",
+      "pixels": 6901,
+      "visible": "58c6107c1c02b4a13e2fb980b39bfdc507aee747cc197c504a1efbd613db4d67",
+      "hidden": "47ee1bc01c7c635a25b4ee0099b98f0fd23cb727797c00da85bf180121485223"
+    },
+    "andone": {
+      "case": "walk",
+      "pixels": 8171,
+      "visible": "d038d6256d7fa85d44747d63c6241ad08f0865d209970789066c5c90cf3108b8",
+      "hidden": "b123ea855d9faab1fc2ec3207a2f8a2c5c52f9e9acfeb5fecd56a82cd3db9ca6"
+    },
+    "apricot": {
+      "case": "walk",
+      "pixels": 2027,
+      "visible": "5e5f376a774658c8b4cbce64ae7ed5f9c12687eda985465bf8c5237b92758f54",
+      "hidden": "12ae022e847e7911b2ce869249a54be914a8ab51935ead4e0069dc2e4b4c4be2"
+    },
+    "arena": {
+      "case": "walk",
+      "pixels": 20426,
+      "visible": "8161a71ad7b6bd3a0678f5f1c30e183fd10e7e00e05d74c6d81d648230c64c76",
+      "hidden": "f51d3013dcf828f946510aaaa72092879600fe5f139a3583a953b220b88eacc0"
+    },
+    "basalt_0": {
+      "case": "approach",
+      "pixels": 9914,
+      "visible": "c54be52b2e417a01da36d1d17ec5d9d999a72bd41ef9930dd83496d2b747a4a7",
+      "hidden": "698cb5687940f372d276b09c2d7d93844a9bfa1462865e3205e14aa16943dc9c"
+    },
+    "basalt_1": {
+      "case": "walk",
+      "pixels": 1875,
+      "visible": "89f99842d00a2f075ba201509078df8572f3692a70eaf849aa5501a73b850830",
+      "hidden": "124a21e770e6049213b379b79d5ef88b81991f170adf283e2911bd162699dc2e"
+    },
+    "basalt_2": {
+      "case": "approach",
+      "pixels": 3231,
+      "visible": "0e0ac1906f25e58059c37687603249b71b58350aed339ae9406256f61232be06",
+      "hidden": "edeedbd3e4428115920942b98d8c115d88b123d4ed37efdb3b0885c48c4f5937"
+    },
+    "beachpea_0": {
+      "case": "walk",
+      "pixels": 3186,
+      "visible": "a9aac5793396c4ed95ec0e01e2714e72c2f9a78af9ca0705755928947626b454",
+      "hidden": "7aa06a7881d1f69bd1ebbd0dbd942c5ad27092d71205316664ac2b8b7dd1c6d3"
+    },
+    "beachpea_1": {
+      "case": "walk",
+      "pixels": 855,
+      "visible": "f0cb839f3ca7fd8d3178b0ba2248e0e42ca028d847de9917c8fbefab4a732b63",
+      "hidden": "4d6e382b35733f8d40059ea0761fb277eaa3aed820a64c385222a3ab42055fef"
+    },
+    "bench": {
+      "case": "walk",
+      "pixels": 7314,
+      "visible": "d9f09ab3c35213538dc443eff6e38147f0e5dc19fe06624e783147aaf726ce0f",
+      "hidden": "299c7a0c026dd636a69957569d3f55da6316378bd7494ffe3c0845e9a6a98889"
+    },
+    "butterfly_1": {
+      "case": "approach",
+      "pixels": 1639,
+      "visible": "aefbaef5ab5c351d0f1ee3249fc9ac38a62c325e072db3ccaf50526bdc689e9b",
+      "hidden": "6806893f887ec75ddbeac8afca3c02d77ef2573484e102a65352e7930a19d094"
+    },
+    "butterfly_2": {
+      "case": "approach",
+      "pixels": 907,
+      "visible": "4e4257fb2d0cebde06d728983c8a4569162748df2014b61b4b5bde5ccbe61216",
+      "hidden": "62131f7b3721e7018af04fa948ee80d1b0dfe4bdbd5ca05a886ab9ec3f4b4c6a"
+    },
+    "camellia_0": {
+      "case": "walk",
+      "pixels": 1107,
+      "visible": "e0e29fa7c1256f7f03caf56bde43cbac11d4c063f21c354d8e1135e8b7182f19",
+      "hidden": "ea7d5387926e8feea4660d511539abdc02d009291ad453ba39cc3aa6e96a25ce"
+    },
+    "camellia_1": {
+      "case": "walk",
+      "pixels": 775,
+      "visible": "a218377990c6a7b798603c5bac3149ddc582ba7275ae32b9519743eed17b0a44",
+      "hidden": "8aef41515964ff1ff61b3ebddaaee2e11fb9b1949943ce66c57a63e5605a055c"
+    },
+    "camellia_2": {
+      "case": "walk",
+      "pixels": 1934,
+      "visible": "109f29d73058080ca2fbdb21b759a47e3baae2154c8954a36513d8eb3bcb558c",
+      "hidden": "c58804e3855a1bb7670f0153e0500f6e2e172d71f515b2a4a8cb92f684028cc3"
+    },
+    "chalk_0": {
+      "case": "walk",
+      "pixels": 35987,
+      "visible": "d130e47cdff2000b530a78ac7dbfcc7f8524b516982c46356a2f7981855c6702",
+      "hidden": "3c28cfb9159651dab029e24fcb4297ebdb869869c0605bc365df9b69279e8bb1"
+    },
+    "chalk_1": {
+      "case": "walk",
+      "pixels": 5262,
+      "visible": "699094a2b657e6ebd9fc931363243030450628b77f2b27ffecf9f129d27d7e71",
+      "hidden": "8b14e26b52564a302f93ba96e02c0d97d309c9401e8404585a4650b7cb559aec"
+    },
+    "chalk_2": {
+      "case": "walk",
+      "pixels": 1235,
+      "visible": "545e4e4ab46c2612bc55032d0d07aeb5f6b7661aeab79b4983725f5f177507a6",
+      "hidden": "1eeb600e5ef0f1b79b074a381d8a77f0ba14e919f5d1bfc470f8b965ffd0981f"
+    },
+    "citrus_bar": {
+      "case": "walk",
+      "pixels": 34550,
+      "visible": "7309a7243100b03217fe99798a300c0535d3347773b61b4f2e0126446e2f3d17",
+      "hidden": "87bc4675340e9b5dadaec636ff6981e4ea099ea9a8323eea1433cf0c11e1d158"
+    },
+    "clinic": {
+      "case": "walk",
+      "pixels": 147361,
+      "visible": "81d7fab5f6fbcb8bc2ddf0a826f829cf4bfda4259e3897277fb869b4c3d7de32",
+      "hidden": "ead2651fc0d85da24342a6cb9da4616ec37e1671bb4ba956b159c4dffed2ccd4"
+    },
+    "courier": {
+      "case": "walk",
+      "pixels": 13249,
+      "visible": "954179ef7075728f279ea9e80a5686c59f3a95690ab2ce8959e5ed122d7d8e36",
+      "hidden": "618e3b2c76d6c7033cc3c1af7d86dcb65325b926bf078832d314a7ba80cebce5"
+    },
+    "crane": {
+      "case": "walk",
+      "pixels": 45827,
+      "visible": "b8c7f8a1c9cc1fcf413496bfb73999bb7d187dca3f7c4da81ed9eaf514387db2",
+      "hidden": "d5cdc02cc62bb99ea8ff8dae1bee934beebaa5d0446812cabfaeafb7e5359382"
+    },
+    "dawnmarket": {
+      "case": "walk",
+      "pixels": 11147,
+      "visible": "a9231d1c31fee9fbe48a44ad6eaa6b91be67716d2e1b75372203679a74544df8",
+      "hidden": "1e09d8a7aec4e539b8f33068e8f581cd64d561189a899fce02a5c5b86a8a6d0c"
+    },
+    "elm_2": {
+      "case": "walk",
+      "pixels": 1375,
+      "visible": "f4619e1d2f60da58dfb13d843dcf714daa8dcbff65af46d355e8c95c798dd8d7",
+      "hidden": "4490c9b6237fd4397a6206810f2fb7d5038c973dea12b997753d5852d3af58ea"
+    },
+    "emporium": {
+      "case": "walk",
+      "pixels": 38160,
+      "visible": "682cd6a07dacebb1e87d628bed9dc2bfa9b3bdd446f3bcf54f1513b31b1536ef",
+      "hidden": "d72e5f9a9fda500e9f7ab92a06b5a71fb104028e5e2f12a5b20a467934a1a4a7"
+    },
+    "exhibit_10": {
+      "case": "walk",
+      "pixels": 3790,
+      "visible": "1c655cc4d1cfd3f20628ec10cbaa2b96add8e6f92b480b96da68bf441e95bfb5",
+      "hidden": "d188628b9fd1713de9cc3b97042cb863545430426108f502107c960977aa562b"
+    },
+    "fir_0": {
+      "case": "walk",
+      "pixels": 18984,
+      "visible": "54cc240481343d63611769ae668f47a37ee982f9b4d0d17b4a8ce62bc2aae27b",
+      "hidden": "56a8087ea13e61670f081b964506a70a46701bd734bc8cf31f9acd8f4a526b0f"
+    },
+    "grocer": {
+      "case": "walk",
+      "pixels": 10351,
+      "visible": "283637cf0e7e9abc3578de76aec6adb3ef17ef4e8e01699e20dc6ed20f384705",
+      "hidden": "0b688386641d21fb61b3be8355d706418665cccfcf7f2abcc41ce6106dcc3327"
+    },
+    "guild": {
+      "case": "approach",
+      "pixels": 35544,
+      "visible": "d81d020ef358eec9949cc6802817fe795336e225fac5c80612b7e4163f07f2fd",
+      "hidden": "5a755f067b65b4eecc622fa7b7ca9b632dd579317517badb8f2eb716d33d5d28"
+    },
+    "guildhall": {
+      "case": "walk",
+      "pixels": 10393,
+      "visible": "d1b048b52efc3ad548d5bb5fdb0dd5f583b232f1a2717d8799ef68b4a6296ba6",
+      "hidden": "b7084c57c9f3fbe40cd6658a96527fbf8ba59740630d3cc320ecf32941c86f6f"
+    },
+    "harbour_beacon": {
+      "case": "walk",
+      "pixels": 1852,
+      "visible": "c055261d8a4f35fe0b50458c0aed49a6dbf31b81fa443ab1cb1924d403d715d4",
+      "hidden": "9a63f0838fb171cc3ab0ca0f9eec8515517be72bac13478990b8a0aa313541de"
+    },
+    "herbmarket": {
+      "case": "walk",
+      "pixels": 6062,
+      "visible": "1d44a58e133e3bfe631d3b3d000bb557d1557ad221292e45f2abe1c54188c866",
+      "hidden": "cf3472882784c8030ac08261fbf9424aefeaa3ac30f480790e6bae9a025e916b"
+    },
+    "islet_bastion": {
+      "case": "walk",
+      "pixels": 1091,
+      "visible": "5bb612e57f2879c8e7b34089cf04d821cc58365c64818ad80a68c43e08d8c914",
+      "hidden": "8d5bfa047ecd80ca97ca0179bf898aee81ce8a40eee7b22ba01934f182f8468c"
+    },
+    "islet_glow": {
+      "case": "walk",
+      "pixels": 2446,
+      "visible": "02c8e478d522667d7968ff7301ccac8c79f6a6b3f1b0fefe3742067c444f63cf",
+      "hidden": "ebd74af49021a68b5fd66d819764239ba95e28c25b009ccea350dfc24f4d1b25"
+    },
+    "islet_limestone": {
+      "case": "walk",
+      "pixels": 1744,
+      "visible": "1706c8472109512b734b2e5dbbea801b0260f34034d8e78188e840a2b61e38ee",
+      "hidden": "73fd3ed21fcf181bbc05826e6a0b4d52b4b1361db7b2261fcf34e140a711b60e"
+    },
+    "islet_reef": {
+      "case": "walk",
+      "pixels": 590,
+      "visible": "b4a637c5a4542bdb01cafcafe79b58588a5110d69d92a1203ae3f7262861d9b5",
+      "hidden": "4bc19f37591f0e3ddd6b6453d5e8a2dc2d0ac32b4c914ae258cc60a589a67a63"
+    },
+    "islet_rill": {
+      "case": "walk",
+      "pixels": 900,
+      "visible": "c3ed9009bd86e0b4f34288a0fbafd1f050b56ed360149e2b5dfa2705c399c4da",
+      "hidden": "f7f369564c38121c99d91f8625c7e5a7ecac29070df8ed382a2db8b7bcae6a73"
+    },
+    "islet_shoal": {
+      "case": "walk",
+      "pixels": 1001,
+      "visible": "da072be19ebce10789985d391c33a851ec6a5c6973c02f8ab986a11a9903bed0",
+      "hidden": "add3e717594e6731e403c65d930ed0e30959e551700f533f3a7d868ed31474c5"
+    },
+    "islet_spray": {
+      "case": "walk",
+      "pixels": 1658,
+      "visible": "c9e27b66e6df328c242ef6e07b63624bd28bdf19c2e65e85fa0f1b270b6dd4ab",
+      "hidden": "a252be698feacc64a24ba2a8d3fe16ecf28bbdb27f85656dcd3b42af064529e3"
+    },
+    "lab_board": {
+      "case": "approach",
+      "pixels": 8110,
+      "visible": "db9e8efc0c6c4c565587d4da3c263a7ca02421882303e6e2aa5bce34fbb96398",
+      "hidden": "a7d02dee3d2fee3145ded9003c1f12c5f12d75f260d018de4a3a190252049b50"
+    },
+    "lane_0": {
+      "case": "walk",
+      "pixels": 2012,
+      "visible": "b1d8c890b56032fe6191d5bc1cf7bfc5e6f94475c97153899551f97a4af1248f",
+      "hidden": "e90c9ba67ed82a0a3a5d4e0a57673e51f35ba87c31850a510976e4724fd8ffc0"
+    },
+    "lane_1": {
+      "case": "walk",
+      "pixels": 19689,
+      "visible": "3e553a3a1e6ab5f27642790a01862c0715c0b758f49ab07ad8aa9c4f223075cb",
+      "hidden": "6827116636768d8d1e35fce5132f5196e8c8305a248a27627e5fe0a0bc9c4713"
+    },
+    "lane_2": {
+      "case": "walk",
+      "pixels": 33633,
+      "visible": "5f9009208e32e5748bb538b4cb0cebbccccdf166067846b82d99bfa83ab9dd6b",
+      "hidden": "4a8985f32d3ea4b8cae661480b54e1434359449ca230de82d892f13cc34dbed0"
+    },
+    "lane_3": {
+      "case": "walk",
+      "pixels": 1547,
+      "visible": "11e61462d32aaa282d129a98710031b718381d8baf080158bd3e9587cda70225",
+      "hidden": "93a6ce4cde19e6b619c8a22fa1a4afe87c0d81c31118a5d243670ee477964f12"
+    },
+    "lane_4": {
+      "case": "walk",
+      "pixels": 27449,
+      "visible": "c9f7eb006bacc84e7090436b0c5674da12a3712011b8e9210a92aeb8e8d3ee86",
+      "hidden": "401d7d2c7d0f0c8abb31817a99d45f7c8f8052acddbe6314dcd430c7f19a2258"
+    },
+    "lane_5": {
+      "case": "walk",
+      "pixels": 9048,
+      "visible": "f692c997308542d97da410349e8c35640f2e52b5e2d9fcc5b13eaead2ca09b2f",
+      "hidden": "780279b3778dcfbce77cbd5fb8d45bbcd025177d5f38b8672e76f792203a6076"
+    },
+    "lane_6": {
+      "case": "walk",
+      "pixels": 16996,
+      "visible": "bf5f201d399830bc00ce19c38b687f096cf2864f6c4c3072cddf53da21b8079e",
+      "hidden": "584309582973db32bbc9a5af2e5cfa2a417f9343445720eee281fadd30370e35"
+    },
+    "lane_7": {
+      "case": "walk",
+      "pixels": 22895,
+      "visible": "2e2b690643808140ef924e49838659753e2bfdd0bc5ec66b530dda6e17951e3c",
+      "hidden": "55e1642bb6510266de820028f3ce252114c548f730d9902cb86fd8b817083501"
+    },
+    "letterbox": {
+      "case": "walk",
+      "pixels": 3471,
+      "visible": "06203db4aca22f9b79d937c39d19cf479dfee4b9e1850eef4053ca3a5aaf782c",
+      "hidden": "a555d6e38ea0554b1aff18c532ec8d20286b7d44d1c2c4300accb64853b8e4f3"
+    },
+    "lintel_indigo": {
+      "case": "walk",
+      "pixels": 4422,
+      "visible": "a3cbb4cfdbdf3bb825ef0fd16202f2165c4b912d2b9f95eb21b53fef1b512b6a",
+      "hidden": "fd2db3cbf1f68f240a164b5615453a4bd4d56187a22d6953c2776efc87d92fca"
+    },
+    "lintel_jade": {
+      "case": "walk",
+      "pixels": 3122,
+      "visible": "440c74fb583b4aa0f09723f247dc5d7e6a737d8f27a670936ff75ad6ef60e56e",
+      "hidden": "8fa466489286ad2351c670008c69a01290fdc7908f99c40ed1931774831265ee"
+    },
+    "lintel_plum": {
+      "case": "walk",
+      "pixels": 4206,
+      "visible": "e92c83cc29b6a23515fae1e233067200749d43f302723f39bd20cd7a9f07406c",
+      "hidden": "7bd35afffb0097e1742c2f091b2ece8d503f6333ea81d66bf6e96bb1d480580c"
+    },
+    "lintel_red": {
+      "case": "approach",
+      "pixels": 2037,
+      "visible": "309abc24c03256af279b29a8751775d634acd50f6384c3e51e09a078bb1bd279",
+      "hidden": "c373a1eec5f5bf421ff8f9ecf008ccfb651f99c50e815984bf4007005819db6b"
+    },
+    "listening_pavilion": {
+      "case": "walk",
+      "pixels": 34086,
+      "visible": "900b15265dabdd57a24efd2074c4d1f6051d0f0790fe06215ae41d8fe347fa87",
+      "hidden": "062de6d27c3a811dfbd203f2210667878571fd7cb62a54c1ee8b252bd5217e7e"
+    },
+    "loggia": {
+      "case": "walk",
+      "pixels": 15122,
+      "visible": "e11dab4d390e1992681cc4a98c3529744f09be32e9a927149cfb160c183b076b",
+      "hidden": "e1f0405a1b675f50341f1993892f1b1f9e10b8be39d9d0c2483deb02decd3236"
+    },
+    "meridian": {
+      "case": "approach",
+      "pixels": 12113,
+      "visible": "929d1e61f8557ff7a3a842314048ca47f7dee697098cfd51d4f2129a098f86c6",
+      "hidden": "a1be6edb3b7cb7a2c4e6575c8e9b9ec7e049b84d9b34f8174e6cc6c6cd612d04"
+    },
+    "moon_gate": {
+      "case": "walk",
+      "pixels": 158649,
+      "visible": "d2d7015033e6e3a00ad22266c75fd45bb20cd6690a36ef91d6161a820ddff9f8",
+      "hidden": "e9e61836d55488ef24df3d57955ca07ad89c0d6d373e54b9ced426d3a794e72f"
+    },
+    "museum": {
+      "case": "walk",
+      "pixels": 1061,
+      "visible": "fb664fb86bd364455e01c1ea1ca49d2fc1571714292056d712edf8c1ccc2da50",
+      "hidden": "3de56d8b13859c37d865f58095795d28b123584a5e0bc133ef88e1bc5a00adf8"
+    },
+    "observatory": {
+      "case": "walk",
+      "pixels": 23889,
+      "visible": "c441f7db2482c6ab7869865171a37d91dc0f441f03aee003f586d2a069cf90e1",
+      "hidden": "b528a7addaee91894ffa5d40f935d5991ad001298fcd776e2b140d7e67efebd7"
+    },
+    "observatory_porch": {
+      "case": "approach",
+      "pixels": 77651,
+      "visible": "5059b1a3f5e3d5ff96b6d3f16e00f4589aa29dd95f2ba2a5745c7f9cf8ac2c8a",
+      "hidden": "b1fa93e37d597786021d706c4a71b6dd1710b725ec2167211544f9a97d66a90b"
+    },
+    "orchard": {
+      "case": "walk",
+      "pixels": 54244,
+      "visible": "b3bd8fbbc9215fc30577477fe116f1ed1832f6909e6ffead0ce1e143907cdccb",
+      "hidden": "76b29a6dc664e3efc48b4cfae25fdc2e3391d8739d935a0df1907910967c776e"
+    },
+    "pagoda": {
+      "case": "walk",
+      "pixels": 25107,
+      "visible": "89d9a1659dcd990701fe535e33b71336534952786ac98cf13b68ecab86bf1385",
+      "hidden": "9ce51edea00b13e3201d444884aef046a9b13bb2085f1d8f8ae09dc917acf323"
+    },
+    "pier": {
+      "case": "walk",
+      "pixels": 8585,
+      "visible": "c154276f83ba34c91facb51a5815f38a70c20a5826483ee4259363eae163ac55",
+      "hidden": "c8d8bc37d557d92888c70540cae99e058456754678544133b7f262dd86309ad3"
+    },
+    "pilot_station": {
+      "case": "walk",
+      "pixels": 1426,
+      "visible": "d3e4f8c4ecd4bf27e2f7dfebd9e2e6a35e86c33897f7b2317894185bc7656dca",
+      "hidden": "b58a4c4ae7e1e6cb530a25581136dc3dffceffb7baa3940897087aef9bc3c680"
+    },
+    "posthouse": {
+      "case": "walk",
+      "pixels": 111246,
+      "visible": "ef3f0125fcd405896b4757e9ad1d72a438601eaeb2fafc8426d8778e16bb5a5e",
+      "hidden": "a2b0ebdfbe66ca4d97f4e526b14085d09a62bd053974040a2d878a151434f742"
+    },
+    "qing": {
+      "case": "walk",
+      "pixels": 174324,
+      "visible": "4252885aeee09bc31fd174b84960a8ac93c4328765a34cbc82abf6edcbd66508",
+      "hidden": "918b589a723210b76ec5b201a4820fa7c21485729235ab675fdb5190bfc366b6"
+    },
+    "qing_porch": {
+      "case": "walk",
+      "pixels": 8671,
+      "visible": "6c607e8879c52c11c111c88cd5cb736ae3af12d9bbe9eb8d7f1f592bc163d987",
+      "hidden": "98cdb79f00723f0cb0b795db2598c5f8fe049ed6433ae38ce8e74bf8711275b6"
+    },
+    "rail": {
+      "case": "walk",
+      "pixels": 44356,
+      "visible": "df91efe8c89d39e8b0056d443bcb45c57612290b4c19d5230c3f4abe3e901c9a",
+      "hidden": "2956d90342f289b0678664833dfba7e4e8e12ce78f161bb589c7fd9e5e358d35"
+    },
+    "ranger": {
+      "case": "walk",
+      "pixels": 187171,
+      "visible": "71b9b9d1d05f9e8242ff93394545b2751c2d5123eaae629e149da4c9dc7827fb",
+      "hidden": "0ac4b0fb43d81e1ecef25e5120ccce5d45b63e3d5e635be0648f7724b07fe8a4"
+    },
+    "row_book": {
+      "case": "walk",
+      "pixels": 71943,
+      "visible": "065b8c66d2d49bf17b1b8c9575c0bb0199daa98992a7b67a2a7328c893eb6c1c",
+      "hidden": "0623f8f9ff8821a467b9f44cccda7e4f6fb801e6ae01a6fa9b266c61a9adfc6e"
+    },
+    "row_court": {
+      "case": "walk",
+      "pixels": 39033,
+      "visible": "26c672adc3d7df00f188faab2749b55112747633dda1fbd3f72fb5178b7bc508",
+      "hidden": "1f5bc38073c0ddbf6e9b1d298ff79c1b0324284d56d2db8a078173c2cb71a5e9"
+    },
+    "row_jade": {
+      "case": "walk",
+      "pixels": 7617,
+      "visible": "069cdef9754112413a546dc5b952388bbe8b94555ef70039abdc50740434bdc8",
+      "hidden": "bb444a4a2519418ef2b6eeab65be65792aaac1015df7124b2ebc4982d7978a9f"
+    },
+    "row_rose": {
+      "case": "approach",
+      "pixels": 56780,
+      "visible": "34a1fa6c3d52228d48cec5350a6e62c0a0484707c6afb3f9ae51bc93c597fe0a",
+      "hidden": "769896a0d67a868e58c11d11a430f9b23ce14ac96a61da2010c1db0376218efc"
+    },
+    "row_twin": {
+      "case": "walk",
+      "pixels": 55283,
+      "visible": "55e65862b2ccca57f5ea4c6f77bcb93302767829c929da94d41ad63af3a897b2",
+      "hidden": "f5503c967187d6af425b3d15257a0ddbd5cd7a563d81ff01b04bc38b2c4af603"
+    },
+    "row_wheat": {
+      "case": "walk",
+      "pixels": 71888,
+      "visible": "8676429cb6a9094f8f4d77620b5636ff3af3b478606d6618b8f7c4db14b7a525",
+      "hidden": "8859fb091b524bb0efc3c28f8dd4578f5bae32bc8709e0c2661a1197a9493b7b"
+    },
+    "sea_cavern": {
+      "case": "walk",
+      "pixels": 149385,
+      "visible": "b9c853873badc6bb5aaf355ec7565a3d6171d8f596c7e419874b24950967e659",
+      "hidden": "7114a414fa1c7c8be026a91ef85f731e91e2d0b979b08b94160cf425be5a7b82"
+    },
+    "seal_station": {
+      "case": "walk",
+      "pixels": 3599,
+      "visible": "485a722016aa3a8abd2325433d1c23babcc0987946d19c233acc9fce68d08641",
+      "hidden": "434a00811362dde17e644ff6c107d6e32a3186aa2831a1f56cd4c42791c3df01"
+    },
+    "skywatch": {
+      "case": "walk",
+      "pixels": 115723,
+      "visible": "e4247a0735de9dfd3478ffb3d0c9bd56c393123fedb0f5b65a100f190efa6efa",
+      "hidden": "bf40d7df13838edb90970286b9f48f2c5b64cc111d6324e4529dcad352bfa6f2"
+    },
+    "song": {
+      "case": "walk",
+      "pixels": 4268,
+      "visible": "21d410ef583bd43ea023e4f064bef3d9e4653b39a4a9cb8d6c9feff18389eb83",
+      "hidden": "481dc5b23efdb6bbff2f73aea53b2d7ea73dd2642d1b474a4bcd76fdb5b64d69"
+    },
+    "song_porch": {
+      "case": "approach",
+      "pixels": 10469,
+      "visible": "e0f182951e1898ec1885b9b2bc88759512a8e5f364e05b56af930229908f1f95",
+      "hidden": "6cf82ee44d20ac2019a2eaf5c8f82eb5fc81655b4d91363ff78120876a06fb93"
+    },
+    "tangerines": {
+      "case": "walk",
+      "pixels": 8472,
+      "visible": "641af67bc5faa3a5b6c3000dce17c35bc527f871d9db9d2c19e788b5c8ff8fab",
+      "hidden": "1e490d66b87bc0b584d136bbc825d83b256b86853de4117858b65e8aed7c533f"
+    },
+    "teahouse": {
+      "case": "walk",
+      "pixels": 169934,
+      "visible": "a6279fa4816d11b425b4517c95f41ceed78494f8cca6dc6634e7f4a347af97db",
+      "hidden": "999f13305d76c69b09b80cb3160ab82469b675577c35e545f528cbd34db6506d"
+    },
+    "town_board": {
+      "case": "walk",
+      "pixels": 8573,
+      "visible": "7b6adfe35ee7849f6538f9ec39dd5d91cbd06563f38478aafa36a8510b59c4a1",
+      "hidden": "043d94ae4ce83ae3c19d42afc5da6962bfc735ebb6918215eacf2663f9278303"
+    },
+    "twilightmarket": {
+      "case": "walk",
+      "pixels": 14502,
+      "visible": "af046e7a76265c4d366eb90d4e4707d6848b73a1e9bd9de783d5d08271e90545",
+      "hidden": "663cba9e499d3c430ade5442fa1311b6b7485caca5a3804926309957e7fe8b54"
+    },
+    "underpass": {
+      "case": "walk",
+      "pixels": 4904,
+      "visible": "0775d05c15455b19caf3fc65d4ed0cb7c066a987ebaf7aa2ee04468d1d4b5b72",
+      "hidden": "eea245f70d2e361c2456b4e491306575318fd5a45aca481ab52c12ab65b1a791"
+    },
+    "vestibule": {
+      "case": "walk",
+      "pixels": 3241,
+      "visible": "54ee3437898cd472e69a246564b209f441d7c9b0473c2417ead9b720dcda5e90",
+      "hidden": "3511ee5dc68205367bdbe5b010d84e4f3a6b91e27faef56ea7be63be9c1ae0d2"
+    },
+    "watchgate": {
+      "case": "walk",
+      "pixels": 46301,
+      "visible": "ccc02622c53385435eb5d855768d8e0609ecb95e09ac71288156194d4e76f87e",
+      "hidden": "a103d1e60ebda0776246f0b6d827e2d3c04bedd1dfc370307e408615dceaaa3b"
+    },
+    "windpalm_0": {
+      "case": "walk",
+      "pixels": 29657,
+      "visible": "bd93ca8e77c2e11ee5985e5c4ec53c8a0a86da0b3418ba72f75a11a48521f38a",
+      "hidden": "beae00a8b8b4b0f80def33a0b829c05d61da0d07d562ed89851ecb5ceb066bee"
+    },
+    "windpalm_1": {
+      "case": "walk",
+      "pixels": 3269,
+      "visible": "50e56cee8ab6efde5c79faaeb18092b6217048f7b33e5463b35431ae348efdba",
+      "hidden": "cdd6ddcd73c7ef5fbe393234f88f17bdb15ebdbbdef53df4012657285c96ecb9"
+    },
+    "windpalm_2": {
+      "case": "walk",
+      "pixels": 1001,
+      "visible": "cc24a760ddc7201c6ba4b6b5915d9311e3701b16d8746d38ec09f5908fdb3dba",
+      "hidden": "29e2db3f3615c76c110a8c08000a29038475e8adaa0325fbae8325cc898013db"
+    },
+    "wine_cask": {
+      "case": "walk",
+      "pixels": 1341,
+      "visible": "5543e9540dc3c1003dd9dcccb878f937a7605174dd3da9294aaf1a2d29c6c654",
+      "hidden": "2486122ed63934aca4c2dc5b47487dcec0675f4bbd9c96cef6239281d681034b"
+    },
+    "atlas_junk": {
+      "case": "harbour",
+      "pixels": 421,
+      "visible": "3db7156de3fee5723efa17439522978b49c144c08ac19375f562e50d7bf1bc19",
+      "hidden": "40b059fe3cd532536ec50603570d7959d663d8432801fc241f97401e9b0720ad"
+    },
+    "atlas_world": {
+      "case": "harbour",
+      "pixels": 351943,
+      "visible": "3db7156de3fee5723efa17439522978b49c144c08ac19375f562e50d7bf1bc19",
+      "hidden": "f7d7325ff447da87cb46fac52c2a62ed4cff48463466655ee098f51d580d5c60"
+    },
+    "coast_rail": {
+      "case": "harbour",
+      "pixels": 39163,
+      "visible": "3a0ca2001a46f536ff6db9d4f19767cc33e358e92dfee777296f9fe13d494a72",
+      "hidden": "57166e4eb4f6282ff0c28f614c97b440dd9508ab7e5218d847824554aee7c0bd"
+    },
+    "course_barrier": {
+      "case": "coast",
+      "pixels": 199,
+      "visible": "5de80a0ab785937d86c4e8334a62bfbbfbbfe450497bc1b8d686ae21628cbc6e",
+      "hidden": "a288a1738b41be1b900dff724904347dae7be9f11b94861f215a52ea18873f95",
+      "inspection": {
+        "case": "harbour",
+        "pixels": 166495,
+        "visible": "0496a3817263047c703b420a9153d0918af4432e0e9f7ef562329a17e1c7dcfb",
+        "hidden": "e87a4cbd82a133556f87960600db88c2149186178bf0eeb95ef247054eff4335"
+      }
+    },
+    "course_buoy": {
+      "case": "coast",
+      "pixels": 184,
+      "visible": "456207a77b6a64cc3034395b40d5e5d2e580d12570fd574ae559b215e4b7ac76",
+      "hidden": "17e12ef22fc6645705393784b4006608af2d1190e0a69417b9e4c63e442ec3a0",
+      "inspection": {
+        "case": "harbour",
+        "pixels": 76083,
+        "visible": "2a49af682ce514ad12f7f79aaf73840062672881dd35908aa37f3cb7ff8e876d",
+        "hidden": "8dbe22e107b508bcc86c6599f6921dce46b2a2afe820a6a52b1cd7e0309aab07"
+      }
+    },
+    "elm_0": {
+      "case": "harbour",
+      "pixels": 43651,
+      "visible": "3a0ca2001a46f536ff6db9d4f19767cc33e358e92dfee777296f9fe13d494a72",
+      "hidden": "791b2420c80cffe8f5c4d469948120a70b295d8eb3a080e9a90d03263eff594d"
+    },
+    "elm_1": {
+      "case": "harbour",
+      "pixels": 7861,
+      "visible": "3a0ca2001a46f536ff6db9d4f19767cc33e358e92dfee777296f9fe13d494a72",
+      "hidden": "79c6a00c90e3fe9c1d62de1fcc3a81b5de6246bd5eda6f595f294ed331874bb7"
+    },
+    "garden_ball": {
+      "case": "harbour",
+      "pixels": 5526,
+      "visible": "21e6a4cb9e1e71cca4bebc13caa9e4558db57de50c558ce81172e1404f43db55",
+      "hidden": "20e3f5180465cbe5f651bbc9db04278ac9a9b233d42c504e155ec812c0b14ad8"
+    },
+    "garden_koi": {
+      "case": "coast",
+      "pixels": 1470,
+      "visible": "d3a38847ea5364872c4e17c532cc53cf620bed8869ba0ee75c74f1db2b6166db",
+      "hidden": "f2befe790f17d848d560105718fa22ff7d93ad5d5d03ba1288b23690e3747245",
+      "inspection": {
+        "case": "harbour",
+        "pixels": 31848,
+        "visible": "9f7760a28438470353a4c3f7186cb77356ff6d51527511de1276c571bc3879fb",
+        "hidden": "89db3a86ae81309a17ad724cfb2610e321f7765db3319773607cb42c8d4fa380"
+      }
+    },
+    "garden_pavilion": {
+      "case": "harbour",
+      "pixels": 749038,
+      "visible": "dfa19de23d4aa260d6bab8113b8178512b7d779980a9e1f9b67dc5226a9778b6",
+      "hidden": "ee939a2462287120bc0f35ff7d0a513d1d8e61970498696bcf021b12f20996d7"
+    },
+    "moon_bridge": {
+      "case": "coast",
+      "pixels": 1872,
+      "visible": "a120b38e15a55d888eb47df2e610d23041d35a3d9e531fdf03f790ca0d51a1b9",
+      "hidden": "10219b54b13e0da684609b5ea29d70351dd58dd0a184b244eefc4dc9fff925f3",
+      "inspection": {
+        "case": "harbour",
+        "pixels": 47338,
+        "visible": "3a02a004c24f028b09906d4d57b44cde4196d167e35b1682d84254d785015e42",
+        "hidden": "d96d7a40c2439df468762cf6b7f63b5f5f99d9e7737d6cd8e4251f4dcac03a88"
+      }
+    },
+    "oriole": {
+      "case": "coast",
+      "pixels": 2780,
+      "visible": "456207a77b6a64cc3034395b40d5e5d2e580d12570fd574ae559b215e4b7ac76",
+      "hidden": "a7a931654585170d6f11e235db0d856b98abe2a9a1dc2f500daf8cb895d21c98",
+      "inspection": {
+        "case": "harbour",
+        "pixels": 73027,
+        "visible": "65011a020727fc4bec34ca2cca4c5be5d7e868247f915dce0ae220a076c2a0dc",
+        "hidden": "82d2faf10a75e484b326b3fa0310dc6af63a6beea5d277cea4b6adde39bb93e1"
+      }
+    },
+    "pilot_junk": {
+      "case": "harbour",
+      "pixels": 2057,
+      "visible": "6046d090f1de3c9061ce681cf42a717c1fb2a2e5b43c2d049b8ed475658f359d",
+      "hidden": "a9d3e19907dea994354cd9c185a55ea1c260ebc975aa73fcfe26012df1d28471"
+    },
+    "pilot_packet": {
+      "case": "harbour",
+      "pixels": 3616,
+      "visible": "de1ec2f3e0a5e542bd61883c8982508b7a281a615abe349b514158e85da23566",
+      "hidden": "b6a0a0016469d047a220a979963ccaec8dcc574ea81868955e7fd2e4b8da88a8"
+    },
+    "pilot_tug": {
+      "case": "harbour",
+      "pixels": 2241,
+      "visible": "39e569a0570007f78188d653a8d09ca6f55e5bcd98d2286bcdf988964ec0a23f",
+      "hidden": "1290971aee62f1ab576803850c2ef4eb835fcbad67cfe8ee6ebd76b5e0e489ee"
+    },
+    "regatta_flag": {
+      "case": "harbour",
+      "pixels": 5611,
+      "visible": "3a0ca2001a46f536ff6db9d4f19767cc33e358e92dfee777296f9fe13d494a72",
+      "hidden": "843a051662fa4efa828f78e6ad243dd937957370235d5dd9bc306c9c27584ec9"
+    },
+    "saddle_land": {
+      "case": "harbour",
+      "pixels": 808,
+      "visible": "194f6578d93e001989a3bd1fba770afc8726d04ea9d24714a5eb5ab64bb80cb4",
+      "hidden": "b69028910af97c35d7c7e7e4d3c240cfdf81086ebfaa3102ef7c917948ab3408"
+    },
+    "saddle_sea": {
+      "case": "harbour",
+      "pixels": 1520,
+      "visible": "480caf6c34af56590a54d5fc86fb47bab37543a1b054ee8bebed99d31157131c",
+      "hidden": "fe96f6a6eac33e0e2486858b4c31932b83c0f1acf5b00833471aa7091aa2569a"
+    },
+    "saddle_sky": {
+      "case": "harbour",
+      "pixels": 378,
+      "visible": "2ecbd956a0d578810880f7593bbbfb55f035eb337c978c1ed138fc77e4eb07ab",
+      "hidden": "984af5ebe89edce9fe9e69df845a65bb8a34845e3353b7c998f164e90fd889f9"
+    },
+    "signal_tower": {
+      "case": "coast",
+      "pixels": 8391,
+      "visible": "5de80a0ab785937d86c4e8334a62bfbbfbbfe450497bc1b8d686ae21628cbc6e",
+      "hidden": "b297b975d17ff96430e79c4820142ba199afbf4175ba924765cf0aa1e222dab9",
+      "inspection": {
+        "case": "harbour",
+        "pixels": 57562,
+        "visible": "f8bde14d92e07822c3dcb8cddf2fc86d722425cd93d0841115988e0e8940845f",
+        "hidden": "2114a6bd571ad90084765061dd466a40e2a8c94112d74f7b69e692a2a6d6550f"
+      }
+    },
+    "sleeve_red": {
+      "case": "dress",
+      "pixels": 49857,
+      "visible": "30ca79544d32a5781ffb1d6085ffb9c6c932a78e36245c0770620f2592e28786",
+      "hidden": "bda56f3148e1b5410debfee2dbd7e6f3b1dcd3bcfb89afb3db4733a9b6d061ac"
+    },
+    "tidewatch": {
+      "case": "harbour",
+      "pixels": 12408,
+      "visible": "5779d21f0fb9e49c1debf69e2e440c725bc8b2e0bbbaf068bbe15760d94c14cb",
+      "hidden": "be77b1da70c027fe6338f5ab8b7a507bd8ddd43eaa651d168fac6fd47fb369ef"
+    },
+    "windgate": {
+      "case": "harbour",
+      "pixels": 21816,
+      "visible": "3a0ca2001a46f536ff6db9d4f19767cc33e358e92dfee777296f9fe13d494a72",
+      "hidden": "d22a143e649630cba5e7cdd6082858eae1567050864ee9f991be6a5b2a8c7e01"
+    },
+    "sleeve_chase": {
+      "case": "dress",
+      "pixels": 47533,
+      "visible": "f548c711eb8a5f7088346abb7673eab05e2e00296db3a062747d960e2b104db9",
+      "hidden": "a806ea88040a35dc3250ba12b5ba3101bb22c726ed6387e8d6d474333f4c8563"
+    },
+    "sleeve_elaine": {
+      "case": "dress",
+      "pixels": 47290,
+      "visible": "90ed15cf2f3ac4e0012861a46ddf3a0ef3d4d5e2b689222a8ae69c42082492ac",
+      "hidden": "9bf40c92ddb9f675ce5c7a6168058e86a08a6b16a6484d48af1f94f575e09cb2"
+    },
+    "sleeve_green": {
+      "case": "dress",
+      "pixels": 47015,
+      "visible": "efa5e269b69248cc9a4ac24a69ef445c4b5380f1c322deb0767ab54c3d993b62",
+      "hidden": "ce5c0962eb4c72f350c47f3ed34b1df76347558f3d841ebeb92cf0886f181a3b"
+    },
+    "bedroll": {
+      "case": "gear",
+      "pixels": 591,
+      "visible": "2264db6f2e1f8e5dc1433985b8b09e3fc96df02ff985f364969440c0bded9cb2",
+      "hidden": "3552a67579fbe8bd3588303bb4b1ede0973ad758b15b588ccb62b548e7bae8ba"
+    },
+    "canteen": {
+      "case": "gear",
+      "pixels": 672,
+      "visible": "66f8f2c6fb21ad067803c394326e30dadf55ddbe2cac9b6c406bd3772dc7dcad",
+      "hidden": "d693f8c1d427b2d38d0532c10303d579534b0646d99ef36b5dd8b818236d2e89"
+    },
+    "butterfly_0": {
+      "case": "approach",
+      "pixels": 728,
+      "visible": "4670101b11e7719cf7d9e8ed63cd0e0813a40196867d54663a69990e57e5780e",
+      "hidden": "9a8d520f9f4bc258843be8295154aa816659f0ac7d1a7ba15ef297df12ae58d6"
+    },
+    "flight_feathers": {
+      "case": "coast",
+      "pixels": 132,
+      "visible": "b0f81eeac1abcf7c8ed3f1200ce37649ba5ec0d8769038089d933bc7b62731ee",
+      "hidden": "18f8ce3078403fc94819af2317b289f6f6f22fc5f1247b4a495b0fa105304804"
+    },
+    "loft": {
+      "case": "coast",
+      "pixels": 648510,
+      "visible": "48416956fe9644a40b4430e27eb52060226afe4e94cc48501a818698f077497d",
+      "hidden": "d226502a23f62a40ec75193bf76f9f22accf401b2fe4de74675a58d06f014fa1"
+    },
+    "outer_junk": {
+      "case": "coast",
+      "pixels": 1686,
+      "visible": "be5d3f89d71e14b58365554c4eac02b3c577eaf1bd709619fd1187a4711aa0d5",
+      "hidden": "ddc7a85622875ee852690af85bd88713e2a1cf5cc2a799200b06ce340b567c67"
+    },
+    "outer_keep": {
+      "case": "coast",
+      "pixels": 16362,
+      "visible": "a06ecda30eab7e82fa1d538f727d2d531c07a5a350da2afdb2905e13d3bfec10",
+      "hidden": "6a5337eb900c66789daae1c28880594697a55436001fc58ea6837ad605661c43"
+    },
+    "outer_pines": {
+      "case": "coast",
+      "pixels": 10660,
+      "visible": "80996d11a0ba44af07ae38517b4b3ad6786084235ca7be4a345c271aba9027cd",
+      "hidden": "c05fffc9f55ca34ee3ee4220337179b70c6a1af04e6c3f1cb207b986fea180dd"
+    },
+    "outer_town": {
+      "case": "coast",
+      "pixels": 8749,
+      "visible": "bb309fca05e258180a168f11545e7cb398bfa29cfde629ee5b7bbf5316ddf398",
+      "hidden": "4ef6f54afc671f50821eb25baad99f2717594976002c23c22268f17d83baaab9"
+    },
+    "skylark": {
+      "case": "coast",
+      "pixels": 87,
+      "visible": "ebc550123ff16d56e2b0c390c8752b50d6d6fd780c0010f95a16163251e3742a",
+      "hidden": "f6b3dd57f517510d85a11fbe2397d15a62bf5bcbd98bbff67e40d56cb61e28b1"
+    },
+    "fir_1": {
+      "case": "relay",
+      "pixels": 4067,
+      "visible": "3d70db7b500b9b624ff5595dc92d14b5a6232178efc85f11b9950b6eabbb3f15",
+      "hidden": "26a402c6d3ba272986db3e8cf87914b8e5e3aaf0b7496dc0ea8b803826e35992"
+    },
+    "fir_2": {
+      "case": "relay",
+      "pixels": 500,
+      "visible": "4c4923a73f136ba66708d5eaba39870db0914513f199753fe1ea3375f0ae0842",
+      "hidden": "e296b562d6a73d5e40028f062f2afec5a0ee0f43b5375b34b8567293b24e7ff1"
+    },
+    "kite_wings": {
+      "case": "relay",
+      "pixels": 81518,
+      "visible": "1244ba234c520ab02b831a06cf50082079d4dee61491dd30b7e99c922f62adf9",
+      "hidden": "d880c28a17092ce6bb0d8e953656f4ceed2abc1859c67da562691b5e06cfc2fc"
+    },
+    "skimmer": {
+      "case": "relay",
+      "pixels": 13866,
+      "visible": "108143fd7964c08f98caca6ca3b4c891c965ef4035832ff0d564dc6a9104d489",
+      "hidden": "b11574ee3a30ddfd71ce9e4e020faf093805e70a5c4982a1871bd0ea2bd36806"
+    },
+    "curio_01": {
+      "case": "enter",
+      "pixels": 4062,
+      "visible": "b67fafa5b08706a48cd34e4165e0c9ce35865529c5f38e4c3b22188e2ef89893",
+      "hidden": "7551c68611aa4e49ac1bef5b90b181310cd6ec41cdb3a455b5a8b92d929f6767"
+    },
+    "curio_02": {
+      "case": "enter",
+      "pixels": 3273,
+      "visible": "8221a32e683090d0f395b2f55e4ab8de63f9f46d664b6c9b914aede97b7e85c3",
+      "hidden": "c897846647684e146c71fed355f230f095046363c7c7cddf1b5539c17f4fc7fe"
+    },
+    "curio_03": {
+      "case": "enter",
+      "pixels": 3058,
+      "visible": "1dd63dfe5bd9ea3b7b16a7038b8ac7dd022e0cec5d29fc0ff713cc212e4f5464",
+      "hidden": "7f71e7182ddd09fcbdda72dd2efa5eca938845b56bde947f7616476241dfd026"
+    },
+    "curio_04": {
+      "case": "enter",
+      "pixels": 3751,
+      "visible": "d922d4c95323b5f1679757dd11f7050d5eb61856fdd57f88dad31df0ac58a582",
+      "hidden": "e86db13572c21f57a21c292f2fc3ccab86113c2cca72bd8e7a73926f9fb6447c"
+    },
+    "curio_05": {
+      "case": "enter",
+      "pixels": 4128,
+      "visible": "fe6c6f1e0cc2e1fc77231b9970881a45780197bf0db6018224b7c2663b558dec",
+      "hidden": "6b50c99921da86e438685202b1a5ad5fc8ec25f39d96eee6ce7ebdda235847bf"
+    },
+    "curio_06": {
+      "case": "enter",
+      "pixels": 6028,
+      "visible": "8bb2dee86a63b424b05308ae53fc191a5193b37eb7227ae9ef32cf406dfb1b2d",
+      "hidden": "9bb6ed57490a952e721f9ab2cafdfa29a8055bdfdc222744658024923662942d"
+    },
+    "curio_07": {
+      "case": "enter",
+      "pixels": 4136,
+      "visible": "48196e0fa563501de8818c9f8f25cd4ca64bc353fea11fe5700033bb2ee7883e",
+      "hidden": "6e4b439ab6315740653560db845ffdfd8f2a13afa96c3f4eaa5884412a78a17a"
+    },
+    "curio_08": {
+      "case": "enter",
+      "pixels": 953,
+      "visible": "c1183dbcfb118484d5086c08634a51198432886c14190d06aa5d7481e80a5282",
+      "hidden": "49eb33263dbd24d40c41cdfda82365a993732067e670ed5334f2c64fb06f60c2"
+    },
+    "curio_09": {
+      "case": "enter",
+      "pixels": 3287,
+      "visible": "a2c5c5a20e882df2d1ce05261a530fcc54ca2ca9b974398480cd6e0e2378f44d",
+      "hidden": "19e2e0e2a9ddcfdb3b18d24824761d142537ab394637856fea8514d38071f9e0"
+    },
+    "curio_10": {
+      "case": "enter",
+      "pixels": 394,
+      "visible": "ba7b832222956b69d5987af521668a3c3a064f60937fc4e5a18746b88b58b03d",
+      "hidden": "24d394bb9c77220b5ca9bcb4f2d94066d825884f59b3f86ede33015aa765dfdc"
+    },
+    "curio_11": {
+      "case": "enter",
+      "pixels": 4719,
+      "visible": "2a82738a998965b3e74f9b9b37252f367420266ae188abac464e8c4fc804eeb0",
+      "hidden": "ddc59a88ddad2b1e9315e7aa0167737fb9c771d089c36a7ae950978a1b268cac"
+    },
+    "curio_12": {
+      "case": "enter",
+      "pixels": 5252,
+      "visible": "4cbf15d19c5d4aedefb51297337c56a262f3376d09fd717ab3643515beec65a4",
+      "hidden": "45d0bd2f78a2caf6a8fa9defee5c708074c7aafa5ed9d9ab5ab45ef92d80ebfc"
+    },
+    "curio_13": {
+      "case": "enter",
+      "pixels": 4063,
+      "visible": "4b0db229eb0bcbb0cb3d786fcdf365207b57b1f13c1fa641a8a1600a719c8e4a",
+      "hidden": "4e0ef9fe735ca0c4b87bd7c8b6f3626740a74d50ee5102a91a80191153aab8a0"
+    },
+    "curio_14": {
+      "case": "enter",
+      "pixels": 3449,
+      "visible": "1983323ca1539a7f498a9c8218a73fcefe9e3ccc9574e873e5e9c7c672cf563c",
+      "hidden": "0fe347a9fd163abf13b74aa1750eb32737c98f1a9a8a76f13588502bc9b8a6ba"
+    },
+    "curio_15": {
+      "case": "enter",
+      "pixels": 411,
+      "visible": "7bc89469531bf4f3545e70bbd91516ed945bb773ceae606e82236623851c31ad",
+      "hidden": "1deccec7ab7d2364a0d29b989fab7f312ce3ecc084b6ac154e0596854b7a8083"
+    },
+    "curio_16": {
+      "case": "enter",
+      "pixels": 294,
+      "visible": "7e0319c423a88e7b1f2ba5e4221af0f2b7d0c07c7cfe9c15d51edf860e48a89c",
+      "hidden": "b61fd8994c50f5dd8cb8c534c522d8d22c534fd28f5afb6ac5ddb5853b26c448"
+    },
+    "curio_17": {
+      "case": "enter",
+      "pixels": 3320,
+      "visible": "f1c9a645ab90d4903082aed1d02a6992bbf9dcb52c8fd8c5f5ad79dd41dc9880",
+      "hidden": "6a837e1a1780e18183bdcbae5f6fee981360965e32331e5f913ee5c95ab9bc7e"
+    },
+    "curio_18": {
+      "case": "enter",
+      "pixels": 5301,
+      "visible": "c92af308bc7d050b0b7e85ca0beb4a56929942e9a3f22ba1f2a2a2f77c18bf17",
+      "hidden": "c2eca80dd459077c3603e387241c0a488c26f7bd7988b361bdfab026831a4aae"
+    },
+    "exhibit_01": {
+      "case": "enter",
+      "pixels": 2003,
+      "visible": "ed8251fd84e554bbd2d0f5382aac570159e318d74007a604fc6ab66e9609f9c4",
+      "hidden": "92a1b2a1e1a9475d5ddf48cdbbbe009d2487027a2a5aa17121c10ea439be7677"
+    },
+    "exhibit_02": {
+      "case": "enter",
+      "pixels": 1892,
+      "visible": "d7953e9ff8356ab91502f9675b8f9973a417ef55a2c6a96afc8cb9ec2b246f7d",
+      "hidden": "f09b272f44a41a644b0c0e0958a14008a984e2d8d671c7760233c938d987ce03"
+    },
+    "exhibit_03": {
+      "case": "enter",
+      "pixels": 1740,
+      "visible": "996f5870e03bc94783227b346e97a231b61e880e60ae54d96b5a38cae2499821",
+      "hidden": "f4ee375c4d18832a969f85e3e0909adeff08f58ad59e628cf5b34e7189fcfc31"
+    },
+    "exhibit_04": {
+      "case": "enter",
+      "pixels": 2456,
+      "visible": "96030068df6f0ba98d3e8bdb3fbff5df9ae42be2ccae84bb3e27eb30d55e0d47",
+      "hidden": "50af7e9e35da3b2aee575ab685ca4ec8297045bb17aa6c32b4569d9c2c2a3ce0"
+    },
+    "exhibit_05": {
+      "case": "enter",
+      "pixels": 1847,
+      "visible": "62c2b72ab03ea7d1e11c9f6bb6eaa4a4c780dcf900a0fde528d31f5632b74105",
+      "hidden": "1dd548fe418f7983b32a747348170c1bee57711137bd5fe4f3a09d9c913a775b"
+    },
+    "exhibit_06": {
+      "case": "enter",
+      "pixels": 3178,
+      "visible": "5cf21db3e1920e1c5112d233efc1f00d532dd8d68d1d8570a4c5a37e90bfae69",
+      "hidden": "cf6dd71cfef057d37fd25802e399ec390077b054da7d302a9ef68df746a8c728"
+    },
+    "exhibit_07": {
+      "case": "enter",
+      "pixels": 2224,
+      "visible": "cdc4b3e95523a90f7cde8199948c6bdb2fd603aaabd07c8e8897e09d05b7d546",
+      "hidden": "6415ec34962242b5ba19c71923690759e20adb5dd9bcf8c34b65c372724b1dc4"
+    },
+    "exhibit_08": {
+      "case": "enter",
+      "pixels": 1073,
+      "visible": "4cf87c11c32b1141fa3ac779e4403746f075f992414f0c6d90b08d1635c2dab2",
+      "hidden": "1ba6f2550878082c5ec7dc0a30e2a89b3acedea9e12048c1f72fa84a1e32a285"
+    },
+    "exhibit_09": {
+      "case": "enter",
+      "pixels": 1686,
+      "visible": "652c269a0ddc90f6911b805baeb57268ae47190f4c930f3e7036f69cc3b40aef",
+      "hidden": "ed0f566fba6119a8c21639d09fdfe66f1d72804e0f2bd74333def5420b99af22"
+    },
+    "exhibit_11": {
+      "case": "enter",
+      "pixels": 2294,
+      "visible": "4544c0d133eaafd15b405e04758497aed9ad40fdc32edf196a81614c13b48a59",
+      "hidden": "cd438d25c3c71180255092c7950f46c9c59a410c3cf1051159e88af15597653c"
+    },
+    "exhibit_12": {
+      "case": "enter",
+      "pixels": 2129,
+      "visible": "16f3e7cce3cf3b434106f6e9f4ba243b1cd0b3f2d064879989836506bf80f557",
+      "hidden": "a9b56e975476ae4dee72838e750fbc13ac9c5f4b554e8a7d0cb110f716890807"
+    },
+    "exhibit_13": {
+      "case": "enter",
+      "pixels": 497,
+      "visible": "0569d75a4cde9f95efc7894d93455c16fd7987e4fd773abcb3eefdbe57b5d01c",
+      "hidden": "9ad2d90af7bb1adf72753bc84ade48a9ce374b4aca0e43d759760abb33870c69"
+    },
+    "exhibit_14": {
+      "case": "enter",
+      "pixels": 1862,
+      "visible": "09bfa1d0375e8919fa441dba75108d76a789dfd1ab0463d74b4b22c40de8d62d",
+      "hidden": "f1b5705867cee03f014d8cd1b67851f6911ce70070afab436d1a108a70b63cd6"
+    },
+    "exhibit_15": {
+      "case": "enter",
+      "pixels": 1611,
+      "visible": "0011f8e46021dd55ac80a5181a0a01e608a5feceea4c0d395b790a3b151f87d9",
+      "hidden": "df87a541aa04ae199b88392fadd515d47377ca16cd13f13dc9571a4fce223fd0"
+    },
+    "exhibit_16": {
+      "case": "enter",
+      "pixels": 1862,
+      "visible": "09f78d83491e52c61da0553c70298e7ce2f210280c407e930120ec22c9696e9a",
+      "hidden": "44b1a2994da9a50b454b439903f0b96b39bfc92cf35da7890c26ae2c827907ac"
+    },
+    "exhibit_17": {
+      "case": "enter",
+      "pixels": 2366,
+      "visible": "70f43a2751a1266da79ae09852d74a6e094d56a5b1cefdcc0922dc010ce10564",
+      "hidden": "fd09be2748edad78634fb94bdbf0dac170dfda76107b186b1deda059b0337e95"
+    },
+    "exhibit_18": {
+      "case": "enter",
+      "pixels": 782,
+      "visible": "7ca6ed32c2da018df5fde0034e426463509bb4d129db9b423eef9f9335714e52",
+      "hidden": "fbd9d20c35b1874d3e14add8e4a0f2675760c874e14cd1ce11172f01d5efad12"
+    },
+    "gallery": {
+      "case": "enter",
+      "pixels": 416058,
+      "visible": "a6887b12c83c2f1fbdf029ebe8544fc3064a1d8cdcb602bde128c26918622333",
+      "hidden": "96a6e99e2884257f580cc0692875cef6d9f6b80f32190a8687984c4fbf584630"
+    },
+    "herbarium": {
+      "case": "enter",
+      "pixels": 460246,
+      "visible": "200ecc51c78e61523f4db966d5447e1057cdf52c732ab74dfeec8dae02daa24e",
+      "hidden": "93bcd496dd9875c5a21e1adbec2421e1e5d4e1c6fe9d090b1c4fd72a75301f80"
+    },
+    "lodging": {
+      "case": "enter",
+      "pixels": 457710,
+      "visible": "f9d4a0465646a2268e1a7cbd02aa6cc5f47b94760cea70aa81dcec350532a285",
+      "hidden": "dfb67f3f312e5f3b5b2d2828a2b4fa179a8bf196e27f4a13d578e1eb3f08eede"
+    },
+    "park_hall": {
+      "case": "enter",
+      "pixels": 456705,
+      "visible": "aad38680632a49945bbbfe950d2e25db05797dff54d48029aea196d2c89b0efe",
+      "hidden": "1c2d65645c1226908d47007d3522b04ec605108319f9746b0cf39d63f6cf181b"
+    },
+    "rest_pavilion": {
+      "case": "enter",
+      "pixels": 444998,
+      "visible": "7652461ea2d39f687337020144161116a04c15d128683326f0dfdef070dd9529",
+      "hidden": "9776f3ff609a0275c773b611e0bc5bb451be5f4afca64e6986b2e487ef426afd"
+    },
+    "shop_dais": {
+      "case": "enter",
+      "pixels": 1739,
+      "visible": "391e61be18887656f291d2ba738adc925640a328d40cb1281077ed3e65bd3841",
+      "hidden": "f7409584b63e3a7f84d9bcbf2909f85678386e08d7d3a6ae2ed6aa9e6e071022"
+    },
+    "shop_hall": {
+      "case": "enter",
+      "pixels": 461583,
+      "visible": "856e1fba036c6f8ecc33aa66c23742099f3234aba48ecf64ef3bb6f07ed56080",
+      "hidden": "531c35ce7d60c524f4c4b46c0a248db691144896bfa9c91732bd946243c1032d"
+    },
+    "shop_pavilion": {
+      "case": "enter",
+      "pixels": 406097,
+      "visible": "36ae65943c5d4621337095c50dc20f5bdb4cfa2961e251848f267d6da923cbde",
+      "hidden": "61577743d600a879bfb8da4a165ecd8841dd03f5c2074beb179b6e2e8cdef0b6"
+    }
+  }
+}

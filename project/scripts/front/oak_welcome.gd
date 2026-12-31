@@ -73,6 +73,7 @@ var _mon: TextureRect
 var _ball: BallIcon
 var _box: PkDialogBox
 var _skip: = false
+var _studio:Control
 
 
 func _init() -> void :
@@ -128,6 +129,17 @@ func _init() -> void :
 
 
 func _ready() -> void:
+	_studio=preload("res://scripts/coast/intro_studio.gd").new()
+	add_child(_studio)
+	move_child(_box,-1)
+	if _studio.setup(self):
+		for piece in [_blue,_oak,_mon,_ball]:piece.hide()
+		return
+	# Streamed clients may start dialogue before the world pack mounts.
+	# Always retain the original portrait and dialogue fallback.
+	_studio.hide()
+	_studio.queue_free()
+	_studio=null
 	var preview := ModelPreview.new()
 	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mon.add_child(preview)
@@ -150,6 +162,7 @@ func _portrait(path: String, size: Vector2, pos: Vector2) -> TextureRect:
 
 
 func stage(name: String, secs: = 0.45) -> void :
+	if _studio:_studio.compose(name)
 	var st: Dictionary = STAGES[name]
 	var mon_a: float = st.mon_a if _mon_out else 0.0
 	if _stage_tween != null:
@@ -181,6 +194,7 @@ func _send_out_mon() -> void :
 	var to: = MON_POS + MON_SIZE * 0.5
 	_ball.position = BALL_FROM
 	_ball.alpha = 1.0
+	if _studio:_studio.release()
 	Audio.play_exact("sfx/pokemon/ball_throw")
 	var tw: = create_tween()
 	tw.tween_method(_fly_ball.bind(to), 0.0, 1.0, 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -190,6 +204,7 @@ func _send_out_mon() -> void :
 	Audio.cry(MON_SPECIES)
 	_ball.alpha = 0.0
 	_mon_out = true
+	if _studio:_studio.emerge()
 	_mon.modulate.a = 1.0
 	_mon.scale = Vector2(0.25, 0.25)
 	var tw2: = create_tween()
@@ -199,6 +214,7 @@ func _send_out_mon() -> void :
 
 
 func _fly_ball(t: float, to: Vector2) -> void :
+	if _studio:_studio.flight(t)
 	_ball.position = BALL_FROM.lerp(to, t) - Vector2(0, sin(t * PI) * BALL_ARC)
 	_ball.queue_redraw()
 
@@ -217,6 +233,7 @@ func play_finale() -> void :
 	if not _skip:
 		await stage("center")
 		await _say([LINE_FINALE])
+	if _studio:_studio.finish()
 	var tw: = create_tween().set_parallel()
 	tw.tween_property(_oak, "scale", Vector2(0.2, 0.2), 0.6)
 	tw.tween_property(_oak, "modulate:a", 0.0, 0.6)

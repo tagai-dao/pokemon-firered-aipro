@@ -1,0 +1,23 @@
+﻿野餐素材,料理素材,导出时的提示次数,共同的 SHA256
+assets/sprites/picnic/broth.png,assets/ui/cooking/broth.png,4,7f96ec5d3c85092b11dd373fc5609886daa2c825b9c13fdc4fd30ae2f9575c27
+assets/sprites/picnic/curry.png,assets/ui/cooking/curry.png,4,53293213c8f9685c410a5da3a51693f035a8419109244f2a6c635875983843dd
+assets/sprites/picnic/feast.png,assets/ui/cooking/feast.png,4,4ed60cd0a00003dce5b44929de2b6127877c4b8bab624f62d53b7be5cf749480
+assets/sprites/picnic/gratin.png,assets/ui/cooking/gratin.png,4,640f0b24c6b10fc1edc3e8ebac7be9523e2be1453b3eb902d347256913209c25
+assets/sprites/picnic/icons/broth.png,assets/ui/cooking/icons/broth.png,4,6efd31d9b8c735fe4971655d14d81a69ff513b41ec41ac9f49b539e57e1e23ee
+assets/sprites/picnic/icons/curry.png,assets/ui/cooking/icons/curry.png,4,710b89e9b35b82b1d363b85496b3a63e45991ab065fef0dea87621cad016107d
+assets/sprites/picnic/icons/feast.png,assets/ui/cooking/icons/feast.png,4,ac6d20594f706b3b84034bd503470ff113c2cbebe59610647537dac50efa193b
+assets/sprites/picnic/icons/gratin.png,assets/ui/cooking/icons/gratin.png,4,130bfe2ee6cc483da753b7f364146934fab68648c7b137b7c94aeb8a56a6e86b
+assets/sprites/picnic/icons/porridge.png,assets/ui/cooking/icons/porridge.png,4,ab5093223e1b85c5bd5f806a5b516dea6c2f530211ba1f506e33864b3a2b2118
+assets/sprites/picnic/icons/stew.png,assets/ui/cooking/icons/stew.png,4,409b75c7dffa7ff6232fe2fae99e01a5f24997a537cda03883d82d6df5c15b8c
+assets/sprites/picnic/icons/tisane.png,assets/ui/cooking/icons/tisane.png,4,7f89c657344b115ac4f9d142ce5d78f09dd2f17e4197428fdcf5f09b2935b0c5
+assets/sprites/picnic/icons/vegetables.png,assets/ui/cooking/icons/vegetables.png,4,39c5807026e82e5c2b8343acf60b23d13ecd695574b5a9054967963e8c701c24
+assets/sprites/picnic/ingredients/bitter_herbs.png,assets/ui/cooking/ingredients/bitter_herbs.png,4,3b821b029f48be02eebd9b33fe4b69178d58fc5cfb01fba50d8cd0f5e549bc2f
+assets/sprites/picnic/ingredients/honey.png,assets/ui/cooking/ingredients/honey.png,4,43cd3ffe708d6e4be60b9d953a8d2f008ae9eeec9c1595af1a098dd9a1507107
+assets/sprites/picnic/ingredients/milk.png,assets/ui/cooking/ingredients/milk.png,4,644e75bd36a28bcdc0907d22cf6afcb0e173179efd4ece0c621b224802c307bf
+assets/sprites/picnic/ingredients/rice.png,assets/ui/cooking/ingredients/rice.png,4,679e8a400e3536c902e90ff4293f8407541ff327883caf7d61f1cf1a1e44dff5
+assets/sprites/picnic/ingredients/salt.png,assets/ui/cooking/ingredients/salt.png,4,b9b89a1e592963697256e9cc0b02ca2cef90fcd45d8bb0914cb5bdaec6689fd9
+assets/sprites/picnic/ingredients/spices.png,assets/ui/cooking/ingredients/spices.png,4,6b978c05107672582d192b40db4f0c5ede98c9a80c520fa1d6201a6baa4069a7
+assets/sprites/picnic/porridge.png,assets/ui/cooking/porridge.png,4,11e5027adf5676ec1af2f37ee8453d43292367faabba8d1b5b7f2479a6f8a774
+assets/sprites/picnic/stew.png,assets/ui/cooking/stew.png,4,2ccaa62d74f0c4bd905dfcd327d8f3e75573f6c64935fc702005fe7a86994a20
+assets/sprites/picnic/tisane.png,assets/ui/cooking/tisane.png,4,1a5ec5ad26f810969b34b4f3af52b93cd1c1af2c89d800f29c28667e7d0c45e4
+assets/sprites/picnic/vegetables.png,assets/ui/cooking/vegetables.png,4,6bd9e0559e675a5ac3ed4c493a2d1de2623c38c537bf162bc5615cab015dea24

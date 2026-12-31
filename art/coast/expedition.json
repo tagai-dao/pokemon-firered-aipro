@@ -1,0 +1,17 @@
+{
+  "tidewatch": {
+    "parts": 2,
+    "triangles": 4692,
+    "bytes": 252636
+  },
+  "bedroll": {
+    "parts": 1,
+    "triangles": 2084,
+    "bytes": 116640
+  },
+  "canteen": {
+    "parts": 1,
+    "triangles": 460,
+    "bytes": 21792
+  }
+}

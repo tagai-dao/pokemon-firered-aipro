@@ -375,7 +375,8 @@ func _contact_screen() -> Vector2:
 
 
 func _draw() -> void :
-	if _cam() == null or user.sprite == null or _spark_only():
+	# A pending redraw may run after the combatant has left the scene.
+	if not is_instance_valid(user) or not is_instance_valid(user.sprite) or _cam() == null or _spark_only():
 		return
 	var uh: = _hpx(user)
 	var mouth: = _world_to_screen(_origin) if _state != "tell" else _mouth_tell()
@@ -507,7 +508,7 @@ func _strobe(foe: Node3D, col: Color, a: float) -> void :
 
 
 func _draw_additive() -> void :
-	if _state != "tell" or _dash() or _spark == null or user.sprite == null or _cam() == null:
+	if _state != "tell" or _dash() or _spark == null or not is_instance_valid(user) or not is_instance_valid(user.sprite) or _cam() == null:
 		return
 	var pre: = clampf(_t / maxf(windup, 0.001), 0.0, 1.0)
 	var uh: = _hpx(user)

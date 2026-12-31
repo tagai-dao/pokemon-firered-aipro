@@ -58,7 +58,10 @@ func _run() -> void:
 	var east_started := false
 	var started_at := Time.get_ticks_msec()
 	var frame := 0
-	while frame < 60 * 1800 and Time.get_ticks_msec() - started_at < 300000:
+	# Retain the 30-minute simulation ceiling, even during a full mesh audit
+	# that competes for CPU and extends the wall time of the long walk.
+	var wall_limit:=1200000 if _extend_to_route3 else 300000
+	while frame < 60 * 1800 and Time.get_ticks_msec() - started_at < wall_limit:
 		frame += 1
 		await process_frame
 		var dialog = get_first_node_in_group("hud")
@@ -153,10 +156,18 @@ func _run() -> void:
 	var visual_ok: bool = not OS.get_cmdline_user_args().has("models") or (
 		_story_frames > 0 and _players.size() >= 2 and _faults.is_empty())
 	print("STORY ACCEPTANCE full=", complete, " visual=", visual_ok)
+	unload_current_scene()
+	await process_frame
+	await load("res://scripts/async_assets.gd").release_abandoned()
+	await preload("compact.gd").settle(self)
 	quit(0 if complete and visual_ok else 1)
 
 
 func _walk_to_mart(story: Node, game: Node) -> void:
+	var actor: Node3D = game.get_player()
+	if has_group("coast_gallery") and actor and absf(actor.global_position.y)>.1:
+		_faults["rival battle ended on the gallery stairs"] = true
+		printerr("LAB LANDING ",actor.global_position)
 	await story._leave_room("Lab")
 	await story._await_transition()
 	var p: Node3D = game.get_player()

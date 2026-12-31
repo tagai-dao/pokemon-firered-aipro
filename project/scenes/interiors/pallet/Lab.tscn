@@ -19,7 +19,10 @@
 [ext_resource type="Script" path="res://scripts/spawn_point.gd" id="17"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="18"]
 
+[ext_resource type="Script" path="res://scripts/coast/study.gd" id="sash"]
+
 [node name="Lab" type="Node3D" unique_id=1061427655]
+script = ExtResource("sash")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, 0)
 metadata/music = "music/lab"
 metadata/sun_scale = 0.0

@@ -1,0 +1,22 @@
+{
+  "lodging": {
+    "parts": 5,
+    "triangles": 29212,
+    "bytes": 1825392
+  },
+  "herbarium": {
+    "parts": 5,
+    "triangles": 33684,
+    "bytes": 2237292
+  },
+  "loft": {
+    "parts": 5,
+    "triangles": 25936,
+    "bytes": 1784344
+  },
+  "gallery": {
+    "parts": 8,
+    "triangles": 114848,
+    "bytes": 8115180
+  }
+}

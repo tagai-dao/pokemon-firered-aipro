@@ -1,0 +1,42 @@
+{
+  "wine_cask": {
+    "parts": 1,
+    "triangles": 2752,
+    "bytes": 152456
+  },
+  "tangerines": {
+    "parts": 1,
+    "triangles": 7392,
+    "bytes": 440340
+  },
+  "meridian": {
+    "parts": 1,
+    "triangles": 8128,
+    "bytes": 313036
+  },
+  "courier": {
+    "parts": 1,
+    "triangles": 6348,
+    "bytes": 276164
+  },
+  "bench": {
+    "parts": 1,
+    "triangles": 1960,
+    "bytes": 154640
+  },
+  "orchard": {
+    "parts": 1,
+    "triangles": 16452,
+    "bytes": 839768
+  },
+  "grocer": {
+    "parts": 1,
+    "triangles": 15060,
+    "bytes": 860368
+  },
+  "guild": {
+    "parts": 1,
+    "triangles": 11334,
+    "bytes": 662404
+  }
+}

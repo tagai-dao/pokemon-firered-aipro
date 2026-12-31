@@ -1,7 +1,7 @@
 shader_type spatial;
 // Cloud shadows: a large multiply-blended plane just above the ground with depth testing enabled
 // so soft cloud shade glides across terrain without slicing horizontally across tall 3D trees or sky.
-render_mode unshaded, blend_mul, depth_draw_never, cull_disabled;
+render_mode unshaded, fog_disabled, blend_mul, depth_draw_never, cull_disabled;
 
 global uniform vec2 wind_dir;
 global uniform float wind_time;

@@ -229,4 +229,5 @@ func _run() -> void:
 	await _hits_and_switch()
 	_check(results == ["fled"], "trainer fight still active")
 	print("BATTLE PAUSE ", "failed" if failed else "passed")
+	await preload("compact.gd").settle(self)
 	quit(1 if failed else 0)

@@ -53,4 +53,9 @@ func _run() -> void:
 			OS.delay_msec(1)
 	var zone: String = game.event_zone(game.get_player())
 	print("NIGHT PROLOGUE model=", saw_mew, " sprite=", used_sprite, " player_fallback=", player_fallback, " zone=", zone)
+	# Let queued scene loads and dummy audio finish before engine teardown.
+	unload_current_scene()
+	await process_frame
+	await load("res://scripts/async_assets.gd").release_abandoned()
+	await preload("compact.gd").settle(self)
 	quit(0 if saw_mew and not used_sprite and not player_fallback and zone == "bedroom" else 1)

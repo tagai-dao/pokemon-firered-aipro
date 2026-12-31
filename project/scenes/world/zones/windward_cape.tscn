@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/coast/headland.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/spawn_point.gd" id="2"]
+
+[node name="Zone_windward_cape" type="Node3D"]
+script = ExtResource("1")
+zone_id = "windward_cape"
+display_name = "WINDWARD CAPE"
+
+[node name="cape_gate" type="Marker3D" parent="."]
+position = Vector3(23, 0.04, -2)
+script = ExtResource("2")
+facing = 2

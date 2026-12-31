@@ -1,0 +1,92 @@
+{
+  "curio_01": {
+    "parts": 1,
+    "triangles": 3558,
+    "bytes": 195680
+  },
+  "curio_02": {
+    "parts": 1,
+    "triangles": 4708,
+    "bytes": 160016
+  },
+  "curio_03": {
+    "parts": 1,
+    "triangles": 28404,
+    "bytes": 749892
+  },
+  "curio_04": {
+    "parts": 1,
+    "triangles": 3040,
+    "bytes": 113212
+  },
+  "curio_05": {
+    "parts": 1,
+    "triangles": 2360,
+    "bytes": 85028
+  },
+  "curio_06": {
+    "parts": 1,
+    "triangles": 1116,
+    "bytes": 70148
+  },
+  "curio_07": {
+    "parts": 1,
+    "triangles": 6660,
+    "bytes": 276220
+  },
+  "curio_08": {
+    "parts": 2,
+    "triangles": 1010,
+    "bytes": 73708
+  },
+  "curio_09": {
+    "parts": 1,
+    "triangles": 5076,
+    "bytes": 217536
+  },
+  "curio_10": {
+    "parts": 1,
+    "triangles": 7664,
+    "bytes": 338452
+  },
+  "curio_11": {
+    "parts": 1,
+    "triangles": 1996,
+    "bytes": 92636
+  },
+  "curio_12": {
+    "parts": 1,
+    "triangles": 3028,
+    "bytes": 159000
+  },
+  "curio_13": {
+    "parts": 1,
+    "triangles": 8344,
+    "bytes": 271252
+  },
+  "curio_14": {
+    "parts": 1,
+    "triangles": 2832,
+    "bytes": 131184
+  },
+  "curio_15": {
+    "parts": 1,
+    "triangles": 9584,
+    "bytes": 295108
+  },
+  "curio_16": {
+    "parts": 1,
+    "triangles": 5524,
+    "bytes": 169084
+  },
+  "curio_17": {
+    "parts": 1,
+    "triangles": 7040,
+    "bytes": 257384
+  },
+  "curio_18": {
+    "parts": 1,
+    "triangles": 4696,
+    "bytes": 165268
+  }
+}

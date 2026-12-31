@@ -1,0 +1,70 @@
+{
+  "assets": {
+    "prefix": "v0.2.0-tagai-wallet",
+    "manifest": "b5e106739abe7ac46d70efc7321b38ccbaf4f761bc7f9b489ed6083e53444e36",
+    "config": "fd770ed25461974b88acd95ca02a31ed39a3251a3c7601b536e4e892de1f18f8",
+    "web": "6f0475c74ed6db03670b659b01219a1abf9fec0c5d037b422b7105883259e800",
+    "studio": "dist-streamed-0.2.18",
+    "project": "0.2.9",
+    "sizes": {
+      "index.pck": {
+        "manifestBytes": 1026919484,
+        "localBytes": 1272430048,
+        "different": true
+      },
+      "index-boot.pck": {
+        "manifestBytes": 649025331,
+        "localBytes": 668145015,
+        "different": true
+      },
+      "index-world.pck": {
+        "manifestBytes": 140335754,
+        "localBytes": 274954793,
+        "different": true
+      },
+      "index-mobile-boot.pck": {
+        "manifestBytes": 160713107,
+        "localBytes": 178951031,
+        "different": true
+      },
+      "index-mobile-world.pck": {
+        "manifestBytes": 100039690,
+        "localBytes": 233710825,
+        "different": true
+      }
+    },
+    "mismatches": 5
+  },
+  "sqlite": {
+    "files": 12,
+    "tables": 21,
+    "preserved": 6,
+    "history": true
+  },
+  "node": {
+    "tests": 68,
+    "pass": 68,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "saves": {
+    "cloud_saves_test": {
+      "fixture": "b27a5b5bf86dc72d54d12e48ad0bf88a3182aec08247e17e7fbecc9af29202b7",
+      "marker": "RESULT: PASS (0 failure(s))"
+    },
+    "cloud_conflict": {
+      "fixture": "862503762625f9e7047633657409f0ea622ec718b16e47b878c4ebe686776bd5",
+      "marker": "Cloud third-slot discovery, resume, queue retry, conflicts and local recovery: true"
+    },
+    "save_roundtrip": {
+      "fixture": "20fded907fa69ce5949dc82cc2ae4623f452b39562f895499acbff9b4b19ffa6",
+      "marker": "ROUNDTRIP failures=0"
+    }
+  },
+  "checks": {
+    "source": "c513ef154758023dbca4131ae76006863b064559729d9746b094f7f5d3029058",
+    "script": "688ac6f5ac0768c9afab1e5462d910f2ce705ec629877fd5109b28410f22cc48"
+  }
+}

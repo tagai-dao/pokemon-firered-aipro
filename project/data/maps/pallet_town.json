@@ -10,7 +10,8 @@
  "neighbors": [
   "route_1",
   "pallet_woods",
-  "route_21"
+  "route_21",
+  "windward_cape"
  ],
  "paths": [
   [
@@ -1614,66 +1615,6 @@
    "tree_card": "06_chestnut",
    "pos": [
     20.7,
-    -4.6
-   ],
-   "height_m": 1.8,
-   "ordered": true,
-   "border_tree": true,
-   "border_segment": "east",
-   "south_border_trial": false,
-   "border_row": 0.0,
-   "y": 0.0
-  },
-  {
-   "model": "hgss/common/tree",
-   "tree_card": "06_chestnut",
-   "pos": [
-    20.7,
-    -2.9
-   ],
-   "height_m": 1.8,
-   "ordered": true,
-   "border_tree": true,
-   "border_segment": "east",
-   "south_border_trial": false,
-   "border_row": 0.0,
-   "y": 0.0
-  },
-  {
-   "model": "hgss/common/tree",
-   "tree_card": "06_chestnut",
-   "pos": [
-    20.7,
-    -1.2
-   ],
-   "height_m": 1.8,
-   "ordered": true,
-   "border_tree": true,
-   "border_segment": "east",
-   "south_border_trial": false,
-   "border_row": 0.0,
-   "y": 0.0
-  },
-  {
-   "model": "hgss/common/tree",
-   "tree_card": "06_chestnut",
-   "pos": [
-    20.7,
-    0.5
-   ],
-   "height_m": 1.8,
-   "ordered": true,
-   "border_tree": true,
-   "border_segment": "east",
-   "south_border_trial": false,
-   "border_row": 0.0,
-   "y": 0.0
-  },
-  {
-   "model": "hgss/common/tree",
-   "tree_card": "06_chestnut",
-   "pos": [
-    20.7,
     2.2
    ],
    "height_m": 1.8,
@@ -1945,51 +1886,6 @@
    "pos": [
     21.75,
     -5.45
-   ],
-   "height_m": 1.8,
-   "ordered": true,
-   "border_tree": true,
-   "border_segment": "east",
-   "south_border_trial": false,
-   "border_row": 1.0,
-   "y": 0.0
-  },
-  {
-   "model": "hgss/common/tree",
-   "tree_card": "06_chestnut",
-   "pos": [
-    21.75,
-    -3.75
-   ],
-   "height_m": 1.8,
-   "ordered": true,
-   "border_tree": true,
-   "border_segment": "east",
-   "south_border_trial": false,
-   "border_row": 1.0,
-   "y": 0.0
-  },
-  {
-   "model": "hgss/common/tree",
-   "tree_card": "06_chestnut",
-   "pos": [
-    21.75,
-    -2.05
-   ],
-   "height_m": 1.8,
-   "ordered": true,
-   "border_tree": true,
-   "border_segment": "east",
-   "south_border_trial": false,
-   "border_row": 1.0,
-   "y": 0.0
-  },
-  {
-   "model": "hgss/common/tree",
-   "tree_card": "06_chestnut",
-   "pos": [
-    21.75,
-    -0.35
    ],
    "height_m": 1.8,
    "ordered": true,
@@ -22752,7 +22648,13 @@
    20.0,
    -18.0,
    1.0,
-   37.0
+   13.54
+  ],
+  [
+   20.0,
+   0.36,
+   1.0,
+   18.64
   ],
   [
    -21.5,

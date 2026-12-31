@@ -39,6 +39,14 @@ func _run() -> void:
 		await process_frame
 		print("screen y=", y," visible=",lbl.visible)
 		ok = ok and lbl.visible == (y > 5 and y < 715)
+	# The same projected centre should fit a short name, but not a long one.
+	actor.position = Vector3(camera.project_position(Vector2(91,360),6).x, 0, 0)
+	actor.owner_name = ""
+	actor.refresh_label()
+	ok = ok and lbl.visible
+	actor.owner_name = "Researcher"
+	actor.refresh_label()
+	ok = ok and not lbl.visible
 	view.queue_free()
 	await process_frame
 	print("label edges ", "PASS" if ok else "FAIL")

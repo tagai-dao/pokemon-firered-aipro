@@ -45,6 +45,7 @@ func _initialize():
 func floor_puzzle(n):
 	var room = load("res://scenes/interiors/victory_road/VictoryRoad%dF.tscn" % n).instantiate()
 	var puzzle = room.get_node("StrengthPuzzle%dF" % n)
+	puzzle.owner = null
 	room.remove_child(puzzle)
 	root.add_child(puzzle)
 	for node in room.get_children():
@@ -104,5 +105,8 @@ func _run():
 			if p._barrier_closed(Vector2i(tile)):
 				printerr("FAIL barrier ",n,tile)
 				quit(1); return
+		p.free()
 	print("PASS Victory Road reload")
+	await process_frame
+	await preload("compact.gd").settle(self)
 	quit()

@@ -1,0 +1,62 @@
+{
+  "islet_spray": {
+    "parts": 1,
+    "triangles": 456,
+    "bytes": 37732
+  },
+  "islet_limestone": {
+    "parts": 1,
+    "triangles": 1620,
+    "bytes": 94120
+  },
+  "islet_reef": {
+    "parts": 1,
+    "triangles": 592,
+    "bytes": 48624
+  },
+  "islet_rill": {
+    "parts": 1,
+    "triangles": 456,
+    "bytes": 37728
+  },
+  "islet_bastion": {
+    "parts": 1,
+    "triangles": 1620,
+    "bytes": 94112
+  },
+  "islet_shoal": {
+    "parts": 1,
+    "triangles": 592,
+    "bytes": 48628
+  },
+  "windpalm_0": {
+    "parts": 1,
+    "triangles": 5766,
+    "bytes": 286424
+  },
+  "windpalm_1": {
+    "parts": 1,
+    "triangles": 8372,
+    "bytes": 413928
+  },
+  "windpalm_2": {
+    "parts": 1,
+    "triangles": 5658,
+    "bytes": 281896
+  },
+  "beachpea_0": {
+    "parts": 1,
+    "triangles": 2784,
+    "bytes": 130184
+  },
+  "beachpea_1": {
+    "parts": 1,
+    "triangles": 2784,
+    "bytes": 130196
+  },
+  "islet_glow": {
+    "parts": 1,
+    "triangles": 3604,
+    "bytes": 227336
+  }
+}

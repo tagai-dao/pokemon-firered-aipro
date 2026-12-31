@@ -34,3 +34,24 @@ test('two mounted mobile packs support interleaved seeks, short reads and page e
     }
     assert.ok(inflations > 10);
 });
+
+test('mmap beyond the end of a mounted pack passes an empty view to MEMFS', async () => {
+    const window = {};
+    vm.runInNewContext(await readFile(new URL('./public/mobile-pack.js', import.meta.url),'utf8'), {window});
+    let node;
+    let mapped;
+    const fs = {
+        create() { return node = {stream_ops:{}}; },
+        filesystems:{MEMFS:{stream_ops:{mmap(stream, length, position) {
+            mapped = Array.from(stream.node.contents);
+            assert.equal(length, 4);
+            assert.equal(position, 0);
+            return {ptr:123, allocated:true};
+        }}}},
+    };
+    window.aiproMountPack(fs, 'test.pck', {size:3, pages:[{length:3, bytes:Buffer.from([1, 2, 3])}]});
+    const original = node.contents;
+    assert.deepEqual(node.stream_ops.mmap({node}, 4, 5, 0, 0), {ptr:123, allocated:true});
+    assert.deepEqual(mapped, []);
+    assert.equal(node.contents, original);
+});

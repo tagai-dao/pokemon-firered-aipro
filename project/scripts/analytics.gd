@@ -346,7 +346,11 @@ func quit_game() -> void :
 	if _quitting:
 		return
 	_quitting = true
-	SaveGame.save_on_exit()
+	var preview := get_tree().get_first_node_in_group("travel_book")
+	if preview:
+		await preview.finish_preview()
+	else:
+		SaveGame.save_on_exit()
 	_shut = true
 	get_tree().quit()
 

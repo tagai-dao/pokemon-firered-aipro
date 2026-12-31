@@ -1,0 +1,127 @@
+{
+  "row_twin": {
+    "parts": 3,
+    "triangles": 20680,
+    "bytes": 1347792
+  },
+  "row_jade": {
+    "parts": 3,
+    "triangles": 14668,
+    "bytes": 974472
+  },
+  "row_wheat": {
+    "parts": 3,
+    "triangles": 14776,
+    "bytes": 981888
+  },
+  "row_rose": {
+    "parts": 3,
+    "triangles": 17112,
+    "bytes": 1133288
+  },
+  "row_court": {
+    "parts": 3,
+    "triangles": 18568,
+    "bytes": 1225116
+  },
+  "row_book": {
+    "parts": 3,
+    "triangles": 15528,
+    "bytes": 1050920
+  },
+  "exhibit_01": {
+    "parts": 1,
+    "triangles": 192,
+    "bytes": 10228
+  },
+  "exhibit_02": {
+    "parts": 1,
+    "triangles": 3024,
+    "bytes": 129044
+  },
+  "exhibit_03": {
+    "parts": 1,
+    "triangles": 3024,
+    "bytes": 129044
+  },
+  "exhibit_04": {
+    "parts": 1,
+    "triangles": 624,
+    "bytes": 24348
+  },
+  "exhibit_05": {
+    "parts": 1,
+    "triangles": 1380,
+    "bytes": 83756
+  },
+  "exhibit_06": {
+    "parts": 1,
+    "triangles": 216,
+    "bytes": 15128
+  },
+  "exhibit_07": {
+    "parts": 1,
+    "triangles": 1352,
+    "bytes": 51404
+  },
+  "exhibit_08": {
+    "parts": 1,
+    "triangles": 492,
+    "bytes": 39544
+  },
+  "exhibit_09": {
+    "parts": 1,
+    "triangles": 1080,
+    "bytes": 50636
+  },
+  "exhibit_10": {
+    "parts": 1,
+    "triangles": 1152,
+    "bytes": 56468
+  },
+  "exhibit_11": {
+    "parts": 1,
+    "triangles": 696,
+    "bytes": 34140
+  },
+  "exhibit_12": {
+    "parts": 1,
+    "triangles": 912,
+    "bytes": 36880
+  },
+  "exhibit_13": {
+    "parts": 1,
+    "triangles": 792,
+    "bytes": 41344
+  },
+  "exhibit_14": {
+    "parts": 1,
+    "triangles": 876,
+    "bytes": 50060
+  },
+  "exhibit_15": {
+    "parts": 1,
+    "triangles": 1152,
+    "bytes": 48836
+  },
+  "exhibit_16": {
+    "parts": 1,
+    "triangles": 3024,
+    "bytes": 129044
+  },
+  "exhibit_17": {
+    "parts": 1,
+    "triangles": 824,
+    "bytes": 40384
+  },
+  "exhibit_18": {
+    "parts": 1,
+    "triangles": 1080,
+    "bytes": 51716
+  },
+  "watchgate": {
+    "parts": 3,
+    "triangles": 58780,
+    "bytes": 3990452
+  }
+}

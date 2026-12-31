@@ -1,0 +1,62 @@
+{
+  "lane_0": {
+    "parts": 1,
+    "triangles": 10596,
+    "bytes": 633036
+  },
+  "lane_1": {
+    "parts": 1,
+    "triangles": 11216,
+    "bytes": 696156
+  },
+  "lane_2": {
+    "parts": 1,
+    "triangles": 9524,
+    "bytes": 620632
+  },
+  "lane_3": {
+    "parts": 1,
+    "triangles": 8316,
+    "bytes": 527560
+  },
+  "lane_4": {
+    "parts": 1,
+    "triangles": 11940,
+    "bytes": 708492
+  },
+  "lane_5": {
+    "parts": 1,
+    "triangles": 7596,
+    "bytes": 477880
+  },
+  "lane_6": {
+    "parts": 1,
+    "triangles": 9272,
+    "bytes": 601048
+  },
+  "lane_7": {
+    "parts": 1,
+    "triangles": 11264,
+    "bytes": 700764
+  },
+  "lintel_jade": {
+    "parts": 1,
+    "triangles": 204,
+    "bytes": 14612
+  },
+  "lintel_red": {
+    "parts": 1,
+    "triangles": 204,
+    "bytes": 14620
+  },
+  "lintel_indigo": {
+    "parts": 1,
+    "triangles": 204,
+    "bytes": 14620
+  },
+  "lintel_plum": {
+    "parts": 1,
+    "triangles": 204,
+    "bytes": 14620
+  }
+}

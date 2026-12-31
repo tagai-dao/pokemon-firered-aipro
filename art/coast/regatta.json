@@ -1,0 +1,52 @@
+{
+  "moon_bridge": {
+    "parts": 1,
+    "triangles": 16788,
+    "bytes": 1213852
+  },
+  "signal_tower": {
+    "parts": 1,
+    "triangles": 39180,
+    "bytes": 2422976
+  },
+  "oriole": {
+    "parts": 1,
+    "triangles": 6792,
+    "bytes": 472340
+  },
+  "skimmer": {
+    "parts": 1,
+    "triangles": 3416,
+    "bytes": 235792
+  },
+  "kite_wings": {
+    "parts": 1,
+    "triangles": 2896,
+    "bytes": 184072
+  },
+  "windgate": {
+    "parts": 1,
+    "triangles": 18328,
+    "bytes": 1113960
+  },
+  "regatta_flag": {
+    "parts": 1,
+    "triangles": 738,
+    "bytes": 51272
+  },
+  "course_buoy": {
+    "parts": 1,
+    "triangles": 396,
+    "bytes": 21956
+  },
+  "course_barrier": {
+    "parts": 1,
+    "triangles": 144,
+    "bytes": 12400
+  },
+  "coast_rail": {
+    "parts": 1,
+    "triangles": 60,
+    "bytes": 5828
+  }
+}

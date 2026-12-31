@@ -129,6 +129,14 @@ wind_time={
 "type": "float",
 "value": 0.0
 }
+meadow_center={
+"type": "vec3",
+"value": Vector3(0, -100, 0)
+}
+meadow_friend={
+"type": "vec3",
+"value": Vector3(0, -100, 0)
+}
 main_cam_pos={
 "type": "vec3",
 "value": Vector3(0, 0, 0)

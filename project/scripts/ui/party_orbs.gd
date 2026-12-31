@@ -98,14 +98,21 @@ func _ready() -> void :
 
 
 func _rebuild() -> void :
+	_sync_slots()
+	size = panel_size()
+	custom_minimum_size = size
+	queue_redraw()
+
+
+func _sync_slots() -> void:
+	# Party edits can precede the notification by a frame during a switch.
 	var n: = mini(Game.party.size(), 6)
+	if n == _orbs.size():
+		return
 	_orbs.resize(n)
 	for i in n:
 		if _orbs[i] == null:
 			_orbs[i] = {"hp": 1.0, "hp_shown": 1.0, "flash": 0.0}
-	size = panel_size()
-	custom_minimum_size = size
-	queue_redraw()
 
 
 
@@ -215,6 +222,7 @@ func _process(delta: float) -> void :
 
 
 func _refresh(delta: float) -> void :
+	_sync_slots()
 	for i in _orbs.size():
 		var o: Dictionary = _orbs[i]
 		var mon = Game.party[i]
@@ -254,6 +262,7 @@ func _gui_input(e: InputEvent) -> void :
 
 
 func _draw() -> void :
+	_sync_slots()
 	var k: = scale_factor()
 	var sb: = UiKit.pill(Color(UiKit.SLATE_900, panel_alpha()), Color(Color.WHITE, 0.18), 14)
 	sb.set_border_width_all(1)

@@ -1,0 +1,52 @@
+{
+  "sea_cavern": {
+    "parts": 4,
+    "triangles": 7107,
+    "bytes": 570264
+  },
+  "camellia_0": {
+    "parts": 1,
+    "triangles": 4063,
+    "bytes": 333276
+  },
+  "chalk_0": {
+    "parts": 1,
+    "triangles": 952,
+    "bytes": 77432
+  },
+  "basalt_0": {
+    "parts": 1,
+    "triangles": 748,
+    "bytes": 61960
+  },
+  "camellia_1": {
+    "parts": 1,
+    "triangles": 4063,
+    "bytes": 333288
+  },
+  "chalk_1": {
+    "parts": 1,
+    "triangles": 1088,
+    "bytes": 88336
+  },
+  "basalt_1": {
+    "parts": 1,
+    "triangles": 682,
+    "bytes": 56596
+  },
+  "camellia_2": {
+    "parts": 1,
+    "triangles": 4211,
+    "bytes": 339072
+  },
+  "chalk_2": {
+    "parts": 1,
+    "triangles": 1173,
+    "bytes": 95148
+  },
+  "basalt_2": {
+    "parts": 1,
+    "triangles": 847,
+    "bytes": 70008
+  }
+}

@@ -1,0 +1,177 @@
+﻿工程内模型,字节,Godot 导入源校验,加载过的测试数,成功加载记录对应的测试（包含预加载，不等同于可见）
+project/assets/coast/academy.glb,2718072,一致,14,blocks | board-ride | lagoon | lagoon-gl | metro | rider | rider-gl | road-doors | stone | stone-gl | views | wayside | wild | wild-gl
+project/assets/coast/ajisai.glb,768532,一致,23,arm | atlas | board-ride | book | cape | doors | garden | hands | interrupt | juice-gl | metro | relay | relay-gl | rider | stone | stone-gl | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl
+project/assets/coast/ajisai_near.glb,1849820,一致,23,arm | atlas | board-ride | book | cape | doors | garden | hands | interrupt | juice-gl | metro | relay | relay-gl | rider | stone | stone-gl | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl
+project/assets/coast/andone.glb,168584,一致,34,arm | atlas | beacon | beacon-gl | blocks | board-ride | book | cape | cavern | directory | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | pilot | pilot-gl | relay | relay-gl | rider | rider-gl | road-doors | stone | stone-gl | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl
+project/assets/coast/apricot.glb,2497200,一致,21,beacon | beacon-gl | blocks | board-ride | book | cavern | directory | lagoon | lagoon-gl | metro | pilot | pilot-gl | rider | rider-gl | road-doors | stone | stone-gl | views | wayside | wild | wild-gl
+project/assets/coast/arena.glb,2887056,一致,22,atlas | beacon | beacon-gl | blocks | board-ride | book | cavern | directory | lagoon | lagoon-gl | metro | pilot | pilot-gl | rider | rider-gl | road-doors | stone | stone-gl | views | wayside | wild | wild-gl
+project/assets/coast/atlas_junk.glb,15736,一致,8,atlas | atlas-gl | layout | scripts | town-map | town-map-gl | wild | wild-gl
+project/assets/coast/atlas_world.glb,12519052,一致,8,atlas | atlas-gl | layout | scripts | town-map | town-map-gl | wild | wild-gl
+project/assets/coast/basalt_0.glb,61960,一致,5,cavern | metro | pilot | pilot-gl | views
+project/assets/coast/basalt_1.glb,56596,一致,5,cavern | metro | pilot | pilot-gl | views
+project/assets/coast/basalt_2.glb,70008,一致,5,cavern | metro | pilot | pilot-gl | views
+project/assets/coast/beachpea_0.glb,130184,一致,24,arm | blocks | board-ride | book | cape | cavern | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | relay | relay-gl | rider | rider-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/beachpea_1.glb,130196,一致,24,arm | blocks | board-ride | book | cape | cavern | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | relay | relay-gl | rider | rider-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/bedroll.glb,116640,一致,36,arm | atlas | beacon | beacon-gl | blocks | board-ride | book | cape | cavern | directory | doors | garden | hands | juice-gl | lagoon | lagoon-gl | metro | pilot | pilot-gl | relay | relay-gl | rider | rider-gl | road-doors | rooms | services | stone | stone-gl | story | town-map | views | watch-green | wayside | wild | wild-gl | workshops
+project/assets/coast/bench.glb,154640,一致,34,arm | atlas | beacon | beacon-gl | blocks | board-ride | book | cape | cavern | directory | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | pilot | pilot-gl | relay | relay-gl | rider | rider-gl | road-doors | stone | stone-gl | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl
+project/assets/coast/butterfly_0.glb,6224,一致,5,book | cape | doors | juice-gl | views
+project/assets/coast/butterfly_1.glb,6232,一致,5,book | cape | doors | juice-gl | views
+project/assets/coast/butterfly_2.glb,6232,一致,5,book | cape | doors | juice-gl | views
+project/assets/coast/camellia_0.glb,333276,一致,5,cavern | metro | stone | stone-gl | views
+project/assets/coast/camellia_1.glb,333288,一致,5,cavern | metro | stone | stone-gl | views
+project/assets/coast/camellia_2.glb,339072,一致,5,cavern | metro | stone | stone-gl | views
+project/assets/coast/canteen.glb,21792,一致,36,arm | atlas | beacon | beacon-gl | blocks | board-ride | book | cape | cavern | directory | doors | garden | hands | juice-gl | lagoon | lagoon-gl | metro | pilot | pilot-gl | relay | relay-gl | rider | rider-gl | road-doors | rooms | services | stone | stone-gl | story | town-map | views | watch-green | wayside | wild | wild-gl | workshops
+project/assets/coast/chalk_0.glb,77432,一致,20,atlas | beacon | beacon-gl | blocks | board-ride | book | cavern | lagoon | lagoon-gl | metro | pilot | pilot-gl | rider | rider-gl | road-doors | stone | views | wayside | wild | wild-gl
+project/assets/coast/chalk_1.glb,88336,一致,20,atlas | beacon | beacon-gl | blocks | board-ride | book | cavern | lagoon | lagoon-gl | metro | pilot | pilot-gl | rider | rider-gl | road-doors | stone | views | wayside | wild | wild-gl
+project/assets/coast/chalk_2.glb,95148,一致,21,atlas | beacon | beacon-gl | blocks | board-ride | book | cavern | lagoon | lagoon-gl | metro | pilot | pilot-gl | rider | rider-gl | road-doors | stone | stone-gl | views | wayside | wild | wild-gl
+project/assets/coast/citrus_bar.glb,2942744,一致,5,book | cape | doors | juice-gl | views
+project/assets/coast/clinic.glb,2367940,一致,22,atlas | beacon | beacon-gl | blocks | board-ride | book | cavern | directory | lagoon | lagoon-gl | metro | pilot | pilot-gl | rider | rider-gl | road-doors | stone | stone-gl | views | wayside | wild | wild-gl
+project/assets/coast/coast_rail.glb,5828,一致,7,book | cape | doors | juice-gl | relay | relay-gl | views
+project/assets/coast/courier.glb,276164,一致,20,arm | board-ride | book | cape | doors | garden | hands | interrupt | juice-gl | metro | relay | relay-gl | road-doors | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl
+project/assets/coast/course_barrier.glb,12400,一致,3,book | relay | relay-gl
+project/assets/coast/course_buoy.glb,21956,一致,3,book | relay | relay-gl
+project/assets/coast/crane.glb,3592284,一致,14,beacon | beacon-gl | blocks | book | directory | metro | pilot | pilot-gl | road-doors | stone | stone-gl | views | wayside | wild
+project/assets/coast/curio_01.glb,195680,一致,3,blocks | directory | workshops
+project/assets/coast/curio_02.glb,160016,一致,1,workshops
+project/assets/coast/curio_03.glb,749892,一致,1,workshops
+project/assets/coast/curio_04.glb,113212,一致,1,workshops
+project/assets/coast/curio_05.glb,85028,一致,1,workshops
+project/assets/coast/curio_06.glb,70148,一致,1,workshops
+project/assets/coast/curio_07.glb,276220,一致,1,workshops
+project/assets/coast/curio_08.glb,73708,一致,2,services | workshops
+project/assets/coast/curio_09.glb,217536,一致,1,workshops
+project/assets/coast/curio_10.glb,338452,一致,3,blocks | directory | workshops
+project/assets/coast/curio_11.glb,92636,一致,1,workshops
+project/assets/coast/curio_12.glb,159000,一致,1,workshops
+project/assets/coast/curio_13.glb,271252,一致,1,workshops
+project/assets/coast/curio_14.glb,131184,一致,1,workshops
+project/assets/coast/curio_15.glb,295108,一致,1,workshops
+project/assets/coast/curio_16.glb,169084,一致,3,blocks | directory | workshops
+project/assets/coast/curio_17.glb,257384,一致,1,workshops
+project/assets/coast/curio_18.glb,165268,一致,2,directory | workshops
+project/assets/coast/dawnmarket.glb,1704972,一致,3,road-doors | wayside | wild
+project/assets/coast/elm_0.glb,75552,一致,38,arm | atlas | beacon | beacon-gl | blocks | board-ride | book | cape | cavern | directory | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | pilot | pilot-gl | relay | relay-gl | rider | rider-gl | road-doors | rooms | services | stone | stone-gl | story | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl | workshops
+project/assets/coast/elm_1.glb,18944,一致,34,arm | atlas | beacon | beacon-gl | blocks | board-ride | book | cape | cavern | directory | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | pilot | pilot-gl | relay | relay-gl | rider | rider-gl | road-doors | stone | stone-gl | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl
+project/assets/coast/elm_2.glb,10532,一致,34,arm | atlas | beacon | beacon-gl | blocks | board-ride | book | cape | cavern | directory | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | pilot | pilot-gl | relay | relay-gl | rider | rider-gl | road-doors | stone | stone-gl | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl
+project/assets/coast/emporium.glb,4344908,一致,7,blocks | directory | metro | stone | views | wayside | wild
+project/assets/coast/exhibit_01.glb,10228,一致,8,blocks | directory | metro | stone | views | wayside | wild | workshops
+project/assets/coast/exhibit_02.glb,129044,一致,8,blocks | directory | metro | stone | views | wayside | wild | workshops
+project/assets/coast/exhibit_03.glb,129044,一致,8,blocks | directory | metro | stone | views | wayside | wild | workshops
+project/assets/coast/exhibit_04.glb,24348,一致,8,blocks | directory | metro | stone | views | wayside | wild | workshops
+project/assets/coast/exhibit_05.glb,83756,一致,8,blocks | directory | metro | stone | views | wayside | wild | workshops
+project/assets/coast/exhibit_06.glb,15128,一致,8,blocks | directory | metro | stone | views | wayside | wild | workshops
+project/assets/coast/exhibit_07.glb,51404,一致,8,blocks | directory | metro | stone | views | wayside | wild | workshops
+project/assets/coast/exhibit_08.glb,39544,一致,8,blocks | directory | metro | stone | views | wayside | wild | workshops
+project/assets/coast/exhibit_09.glb,50636,一致,8,blocks | directory | metro | stone | views | wayside | wild | workshops
+project/assets/coast/exhibit_10.glb,56468,一致,8,blocks | directory | metro | stone | views | wayside | wild | workshops
+project/assets/coast/exhibit_11.glb,34140,一致,8,blocks | directory | metro | stone | views | wayside | wild | workshops
+project/assets/coast/exhibit_12.glb,36880,一致,8,blocks | directory | metro | stone | views | wayside | wild | workshops
+project/assets/coast/exhibit_13.glb,41344,一致,8,blocks | directory | metro | stone | views | wayside | wild | workshops
+project/assets/coast/exhibit_14.glb,50060,一致,8,blocks | directory | metro | stone | views | wayside | wild | workshops
+project/assets/coast/exhibit_15.glb,48836,一致,8,blocks | directory | metro | stone | views | wayside | wild | workshops
+project/assets/coast/exhibit_16.glb,129044,一致,8,blocks | directory | metro | stone | views | wayside | wild | workshops
+project/assets/coast/exhibit_17.glb,40384,一致,8,blocks | directory | metro | stone | views | wayside | wild | workshops
+project/assets/coast/exhibit_18.glb,51716,一致,8,blocks | directory | metro | stone | views | wayside | wild | workshops
+project/assets/coast/fir_0.glb,78756,一致,38,arm | atlas | beacon | beacon-gl | blocks | board-ride | book | cape | cavern | directory | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | pilot | pilot-gl | relay | relay-gl | rider | rider-gl | road-doors | rooms | services | stone | stone-gl | story | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl | workshops
+project/assets/coast/fir_1.glb,34808,一致,34,arm | atlas | beacon | beacon-gl | blocks | board-ride | book | cape | cavern | directory | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | pilot | pilot-gl | relay | relay-gl | rider | rider-gl | road-doors | stone | stone-gl | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl
+project/assets/coast/fir_2.glb,7036,一致,34,arm | atlas | beacon | beacon-gl | blocks | board-ride | book | cape | cavern | directory | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | pilot | pilot-gl | relay | relay-gl | rider | rider-gl | road-doors | stone | stone-gl | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl
+project/assets/coast/flight_feathers.glb,3004,一致,5,book | cape | doors | juice-gl | views
+project/assets/coast/gallery.glb,8115180,一致,3,doors | rooms | story
+project/assets/coast/garden_ball.glb,210640,一致,43,arm | atlas | beacon | beacon-gl | blocks | board-ride | book | cape | cavern | court | directory | doors | garden | garden-gl | garden-lens | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | pilot | pilot-gl | relay | relay-gl | rider | rider-gl | road-doors | rooms | scripts | services | stone | stone-gl | story | title | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl | workshops
+project/assets/coast/garden_koi.glb,12048,一致,43,arm | atlas | beacon | beacon-gl | blocks | board-ride | book | cape | cavern | court | directory | doors | garden | garden-gl | garden-lens | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | pilot | pilot-gl | relay | relay-gl | rider | rider-gl | road-doors | rooms | scripts | services | stone | stone-gl | story | title | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl | workshops
+project/assets/coast/garden_pavilion.glb,8112288,一致,43,arm | atlas | beacon | beacon-gl | blocks | board-ride | book | cape | cavern | court | directory | doors | garden | garden-gl | garden-lens | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | pilot | pilot-gl | relay | relay-gl | rider | rider-gl | road-doors | rooms | scripts | services | stone | stone-gl | story | title | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl | workshops
+project/assets/coast/grocer.glb,860368,一致,21,atlas | beacon | beacon-gl | blocks | board-ride | book | cavern | lagoon | lagoon-gl | metro | pilot | pilot-gl | rider | rider-gl | road-doors | stone | stone-gl | views | wayside | wild | wild-gl
+project/assets/coast/guild.glb,662404,一致,6,metro | stone | stone-gl | views | wayside | wild
+project/assets/coast/guildhall.glb,1962516,一致,22,atlas | beacon | beacon-gl | blocks | board-ride | book | cavern | directory | lagoon | lagoon-gl | metro | pilot | pilot-gl | rider | rider-gl | road-doors | stone | stone-gl | views | wayside | wild | wild-gl
+project/assets/coast/harbour_beacon.glb,4847960,一致,11,beacon | beacon-gl | book | metro | pilot | pilot-gl | road-doors | stone | views | wayside | wild
+project/assets/coast/herbarium.glb,2237292,一致,2,doors | rooms
+project/assets/coast/herbmarket.glb,1686828,一致,3,road-doors | wayside | wild
+project/assets/coast/islet_bastion.glb,94112,一致,24,arm | blocks | board-ride | book | cape | cavern | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | relay | relay-gl | rider | rider-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/islet_glow.glb,227336,一致,24,arm | blocks | board-ride | book | cape | cavern | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | relay | relay-gl | rider | rider-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/islet_limestone.glb,94120,一致,24,arm | blocks | board-ride | book | cape | cavern | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | relay | relay-gl | rider | rider-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/islet_reef.glb,48624,一致,24,arm | blocks | board-ride | book | cape | cavern | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | relay | relay-gl | rider | rider-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/islet_rill.glb,37728,一致,24,arm | blocks | board-ride | book | cape | cavern | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | relay | relay-gl | rider | rider-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/islet_shoal.glb,48628,一致,24,arm | blocks | board-ride | book | cape | cavern | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | relay | relay-gl | rider | rider-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/islet_spray.glb,37732,一致,24,arm | blocks | board-ride | book | cape | cavern | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | relay | relay-gl | rider | rider-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/kite_wings.glb,184072,一致,3,book | relay | relay-gl
+project/assets/coast/lab_board.glb,49536,一致,18,arm | board-ride | book | cape | doors | garden | hands | interrupt | juice-gl | metro | relay | relay-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/lane_0.glb,633036,一致,4,metro | stone | stone-gl | views
+project/assets/coast/lane_1.glb,696156,一致,4,metro | stone | stone-gl | views
+project/assets/coast/lane_2.glb,620632,一致,4,metro | stone | stone-gl | views
+project/assets/coast/lane_3.glb,527560,一致,4,metro | stone | stone-gl | views
+project/assets/coast/lane_4.glb,708492,一致,4,metro | stone | stone-gl | views
+project/assets/coast/lane_5.glb,477880,一致,4,metro | stone | stone-gl | views
+project/assets/coast/lane_6.glb,601048,一致,4,metro | stone | stone-gl | views
+project/assets/coast/lane_7.glb,700764,一致,4,metro | stone | stone-gl | views
+project/assets/coast/letterbox.glb,63760,一致,18,arm | board-ride | book | cape | doors | garden | hands | interrupt | juice-gl | metro | relay | relay-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/lintel_indigo.glb,14620,一致,22,atlas | beacon | beacon-gl | blocks | board-ride | book | cavern | directory | lagoon | lagoon-gl | metro | pilot | pilot-gl | rider | rider-gl | road-doors | stone | stone-gl | views | wayside | wild | wild-gl
+project/assets/coast/lintel_jade.glb,14612,一致,16,atlas | blocks | board-ride | directory | lagoon | lagoon-gl | metro | rider | rider-gl | road-doors | stone | stone-gl | views | wayside | wild | wild-gl
+project/assets/coast/lintel_plum.glb,14620,一致,21,beacon | beacon-gl | blocks | board-ride | book | cavern | directory | lagoon | lagoon-gl | metro | pilot | pilot-gl | rider | rider-gl | road-doors | stone | stone-gl | views | wayside | wild | wild-gl
+project/assets/coast/lintel_red.glb,14620,一致,22,atlas | beacon | beacon-gl | blocks | board-ride | book | cavern | directory | lagoon | lagoon-gl | metro | pilot | pilot-gl | rider | rider-gl | road-doors | stone | stone-gl | views | wayside | wild | wild-gl
+project/assets/coast/listening_pavilion.glb,1837560,一致,5,book | cape | doors | juice-gl | views
+project/assets/coast/lodging.glb,1825392,一致,2,doors | rooms
+project/assets/coast/loft.glb,1784344,一致,2,doors | rooms
+project/assets/coast/loggia.glb,2170956,一致,22,atlas | beacon | beacon-gl | blocks | board-ride | book | cavern | directory | lagoon | lagoon-gl | metro | pilot | pilot-gl | rider | rider-gl | road-doors | stone | stone-gl | views | wayside | wild | wild-gl
+project/assets/coast/meridian.glb,313036,一致,19,arm | board-ride | book | cape | cavern | doors | garden | hands | interrupt | juice-gl | metro | relay | relay-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/moon_bridge.glb,1213852,一致,3,book | relay | relay-gl
+project/assets/coast/moon_gate.glb,2009508,一致,5,book | cape | doors | juice-gl | views
+project/assets/coast/museum.glb,2794920,一致,8,atlas | board-ride | metro | rider | stone | views | wayside | wild
+project/assets/coast/observatory.glb,3869436,一致,19,arm | board-ride | book | cape | cavern | doors | garden | hands | interrupt | juice-gl | metro | relay | relay-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/observatory_porch.glb,597392,一致,19,arm | board-ride | book | cape | cavern | doors | garden | hands | interrupt | juice-gl | metro | relay | relay-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/orchard.glb,839768,一致,22,atlas | beacon | beacon-gl | blocks | board-ride | book | cavern | directory | lagoon | lagoon-gl | metro | pilot | pilot-gl | rider | rider-gl | road-doors | stone | stone-gl | views | wayside | wild | wild-gl
+project/assets/coast/oriole.glb,472340,一致,7,book | cape | doors | juice-gl | relay | relay-gl | views
+project/assets/coast/outer_junk.glb,49124,一致,20,arm | blocks | board-ride | book | cavern | garden | juice-gl | lagoon | lagoon-gl | metro | relay | relay-gl | rider | rider-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/outer_keep.glb,503216,一致,20,arm | blocks | board-ride | book | cavern | garden | juice-gl | lagoon | lagoon-gl | metro | relay | relay-gl | rider | rider-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/outer_pines.glb,272632,一致,20,arm | blocks | board-ride | book | cavern | garden | juice-gl | lagoon | lagoon-gl | metro | relay | relay-gl | rider | rider-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/outer_town.glb,507480,一致,20,arm | blocks | board-ride | book | cavern | garden | juice-gl | lagoon | lagoon-gl | metro | relay | relay-gl | rider | rider-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/pagoda.glb,5043348,一致,6,blocks | cavern | metro | road-doors | views | wayside
+project/assets/coast/park_hall.glb,2198544,一致,1,blocks
+project/assets/coast/pier.glb,23476,一致,18,arm | board-ride | book | cape | doors | garden | hands | interrupt | juice-gl | metro | relay | relay-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/pilot_junk.glb,384800,一致,3,pilot | pilot-gl | scripts
+project/assets/coast/pilot_packet.glb,356864,一致,3,pilot | pilot-gl | scripts
+project/assets/coast/pilot_station.glb,289548,一致,50,arm | atlas | atlas-gl | beacon | beacon-gl | blocks | board-ride | book | cape | cavern | court | directory | doors | endurance | faces | gallop | garden | garden-gl | garden-lens | hands | interrupt | juice-gl | lagoon | lagoon-gl | layout | metro | physics | pilot | pilot-gl | relay | relay-gl | rider | rider-gl | road-doors | rooms | scripts | services | stone | stone-gl | story | title | town-map | town-map-gl | views | watch-chase | watch-green | wayside | wild | wild-gl | workshops
+project/assets/coast/pilot_tug.glb,363668,一致,3,pilot | pilot-gl | scripts
+project/assets/coast/posthouse.glb,1412100,一致,9,atlas | blocks | metro | road-doors | stone | stone-gl | views | wayside | wild
+project/assets/coast/qing.glb,5349236,一致,21,arm | board-ride | book | cape | doors | garden | hands | interrupt | juice-gl | metro | relay | relay-gl | stone | stone-gl | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl
+project/assets/coast/qing_porch.glb,60164,一致,21,arm | board-ride | book | cape | doors | garden | hands | interrupt | juice-gl | metro | relay | relay-gl | stone | stone-gl | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl
+project/assets/coast/rail.glb,94172,一致,18,arm | board-ride | book | cape | doors | garden | hands | interrupt | juice-gl | metro | relay | relay-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/ranger.glb,3324676,一致,6,blocks | metro | road-doors | views | wayside | wild
+project/assets/coast/regatta_flag.glb,51272,一致,7,book | cape | doors | juice-gl | relay | relay-gl | views
+project/assets/coast/rest_pavilion.glb,2764796,一致,1,services
+project/assets/coast/row_book.glb,1050920,一致,7,blocks | directory | metro | stone | views | wayside | wild
+project/assets/coast/row_court.glb,1225116,一致,7,blocks | directory | metro | stone | views | wayside | wild
+project/assets/coast/row_jade.glb,974472,一致,7,blocks | directory | metro | stone | views | wayside | wild
+project/assets/coast/row_rose.glb,1133288,一致,7,blocks | directory | metro | stone | views | wayside | wild
+project/assets/coast/row_twin.glb,1347792,一致,7,blocks | directory | metro | stone | views | wayside | wild
+project/assets/coast/row_wheat.glb,981888,一致,7,blocks | directory | metro | stone | views | wayside | wild
+project/assets/coast/saddle_land.glb,195408,一致,3,board-ride | gallop | rider
+project/assets/coast/saddle_sea.glb,195392,一致,6,lagoon | lagoon-gl | rider | rider-gl | wild | wild-gl
+project/assets/coast/saddle_sky.glb,195404,一致,2,board-ride | rider
+project/assets/coast/sea_cavern.glb,570264,一致,11,blocks | cavern | lagoon | lagoon-gl | metro | rider | rider-gl | views | wayside | wild | wild-gl
+project/assets/coast/seal_station.glb,66520,一致,5,book | cape | doors | juice-gl | views
+project/assets/coast/shop_dais.glb,105348,一致,3,blocks | directory | workshops
+project/assets/coast/shop_hall.glb,2936480,一致,3,blocks | directory | workshops
+project/assets/coast/shop_pavilion.glb,2591952,一致,1,services
+project/assets/coast/signal_tower.glb,2422976,一致,7,book | cape | doors | juice-gl | relay | relay-gl | views
+project/assets/coast/skimmer.glb,235792,一致,3,book | relay | relay-gl
+project/assets/coast/skylark.glb,5908,一致,5,book | cape | doors | juice-gl | views
+project/assets/coast/skywatch.glb,4036384,一致,4,road-doors | wayside | wild | wild-gl
+project/assets/coast/sleeve_chase.glb,267964,一致,1,watch-chase
+project/assets/coast/sleeve_elaine.glb,285176,一致,1,arm
+project/assets/coast/sleeve_green.glb,742964,一致,1,watch-green
+project/assets/coast/sleeve_red.glb,288392,一致,5,cape | garden | relay | relay-gl | town-map
+project/assets/coast/song.glb,3518576,一致,32,arm | atlas | beacon | beacon-gl | blocks | board-ride | book | cape | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | pilot | pilot-gl | relay | relay-gl | rider | rider-gl | road-doors | stone | stone-gl | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl
+project/assets/coast/song_porch.glb,87884,一致,32,arm | atlas | beacon | beacon-gl | blocks | board-ride | book | cape | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | pilot | pilot-gl | relay | relay-gl | rider | rider-gl | road-doors | stone | stone-gl | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl
+project/assets/coast/tangerines.glb,440340,一致,12,beacon | beacon-gl | book | metro | pilot | pilot-gl | road-doors | stone | stone-gl | views | wayside | wild
+project/assets/coast/teahouse.glb,2554972,一致,12,atlas | blocks | board-ride | cavern | metro | rider | road-doors | stone | stone-gl | views | wayside | wild
+project/assets/coast/tidewatch.glb,252636,一致,38,arm | atlas | beacon | beacon-gl | blocks | board-ride | book | cape | cavern | directory | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | pilot | pilot-gl | relay | relay-gl | rider | rider-gl | road-doors | rooms | services | stone | stone-gl | story | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl | workshops
+project/assets/coast/town_board.glb,1231412,一致,28,arm | beacon | beacon-gl | blocks | board-ride | book | cape | cavern | doors | garden | hands | interrupt | juice-gl | metro | pilot | pilot-gl | relay | relay-gl | road-doors | stone | stone-gl | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl
+project/assets/coast/twilightmarket.glb,1743612,一致,3,road-doors | wayside | wild
+project/assets/coast/underpass.glb,1400428,一致,13,beacon | beacon-gl | blocks | book | directory | metro | pilot | pilot-gl | road-doors | stone | views | wayside | wild
+project/assets/coast/vestibule.glb,162300,一致,34,arm | atlas | beacon | beacon-gl | blocks | board-ride | book | cape | cavern | directory | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | pilot | pilot-gl | relay | relay-gl | rider | rider-gl | road-doors | stone | stone-gl | town-map | views | watch-chase | watch-green | wayside | wild | wild-gl
+project/assets/coast/watchgate.glb,3990452,一致,21,atlas | beacon | beacon-gl | blocks | board-ride | book | directory | lagoon | lagoon-gl | metro | pilot | pilot-gl | rider | rider-gl | road-doors | stone | stone-gl | views | wayside | wild | wild-gl
+project/assets/coast/windgate.glb,1113960,一致,3,book | relay | relay-gl
+project/assets/coast/windpalm_0.glb,286424,一致,24,arm | blocks | board-ride | book | cape | cavern | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | relay | relay-gl | rider | rider-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/windpalm_1.glb,413928,一致,24,arm | blocks | board-ride | book | cape | cavern | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | relay | relay-gl | rider | rider-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/windpalm_2.glb,281896,一致,24,arm | blocks | board-ride | book | cape | cavern | doors | garden | hands | interrupt | juice-gl | lagoon | lagoon-gl | metro | relay | relay-gl | rider | rider-gl | town-map | views | watch-chase | watch-green | wild | wild-gl
+project/assets/coast/wine_cask.glb,152456,一致,7,metro | road-doors | stone | stone-gl | views | wayside | wild

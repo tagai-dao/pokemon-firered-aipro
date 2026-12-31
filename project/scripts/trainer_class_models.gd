@@ -12,6 +12,8 @@ const MODELS := {
 }
 
 const SHEETS := {
+	"npc_lorelei": "lorelei", "npc_bruno": "bruno", "npc_agatha": "agatha", "npc_lance": "lance",
+	"NPC_009_Battle_Girl": "ace_trainer_female", "NPC_026_Lass": "lass", "NPC_015_Camper": "camper",
 	"npc_youngster": "youngster", "NPC_023_Youngster": "youngster",
 	"npc_lass": "lass", "NPC_025_Lass": "lass",
 	"npc_bug_catcher": "bug_catcher", "npc_camper": "camper", "npc_hiker": "hiker",
@@ -33,6 +35,10 @@ const SHEETS := {
 
 static func for_trainer(definition: Dictionary, sheet: String) -> String:
 	var cls := String(definition.get("class", ""))
+	# The Vermilion encounter uses the alternate playable trainer. Keep
+	# this separate from the user's named rival on Route 22 and the Anne.
+	if cls == "rival" and sheet in ["trainer","trainer_green"]:
+		return "lets_go_red" if sheet=="trainer" else "lets_go_green"
 	if cls == "team_rocket":
 		# The Proton sheet also serves a named boss encounter.
 		return for_sheet(sheet)

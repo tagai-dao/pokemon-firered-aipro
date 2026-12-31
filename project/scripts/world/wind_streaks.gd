@@ -52,7 +52,7 @@ const LINE_PILE_RADIUS: = 10.0
 const LEAVES_MIN: = 8
 const LEAVES_MAX: = 14
 const LEAF_SIZE: = 0.24
-const PETAL_SIZE: = 0.17
+const PETAL_SIZE: = 0.123
 const LEAF_CAP: = MAX_PILES * LEAVES_MAX
 const FLUTTER_HZ: = 7.0
 const LIFT_DIST_MIN: = 3.0
@@ -334,17 +334,22 @@ func _draw() -> void :
 	if _streaks.is_empty():
 		return
 	var cam: = _camera_pos()
-	_im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	# A just-spawned ribbon can have a zero-length history for one frame.
+	var begun := false
 	for s in _streaks:
+		if s.head_t() - s.tail_t() < .0001:
+			continue
+		if not begun:
+			_im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+			begun = true
 		_emit(s, cam)
-	_im.surface_end()
+	if begun:
+		_im.surface_end()
 
 
 func _emit(s: Streak, cam: Vector3) -> void :
 	var head: = s.head_t()
 	var tail: = s.tail_t()
-	if head - tail < 0.0001:
-		return
 
 	var pos: Array[Vector3] = []
 	var half: Array[float] = []
@@ -437,7 +442,7 @@ func _build_leaf_meshes(theme_id: String) -> void :
 			# Keep the 8px palette readable when the leaf turns away from the sun.
 			if theme_id == "leaf_pallet":
 				m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-			m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+			m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 			m.vertex_color_use_as_albedo = true
 			m.cull_mode = BaseMaterial3D.CULL_DISABLED
 			var mm: = MultiMesh.new()
@@ -612,11 +617,14 @@ func _skitter(leaf: Leaf, dir: Vector2) -> void :
 func _render_leaves() -> void :
 	if _leaf_mm.is_empty():
 		return
+	var lens:=get_viewport().get_camera_3d()
+	var eye:=lens.global_position if lens else Vector3.INF
 	for i in _buckets.size():
 		_buckets[i] = 0
 	for key in _piles:
 		var pile: Pile = _piles[key]
 		for leaf in pile.leaves:
+			if leaf.pos.distance_squared_to(eye)<2.89:continue
 			var b: int = leaf.variant * 2 + _leaf_frame(leaf)
 			if b >= _leaf_mm.size() or _buckets[b] >= LEAF_CAP:
 				continue
@@ -727,6 +735,8 @@ static func theme_for_zone(zid: String) -> String:
 	match zid:
 		"pallet_town", "pallet_woods":
 			return "leaf_pallet"
+		"windward_cape":
+			return "petal_pink"
 		"viridian_forest":
 			return "leaf_green"
 		_:

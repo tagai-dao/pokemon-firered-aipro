@@ -643,7 +643,9 @@ func _use_item(id: String, i: int) -> Dictionary:
 
 
 	if e.has("flee"):
-		if not Battle.in_battle or not Battle.trainer_battle.is_empty():
+		if not Battle.in_battle:
+			return {"ok": false, "text": "You're not in a battle!"}
+		if not Battle.trainer_battle.is_empty():
 			return {"ok": false, "text": "There's no running from a trainer battle!"}
 		Game.state.remove_item(id)
 		Battle.flee()
@@ -659,6 +661,8 @@ func _use_item(id: String, i: int) -> Dictionary:
 
 	var evo: Dictionary = DexData.evolution(m.species, "item", id)
 	if String(evo.get("into", "")) != "":
+		if m.egg:
+			return no_effect
 		if not m.collection.is_empty():
 			return {"ok":false,"text":"收藏伙伴保留卡面上的形态。"}
 		var into: = String(evo["into"])
@@ -797,7 +801,7 @@ func _use_item(id: String, i: int) -> Dictionary:
 		var w: String = words.get(was, "was cured")
 		return {"ok": true, "text": ("%s%s." % [name, w]) if w.begins_with("'") else ("%s %s." % [name, w])}
 	if e.has("level"):
-		if m.level >= MonScript.Growth.MAX_LEVEL:
+		if m.egg or m.level >= MonScript.Growth.MAX_LEVEL:
 			return no_effect
 		var gain: int = m.exp_next_level - m.xp
 		Game.state.remove_item(id)

@@ -1,8 +1,20 @@
 """Check sampled rotations in Blender's packed float GLB exports."""
 from pathlib import Path
-import struct,json,math
+import os,shutil,struct,json,math,subprocess,tempfile
+base=Path(__file__).resolve().parent
+names=('Arcanine','Dragonite','Pikachu')
+out=base/'out'
+temporary=None
+if any(not (out/(name+'.glb')).is_file() for name in names):
+ temporary=tempfile.TemporaryDirectory(prefix='animation-verify-')
+ baked=Path(temporary.name)
+ blender=shutil.which('blender') or '/Applications/Blender.app/Contents/MacOS/Blender'
+ env=os.environ.copy()
+ env.update(ANIMATION_BAKE_OUT=str(baked), BLENDER_USER_CONFIG=str(baked/'config'))
+ subprocess.run([blender,'-b','-t','4','--python-exit-code','1','-P',str(base/'bake.py')],check=True,env=env)
 for name,targets in {'Arcanine':'Neck Head Tail1 Tail2','Dragonite':'Wing_L Wing_R','Pikachu':'LEar1 REar1 Head Tail1'}.items():
- data=(Path(__file__).parent/'out'/(name+'.glb')).read_bytes()
+ path=out/(name+'.glb')
+ data=(path if path.is_file() else baked/(name+'.glb')).read_bytes()
  n=struct.unpack_from('<I',data,12)[0]
  doc=json.loads(data[20:20+n])
  def read(i,k):

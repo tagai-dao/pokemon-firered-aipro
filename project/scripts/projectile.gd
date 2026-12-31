@@ -24,6 +24,7 @@ var mv: Dictionary
 var vel: = Vector3.ZERO
 var homing: = false
 var _follow_redirected: = false
+var _redirect_distance: = 0.0
 var speed: = 12.0
 var range_m: = 10.0
 var turn: = 4.0
@@ -44,7 +45,7 @@ var _moves: Node
 var _vfx: Node
 
 
-var _bsp: = 1.0
+var _battle_clock: Node
 var fx: = ""
 
 
@@ -137,8 +138,7 @@ func _ready() -> void :
 	reset_physics_interpolation.call_deferred()
 	_moves = get_node("/root/Moves")
 	_vfx = get_node("/root/Vfx")
-	var b: = get_node_or_null("/root/Battle")
-	_bsp = b.fight_speed() if b else 1.0
+	_battle_clock = get_node_or_null("/root/Battle")
 	if not hide_body and style_art == "":
 		match fx:
 			"rock":
@@ -302,7 +302,12 @@ func _advance(delta: float) -> void :
 	if held:
 		return
 	_prev_pos = global_position
-	var d: = delta * _bsp
+	# A projectile spawned while paused must be able to resume.
+	var d:float = delta * (_battle_clock.fight_speed() if _battle_clock else 1.0)
+	if d<=0.0:return
+	if live_wire and vel.is_zero_approx():
+		_on_end()
+		return
 	if not _started:
 		_started = true
 		_from = global_position
@@ -366,6 +371,10 @@ func _advance(delta: float) -> void :
 		_from = global_position
 		_aim = target.global_position + Vector3.UP * target.look_height() * 0.4
 		_shot_len = maxf(_from.distance_to(_aim), 0.01)
+		# Follow Me restarts interpolation from this position, not the range
+		# budget. Swift and Magical Leaf already use absolute flight time.
+		if style_art not in ["swift", "magical_leaf"]:
+			_redirect_distance += _travelled
 		_travelled = 0.0
 
 	if homing and is_instance_valid(target) and target.alive() and target != miss_target:
@@ -428,6 +437,9 @@ func _advance(delta: float) -> void :
 			and _seg_dist(_prev_pos, global_position, o.global_position) < CLASH_R:
 				ProjectileClash.try_start(self, o)
 				return
+	# _touching may defer a grazing contact until closest approach. Only
+	# a candidate still inside this step's swept volume can extend range.
+	var pending_contact:Node = null
 	if fx != "rings" or not _hit_done:
 		for t in _moves.targets_of(user):
 			if only_target != null and t != only_target:
@@ -450,6 +462,7 @@ func _advance(delta: float) -> void :
 			if _rejected.has(tid):
 				continue
 			if not _touching(t, th, d):
+				pending_contact = t
 				continue
 			if not _moves.hit(user, t, mv, vel.normalized(), power_scale, final_hit):
 				_rejected[tid] = true
@@ -461,7 +474,9 @@ func _advance(delta: float) -> void :
 			else:
 				_on_hit(t)
 				return
-	if _travelled > range_m and not _landing and not is_instance_valid(_closing):
+	if _closing != pending_contact:
+		_closing = null
+	if _redirect_distance + _travelled > range_m and not _landing and not is_instance_valid(_closing):
 		_on_end()
 
 

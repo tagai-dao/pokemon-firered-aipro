@@ -1,0 +1,80 @@
+{
+  "models": {
+    "atlas_world": {
+      "parts": 8,
+      "triangles": 137568,
+      "bytes": 12519052
+    },
+    "atlas_junk": {
+      "parts": 1,
+      "triangles": 174,
+      "bytes": 15736
+    }
+  },
+  "towns": {
+    "celadon_city": [
+      290.0,
+      -287.822,
+      16.484
+    ],
+    "cerulean_city": [
+      455.746,
+      -423.209,
+      16.723
+    ],
+    "cinnabar_island": [
+      59.5,
+      233.374,
+      16.468
+    ],
+    "fuchsia_city": [
+      364.302,
+      88.72,
+      16.58
+    ],
+    "indigo_plateau": [
+      -159.0,
+      -433.89,
+      16.496
+    ],
+    "lavender_town": [
+      744.75,
+      -279.9,
+      16.559
+    ],
+    "pallet_town": [
+      7.2,
+      2.0,
+      16.748
+    ],
+    "pewter_city": [
+      -17.2,
+      -449.17,
+      16.53
+    ],
+    "saffron_city": [
+      498.0,
+      -248.932,
+      16.587
+    ],
+    "vermilion_city": [
+      458.5,
+      -50.563,
+      16.581
+    ],
+    "viridian_city": [
+      14.7,
+      -151.25,
+      16.413
+    ],
+    "windward_cape": [
+      113.0,
+      -2.0,
+      14.886
+    ]
+  },
+  "woods": 1103,
+  "blocks": 167,
+  "zones": 40,
+  "zones_read": 40
+}

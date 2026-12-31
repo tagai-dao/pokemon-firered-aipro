@@ -1,0 +1,44 @@
+SOURCE_PCK 225c3c6b1dc6242f7f1a77741f6180227c938e4179c38299045cb5b6939a93b8
+PROBE delayed=false frames=0 ms=0
+PIXEL Pikachu id=2 occupied=[P: (128, 112), S: (64, 99)]
+PIXEL Pikachu id=8 occupied=[P: (150, 146), S: (20, 29)]
+SELECTED Pikachu res://assets/aipro_3d/lets_go_pikachu.glb
+AUTOMATIC pikachu ["001100010", "011110010"] parts=4
+PIXEL Eevee id=2 occupied=[P: (100, 110), S: (120, 103)]
+PIXEL Eevee id=8 occupied=[P: (143, 145), S: (34, 30)]
+SELECTED Eevee res://assets/aipro_3d/lets_go_partner_eevee.glb
+AUTOMATIC partner_eevee ["001100010", "011110010"] parts=1
+PIXEL Pidgeot id=2 occupied=[P: (41, 112), S: (238, 99)]
+PIXEL Pidgeot id=8 occupied=[P: (126, 146), S: (68, 29)]
+SELECTED Pidgeot res://assets/aipro_3d/kanto/18.glb
+AUTOMATIC 18 ["001100010", "011110010"] parts=1
+PIXEL Bulbasaur id=2 occupied=[P: (123, 115), S: (74, 96)]
+PIXEL Bulbasaur id=8 occupied=[P: (149, 146), S: (23, 29)]
+SELECTED Bulbasaur res://assets/aipro_3d/kanto/1.glb
+AUTOMATIC 1 ["001100010", "011110010"] parts=1
+PIXEL Pidgey id=2 occupied=[P: (43, 111), S: (234, 100)]
+PIXEL Pidgey id=8 occupied=[P: (126, 146), S: (68, 29)]
+SELECTED Pidgey res://assets/aipro_3d/kanto/16.glb
+AUTOMATIC 16 ["001100010", "011110010"] parts=1
+PIXEL red id=2 occupied=[P: (118, 113), S: (84, 97)]
+PIXEL red id=8 occupied=[P: (148, 146), S: (24, 29)]
+SELECTED red res://assets/aipro_3d/lets_go_red.glb
+AUTOMATIC red ["001100010", "011110010"] parts=10
+PIXEL field_kid id=2 occupied=[P: (120, 113), S: (80, 97)]
+PIXEL field_kid id=8 occupied=[P: (149, 146), S: (23, 29)]
+SELECTED field_kid res://assets/aipro_3d/lets_go_youngster.glb
+AUTOMATIC youngster ["001100010", "011110010"] parts=11
+PIXEL field_nurse id=2 occupied=[P: (117, 112), S: (86, 98)]
+PIXEL field_nurse id=8 occupied=[P: (148, 145), S: (24, 30)]
+SELECTED field_nurse res://assets/aipro_3d/lets_go_nurse_joy.glb
+AUTOMATIC nurse_joy ["001100010", "011110010"] parts=7
+PIXEL Charmander id=2 occupied=[P: (115, 110), S: (90, 103)]
+PIXEL Charmander id=8 occupied=[P: (147, 145), S: (26, 30)]
+SELECTED Charmander res://assets/aipro_3d/kanto/4.glb
+AUTOMATIC 4 ["001100010", "011110010"] parts=1
+PIXEL Blastoise id=2 occupied=[P: (106, 111), S: (108, 100)]
+PIXEL Blastoise id=8 occupied=[P: (144, 145), S: (32, 30)]
+SELECTED Blastoise res://assets/aipro_3d/kanto/9.glb
+AUTOMATIC 9 ["001100010", "011110010"] parts=3
+MODEL_STREAM_STATE failures=0
+OFFSCREEN_OK rig_check 20 0 downloads

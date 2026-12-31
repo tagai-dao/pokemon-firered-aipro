@@ -37,6 +37,16 @@ var _hints: PkHintBar
 var _confirm: PkMenuList
 var _confirm_card: PanelContainer
 var _confirm_label: Label
+var _relief: Control
+const AtlasNames := preload("res://scripts/coast/atlas_names.gd")
+
+
+func _zh() -> bool:
+	return TranslationServer.get_locale().begins_with("zh")
+
+
+func _place_name(p:Dictionary) -> String:
+	return AtlasNames.name_of(p) if _zh() else String(p.name)
 
 
 func _init() -> void :
@@ -113,6 +123,9 @@ func close() -> void :
 	if not visible:
 		return
 	active = false
+	if is_instance_valid(_relief):
+		_relief.queue_free()
+		_relief = null
 	_close_confirm()
 	UiKit.sfx("menu_close")
 	visible = false
@@ -234,8 +247,40 @@ func confirm() -> void :
 		_shake = 1.0
 
 
+func _atlas_rect() -> Rect2:
+	var k := _k()
+	return Rect2(29. * k, size.y - 112. * k, 252. * k, 78. * k)
+
+
+func _show_atlas() -> void:
+	if not active or _confirm_card.visible or is_instance_valid(_relief):return
+	_relief = load("res://scripts/coast/town_atlas.gd").new()
+	_relief.setup(self)
+	_relief.dismissed.connect(_leave_atlas)
+	get_parent().add_child(_relief)
+
+
+func _leave_atlas(i:int, _hour:int, _actor:int, want_travel:bool) -> void:
+	_relief = null
+	_armed_frame = Engine.get_process_frames()
+	select(i)
+	if want_travel and can_travel(selected()):
+		# The A/S that closed the overlay must not confirm the journey.
+		# The player always sees the original Yes/No question.
+		_open_confirm(selected())
+
+
+func _input(event:InputEvent) -> void:
+	if not visible or not active or _confirm_card.visible or is_instance_valid(_relief):return
+	var pressed:bool = event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_G
+	var controller:bool = event is InputEventJoypadButton and event.pressed and event.button_index==JOY_BUTTON_RIGHT_STICK
+	if pressed or controller:
+		get_viewport().set_input_as_handled()
+		_show_atlas()
+
+
 func _process(delta: float) -> void :
-	if not visible:
+	if not visible or is_instance_valid(_relief):
 		return
 	_t += delta
 	_shake = maxf(0.0, _shake - delta * 3.0)
@@ -256,7 +301,11 @@ func _process(delta: float) -> void :
 
 
 func _gui_input(e: InputEvent) -> void :
-	if not active or _confirm_card.visible:
+	if not active or _confirm_card.visible or is_instance_valid(_relief):
+		return
+	if (e is InputEventScreenTouch or (e is InputEventMouseButton and e.button_index==MOUSE_BUTTON_LEFT)) and e.pressed and _atlas_rect().has_point(e.position):
+		accept_event()
+		_show_atlas()
 		return
 
 
@@ -292,8 +341,8 @@ func place_at(pt: Vector2) -> int:
 
 func _open_confirm(p: Dictionary) -> void :
 	UiKit.sfx("confirm")
-	_confirm_label.text = "Quick travel to %s?" % String(p.name)
-	_confirm.set_items([{"id": "yes", "label": "TRAVEL"}, {"id": "no", "label": "CANCEL"}])
+	_confirm_label.text = ("要前往%s吗？" if _zh() else "Quick travel to %s?") % _place_name(p)
+	_confirm.set_items([{"id": "yes", "label": "前往" if _zh() else "TRAVEL"}, {"id": "no", "label": "取消" if _zh() else "CANCEL"}])
 	_confirm.index = 0
 	_confirm_card.visible = true
 	_confirm_card.reset_size()
@@ -327,7 +376,7 @@ func _refresh() -> void :
 		list = [["pk_ok", "Select"], ["pk_back", "Cancel"]]
 	else:
 		if visited_towns().size() > 0:
-			list.append([["pk_prev", "pk_next"], "Visited"])
+			list.append([["pk_prev", "pk_next"], "到访城镇" if _zh() else "Visited"])
 		if can_travel(p):
 			list.append(["pk_ok", "Quick travel"])
 		list.append(["pk_back", "Close"])
@@ -363,6 +412,16 @@ func _draw() -> void :
 	if not sel.is_empty():
 		_draw_tag(sel, place_pos(sel), k)
 		_draw_card(sel, k)
+	if active and not _confirm_card.visible:
+		var rect := _atlas_rect()
+		var fill := Color("103c3e")
+		draw_style_box(UiKit.pill(fill, Color("ecd49e"), int(16*k)), rect)
+		var key := "" if Controls.is_touch() else ("RS   " if Controls.is_pad() else "G   ")
+		var label := key + ("立体地图" if TranslationServer.get_locale().begins_with("zh") else "Relief map")
+		var font := UiKit.header_font()
+		var fs := maxi(12, roundi(29.*k))
+		var baseline := rect.get_center().y+(font.get_ascent(fs)-font.get_descent(fs))*.5
+		draw_string(font,Vector2(rect.position.x,baseline).round(),label,HORIZONTAL_ALIGNMENT_CENTER,rect.size.x,fs,Color("ffefcf"))
 
 
 func _diamond(c: Vector2, r: float) -> PackedVector2Array:
@@ -417,7 +476,7 @@ func _draw_player(c: Vector2, k: float) -> void :
 func _draw_tag(p: Dictionary, c: Vector2, k: float) -> void :
 	var f: = UiKit.header_font()
 	var fs: = int(22 * k)
-	var name_text: = String(p.name)
+	var name_text := _place_name(p)
 	var w: = f.get_string_size(name_text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 28.0 * k
 	var h: = 34.0 * k
 	var lift: = (MARKER + 30.0) * k + (26.0 * k if String(p.id) == here else 0.0)
@@ -441,8 +500,8 @@ func _draw_card(p: Dictionary, k: float) -> void :
 	UiKit.skew_rect(self, Rect2(r.position + Vector2(18, 16) * k, Vector2(10, 30) * k), UiKit.accent())
 	var hf: = UiKit.header_font()
 	var bf: = UiKit.body_font()
-	draw_string(hf, r.position + Vector2(40, 42) * k, String(p.name), HORIZONTAL_ALIGNMENT_LEFT, w - 56.0 * k, int(28 * k), UiKit.SLATE_900)
-	var blurb: = String(p.get("blurb", ""))
+	draw_string(hf, r.position + Vector2(40, 42) * k, _place_name(p), HORIZONTAL_ALIGNMENT_LEFT, w - 56.0 * k, int(28 * k), UiKit.SLATE_900)
+	var blurb := AtlasNames.note_of(p.id) if _zh() else String(p.get("blurb", ""))
 	if not is_town(p) and blurb == "":
 		blurb = "A landmark on your journey."
 	draw_string(bf, r.position + Vector2(40, 76) * k, blurb, HORIZONTAL_ALIGNMENT_LEFT, w - 56.0 * k, int(19 * k), UiKit.SLATE_500)
@@ -460,6 +519,9 @@ func _draw_card(p: Dictionary, k: float) -> void :
 	else:
 		status = "QUICK TRAVEL AVAILABLE"
 		col = UiKit.accent()
+	if _zh():
+		status = {"YOU ARE HERE":"你在这里","ROUTE":"道路","LANDMARK":"地标","NOT VISITED YET":"尚未到访",
+			"CLOSED FOR NOW":"暂未开放","QUICK TRAVEL AVAILABLE":"可以快速旅行"}.get(status,status)
 	var cr: = Rect2(r.position + Vector2(40, 92) * k, Vector2(hf.get_string_size(status, HORIZONTAL_ALIGNMENT_LEFT, -1, int(16 * k)).x + 24.0 * k, 26.0 * k))
 	draw_style_box(UiKit.pill(col, col, 13.0 * k), cr)
 	draw_string(hf, cr.position + Vector2(0, 19.0 * k), status, HORIZONTAL_ALIGNMENT_CENTER, cr.size.x, int(16 * k), Color.WHITE)

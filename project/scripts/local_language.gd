@@ -13,7 +13,7 @@ var _whitespace := RegEx.create_from_string("\\s+")
 func _ready() -> void:
 	var chinese := Translation.new()
 	chinese.locale = "zh_CN"
-	for file in ["zh_CN_draft.json", "zh_CN_dialogue.json", "zh_CN_upstream_072.json", "zh_CN.json"]:
+	for file in ["zh_CN_draft.json", "zh_CN_dialogue.json", "zh_CN_upstream_072.json", "zh_CN.json", "zh_CN_coast.json"]:
 		var messages = JSON.parse_string(FileAccess.get_file_as_string(CATALOG_DIR + file))
 		if messages is Dictionary:
 			for key in messages:
@@ -27,6 +27,9 @@ func _ready() -> void:
 	chinese.add_message("Pokémon", "宝可梦")
 	chinese.add_message("POKéMON", "宝可梦")
 	chinese.add_message("MENU", "菜单")
+	chinese.add_message("Wave to partner","向伙伴挥手")
+	chinese.add_message("Wristwatch / relay","腕表与接力赛")
+	chinese.add_message("Field camera","合影")
 	_dialogue_keys["pokémon"] = "宝可梦"
 	_dialogue_keys["pokemon"] = "宝可梦"
 	_dialogue_keys["menu"] = "菜单"
@@ -47,6 +50,7 @@ func _ready() -> void:
 func text(source: String) -> String:
 	if source.is_empty() or TranslationServer.get_locale() != "zh_CN":
 		return source
+	if source == "WINDWARD CAPE": return "听澜岬"
 	var normalized := source.replace("\\n", "\n").replace("\\l", "\n").strip_edges()
 	var exact := String(TranslationServer.translate(source))
 	if exact != source:

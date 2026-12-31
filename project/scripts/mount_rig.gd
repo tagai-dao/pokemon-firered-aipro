@@ -14,13 +14,23 @@ const DexData: = preload("res://scripts/dex.gd")
 const MODEL_RIDE_SCALE := 1.18
 # Back height and fore/aft position in units of fitted model height.
 const SADDLES := {
-	"Arcanine": Vector2(0.523, 0.175), "Rapidash": Vector2(0.67, -0.14),
+	"Arcanine": Vector2(0.625, 0.175), "Rapidash": Vector2(0.67, -0.14),
 	"Tauros": Vector2(0.64, 0.025), "Ponyta": Vector2(0.64, 0.0),
 	"Ninetales": Vector2(0.66, 0.75), "Persian": Vector2(0.88, 0.25),
 	"Rhyhorn": Vector2(0.91, 0.0), "Charizard": Vector2(0.67, 0.31)
 }
 const Wake := preload("res://scripts/world/mount_wake.gd")
 var _wake: MultiMeshInstance3D
+var gear: Node3D
+# Positive X is the rider's left. These match the grip and stirrup centres
+# in the three source saddles in art/coast/saddles.py.
+const TACK_POINTS := {
+	"sky": [Vector3(.148,1.579,.129),Vector3(.459,1.156,-.281)],
+	"sea": [Vector3(.181,1.798,.118),Vector3(.521,1.489,-.183)],
+	"land":[Vector3(.205,1.459,.582),Vector3(.326,.734,.368)]
+}
+var grip: Vector3
+var rest: Vector3
 
 
 static var _data: = {}
@@ -84,9 +94,9 @@ var _flex_meshes: Array[MeshInstance3D] = []
 var _flight_bank := 0.0
 var _dragon: Node3D
 var _flight_seat: Node3D
+var _coast_flight:Node3D
 var _wings: Array[Node3D] = []
 var _heading := 0.0
-var _saddle_pose: RefCounted
 
 
 
@@ -146,6 +156,17 @@ func _ready() -> void:
 		_wake.name = "SurfWake"
 		add_child(_wake)
 	if species == "Dragonite" and air:
+		var detailed:=preload("res://scripts/coast/sky_rider.gd").new()
+		add_child(detailed)
+		if detailed.fit(shiny):
+			_coast_flight=detailed
+			_dragon=detailed
+			_flight_seat=detailed.seat
+			_tack(detailed, "sky")
+			_sprite.hide()
+			_foreground.hide()
+			return
+		detailed.free()
 		var asset := load("res://assets/aipro_3d/dragonite_flight.glb") as PackedScene
 		if asset:
 			_dragon = asset.instantiate() as Node3D
@@ -168,27 +189,37 @@ func _ready() -> void:
 			height = minf(height, 1.84)
 		_model_height_ratio = height / maxf(0.1, look_height())
 		_model_visual = visual.attach(_sprite, species, height)
+		if is_instance_valid(_model_visual) and species == "Lapras":
+			_tack(_model_visual, "sea")
 		if is_instance_valid(_model_visual) and species == "Arcanine":
-			var rider := get_parent().get_node_or_null("Sprite3D/AIPROModel") as Node3D
-			if rider != null and is_instance_valid(rider._animation):
-				_saddle_pose = preload("res://scripts/aipro_rider_pose.gd").new(rider)
-				rider._animation.mixer_applied.connect(_straddle_mount.bind(rider))
+			_tack(_model_visual._motion, "land")
 
 
-func _straddle_mount(rider: Node3D) -> void:
-	# Keep the active Ride clip's upper body. Spread the knees over the
-	# flanks and bring the feet back from the bicycle pedal position.
-	if is_queued_for_deletion() or rider._clip != &"Ride":
+func _tack(frame: Node3D, fit: String) -> void:
+	# The three sets were fitted in metres to the posed, scaled models.
+	var path := "res://assets/coast/saddle_%s.glb" % fit
+	if not ResourceLoader.exists(path):
 		return
-	var basis := rider.global_basis.orthonormalized()
-	var phase: float = _model_visual._motion._phase
-	var flex: float = 0.09 * sin(phase - 0.8) * _model_visual._motion._stride_weight
-	_saddle_pose._tilt("Spine2", basis.x, 0.11 + flex)
-	_saddle_pose._tilt("Head", basis.x, -0.07 - flex * 0.72)
-	for side in ["L", "R"]:
-		var x := 1.0 if side == "L" else -1.0
-		_saddle_pose._aim(side + "Thigh", side + "Leg", basis * Vector3(x * 0.84, -0.32, 0.44))
-		_saddle_pose._aim(side + "Leg", side + "Foot", basis * Vector3(x * 0.06, -0.97, -0.23))
+	var pad := (load(path) as PackedScene).instantiate() as Node3D
+	pad.name = "TravellingPad"
+	gear = pad
+	grip = TACK_POINTS[fit][0]
+	rest = TACK_POINTS[fit][1]
+	frame.add_child(pad)
+	pad.scale = Vector3.ONE / frame.global_basis.get_scale().abs()
+	var fabric := StandardMaterial3D.new()
+	fabric.vertex_color_use_as_albedo = true
+	fabric.cull_mode = BaseMaterial3D.CULL_DISABLED
+	fabric.roughness = .68
+	fabric.metallic_specular = .29
+	if pad is MeshInstance3D:
+		pad.material_override = fabric
+	for part in pad.find_children("*", "MeshInstance3D", true, false):
+		part.material_override = fabric
+
+	var lantern := preload("res://scripts/coast/waylight.gd").new()
+	pad.add_child(lantern)
+	lantern.reading_lamp(Vector3(0.,grip.y,grip.z))
 
 
 func _build_bob() -> void :
@@ -275,6 +306,7 @@ func tick(delta: float, dir: Vector3, moving: bool) -> void :
 		var glide := smoothstep(0.2, 0.85, sin(_t * 1.17 - 1.5))
 		_dragon.rotation = Vector3(0.042 * cos(beat - 0.4) * (1.0-glide), _heading, _flight_bank + 0.026 * sin(_t * 1.8))
 		_dragon.position.y = 0.115 * sin(beat - 0.92) * (1.0-glide) + 0.048 * sin(_t * 2.34)
+		if _coast_flight:_coast_flight.fly(_t,beat,glide,_flight_bank)
 		for part in _flex_meshes:
 			var tail := part.name == "Tail"
 			var angle := _t * 2.7 if tail else beat
@@ -347,7 +379,7 @@ func uses_model() -> bool:
 
 
 func has_rider_seat() -> bool:
-	return is_instance_valid(_flight_seat) or (species == "Lapras" and is_instance_valid(_model_visual))
+	return is_instance_valid(_flight_seat) or (species in ["Lapras", "Arcanine"] and is_instance_valid(_model_visual))
 
 
 func rider_facing() -> Vector3:
@@ -358,8 +390,11 @@ func rider_facing() -> Vector3:
 func rider_anchor() -> Vector3:
 	if is_instance_valid(_flight_seat):
 		return to_local(_flight_seat.global_position)
+	if species == "Arcanine":
+		var back: Vector2 = SADDLES[species]
+		return to_local(_model_visual._motion.to_global(Vector3(0, back.x, back.y)))
 	var yaw: float = _model_visual.rotation.y
-	return Vector3(0, _model_visual.display_height * .60 - sink(), -.20).rotated(Vector3.UP, yaw)
+	return Vector3(0, _model_visual.display_height * .60 + .199 - sink(), -.20).rotated(Vector3.UP, yaw)
 
 
 func model_seat_lift() -> float:
@@ -434,8 +469,12 @@ func _gallop(dt: float, moving: bool) -> void:
 	_gallop_phase = fposmod(_gallop_phase + travel / cycle,1.0)
 	rig.position.y = lerpf(rig.position.y, -0.087 + 0.020*cos(4.0*PI*(_gallop_phase-0.34)), _gallop_weight)
 	rig.rotation.x = lerpf(rig.rotation.x, 0.030*cos(TAU*(_gallop_phase+0.08)), _gallop_weight)
+	# The suspension comes from the spine. Keep support lengths constant so
+	# a planted paw holds its spot throughout the compression of the stride.
+	rig.scale = rig.scale.lerp(Vector3.ONE, _gallop_weight)
 	var f: Transform3D = _model_visual.global_transform.orthonormalized().affine_inverse() * sk.global_transform
 	var inv := f.affine_inverse()
+	var undo_roll: Basis = inv.basis.orthonormalized() * rig.basis.orthonormalized().inverse() * f.basis.orthonormalized()
 	for chain in _limbs:
 		var ids: PackedInt32Array = chain[0]
 		var fore: bool = chain[1]
@@ -445,7 +484,10 @@ func _gallop(dt: float, moving: bool) -> void:
 		var z := -cycle * (fposmod(phase,1.0)-smoothstep(0.065,0.935,u))
 		var foot := f * sk.get_bone_global_rest(ids[2])
 		var hip := f * sk.get_bone_global_pose(ids[0])
-		var target := Vector3(foot.origin.x,(0.134 if fore else 0.311)+0.24*swing*swing,(0.92 if fore else 0.10)+z)
+		# Distance from each wrist to its lowest weighted sole vertex.
+		# The bind pose has a slightly longer left hind foot.
+		var sole := .1242 if fore else (.3004 if float(chain[2]) < .5 else .311)
+		var target := Vector3(foot.origin.x,sole+0.24*swing*swing,(0.92 if fore else 0.10)+z)
 		var a := sk.get_bone_rest(ids[1]).origin.length()
 		var b := sk.get_bone_rest(ids[2]).origin.length()
 		var origin := inv*hip.origin
@@ -465,5 +507,5 @@ func _gallop(dt: float, moving: bool) -> void:
 			var base := sk.get_bone_pose_rotation(j)
 			sk.set_bone_pose_rotation(j,base.slerp(correction*base,_gallop_weight).normalized())
 		var foot_parent := sk.get_bone_global_pose(ids[1]).basis.orthonormalized()
-		var level := (foot_parent.inverse()*sk.get_bone_global_rest(ids[2]).basis.orthonormalized()).get_rotation_quaternion()
+		var level := (foot_parent.inverse()*undo_roll*sk.get_bone_global_rest(ids[2]).basis.orthonormalized()).get_rotation_quaternion()
 		sk.set_bone_pose_rotation(ids[2],sk.get_bone_pose_rotation(ids[2]).slerp(level,_gallop_weight).normalized())

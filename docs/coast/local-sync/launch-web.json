@@ -1,0 +1,72 @@
+{
+  "studio": false,
+  "mobile": false,
+  "touch": false,
+  "arrived": true,
+  "checkpoint": "",
+  "variant": "desktop",
+  "entrySha256": "96ef9d9a7946cbd993d452e13210c2dc23d198c221fbbb70a13a98c3dceccd2b",
+  "requests": 7,
+  "shots": [
+    {
+      "name": "01-opening",
+      "world": null,
+      "status": "",
+      "canvas": [
+        1280,
+        720
+      ],
+      "requests": 7
+    },
+    {
+      "name": "02-title",
+      "world": null,
+      "status": "",
+      "canvas": [
+        1280,
+        720
+      ],
+      "requests": 7
+    },
+    {
+      "name": "03-slots",
+      "world": null,
+      "status": "",
+      "canvas": [
+        1280,
+        720
+      ],
+      "requests": 7
+    },
+    {
+      "name": "04-welcome",
+      "world": null,
+      "status": "",
+      "canvas": [
+        1280,
+        720
+      ],
+      "requests": 7
+    },
+    {
+      "name": "06-field",
+      "world": null,
+      "status": "",
+      "canvas": [
+        1280,
+        720
+      ],
+      "requests": 7
+    }
+  ],
+  "play": [],
+  "story": [],
+  "journey": {
+    "woods": false,
+    "night": false,
+    "wake": false
+  },
+  "packs": [],
+  "errors": [],
+  "blockedOrigins": []
+}

@@ -73,6 +73,10 @@ func _make_swarm() -> void :
 		return
 	var h = Herd.new()
 	_swarm = h
+	# This grouping only supplies the nameplate and targeting data. It
+	# must leave with the encounter even when the player walks past it.
+	h.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child(h)
 	h.members = attackers.duplicate()
 	h.leader = boss
 	for a in attackers:

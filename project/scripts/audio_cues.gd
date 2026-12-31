@@ -8,6 +8,7 @@ extends Node
 
 
 const ZONE_MUSIC: = {
+	"windward_cape": "music/garden_tide",
 	"pallet_town": "music/pallet_town", 
 	"pallet_woods": "music/pallet_town", 
 	"route_1": "music/route_1", 
@@ -56,6 +57,7 @@ const ZONE_MUSIC: = {
 	"route_23": "music/victory_road",
 }
 const ZONE_AMBIENCE: = {
+	"windward_cape": "", # Positional surf and orchard loops are mixed by the cape.
 	"pallet_town": "sfx/ambience/amb_town", 
 	"pallet_woods": "sfx/ambience/amb_route", 
 	"route_1": "sfx/ambience/amb_route", 

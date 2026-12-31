@@ -1,0 +1,73 @@
+{
+  "Web": {
+    "files": 28323,
+    "packs": 1,
+    "duplicates": 0,
+    "bytes": 1272442208,
+    "boot": null,
+    "world": null
+  },
+  "Web desktop": {
+    "files": 28290,
+    "packs": 383,
+    "duplicates": 0,
+    "bytes": 1257595843,
+    "boot": 668157223,
+    "world": 274954793
+  },
+  "Web mobile": {
+    "files": 28290,
+    "packs": 383,
+    "duplicates": 0,
+    "bytes": 661709551,
+    "boot": 178963239,
+    "world": 233710825
+  },
+  "Studio": {
+    "files": 496,
+    "packs": 463,
+    "duplicates": 33,
+    "bytes": 1286946905,
+    "boot": 52723999,
+    "world": 233050540,
+    "chunks": 484,
+    "networkBytes": 1181790651,
+    "initial": {
+      "engine": 10055304,
+      "boot": 43617417,
+      "world": 219728465
+    },
+    "architecture": {
+      "families": 10,
+      "assets": 54,
+      "zoneLinks": 47
+    },
+    "dependencies": 240
+  },
+  "syncedWeb": [
+    "index.apple-touch-icon.png",
+    "index.audio.position.worklet.js",
+    "index.audio.worklet.js",
+    "index.html",
+    "index.icon.png",
+    "index.js",
+    "index.pck",
+    "index.png",
+    "index.wasm"
+  ],
+  "assets": {
+    "scene": 176,
+    "hall": 2,
+    "actor": 74,
+    "species": 151,
+    "detail": 214,
+    "icon": 70,
+    "coast audio": 22,
+    "vocabulary": 2,
+    "contact": 1,
+    "geology": 2,
+    "script": 125,
+    "shader": 122
+  },
+  "indexSha256": "c24606529fe189d9a1fc3f78f13c182bb876ef53035e8e351399e0015ab63668"
+}

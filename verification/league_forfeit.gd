@@ -62,6 +62,7 @@ func _run() -> void:
 	await _match(true, 3000)
 	await _match(true, game.state.money)
 	print("LEAGUE SETTLEMENT ", "FAILED" if failed else "passed")
+	await preload("compact.gd").settle(self)
 	quit(1 if failed else 0)
 
 

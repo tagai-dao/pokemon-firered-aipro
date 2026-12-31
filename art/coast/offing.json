@@ -1,0 +1,22 @@
+{
+  "outer_keep": {
+    "parts": 1,
+    "triangles": 6555,
+    "bytes": 503216
+  },
+  "outer_town": {
+    "parts": 1,
+    "triangles": 6185,
+    "bytes": 507480
+  },
+  "outer_pines": {
+    "parts": 1,
+    "triangles": 3213,
+    "bytes": 272632
+  },
+  "outer_junk": {
+    "parts": 1,
+    "triangles": 641,
+    "bytes": 49124
+  }
+}

@@ -63,6 +63,7 @@ var _angle: = 0.0
 var _last_sample: = -1.0
 var _samples: Array = []
 var _hpx: = 0.0
+var _jet: MeshInstance3D
 
 
 func _ready() -> void :
@@ -70,6 +71,10 @@ func _ready() -> void :
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if art != "":
 		add_to_group("style_a_projectile_art")
+	if art == "water_gun" and cue == "" and is_instance_valid(anchor) and "user" in anchor and is_instance_valid(anchor.user) and anchor.user is Node3D and anchor.user.is_inside_tree():
+		_jet = preload("res://scripts/coast/pressure_jet.gd").new()
+		add_child(_jet)
+		_jet.bind(anchor.user, caster_h, dir)
 
 
 
@@ -80,6 +85,12 @@ func finish(pop: = false) -> void :
 	if anchor != null and is_instance_valid(anchor):
 		_world = anchor.global_position
 		_have_world = true
+		# A physics hit can land between this control's last process and
+		# the draw. Resolve the exact contact point in that same frame.
+		if is_instance_valid(_jet):
+			var lens := get_viewport().get_camera_3d()
+			if lens:
+				_jet.trace(lens, _world, _t, 0., is_visible_in_tree())
 
 
 func _process(delta: float) -> void :
@@ -105,6 +116,8 @@ func _process(delta: float) -> void :
 			_samples.append({"pos": _world, "t": _t, "p": _p_at(_world), "i": _samples.size()})
 	if art == "water_gun" or art == "ember":
 		modulate.a = 1.0 if _live else clampf(1.0 - (_t - _end_t) / 0.16, 0.0, 1.0)
+	if is_instance_valid(_jet):
+		_jet.trace(cam, _world, _t, 1.0 - modulate.a, _have_world and is_visible_in_tree())
 	if art in ["rock_lift", "electro_lift", "tri_attack_lift", "air_slash_lift"] and _live and _t >= shot_range:
 		finish()
 	queue_redraw()
@@ -138,6 +151,8 @@ func _draw() -> void :
 		return
 
 	if art == "water_gun":
+		if is_instance_valid(_jet):
+			return
 		_hose_art(hpx)
 	elif art == "ember":
 		_scatter_art(hpx)

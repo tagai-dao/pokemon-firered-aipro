@@ -3,6 +3,8 @@
 from collections import defaultdict
 import argparse
 import json
+import mmap
+import tempfile
 import re
 import struct
 from pathlib import Path
@@ -13,9 +15,18 @@ HEADER = struct.Struct("<4sIIIIIQQ")
 AUDIO_OPEN = {"oak.ogg", "title.ogg"}
 # The main title, Oak's welcome, and the identity selector use these species and trainers.
 OPEN_DEX = {"6", "33"}
-OPEN_ACTORS = ("red", "elaine", "chase")
+# SkyRider.fit() binds bones synchronously on mount. A newly created party,
+# a loaded save or a direct flight can get here without ever showing dex 149.
+# Keep the rig and its texture sidecars with the saddle, after the title.
+WORLD_DEX = frozenset({"149"})
+OPEN_ACTORS = ("red", "elaine", "chase", "oak", "blue")
+# The live prologue builds its set and trainer accessories through load().
+OPEN_COAST = frozenset({
+    "gallery.glb", "folio.png", "tidewatch.glb", "bedroll.glb",
+    "canteen.glb", "support.res",
+})
 EARLY_WORLD_ACTORS = frozenset({
-    "oak", "blue", "mother", "clerk_male", "clerk_female",
+    "green", "mother", "clerk_male", "clerk_female",
     "youngster", "lass", "gentleman", "scientist", "nurse_joy",
 })
 
@@ -39,11 +50,24 @@ def write_pack(out, raw, header, base, rows):
     with out.open("wb") as file:
         file.write(raw[:base])
         directory = []
+        # Keep every logical resource (including its UID and remap), but share
+        # identical payloads inside this PCK only. Always compare real bytes.
+        stored = {}
         for name, offset, length, md5, flags in rows:
+            start = base + offset
+            key = (length, md5, flags)
+            previous = stored.get(key)
+            if previous is not None:
+                old, relative = previous
+                if old == start or raw[old:old+length] == raw[start:start+length]:
+                    directory.append((name, relative, length, md5, flags))
+                    continue
             aligned = (-file.tell()) % 32
             file.write(b"\0" * aligned)
-            directory.append((name, file.tell()-base, length, md5, flags))
-            file.write(raw[base + offset:base + offset + length])
+            relative = file.tell() - base
+            stored[key] = (start, relative)
+            directory.append((name, relative, length, md5, flags))
+            file.write(raw[start:start+length])
         directory_offset = file.tell()
         file.write(U32.pack(len(directory)))
         for name, *entry in directory:
@@ -54,8 +78,7 @@ def write_pack(out, raw, header, base, rows):
         file.write(HEADER.pack(*header[:-1], directory_offset))
 
 
-def split(source, output_dir=None, local=False, native=False):
-    raw = source.read_bytes()
+def read_pack(raw):
     header = HEADER.unpack_from(raw)
     magic, version, major, minor, _, flags, base, directory = header
     if (magic, version, major, minor, flags) != (b"GDPC", 4, 4, 7, 2):
@@ -65,16 +88,58 @@ def split(source, output_dir=None, local=False, native=False):
     count, = U32.unpack_from(raw, directory)
     pos = directory + U32.size
     rows = []
+    for _ in range(count):
+        size, = U32.unpack_from(raw, pos)
+        pos += U32.size
+        name = raw[pos:pos+size]
+        pos += size
+        offset, length, digest, file_flags = ENTRY.unpack_from(raw, pos)
+        pos += ENTRY.size
+        if file_flags or base + offset + length > directory:
+            raise ValueError("Unsupported or invalid pack entry")
+        rows.append((name, offset, length, digest, file_flags))
+    return header, base, rows
+
+
+def compact_web(folder):
+    """Rebuild the standalone export and its progress metadata in staging."""
+    source = folder / "index.pck"
+    html = folder / "index.html"
+    with tempfile.TemporaryDirectory(dir=folder) as work:
+        new = Path(work) / source.name
+        with source.open("rb") as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as raw:
+            write_pack(new, raw, *read_pack(raw))
+        if new.stat().st_size >= source.stat().st_size:
+            return
+        page, count = re.subn(r'("index\.pck"\s*:\s*)' + str(source.stat().st_size) + r'\b',
+                              lambda m: m[1] + str(new.stat().st_size), html.read_text())
+        if count != 1:
+            raise ValueError("Unexpected Web fileSizes metadata")
+        new.replace(source)
+        html.write_text(page)
+
+
+def split(source, output_dir=None, local=False, native=False):
+    with source.open("rb") as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as raw:
+        _split(source, raw, output_dir, local, native)
+
+
+def _split(source, raw, output_dir, local, native):
+    header, base, entries = read_pack(raw)
+    rows = []
     companions = {}
     actors = sorted((p.stem for p in (Path(__file__).resolve().parents[1] / "project/assets/aipro_3d").glob("lets_go_*.glb")), key=len, reverse=True)
     # Static script preloads must remain available before the first scene. Read
     # their literal resource paths rather than moving their imports blindly.
     preloaded = set()
-    if native:
-        for script in (Path(__file__).resolve().parents[1] / "project/scripts").rglob("*.gd"):
-            preloaded.update(re.findall(r'preload\("res://([^"\n]+)"\)', script.read_text()))
+    for script in (Path(__file__).resolve().parents[1] / "project/scripts").rglob("*.gd"):
+        preloaded.update(re.findall(r"""preload\s*\(\s*["']res://([^"'\n]+)["']\s*\)""", script.read_text()))
     native_kits = defaultdict(set)
+    coast_kits = {}
     if native:
+        # Generated by verification/coast_regions.gd via Courtyard.plan.
+        # A façade's materials, porch, measurements and mesh load together.
+        coast_kits = json.loads(Path(__file__).with_name("coast-regions.json").read_text())
         project = Path(__file__).resolve().parents[1] / "project"
         kits = [p.name for p in (project / "assets/models").iterdir() if p.is_dir()]
         for map_path in (project / "data/maps").glob("*.json"):
@@ -106,8 +171,27 @@ def split(source, output_dir=None, local=False, native=False):
     def pack_for(path):
         path = path.removeprefix("res://")
         source = Path(path.removesuffix(".import"))
+        original = path.removesuffix(".import").removesuffix(".remap")
+        if original.startswith("assets/coast/"):
+            suffix = original.removeprefix("assets/coast/")
+            if original in preloaded or suffix in OPEN_COAST:
+                return "boot"
+            if suffix.startswith("detail/") and suffix.endswith(".res"):
+                # The close tier is probed exactly once, when the base rig is
+                # mounted. Never separate its bind data from that same pack.
+                key = Path(suffix).stem
+                stem = "kanto/" + key if key.isdecimal() else "lets_go_" + key
+                return pack_for("assets/aipro_3d/" + stem + ".glb.import")
+            if native and suffix == "halls/honours.glb":
+                return "town-indigo_plateau"
+            if native and "/" not in suffix:
+                family = Path(suffix).stem.split("_", 1)[0]
+                if family in coast_kits:
+                    key = "coast-" + family
+                    native_kits[key].update("zone-" + area for area in coast_kits[family])
+                    return "kit-" + key
+            return "world"
         if native:
-            original = path.removesuffix(".import").removesuffix(".remap")
             if original in preloaded:
                 return "boot"
             if path.startswith("data/maps/") and path.endswith(".json"):
@@ -188,7 +272,8 @@ def split(source, output_dir=None, local=False, native=False):
         if deferred(path) and path.startswith("assets/aipro_3d/kanto/"):
             number = re.match(r"^(\d+)[_.]", source.name)
             if number:
-                return "dex-" + number.group(1)
+                dex_id = number.group(1)
+                return "world" if dex_id in WORLD_DEX else "dex-" + dex_id
         if deferred(path) and path.startswith("assets/aipro_3d/lets_go_"):
             for actor in actors:
                 if source.stem == actor or source.stem.startswith(actor + "_"):
@@ -208,15 +293,7 @@ def split(source, output_dir=None, local=False, native=False):
         if scene.startswith("scenes/interiors/") and len(scene.split("/")) == 4 and scene.endswith(".tscn"):
             return "town-" + scene.split("/")[2]
         return "world" if deferred(path) else "boot"
-    for _ in range(count):
-        size, = U32.unpack_from(raw, pos)
-        pos += U32.size
-        name = raw[pos:pos+size]
-        pos += size
-        offset, length, digest, file_flags = ENTRY.unpack_from(raw, pos)
-        pos += ENTRY.size
-        if file_flags or base + offset + length > directory:
-            raise ValueError("Unsupported or invalid pack entry")
+    for name, offset, length, digest, file_flags in entries:
         path = name.rstrip(b"\0").decode()
         rows.append((path, (name, offset, length, digest, file_flags)))
         if path.endswith((".import", ".remap")):

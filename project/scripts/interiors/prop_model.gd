@@ -262,6 +262,11 @@ func _build() -> void :
 	var fixture := Furniture.fixture(base, model)
 	if not fixture.is_empty():
 		Furniture.replace_fixture(inst, fixture)
+	# Cut away an occluding rock or planter without disabling its collider,
+	# encounter placement or battle visibility tween. The same sight test
+	# includes the companion while the two actors walk a narrow passage.
+	if not Engine.is_editor_hint() and model in ["cave-rocks","cave-crystals","urn_plant"] and not fade_when_blocking:
+		Props.register_sight_prop(inst)
 	if model == "furniture/stoolBar" and get_parent().get_parent().name == &"CeladonGameCorner" and not Engine.is_editor_hint():
 		Props.register_sight_prop(inst)
 

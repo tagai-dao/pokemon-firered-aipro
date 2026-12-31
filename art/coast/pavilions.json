@@ -1,0 +1,12 @@
+{
+  "rest_pavilion": {
+    "parts": 6,
+    "triangles": 40334,
+    "bytes": 2764796
+  },
+  "shop_pavilion": {
+    "parts": 6,
+    "triangles": 41514,
+    "bytes": 2591952
+  }
+}

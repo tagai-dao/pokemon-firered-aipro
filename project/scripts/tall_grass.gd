@@ -200,7 +200,13 @@ func _process(delta: float) -> void :
 	for w in walkers:
 		if n >= MAX_PUSHERS:
 			break
-		_pushers[n] = _pusher(w.global_position)
+		# Place the blade roots in the same XZ space as the rendered actor.
+		# The middle channel is reserved for the low companion's clearance.
+		var low := 0.0
+		if w.is_in_group("companion") and w.has_method("model_nameplate_anchor"):
+			var top: Vector3 = w.model_nameplate_anchor()
+			low = 1.0 - smoothstep(0.47, 1.08, top.y - w.global_position.y - 0.27)
+		_pushers[n] = _pusher(w.global_position, low)
 		n += 1
 	for i in range(n, _pushers_used):
 		_pushers[i] = Vector4.ZERO
@@ -382,8 +388,8 @@ func _footprint() -> Rect2:
 	return Rect2(g.x - size.x / 2.0, g.z - size.y / 2.0, size.x, size.y)
 
 
-func _pusher(at: Vector3) -> Vector4:
-	return Vector4(at.x, at.z, 0.0, PUSH_RADIUS)
+func _pusher(at: Vector3, low := 0.0) -> Vector4:
+	return Vector4(at.x, low, at.z, PUSH_RADIUS)
 
 
 func _near(at: Vector3, here: Vector3, reach: float) -> bool:

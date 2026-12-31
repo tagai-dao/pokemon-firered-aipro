@@ -127,7 +127,18 @@ static func build_body(parent: Node3D, rects: Array, shores: Array, level: float
 
 		_box(root, rect.get_center(), rect.size + Vector2(CORNER, CORNER) * 2.0, bed, 0.5, _plain(BED_COLOR), false)
 	var seed0: = int((rects[0] as Rect2).position.x * 71.0 + (rects[0] as Rect2).position.y * 131.0)
-	_banks_body(root, rects, shores, land_y, level - WALL_FOOT, seed0, corner_radius)
+	# Omit only the vertical art on ocean-facing boundaries. Keep the original
+	# shores for the blocking walls, the beach, and all corner collisions.
+	var visible_sides:=shores
+	if parent.has_meta("distant_sea"):
+		visible_sides=shores.duplicate(true)
+		var outer:Dictionary=parent.get_meta("distant_sea")
+		for i in rects.size():
+			var r:Rect2=rects[i]
+			var edges:={"n":r.position.y,"s":r.end.y,"w":r.position.x,"e":r.end.x}
+			for key:String in outer:
+				if is_equal_approx(edges[key],outer[key]):visible_sides[i][key]="open"
+	_banks_body(root, rects, visible_sides, land_y, level - WALL_FOOT, seed0, corner_radius)
 
 	_beach_body(root, rects, shores, land_y, level - WALL_FOOT, bed, seed0)
 	_corner_fills(root, rects, shores, land_y, corner_radius)
@@ -326,7 +337,8 @@ static func _add_bank_run(root: Node3D, line: Dictionary, closed: bool, top: Cal
 	if closed:
 		lp.append(pts[0])
 		ln.append(nrm[0])
-	root.add_child(GrassLip.build(lp, ln, top, seed + 100))
+	if not root.get_parent().has_meta("coral_banks"):
+		root.add_child(GrassLip.build(lp, ln, top, seed + 100))
 
 
 
@@ -501,6 +513,7 @@ static func _side_segment(rect: Rect2, side: String, a: float, b: float) -> Dict
 
 static func _water_body(root: Node3D, rects: Array, level: float, shores: Array, sdf: Texture2D = null, sdf_bounds: = Vector4.ZERO) -> void :
 	var mat: = (WATER_MAT as ShaderMaterial).duplicate() as ShaderMaterial
+	if root.get_parent().has_meta("surf_coast"):mat.set_shader_parameter("reef_water",true)
 	var margin: = float(mat.get_shader_parameter("margin"))
 	var n: = mini(rects.size(), 32)
 	var br: = PackedVector4Array()
@@ -709,7 +722,8 @@ static func _bank(root: Node3D, line: Dictionary, top: Callable, base_y: float, 
 	mi.mesh = CliffWall.build(pts, nrm, bool(line.closed), top, base, seed)
 	mi.material_override = bank_material if bank_material != null else CliffWall.material()
 	root.add_child(mi)
-	root.add_child(GrassLip.build(pts, nrm, top, seed + 100))
+	if not root.get_parent().has_meta("coral_banks"):
+		root.add_child(GrassLip.build(pts, nrm, top, seed + 100))
 
 
 
@@ -780,6 +794,7 @@ static func _ramp_cheek(root: Node3D, end: Vector2, out: Vector2, side_dir: Vect
 
 static func _water(root: Node3D, rect: Rect2, level: float, shores: Dictionary) -> void :
 	var mat: = (WATER_MAT as ShaderMaterial).duplicate() as ShaderMaterial
+	if root.get_parent().has_meta("surf_coast"):mat.set_shader_parameter("reef_water",true)
 	var margin: = float(mat.get_shader_parameter("margin"))
 	var mi: = MeshInstance3D.new()
 	var pm: = PlaneMesh.new()

@@ -178,6 +178,13 @@ func set_hero_lighting(enabled: bool = true) -> void:
 func _apply_lighting() -> void:
 	if _stage == null:
 		return
+	if full_body and not _edition.is_empty():
+		_key_light.shadow_enabled = true
+		_key_light.shadow_normal_bias = 0.2
+		_key_light.shadow_opacity = 0.55
+		_key_light.light_specular = 0.0
+		_fill_light.light_specular = 0.0
+		_stage.msaa_3d = Viewport.MSAA_4X
 	if studio_portrait and not _hero_lighting:
 		_stage.msaa_3d = Viewport.MSAA_4X
 		if _world_env == null:
@@ -267,6 +274,27 @@ func _apply_lighting() -> void:
 		_rim_light.rotation_degrees = Vector3(-26, 155, 0)
 		_rim_light.light_color = Color("#ffebc8")
 		_rim_light.light_energy = 1.05
+		if full_body and not _edition.is_empty():
+			_rim_light.light_specular = 0.0
+			_key_light.light_energy = 0.79
+			_fill_light.light_energy = 0.34
+			_rim_light.light_energy = 0.72
+			if _world_env == null:
+				_world_env = WorldEnvironment.new()
+				_world_env.environment = Environment.new()
+				_stage.add_child(_world_env)
+			var ambient := _world_env.environment
+			ambient.fog_enabled = false
+			ambient.ssr_enabled = false
+			ambient.glow_enabled = false
+			ambient.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+			ambient.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+			ambient.ambient_light_color = Color("#fffaed")
+			ambient.ambient_light_energy = 0.22
+			if _edition == "prism":
+				_key_light.light_energy = 1.05 if _species == "Snorlax" else 0.88
+				_fill_light.light_energy = 0.49
+				ambient.ambient_light_energy = 0.32 if _species == "Snorlax" else 0.18
 		_rim_light.visible = true
 		if _tail_light != null:
 			_tail_light.visible = false
@@ -355,9 +383,20 @@ func portrait_ready() -> bool:
 	return is_instance_valid(_model) and _model.visible and _preview.visible
 
 
+const AZURE_TOKEN := "3752517359105487050307756920797764561110447724822546163209933167667390312233"
+
 func _default_facing() -> Vector3:
 	if pose_facing != Vector3.ZERO:
 		return pose_facing
+	if full_body and not _edition.is_empty():
+		if _edition == "prism":
+			var turn := float({"Pikachu":0.85,"Dragonite":0.46,"Charmander":1.73,"Lapras":0.93,"Vulpix":0.42,"Jolteon":0.52,"Flareon":0.23,"Eevee":2.0,"Snorlax":0.78,"Psyduck":0.7,"Mewtwo":1.05,"Blastoise":0.71,"Charizard":0.86,"Venusaur":1.0}.get(_species,1.12))
+			return Vector3(0.70 if _token == AZURE_TOKEN else turn,0,1)
+		if _edition == "tea" and _token in preload("res://scripts/collection/edition_model.gd").STYLES:
+			return Vector3(1.88,0,1)
+		if _edition == "mew_v":
+			return Vector3(1.32,0,1)
+		return Vector3(-0.20 if _edition == "fossil" else 1.55, 0.0, 1.0)
 	if _species == "Gyarados":
 		return Vector3(1.0, 0.0, 0.40)
 	if _hero_lighting:
@@ -390,9 +429,29 @@ func _process(delta: float) -> void:
 
 func _refresh_loaded_model() -> void:
 	# The rig ignores pose() while streaming. Face it before measuring the mesh.
+	# The field rig looks over its shoulder to find a trainer. A full-size
+	# preview has its own camera where its gaze should stay forward.
+	_model.get_node("Motion").in_portrait = true
 	_model.pose(_default_facing().rotated(Vector3.UP, _turn), pose_clip, 1.0)
 	_model.rotation.x = 0.0
 	_model.rotation.z = 0.0
+	if full_body and _species == "Charizard" and _edition == "prism":
+		_model.get_node("Motion").set_meta("collector_tail",true)
+	if full_body and _species == "Pikachu" and not _edition.is_empty():
+		var rigs = _model.find_children("*","Skeleton3D",true,false)
+		if rigs.size():
+			var rig: Skeleton3D = rigs[0]
+			var tail := rig.find_bone("Tail1")
+			if tail >= 0 and not rig.has_meta("portrait_tail"):
+				rig.set_meta("portrait_tail",true)
+				var parent := rig.get_bone_parent(tail)
+				var axis := (rig.global_basis * rig.get_bone_global_rest(parent).basis).inverse() * _model.global_basis.x
+				var yaw := (rig.global_basis * rig.get_bone_global_rest(parent).basis).inverse() * _model.global_basis.y
+				var spread := Quaternion(yaw.normalized(),0.88) if _edition == "prism" else Quaternion.IDENTITY
+				var modifier := SkeletonModifier3D.new()
+				rig.add_child(modifier)
+				modifier.modification_processed.connect(func():
+					rig.set_bone_pose_rotation(tail,spread*Quaternion(axis.normalized(),-0.74 if _token == AZURE_TOKEN else -0.60)*rig.get_bone_pose_rotation(tail)))
 	_ensure_upright_pose()
 	_style_loaded_model()
 	_bounds = _portrait_bounds() if not full_body else AABB()
@@ -544,12 +603,12 @@ func _style_loaded_model() -> void:
 		)
 		if is_flame:
 			Visual.apply_tail_flame(mesh)
-		elif studio_portrait and not _hero_lighting:
+		elif (studio_portrait or (full_body and not _edition.is_empty())) and not _hero_lighting:
 			# Use continuous diffuse shading for the small studio portrait. Keep
 			# special shaders (shiny palettes, ornaments and flames) intact.
 			for surface in mesh.mesh.get_surface_count():
 				var cel := mesh.get_active_material(surface) as ShaderMaterial
-				if cel == null or cel.shader != Visual.CEL_SHADER:
+				if cel == null or cel.shader != Visual.CEL_SHADER or cel.has_meta("bind_expression") or cel.has_meta("shiny_variant") or cel.get_shader_parameter("atlas_edges") == true:
 					continue
 				var mat := StandardMaterial3D.new()
 				mat.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -566,7 +625,31 @@ func _style_loaded_model() -> void:
 				mat.metallic = float(metal) if metal != null else 0.0
 				var eye: bool = cel.get_shader_parameter("is_eye") == true
 				mat.metallic_specular = 0.62 if eye else 0.28
-				if showcase:
+				if full_body and not _edition.is_empty():
+					if _edition == "mew_v":
+						mat.cull_mode = BaseMaterial3D.CULL_BACK
+						if mat.albedo_texture and "Iris1" in mat.albedo_texture.resource_path:
+							mat.uv1_offset.y = 0.105
+							mat.alpha_scissor_threshold = 0.65
+						mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+					if "tailskin" in mname:
+						mesh.lod_bias = 128.0
+						# Render the thin lightning tip as a continuous double-sided fin.
+						var arrays := mesh.mesh.surface_get_arrays(surface)
+						var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+						for j in points.size():
+							points[j].x *= 1.0 - smoothstep(0.65,0.96,points[j].y)
+						arrays[Mesh.ARRAY_VERTEX] = points
+						var fin := ArrayMesh.new()
+						fin.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+						mesh.mesh = fin
+						mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+					if _edition == "fossil" and surface == 2:
+						mat.emission_enabled = true
+						mat.emission = Color("#15456b")
+					mat.metallic_specular = 0.08
+					mat.roughness = 0.65
+				elif showcase:
 					# Eye atlases also cover the surrounding cheek. Diffuse
 					# the moving glint so it never masks the painted pupil.
 					if eye:
@@ -574,6 +657,12 @@ func _style_loaded_model() -> void:
 						mat.metallic_specular = 0.52
 					elif mat.metallic < 0.1:
 						mat.metallic_specular = 0.20
+				if cel.has_meta("face_tile"):
+					# Eye paint often includes skin. Avoid putting the specular
+					# highlight on an entire rectangular patch of cheek.
+					mat.roughness = .609
+					mat.metallic_specular = .29
+					_model.expression.studio(cel,mat)
 				mesh.set_surface_override_material(surface, mat)
 		elif _hero_lighting:
 			for surface in mesh.mesh.get_surface_count():
@@ -607,6 +696,8 @@ func _fit_camera() -> void:
 		camera.look_at_from_position(focus + Vector3(0, 0.44, 4.0), focus)
 		return
 	var center := bounds.get_center()
+	if _edition == "mew_v" and full_body:
+		center += _model.global_basis.z * 0.24
 	var radius := maxf(bounds.size.length(), 0.3)
 	var view := Vector3(0.0, 0.36, 2.5) if studio_portrait else Vector3(0.8, 0.55, 2.5)
 	if showcase:
@@ -621,6 +712,17 @@ func _fit_camera() -> void:
 	var width := right.dot(bounds.size)
 	var height := up.dot(bounds.size)
 	camera.size = maxf(maxf(height, width / maxf(aspect, 0.01)) * 1.14, 0.25)
+	if _edition == "prism" and full_body:
+		camera.size = maxf(1.56,1.82/maxf(aspect,0.01))
+		if _species in ["Flareon","Jolteon","Dragonite","Vulpix","Lapras"]:
+			var focus := Vector3(0,0.44,0)
+			camera.look_at_from_position(focus+Vector3(0.8,0.32,2.5)*radius,focus)
+			if _species == "Vulpix":
+				_fill_light.light_energy = 0.85
+		if _species=="Mewtwo":
+			camera.position += _model.global_basis.z*0.27
+	if _edition == "mew_v" and full_body:
+		camera.size = maxf(1.85, 2.48 / maxf(aspect,0.01))
 	if studio_portrait:
 		# Keep the feet on the turntable as the view changes aspect ratio.
 		camera.size = maxf(maxf(height * 1.15, width * 1.39 / maxf(aspect, 0.01)), 0.25)

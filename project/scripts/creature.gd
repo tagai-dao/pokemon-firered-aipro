@@ -2039,6 +2039,10 @@ func _physics_body(delta: float) -> void :
 
 			if piloted:
 				want = _pilot_logic()
+			elif has_meta(&"field_pat") and is_instance_valid(get_meta(&"field_pat")):
+				# Temporarily steer during the contact gesture. A pending
+				# follow/come command resumes its own timer after release.
+				want = get_meta(&"field_pat").steering(delta)
 			else:
 				want = _act_logic(delta) if act != Act.NONE else _follow_logic(delta)
 
@@ -2946,6 +2950,8 @@ func _wander_point() -> Vector3:
 
 
 
+var _paired_walk: RefCounted
+
 const FOLLOW_LEAD: = 1.0
 const FOLLOW_SPACING: = 0.9
 
@@ -3078,6 +3084,15 @@ func _follow_logic(delta: float) -> Vector3:
 		_to_trail(player)
 		return Vector3.ZERO
 
+	if int(get_meta(&"respond_to_wave", 0)) > Time.get_ticks_msec():
+		var summons: Vector3 = player.global_position - global_position
+		summons.y = 0.
+		if summons.length_squared() > 1.82:
+			return _step_to(player.global_position, 1.21)
+		if summons.length_squared() > .015:
+			facing = summons.normalized()
+		return Vector3.ZERO
+
 	if player_still and friend >= 0 and not seated:
 		return _friend_settle(player, delta)
 
@@ -3119,7 +3134,20 @@ func _follow_logic(delta: float) -> Vector3:
 	if is_on_wall() and target.y < _ground_y - LEDGE_HOP_DROP:
 		hop(target)
 		return Vector3.ZERO
-	return _step_to(target)
+	if friend<0 and trail_slot==0 and not night and not seated and _passing_time<=0.:
+		if _paired_walk==null:
+			_paired_walk=preload("res://scripts/coast/walking_pair.gd").new()
+		var together:Vector3=_paired_walk.walk(self,player,delta,_body_radius)
+		if together.is_finite():
+			return together
+	var step := _step_to(target)
+	# Retain trail steering (and the separation of later followers) when catching up.
+	if friend < 0 and not step.is_zero_approx():
+		var gap := Vector2(global_position.x - player.global_position.x, global_position.z - player.global_position.z).length()
+		var run_at := 3.3 + maxf(lead - FOLLOW_LEAD, 0.0)
+		var catch_up := smoothstep(run_at - 0.4, run_at, gap)
+		step = step.lerp(step.normalized() * FOLLOW_RUN * _speed_scale(), catch_up)
+	return step
 
 
 
@@ -3443,6 +3471,8 @@ func psy_toss(lift: float, rise: float, hold: float, to: Vector3, fly: float, on
 func react_pet() -> void :
 	if hopping or sprite == null:
 		return
+	if is_instance_valid(_model_visual) and "expression" in _model_visual:
+		_model_visual.expression.smile(.678)
 	hopping = true
 	var from: = global_position
 	var tw: = create_tween()
@@ -3694,13 +3724,17 @@ var _measured_name := ""
 var _name_half_extent := Vector3.ZERO
 
 func _should_cull_world_label() -> bool:
-	if _dialogue_active():
+	if _dialogue_active() or (trainer_owned and is_inside_tree() and get_tree().has_group("raised_watch")):
 		return true
 	if is_inside_tree():
 		var cam := get_viewport().get_camera_3d()
 		if cam != null and cam.global_position.distance_squared_to(global_position) > 144.0:
 			return true
 		if cam != null and trainer_owned and is_instance_valid(label):
+			# Avoid a billboard spanning the trainer when an NPC partner
+			# passes through the chase camera's foreground.
+			if cam.global_position.distance_squared_to(label.global_position) < (13.7 if label.visible else 16.0):
+				return true
 			var center := label.global_position
 			if cam.is_position_behind(center):
 				return true
@@ -3714,7 +3748,11 @@ func _should_cull_world_label() -> bool:
 			var half_size := _name_half_extent * label.global_transform.basis.get_scale().abs()
 			var right := cam.global_basis.x * half_size.x
 			var up := cam.global_basis.y * half_size.y
-			var safe := get_viewport().get_visible_rect().grow(-6.0 if label.visible else -14.0)
+			# Leave space for the side HUD at both edges as the camera pans.
+			# Keep the smaller vertical margin and hysteresis on re-entry.
+			var viewport_rect := get_viewport().get_visible_rect()
+			var gutter := minf(54.0, viewport_rect.size.x * .04)
+			var safe := viewport_rect.grow_individual(-gutter, 0., -gutter, 0.).grow(-6.0 if label.visible else -14.0)
 			if not safe.has_point(cam.unproject_position(center - right + up)) or not safe.has_point(cam.unproject_position(center + right - up)):
 				return true
 	return false
@@ -3729,7 +3767,12 @@ func refresh_label() -> void :
 		return
 	var g: Node = _battle()
 	if trainer_owned:
-		label.text = npc_name
+		label.text = npc_name.capitalize()
+		if TranslationServer.get_locale().begins_with("zh"):
+			var who := String({"Mom":"妈妈","the Lab":"研究所","Daisy":"奈奈美"}.get(owner_name, LocalLanguage.text(owner_name)))
+			label.text = (who + "的" if not who.is_empty() else "") + LocalLanguage.text(species)
+		label.pixel_size = .00248
+		label.outline_size = 8
 		var hide_lbl: bool = (g != null and g.in_battle) or _should_cull_world_label()
 		label.visible = not hide_lbl
 		return
@@ -3826,7 +3869,7 @@ func _screen_facing() -> Vector3:
 
 func _refresh_model_visual() -> void:
 	var form := look_species() if card_texture == null else ""
-	var card: Dictionary = mon.collection if mon != null else {}
+	var card: Dictionary = mon.portrait_card() if mon != null else {}
 	var token := str(card.get("id",""))
 	if _model_species == form and _model_shiny == is_shiny() and token == _model_token:
 		return
@@ -3842,6 +3885,7 @@ func _refresh_model_visual() -> void:
 	_model_visual = visual.attach(sprite, form, height, _model_shiny, false, str(card.get("edition","")))
 	if is_instance_valid(_model_visual):
 		_model_visual.set_enabled(true)
+		_model_visual.add_to_group("coast_passerby")
 		_model_visual.dress_collection(str(card.get("edition","")), token)
 		_model_visual.pose(facing, &"Idle", 1.0)
 
@@ -3873,6 +3917,16 @@ func _update_model_visual(delta: float, moving: bool) -> void:
 			var height := clampf(lead.model_nameplate_anchor().y - lead.global_position.y - 0.27, 0.35, 2.5)
 			var center := lead.global_position + Vector3.UP * (height * 0.54)
 			sight = Vector4(center.x, center.y, center.z, height * 0.57)
+	elif not Battle.in_battle and not piloted and (is_wild or is_in_group("companion")):
+		var lens := get_viewport().get_camera_3d()
+		if lens and lens.global_position.distance_squared_to(global_position) < 12.25:
+			var hero := Game.get_player()
+			if is_instance_valid(hero):
+				var subject := hero.global_position + Vector3.UP * .8
+				var to_hero := subject - lens.global_position
+				var depth := to_hero.normalized().dot(global_position - lens.global_position)
+				if depth > -.5 and depth < to_hero.length() - .75:
+					sight = Vector4(subject.x, subject.y, subject.z, 1.5)
 	_model_visual.protect_fighter(sight, Battle.in_battle and Battle.partner == self)
 	var clip := &"Idle"
 	if moving:

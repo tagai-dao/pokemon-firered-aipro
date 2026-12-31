@@ -196,6 +196,7 @@ static func _crowned(story: Node, room: Node3D, p: Node3D, foe: Node3D, foe_name
 	send.call()
 	await Transitions.fade(1.0, 0.8)
 	var hof = HallOfFame.new()
+	hof.name = "Laureates"
 	story.get_tree().current_scene.add_child(hof)
 	await Transitions.fade(0.0, 0.4)
 	await hof.show_team(Game.state.party.duplicate())

@@ -54,6 +54,11 @@ func _draw() -> void :
 	var a_lo: = cam.unproject_position(anchor - Vector3(0, body_h * 0.5, 0))
 	var a_hi: = cam.unproject_position(anchor + Vector3(0, body_h * 0.5, 0))
 	var hpx: = absf(a_lo.y - a_hi.y)
+	# At close range a fixed fraction of the silhouette can mask both
+	# combatants. Limit the screen overlay while the 3D trails keep scale.
+	var limit := get_viewport_rect().size.y * .134
+	if hpx > limit and limit > 0.0:
+		hpx = limit + limit * .285 * (1. - exp(-(hpx - limit) / limit))
 	if hpx <= 0.0:
 		return
 	var t: = _t * 1000.0
@@ -68,21 +73,21 @@ func _draw() -> void :
 			for i in 16:
 				var a0: = TAU * float(i) / 16.0 + 0.3
 				var a1: = TAU * float(i + 1) / 16.0 + 0.3
-				var odd: = 0.18 * hpx * k * star
+				var odd: = 0.127 * hpx * k * star
 				var tri: = PackedVector2Array([
 					Vector2.ZERO, 
 					Vector2(cos(a0), sin(a0)) * _point_r(i, big_r, odd), 
 					Vector2(cos(a1), sin(a1)) * _point_r(i + 1, big_r, odd), 
 				])
-				draw_colored_polygon(tri, spark_col)
-			draw_circle(Vector2.ZERO, 0.11 * hpx * k * star, Color.WHITE)
+				draw_colored_polygon(tri, Color(spark_col, 0.86))
+			draw_circle(Vector2.ZERO, 0.085 * hpx * k * star, Color.WHITE)
 			draw_set_transform(Vector2.ZERO)
 
 	if ring_on and t < 260.0:
 		var q: = t / 260.0
 		var e: = 1.0 - pow(1.0 - q, 3.0)
 		var rx: = lerpf(0.12, 0.85, e) * hpx * (ring_scale if ring_scale >= 0.0 else k)
-		var wid: = maxf(lerpf(6.0, 1.0, q) * (hpx / 96.0), 1.0)
+		var wid: = maxf(lerpf(3.6, 1.0, q) * (hpx / 96.0), 1.0)
 		var col: = Color(accent.r, accent.g, accent.b, 1.0 - q)
 		var line: = PackedVector2Array()
 		for i in 65:

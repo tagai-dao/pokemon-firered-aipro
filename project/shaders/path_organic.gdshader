@@ -85,7 +85,8 @@ void fragment() {
 		// Preserve crisp gravel/earth micro-detail without doubling orange chroma.
 		float tex_luma = dot(tex_c, vec3(0.299, 0.587, 0.114));
 		vec3 tex_bal = mix(vec3(tex_luma), tex_c, 0.42);
-		c = mix(c * (0.60 + tex_bal * 0.80), tex_c * path_tint, path_mix * 0.5);
+		vec3 soil = mix(tex_bal, tex_c, .48) * (OUTPUT_IS_SRGB ? vec3(.81,.91,.98) : vec3(.64,.78,.96));
+		c = mix(soil * (.77 + .45*c.r), c * (.76 + .49 * tex_bal), path_mix);
 		vec2 step_uv = vec2(0.0022, 0.0);
 		tex_h = dot(t_main, vec3(0.299, 0.587, 0.114));
 		gx = dot(texture(albedo_tex, p_uv + step_uv.xy).rgb, vec3(0.299, 0.587, 0.114)) - tex_h;
@@ -102,7 +103,7 @@ void fragment() {
 	if (garden_bounds.z > garden_bounds.x) {
 		vec2 edge = min(world_pos.xz - garden_bounds.xy, garden_bounds.zw - world_pos.xz);
 		garden = smoothstep(0.0, 5.5, min(edge.x, edge.y));
-		c += vec3(0.114, 0.128, 0.119) * garden * (0.84 + 0.32 * tex_h);
+		c *= 1.0 + .05 * garden;
 		grass_edge += vec3(0.048, 0.105, 0.016) * garden;
 	}
 	vec3 path_lit = c * mix(0.84, 1.12, smoothstep(0.32, 0.85, m));

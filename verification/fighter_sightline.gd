@@ -144,6 +144,7 @@ func _run() -> void:
 	if not failed:
 		await _exercise(battle.wild)
 	print("SIGHT ", "failed" if failed else "passed")
+	await preload("compact.gd").settle(self)
 	quit(1 if failed else 0)
 
 

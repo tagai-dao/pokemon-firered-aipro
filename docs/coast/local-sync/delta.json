@@ -1,0 +1,26 @@
+{
+  "original": 1272452784,
+  "baseline": 1272457360,
+  "gzip": 1202246296,
+  "compact": 971833019,
+  "entries": 28323,
+  "maps": 60,
+  "foliage": 66,
+  "expandedBytes": 91038955,
+  "packedBytes": 20827553,
+  "scripts": {
+    "scripts/aipro_model_motion.gdc": "322abc12c9b5ae44b3b3cb6733eabf4e309d554a67e3d65855ba0bce08d5e0cc",
+    "scripts/aipro_model_visual.gdc": "c2c11d3f817919735b668c42cbc17474b686f566805dca977af4ef01665d00a9",
+    "scripts/battle.gdc": "d079193550b5ca4a125d93362f7427f1254c65c303f835ef916e127032b295b1",
+    "scripts/creature.gdc": "8861f17855cc0640c4a92d1ad0a68fe7aa7ee2639adbba1320677133cffc262b",
+    "scripts/game.gdc": "7b7e7e8e9342209697b1660fe480e866e3ac3123cec0f1495baa80a4922ad4ea",
+    "scripts/player.gdc": "4b23270e19500b5e0e4187f77e67fae48878d60ce226dd880d9ca47a25adc347",
+    "scripts/projectile.gdc": "4e565de088c6f573a2828611042be80756fd06d510428d743fefd781a35defd6",
+    "scripts/transitions.gdc": "25292748656fecf268fa08d3f76dc17d5c0726020cc51ec9a060d668e26ab444",
+    "scripts/ui/party_orbs.gdc": "02c740bcf965d1da32ee7fabfd7e3fded636b7fe3d4b047e03fb9163357990eb",
+    "scripts/vfx.gdc": "3ad65d4db5d3452827ebede31051ef237f2468d2080756566196fcf6a33452c6",
+    "scripts/vfx_live_wire.gdc": "feecde926ff6a21214d5072a4be7e0174cdc3a9581ac830b80898fd4abd85b0f",
+    "scripts/world/world_builder.gdc": "4ec84c4cdbfebad72215bb8157f3aa5d89a730e34b77476352363cf64b200f6d",
+    "scripts/world/zone_streamer.gdc": "e47d256a2bfea784543209cb475e6687c26fd16101ddf6264f8c449cb3efbc62"
+  }
+}

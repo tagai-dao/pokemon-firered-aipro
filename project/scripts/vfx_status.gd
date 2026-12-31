@@ -510,14 +510,17 @@ func _pt(feet: Vector2, k: float, x: float, y: float) -> Vector2:
 
 
 func _star(c: Vector2, rad: float, col: Color) -> void :
-	if rad < 0.5 or col.a <= 0.0:
+	if rad < 0.5 or col.a <= 0.0 or not c.is_finite() or not is_finite(rad):
 		return
 	var pts: = PackedVector2Array()
 	for i in 10:
 		var a: = float(i) * PI / 5.0 - PI * 0.5
 		pts.append(c + Vector2(cos(a), sin(a)) * (rad * (0.42 if i % 2 == 1 else 1.0)))
+	# Each spoke is already a triangle. Avoid triangulating tiny subpixel
+	# geometry again on the last frame of a status cure.
+	var colors := PackedColorArray([col, col, col])
 	for i in 10:
-		draw_colored_polygon(PackedVector2Array([c, pts[i], pts[(i + 1) % 10]]), col)
+		draw_primitive(PackedVector2Array([c, pts[i], pts[(i + 1) % 10]]), colors, PackedVector2Array())
 
 
 

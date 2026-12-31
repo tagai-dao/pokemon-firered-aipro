@@ -1,0 +1,49 @@
+﻿检查内容,用例,测量阶段,运行环境,检查脚本,运行选项,结果,日志 SHA-256
+资源和脚本加载,scripts,最终工程,Godot 无窗口逻辑,coast_load.gd,,COAST_LOAD_DONE failures=0,cd609b230380acfb324f331d8408bccf658c13d717bf4a814e9743f8dd60cfef
+长途飞行姿势,endurance,最终工程,Godot 无窗口逻辑,flight_endurance.gd,,COAST_ENDURANCE_DONE poses=7080 passed=true,3fd3dff032b4327ad8b289e287c6b0d784d23c6d096aa6251f358805c9acc35e
+陆行坐骑步态,gallop,最终工程,Godot 无窗口逻辑,mount_stride.gd,,Support pairs 85 peak 0.00282287597656 lowest 0.00036692619324 passed true,92275dc58b67c9ac8a905588d9d8055379f4819afd1917e9fafbde6f07654103
+接力赛物理,physics,最终工程,Godot 无窗口逻辑,regatta_physics.gd,,COAST_RACE_PHYSICS_DONE failures=0,abf2dfef6feadd66f82a4ff11997f241a2cebd7d3a570ff7572bb92f114828e8
+伙伴表情,faces,最终整包,WebGL 2,faces.gd,all,COAST_FACES_DONE models=151 animated=117 failures=0,6fecad7f69595445ef4fa28d5a568b5829b5b9acd5c2a841bacda27530e203cd
+旅装、腕表与向导,arm,最终整包,WebGL 2,field_kit.gd,guide watch menus --coast-avatar=elaine,COAST_FIELD_DONE failures=0,98126f7b3325c824d8b3d6c6696b384ce47cb5585ce659f10f6857e5277c0da9
+靠近与抚摸,hands,最终整包,WebGL 2,contact.gd,0 party fast --coast-avatar=green,COAST_CONTACT_DONE failures=0,4b076f69daab74da05a448cbf1c56ed32979a10d404a1f20036e1010ff533462
+中途取消互动,interrupt,最终整包,WebGL 2,contact.gd,0 cancel --coast-avatar=chase,COAST_CONTACT_DONE failures=0,19f3657ce5b9389c398eb3dc7f4a78e2afcca323d05c744b62801eb7bb927a49
+听澜岬步行与收集,cape,最终整包,WebGL 2,cape.gd,walk stamps photo guide juice moving --coast-cape,COAST_CAPE_DONE failures=0,33a84630a91cc8945a6ae2b3a8bd4e38350bb45338315b785183a333cab56ded
+手册的野外落点,wild,最终整包,WebGL 2,excursions.gd,--coast-book all pics,COAST_TRAILS_DONE arrivals=32 failures=0,528c89030be963f74675f9ff08b90edd2ac54d7ddaa07564fa14ec31ba7887cd
+野外落点抽查,wild-gl,最终整包,WebGL 2,excursions.gd,--coast-book,COAST_TRAILS_DONE arrivals=3 failures=0,08f592a7bbe4bc8d33f8d7abd49cec198465e4c1d65997b905ba2809cc8fb6e8
+从手册开始骑乘,board-ride,最终整包,WebGL 2,board_ride.gd,--coast-book,COAST_BOARD_RIDE_DONE failures=0,049b8cb656d1d4d22f52b0861e510f14ddffb25a6e6a556f30aff067ee4cfcf9
+坐骑与合影,rider,最终整包,WebGL 2,rider_album.gd,,COAST_SADDLE_DONE failures=0,7c96df55c1aceecf1f62206d1fe5c9e901c626092faccf83a1a9086607c6cc0e
+乘龙合影,rider-gl,最终整包,WebGL 2,rider_album.gd,quick,COAST_SADDLE_DONE failures=0,173eb88fd36340543c6f0f7b16c6e1382c5d9b1c0fba7820722fef94eaa87d9e
+旅行手册和赛事,book,最终整包,WebGL 2,book.gd,--coast-book race,COAST_BOOK_DONE failures=0,4663ad6697ab4c5b6e11d1d1210f1ad6b12760f9fdf91d07fba7f6928e9a9746
+主线地图,town-map,最终整包,WebGL 2,atlas_story.gd,,COAST_STORY_MAP_DONE failures=0,9654b09095ab6876b70d566e4c96450eb9e49b484e63c32e85fb29390048565b
+英文地图,town-map-gl,最终整包,WebGL 2,atlas_story.gd,quick en,COAST_STORY_MAP_DONE failures=0,3a6d3f09bfcecccdb0eab61f4cccfc60522ee912189064c56bff798ad3b83d42
+五种画面比例,layout,最终整包,WebGL 2,layout.gd,--coast-book,COAST_LAYOUT_DONE ratios=5 failures=0,093600b654b65d7d8ecfab84101f849a749b2355611d6266a7b36e8843245263
+立体沙盘,atlas,最终整包,WebGL 2,atlas.gd,--coast-book,COAST_ATLAS_DONE failures=0,163e5099bdee99bb64cfc154e58f528237ff2dbb0d3008b5c336c68c407a5ede
+沙盘操作抽查,atlas-gl,最终整包,WebGL 2,atlas.gd,--coast-book quick,COAST_ATLAS_DONE failures=0,56fda6af5292d6a6b0bbb7f43a9e6708bbf538885300cc5f060061b59ce250b0
+返回标题,title,最终工程,Godot 无窗口逻辑,story_title.gd,--aipro-preview=coast --coast-book --coast-avatar=green,COAST_TITLE_DONE failures=0,5777dbe6c03d3f0ee73b7d38a5777411af0b77128eb13178bf2b7a7a20195634
+地表与山石,stone,最终整包,WebGL 2,quarry.gd,all,COAST_QUARRY_DONE failures=0,a38f940c0853bc68b4c5d89ed7ab8a5f90b773666fbac29d5ff313fceac1e453
+道路与岩石抽查,stone-gl,最终整包,WebGL 2,quarry.gd,viridian saffron_city,COAST_QUARRY_DONE failures=0,c3141a98d6e81df70b20c935ca3bcf2a892afb655eb915cf6bfa5654a7de6183
+灯塔与港口,beacon,最终整包,WebGL 2,beacon.gd,,COAST_BEACON_DONE 0,107630f3c85a89b768b014734100bcd12dccfd225494bce8f49661677f0e5ef3
+灯塔与港口复测,beacon-gl,最终整包,WebGL 2,beacon.gd,,COAST_BEACON_DONE 0,5eac8b4f16a45e74b8d1405aec82b1d4132c4cd38745f2517762d6fa2c27ba08
+建筑入口,doors,最终整包,WebGL 2,door_walk.gd,observatory qing song bedroom,COAST_PORTAL_DONE failures=0,023e1ea7a447d3fea97d60eb6600d72c3d41e81bb48e947815d60536d5db8e1e
+真新镇室内,rooms,最终整包,WebGL 2,door_walk.gd,onlyrooms observatory qing song bedroom,COAST_ROOMS_DONE failures=0,555a604ac660960b691c8f3ab3fcd6c621a4fbace2a76e459847b6ccd7a494f5
+初始伙伴与主线,story,最终整包,WebGL 2,door_walk.gd,onlyrooms starter,COAST_STORY_DONE failures=0,dc13494a404a30bacb3be6fa725399bdc289e92a866c7d77cf1aa179fa51a778
+原野区、商店和塔楼往返,blocks,最终整包,WebGL 2,blocks.gd,all,COAST_BLOCKS_DONE failures=0,768fa2123e21c6596119ac9c63f6af9b6837aa5445b52444c8b3da9ea3784453
+洞窟,cavern,最终整包,WebGL 2,cavern.gd,all,COAST_CAVERN_DONE failures=0,6d2cc9e252665a1073d0ceffd6bb2f217090ce25b565b275d5d3ecbf425c969e
+玉虹百工的十八间店铺,workshops,最终整包,WebGL 2,workshop.gd,all stairs photos each,COAST_WORKSHOPS_DONE visits=18 failures=0,6d0e6e33bf78db5e1111147ed4a4b8944ba7db5f4f0d0bf29c3564c25e64c4b8
+店铺目录与出入,directory,最终整包,WebGL 2,directory.gd,--coast-book --coast-workshops,COAST_DIRECTORY_DONE visits=3 failures=0,8e8a3cdaf9399efa27ec1940d37b0f8358e268ae0278bb8bac19971002dfcac0
+治疗中心和友好商店,services,最终整包,WebGL 2,services.gd,all,COAST_SERVICES_DONE rooms=21 failures=0,0c769cc9d24b8b785c3e62f18eed9d1594a5b4e25f53ad17c745986ab5c8fcfa
+夜间引航,pilot,最终整包,WebGL 2,pilot.gd,arcs,COAST_PILOT_DONE failures=0,1a92ef3f07d8619f21e8bd83ac3440f85d32894a701a5c57cc4c8ccad48d5d79
+果汁车和奖励照片,juice-gl,最终整包,WebGL 2,cape.gd,juice --coast-avatar=elaine --coast-cape,COAST_CAPE_DONE failures=0,b5d5a3d9678012762d0de5a036db8b673ef6420d389c5b197ea7e2f40a564f4c
+日间引航,pilot-gl,最终整包,WebGL 2,pilot.gd,day,COAST_PILOT_DONE failures=0,bf7456d54ba73b7d5a834f849b3ea53b5a362ee9147dc9f5d3bbddf74f0395a2
+沿途建筑,wayside,最终整包,WebGL 2,wayside.gd,all leaves twilight,"COAST_WAYSIDE_DONE doors=38 back=9 locked=1 types={ ""apricot"": 1, ""clinic"": 3, ""dawnmarket"": 2, ""twilightmarket"": 2, ""herbmarket"": 2, ""skywatch"": 1, ""ranger"": 4, ""guildhall"": 2, ""watchgate"": 15, ""underpass"": 4, ""posthouse"": 3 } failures=0",1a3534eadaf79e056815f7734aa9c9b4257c50f84623848fb788178b6d25f0d3
+沿途建筑的门,road-doors,最终整包,WebGL 2,wayside_walk.gd,all,COAST_WAYWALK_DONE failures=0,55a74ba4669e023cff9556534692d279c35919c9df03845e6f261789f1387029
+岛屿和浅滩,lagoon,最终整包,WebGL 2,lagoon.gd,,"COAST_LAGOON_DONE (493, 39, 14) failures=0",3391f6b43095308053453c208870ae40c7f66bc02ec4366a0fe7d22e8fe3fffd
+水道复测,lagoon-gl,最终整包,WebGL 2,lagoon.gd,,"COAST_LAGOON_DONE (493, 39, 14) failures=0",3391f6b43095308053453c208870ae40c7f66bc02ec4366a0fe7d22e8fe3fffd
+城市街区,metro,最终整包,WebGL 2,metro.gd,all gate lanes,"METRO_DONE failures=0 entrances=124 other=0 types={ ""qing"": 4, ""song"": 18, ""observatory"": 2, ""clinic"": 9, ""academy"": 2, ""teahouse"": 4, ""arena"": 9, ""museum"": 1, ""loggia"": 16, ""guildhall"": 22, ""apricot"": 6, ""crane"": 3, ""pagoda"": 1, ""emporium"": 2, ""row_rose"": 3, ""row_book"": 3, ""row_twin"": 4, ""row_jade"": 5, ""row_court"": 1, ""row_wheat"": 4, ""watchgate"": 5 } towns=10",83d3dbaa6a094a959a133734ad6074df3dfe80194397021e8bab9075b2d4d9ef
+潮汐接力,relay,最终整包,WebGL 2,relay.gd,--coast-relay --race-test,COAST_RELAY_DONE failures=0,51623fb49b7cacab55c2ef73c3894a9a9003e641f145cc1982a1e8a135276772
+英文接力赛,relay-gl,最终整包,WebGL 2,relay.gd,--coast-relay --race-test en,COAST_RELAY_DONE failures=0,559e4af27a0ed338ffa3fe3974d514dc035f9de721664d88d604c2b4a4b7b85e
+花影庭互动,garden,最终整包,WebGL 2,garden.gd,--garden-test --sound-test,COAST_GARDEN_DONE failures=0,d0a03053ac94acfbc37850e77ea60f5a0d68aa7dddf4c5f0692616c8c8e20f29
+英文庭院,garden-gl,最终整包,WebGL 2,garden.gd,--garden-test --sound-test quick en,COAST_GARDEN_DONE failures=0,d93e8c3e4ca6d5400c2f823098cf7cd840961ebbf024613e22d36ff9b7c6f75b
+庭院的伙伴取景,garden-lens,最终整包,WebGL 2,garden_lens.gd,all fine both,COAST_COURT_LENS_DONE failures=0 views=4832 clipped=0 returns=151 height=0.17592592592593 / 0.72222222222222,c6fdea861df6064398b32417e5760e6d197851b3b2ee2a4b2959c1ba37a96882
+庭院移动和抛接球,court,最终整包,WebGL 2,garden_court.gd,,COAST_COURT_DONE failures=0,e1bf642a58038595fba7898411f7b7f69275c23d034de3090ec1761c7dc91c8b
+旅行照片,views,最终整包,WebGL 2,postcards.gd,all,COAST_POSTCARD_DONE failures=0,127116ebd5dd5145a024c44c1c0c1ccd2a1dc30b81d87d83bc66b88086c88bfb

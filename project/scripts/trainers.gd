@@ -88,7 +88,7 @@ static func versus_opts(id: String) -> Dictionary:
 	var named: Dictionary = _named.get(id, {})
 	var foe_model := _versus_model(id, def)
 	if not named.is_empty():
-		return {"hero": "res://assets/ui/portraits/%s_battle.png" % pl.gender, 
+		return {"trainer_id": id, "hero": "res://assets/ui/portraits/%s_battle.png" % pl.gender,
 			"hero_name": pl.name, "hero_theme": pl.gender, "foe_model": foe_model, 
 			"foe": String(named.path) if named.has("path") else "res://assets/ui/portraits/trainers/%s.png" % String(named.file), 
 			"foe_class": String(named.label), 
@@ -98,11 +98,12 @@ static func versus_opts(id: String) -> Dictionary:
 
 	var sprite: = String(def.get("sprite", "")).get_file().get_basename()
 	var entry: Dictionary = _portraits.get(cls + ":" + sprite, _portraits.get(cls, {}))
-	if entry.is_empty() and not foe_model.begins_with("lets_go_"):
+	if entry.is_empty() and not foe_model.begins_with("lets_go_") \
+			and not preload("res://scripts/aipro_model_visual.gd").LETS_GO_CAST.has(foe_model):
 		return {}
 	var files: Array = entry.get("files", [])
 	var foe := "" if files.is_empty() else "res://assets/ui/portraits/trainers/%s.png" % String(files[absi(id.hash()) % files.size()])
-	return {"light": true, 
+	return {"trainer_id": id, "light": true,
 		"hero": "res://assets/ui/portraits/%s_battle.png" % pl.gender, 
 		"hero_name": pl.name, "hero_theme": pl.gender, "foe_model": foe_model, 
 		"foe": foe, 

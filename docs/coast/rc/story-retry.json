@@ -1,0 +1,47 @@
+[
+  {
+    "sha256": "79aa0003e77d2a892c60b7a714cfc9f393289b6990429c48ea30b5de73f454c5",
+    "errors": [
+      [
+        "ERROR: Attempting to initialize the wrong RID",
+        "   at: get_or_null (./core/templates/rid_owner.h:240)",
+        "   GDScript backtrace (most recent call first):",
+        "       [0] glow (res://scripts/capture_fx.gd:149)",
+        "       [1] _process (res://scripts/world/item_pickup.gd:76)"
+      ],
+      [
+        "ERROR: Parameter \"mem\" is null.",
+        "   at: initialize_rid (./core/templates/rid_owner.h:284)",
+        "   GDScript backtrace (most recent call first):",
+        "       [0] glow (res://scripts/capture_fx.gd:149)",
+        "       [1] _process (res://scripts/world/item_pickup.gd:76)"
+      ],
+      [
+        "ERROR: Attempting to use an uninitialized RID",
+        "   at: get_or_null (./core/templates/rid_owner.h:247)",
+        "   GDScript backtrace (most recent call first):",
+        "       [0] glow (res://scripts/capture_fx.gd:149)",
+        "       [1] _process (res://scripts/world/item_pickup.gd:76)"
+      ],
+      [
+        "ERROR: Parameter \"shader\" is null.",
+        "   at: shader_set_code (servers/rendering/dummy/storage/material_storage.cpp:163)",
+        "   GDScript backtrace (most recent call first):",
+        "       [0] glow (res://scripts/capture_fx.gd:149)",
+        "       [1] _process (res://scripts/world/item_pickup.gd:76)"
+      ]
+    ],
+    "result": [
+      "VISUAL CHECK 34912 frames, 14641 dialogue/cutscene frames, 13 player instances, 0 fallback contexts; autoplay failure=",
+      "STORY ACCEPTANCE full=true visual=true"
+    ]
+  },
+  {
+    "sha256": "9acce5c3532b9b08c370e26584335ab4f598d9cbe8b06bec5db62befa872b7f8",
+    "errors": [],
+    "result": [
+      "VISUAL CHECK 34479 frames, 14241 dialogue/cutscene frames, 13 player instances, 0 fallback contexts; autoplay failure=",
+      "STORY ACCEPTANCE full=true visual=true"
+    ]
+  }
+]

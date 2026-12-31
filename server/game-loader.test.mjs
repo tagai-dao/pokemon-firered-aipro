@@ -65,6 +65,74 @@ for (const scenario of ['late first byte', 'slow trickle', 'broken connection', 
     });
 }
 
+test('alternating disconnects and rejected ranges exhaust retries', async () => {
+    const window = {addEventListener(){}, DecompressionStream,
+        aiproBuildPayload:[{size:bytes.length, parts:[part]}, {size:0, parts:[]}]};
+    const element = {after(){}, setAttribute(){}, removeAttribute(){}};
+    const requests = [];
+    const fetch = async (_url, options) => {
+        requests.push(options.headers.Range || 'full');
+        if (requests.length > 12) throw Error('mock request limit');
+        if (options.headers.Range) return new Response(null, {status:416});
+        let reads = 0;
+        return {ok:true, status:200, body:{getReader:()=>({
+            async read() {
+                if (reads++ === 0) return {value:bytes.subarray(0,128), done:false};
+                throw Error('connection lost');
+            },
+            async cancel(){}, releaseLock(){},
+        })}};
+    };
+    vm.runInNewContext(loader, {window, document:{createElement:()=>element,getElementById:()=>element},
+        navigator:{language:'en',userAgent:'Chrome'}, location:new URL('https://test.invalid/'),
+        caches:{open:async()=>null}, performance, crypto, fetch,
+        URLSearchParams, AbortController, Response, Uint8Array, console:{...console,error(){}},
+        setTimeout:(fn,ms)=>setTimeout(fn,ms < 25000 ? 0 : ms), clearTimeout, setInterval, clearInterval});
+    await assert.rejects(window.aiproStartGame({async init(){}, copyToFS(){}, async start(){}}, {args:[]}, {}),
+        /Game loading failed/);
+    assert.equal(requests.length, 6);
+    assert.deepEqual(requests.slice(0,4), ['full','bytes=128-','full','bytes=128-']);
+});
+
+for (const recover of [true, false]) {
+    test('ignored Range with interrupted 200 ' + (recover ? 'recovers' : 'exhausts retries'), async () => {
+        const window = {addEventListener(){}, DecompressionStream,
+            aiproBuildPayload:[{size:bytes.length, parts:[part]}, {size:0, parts:[]}]};
+        const element = {after(){}, setAttribute(){}, removeAttribute(){}};
+        const requests = [];
+        const fetch = async (_url, options) => {
+            requests.push(options.headers.Range || 'full');
+            if (requests.length > 12) throw Error('mock request limit');
+            if (recover && requests.length === 3) {
+                assert.equal(options.headers.Range, 'bytes=128-');
+                return new Response(bytes.subarray(128), {status:206, headers:{'Content-Range':'bytes 128-63999/64000'}});
+            }
+            let reads = 0;
+            return {ok:true, status:200, body:{getReader:()=>({
+                async read() {
+                    if (reads++ === 0) return {value:bytes.subarray(0,128), done:false};
+                    throw Error('connection lost');
+                },
+                async cancel(){}, releaseLock(){},
+            })}};
+        };
+        vm.runInNewContext(loader, {window, document:{createElement:()=>element,getElementById:()=>element},
+            navigator:{language:'en',userAgent:'Chrome'}, location:new URL('https://test.invalid/'),
+            caches:{open:async()=>null}, performance, crypto, fetch,
+            URLSearchParams, AbortController, Response, Uint8Array, console:{...console,error(){}},
+            setTimeout:(fn,ms)=>setTimeout(fn,ms < 25000 ? 0 : ms), clearTimeout, setInterval, clearInterval});
+        let started = false;
+        const startup = window.aiproStartGame({async init(){
+            assert.deepEqual(new Uint8Array(await (await window.aiproFetchEngine('index.wasm')).arrayBuffer()), bytes);
+        }, copyToFS(){}, async start(){started=true;}}, {args:[]}, {});
+        if (recover) await startup;
+        else await assert.rejects(startup, /Game loading failed/);
+        assert.equal(started, recover);
+        assert.equal(requests.length, recover ? 3 : 6);
+        assert.deepEqual(requests.slice(0,2), ['full','bytes=128-']);
+    });
+}
+
 test('an interrupted bundle keeps the verified prefix and fetches only the missing part', async () => {
     const second = new Uint8Array(1200).fill(7);
     const digest = createHash('sha256').update(second).digest('hex');

@@ -69,5 +69,8 @@ func run() -> void:
 	check(save.read_path_for(1) == fallback and int(save.peek_slot(1).state.money) == 6132, "newer fallback wins tie")
 	# Let the restored world complete deferred scene and resource work before shutdown.
 	await create_timer(2.0).timeout
+	# The dummy audio thread can still own the restored map's music at exit.
+	# Use the same shutdown path as the badge and title roundtrips.
+	await preload("compact.gd").settle(self)
 	print("ROUNDTRIP failures=", failures)
 	quit(0 if not failures else 1)
