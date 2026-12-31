@@ -1307,6 +1307,13 @@ func rival_battle() -> void :
 			"hero_theme": Game.state.player_gender}}
 	if spot:
 		opts["center"] = centre
+		var room := spot.get_parent()
+		if room.has_method("stage_rival_duel"):
+			room.stage_rival_duel(opts)
+	if teaches:
+		# The lesson initially locks movement. Both starters must be inside
+		# the scaled Growl / Tail Whip area before asking for that move.
+		opts["lesson_gap"] = 2.88
 	var result: String = await Battle.start_trainer_battle(rival, rival_display_name(), [rmon], opts)
 	if not debug_autoplay:
 		Battle.autopilot = false
@@ -1333,7 +1340,7 @@ func rival_battle() -> void :
 	Audio.push_music("story", "music/rival", 0.3)
 	await say(rival_display_name(), ["Okay! I'll make my\nPOKéMON battle to toughen it up!", "{PLAYER}! Gramps!\nSmell you later!"])
 	if cam:
-		cam.focus_follow(rival)
+		cam.focus_follow(rival, p)
 	await rival.walk_to(_lab_door_pos())
 	rival.queue_free()
 	Audio.pop_music("story", 1.5)
@@ -4083,10 +4090,13 @@ func _step_to(pos: Vector2, secs: = 60.0, tol: = 0.6, stop_on_battle: = false) -
 	if p == null:
 		return "changed"
 	var scene0: = _scene_path()
-	var t0: = Time.get_ticks_msec()
+	# Debug walking applies input once per physics step. Wall time can jump
+	# while streaming the next zone. Count attempted steps, keeping the
+	# separate 90-step obstruction check and the busy-state timeout.
+	var steps_left:=ceili(secs*Engine.physics_ticks_per_second)
 	var last: = Vector2(p.global_position.x, p.global_position.z)
 	var stalled: = 0
-	while Time.get_ticks_msec() - t0 < int(secs * 1000.0):
+	while steps_left>0:
 		if not is_instance_valid(p) or not p.is_inside_tree():
 			await _await_transition()
 			return "changed"
@@ -4103,6 +4113,8 @@ func _step_to(pos: Vector2, secs: = 60.0, tol: = 0.6, stop_on_battle: = false) -
 
 			if _scene_path() != scene0:
 				return "changed"
+			if Game.is_busy() or not p.controls_enabled:
+				return "timeout"
 			last = Vector2(p.global_position.x, p.global_position.z)
 			if _auto_boost_level > 0:
 				Debug.autoplay_boost(_auto_boost_level)
@@ -4117,11 +4129,13 @@ func _step_to(pos: Vector2, secs: = 60.0, tol: = 0.6, stop_on_battle: = false) -
 				await get_tree().physics_frame
 			return "arrived"
 		p.debug_move = d.normalized()
+		steps_left-=1
 		await get_tree().physics_frame
 		if cur.distance_to(last) < 0.0015:
 			stalled += 1
 			if stalled > 90:
 				p.debug_move = Vector2.ZERO
+				print("[e2e] no movement for 91 steps at ",cur, " heading to ",pos)
 				return "timeout"
 		else:
 			stalled = 0

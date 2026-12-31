@@ -1,0 +1,52 @@
+{
+  "vestibule": {
+    "parts": 1,
+    "triangles": 2512,
+    "bytes": 162300
+  },
+  "qing_porch": {
+    "parts": 1,
+    "triangles": 904,
+    "bytes": 60164
+  },
+  "song_porch": {
+    "parts": 1,
+    "triangles": 1348,
+    "bytes": 87884
+  },
+  "observatory_porch": {
+    "parts": 1,
+    "triangles": 9900,
+    "bytes": 597392
+  },
+  "andone": {
+    "parts": 1,
+    "triangles": 1980,
+    "bytes": 168584
+  },
+  "rail": {
+    "parts": 1,
+    "triangles": 1100,
+    "bytes": 94172
+  },
+  "pier": {
+    "parts": 1,
+    "triangles": 264,
+    "bytes": 23476
+  },
+  "letterbox": {
+    "parts": 1,
+    "triangles": 820,
+    "bytes": 63760
+  },
+  "town_board": {
+    "parts": 1,
+    "triangles": 16252,
+    "bytes": 1231412
+  },
+  "lab_board": {
+    "parts": 1,
+    "triangles": 572,
+    "bytes": 49536
+  }
+}

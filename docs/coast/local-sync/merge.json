@@ -1,0 +1,108 @@
+{
+  "scope": "isolated checkout of PR, no deployment",
+  "gameCommit": "66c0f0d483d9a133f36c20babeced927eca4ab06",
+  "tree": "3746f1cedf507e3f0eaaa3709c8be19f2b18641e",
+  "base": "c5fbbed8d878fe899e5630958e6221308cc11656",
+  "godot": "4.7.1",
+  "formal": "本机正式入口检查通过　176 个场景模型　151 种腕表伙伴　res://scenes/front/boot.tscn",
+  "headless": [
+    "battle_pause",
+    "battle_interrupt",
+    "deployment_recovery",
+    "electric_recovery",
+    "sprint_stream",
+    "sprint_mobile",
+    "sprint_single",
+    "wrist_controls",
+    "town_signs",
+    "cape_pavilion",
+    "png_uids",
+    "braking_phases",
+    "model_stream_state",
+    "close_check",
+    "species_motion",
+    "save_roundtrip",
+    "cloud_conflict"
+  ],
+  "serverTests": 48,
+  "pythonTests": 6,
+  "migration": "SQLite migrations 12 tables 21 preserved slots 6 history OK",
+  "scripts": "ebe57e481202eb80c9bf3df85a88cb5eb8627c6f2c7b95229c9004325f50cb1b",
+  "assets": {
+    "scene": 176,
+    "hall": 2,
+    "actor": 74,
+    "species": 151,
+    "detail": 214,
+    "icon": 70,
+    "coast audio": 22,
+    "vocabulary": 2,
+    "contact": 1,
+    "geology": 2,
+    "script": 125,
+    "shader": 122
+  },
+  "webPck": "a2fdf9540797b9a05edeedc36b7740b3f52f74d71ad797dbfd57985cdc7faaa6",
+  "webBytes": 971834171,
+  "logicalFiles": 28323,
+  "studio": {
+    "files": 484,
+    "packs": 463,
+    "duplicates": 33,
+    "bytes": 989047809,
+    "boot": 52533727,
+    "world": 220708262,
+    "chunks": 472,
+    "networkBytes": 955954167,
+    "initial": {
+      "engine": 10055304,
+      "boot": 43512536,
+      "world": 212285078
+    },
+    "architecture": {
+      "families": 10,
+      "assets": 54,
+      "zoneLinks": 47
+    },
+    "dependencies": 240
+  },
+  "index": {
+    "desktop": {
+      "entrySha256": "ab56447fbbd5da576f37075c67a04844f83740fb3405cad07de1ee8136d731ca",
+      "requests": 7,
+      "variant": "desktop",
+      "arrived": true,
+      "errors": [],
+      "packs": [],
+      "blockedOrigins": []
+    },
+    "touch": {
+      "entrySha256": "3014729af125c33bc6d986c3d079694b4f5c20fb1a78df8808b2c666123424e2",
+      "requests": 56,
+      "variant": "touch",
+      "arrived": true,
+      "errors": [],
+      "packs": [
+        "actor-lets_go_scientist_trainer",
+        "boot",
+        "dex-16",
+        "dex-29",
+        "dex-41",
+        "dex-43",
+        "dex-52",
+        "engine",
+        "kit-coast-ajisai",
+        "kit-coast-observatory",
+        "kit-coast-qing",
+        "kit-coast-song",
+        "kit-pallet_kit",
+        "mobile-zone-pallet_town",
+        "mobile-zone-pallet_woods",
+        "music-pallet_town",
+        "world",
+        "zone-route_21"
+      ],
+      "blockedOrigins": []
+    }
+  }
+}

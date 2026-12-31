@@ -302,7 +302,8 @@ func send_out_reveal(body, spawn_scale: = 0.36) -> Tween:
 	tw.tween_property(spr, "scale", Vector3.ONE * 1.12, 0.235).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_property(spr, "scale", Vector3.ONE, 0.09).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
-	var drain: = create_tween()
+	# Only the cosmetic callback should die with the sprite. Game awaits tw.finished.
+	var drain: = spr.create_tween()
 	drain.tween_interval(0.14)
 	drain.tween_callback( func():
 		if not is_instance_valid(spr):

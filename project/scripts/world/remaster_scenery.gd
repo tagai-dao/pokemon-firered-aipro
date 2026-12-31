@@ -3,6 +3,8 @@ extends RefCounted
 ## Render meshes fitted to the original prop bounds after collision is generated.
 
 const Props := preload("res://scripts/world/props.gd")
+const Arcade := preload("res://scripts/coast/arcade.gd")
+const Districts := preload("res://scripts/coast/districts.gd")
 const ZONES := ["pallet_town", "route_1", "viridian_city"]
 const GYM_COLORS := {
 	"viridian_city": Color("#665b79"), "pewter_city": Color("#646b76"),
@@ -41,12 +43,13 @@ static var _grass: ArrayMesh
 static var _roof_materials: Dictionary = {}
 
 static func has_building_model(map_file: String, spec: Dictionary) -> bool:
-	if map_file.get_file().get_basename() in ZONES:
+	var town := map_file.get_file().get_basename()
+	if town in ZONES or Arcade.accepts(town,spec) or Districts.available(town,spec):
 		return true
 	var source := String(spec.model).get_file()
 	return (
 		LANDMARKS.has(source) or source in ["house", "house_a", "house_b", "house_c", "house2",
-			"house_player", "house_rival", "block_a", "block_b", "pokecenter", "pokemart", "gym", "gatehouse", "gate"]
+			"house_player", "house_rival", "block_a", "block_b", "pokecenter", "pokemart", "gym", "gatehouse", "gate","lighthouse_round"]
 	)
 
 
@@ -487,13 +490,19 @@ static func _replace(inst: Node3D) -> Node3D:
 	return pivot
 
 
-static func replace_nature(inst: Node3D, kind: String, origin: Vector3) -> void:
+static func replace_nature(inst: Node3D, kind: String, origin: Vector3, zone:String="") -> void:
 	var bounds := Props.bounds(inst)
 	var pivot := _replace(inst)
 	var width := maxf(bounds.size.x, bounds.size.z)
 	var height := maxf(bounds.size.y, 0.36)
 	pivot.global_transform = Transform3D(Basis.IDENTITY, origin)
 	var mi := MeshInstance3D.new()
+	if preload("res://scripts/coast/littoral.gd").restore(mi,zone,kind,origin,width,height):
+		mi.visibility_range_end=51. if kind=="shrub" else 69.
+		mi.visibility_range_end_margin=4.
+		pivot.add_child(mi)
+		inst.set_meta("geoms",[mi])
+		return
 	if kind == "rock":
 		mi.mesh = _ellipsoid(7)
 		mi.material_override = material(Color("#a4987c"))
@@ -574,7 +583,7 @@ static func _house_trim(root: Node3D, size: Vector3, openings: Array[Vector3], p
 	parts.append(mesh)
 
 
-static func replace_building(inst: Node3D, spec: Dictionary, map_file: String) -> void:
+static func replace_building(inst: Node3D, spec: Dictionary, map_file: String, door: Node3D = null) -> void:
 	var orientation := Transform3D(inst.global_basis.orthonormalized(), inst.global_position)
 	var inverse := orientation.affine_inverse()
 	var bounds := AABB()
@@ -598,6 +607,21 @@ static func replace_building(inst: Node3D, spec: Dictionary, map_file: String) -
 	var trim := Color("#e3d7c3")
 	var roof := Color("#517e9e")
 	var source := String(spec.model).get_file()
+	if Arcade.accepts(map_file.get_file().get_basename(),spec) and Arcade.place(pivot, Vector3(width,height,depth), spec):
+		return
+	if source=="lighthouse_round" and id=="lighthouse" and map_file.get_file().get_basename()=="vermilion_city":
+		preload("res://scripts/coast/lantern_room.gd").place(pivot)
+		return
+	var town := map_file.get_file().get_basename()
+	if town in Districts.TOWNS or town in Districts.GUARDED:
+		var anchor := Vector3(door_x,0.,depth*.5)
+		if door and (town in Districts.EAST or Districts.facades(town,spec)!=""):
+			# The authoring tools set the trigger 15 cm in front of the wall.
+			var entry := pivot.to_local(door.global_position)
+			anchor.x = entry.x
+			anchor.z = entry.z-.15
+		if preload("res://scripts/coast/courtyard.gd").place(pivot,anchor,spec,town,Vector2(width,depth),door):
+			return
 	var viridian := map_file.get_file().get_basename() == "viridian_city"
 	if viridian and source == "school":
 		preload("res://scripts/world/viridian_facades.gd").new().school(pivot, Vector3(width, height, depth), door_x)

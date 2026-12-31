@@ -1,140 +1,149 @@
 extends Node3D
-## Grand outdoor horizon backdrop: two-tier Kanto mountain silhouettes and drifting cumulus clouds.
-## Ultra-lightweight (3 draw calls total, no shadows) for WebGL 2.0 Compatibility.
+## Atmospheric perspective uses the same clock and rain mix as the field.
+## Each actual terrain ring is sampled on a circle so there is no azimuth seam.
 
-var _clouds: Node3D
-var _drift := 0.0
+const MOUNTAINS := preload("res://shaders/vista_mountain.gdshader")
+const SUN := preload("res://shaders/coast_sky.gdshader")
+const SKY_TEXTURE := "res://assets/coast/cloudbook.png"
+static var _meshes: Dictionary = {}
+var _surfaces: Array[ShaderMaterial] = []
+var _dome: MeshInstance3D
+var _swell:=.0
+var _ridges:Array[MeshInstance3D]=[]
+
+func register_distant(paint:ShaderMaterial)->void:
+	if _surfaces.has(paint):return
+	for key in [&"air",&"to_sun",&"night",&"dusk",&"cloud_cover"]:
+		paint.set_shader_parameter(key,_surfaces.front().get_shader_parameter(key))
+	_surfaces.append(paint)
+
+func unregister_distant(paint:ShaderMaterial)->void:
+	_surfaces.erase(paint)
 
 
 func _ready() -> void:
-	_build_ridge_ring("FoothillsRing", 215.0, 25.0, 160, 13.0, Color(0.13, 0.32, 0.36), Color(0.30, 0.55, 0.56), 0.48)
-	_build_ridge_ring("MountainRing", 335.0, 63.0, 192, 37.0, Color(0.30, 0.50, 0.76), Color(0.64, 0.80, 0.95), 0.62)
-	_build_clouds()
+	_build_ring("Juniper", 144., 17.9, 1040, 91, Color("#2c8264"),Color("#72ad67"),.082)
+	_build_ring("FoothillsRing", 218., 39., 960, 83, Color("#2c756c"),Color("#5f9b78"),.196)
+	_build_ring("MountainRing", 319., 72., 864, 27, Color("#326693"),Color("#608bb1"),.34)
+	if ResourceLoader.exists(SKY_TEXTURE):
+		var sphere := SphereMesh.new()
+		sphere.radius = 414.
+		sphere.height = 828.
+		sphere.radial_segments = 84
+		sphere.rings = 32
+		var sky := ShaderMaterial.new()
+		sky.shader = SUN
+		sky.set_shader_parameter("banks",load(SKY_TEXTURE))
+		_dome = _surface("CloudDeck",sphere,sky)
+	add_to_group("coast_vista")
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var cam := get_viewport().get_camera_3d()
-	if cam != null:
-		# Subtle parallax so the distant Kanto range feels monumental without clipping.
-		global_position = Vector3(cam.global_position.x, 0.0, cam.global_position.z)
-	if _clouds != null:
-		_drift += delta * 0.0045
-		_clouds.rotation.y = _drift
+	if cam:
+		global_position = Vector3(cam.global_position.x, 0., cam.global_position.z)
+		if _dome:
+			_dome.position.y = cam.global_position.y
+		# Let low saddles reveal water over the sea routes. Move gradually
+		# between coastal and inland skylines before crossing the shore.
+		var at:=global_position
+		var offshore:=.0
+		if get_tree().has_group("coast_offing"):
+			var south:=smoothstep(145.,205.,at.z)
+			offshore=maxf(south,(1.-smoothstep(72.,119.,at.x))*smoothstep(19.,81.,at.z))
+		_swell=lerpf(_swell,offshore,1.-exp(-_delta*4.061))
+		for i in _ridges.size():
+			var radius:=1.+_swell*float([.83,.326,.063][i])
+			_ridges[i].scale=Vector3(radius,1.,radius)
+			_ridges[i].position.y=-_swell*float([10.437,12.6,13.1][i])
 
 
-func _ridge_height(angle: float, seed_off: float, max_h: float) -> float:
-	var h := 0.0
-	h += 0.48 * (0.5 + 0.5 * sin(angle * 3.0 + seed_off))
-	h += 0.28 * (0.5 + 0.5 * sin(angle * 7.0 - seed_off * 1.7))
-	h += 0.16 * (0.5 + 0.5 * sin(angle * 13.0 + seed_off * 2.3))
-	h += 0.08 * (0.5 + 0.5 * sin(angle * 23.0 - seed_off * 0.9))
-	# Periodic detail closes cleanly at the seam.
-	h += 0.085 * absf(sin(angle * 17.0 + seed_off)) + 0.036 * sin(angle * 47.0 - seed_off) - 0.035
-	# Shape ridges into natural mountain peaks with wide valleys.
-	return max_h * pow(clampf(h, 0.08, 1.0), 1.35)
+func set_light(state: Dictionary, grey: float) -> void:
+	var el := deg_to_rad(float(state.sun_elevation))
+	var az := deg_to_rad(float(state.sun_azimuth))
+	var beam := Vector3(sin(az)*cos(el), sin(el), -cos(az)*cos(el))
+	var night := smoothstep(.3,1.,float(state.windows))
+	var dusk := (1. - smoothstep(8.,32.,float(state.sun_elevation))) * (1.-night)
+	for mat in _surfaces:
+		mat.set_shader_parameter("air",state.sky_horizon)
+		mat.set_shader_parameter("to_sun",beam)
+		mat.set_shader_parameter("night",night)
+		mat.set_shader_parameter("dusk",dusk)
+		mat.set_shader_parameter("cloud_cover",clampf(grey,0.,1.))
+		if mat.shader == SUN:
+			mat.set_shader_parameter("zenith",state.sky_top)
 
 
-func _build_ridge_ring(node_name: String, radius: float, max_h: float, segs: int, seed_off: float,
-		base_col: Color, peak_col: Color, haze_strength: float) -> void:
-	var st := SurfaceTool.new()
+func _surface(label: String, mesh: Mesh, mat: ShaderMaterial) -> MeshInstance3D:
+	var view := MeshInstance3D.new()
+	view.name = label
+	view.mesh = mesh
+	view.material_override = mat
+	view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	view.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	view.extra_cull_margin = 40.0
+	add_child(view)
+	_surfaces.append(mat)
+	return view
+
+
+func _build_ring(label: String, radius: float, max_h: float, segs: int, seed_value: int, grass: Color, crest: Color, haze: float) -> void:
+	if not _meshes.has(label):
+		_meshes[label] = _ridge_mesh(radius,max_h,segs,seed_value,grass.srgb_to_linear(),crest.srgb_to_linear())
+	var paint := ShaderMaterial.new()
+	paint.shader = MOUNTAINS
+	paint.set_shader_parameter("haze_strength",haze)
+	_ridges.append(_surface(label,_meshes[label],paint))
+
+
+static func _ridge_mesh(radius: float, max_h: float, segments: int, seed_value: int, base: Color, peak: Color) -> ArrayMesh:
+	var scale := FastNoiseLite.new()
+	scale.seed = seed_value
+	scale.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	scale.frequency = 1.
+	scale.fractal_octaves = 5
+	scale.fractal_gain = .48
+	# Sample tangents across the seam and shade on shared vertices. Per-face
+	# normals on nearly radial strips gave the shore vertical bands.
+	const STEPS := 10
+	var phase:=float(seed_value)*.456
+	var pts:=PackedVector3Array()
+	for i in segments:
+		var a:=TAU*float(i)/segments
+		var d:=Vector3(cos(a),0.,sin(a))
+		var macro:=scale.get_noise_2d(d.x*2.2,d.z*2.2)
+		var fine:=scale.get_noise_2d(d.x*8.5,d.z*8.5)
+		var h:=max_h*clampf(.51+.51*macro+.2*fine+.127*cos(a*5.+phase),.14,.926)
+		var crest:=radius+sin(a*4.+phase)*11.
+		for j in STEPS+1:
+			var t:=float(j)/STEPS
+			var p:=d.rotated(Vector3.UP,(1.-t)*(.094*macro+sin(a*4.+phase)*.018))
+			var spur:=scale.get_noise_2d(p.x*14.+t*1.47,p.z*14.-.936*t)
+			var groove:=scale.get_noise_2d(p.x*38.-t*4.1,p.z*38.+t*3.38)
+			var terrace:=sin(PI*t)
+			var ridge:=(.537*spur+.333*fine+.13*groove)
+			var r:=crest-38.*(1.-t)-ridge*terrace*minf(max_h*.49,12.4)
+			var slope:=lerpf(-9.,h,pow(t,1.184))+max_h*.249*ridge*terrace
+			if j==STEPS:slope+=scale.get_noise_2d(d.x*93.,d.z*93.)*minf(1.55,max_h*.05)
+			pts.append(d*r+Vector3.UP*slope)
+	var st:=SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	# A projecting shoulder breaks each vertical wall into lit and shaded slopes.
-	# Reuse the first column exactly at the wrap.
-	var previous := PackedVector3Array()
-	for i in range(segs + 1):
-		var a := TAU * float(i % segs) / float(segs)
-		var h := _ridge_height(a, seed_off, max_h)
-		var r := radius + sin(a * 5.0 + seed_off) * 14.0
-		var radial := Vector3(cos(a), 0.0, sin(a))
-		var spur := sin(a * 21.0 + seed_off) * 0.6 + sin(a * 39.0) * 0.4
-		var column := PackedVector3Array([
-			radial * (r - 18.0) - Vector3.UP * 12.0,
-			radial * (r - 7.0 + spur * 9.0) + Vector3.UP * h * (0.56 + 0.16 * spur),
-			radial * (r + 10.0) + Vector3.UP * h])
-		if i > 0:
-			for row in 2:
-				for tri in [[previous[row], previous[row + 1], column[row + 1]],
-						[previous[row], column[row + 1], column[row]]]:
-					var normal: Vector3 = (tri[1] - tri[0]).cross(tri[2] - tri[0]).normalized()
-					if normal.dot(radial) > 0.0:
-						normal = -normal
-					st.set_normal(normal)
-					for point: Vector3 in tri:
-						var altitude := clampf((point.y + 12.0) / (max_h + 12.0), 0.0, 1.0)
-						st.set_color(base_col.lerp(peak_col, altitude))
-						st.set_uv(Vector2(0.0, altitude))
-						st.add_vertex(point)
-		previous = column
-
-	var mesh := st.commit()
-	var mat := ShaderMaterial.new()
-	mat.shader = preload("res://shaders/vista_mountain.gdshader")
-	mat.set_shader_parameter("haze_strength", haze_strength)
-
-	var mi := MeshInstance3D.new()
-	mi.name = node_name
-	mi.mesh = mesh
-	mi.material_override = mat
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mi.extra_cull_margin = 64.0
-	add_child(mi)
-
-
-func _build_clouds() -> void:
-	_clouds = Node3D.new()
-	_clouds.name = "SkyClouds"
-	add_child(_clouds)
-
-	# Build one stylized multi-puff cloud mesh and instance it 36 times via MultiMesh.
-	var puff := SphereMesh.new()
-	puff.radial_segments = 10
-	puff.rings = 6
-	puff.radius = 1.0
-	puff.height = 1.2
-
-	var st := SurfaceTool.new()
-	var lobes := [
-		[Vector3(0.0, 0.25, 0.0), Vector3(4.8, 2.2, 3.2)],
-		[Vector3(-3.6, -0.1, 0.4), Vector3(3.4, 1.7, 2.6)],
-		[Vector3(3.8, -0.15, -0.3), Vector3(3.6, 1.8, 2.8)],
-		[Vector3(1.2, 0.9, -0.5), Vector3(2.8, 1.7, 2.3)],
-		[Vector3(-1.5, 0.75, 0.6), Vector3(2.5, 1.5, 2.1)],
-	]
-	for lobe in lobes:
-		var pos: Vector3 = lobe[0]
-		var sc: Vector3 = lobe[1]
-		st.append_from(puff, 0, Transform3D(Basis.IDENTITY.scaled(sc), pos))
-	var cloud_mesh := st.commit()
-
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.95, 0.97, 1.0, 0.90)
-	mat.emission_enabled = true
-	mat.emission = Color(0.82, 0.91, 0.99)
-	mat.emission_energy_multiplier = 0.16
-	mat.roughness = 0.95
-	mat.metallic = 0.0
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-
-	var count := 36
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = cloud_mesh
-	mm.instance_count = count
-
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 202604
-	for i in count:
-		var a := TAU * float(i) / float(count) + rng.randf_range(-0.12, 0.12)
-		var dist := rng.randf_range(145.0, 325.0)
-		var y := rng.randf_range(48.0, 86.0)
-		var s := rng.randf_range(2.2, 4.4)
-		var b := Basis(Vector3.UP, -a + PI * 0.5).scaled(Vector3(s, s * rng.randf_range(0.75, 1.05), s))
-		mm.set_instance_transform(i, Transform3D(b, Vector3(cos(a) * dist, y, sin(a) * dist)))
-
-	var mmi := MultiMeshInstance3D.new()
-	mmi.name = "CloudDeck"
-	mmi.multimesh = mm
-	mmi.material_override = mat
-	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mmi.extra_cull_margin = 128.0
-	_clouds.add_child(mmi)
+	var step:=STEPS+1
+	for i in segments:
+		var before:=posmod(i-1,segments)*step
+		var after:=(i+1)%segments*step
+		for j in step:
+			var k:=i*step+j
+			var v:=pts[k]
+			var along:=pts[after+j]-pts[before+j]
+			var height:=pts[k+int(j<STEPS)]-pts[k-int(j>0)]
+			var n:=along.cross(height).normalized()
+			if n.dot(Vector3(v.x,0.,v.z))>0.:n=-n
+			var altitude:=clampf((v.y+6.)/(max_h+6.),0.,1.)
+			st.set_color(base.lerp(peak,altitude))
+			st.set_uv(Vector2(float(j)/STEPS,altitude))
+			st.set_normal(n)
+			st.add_vertex(v)
+			if j<STEPS:
+				for idx in [k,k+1,after+j+1,k,after+j+1,after+j]:st.add_index(idx)
+	return st.commit()

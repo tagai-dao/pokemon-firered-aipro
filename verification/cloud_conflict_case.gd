@@ -24,6 +24,7 @@ class Front:
 	func _open_menu() -> void:
 		Cloud.viewing = false
 	func continue_game(slot := 0) -> void:
+		SaveGame.set_slot(slot)
 		played = slot
 
 const Cloud := preload("res://scripts/state/cloud_saves.gd")
@@ -212,5 +213,12 @@ func _run() -> void:
 	dialog._face.free()
 	dialog.free()
 	front.queue_free()
-	await get_tree().create_timer(0.6).timeout
+	# The last picker confirmation runs in the autoload audio pool. Drain
+	# its playback before exit even when rendering is disabled.
+	await get_tree().process_frame
+	for player in get_tree().root.get_node("Audio")._sfx:
+		if player.bus == "UI":
+			player.stop()
+			player.stream = null
+	await preload("compact.gd").settle(get_tree())
 	get_tree().quit(0 if ok else 1)

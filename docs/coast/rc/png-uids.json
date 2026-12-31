@@ -1,0 +1,1070 @@
+{
+  "total": 9290,
+  "web": "887e8d2a51c5d3c23342ffdc63bc75d405ad508246892c613be9d6f7c86857f0",
+  "studio": "b63d5856036c5f1a052a09f4f194b91ff34dda137e9bc8bfdc1562764a8af777",
+  "warnings": 0,
+  "runs": {
+    "Native": [
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/broth.png",
+        "resolved": "res://assets/ui/cooking/broth.png",
+        "uid": "uid://cp68sqct1wokb",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/broth.png",
+        "resolved": "res://assets/sprites/picnic/broth.png",
+        "uid": "uid://wotqdgy1asvj",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/broth.png",
+        "resolved": "res://assets/ui/cooking/icons/broth.png",
+        "uid": "uid://c7yl5dlh37hch",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/broth.png",
+        "resolved": "res://assets/sprites/picnic/icons/broth.png",
+        "uid": "uid://f7bdxgv4f7n1",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/curry.png",
+        "resolved": "res://assets/ui/cooking/curry.png",
+        "uid": "uid://p0lkqmw8rr7o",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/curry.png",
+        "resolved": "res://assets/sprites/picnic/curry.png",
+        "uid": "uid://cyqvdv0hwijp3",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/curry.png",
+        "resolved": "res://assets/ui/cooking/icons/curry.png",
+        "uid": "uid://7rtkktbrwn6j",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/curry.png",
+        "resolved": "res://assets/sprites/picnic/icons/curry.png",
+        "uid": "uid://bq3xdhriny4w3",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/feast.png",
+        "resolved": "res://assets/ui/cooking/feast.png",
+        "uid": "uid://cma3ysyr6wv34",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/feast.png",
+        "resolved": "res://assets/sprites/picnic/feast.png",
+        "uid": "uid://dtrw1flrqh8ar",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/feast.png",
+        "resolved": "res://assets/ui/cooking/icons/feast.png",
+        "uid": "uid://mkcer8qgfdoa",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/feast.png",
+        "resolved": "res://assets/sprites/picnic/icons/feast.png",
+        "uid": "uid://bnc20g27kbclt",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/gratin.png",
+        "resolved": "res://assets/ui/cooking/gratin.png",
+        "uid": "uid://7jld6bbuir34",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/gratin.png",
+        "resolved": "res://assets/sprites/picnic/gratin.png",
+        "uid": "uid://djyoo1l65enc3",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/gratin.png",
+        "resolved": "res://assets/ui/cooking/icons/gratin.png",
+        "uid": "uid://dhko73qrx21dr",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/gratin.png",
+        "resolved": "res://assets/sprites/picnic/icons/gratin.png",
+        "uid": "uid://c85pfuqr2dhip",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/porridge.png",
+        "resolved": "res://assets/ui/cooking/porridge.png",
+        "uid": "uid://dijmgfdykwccu",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/porridge.png",
+        "resolved": "res://assets/sprites/picnic/porridge.png",
+        "uid": "uid://cw0lf5we0qqfi",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/porridge.png",
+        "resolved": "res://assets/ui/cooking/icons/porridge.png",
+        "uid": "uid://0ddadpt75wxc",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/porridge.png",
+        "resolved": "res://assets/sprites/picnic/icons/porridge.png",
+        "uid": "uid://db6ovib2qa4ug",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/stew.png",
+        "resolved": "res://assets/ui/cooking/stew.png",
+        "uid": "uid://bbilt2s16w57o",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/stew.png",
+        "resolved": "res://assets/sprites/picnic/stew.png",
+        "uid": "uid://dsocublrsy0wa",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/stew.png",
+        "resolved": "res://assets/ui/cooking/icons/stew.png",
+        "uid": "uid://b8dr4lxm4rcr4",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/stew.png",
+        "resolved": "res://assets/sprites/picnic/icons/stew.png",
+        "uid": "uid://dahpd7b7jcjf0",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/tisane.png",
+        "resolved": "res://assets/ui/cooking/tisane.png",
+        "uid": "uid://cds3fag2hefg5",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/tisane.png",
+        "resolved": "res://assets/sprites/picnic/tisane.png",
+        "uid": "uid://2uyq21w33qqv",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/tisane.png",
+        "resolved": "res://assets/ui/cooking/icons/tisane.png",
+        "uid": "uid://cigklkc1wojnp",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/tisane.png",
+        "resolved": "res://assets/sprites/picnic/icons/tisane.png",
+        "uid": "uid://bwlps5tmsrd1m",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/vegetables.png",
+        "resolved": "res://assets/ui/cooking/vegetables.png",
+        "uid": "uid://giiw00g05qod",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/vegetables.png",
+        "resolved": "res://assets/sprites/picnic/vegetables.png",
+        "uid": "uid://cght0fdxy76ix",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/vegetables.png",
+        "resolved": "res://assets/ui/cooking/icons/vegetables.png",
+        "uid": "uid://bdvhb4jmju5xh",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/vegetables.png",
+        "resolved": "res://assets/sprites/picnic/icons/vegetables.png",
+        "uid": "uid://du6tdlr81cutt",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/ingredients/bitter_herbs.png",
+        "resolved": "res://assets/ui/cooking/ingredients/bitter_herbs.png",
+        "uid": "uid://bq4pi3qphtky5",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/ingredients/bitter_herbs.png",
+        "resolved": "res://assets/sprites/picnic/ingredients/bitter_herbs.png",
+        "uid": "uid://jvb0t0to8sdm",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/ingredients/honey.png",
+        "resolved": "res://assets/ui/cooking/ingredients/honey.png",
+        "uid": "uid://d01oi5xqhf8m1",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/ingredients/honey.png",
+        "resolved": "res://assets/sprites/picnic/ingredients/honey.png",
+        "uid": "uid://bcks0t2cotwio",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/ingredients/milk.png",
+        "resolved": "res://assets/ui/cooking/ingredients/milk.png",
+        "uid": "uid://cga13pb24t76h",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/ingredients/milk.png",
+        "resolved": "res://assets/sprites/picnic/ingredients/milk.png",
+        "uid": "uid://cwbnbxh1e7ijv",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/ingredients/rice.png",
+        "resolved": "res://assets/ui/cooking/ingredients/rice.png",
+        "uid": "uid://1xufb6no6wqo",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/ingredients/rice.png",
+        "resolved": "res://assets/sprites/picnic/ingredients/rice.png",
+        "uid": "uid://djbldmtg8aoy",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/ingredients/salt.png",
+        "resolved": "res://assets/ui/cooking/ingredients/salt.png",
+        "uid": "uid://bp7sb1b86e87b",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/ingredients/salt.png",
+        "resolved": "res://assets/sprites/picnic/ingredients/salt.png",
+        "uid": "uid://b6dv8j8q5hfiq",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/ingredients/spices.png",
+        "resolved": "res://assets/ui/cooking/ingredients/spices.png",
+        "uid": "uid://c5wi4tjl0g7sr",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/ingredients/spices.png",
+        "resolved": "res://assets/sprites/picnic/ingredients/spices.png",
+        "uid": "uid://dxyi6uty4s0xk",
+        "width": 64
+      }
+    ],
+    "Web": [
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/broth.png",
+        "resolved": "res://assets/ui/cooking/broth.png",
+        "uid": "uid://cp68sqct1wokb",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/broth.png",
+        "resolved": "res://assets/sprites/picnic/broth.png",
+        "uid": "uid://wotqdgy1asvj",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/broth.png",
+        "resolved": "res://assets/ui/cooking/icons/broth.png",
+        "uid": "uid://c7yl5dlh37hch",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/broth.png",
+        "resolved": "res://assets/sprites/picnic/icons/broth.png",
+        "uid": "uid://f7bdxgv4f7n1",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/curry.png",
+        "resolved": "res://assets/ui/cooking/curry.png",
+        "uid": "uid://p0lkqmw8rr7o",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/curry.png",
+        "resolved": "res://assets/sprites/picnic/curry.png",
+        "uid": "uid://cyqvdv0hwijp3",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/curry.png",
+        "resolved": "res://assets/ui/cooking/icons/curry.png",
+        "uid": "uid://7rtkktbrwn6j",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/curry.png",
+        "resolved": "res://assets/sprites/picnic/icons/curry.png",
+        "uid": "uid://bq3xdhriny4w3",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/feast.png",
+        "resolved": "res://assets/ui/cooking/feast.png",
+        "uid": "uid://cma3ysyr6wv34",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/feast.png",
+        "resolved": "res://assets/sprites/picnic/feast.png",
+        "uid": "uid://dtrw1flrqh8ar",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/feast.png",
+        "resolved": "res://assets/ui/cooking/icons/feast.png",
+        "uid": "uid://mkcer8qgfdoa",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/feast.png",
+        "resolved": "res://assets/sprites/picnic/icons/feast.png",
+        "uid": "uid://bnc20g27kbclt",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/gratin.png",
+        "resolved": "res://assets/ui/cooking/gratin.png",
+        "uid": "uid://7jld6bbuir34",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/gratin.png",
+        "resolved": "res://assets/sprites/picnic/gratin.png",
+        "uid": "uid://djyoo1l65enc3",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/gratin.png",
+        "resolved": "res://assets/ui/cooking/icons/gratin.png",
+        "uid": "uid://dhko73qrx21dr",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/gratin.png",
+        "resolved": "res://assets/sprites/picnic/icons/gratin.png",
+        "uid": "uid://c85pfuqr2dhip",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/porridge.png",
+        "resolved": "res://assets/ui/cooking/porridge.png",
+        "uid": "uid://dijmgfdykwccu",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/porridge.png",
+        "resolved": "res://assets/sprites/picnic/porridge.png",
+        "uid": "uid://cw0lf5we0qqfi",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/porridge.png",
+        "resolved": "res://assets/ui/cooking/icons/porridge.png",
+        "uid": "uid://0ddadpt75wxc",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/porridge.png",
+        "resolved": "res://assets/sprites/picnic/icons/porridge.png",
+        "uid": "uid://db6ovib2qa4ug",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/stew.png",
+        "resolved": "res://assets/ui/cooking/stew.png",
+        "uid": "uid://bbilt2s16w57o",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/stew.png",
+        "resolved": "res://assets/sprites/picnic/stew.png",
+        "uid": "uid://dsocublrsy0wa",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/stew.png",
+        "resolved": "res://assets/ui/cooking/icons/stew.png",
+        "uid": "uid://b8dr4lxm4rcr4",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/stew.png",
+        "resolved": "res://assets/sprites/picnic/icons/stew.png",
+        "uid": "uid://dahpd7b7jcjf0",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/tisane.png",
+        "resolved": "res://assets/ui/cooking/tisane.png",
+        "uid": "uid://cds3fag2hefg5",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/tisane.png",
+        "resolved": "res://assets/sprites/picnic/tisane.png",
+        "uid": "uid://2uyq21w33qqv",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/tisane.png",
+        "resolved": "res://assets/ui/cooking/icons/tisane.png",
+        "uid": "uid://cigklkc1wojnp",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/tisane.png",
+        "resolved": "res://assets/sprites/picnic/icons/tisane.png",
+        "uid": "uid://bwlps5tmsrd1m",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/vegetables.png",
+        "resolved": "res://assets/ui/cooking/vegetables.png",
+        "uid": "uid://giiw00g05qod",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/vegetables.png",
+        "resolved": "res://assets/sprites/picnic/vegetables.png",
+        "uid": "uid://cght0fdxy76ix",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/vegetables.png",
+        "resolved": "res://assets/ui/cooking/icons/vegetables.png",
+        "uid": "uid://bdvhb4jmju5xh",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/vegetables.png",
+        "resolved": "res://assets/sprites/picnic/icons/vegetables.png",
+        "uid": "uid://du6tdlr81cutt",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/ingredients/bitter_herbs.png",
+        "resolved": "res://assets/ui/cooking/ingredients/bitter_herbs.png",
+        "uid": "uid://bq4pi3qphtky5",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/ingredients/bitter_herbs.png",
+        "resolved": "res://assets/sprites/picnic/ingredients/bitter_herbs.png",
+        "uid": "uid://jvb0t0to8sdm",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/ingredients/honey.png",
+        "resolved": "res://assets/ui/cooking/ingredients/honey.png",
+        "uid": "uid://d01oi5xqhf8m1",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/ingredients/honey.png",
+        "resolved": "res://assets/sprites/picnic/ingredients/honey.png",
+        "uid": "uid://bcks0t2cotwio",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/ingredients/milk.png",
+        "resolved": "res://assets/ui/cooking/ingredients/milk.png",
+        "uid": "uid://cga13pb24t76h",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/ingredients/milk.png",
+        "resolved": "res://assets/sprites/picnic/ingredients/milk.png",
+        "uid": "uid://cwbnbxh1e7ijv",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/ingredients/rice.png",
+        "resolved": "res://assets/ui/cooking/ingredients/rice.png",
+        "uid": "uid://1xufb6no6wqo",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/ingredients/rice.png",
+        "resolved": "res://assets/sprites/picnic/ingredients/rice.png",
+        "uid": "uid://djbldmtg8aoy",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/ingredients/salt.png",
+        "resolved": "res://assets/ui/cooking/ingredients/salt.png",
+        "uid": "uid://bp7sb1b86e87b",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/ingredients/salt.png",
+        "resolved": "res://assets/sprites/picnic/ingredients/salt.png",
+        "uid": "uid://b6dv8j8q5hfiq",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/ingredients/spices.png",
+        "resolved": "res://assets/ui/cooking/ingredients/spices.png",
+        "uid": "uid://c5wi4tjl0g7sr",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/ingredients/spices.png",
+        "resolved": "res://assets/sprites/picnic/ingredients/spices.png",
+        "uid": "uid://dxyi6uty4s0xk",
+        "width": 64
+      }
+    ],
+    "Studio": [
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/broth.png",
+        "resolved": "res://assets/ui/cooking/broth.png",
+        "uid": "uid://cp68sqct1wokb",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/broth.png",
+        "resolved": "res://assets/sprites/picnic/broth.png",
+        "uid": "uid://wotqdgy1asvj",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/broth.png",
+        "resolved": "res://assets/ui/cooking/icons/broth.png",
+        "uid": "uid://c7yl5dlh37hch",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/broth.png",
+        "resolved": "res://assets/sprites/picnic/icons/broth.png",
+        "uid": "uid://f7bdxgv4f7n1",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/curry.png",
+        "resolved": "res://assets/ui/cooking/curry.png",
+        "uid": "uid://p0lkqmw8rr7o",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/curry.png",
+        "resolved": "res://assets/sprites/picnic/curry.png",
+        "uid": "uid://cyqvdv0hwijp3",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/curry.png",
+        "resolved": "res://assets/ui/cooking/icons/curry.png",
+        "uid": "uid://7rtkktbrwn6j",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/curry.png",
+        "resolved": "res://assets/sprites/picnic/icons/curry.png",
+        "uid": "uid://bq3xdhriny4w3",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/feast.png",
+        "resolved": "res://assets/ui/cooking/feast.png",
+        "uid": "uid://cma3ysyr6wv34",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/feast.png",
+        "resolved": "res://assets/sprites/picnic/feast.png",
+        "uid": "uid://dtrw1flrqh8ar",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/feast.png",
+        "resolved": "res://assets/ui/cooking/icons/feast.png",
+        "uid": "uid://mkcer8qgfdoa",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/feast.png",
+        "resolved": "res://assets/sprites/picnic/icons/feast.png",
+        "uid": "uid://bnc20g27kbclt",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/gratin.png",
+        "resolved": "res://assets/ui/cooking/gratin.png",
+        "uid": "uid://7jld6bbuir34",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/gratin.png",
+        "resolved": "res://assets/sprites/picnic/gratin.png",
+        "uid": "uid://djyoo1l65enc3",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/gratin.png",
+        "resolved": "res://assets/ui/cooking/icons/gratin.png",
+        "uid": "uid://dhko73qrx21dr",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/gratin.png",
+        "resolved": "res://assets/sprites/picnic/icons/gratin.png",
+        "uid": "uid://c85pfuqr2dhip",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/porridge.png",
+        "resolved": "res://assets/ui/cooking/porridge.png",
+        "uid": "uid://dijmgfdykwccu",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/porridge.png",
+        "resolved": "res://assets/sprites/picnic/porridge.png",
+        "uid": "uid://cw0lf5we0qqfi",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/porridge.png",
+        "resolved": "res://assets/ui/cooking/icons/porridge.png",
+        "uid": "uid://0ddadpt75wxc",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/porridge.png",
+        "resolved": "res://assets/sprites/picnic/icons/porridge.png",
+        "uid": "uid://db6ovib2qa4ug",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/stew.png",
+        "resolved": "res://assets/ui/cooking/stew.png",
+        "uid": "uid://bbilt2s16w57o",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/stew.png",
+        "resolved": "res://assets/sprites/picnic/stew.png",
+        "uid": "uid://dsocublrsy0wa",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/stew.png",
+        "resolved": "res://assets/ui/cooking/icons/stew.png",
+        "uid": "uid://b8dr4lxm4rcr4",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/stew.png",
+        "resolved": "res://assets/sprites/picnic/icons/stew.png",
+        "uid": "uid://dahpd7b7jcjf0",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/tisane.png",
+        "resolved": "res://assets/ui/cooking/tisane.png",
+        "uid": "uid://cds3fag2hefg5",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/tisane.png",
+        "resolved": "res://assets/sprites/picnic/tisane.png",
+        "uid": "uid://2uyq21w33qqv",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/tisane.png",
+        "resolved": "res://assets/ui/cooking/icons/tisane.png",
+        "uid": "uid://cigklkc1wojnp",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/tisane.png",
+        "resolved": "res://assets/sprites/picnic/icons/tisane.png",
+        "uid": "uid://bwlps5tmsrd1m",
+        "width": 64
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/ui/cooking/vegetables.png",
+        "resolved": "res://assets/ui/cooking/vegetables.png",
+        "uid": "uid://giiw00g05qod",
+        "width": 256
+      },
+      {
+        "height": 256,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/vegetables.png",
+        "resolved": "res://assets/sprites/picnic/vegetables.png",
+        "uid": "uid://cght0fdxy76ix",
+        "width": 256
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/icons/vegetables.png",
+        "resolved": "res://assets/ui/cooking/icons/vegetables.png",
+        "uid": "uid://bdvhb4jmju5xh",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/icons/vegetables.png",
+        "resolved": "res://assets/sprites/picnic/icons/vegetables.png",
+        "uid": "uid://du6tdlr81cutt",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/ingredients/bitter_herbs.png",
+        "resolved": "res://assets/ui/cooking/ingredients/bitter_herbs.png",
+        "uid": "uid://bq4pi3qphtky5",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/ingredients/bitter_herbs.png",
+        "resolved": "res://assets/sprites/picnic/ingredients/bitter_herbs.png",
+        "uid": "uid://jvb0t0to8sdm",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/ingredients/honey.png",
+        "resolved": "res://assets/ui/cooking/ingredients/honey.png",
+        "uid": "uid://d01oi5xqhf8m1",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/ingredients/honey.png",
+        "resolved": "res://assets/sprites/picnic/ingredients/honey.png",
+        "uid": "uid://bcks0t2cotwio",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/ingredients/milk.png",
+        "resolved": "res://assets/ui/cooking/ingredients/milk.png",
+        "uid": "uid://cga13pb24t76h",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/ingredients/milk.png",
+        "resolved": "res://assets/sprites/picnic/ingredients/milk.png",
+        "uid": "uid://cwbnbxh1e7ijv",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/ingredients/rice.png",
+        "resolved": "res://assets/ui/cooking/ingredients/rice.png",
+        "uid": "uid://1xufb6no6wqo",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/ingredients/rice.png",
+        "resolved": "res://assets/sprites/picnic/ingredients/rice.png",
+        "uid": "uid://djbldmtg8aoy",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/ingredients/salt.png",
+        "resolved": "res://assets/ui/cooking/ingredients/salt.png",
+        "uid": "uid://bp7sb1b86e87b",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/ingredients/salt.png",
+        "resolved": "res://assets/sprites/picnic/ingredients/salt.png",
+        "uid": "uid://b6dv8j8q5hfiq",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/ui/cooking/ingredients/spices.png",
+        "resolved": "res://assets/ui/cooking/ingredients/spices.png",
+        "uid": "uid://c5wi4tjl0g7sr",
+        "width": 64
+      },
+      {
+        "height": 64,
+        "ok": true,
+        "path": "res://assets/sprites/picnic/ingredients/spices.png",
+        "resolved": "res://assets/sprites/picnic/ingredients/spices.png",
+        "uid": "uid://dxyi6uty4s0xk",
+        "width": 64
+      }
+    ]
+  }
+}

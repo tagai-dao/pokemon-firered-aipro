@@ -33,7 +33,13 @@ var _bike_tex: Texture2D
 const WATER_LAYER: = 8
 
 var controls_enabled: = true
-var row: = 0
+# Keep world-facing for focus tests, the minimap and 3-D animation. Sprite
+# rows still come from screen directions or an explicit scripted pose.
+var _world_forward:=Vector3.ZERO
+var row: = 0:
+	set(value):
+		row=value
+		_world_forward=Vector3.ZERO
 var _grass: Array = []
 
 var _grace: = 0.0
@@ -232,12 +238,15 @@ var _rig: Node3D
 func _camera_yaw() -> float:
 	if not is_instance_valid(_rig):
 		_rig = get_tree().get_first_node_in_group("camera_rig") as Node3D
+	if _rig != null and _rig.has_method("field_heading"):
+		return float(_rig.field_heading())
 	return float(_rig._yaw_off) if _rig != null else 0.0
 
 var script_speed: = 0.0
 
 @onready var sprite: Sprite3D = $Sprite3D
 @onready var alert: Label3D = $Alert
+@onready var _zone_streamer := get_node_or_null("../Zones")
 var _model_visual: Node3D
 const Bicycle := preload("res://scripts/aipro_bicycle.gd")
 var _bicycle_visual: Bicycle
@@ -270,13 +279,45 @@ func _ready() -> void :
 	if Game.biking and _indoors():
 		Game.biking = false
 	SpriteLook.setup(sprite)
-	var preview_model := String(Game.flags.get("aipro_preview_trainer", ""))
-	var model_key := preview_model if preview_model == "chase" else key
-	_model_visual = preload("res://scripts/aipro_model_visual.gd").attach(sprite, model_key, 1.6)
+	var style:=preload("res://scripts/coast/travel_style.gd")
+	_model_visual = preload("res://scripts/aipro_model_visual.gd").attach(sprite,style.MODEL[style.current()],1.6)
+	preload("res://scripts/coast/field_kit.gd").new().equip(self, _model_visual)
 	_update_model_visual(1.0, false)
 	Game.battle_ended.connect(_on_battle_ended)
 	Game.battle_started.connect(_on_battle_started)
 
+
+
+## Switch only after the fitting room has the model locally. Keep the same
+## player, combat state, facing, collision body and active followers.
+func change_field_model(model_key:String)->bool:
+	if Game.biking or mount or Battle.in_battle or Game.cutscene or pilot:return false
+	var prior:=_model_visual
+	var kit:=get_node_or_null("FieldKit")
+	var covered:=_cover_active
+	if prior:prior.set_enabled(false)
+	var next:=preload("res://scripts/aipro_model_visual.gd").attach(sprite,model_key,1.6)
+	if not next or not next._model_ready:
+		if next:next.queue_free()
+		if prior:prior.set_enabled(true)
+		return false
+	if prior:
+		set_cover_outline(false)
+		_cover_meshes.clear()
+		prior.name="RetiringFieldModel"
+		prior.queue_free()
+	if kit:
+		kit.name="RetiringKit"
+		kit.remove_from_group("expedition_kit")
+		kit.set_process(false)
+		kit.queue_free()
+	_bicycle_visual=null
+	_model_visual=next
+	next.name="AIPROModel"
+	preload("res://scripts/coast/field_kit.gd").new().equip(self,next)
+	_update_model_visual(1.,false)
+	if covered:set_cover_outline(true)
+	return true
 
 
 func _on_battle_started(_partner = null, _wild = null) -> void :
@@ -418,8 +459,14 @@ func _advance(delta: float) -> void :
 		velocity.y = -0.5
 	else:
 		velocity.y -= 20.0 * delta
-	move_and_slide()
-	_record_trail()
+	# Both normal (_process) and fixed-tick movement must respect streamed
+	# collisions. Keep input alive so reversing out of a slow border works.
+	if _zone_streamer != null and _zone_streamer.blocks_step(global_position, velocity * delta):
+		input = Vector2.ZERO
+		velocity = Vector3.ZERO
+	else:
+		move_and_slide()
+		_record_trail()
 
 	var moving: = input.length() > 0.1
 
@@ -428,6 +475,7 @@ func _advance(delta: float) -> void :
 		sprite.texture = want
 	if moving:
 		row = SpriteLook.facing_row(input, row)
+		_world_forward=Vector3(world_dir.x,0.,world_dir.y).normalized()
 		_anim_t += delta * speed * 1.5
 		if controls_enabled and is_on_floor():
 			Game.egg_walk(Vector2(velocity.x, velocity.z).length() * delta)
@@ -597,7 +645,7 @@ const ENGAGE_RANGE_WATER: = 4.5
 
 
 func focus_target() -> Node3D:
-	return _focus_npc
+	return _focus_npc if is_instance_valid(_focus_npc) and not _focus_npc.is_queued_for_deletion() else null
 
 
 
@@ -612,6 +660,8 @@ func _update_npc_focus() -> void :
 	var best: Node3D = null
 	var best_d: = INF
 	for n in get_tree().get_nodes_in_group("npc"):
+		if get_tree().has_group("coast_gallery") and absf(n.global_position.y - global_position.y) > 1.86:
+			continue
 		var to: Vector3 = n.global_position - global_position
 		to.y = 0.0
 		var d: = to.length()
@@ -620,7 +670,10 @@ func _update_npc_focus() -> void :
 		var facing_it: bool = facing_vector().dot(to / maxf(d, 0.001)) > 0.4
 		if d < reach and (d < reach - 0.7 or facing_it):
 
-			var score: float = d - (2.0 if reach > 2.0 else 0.0)
+			# A follower on the aisle side is closer than the person behind
+			# the counter. Only favor that station while looking at it.
+			var priority: bool = facing_it if n.is_in_group("coast_counter") else reach > 2.0
+			var score: float = d - (2.0 if priority else 0.0)
 			if score < best_d:
 				best = n
 				best_d = score
@@ -687,14 +740,15 @@ func _update_npc_focus() -> void :
 		hud.hide_interact_prompt()
 
 
-func face_toward(pos: Vector3) -> void :
+func face_toward(pos: Vector3, immediate:=true) -> void :
 	var v: = pos - global_position
 	if absf(v.x) > absf(v.z):
 		row = 1 if v.x < 0.0 else 2
 	else:
 		row = 0 if v.z > 0.0 else 3
+	_world_forward=Vector3(v.x,0.,v.z).normalized()
 	sprite.frame = row * 3
-	_update_model_visual(1.0, false)
+	if immediate:_update_model_visual(1.0, false)
 
 
 func _grass_step(patch: Node = null) -> void :
@@ -788,7 +842,7 @@ func exit_grass(area: Node) -> void :
 
 
 func facing_vector() -> Vector3:
-	return ROW_VEC[row]
+	return ROW_VEC[row] if _world_forward.is_zero_approx() else _world_forward
 
 
 var _cover_material: ShaderMaterial
@@ -830,14 +884,19 @@ func _update_model_visual(delta: float, moving: bool) -> void:
 	_model_visual.set_enabled(riding_3d or mount == null)
 	var seated: bool = riding_3d and mount.has_rider_seat()
 	_model_visual.position.y = mount.model_seat_lift() if riding_3d and not seated else 0.0
+	if mount == null and not seated and is_inside_tree():
+		for house in get_tree().get_nodes_in_group("coast_entrances"):
+			if global_position.distance_squared_to(house.global_position) < 5.:
+				_model_visual.position.y = house.tread(global_position)
+				break
 	var clip := &"Idle"
 	if riding_3d or biking_3d:
 		clip = &"Ride"
 	elif moving:
 		clip = &"Run" if Input.is_action_pressed("run") else &"Walk"
-	var facing := facing_vector().rotated(Vector3.UP, deg_to_rad(_camera_yaw()))
+	var facing := facing_vector()
 	if seated:
-		_model_visual.pose_rider(mount.rider_facing(), bool(mount.air), delta)
+		_model_visual.pose_rider(mount.rider_facing(), bool(mount.air), delta, mount)
 	else:
 		_model_visual.pose(mount.rider_facing() if riding_3d else facing, clip, delta)
 	_model_visual.set_pose_height(_bicycle_visual.rider_lift if biking_3d else 0.0)
@@ -1149,7 +1208,7 @@ func mount_up(slot: int) -> bool:
 		c.visible = false
 		c.set_physics_process(false)
 	if mount.has_rider_seat():
-		_update_mount_water(0.0, facing_vector().rotated(Vector3.UP, deg_to_rad(_camera_yaw())), false)
+		_update_mount_water(0.0, facing_vector(), false)
 		_update_model_visual(1.0, false)
 	return true
 

@@ -36,6 +36,10 @@ func _run() -> void:
 		_count += 1
 		world.add_child(scene)
 		await process_frame
+		# Flush deferred shader updates before disposing an entire room. In a
+		# headless scan there is no automatic draw between these two events.
+		if DisplayServer.get_name()=="headless":
+			RenderingServer.force_draw(false)
 		scene.queue_free()
 		await process_frame
 	print("ROOMS ", _count, " loaded; ", _failed, " failed")

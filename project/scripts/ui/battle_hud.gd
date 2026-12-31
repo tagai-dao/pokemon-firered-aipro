@@ -113,6 +113,7 @@ var _pips: Control
 var _shown: = false
 var _layout_key: = ""
 var _plate_targets: = {}
+var _silhouettes: Array[Rect2] = []
 var _tw: Tween
 var _hint: Control
 var _hint_tw: Tween
@@ -154,30 +155,56 @@ func hit_origin(id: int, inset: float) -> Vector2:
 	return Vector2.INF
 
 
-func clear_callout(center: Vector2, inset: float, half_height := 24.0, lateral := false) -> Vector2:
+func clear_callout(center: Vector2, inset: float, half_height := 24.0, lateral := false, placed: Array[Rect2] = []) -> Vector2:
 	if not is_visible_in_tree():
 		return center
+	# Work in the popup centre's coordinate space. Inflate each visible
+	# obstacle by the popup's real scaled dimensions, including its outline.
 	var blocked: Array[Rect2] = []
+	var padding := Vector2(inset, half_height)
 	for card in [_player_card, _foe_card, _ally_card]:
 		if is_instance_valid(card) and card.is_visible_in_tree():
-			blocked.append(card.get_global_rect().grow_individual(inset, half_height, inset, half_height + 22.0))
-	# Leave the slot directly above each plate for the move name.
-	if lateral:
-		for bounds in blocked:
-			if not bounds.has_point(center):
-				continue
-			var left := bounds.position.x - 1.0
-			var right := bounds.end.x + 1.0
-			var sides := [left, right] if bounds.get_center().x < size.x * 0.5 else [right, left]
-			for x: float in sides:
-				var candidate := Vector2(x, center.y)
-				if x >= inset and x <= size.x - inset and not blocked.any(func(r: Rect2): return r.has_point(candidate)):
-					return candidate
-	for pass_index in blocked.size():
-		for bounds in blocked:
-			if bounds.has_point(center):
-				center.y = bounds.position.y - 1.0 if bounds.position.y > 116 else bounds.end.y
-	return center
+			blocked.append(card.get_global_rect().grow_individual(inset, half_height, inset, half_height + 20.))
+	for panel in [_player_panel, _foe_panel, _chip_player, _chip_foe]:
+		if is_instance_valid(panel) and panel.is_visible_in_tree():
+			blocked.append(panel.get_global_rect().grow_individual(inset, half_height, inset, half_height))
+	var essential := blocked.size()
+	for r in placed:
+		blocked.append(r.grow_individual(inset, half_height, inset, half_height))
+	for r in _silhouettes:
+		blocked.append(r.grow_individual(inset, half_height, inset, half_height))
+	var extent := (size - padding - Vector2(0, 108.)).max(padding)
+	var start := center.clamp(padding, extent)
+	var points: Array[Vector2] = [start]
+	for obstacle in blocked:
+		if not obstacle.has_point(start):
+			continue
+		points.append(Vector2(start.x, obstacle.position.y - 1.))
+		points.append(Vector2(start.x, obstacle.end.y + 1.))
+		points.append(Vector2(obstacle.position.x - 1., start.y))
+		points.append(Vector2(obstacle.end.x + 1., start.y))
+		for x in [obstacle.position.x - 1., obstacle.end.x + 1.]:
+			points.append(Vector2(x, obstacle.position.y - 1.))
+			points.append(Vector2(x, obstacle.end.y + 1.))
+	if points.size() == 1:
+		return start
+	for x in [padding.x, extent.x, size.x * .5]:
+		points.append(Vector2(x, padding.y + 4.))
+		points.append(Vector2(x, extent.y - 4.))
+	var result := start
+	var best := INF
+	for v in points:
+		var p := v.clamp(padding, extent)
+		var cost := p.distance_to(start) + (absf(p.y - start.y) * .34 if lateral else absf(p.x - start.x) * .36)
+		if cost >= best:
+			continue
+		for i in blocked.size():
+			if blocked[i].has_point(p):
+				cost += 4000.0 if i < essential else (650.0 if i < essential + placed.size() else 480.0)
+		if cost < best:
+			best = cost
+			result = p
+	return result
 
 
 func _ready() -> void :
@@ -706,8 +733,8 @@ func _process(delta: float) -> void :
 	var vs: Dictionary = Battle.trainer_battle.get("versus", {})
 	_chip_player.visible = not vs.is_empty()
 	_chip_foe.visible = not vs.is_empty()
-	_chip_player.path = String(vs.get("hero", ""))
-	_chip_foe.path = String(vs.get("foe", ""))
+	_chip_player.path = String(vs.get("hero_face", vs.get("hero", "")))
+	_chip_foe.path = String(vs.get("foe_face", vs.get("foe", "")))
 	_place_plates(delta)
 	var ally_out: bool = is_instance_valid(_ally_card.body)
 	_swap_btn.visible = ally_out and not _menu_hidden()
@@ -784,6 +811,7 @@ func _place_plates(delta: float) -> void :
 		roles.append("ally")
 		_aim_plate("ally", _ally_card, pa, pf if valid_foe else pa + Vector2(220, 0), delta)
 	_resolve_plate_targets(roles)
+	_protect_fighters(roles, cam)
 	for role: String in roles:
 		var card: Control = _player_card if role == "you" else (_foe_card if role == "foe" else _ally_card)
 		_advance_plate(card, _plate_targets[role], delta)
@@ -925,6 +953,89 @@ func _resolve_plate_targets(roles: Array) -> void :
 
 
 
+# An overhead label can land on the other combatant during a rush or
+# after clamping under a trainer portrait. Score only when a collision
+# occurs. Keep space above for move names and below for status chips.
+func _protect_fighters(roles: Array, cam: Camera3D) -> void:
+	_silhouettes.clear()
+	if not cam or size.x < PLATE_W * 2.0 or size.y < 256.0:
+		return
+	var reserved: Array[Rect2] = []
+	for panel in [_player_panel, _foe_panel, _chip_player, _chip_foe]:
+		if panel.visible:
+			reserved.append(Rect2(panel.position, panel.size).grow(5.0))
+	var cards := {"you": _player_card, "foe": _foe_card, "ally": _ally_card}
+	for role in roles:
+		var c: Control = cards[role]
+		var head: Vector2 = c.last_anchor
+		if not head.is_finite():
+			continue
+		var foot := cam.unproject_position(c.body.global_position)
+		var h := clampf(foot.y - head.y, 30.0, size.y * 0.64)
+		var bird: bool = c.body.look_species() in WINGED
+		var width := clampf(h * (0.64 if bird else 0.48), 28.0, 175.0)
+		var top := head.y - (h * 0.155 if bird else 0.0)
+		_silhouettes.append(Rect2(minf(head.x, foot.x) - width, top, width * 2.0 + absf(foot.x - head.x), h * 1.09))
+	for role in roles:
+		var c: Control = cards[role]
+		var head: Vector2 = c.last_anchor
+		if not head.is_finite():
+			continue
+		var pos: Vector2 = _plate_targets[role]
+		var dims := c.size + Vector2(0, 20)
+		var blocks: Array[Rect2] = reserved.duplicate()
+		for other in roles:
+			if other != role:
+				blocks.append(Rect2(_plate_targets[other], cards[other].size + Vector2(0, 20)).grow(6.0))
+		blocks.append_array(_silhouettes)
+		var bottom := maxf(60., size.y - dims.y - 115.)
+		pos.y = clampf(pos.y, 58., bottom)
+		if not _open_slot(Rect2(pos, dims), blocks):
+			var choices: Array[Vector2] = [pos, Vector2(head.x - dims.x * 0.5, head.y - dims.y - 12.0)]
+			for b: Rect2 in blocks:
+				var left := b.position.x - dims.x - 8.
+				var right := b.end.x + 8.
+				var top := b.position.y - dims.y - 8.
+				for x in [left, right]:
+					choices.append(Vector2(x, head.y - 8.))
+					choices.append(Vector2(x, pos.y))
+					choices.append(Vector2(x, top))
+				choices.append(Vector2(pos.x, top))
+			var best := INF
+			for choice: Vector2 in choices:
+				choice.x = clampf(choice.x, PLATE_CLAMP, size.x - dims.x - PLATE_CLAMP)
+				choice.y = clampf(choice.y, 58., bottom)
+				var probe := Rect2(choice, dims)
+				var cost := probe.get_center().distance_to(head) + pos.distance_to(choice) * 0.22 + minf(240., c.position.distance_to(choice)) * 0.44
+				if cost >= best:
+					continue
+				for b in blocks:
+					if probe.intersects(b):
+						cost += 380. + probe.intersection(b).get_area() * 0.6
+				if cost < best:
+					best = cost
+					_plate_targets[role] = choice
+			pos = _plate_targets[role]
+			c.moving = false
+			var dx := pos.x + dims.x * 0.5 - head.x
+			if absf(dx) > dims.x * 0.7:
+				c.plate_side = 1 if dx > 0. else -1
+				var shoulder := head.lerp(cam.unproject_position(c.body.global_position), 0.33)
+				c.leader_tip = shoulder + Vector2(signf(dx) * 38.0, 0.)
+			else:
+				c.leader_tip = Vector2.INF
+		elif c.moving and not _open_slot(Rect2(c.position, dims), _silhouettes):
+			c.moving = false
+		_plate_targets[role] = pos
+
+
+static func _open_slot(probe: Rect2, blocks: Array[Rect2]) -> bool:
+	for block in blocks:
+		if block.intersects(probe):
+			return false
+	return true
+
+
 func _advance_plate(c: Control, target: Vector2, delta: float) -> void :
 	if not c.moving:
 		c.position = target
@@ -945,10 +1056,16 @@ func _keep_clear(pos: Vector2, h: float) -> Vector2:
 	var blocks: Array = [Rect2(_player_panel.position, _player_panel.size)]
 	if _foe_panel.visible:
 		blocks.append(Rect2(_foe_panel.position, _foe_panel.size))
-	blocks.append(log_rect())
+	var log = get_parent().get("battle_log")
+	if is_instance_valid(log) and log.visible:
+		blocks.append(log_rect())
 	for b: Rect2 in blocks:
 		if r.intersects(b.grow(3.0)):
-			r.position.y = b.end.y + 4.0
+			var side := b.end.x + 8.0 if b.get_center().x < size.x * 0.5 else b.position.x - PLATE_W - 8.0
+			if side > PLATE_CLAMP and side + PLATE_W < size.x - PLATE_CLAMP and absf(pos.x-side) < PLATE_W:
+				r.position.x = side
+			else:
+				r.position.y = b.end.y + 4.0
 			r.position.x = clampf(r.position.x, PLATE_CLAMP, maxf(PLATE_CLAMP, size.x - PLATE_W - PLATE_CLAMP))
 	return r.position
 
@@ -992,10 +1109,15 @@ class TrainerPanel extends Control:
 	var drawn_name: = ""
 
 	static func player_name() -> String:
-		return String(Game.state.player_name).to_upper()
+		return String(Game.state.player_name)
 
 	static func foe_name() -> String:
-		return String(Battle.trainer_battle.get("name", "")).to_upper()
+		var label := String(Battle.trainer_battle.get("name", ""))
+		if Battle.online or Battle.online_guest:return label
+		var card:Dictionary=Battle.trainer_battle.get("versus",{})
+		if card.is_empty() and Battle.trainer_battle.get("class","")=="rival" and label==Game.state.rival_name:
+			return label
+		return preload("res://scripts/coast/cast_names.gd").opponent(card,str(card.get("foe_name",label.to_upper())))
 
 	func refresh() -> void :
 		queue_redraw()
@@ -1058,7 +1180,7 @@ class TrainerPanel extends Control:
 		while fs > 13 and tf and tf.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > tw:
 			fs -= 1
 		UI.text(self, Vector2(tx, 26.0), nm, fs, UI.COL_WHITE, 4,
-			HORIZONTAL_ALIGNMENT_RIGHT if foe else HORIZONTAL_ALIGNMENT_LEFT, tw, UiKit.title_font())
+			HORIZONTAL_ALIGNMENT_RIGHT if foe else HORIZONTAL_ALIGNMENT_LEFT, tw, UiKit.title_font(), false)
 		var cap: = int(Battle.trainer_battle.get("roster", 0))
 		if cap > 0 and not foe:
 			var used: int = (Battle.trainer_battle.get("used", []) as Array).size()
@@ -1816,10 +1938,10 @@ class MoveButton extends Control:
 			return {}
 		var label := "%.1f" % float(st[0])
 		var fs := 16 if touch() else 21
-		var available := size.x - 144.0
+		var available := size.x - (102.0 if size.x < 168. else 144.0)
 		while fs > 14 and not touch() and UI.text_width(label, fs, UiKit.header_font()) > available:
 			fs -= 1
-		return {"text": label, "x": size.x * 0.5 - (0.0 if touch() else 5.0),
+		return {"text": label, "x": size.x * (0.64 if not touch() and size.x < 168. else 0.5) - (0.0 if touch() else 5.0),
 			"y": size.y * 0.5 + 10.0 if touch() else size.y - 11.0,
 			"fs": fs}
 
@@ -1858,7 +1980,6 @@ class MoveButton extends Control:
 			return
 		var mv: = _move()
 		var ty: = String(mv.get("type", "normal"))
-		var tcol: = Dex.type_color(ty)
 		var style: = type_style(ty)
 		var p: Node = Battle.partner
 		var afford: bool = p.pp_max >= pp_cost() or struggling()
@@ -1883,19 +2004,24 @@ class MoveButton extends Control:
 			body0 = _mul(body0, boost)
 			body1 = _mul(body1, boost)
 
-		UI.rounded(self, r, Color(body0, a.x), rad)
-		var pts: = PackedVector2Array([r.position + Vector2(2, 2), Vector2(r.end.x - 2, r.position.y + 2), 
-			r.end - Vector2(2, 2), Vector2(r.position.x + 2, r.end.y - 2)])
-		draw_polygon(pts, PackedColorArray([Color(body0, a.x), Color(body0.lightened(0.08), a.x), 
-			Color(body1, a.x), Color(body1, a.x)]))
-		# Subtle Switch-era top glass sheen
-		var gloss_rect: = Rect2(r.position + Vector2(3.0, 2.0), Vector2(r.size.x - 6.0, r.size.y * 0.36))
-		UI.rounded(self, gloss_rect, Color(1.0, 1.0, 1.0, 0.13 * a.x), maxf(rad - 2.0, 3.0))
-
+		# Darken the centre behind names. A coloured top edge remains
+		# readable even for two adjacent actions with similar hue.
+		var ink := Color("0a202c")
+		var tint := body0.lerp(body1, 0.45)
+		var accent := tint.lightened(0.30)
+		var top := ink.lerp(body0, 0.34)
+		var bottom := Color("051925").lerp(body1, 0.11)
+		var opacity := minf(0.97, a.x + 0.06)
+		UI.rounded(self, r, Color(bottom, opacity), rad)
+		var pts := PackedVector2Array([Vector2(2, 7), Vector2(size.x - 2, 7),
+			Vector2(size.x - 2, size.y - 4), Vector2(2, size.y - 4)])
+		draw_polygon(pts, PackedColorArray([Color(top, a.x), Color(top.lerp(tint, 0.12), a.x),
+			Color(bottom, a.x), Color(bottom, a.x)]))
 		if cooling and afford:
-			_draw_progress(progress(), g0, g1, rad, a.x)
-		if afford:
-			_draw_pattern(style.pat, r, style.dark)
+			_draw_progress(progress(), top, bottom.lerp(tint, 0.26), rad, a.x)
+		draw_line(Vector2(rad, 3.5), Vector2(size.x - rad, 3.5), Color(accent, a.y), 3.0, true)
+		if afford and not cooling and not touch() and size.x >= (137.0 if TranslationServer.get_locale().begins_with("zh") else 153.0):
+			_glyph(style.pat, Vector2(size.x * 0.5, size.y - 18.0), Color(accent, 0.77 * a.x), false)
 		if p.combat.prepare_id == id and float(p.combat.prepare_t) > 0.0:
 			var pf: = 1.0 - clampf(float(p.combat.prepare_t) / maxf(Dex.prepare_time(mv), 0.01), 0.0, 1.0)
 			UI.rounded(self, r, Color(1, 1, 1, 0.18 * pf), rad)
@@ -1911,14 +2037,14 @@ class MoveButton extends Control:
 			if not back:
 				_key_chip(Vector2(7, 7), glyph(), 1.0)
 		var nm: = _fit_name(_name())
-		var name_col: = Color(0.13, 0.17, 0.24, a.z) if style.dark else Color(1, 1, 1, a.z)
+		var name_col := Color(Color("f0fff7").lerp(Color("8f9da4"), dis * 0.6), a.z)
 		if cooling:
 			name_col = Color(0.98, 0.99, 1.0, maxf(a.z, 0.94))
 		if touch():
 			var ny: = 36.0 if cooling else size.y * 0.5 + 8.0
-			UI.text_center(self, Vector2(size.x * 0.5, ny), nm, mini(14, _name_fs()) if cooling else _name_fs(), name_col, 3 if style.dark else 4)
+			UI.text_center(self, Vector2(size.x * 0.5, ny), nm, mini(14, _name_fs()) if cooling else _name_fs(), name_col, 2)
 		else:
-			UI.text(self, Vector2(_name_left(), 27), nm, _name_fs(), name_col, 0 if style.dark and not cooling else 3)
+			UI.text(self, Vector2(_name_left(), 27), nm, _name_fs(), name_col, 1)
 
 		_pp_chip(a.z, afford, tired)
 		if flash > 0.0:
@@ -1930,10 +2056,10 @@ class MoveButton extends Control:
 		if not afford:
 			UI.rounded(self, r, Color.TRANSPARENT, rad, 2.0, Color(0.4, 0.42, 0.46, 0.7))
 		if selected:
-			UI.rounded(self, r.grow(-1.0), Color.TRANSPARENT, rad, 3.0, Color(1, 1, 1, 0.95))
-			UI.rounded(self, r.grow(2.0), Color.TRANSPARENT, rad + 2.0, 2.0, UiKit.accent_border())
+			UI.rounded(self, r, Color.TRANSPARENT, rad, 2.4, Color("ffe1a4"))
+			UI.rounded(self, r.grow(2.0), Color.TRANSPARENT, rad + 2.0, 1.4, Color("44342d"))
 		else:
-			UI.rounded(self, r, Color.TRANSPARENT, rad, 2.0, Color(0.06, 0.09, 0.16, 0.85))
+			UI.rounded(self, r, Color.TRANSPARENT, rad, 1.4, Color(accent, 0.78 * a.y))
 
 		if _sweep_t >= 0.0:
 			_draw_sweep()
@@ -2074,13 +2200,23 @@ class MoveButton extends Control:
 		UI.text_center(self, p + Vector2(w * 0.5, 18), label, fs, Color(1, 1, 1, alpha), 0)
 
 	func _cat_chip(p: Vector2, cat: String, alpha: float) -> void :
-		var lbl: = {"physical": "PHYS", "special": "SPEC"}.get(cat, "STAT") as String
+		var zh := TranslationServer.get_locale().begins_with("zh")
+		var lbl := {"physical": "PHYS", "special": "SPEC"}.get(cat, "STAT") as String
+		if zh:
+			lbl = {"physical": "物理", "special": "特殊"}.get(cat, "变化") as String
 		var fs := 9 if touch() else (15 if size.x >= 185.0 else 14)
 		var h := 28.0 if touch() else 24.0
-		var font := UiKit.pixel_font() if touch() else UI.font()
+		var font := UiKit.pixel_font() if touch() and not zh else UI.font()
 		var w := UI.text_width(lbl, fs, font) + h * 0.5 + 12.0
 		var x: = size.x - w - 3.0
-		UI.rounded(self, Rect2(Vector2(x, p.y), Vector2(w, h)), Color(UiKit.SLATE_900, 0.96 * alpha), 5)
+		if touch():
+			p.y = 6.0
+			x = (size.x - w) * 0.5
+			h = 17.0
+		if not touch() and (size.x < 118.0 or (size.x < 168.0 and float(cooldown_state()[0]) > 0.0)):
+			_cat_icon(cat, Vector2(size.x - 17, p.y + 12), 5., alpha)
+			return
+		UI.rounded(self, Rect2(Vector2(x, p.y), Vector2(w, h)), Color(Color("09212c"), 0.78 * alpha), 5)
 		_cat_icon(cat, Vector2(x + 4.0 + h * 0.25, p.y + h * 0.5), h * 0.2, alpha)
 		var tc: = {"physical": Color(1.0, 0.8, 0.56), "special": Color(0.72, 0.86, 1.0)}.get(cat, Color(0.8, 0.82, 0.88)) as Color
 		UI.text(self, Vector2(x + 8.0 + h * 0.5, p.y + h * 0.5 + fs * 0.5 - 1.0), lbl, fs, Color(tc, alpha), 0, HORIZONTAL_ALIGNMENT_LEFT, -1.0, font)
@@ -2264,7 +2400,7 @@ class ActionPill extends Control:
 		var a: = TOUCH_A if touch else 0.94
 		var ring_a: = 0.9 if not touch else 0.9
 		UI.rounded(self, Rect2(r.position + Vector2(0, 3), r.size), Color(0, 0, 0, 0.45), rad)
-		UI.rounded(self, r, Color(UiKit.SLATE_800, a), rad, 2.0, Color(ring, ring_a if not dim else 0.45))
+		UI.rounded(self, r, Color(Color("0d2733"), a), rad, 1.4, Color(ring.lerp(Color("9ad8cd"),0.4), ring_a if not dim else 0.45))
 		var st: = cooldown_state()
 		var cooling: = float(st[0]) > 0.0
 		var timer_width := 0.0

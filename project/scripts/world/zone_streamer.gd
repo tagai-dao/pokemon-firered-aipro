@@ -34,6 +34,7 @@ var atlas: = {}
 var zones: = {}
 var loaded: = {}
 var _loading: = {}
+var _code_hold := {}
 var _last_instantiated_frame: = -1
 var _sprites_loading: = {}
 var _pending: = {}
@@ -42,6 +43,7 @@ var active: = ""
 var _booted: = false
 var _preparing: = ""
 var _prep_keep: Array = []
+var _blocked_zone := ""
 var _waiting_zone: = ""
 var _waiting_toast_t: = 0.0
 
@@ -54,7 +56,9 @@ var _threads: = OS.has_feature("threads")
 func _exit_tree() -> void :
 	AsyncAssets.abandon(_loading.values())
 	_loading.clear()
+	_code_hold.clear()
 	WorldBuilderScript.drain_prefetch()
+	AsyncAssets.finish_abandoned()
 
 
 func _ready() -> void :
@@ -85,26 +89,30 @@ func _boot() -> void :
 	if Transitions.busy():
 		return
 	var p: Node3D = Game.get_player()
-	if p:
-		p.set_physics_process(false)
 	var spawn: String = await prepare(Transitions.pending_spawn)
 	Transitions.pending_spawn = spawn
 	if p:
 		Transitions.place_player(p)
-		p.set_physics_process(true)
 
 
 
 
 func prepare(spawn: String, report := Callable()) -> String:
+	_blocked_zone = ""
 	_waiting_zone = ""
 	_waiting_toast_t = 0.0
 	_reap_all()
 	var _p1_t0: = Time.get_ticks_usec()
-	var zid: = ""
-	for z in atlas.zones:
-		if spawn != "" and z.spawns.has(spawn):
-			zid = z.id
+	var zid := ""
+	if Transitions.pending_point.is_finite():
+		zid = _zone_at(Transitions.pending_point, 0.0)
+		if zid == "":
+			# An invalid coordinate must not override the fallback spawn.
+			Transitions.pending_point = Vector3.INF
+	else:
+		for z in atlas.zones:
+			if spawn != "" and z.spawns.has(spawn):
+				zid = z.id
 	if zid == "":
 		zid = atlas.start.zone
 		spawn = atlas.start.spawn
@@ -235,10 +243,35 @@ func teleport(spawn: String) -> void :
 	var p: Node3D = Game.get_player()
 	if p == null:
 		return
-	p.set_physics_process(false)
 	Transitions.pending_spawn = await prepare(spawn)
 	Transitions.place_player(p)
-	p.set_physics_process(true)
+
+
+func _collision_ready(id: String) -> bool:
+	var zone: Node = loaded.get(id)
+	if zone == null or not zone.is_built:
+		return false
+	if zone.is_decorated:
+		return true
+	# Trees and canopy still install colliders after 'built'. Do not wait
+	# for purely visual flowers, scatter or light shafts.
+	var world := zone.get_node_or_null("World")
+	return not (world is WorldBuilderScript) or world.terrain_complete
+
+
+func blocks_step(pos: Vector3, motion: Vector3) -> bool:
+	_blocked_zone = ""
+	if not _booted or _preparing != "":
+		return true
+	# The displayed zone has a 1 m hysteresis. Use the physical boundary
+	# and the leading edge of the player's capsule for collision checks.
+	motion.y = 0.0
+	var next := pos + motion + motion.normalized() * 0.35
+	var target := _zone_at(next, 0.0)
+	if target == "" or _collision_ready(target):
+		return false
+	_blocked_zone = target
+	return true
 
 
 func _process(_d: float) -> void :
@@ -255,44 +288,41 @@ func _process(_d: float) -> void :
 	if p == null:
 		return
 	var here: = _zone_at(p.global_position)
-	if here != "" and here != active:
+	if here != "" and here != active and _collision_ready(here):
 		_set_active(here, announce)
 	if not Settings.mobile_web or not Transitions.busy():
 		_request_nearby(p.global_position)
 	_unload_far(p.global_position)
 
-	var needs_wait: bool = here != "" and not Transitions.busy() and _preparing == "" and (not loaded.has(here) or not loaded[here].is_built)
-	if needs_wait:
-		if not loaded.has(here) and not _in_flight(here):
-			_start_load(here)
-		elif loaded.has(here):
-			var hw: Node = loaded[here].get_node_or_null("World")
-			if hw != null and hw.has_method("boost_build"):
-				hw.boost_build()
-		if _waiting_zone != here:
-			_waiting_zone = here
-			_waiting_toast_t = 0.0
-			p.set_physics_process(false)
+	var target := _blocked_zone if _blocked_zone != "" else here
+	_blocked_zone = ""
+	if target != "" and not Transitions.busy() and _preparing == "" and not _collision_ready(target):
+		if not loaded.has(target) and not _in_flight(target):
+			_start_load(target)
+		if _waiting_zone != target:
+			_waiting_zone = target
+			_waiting_toast_t = 0.15
 		_waiting_toast_t -= _d
 		if _waiting_toast_t <= 0.0:
 			_waiting_toast_t = 1.4
 			var hud: Node = Game.get_hud()
 			if hud != null and hud.has_method("show_toast"):
-				hud.show_toast("Loading %s…" % LocalLanguage.text(zones[here].name), 1.8)
+				hud.show_toast("Loading %s…" % LocalLanguage.text(zones[target].name), 1.8)
 	elif _waiting_zone != "":
+		# Only probe if an external reposition already put us inside the
+		# loaded area. Backing away from the edge must never move the player.
+		if here == _waiting_zone and not Transitions.busy() and _collision_ready(here):
+			_unstuck_player(p)
 		_waiting_zone = ""
 		_waiting_toast_t = 0.0
-		_unstuck_player(p)
-		if not Transitions.busy():
-			p.set_physics_process(true)
 
 
 	for id in loaded:
 		var z: Node = loaded[id]
-		if not z.is_built:
+		if not z.is_decorated:
 			var w: Node = z.get_node_or_null("World")
 			if w != null and "urgent" in w:
-				w.urgent = _rect_dist(id, p.global_position) < URGENT_RANGE
+				w.urgent = not _collision_ready(id) and _rect_dist(id, p.global_position) < URGENT_RANGE
 
 
 func _rect(id: String) -> Rect2:
@@ -322,10 +352,10 @@ func _rect_dist(id: String, pos: Vector3) -> float:
 	return best
 
 
-func _zone_at(pos: Vector3) -> String:
+func _zone_at(pos: Vector3, active_margin := 1.0) -> String:
 	var pt: = Vector2(pos.x, pos.z)
 
-	if active != "" and _contains(active, pt, 1.0):
+	if active != "" and _contains(active, pt, active_margin):
 		return active
 	for id in zones:
 		if _contains(id, pt):
@@ -439,7 +469,7 @@ func _request_nearby(pos: Vector3) -> void :
 	for n in [active] + Array(zones[active].neighbors):
 		if not zones.has(n) or loaded.has(n) or _in_flight(n):
 			continue
-		if n != active and _rect_dist(n, pos) > neighbor_range:
+		if n != active and _rect_dist(n, pos) > minf(neighbor_range, float(zones[n].get("stream_radius", neighbor_range))):
 			continue
 		_start_load(n)
 
@@ -487,18 +517,32 @@ func _apply_backdrops() -> void :
 func _start_load(id: String) -> void :
 	_web_pending[id] = true
 	await WebRegion.ensure("zone-" + id)
+	var scripts := await AsyncAssets.prime_scene_scripts(zones[id].scene)
 	_web_pending.erase(id)
 	if not is_inside_tree() or loaded.has(id):
 		return
 	_loading[id] = zones[id].scene
 	if _threads:
+		_code_hold[id] = scripts
 		ResourceLoader.load_threaded_request(zones[id].scene)
-		WorldBuilderScript.prefetch("res://data/maps/%s.json" % id)
+		if not zones[id].get("custom_terrain", false):
+			WorldBuilderScript.prefetch("res://data/maps/%s.json" % id)
 	else:
 
 
 		_loading.erase(id)
-		_pending[id] = ResourceLoader.load(zones[id].scene)
+		# On single-threaded Web, do not synchronously load every nearby
+		# scene in the frame that its pack becomes available.
+		_pending[id] = zones[id].scene
+
+
+func _load_order(queue: Dictionary) -> Array:
+	var order := queue.keys()
+	var first := _blocked_zone if _blocked_zone != "" else _waiting_zone
+	if order.size() > 1 and queue.has(first):
+		order.erase(first)
+		order.push_front(first)
+	return order
 
 
 func _poll_loading() -> void :
@@ -506,15 +550,17 @@ func _poll_loading() -> void :
 	var pos: = p.global_position if p else Vector3.INF
 
 
-	for id in _pending.keys():
+	for id in _load_order(_pending):
 		if not _in_range(id, pos):
 			continue
-		var scene: PackedScene = _pending[id]
+		var path: String = _pending[id]
 		_pending.erase(id)
-		if not loaded.has(id) and scene != null:
-			_add_zone(id, scene)
+		if not loaded.has(id):
+			var scene: PackedScene = ResourceLoader.load(path)
+			if scene != null:
+				_add_zone(id, scene)
 		return
-	for id in _loading.keys():
+	for id in _load_order(_loading):
 		var path: String = _loading[id]
 		var st: = ResourceLoader.load_threaded_get_status(path)
 		if st == ResourceLoader.THREAD_LOAD_LOADED:
@@ -523,6 +569,7 @@ func _poll_loading() -> void :
 			if not WorldBuilderScript.prefetch_done("res://data/maps/%s.json" % id):
 				continue
 			_loading.erase(id)
+			_code_hold.erase(id)
 			if not loaded.has(id):
 				var _p1_get: = Time.get_ticks_usec()
 				var _p1_scene: PackedScene = ResourceLoader.load_threaded_get(path)
@@ -531,6 +578,7 @@ func _poll_loading() -> void :
 				return
 		elif st == ResourceLoader.THREAD_LOAD_FAILED or st == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 			_loading.erase(id)
+			_code_hold.erase(id)
 			push_error("zones: failed to load %s" % path)
 
 
@@ -539,7 +587,7 @@ func _in_flight(id: String) -> bool:
 
 
 func _in_range(id: String, pos: Vector3) -> bool:
-	return id == active or not pos.is_finite() or _rect_dist(id, pos) <= neighbor_range
+	return id == active or id == _preparing or _prep_keep.has(id) or not pos.is_finite() or _rect_dist(id, pos) <= neighbor_range
 
 
 func _add_zone(id: String, scene: PackedScene) -> void :
@@ -602,6 +650,24 @@ func _unload_far(pos: Vector3) -> void :
 		keep.append(_preparing)
 	keep.append_array(_prep_keep)
 	var free_at: = neighbor_range + unload_margin
+	# Long jumps can leave an already-loaded neighbour forever outside
+	# _poll_loading's range. Retire that request with its map prefetch.
+	# Do not discard the nearby target of an in-progress transition.
+	if not Transitions.busy():
+		for id in _pending.keys():
+			if not keep.has(id) and _rect_dist(id,pos) > free_at:
+				_pending.erase(id)
+		var retired := false
+		for id in _loading.keys():
+			if keep.has(id) or _rect_dist(id,pos) <= free_at:
+				continue
+			AsyncAssets.abandon([_loading[id]])
+			_loading.erase(id)
+			_code_hold.erase(id)
+			WorldBuilderScript.forget_prefetch("res://data/maps/%s.json" % id)
+			retired = true
+		if retired:
+			AsyncAssets.release_abandoned()
 	for id in loaded.keys():
 		if keep.has(id) or not loaded[id].is_decorated:
 			continue
@@ -624,6 +690,9 @@ var _doomed_ids: = {}
 
 
 func _doom(id: String, z: Node) -> void :
+	# _reap() can span several frames. Stop the zone controller before it
+	# sees a partially dismantled set of child fields or boats.
+	z.set_process(false)
 	_doomed_ids[id] = z
 	_doomed.append([z, false])
 

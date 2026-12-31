@@ -111,6 +111,9 @@ static func _append_leaf(batch: SurfaceTool, mesh: Mesh, surface: int, xf: Trans
 
 
 static func _merged_3d_tree(conifer: bool, crown: int = Crown.ROUND, pallet: bool = false) -> ArrayMesh:
+	var woodland := preload("res://scripts/coast/grove.gd").mesh_for(conifer, 0)
+	if woodland:
+		return woodland
 	var key := "pine" if conifer else "oak%d" % crown
 	if pallet and not conifer:
 		key += "_pallet"
@@ -191,13 +194,19 @@ static func entry(id: String) -> Dictionary:
 		for tree in forest.trees: _entries[tree.id] = tree
 	return _entries[id]
 
-static func place(parent: Node3D, at: Vector3, config: Dictionary, sink: StaticBody3D = null, pallet: bool = false) -> Node3D:
+static func place(parent: Node3D, at: Vector3, config: Dictionary, sink: StaticBody3D = null, pallet: bool = false, highland: bool = false) -> Node3D:
 	var data: = entry(String(config.tree_card))
 	var height: = float(config.get("height_m", data.height_m))
 	var id_str := String(data.id).to_lower()
 	var conifer := id_str.contains("pine") or id_str.contains("conifer") or id_str.contains("spruce")
 	var seed := hash(Vector2(at.x, at.z))
 	var border := bool(config.get("border_tree", false))
+	# Original cards describe only broadleaves. Keep the orchard, framing
+	# trees, colliders and individual placements. Group pines into stands
+	# along the high passes so every distance tier uses the same species.
+	if highland and (border or config.get("forest_tree",false)) and not config.get("boss_frame",false) and id_str in ["01_oak_neutral","06_chestnut","05_birch","07_poplar"]:
+		var stand:=Vector2i(floori(at.x/12.),floori(at.z/11.))
+		conifer=posmod(hash(stand),9)<4
 	var crown := (seed & 3) if border else Crown.ROUND
 	if id_str.contains("poplar") or id_str.contains("birch"):
 		crown = Crown.UPRIGHT
@@ -235,7 +244,7 @@ static func place(parent: Node3D, at: Vector3, config: Dictionary, sink: StaticB
 			h_scale = height * (lerpf(0.80, 1.06, height_roll) + grove * 0.08 + (0.21 if back_row else 0.0))
 		mi3d.scale = Vector3(w_scale, h_scale, w_scale)
 		mi3d.rotation.y = yaw_roll * TAU
-		mi3d.extra_cull_margin = height
+		mi3d.extra_cull_margin = height * .08
 		mi3d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		root3d.add_child(mi3d)
 		root3d.set_meta("solid_tree", mi3d)

@@ -1,0 +1,20 @@
+16_2.png diff alpha 0 rgb mean 0 max 0 major 0 8182
+16_8.png diff alpha 0 rgb mean 0 max 0 major 0 737
+18_2.png diff alpha 0 rgb mean 0 max 0 major 0 7835
+18_8.png diff alpha 0 rgb mean 0 max 0 major 0 703
+1_2.png diff alpha 0 rgb mean 0 max 0 major 0 5833
+1_8.png diff alpha 0 rgb mean 0 max 0 major 0 530
+4_2.png diff alpha 0 rgb mean 0.3300646473451006 max 4 major 0 4589
+4_8.png diff alpha 0 rgb mean 0.579746835443038 max 25 major 2 395 [ 156, 150, 163, 150 ]
+9_2.png diff alpha 0 rgb mean 0 max 0 major 0 7625
+9_8.png diff alpha 0 rgb mean 0 max 0 major 0 691
+nurse_joy_2.png diff alpha 0 rgb mean 0.4424942922374429 max 95 major 29 2336 [ 154, 128, 165, 132 ]
+nurse_joy_8.png diff alpha 0 rgb mean 0 max 0 major 0 228
+partner_eevee_2.png diff alpha 0 rgb mean 0 max 0 major 0 5037
+partner_eevee_8.png diff alpha 0 rgb mean 0 max 0 major 0 426
+pikachu_2.png diff alpha 0 rgb mean 0 max 0 major 0 3939
+pikachu_8.png diff alpha 0 rgb mean 1.1817325800376648 max 109 major 8 354 [ 156, 152, 163, 154 ]
+red_2.png diff alpha 0 rgb mean 0.8961799137399877 max 105 major 46 2164 [ 153, 128, 166, 134 ]
+red_8.png diff alpha 0 rgb mean 0.4140969162995595 max 23 major 2 227 [ 159, 151, 160, 151 ]
+youngster_2.png diff alpha 0 rgb mean 0 max 0 major 0 2462
+youngster_8.png diff alpha 0 rgb mean 0 max 0 major 0 255

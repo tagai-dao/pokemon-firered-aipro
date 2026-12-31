@@ -70,6 +70,8 @@ func _init() -> void :
 	_face.stretch_mode = TextureRect.STRETCH_SCALE
 	_face.size = FACE_SIZE
 	_face.visible = false
+	# Keep it owned until the first portrait is placed behind the dialog.
+	add_child(_face)
 	visible = false
 	UiKit.setup_input()
 
@@ -231,7 +233,7 @@ func _open(speaker: String, lines: Array) -> void :
 	elif Game.state != null and (speaker == Game.state.rival_name or speaker == Game.state.player_name):
 		title = speaker
 	else:
-		title = LocalLanguage.text(speaker)
+		title = preload("res://scripts/coast/cast_names.gd").speaker(speaker)
 	visible = true
 	_open_frame = Engine.get_process_frames()
 	_show_line()

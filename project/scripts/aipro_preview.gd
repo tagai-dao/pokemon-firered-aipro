@@ -1,9 +1,27 @@
 extends Node
 ## Shortcuts for the local browser build using the original checkpoints.
 
-const CHECKPOINTS := {"duel": "league_final", "battle": "league_final", "victory": "victory_road", "indigo": "indigo_plateau", "tournament": "league", "league_final": "league_final", "plant": "power_plant", "pallet": "pallet", "oak": "pallet", "viridian": "viridian", "route1": "route1", "ride": "mount", "flight": "route1", "surf": "route19_surf", "gym": "vid_misty", "cape": "cape", "moon": "vid_mtmoon_rocket", "celadon": "celadon_game_corner", "tower": "tower_6f", "cinnabar": "cinnabar_lab", "finale": "silph_finale", "showdown": "viridian_gym", "league": "aipro_league", "evolution": "aipro_evolution", "cycling": "route17", "red": "pallet", "elaine": "pallet", "chase": "pallet"}
+const CHECKPOINTS := {"coast": "pallet", "duel": "league_final", "battle": "league_final", "victory": "victory_road", "indigo": "indigo_plateau", "tournament": "league", "league_final": "league_final", "plant": "power_plant", "pallet": "pallet", "oak": "pallet", "viridian": "viridian", "route1": "route1", "ride": "mount", "flight": "route1", "surf": "route19_surf", "gym": "vid_misty", "cape": "cape", "moon": "vid_mtmoon_rocket", "celadon": "celadon_game_corner", "tower": "tower_6f", "cinnabar": "cinnabar_lab", "finale": "silph_finale", "showdown": "viridian_gym", "league": "aipro_league", "evolution": "aipro_evolution", "cycling": "route17", "red": "pallet", "elaine": "pallet", "chase": "pallet"}
+
+# Returning to the native title after a save slot or a game over must
+# not re-apply the preview argument from the original process invocation.
+static var title_requested:=false
+
+static func _story() -> Error:
+	title_requested=true
+	# A normal story session keeps the player's chosen language. Set only
+	# the initial locale for this launcher, without writing language.cfg.
+	var preferences:=ConfigFile.new()
+	if preferences.load(LocalLanguage.SAVE_PATH)!=OK or not preferences.has_section_key("language","locale"):
+		TranslationServer.set_locale("zh_CN")
+	Debug.fps_on=false
+	var tree:=Engine.get_main_loop() as SceneTree
+	var result:=tree.change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	if result!=OK:title_requested=false
+	return result
 
 static func requested() -> String:
+	if title_requested:return ""
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--aipro-preview="):
 			var checkpoint := arg.get_slice("=", 1)
@@ -59,6 +77,31 @@ func _run(preview: String) -> void:
 		Game.state.player_gender = "green" if preview == "elaine" else "red"
 		if preview == "chase":
 			Game.flags["aipro_preview_trainer"] = "chase"
+	if preview=="coast" and OS.get_cmdline_user_args().has("--coast-book"):
+		# An unopened book is also a route to the regular title. Keep the
+		# live game and its Debug defaults untouched until a journey starts.
+		var tour:=preload("res://scripts/coast/itinerary.gd")
+		var hero:=tour.selected_avatar()
+		for arg in OS.get_cmdline_user_args():
+			if arg.begins_with("--coast-avatar="):
+				var pick:int=tour.AVATARS.find(arg.get_slice("=",1))
+				if pick>=0:hero=pick
+		SaveGame.enabled=false
+		var handover:=Callable() if OS.has_feature("web") else _story
+		preload("res://scripts/coast/travel_book.gd").mount(get_tree(),0,hero,0,true,handover)
+		queue_free()
+		return
+	if preview == "coast":
+		for option in OS.get_cmdline_user_args():
+			if option.begins_with("--coast-avatar="):
+				var avatar := option.get_slice("=",1)
+				if avatar in ["chase","red","green","elaine"]:
+					Game.state.player_gender = "green" if avatar in ["elaine","green"] else "red"
+					Game.flags["aipro_preview_trainer"] = "lets_go_green" if avatar == "green" else avatar
+		TranslationServer.set_locale("zh_CN")
+		Debug.no_trainers = true
+		Debug.fps_on = false
+		SaveGame.enabled = false
 	await Game.start_checkpoint(CHECKPOINTS[preview])
 	Clock.set_time(0, 12, 0)
 	var player := Game.get_player()
@@ -71,6 +114,27 @@ func _run(preview: String) -> void:
 			Game.party[0].owner = "player"
 			await Game.send_out(0, player.global_position + Vector3.LEFT)
 	match preview:
+		"coast":
+			SaveGame.enabled = false
+			preload("res://scripts/coast/itinerary.gd").prepare_party()
+			var to_bay:=OS.get_cmdline_user_args().has("--coast-cape")
+			player.global_position = Vector3(14.17,.036,-2.) if to_bay else Vector3(-.82, .02, 5.35)
+			player.row = 2 if to_bay else 3
+			if to_bay:
+				Game.get_camera_rig()._user_yaw=-90.
+			Transitions.reset_interp(player)
+			Game.get_camera_rig().snap()
+			if not Game.is_out(0):
+				await Game.send_out(0, player.global_position + Vector3.LEFT * 1.18)
+			if to_bay and Game.is_out(0):
+				var follower:Node3D=Game.companions[0]
+				follower.global_position=player.global_position+Vector3(-1.04,.05,-.846)
+				Transitions.reset_interp(follower)
+			var relay := OS.get_cmdline_user_args().has("--coast-relay")
+			var actor := preload("res://scripts/coast/itinerary.gd").selected_avatar()
+			preload("res://scripts/coast/travel_book.gd").mount(get_tree(),3 if relay else (1 if to_bay else 0),actor,0,false)
+			if relay:
+				await _start_coast_relay()
 		"duel":
 			SaveGame.enabled = false
 			Debug.auto_dialog = true
@@ -149,3 +213,12 @@ func _duel_lane() -> void:
 	Transitions.reset_interp(foe)
 	Transitions.reset_interp(Battle.partner)
 	print("[duel] ready")
+
+
+func _start_coast_relay() -> void:
+	for frame in 600:
+		await get_tree().process_frame
+		var watch := get_tree().get_first_node_in_group("wrist_launcher")
+		if watch and watch._available():
+			watch.play_relay()
+			return

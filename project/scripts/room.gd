@@ -782,17 +782,17 @@ func _build() -> void :
 
 	if exit_width > 0.0:
 		if cave_exit_light:
-			_box(root, Vector3(exit_x, -0.1, d / 2 + 1.0), Vector3(exit_width, 0.2, 2.0), fm, true)
+			_box(root, Vector3(exit_x, -0.1, d / 2 + 1.0), Vector3(exit_width, 0.2, 2.0), fm, true, "CaveBridge")
 			_daylight_tongue(root, Vector3(exit_x, 0, d / 2), 1.0, exit_width)
 		elif cave_exit:
 			var void_mat: = StandardMaterial3D.new()
 			void_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 			void_mat.albedo_color = Color.BLACK
 			void_mat.disable_fog = true
-			_box(root, Vector3(exit_x, -0.1, d / 2 + 1.0), Vector3(exit_width, 0.2, 2.0), void_mat, true)
+			_box(root, Vector3(exit_x, -0.1, d / 2 + 1.0), Vector3(exit_width, 0.2, 2.0), void_mat, true, "CaveBridge")
 		else:
 			var mat_m: = _mat(null, Color(0.55, 0.22, 0.2))
-			_box(root, Vector3(exit_x, 0.01, d / 2 - 0.45), Vector3(exit_width, 0.02, 0.8), mat_m, false)
+			_box(root, Vector3(exit_x, 0.01, d / 2 - 0.45), Vector3(exit_width, 0.02, 0.8), mat_m, false, "DoorRunner")
 			_box(root, Vector3(exit_x, -0.1, d / 2 + 1.0), Vector3(exit_width, 0.2, 2.0), fm, true)
 		_collider(root, Vector3(exit_x - exit_width / 2 - 0.15, 1.5, d / 2 + 1.0), Vector3(0.3, 3, 2))
 		_collider(root, Vector3(exit_x + exit_width / 2 + 0.15, 1.5, d / 2 + 1.0), Vector3(0.3, 3, 2))
@@ -811,6 +811,8 @@ func _build() -> void :
 	for ie in inner_exits:
 		_daylight_tongue(root, Vector3(ie.x, 0, ie.y), 1.0, ie.z)
 
+	if not Engine.is_editor_hint() and layout_quarter_turns == 0 and not sea_outside:
+		preload("res://scripts/coast/threshold.gd").install(self, root, fm, wm)
 	root.rotation.y = layout_quarter_turns * PI / 2.0
 
 	if layout_quarter_turns != 0:

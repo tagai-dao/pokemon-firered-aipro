@@ -242,6 +242,8 @@ func _preload_scenes() -> void :
 	var total: = float(WARM_SCENES.size())
 	for i in WARM_SCENES.size():
 		var path: String = WARM_SCENES[i]
+		var _code := await AsyncAssets.prime_scene_scripts(path)
+		if not is_inside_tree():return
 		if ResourceLoader.load_threaded_request(path) != OK:
 			progressed.emit(SHADER_FRACTION + (1.0 - SHADER_FRACTION) * (i + 1.0) / total)
 			continue

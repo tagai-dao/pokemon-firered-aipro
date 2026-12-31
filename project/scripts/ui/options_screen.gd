@@ -18,6 +18,7 @@ var _battle_speed: PkOptionRow
 var _ai_diff: PkOptionRow
 var _music: PkOptionRow
 var _sound: PkOptionRow
+var _guide: PkOptionRow
 var _window: PkOptionRow
 var _quality: PkOptionRow
 var _account: Label
@@ -69,6 +70,8 @@ func _init() -> void :
 	_sound.changed.connect( func(v):
 		Audio.set_volume("SFX", v / 10.0)
 		Audio.set_volume("UI", v / 10.0))
+	_guide = PkOptionRow.make("MANDARIN GUIDE", PkOptionRow.Kind.VOLUME, 9)
+	_guide.changed.connect(func(v): Audio.set_volume("Guide",v / 10.0))
 	_window = PkOptionRow.make("WINDOW", PkOptionRow.Kind.CHOICE, Settings.window_mode, Settings.WINDOW_MODES)
 	_window.changed.connect( func(v): Settings.set_value("window_mode", v))
 	_quality = PkOptionRow.make("GRAPHICS", PkOptionRow.Kind.CHOICE, Settings.quality, Settings.QUALITY_NAMES)
@@ -77,8 +80,6 @@ func _init() -> void :
 	_resolution.changed.connect( func(v): Settings.set_value("resolution", v))
 	_tips = PkOptionRow.make("BATTLE TIPS", PkOptionRow.Kind.TOGGLE, Settings.battle_tips)
 	_tips.changed.connect( func(v): Settings.set_value("battle_tips", v))
-	_discord = PkOptionRow.make("DISCORD STATUS", PkOptionRow.Kind.TOGGLE, Settings.discord)
-	_discord.changed.connect( func(v): Settings.set_value("discord", v))
 	_first_mon = PkOptionRow.make("SEND FIRST POKÉMON", PkOptionRow.Kind.TOGGLE, Settings.first_mon)
 	_first_mon.changed.connect( func(v): Settings.set_value("first_mon", v))
 	_zoom_battle = PkOptionRow.make("CINEMATIC BATTLES", PkOptionRow.Kind.TOGGLE, Settings.zoom_battle)
@@ -90,8 +91,10 @@ func _init() -> void :
 	_bindings_row.activated.connect(_open_bindings)
 	_controls_row = PkOptionRow.make("CONTROLS", PkOptionRow.Kind.ACTION, 0)
 	_controls_row.activated.connect(_open_controls)
-	var rows: = [_speed, _battle_speed, _ai_diff, _music, _sound, _window, _quality, _resolution, _tips, _first_mon, _zoom_battle, _analytics, _bindings_row, _controls_row]
+	var rows: = [_speed, _battle_speed, _ai_diff, _music, _sound, _guide, _window, _quality, _resolution, _tips, _first_mon, _zoom_battle, _analytics, _bindings_row, _controls_row]
 	if DiscordPresence.available:
+		_discord = PkOptionRow.make("DISCORD STATUS", PkOptionRow.Kind.TOGGLE, Settings.discord)
+		_discord.changed.connect( func(v): Settings.set_value("discord", v))
 		rows.insert(rows.find(_analytics) + 1, _discord)
 
 
@@ -190,6 +193,7 @@ func open() -> void :
 	_ai_diff.set_value_silent(Settings.ai_difficulty)
 	_music.set_value_silent(roundi(Audio.get_volume("Music") * 10.0))
 	_sound.set_value_silent(roundi(Audio.get_volume("SFX") * 10.0))
+	_guide.set_value_silent(roundi(Audio.get_volume("Guide") * 10.0))
 	_window.set_value_silent(Settings.window_mode)
 	_quality.set_value_silent(Settings.quality)
 	if is_instance_valid(_resolution):

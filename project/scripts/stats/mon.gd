@@ -79,6 +79,13 @@ var evo_pending: = false
 var met_level: = 0
 var collection: Dictionary = {}
 var card_epoch := 0
+
+# Presentation only. The dedicated Mew lifecycle remains in MewCard.
+func portrait_card() -> Dictionary:
+	if species == "Mew" and card_epoch > 0 and collection.is_empty():
+		return {"edition":"mew_v","id":"47448126942962947145968385773494852613454301779441032542506814147931424899856"}
+	return collection
+
 var card_revision := 0
 var met_zone: = ""
 

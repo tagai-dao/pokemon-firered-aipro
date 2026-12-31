@@ -1,9 +1,9 @@
 """Blender background batch. Only writes review copies."""
-import bpy, math, pathlib
+import bpy, math, os, pathlib
 base=pathlib.Path(__file__).resolve().parent
 src=base.parents[1]/'project/assets/aipro_3d'
-out=base/'out'
-out.mkdir(exist_ok=True)
+out=pathlib.Path(os.environ.get('ANIMATION_BAKE_OUT', base/'out'))
+out.mkdir(parents=True, exist_ok=True)
 for name,path,tracks in [
  ('Pikachu','lets_go_pikachu',[('Head',2,5,0),('LEar1',0,10,.6),('REar1',0,7,1),('Tail1',2,12,.9)]),
  ('Arcanine','kanto/59',[('Neck',0,4,0),('Head',2,5,.7),('Tail1',2,13,.5),('Tail2',2,9,1)]),

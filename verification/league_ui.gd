@@ -76,4 +76,5 @@ func _run() -> void:
 			_check(not is_instance_valid(ranking), "touch back did not close")
 			print("LEAGUE UI ", layout, " ", locale)
 	print("LEAGUE UI ", "FAILED" if failed else "passed")
+	await preload("compact.gd").settle(self)
 	quit(1 if failed else 0)

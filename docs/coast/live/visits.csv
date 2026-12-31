@@ -1,0 +1,177 @@
+﻿路线,名称,模型,在正式游戏中查看的方法（默认按键）,本机取景,Web 取景,本机图录,Web 图录,Studio 取景,Studio 图录
+听澜岬,听澜亭,listening_pavilion.glb,从真新镇向东过月洞门，沿主路翻过山坡，到临海的亭子旁。,听澜岬,听澜岬,index.html#listening_pavilion,index.html?platform=web#listening_pavilion,听澜岬,index.html?platform=studio#listening_pavilion
+听澜岬,山海果汁车,citrus_bar.glb,从真新镇向东过月洞门，沿主路走过听澜亭，到海边的「风橘小站」按 S。,听澜岬,听澜岬,index.html#citrus_bar,index.html?platform=web#citrus_bar,听澜岬,index.html?platform=studio#citrus_bar
+听澜岬,月洞门,moon_gate.glb,在真新镇沿东边的小路出镇，穿过写有「听澜岬」的月洞门。,听澜岬,听澜岬,index.html#moon_gate,index.html?platform=web#moon_gate,听澜岬,index.html?platform=studio#moon_gate
+听澜岬,海鸟,skylark.glb,从真新镇向东进入听澜岬，走到山顶，转向空中跟着鸟群看。,听澜岬 · 山顶,听澜岬 · 山顶,index.html#skylark,index.html?platform=web#skylark,听澜岬 · 山顶,index.html?platform=studio#skylark
+听澜岬,蝴蝶 01,butterfly_0.glb,从真新镇向东过月洞门，沿花径慢走，等蝴蝶飞过花丛。,听澜岬 · 花径,听澜岬 · 花径,index.html#butterfly_0,index.html?platform=web#butterfly_0,听澜岬 · 花径,index.html?platform=studio#butterfly_0
+听澜岬,蝴蝶 02,butterfly_1.glb,从真新镇向东过月洞门，沿花径慢走，等蝴蝶飞过花丛。,听澜岬,听澜岬 · 花径,index.html#butterfly_1,index.html?platform=web#butterfly_1,听澜岬 · 花径,index.html?platform=studio#butterfly_1
+听澜岬,蝴蝶 03,butterfly_2.glb,从真新镇向东过月洞门，沿花径慢走，等蝴蝶飞过花丛。,听澜岬,听澜岬 · 花径,index.html#butterfly_2,index.html?platform=web#butterfly_2,听澜岬 · 花径,index.html?platform=studio#butterfly_2
+听澜岬,集印台,seal_station.glb,从真新镇向东过月洞门，沿途找集印台。出现互动提示后按 S。,听澜岬,听澜岬,index.html#seal_station,index.html?platform=web#seal_station,听澜岬,index.html?platform=studio#seal_station
+听澜岬,飞羽,flight_feathers.glb,从真新镇向东进入听澜岬，到山顶看鸟群。鸟展开翅膀时更容易分辨飞羽。,听澜岬 · 山顶,听澜岬 · 山顶,index.html#flight_feathers,index.html?platform=web#flight_feathers,听澜岬 · 山顶,index.html?platform=studio#flight_feathers
+城镇与道路,伙伴中心,clinic.glb,到常青市伙伴中心门外，站在路边看外墙。进入后还可查看中心内景。,常青市,常青市,index.html#clinic,index.html?platform=web#clinic,常青市,index.html?platform=studio#clinic
+城镇与道路,伙伴中心内景,rest_pavilion.glb,进入常青市的伙伴中心，在柜台前观察内景。其他城镇也使用这套陈设。,常青市 · 中心,常青市 · 中心,index.html#rest_pavilion,index.html?platform=web#rest_pavilion,常青市 · 中心,index.html?platform=studio#rest_pavilion
+城镇与道路,会馆,guildhall.glb,在深灰市的石屋街区查看会馆，隔街观察建筑正面。,深灰市,深灰市,index.html#guildhall,index.html?platform=web#guildhall,深灰市,index.html?platform=studio#guildhall
+城镇与道路,博物馆,museum.glb,到深灰市博物馆门前，后退几步看整个立面。,深灰市,深灰市,index.html#museum,index.html?platform=web#museum,深灰市,index.html?platform=studio#museum
+城镇与道路,原野接待大厅,park_hall.glb,从浅红市进原野区接待处，在柜台前看大厅。进入园区仍按原来的条件。,原野区 · 接待处,原野区 · 接待处,index.html#park_hall,index.html?platform=web#park_hall,原野区 · 接待处,index.html?platform=studio#park_hall
+城镇与道路,友好商店,teahouse.glb,到常青市友好商店门前，先看外墙。进店后可查看货架与柜台。,常青市,常青市,index.html#teahouse,index.html?platform=web#teahouse,常青市,index.html?platform=studio#teahouse
+城镇与道路,友好商店内厅,shop_pavilion.glb,进入常青市的友好商店，在货架和柜台之间观察内景。,常青市 · 商店,常青市 · 商店,index.html#shop_pavilion,index.html?platform=web#shop_pavilion,常青市 · 商店,index.html?platform=studio#shop_pavilion
+城镇与道路,回廊楼,loggia.glb,在深灰市的石屋街区寻找带回廊的房子。稍微侧转镜头看廊柱。,深灰市,深灰市,index.html#loggia,index.html?platform=web#loggia,深灰市,index.html?platform=studio#loggia
+城镇与道路,地下通道入口,underpass.glb,沿 5 号道路寻找地下通道的入口，从室外观察。,5 号道路,5 号道路,index.html#underpass,index.html?platform=web#underpass,5 号道路,index.html?platform=studio#underpass
+城镇与道路,城门,watchgate.glb,沿金黄市的道路向北走，接近北门前先看城门和屋脊。,金黄市,金黄市,index.html#watchgate,index.html?platform=web#watchgate,金黄市,index.html?platform=studio#watchgate
+城镇与道路,山茶 01,camellia_0.glb,沿金黄市的室外街道寻找山茶，转向道路两侧查看。,金黄市,金黄市,index.html#camellia_0,index.html?platform=web#camellia_0,金黄市,index.html?platform=studio#camellia_0
+城镇与道路,山茶 02,camellia_1.glb,沿金黄市的室外街道寻找山茶，转向道路两侧查看。,金黄市,金黄市,index.html#camellia_1,index.html?platform=web#camellia_1,金黄市,index.html?platform=studio#camellia_1
+城镇与道路,山茶 03,camellia_2.glb,沿金黄市的室外街道寻找山茶，转向道路两侧查看。,金黄市,金黄市,index.html#camellia_2,index.html?platform=web#camellia_2,金黄市,index.html?platform=studio#camellia_2
+城镇与道路,市集货架,grocer.glb,在常青市集的摊位前，向里看摆着货物的木架。,常青市,常青市,index.html#grocer,index.html?platform=web#grocer,常青市,index.html?platform=studio#grocer
+城镇与道路,护林站,ranger.glb,办妥入园手续后，在原野区内寻找护林站。,原野区,原野区,index.html#ranger,index.html?platform=web#ranger,原野区,index.html?platform=studio#ranger
+城镇与道路,暮市,twilightmarket.glb,到石英高原的市集，寻找招式学习器商铺。暮市是这间店的外观名。,石英高原,石英高原,index.html#twilightmarket,index.html?platform=web#twilightmarket,石英高原,index.html?platform=studio#twilightmarket
+城镇与道路,朝市,dawnmarket.glb,到石英高原的市集，找出售精灵球的店铺，从街上看朝市的门面。,石英高原,石英高原,index.html#dawnmarket,index.html?platform=web#dawnmarket,石英高原,index.html?platform=studio#dawnmarket
+城镇与道路,木桶,wine_cask.glb,到常青市的市集，从摊位边走过，把视角压低找木桶。,常青市,常青市,index.html#wine_cask,index.html?platform=web#wine_cask,常青市,index.html?platform=studio#wine_cask
+城镇与道路,朱红门额,lintel_red.glb,在华蓝市的建筑入口处抬起视角，找门框上方的朱红门额。,华蓝市,华蓝市,index.html#lintel_red,index.html?platform=web#lintel_red,华蓝市,index.html?platform=studio#lintel_red
+城镇与道路,杏色店面,apricot.glb,走到华蓝市的自行车店前，从外面看杏色的门面与屋檐。,华蓝市,华蓝市,index.html#apricot,index.html?platform=web#apricot,华蓝市,index.html?platform=studio#apricot
+城镇与道路,松树 · 中景,fir_1.glb,到23 号道路路边找成排的松树，前后走动，观察随距离更换的树冠。,23 号道路,23 号道路,index.html#fir_1,index.html?platform=web#fir_1,23 号道路,index.html?platform=studio#fir_1
+城镇与道路,松树 · 近景,fir_0.glb,到23 号道路路边找成排的松树，前后走动，观察随距离更换的树冠。,23 号道路,23 号道路,index.html#fir_0,index.html?platform=web#fir_0,23 号道路,index.html?platform=studio#fir_0
+城镇与道路,松树 · 远景,fir_2.glb,到23 号道路路边找成排的松树，前后走动，观察随距离更换的树冠。,23 号道路,23 号道路,index.html#fir_2,index.html?platform=web#fir_2,23 号道路,index.html?platform=studio#fir_2
+城镇与道路,柑橘筐,tangerines.glb,在常青市鲜果摊的台面找成堆的水果，靠近看果皮。,常青市,常青市,index.html#tangerines,index.html?platform=web#tangerines,常青市,index.html?platform=studio#tangerines
+城镇与道路,梅色门额,lintel_plum.glb,在枯叶市的建筑入口处抬起视角，找门框上方的梅色门额。,枯叶市,枯叶市,index.html#lintel_plum,index.html?platform=web#lintel_plum,枯叶市,index.html?platform=studio#lintel_plum
+城镇与道路,榆树 · 远景,elm_2.glb,到常青市路边找成排的榆树，前后走动，观察随距离更换的树冠。,常青市,常青市,index.html#elm_2,index.html?platform=web#elm_2,常青市,index.html?platform=studio#elm_2
+城镇与道路,灵骨塔,pagoda.glb,在紫苑镇找到灵骨塔，从街上抬高视角看层层屋檐。,紫苑镇,紫苑镇,index.html#pagoda,index.html?platform=web#pagoda,紫苑镇,index.html?platform=studio#pagoda
+城镇与道路,白垩岩 01,chalk_0.glb,沿华蓝市的室外街道寻找白垩岩，转向道路两侧查看。,华蓝市,华蓝市,index.html#chalk_0,index.html?platform=web#chalk_0,华蓝市,index.html?platform=studio#chalk_0
+城镇与道路,白垩岩 02,chalk_1.glb,沿华蓝市的室外街道寻找白垩岩，转向道路两侧查看。,华蓝市,华蓝市,index.html#chalk_1,index.html?platform=web#chalk_1,华蓝市,index.html?platform=studio#chalk_1
+城镇与道路,白垩岩 03,chalk_2.glb,沿常青市的室外街道寻找白垩岩，转向道路两侧查看。,常青市,常青市,index.html#chalk_2,index.html?platform=web#chalk_2,常青市,index.html?platform=studio#chalk_2
+城镇与道路,百货大楼,emporium.glb,在玉虹市百货大楼前，退到街道对面看楼层与入口。,玉虹市,玉虹市,index.html#emporium,index.html?platform=web#emporium,玉虹市,index.html?platform=studio#emporium
+城镇与道路,药市,herbmarket.glb,到石英高原的市集，找树果店，从室外看药市的铺面与屋檐。,石英高原,石英高原,index.html#herbmarket,index.html?platform=web#herbmarket,石英高原,index.html?platform=studio#herbmarket
+城镇与道路,街巷店面 01,lane_0.glb,沿金黄市的街巷步行，看沿街门面。部分橱窗仅供观赏。,金黄市,金黄市,index.html#lane_0,index.html?platform=web#lane_0,金黄市,index.html?platform=studio#lane_0
+城镇与道路,街巷店面 02,lane_1.glb,沿金黄市的街巷步行，看沿街门面。部分橱窗仅供观赏。,金黄市,金黄市,index.html#lane_1,index.html?platform=web#lane_1,金黄市,index.html?platform=studio#lane_1
+城镇与道路,街巷店面 03,lane_2.glb,沿金黄市的街巷步行，看沿街门面。部分橱窗仅供观赏。,金黄市,金黄市,index.html#lane_2,index.html?platform=web#lane_2,金黄市,index.html?platform=studio#lane_2
+城镇与道路,街巷店面 04,lane_3.glb,沿金黄市的街巷步行，看沿街门面。部分橱窗仅供观赏。,金黄市,金黄市,index.html#lane_3,index.html?platform=web#lane_3,金黄市,index.html?platform=studio#lane_3
+城镇与道路,街巷店面 05,lane_4.glb,沿金黄市的街巷步行，看沿街门面。部分橱窗仅供观赏。,金黄市,金黄市,index.html#lane_4,index.html?platform=web#lane_4,金黄市,index.html?platform=studio#lane_4
+城镇与道路,街巷店面 06,lane_5.glb,沿金黄市的街巷步行，看沿街门面。部分橱窗仅供观赏。,金黄市,金黄市,index.html#lane_5,index.html?platform=web#lane_5,金黄市,index.html?platform=studio#lane_5
+城镇与道路,街巷店面 07,lane_6.glb,沿金黄市的街巷步行，看沿街门面。部分橱窗仅供观赏。,金黄市,金黄市,index.html#lane_6,index.html?platform=web#lane_6,金黄市,index.html?platform=studio#lane_6
+城镇与道路,街巷店面 08,lane_7.glb,沿金黄市的街巷步行，看沿街门面。部分橱窗仅供观赏。,金黄市,金黄市,index.html#lane_7,index.html?platform=web#lane_7,金黄市,index.html?platform=studio#lane_7
+城镇与道路,街边会馆,guild.glb,走近常青市集的摊亭，退到街道另一边，看会馆的檐廊和棚架。,常青市,常青市,index.html#guild,index.html?platform=web#guild,常青市,index.html?platform=studio#guild
+城镇与道路,观景台,skywatch.glb,沿 25 号道路走到观景台附近，转向建筑一侧。,25 号道路,25 号道路,index.html#skywatch,index.html?platform=web#skywatch,25 号道路,index.html?platform=studio#skywatch
+城镇与道路,训练家学堂,academy.glb,在常青市找训练家学堂，站到街道对面看正门和屋面。,常青市,常青市,index.html#academy,index.html?platform=web#academy,常青市,index.html?platform=studio#academy
+城镇与道路,道馆,arena.glb,在常青市走到道馆外，退到能看见屋檐的位置。进入道馆仍有剧情条件。,常青市,常青市,index.html#arena,index.html?platform=web#arena,常青市,index.html?platform=studio#arena
+城镇与道路,青玉门额,lintel_jade.glb,在玉虹市的建筑入口处抬起视角，找门框上方的青玉门额。,玉虹市,玉虹市,index.html#lintel_jade,index.html?platform=web#lintel_jade,玉虹市,index.html?platform=studio#lintel_jade
+城镇与道路,靛蓝门额,lintel_indigo.glb,在华蓝市的建筑入口处抬起视角，找门框上方的靛蓝门额。,华蓝市,华蓝市,index.html#lintel_indigo,index.html?platform=web#lintel_indigo,华蓝市,index.html?platform=studio#lintel_indigo
+城镇与道路,驿站,posthouse.glb,沿 2 号道路寻找驿站，从路边看入口。,2 号道路,2 号道路,index.html#posthouse,index.html?platform=web#posthouse,2 号道路,index.html?platform=studio#posthouse
+城镇与道路,鲜果摊,orchard.glb,到常青市的鲜果摊旁，转向摊位正面。,常青市,常青市,index.html#orchard,index.html?platform=web#orchard,常青市,index.html?platform=studio#orchard
+城镇与道路,鹤楼,crane.glb,在枯叶市找到对战塔，退后抬头看鹤楼的屋顶。港口的定潮楼是另一处建筑。,枯叶市,枯叶市,index.html#crane,index.html?platform=web#crane,枯叶市,index.html?platform=studio#crane
+岛礁与海岸,岛上溪流,islet_rill.glb,取得浅红市徽章后，在 21 号水路骑乘龙靠近岛礁，转向岸边观察岛上溪流。,21 号水路,21 号水路,index.html#islet_rill,index.html?platform=web#islet_rill,21 号水路,index.html?platform=studio#islet_rill
+岛礁与海岸,岛岸岩壁,islet_bastion.glb,取得浅红市徽章后，在 21 号水路骑乘龙靠近岛礁，转向岸边观察岛岸岩壁。,21 号水路,21 号水路,index.html#islet_bastion,index.html?platform=web#islet_bastion,21 号水路,index.html?platform=studio#islet_bastion
+岛礁与海岸,岛礁,islet_reef.glb,取得浅红市徽章后，在 21 号水路骑乘龙靠近岛礁，转向岸边观察岛礁。,21 号水路,21 号水路,index.html#islet_reef,index.html?platform=web#islet_reef,21 号水路,index.html?platform=studio#islet_reef
+岛礁与海岸,岛礁石灰岩,islet_limestone.glb,取得浅红市徽章后，在 21 号水路骑乘龙靠近岛礁，转向岸边观察岛礁石灰岩。,21 号水路,21 号水路,index.html#islet_limestone,index.html?platform=web#islet_limestone,21 号水路,index.html?platform=studio#islet_limestone
+岛礁与海岸,岸边浪花,islet_spray.glb,取得浅红市徽章后，在 21 号水路骑乘龙靠近岛礁，转向岸边观察岸边浪花。,21 号水路,21 号水路,index.html#islet_spray,index.html?platform=web#islet_spray,21 号水路,index.html?platform=studio#islet_spray
+岛礁与海岸,浅滩,islet_shoal.glb,取得浅红市徽章后，在 21 号水路骑乘龙靠近岛礁，转向岸边观察浅滩。,21 号水路,21 号水路,index.html#islet_shoal,index.html?platform=web#islet_shoal,21 号水路,index.html?platform=studio#islet_shoal
+岛礁与海岸,浅滩光斑,islet_glow.glb,取得浅红市徽章后，在 21 号水路骑乘龙靠近岛礁，转向岸边观察浅滩光斑。,21 号水路,21 号水路,index.html#islet_glow,index.html?platform=web#islet_glow,21 号水路,index.html?platform=studio#islet_glow
+岛礁与海岸,海岛棕榈 01,windpalm_0.glb,取得浅红市徽章后，在 21 号水路骑乘龙靠近岛礁，转向岸边观察海岛棕榈。,21 号水路,21 号水路,index.html#windpalm_0,index.html?platform=web#windpalm_0,21 号水路,index.html?platform=studio#windpalm_0
+岛礁与海岸,海岛棕榈 02,windpalm_1.glb,取得浅红市徽章后，在 21 号水路骑乘龙靠近岛礁，转向岸边观察海岛棕榈。,21 号水路,21 号水路,index.html#windpalm_1,index.html?platform=web#windpalm_1,21 号水路,index.html?platform=studio#windpalm_1
+岛礁与海岸,海岛棕榈 03,windpalm_2.glb,取得浅红市徽章后，在 21 号水路骑乘龙靠近岛礁，转向岸边观察海岛棕榈。,21 号水路,21 号水路,index.html#windpalm_2,index.html?platform=web#windpalm_2,21 号水路,index.html?platform=studio#windpalm_2
+岛礁与海岸,海滨花丛 01,beachpea_0.glb,取得浅红市徽章后，在 21 号水路骑乘龙靠近岛礁，转向岸边观察海滨花丛。,21 号水路,21 号水路,index.html#beachpea_0,index.html?platform=web#beachpea_0,21 号水路,index.html?platform=studio#beachpea_0
+岛礁与海岸,海滨花丛 02,beachpea_1.glb,取得浅红市徽章后，在 21 号水路骑乘龙靠近岛礁，转向岸边观察海滨花丛。,21 号水路,21 号水路,index.html#beachpea_1,index.html?platform=web#beachpea_1,21 号水路,index.html?platform=studio#beachpea_1
+岛礁与海岸,海蚀洞,sea_cavern.glb,抵达红莲岛，在海边转向岩岸看海蚀洞。,红莲岛,红莲岛,index.html#sea_cavern,index.html?platform=web#sea_cavern,红莲岛,index.html?platform=studio#sea_cavern
+岛礁与海岸,玄武岩 01,basalt_0.glb,抵达红莲岛，在海边转向岩岸看玄武岩。,红莲岛,红莲岛,index.html#basalt_0,index.html?platform=web#basalt_0,红莲岛,index.html?platform=studio#basalt_0
+岛礁与海岸,玄武岩 02,basalt_1.glb,抵达红莲岛，在海边转向岩岸看玄武岩。,红莲岛,红莲岛,index.html#basalt_1,index.html?platform=web#basalt_1,红莲岛,index.html?platform=studio#basalt_1
+岛礁与海岸,玄武岩 03,basalt_2.glb,抵达红莲岛，在海边转向岩岸看玄武岩。,红莲岛,红莲岛,index.html#basalt_2,index.html?platform=web#basalt_2,红莲岛,index.html?platform=studio#basalt_2
+枯叶港引航,定潮楼 · 港口灯塔,harbour_beacon.glb,到枯叶港栈道，朝灯塔走。夜里能看见灯光扫过港口。,枯叶市,枯叶市,index.html#harbour_beacon,index.html?platform=web#harbour_beacon,枯叶市,index.html?platform=studio#harbour_beacon
+枯叶港引航,引航 · 客轮,pilot_packet.glb,到枯叶港栈道，朝灯塔走。靠近塔前左侧的铜望远镜，出现「引航」后按 S。在引航画面里切换目标船。,枯叶市 · 灯塔引航,枯叶市 · 灯塔引航,index.html#pilot_packet,index.html?platform=web#pilot_packet,枯叶市 · 灯塔引航,index.html?platform=studio#pilot_packet
+枯叶港引航,引航 · 帆船,pilot_junk.glb,到枯叶港栈道，朝灯塔走。靠近塔前左侧的铜望远镜，出现「引航」后按 S。在引航画面里切换目标船。,枯叶市 · 灯塔引航,枯叶市 · 灯塔引航,index.html#pilot_junk,index.html?platform=web#pilot_junk,枯叶市 · 灯塔引航,index.html?platform=studio#pilot_junk
+枯叶港引航,引航 · 拖船,pilot_tug.glb,到枯叶港栈道，朝灯塔走。靠近塔前左侧的铜望远镜，出现「引航」后按 S。在引航画面里切换目标船。,枯叶市 · 灯塔引航,枯叶市 · 灯塔引航,index.html#pilot_tug,index.html?platform=web#pilot_tug,枯叶市 · 灯塔引航,index.html?platform=studio#pilot_tug
+枯叶港引航,引航台,pilot_station.glb,到枯叶港栈道，朝灯塔走。靠近塔前左侧的铜望远镜，出现「引航」后按 S。,枯叶市,枯叶市,index.html#pilot_station,index.html?platform=web#pilot_station,枯叶市,index.html?platform=studio#pilot_station
+潮汐接力,接力赛旗,regatta_flag.glb,室外按 Tab 抬腕，再按 R 打开潮汐接力。在出发画面看沿途布景。,潮汐接力 · 出发,潮汐接力 · 出发,index.html#regatta_flag,index.html?platform=web#regatta_flag,潮汐接力 · 出发,index.html?platform=studio#regatta_flag
+潮汐接力,月桥,moon_bridge.glb,室外按 Tab 抬腕，再按 R 打开潮汐接力。开始比赛，留意画面中的里程。图中约在 547 米处。,潮汐接力 · 547 米,潮汐接力 · 547 米,index.html#moon_bridge,index.html?platform=web#moon_bridge,潮汐接力 · 547 米,index.html?platform=studio#moon_bridge
+潮汐接力,榆树 · 中景,elm_1.glb,室外按 Tab 抬腕，再按 R 打开潮汐接力。在出发画面看沿途布景。,潮汐接力 · 出发,潮汐接力 · 出发,index.html#elm_1,index.html?platform=web#elm_1,潮汐接力 · 出发,index.html?platform=studio#elm_1
+潮汐接力,榆树 · 近景,elm_0.glb,室外按 Tab 抬腕，再按 R 打开潮汐接力。在出发画面看沿途布景。,潮汐接力 · 出发,潮汐接力 · 出发,index.html#elm_0,index.html?platform=web#elm_0,潮汐接力 · 出发,index.html?platform=studio#elm_0
+潮汐接力,水面滑板,skimmer.glb,室外按 Tab 抬腕，再按 R 打开潮汐接力。开始比赛，留意画面中的里程。图中约在 560 米处。,潮汐接力 · 560 米,潮汐接力 · 560 米,index.html#skimmer,index.html?platform=web#skimmer,潮汐接力 · 560 米,index.html?platform=studio#skimmer
+潮汐接力,海上帆舟,oriole.glb,室外按 Tab 抬腕，再按 R 打开潮汐接力。开始比赛，留意画面中的里程。图中约在 354 米处。,潮汐接力 · 354 米,潮汐接力 · 354 米,index.html#oriole,index.html?platform=web#oriole,潮汐接力 · 354 米,index.html?platform=studio#oriole
+潮汐接力,滑翔风筝翼,kite_wings.glb,室外按 Tab 抬腕，再按 R 打开潮汐接力。开始比赛，留意画面中的里程。图中约在 924 米处。,潮汐接力 · 924 米,潮汐接力 · 924 米,index.html#kite_wings,index.html?platform=web#kite_wings,潮汐接力 · 924 米,index.html?platform=studio#kite_wings
+潮汐接力,滨海护栏,coast_rail.glb,室外按 Tab 抬腕，再按 R 打开潮汐接力。在出发画面看沿途布景。,潮汐接力 · 出发,潮汐接力 · 出发,index.html#coast_rail,index.html?platform=web#coast_rail,潮汐接力 · 出发,index.html?platform=studio#coast_rail
+潮汐接力,赛道信号塔,signal_tower.glb,室外按 Tab 抬腕，再按 R 打开潮汐接力。开始比赛，留意画面中的里程。图中约在 68 米处。,潮汐接力 · 68 米,潮汐接力 · 68 米,index.html#signal_tower,index.html?platform=web#signal_tower,潮汐接力 · 68 米,index.html?platform=studio#signal_tower
+潮汐接力,赛道浮标,course_buoy.glb,室外按 Tab 抬腕，再按 R 打开潮汐接力。开始比赛，留意画面中的里程。图中约在 354 米处。,潮汐接力 · 354 米,潮汐接力 · 354 米,index.html#course_buoy,index.html?platform=web#course_buoy,潮汐接力 · 354 米,index.html?platform=studio#course_buoy
+潮汐接力,赛道障碍,course_barrier.glb,室外按 Tab 抬腕，再按 R 打开潮汐接力。开始比赛，留意画面中的里程。图中约在 68 米处。,潮汐接力 · 68 米,潮汐接力 · 68 米,index.html#course_barrier,index.html?platform=web#course_barrier,潮汐接力 · 68 米,index.html?platform=studio#course_barrier
+潮汐接力,赛道风门,windgate.glb,室外按 Tab 抬腕，再按 R 打开潮汐接力。在出发画面看沿途布景。,潮汐接力 · 出发,潮汐接力 · 出发,index.html#windgate,index.html?platform=web#windgate,潮汐接力 · 出发,index.html?platform=studio#windgate
+玉虹百工,丁香花房 · 手作,curio_03.glb,到玉虹市的「丁香花房」一楼。靠近左侧小桌，出现「寻印」提示后按 S 查看手作。,玉虹市 · 丁香花房,玉虹市 · 丁香花房,index.html#curio_03,index.html?platform=web#curio_03,玉虹市 · 丁香花房,index.html?platform=studio#curio_03
+玉虹百工,丁香花房 · 陈列,exhibit_03.glb,到玉虹市的「丁香花房」一楼。绕着一楼的陈列品看，留意店内墙面和桌面。,玉虹市 · 丁香花房,玉虹市 · 丁香花房,index.html#exhibit_03,index.html?platform=web#exhibit_03,玉虹市 · 丁香花房,index.html?platform=studio#exhibit_03
+玉虹百工,书店街楼,row_book.glb,沿玉虹市的商店街走，从店外观察相邻立面的窗框、屋檐和门廊。,玉虹市,玉虹市,index.html#row_book,index.html?platform=web#row_book,玉虹市,index.html?platform=studio#row_book
+玉虹百工,兰花手作 · 手作,curio_16.glb,到玉虹市的「兰花手作」一楼。靠近左侧小桌，出现「寻印」提示后按 S 查看手作。图中是另一处摆放同款模型的位置。,玉虹市 · 玫瑰咖啡,玉虹市 · 玫瑰咖啡,index.html#curio_16,index.html?platform=web#curio_16,玉虹市 · 玫瑰咖啡,index.html?platform=studio#curio_16
+玉虹百工,兰花手作 · 陈列,exhibit_16.glb,到玉虹市的「兰花手作」一楼。绕着一楼的陈列品看，留意店内墙面和桌面。,玉虹市 · 兰花手作,玉虹市 · 兰花手作,index.html#exhibit_16,index.html?platform=web#exhibit_16,玉虹市 · 兰花手作,index.html?platform=studio#exhibit_16
+玉虹百工,双开间街楼,row_twin.glb,沿玉虹市的商店街走，从店外观察相邻立面的窗框、屋檐和门廊。,玉虹市,玉虹市,index.html#row_twin,index.html?platform=web#row_twin,玉虹市,index.html?platform=studio#row_twin
+玉虹百工,咖啡街楼,row_rose.glb,沿玉虹市的商店街走，从店外观察相邻立面的窗框、屋檐和门廊。,玉虹市,玉虹市,index.html#row_rose,index.html?platform=web#row_rose,玉虹市,index.html?platform=studio#row_rose
+玉虹百工,工坊内厅,shop_hall.glb,进入玉虹市风帆玩具屋，在一楼查看展台和周围的室内布置。,玉虹市 · 风帆玩具屋,玉虹市 · 风帆玩具屋,index.html#shop_hall,index.html?platform=web#shop_hall,玉虹市 · 风帆玩具屋,index.html?platform=studio#shop_hall
+玉虹百工,常春藤裁缝铺 · 手作,curio_04.glb,到玉虹市的「常春藤裁缝铺」一楼。靠近左侧小桌，出现「寻印」提示后按 S 查看手作。,玉虹市 · 常春藤裁缝铺,玉虹市 · 常春藤裁缝铺,index.html#curio_04,index.html?platform=web#curio_04,玉虹市 · 常春藤裁缝铺,index.html?platform=studio#curio_04
+玉虹百工,常春藤裁缝铺 · 陈列,exhibit_04.glb,到玉虹市的「常春藤裁缝铺」一楼。绕着一楼的陈列品看，留意店内墙面和桌面。,玉虹市 · 常春藤裁缝铺,玉虹市 · 常春藤裁缝铺,index.html#exhibit_04,index.html?platform=web#exhibit_04,玉虹市 · 常春藤裁缝铺,index.html?platform=studio#exhibit_04
+玉虹百工,弦月乐器行 · 手作,curio_12.glb,到玉虹市的「弦月乐器行」一楼。靠近左侧小桌，出现「寻印」提示后按 S 查看手作。,玉虹市 · 弦月乐器行,玉虹市 · 弦月乐器行,index.html#curio_12,index.html?platform=web#curio_12,玉虹市 · 弦月乐器行,index.html?platform=studio#curio_12
+玉虹百工,弦月乐器行 · 陈列,exhibit_12.glb,到玉虹市的「弦月乐器行」一楼。绕着一楼的陈列品看，留意店内墙面和桌面。,玉虹市 · 弦月乐器行,玉虹市 · 弦月乐器行,index.html#exhibit_12,index.html?platform=web#exhibit_12,玉虹市 · 弦月乐器行,index.html?platform=studio#exhibit_12
+玉虹百工,晴日球社 · 手作,curio_09.glb,到玉虹市的「晴日球社」一楼。靠近左侧小桌，出现「寻印」提示后按 S 查看手作。,玉虹市 · 晴日球社,玉虹市 · 晴日球社,index.html#curio_09,index.html?platform=web#curio_09,玉虹市 · 晴日球社,index.html?platform=studio#curio_09
+玉虹百工,晴日球社 · 陈列,exhibit_09.glb,到玉虹市的「晴日球社」一楼。绕着一楼的陈列品看，留意店内墙面和桌面。,玉虹市 · 晴日球社,玉虹市 · 晴日球社,index.html#exhibit_09,index.html?platform=web#exhibit_09,玉虹市 · 晴日球社,index.html?platform=studio#exhibit_09
+玉虹百工,枫染织坊 · 手作,curio_18.glb,到玉虹市的「枫染织坊」一楼。靠近左侧小桌，出现「寻印」提示后按 S 查看手作。,玉虹市 · 枫染织坊,玉虹市 · 枫染织坊,index.html#curio_18,index.html?platform=web#curio_18,玉虹市 · 枫染织坊,index.html?platform=studio#curio_18
+玉虹百工,枫染织坊 · 陈列,exhibit_18.glb,到玉虹市的「枫染织坊」一楼。绕着一楼的陈列品看，留意店内墙面和桌面。图中是另一处摆放同款模型的位置。,玉虹市 · 风帆玩具屋,玉虹市 · 风帆玩具屋,index.html#exhibit_18,index.html?platform=web#exhibit_18,玉虹市 · 风帆玩具屋,index.html?platform=studio#exhibit_18
+玉虹百工,树果面包房 · 手作,curio_07.glb,到玉虹市的「树果面包房」一楼。靠近左侧小桌，出现「寻印」提示后按 S 查看手作。,玉虹市 · 树果面包房,玉虹市 · 树果面包房,index.html#curio_07,index.html?platform=web#curio_07,玉虹市 · 树果面包房,index.html?platform=studio#curio_07
+玉虹百工,树果面包房 · 陈列,exhibit_07.glb,到玉虹市的「树果面包房」一楼。绕着一楼的陈列品看，留意店内墙面和桌面。,玉虹市 · 树果面包房,玉虹市 · 树果面包房,index.html#exhibit_07,index.html?platform=web#exhibit_07,玉虹市 · 树果面包房,index.html?platform=studio#exhibit_07
+玉虹百工,橄榄披萨 · 手作,curio_17.glb,到玉虹市的「橄榄披萨」一楼。靠近左侧小桌，出现「寻印」提示后按 S 查看手作。,玉虹市 · 橄榄披萨,玉虹市 · 橄榄披萨,index.html#curio_17,index.html?platform=web#curio_17,玉虹市 · 橄榄披萨,index.html?platform=studio#curio_17
+玉虹百工,橄榄披萨 · 陈列,exhibit_17.glb,到玉虹市的「橄榄披萨」一楼。绕着一楼的陈列品看，留意店内墙面和桌面。,玉虹市 · 橄榄披萨,玉虹市 · 橄榄披萨,index.html#exhibit_17,index.html?platform=web#exhibit_17,玉虹市 · 橄榄披萨,index.html?platform=studio#exhibit_17
+玉虹百工,橡树焙房 · 手作,curio_05.glb,到玉虹市的「橡树焙房」一楼。靠近左侧小桌，出现「寻印」提示后按 S 查看手作。,玉虹市 · 橡树焙房,玉虹市 · 橡树焙房,index.html#curio_05,index.html?platform=web#curio_05,玉虹市 · 橡树焙房,index.html?platform=studio#curio_05
+玉虹百工,橡树焙房 · 陈列,exhibit_05.glb,到玉虹市的「橡树焙房」一楼。绕着一楼的陈列品看，留意店内墙面和桌面。,玉虹市 · 橡树焙房,玉虹市 · 橡树焙房,index.html#exhibit_05,index.html?platform=web#exhibit_05,玉虹市 · 橡树焙房,index.html?platform=studio#exhibit_05
+玉虹百工,玫瑰咖啡 · 手作,curio_02.glb,到玉虹市的「玫瑰咖啡」一楼。靠近左侧小桌，出现「寻印」提示后按 S 查看手作。,玉虹市 · 玫瑰咖啡,玉虹市 · 玫瑰咖啡,index.html#curio_02,index.html?platform=web#curio_02,玉虹市 · 玫瑰咖啡,index.html?platform=studio#curio_02
+玉虹百工,玫瑰咖啡 · 陈列,exhibit_02.glb,到玉虹市的「玫瑰咖啡」一楼。绕着一楼的陈列品看，留意店内墙面和桌面。,玉虹市 · 玫瑰咖啡,玉虹市 · 玫瑰咖啡,index.html#exhibit_02,index.html?platform=web#exhibit_02,玉虹市 · 玫瑰咖啡,index.html?platform=studio#exhibit_02
+玉虹百工,珍珠照相馆 · 手作,curio_11.glb,到玉虹市的「珍珠照相馆」一楼。靠近左侧小桌，出现「寻印」提示后按 S 查看手作。,玉虹市 · 珍珠照相馆,玉虹市 · 珍珠照相馆,index.html#curio_11,index.html?platform=web#curio_11,玉虹市 · 珍珠照相馆,index.html?platform=studio#curio_11
+玉虹百工,珍珠照相馆 · 陈列,exhibit_11.glb,到玉虹市的「珍珠照相馆」一楼。绕着一楼的陈列品看，留意店内墙面和桌面。,玉虹市 · 珍珠照相馆,玉虹市 · 珍珠照相馆,index.html#exhibit_11,index.html?platform=web#exhibit_11,玉虹市 · 珍珠照相馆,index.html?platform=studio#exhibit_11
+玉虹百工,琥珀礼舍 · 手作,curio_14.glb,到玉虹市的「琥珀礼舍」一楼。靠近左侧小桌，出现「寻印」提示后按 S 查看手作。,玉虹市 · 琥珀礼舍,玉虹市 · 琥珀礼舍,index.html#curio_14,index.html?platform=web#curio_14,玉虹市 · 琥珀礼舍,index.html?platform=studio#curio_14
+玉虹百工,琥珀礼舍 · 陈列,exhibit_14.glb,到玉虹市的「琥珀礼舍」一楼。绕着一楼的陈列品看，留意店内墙面和桌面。,玉虹市 · 琥珀礼舍,玉虹市 · 琥珀礼舍,index.html#exhibit_14,index.html?platform=web#exhibit_14,玉虹市 · 琥珀礼舍,index.html?platform=studio#exhibit_14
+玉虹百工,百工展台,shop_dais.glb,进入玉虹市风帆玩具屋，在一楼查看展台和周围的室内布置。,玉虹市 · 风帆玩具屋,玉虹市 · 风帆玩具屋,index.html#shop_dais,index.html?platform=web#shop_dais,玉虹市 · 风帆玩具屋,index.html?platform=studio#shop_dais
+玉虹百工,糖果工坊 · 手作,curio_15.glb,到玉虹市的「糖果工坊」一楼。靠近左侧小桌，出现「寻印」提示后按 S 查看手作。图中是另一处摆放同款模型的位置。,玉虹市 · 丁香花房,玉虹市 · 丁香花房,index.html#curio_15,index.html?platform=web#curio_15,玉虹市 · 丁香花房,index.html?platform=studio#curio_15
+玉虹百工,糖果工坊 · 陈列,exhibit_15.glb,到玉虹市的「糖果工坊」一楼。绕着一楼的陈列品看，留意店内墙面和桌面。,玉虹市 · 糖果工坊,玉虹市 · 糖果工坊,index.html#exhibit_15,index.html?platform=web#exhibit_15,玉虹市 · 糖果工坊,index.html?platform=studio#exhibit_15
+玉虹百工,翡翠茶寮 · 手作,curio_10.glb,到玉虹市的「翡翠茶寮」一楼。靠近左侧小桌，出现「寻印」提示后按 S 查看手作。图中是另一处摆放同款模型的位置。,玉虹市 · 风帆玩具屋,玉虹市 · 风帆玩具屋,index.html#curio_10,index.html?platform=web#curio_10,玉虹市 · 风帆玩具屋,index.html?platform=studio#curio_10
+玉虹百工,翡翠茶寮 · 陈列,exhibit_10.glb,到玉虹市的「翡翠茶寮」一楼。绕着一楼的陈列品看，留意店内墙面和桌面。图中是另一处摆放同款模型的位置。,玉虹市,玉虹市,index.html#exhibit_10,index.html?platform=web#exhibit_10,玉虹市,index.html?platform=studio#exhibit_10
+玉虹百工,花房街楼,row_jade.glb,沿玉虹市的商店街走，从店外观察相邻立面的窗框、屋檐和门廊。,玉虹市,玉虹市,index.html#row_jade,index.html?platform=web#row_jade,玉虹市,index.html?platform=studio#row_jade
+玉虹百工,花蜜点心铺 · 手作,curio_13.glb,到玉虹市的「花蜜点心铺」一楼。靠近左侧小桌，出现「寻印」提示后按 S 查看手作。,玉虹市 · 花蜜点心铺,玉虹市 · 花蜜点心铺,index.html#curio_13,index.html?platform=web#curio_13,玉虹市 · 花蜜点心铺,index.html?platform=studio#curio_13
+玉虹百工,花蜜点心铺 · 陈列,exhibit_13.glb,到玉虹市的「花蜜点心铺」一楼。绕着一楼的陈列品看，留意店内墙面和桌面。图中是另一处摆放同款模型的位置。,玉虹市 · 玫瑰咖啡,玉虹市 · 玫瑰咖啡,index.html#exhibit_13,index.html?platform=web#exhibit_13,玉虹市 · 玫瑰咖啡,index.html?platform=studio#exhibit_13
+玉虹百工,转角街楼,row_court.glb,沿玉虹市的商店街走，从店外观察相邻立面的窗框、屋檐和门廊。,玉虹市,玉虹市,index.html#row_court,index.html?platform=web#row_court,玉虹市,index.html?platform=studio#row_court
+玉虹百工,雪松书屋 · 手作,curio_08.glb,到玉虹市的「雪松书屋」一楼。靠近左侧小桌，出现「寻印」提示后按 S 查看手作。图中是另一处摆放同款模型的位置。,常青市 · 中心,常青市 · 中心,index.html#curio_08,index.html?platform=web#curio_08,常青市 · 中心,index.html?platform=studio#curio_08
+玉虹百工,雪松书屋 · 陈列,exhibit_08.glb,到玉虹市的「雪松书屋」一楼。绕着一楼的陈列品看，留意店内墙面和桌面。图中是另一处摆放同款模型的位置。,玉虹市 · 风帆玩具屋,玉虹市 · 风帆玩具屋,index.html#exhibit_08,index.html?platform=web#exhibit_08,玉虹市 · 风帆玩具屋,index.html?platform=studio#exhibit_08
+玉虹百工,霓虹游戏厅 · 手作,curio_06.glb,到玉虹市的「霓虹游戏厅」一楼。靠近左侧小桌，出现「寻印」提示后按 S 查看手作。,玉虹市 · 霓虹游戏厅,玉虹市 · 霓虹游戏厅,index.html#curio_06,index.html?platform=web#curio_06,玉虹市 · 霓虹游戏厅,index.html?platform=studio#curio_06
+玉虹百工,霓虹游戏厅 · 陈列,exhibit_06.glb,到玉虹市的「霓虹游戏厅」一楼。绕着一楼的陈列品看，留意店内墙面和桌面。,玉虹市 · 霓虹游戏厅,玉虹市 · 霓虹游戏厅,index.html#exhibit_06,index.html?platform=web#exhibit_06,玉虹市 · 霓虹游戏厅,index.html?platform=studio#exhibit_06
+玉虹百工,面包房街楼,row_wheat.glb,沿玉虹市的商店街走，从店外观察相邻立面的窗框、屋檐和门廊。,玉虹市,玉虹市,index.html#row_wheat,index.html?platform=web#row_wheat,玉虹市,index.html?platform=studio#row_wheat
+玉虹百工,风帆玩具屋 · 手作,curio_01.glb,到玉虹市的「风帆玩具屋」一楼。靠近左侧小桌，出现「寻印」提示后按 S 查看手作。,玉虹市 · 风帆玩具屋,玉虹市 · 风帆玩具屋,index.html#curio_01,index.html?platform=web#curio_01,玉虹市 · 风帆玩具屋,index.html?platform=studio#curio_01
+玉虹百工,风帆玩具屋 · 陈列,exhibit_01.glb,到玉虹市的「风帆玩具屋」一楼。绕着一楼的陈列品看，留意店内墙面和桌面。,玉虹市 · 风帆玩具屋,玉虹市 · 风帆玩具屋,index.html#exhibit_01,index.html?platform=web#exhibit_01,玉虹市 · 风帆玩具屋,index.html?platform=studio#exhibit_01
+真新镇,主角家,qing.glb,新旅程第一晚就能看见主角家。走到门前，再退到小路看全景。,真新镇,真新镇,index.html#qing,index.html?platform=web#qing,真新镇,index.html?platform=studio#qing
+真新镇,主角家门廊,qing_porch.glb,从主角家的正门出来，回头看檐下的门廊。,真新镇,真新镇,index.html#qing_porch,index.html?platform=web#qing_porch,真新镇,index.html?platform=studio#qing_porch
+真新镇,信箱,letterbox.glb,在主角家门口找信箱，靠近后转向正面。,真新镇,真新镇,index.html#letterbox,index.html?platform=web#letterbox,真新镇,index.html?platform=studio#letterbox
+真新镇,城镇告示牌,town_board.glb,走到镇内的告示牌旁，转向有字的一面。,真新镇,真新镇,index.html#town_board,index.html?platform=web#town_board,真新镇,index.html?platform=studio#town_board
+真新镇,大木研究所,observatory.glb,在镇内找到大木研究所。退到外面看整个屋顶和立面。,真新镇,真新镇,index.html#observatory,index.html?platform=web#observatory,真新镇,index.html?platform=studio#observatory
+真新镇,家中客厅,lodging.glb,从主角家的门口进屋，在一楼看客厅与楼梯。,真新镇 · 家中,真新镇 · 家中,index.html#lodging,index.html?platform=web#lodging,真新镇 · 家中,index.html?platform=studio#lodging
+真新镇,木栏,rail.glb,沿着街边木栏移动，靠近后对照栏柱与横梁。,真新镇,真新镇,index.html#rail,index.html?platform=web#rail,真新镇,index.html?platform=studio#rail
+真新镇,栈道,pier.glb,沿岸寻找临水的木栈道，朝水面转动视角。,真新镇,真新镇,index.html#pier,index.html?platform=web#pier,真新镇,index.html?platform=studio#pier
+真新镇,楼上卧室,loft.glb,回到主角家，沿室内楼梯上楼查看卧室。,真新镇 · 卧室,真新镇 · 卧室,index.html#loft,index.html?platform=web#loft,真新镇 · 卧室,index.html?platform=studio#loft
+真新镇,研究所内厅,gallery.glb,进入大木研究所，在大厅里转动视角看研究台。,真新镇 · 研究所,真新镇 · 研究所,index.html#gallery,index.html?platform=web#gallery,真新镇 · 研究所,index.html?platform=studio#gallery
+真新镇,研究所标牌,lab_board.glb,沿街往大木研究所走，先看门外的标牌。,真新镇,真新镇,index.html#lab_board,index.html?platform=web#lab_board,真新镇,index.html?platform=studio#lab_board
+真新镇,研究所铜拱,meridian.glb,走到大木研究所外，抬起视角看门前的铜拱。,真新镇,真新镇,index.html#meridian,index.html?platform=web#meridian,真新镇,index.html?platform=studio#meridian
+真新镇,研究所门廊,observatory_porch.glb,走近大木研究所，从侧面看入口的檐口和立柱。,真新镇,真新镇,index.html#observatory_porch,index.html?platform=web#observatory_porch,真新镇,index.html?platform=studio#observatory_porch
+真新镇,绣球花丛,ajisai.glb,在街边找绣球花，前后移动可以观察远景与近景的变化。,真新镇,真新镇,index.html#ajisai,index.html?platform=web#ajisai,真新镇,index.html?platform=studio#ajisai
+真新镇,自行车,courier.glb,主角家门外停着自行车，转到侧面看车架。,真新镇,真新镇,index.html#courier,index.html?platform=web#courier,真新镇,index.html?platform=studio#courier
+真新镇,街角木灯,andone.glb,沿路寻找木制灯座，夜晚更容易看见灯光。,真新镇,真新镇,index.html#andone,index.html?platform=web#andone,真新镇,index.html?platform=studio#andone
+真新镇,近景绣球花,ajisai_near.glb,沿街靠近绣球花，然后再退几步，比较花朵与叶片的细节。,真新镇,真新镇,index.html#ajisai_near,index.html?platform=web#ajisai_near,真新镇,index.html?platform=studio#ajisai_near
+真新镇,邻家内室,herbarium.glb,进入邻家，在室内查看墙边陈设。,真新镇 · 邻家,真新镇 · 邻家,index.html#herbarium,index.html?platform=web#herbarium,真新镇 · 邻家,index.html?platform=studio#herbarium
+真新镇,邻家宅院,song.glb,在镇上找邻家的房子，从街上看它和主角家的屋面差别。,真新镇,真新镇,index.html#song,index.html?platform=web#song,真新镇,index.html?platform=studio#song
+真新镇,邻家门廊,song_porch.glb,走到邻家门前，从侧边观察檐下支架。,真新镇,真新镇,index.html#song_porch,index.html?platform=web#song_porch,真新镇,index.html?platform=studio#song_porch
+真新镇,长椅,bench.glb,沿镇内小路走到长椅旁，转向椅背看木条和支架。,真新镇,真新镇,index.html#bench,index.html?platform=web#bench,真新镇,index.html?platform=studio#bench
+真新镇,门厅,vestibule.glb,在主角家门外转动镜头，透过入口看门厅的木作。,真新镇,真新镇,index.html#vestibule,index.html?platform=web#vestibule,真新镇,index.html?platform=studio#vestibule
+立体地图,沙盘帆船,atlas_junk.glb,获得城镇地图后，按 Tab 进入地图，再按 G 打开立体视图。转动地图看海面与城镇。,地图 · 立体沙盘,地图 · 立体沙盘,index.html#atlas_junk,index.html?platform=web#atlas_junk,地图 · 立体沙盘,index.html?platform=studio#atlas_junk
+立体地图,立体城镇地图,atlas_world.glb,获得城镇地图后，按 Tab 进入地图，再按 G 打开立体视图。转动地图看海面与城镇。,地图 · 立体沙盘,地图 · 立体沙盘,index.html#atlas_world,index.html?platform=web#atlas_world,地图 · 立体沙盘,index.html?platform=studio#atlas_world
+花影庭,池中锦鲤,garden_koi.glb,室外按 Tab，左右选能活动的伙伴，再按 C 进入花影庭。拖动镜头，朝木台边的水池俯看。,花影庭 · 水池,花影庭 · 水池,index.html#garden_koi,index.html?platform=web#garden_koi,花影庭 · 水池,index.html?platform=studio#garden_koi
+花影庭,绣球,garden_ball.glb,室外按 Tab，左右选能活动的伙伴，再按 C 进入花影庭。按 S 抛球，等伙伴把球传回来。,腕表 · 花影庭,腕表 · 花影庭,index.html#garden_ball,index.html?platform=web#garden_ball,腕表 · 花影庭,index.html?platform=studio#garden_ball
+花影庭,花影庭,garden_pavilion.glb,室外按 Tab，左右选能活动的伙伴，再按 C 进入花影庭。转动镜头看月洞门、回廊和水池。,腕表 · 花影庭,腕表 · 花影庭,index.html#garden_pavilion,index.html?platform=web#garden_pavilion,腕表 · 花影庭,index.html?platform=studio#garden_pavilion
+随身装备,小步袖口,sleeve_elaine.glb,第一晚结束后，在室外按 Tab 抬腕，再按 U 试穿小步的旅装。确认后重新抬腕看袖口。,腕表 · 小步,腕表 · 小步,index.html#sleeve_elaine,index.html?platform=web#sleeve_elaine,腕表 · 小步,index.html?platform=studio#sleeve_elaine
+随身装备,小绿袖口,sleeve_green.glb,第一晚结束后，在室外按 Tab 抬腕，再按 U 试穿小绿的旅装。确认后重新抬腕看袖口。,腕表 · 小绿,腕表 · 小绿,index.html#sleeve_green,index.html?platform=web#sleeve_green,腕表 · 小绿,index.html?platform=studio#sleeve_green
+随身装备,小驱袖口,sleeve_chase.glb,第一晚结束后，在室外按 Tab 抬腕，再按 U 试穿小驱的旅装。确认后重新抬腕看袖口。,腕表 · 小驱,腕表 · 小驱,index.html#sleeve_chase,index.html?platform=web#sleeve_chase,腕表 · 小驱,index.html?platform=studio#sleeve_chase
+随身装备,潮汐腕表,tidewatch.glb,完成真新镇西边树林的夜间剧情。第二天醒来后到室外，按 Tab 抬腕。,腕表 · 同行伙伴,腕表 · 同行伙伴,index.html#tidewatch,index.html?platform=web#tidewatch,腕表 · 同行伙伴,index.html?platform=studio#tidewatch
+随身装备,背包行卷,bedroll.glb,自由行动时转到训练家背后，先看背包，再走动或跑步观察装备跟随。,真新镇 · 家中,真新镇,index.html#bedroll,index.html?platform=web#bedroll,真新镇,index.html?platform=studio#bedroll
+随身装备,赤红袖口,sleeve_red.glb,第一晚结束后，在室外按 Tab 抬腕，再按 U 试穿赤红的旅装。确认后重新抬腕看袖口。,腕表 · 同行伙伴,腕表 · 赤红,index.html#sleeve_red,index.html?platform=web#sleeve_red,腕表 · 赤红,index.html?platform=studio#sleeve_red
+随身装备,随身水壶,canteen.glb,自由行动时转到训练家背后，先看背包，再走动或跑步观察装备跟随。,真新镇 · 家中,真新镇,index.html#canteen,index.html?platform=web#canteen,真新镇,index.html?platform=studio#canteen
+骑乘,水上鞍垫,saddle_sea.glb,取得浅红市徽章后，带乘龙去 19 号水道。在岸上靠近跟随的乘龙按 W，再走向水面。,１９号水路 · 冲浪,１９号水路 · 冲浪,index.html#saddle_sea,index.html?platform=web#saddle_sea,１９号水路 · 冲浪,index.html?platform=studio#saddle_sea
+骑乘,远岛城楼,outer_keep.glb,取得红莲岛徽章后，在陆地上骑快龙飞往 21 号水路。转向远岛看海景，远景没有登船或传送入口。,２１号水路 · 飞行,２１号水路 · 飞行,index.html#outer_keep,index.html?platform=web#outer_keep,２１号水路 · 飞行,index.html?platform=studio#outer_keep
+骑乘,远岛城镇,outer_town.glb,取得红莲岛徽章后，在陆地上骑快龙飞往 21 号水路。转向远岛看海景，远景没有登船或传送入口。,２１号水路 · 飞行,２１号水路 · 飞行,index.html#outer_town,index.html?platform=web#outer_town,２１号水路 · 飞行,index.html?platform=studio#outer_town
+骑乘,远岛松林,outer_pines.glb,取得红莲岛徽章后，在陆地上骑快龙飞往 21 号水路。转向远岛看海景，远景没有登船或传送入口。,２１号水路 · 飞行,２１号水路 · 飞行,index.html#outer_pines,index.html?platform=web#outer_pines,２１号水路 · 飞行,index.html?platform=studio#outer_pines
+骑乘,远海帆船,outer_junk.glb,取得红莲岛徽章后，在陆地上骑快龙飞往 21 号水路。转向远岛看海景，远景没有登船或传送入口。,２１号水路 · 飞行,２１号水路 · 飞行,index.html#outer_junk,index.html?platform=web#outer_junk,２１号水路 · 飞行,index.html?platform=studio#outer_junk
+骑乘,陆行鞍垫,saddle_land.glb,带上风速狗到 3 号道路。让它跟随，靠近后按 W 骑乘。,３号道路 · 陆上骑乘,３号道路 · 陆上骑乘,index.html#saddle_land,index.html?platform=web#saddle_land,３号道路 · 陆上骑乘,index.html?platform=studio#saddle_land
+骑乘,飞行鞍垫,saddle_sky.glb,取得红莲岛徽章后，在陆地靠近跟随的快龙按 W 起飞。飞往 21 号水路看鞍具。,２１号水路 · 飞行,２１号水路 · 飞行,index.html#saddle_sky,index.html?platform=web#saddle_sky,２１号水路 · 飞行,index.html?platform=studio#saddle_sky

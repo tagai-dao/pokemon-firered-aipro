@@ -55,7 +55,9 @@ export async function prepareNative(source, output) {
     const packs = {};
     for (const name of (await readdir(temporary)).filter(name => name.endsWith('.pck')).sort()) {
       const key = name.slice(6,-4);
-      const packChunk = key === 'boot' ? 4 * 1024 ** 2 : key === 'world' ? 6 * 1024 ** 2 : 16 * 1024 ** 2;
+      // Keep the first screen parallel and large shared packs below the
+      // Studio file count limit. Region packs keep their existing 16 MiB cap.
+      const packChunk = (key === 'boot' ? 6 : key === 'world' ? 12 : 16) * 1024 ** 2;
       const level = key === 'boot' || key === 'world' ? 9 : 6;
       packs[key] = await payload(join(temporary,name), packChunk, level);
     }

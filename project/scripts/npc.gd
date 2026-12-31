@@ -246,6 +246,7 @@ func _refresh_field_visual() -> void:
 		if _field_visual != null:
 			# Stagger crowds without advancing the gameplay RNG or the walking cycle.
 			var phase := float(hash(Vector2(global_position.x, global_position.z)) & 65535) / 65536.0
+			_field_visual.add_to_group("coast_passerby")
 			_field_visual.set_idle_phase(phase)
 			_field_visual.set_enabled(true)
 			if _cycling:

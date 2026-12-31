@@ -41,7 +41,18 @@ func run():
 	var m=p.mount
 	var start=p.global_position
 	refs("at spawn")
-	check(r._swim_shot>.96 and r.camera.position.x>4.85,"swimming side camera")
+	# A model with a rider seat uses a central boom. The legacy sprite uses
+	# the side boom. Exercise a real orbit and return on the seated rig.
+	check(r._swim_shot > .96, "swimming camera active")
+	if m.has_rider_seat():
+		var original: Vector3 = r.camera.global_position
+		check(r._saddle_shot > .96 and absf(r.camera.position.x) < .1 and r.camera.position.z > 4.85, "centred saddle camera")
+		await move(KEY_BRACKETRIGHT, 60)
+		check(original.distance_to(r.camera.global_position) > 4.85 and r.camera.is_position_in_frustum(p.global_position + Vector3.UP), "swimming side orbit keeps rider in frame")
+		await move(KEY_BACKSLASH, 2)
+		check(original.distance_to(r.camera.global_position) < .25, "orbit recentres")
+	else:
+		check(r.camera.position.x > 4.85, "legacy swimming side camera")
 	print("CAMERA ",r.camera.position," shot ",r._swim_shot)
 	var wr=root.get_node("WaterReflections")
 	var sprites=[p.sprite,m.sprite]

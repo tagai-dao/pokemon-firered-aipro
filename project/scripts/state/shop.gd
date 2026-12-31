@@ -82,7 +82,10 @@ static func multiplier(shop_id: String) -> float:
 
 
 static func price_at(id: String, rate: float) -> int:
-	return maxi(1, int(round(price(id) * rate)))
+	var base: = price(id)
+	if base <= 0 or rate <= 0.0:
+		return 0
+	return maxi(1, int(round(base * rate)))
 
 
 

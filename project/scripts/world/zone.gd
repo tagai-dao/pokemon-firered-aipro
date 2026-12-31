@@ -46,6 +46,7 @@ func _on_built() -> void :
 
 func _on_decorated() -> void :
 	is_decorated = true
+	preload("res://scripts/coast/vista_detail.gd").install(self)
 	decorated.emit()
 
 

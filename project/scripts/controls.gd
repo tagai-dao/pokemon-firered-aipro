@@ -49,6 +49,9 @@ const ACTIONS: = {
 
 
 
+	"photo": {"kb": [KEY_P], "pad": [], "touch": "", "mode": "overworld", "deadzone": 0.25},
+	"greet": {"kb": [KEY_Z], "pad": [{"btn": JOY_BUTTON_RIGHT_STICK}], "touch": "", "mode": "overworld", "deadzone": 0.25},
+	"wrist": {"kb": [KEY_I], "pad": [{"btn": JOY_BUTTON_LEFT_STICK}], "touch": "", "mode": "overworld", "deadzone": 0.25},
 	"flashlight": {"kb": [KEY_Q], "pad": [], "touch": "", "mode": "overworld", "deadzone": 0.25}, 
 
 
@@ -278,8 +281,28 @@ static func _load_menu_bindings_once() -> void :
 					break
 			if valid:
 				_context_overrides[context][action] = overrides[action]
+	_migrate_watch_binding()
 	_ensure_essential_bindings()
 
+
+# Tab belongs to the host. Keep the player's controller binding, intentional
+# unbindings and other custom keys. Do not rewrite settings at startup.
+static func _migrate_watch_binding() -> void:
+	var fields:Dictionary = _context_overrides["overworld"]
+	var watch:Array = _context_binding_data("wrist","overworld").duplicate(true)
+	var occupied:Dictionary = {}
+	for action in binding_actions("overworld"):
+		if action=="wrist":continue
+		for data in _context_binding_data(action,"overworld"):
+			if data.has("key"):occupied[data.key]=true
+	for binding in watch:
+		if not binding.has("key"):continue
+		if binding.key!=KEY_TAB and (fields.has("wrist") or not occupied.has(binding.key)):continue
+		for replacement in [KEY_I,KEY_F,KEY_B,KEY_L]:
+			if not occupied.has(replacement):
+				binding.key=replacement
+				break
+	fields["wrist"]=watch.filter(func(item):return item.get("key",KEY_NONE)!=KEY_TAB)
 
 
 
@@ -512,6 +535,8 @@ static func remap_binding(context: String, action: String, event: InputEvent) ->
 	var data: = _binding_data(event)
 	if data.is_empty() or _binding_event(data) == null:
 		return "Unsupported input."
+	if action=="wrist" and data.get("key",KEY_NONE)==KEY_TAB:
+		return "Tab is reserved."
 	for other in binding_actions(context):
 		if other != action and data in _context_binding_data(other, context):
 			return "Already assigned to %s." % other
@@ -829,16 +854,30 @@ static var _party_held: = {}
 
 
 
+# Selection only. A number held across a menu boundary must not recall
+# or send out a companion when control returns to the field.
+static func party_shortcut(e:InputEvent) -> int:
+	if not (e is InputEventKey and e.pressed and not e.echo):return -1
+	for i in 6:
+		var action:="party_%d" % (i+1)
+		if InputMap.has_action(action) and e.is_action_pressed(action,false,true):return i
+	if e.keycode>=KEY_KP_1 and e.keycode<=KEY_KP_6 and not (e.ctrl_pressed or e.alt_pressed or e.meta_pressed or e.shift_pressed):
+		return int(e.keycode)-KEY_KP_1
+	return -1
+
+
 static func handle_input(game) -> void :
 	_activate_binding_context("battle" if in_battle() else "overworld")
 	if game.menu_open:
+		_party_down.clear()
+		_party_held.clear()
 		return
 	for i in game.MAX_PARTY:
 		var a: = "party_%d" % (i + 1)
 		if Input.is_action_just_pressed(a):
 			_party_down[i] = Time.get_ticks_msec()
 			_party_held[i] = false
-		if Input.is_action_pressed(a) and not _party_held.get(i, false)\
+		if Input.is_action_pressed(a) and _party_down.has(i) and not _party_held.get(i, false)\
 		and Time.get_ticks_msec() - int(_party_down.get(i, 0)) >= PARTY_HOLD_MS:
 			_party_held[i] = true
 			game._party_key(i, true)

@@ -94,6 +94,8 @@ var _hint: Label
 var _lesson: = -1
 var _lesson_t: = 0.0
 var _status_slot: = -1
+var _wait_effect := -1.
+var _before_stage := 0
 var _attack_slot: = -1
 var _lesson_done: = false
 var _spot: Control
@@ -166,30 +168,25 @@ func _ready() -> void :
 func _build_lesson_ui() -> void :
 	_spot = Spotlight.new()
 	add_child(_spot)
-	_bubble = PkWindow.new()
-	_bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bubble = preload("res://scripts/coast/lesson_panel.gd").new()
 	_bubble.visible = false
 	add_child(_bubble)
-	var v: = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 4)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation",6)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_bubble.add_child(v)
-	var who: = Label.new()
-	who.theme_type_variation = "HeaderLabel"
-	who.text = "Prof. Oak"
-	who.add_theme_color_override("font_color", UiKit.BLUE)
-	who.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(who)
 	_bubble_body = Label.new()
 	_bubble_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_bubble_body.custom_minimum_size = Vector2(400, 0)
-	_bubble_body.add_theme_color_override("font_color", UiKit.INK)
+	_bubble_body.add_theme_font_size_override("font_size",21)
+	_bubble_body.add_theme_color_override("font_color",Color("fff6df"))
 	_bubble_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(_bubble_body)
 	_bubble_hint = Label.new()
 	_bubble_hint.theme_type_variation = "SmallLabel"
 	_bubble_hint.text = _dismiss_hint()
 	_bubble_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_bubble_hint.add_theme_color_override("font_color", UiKit.DIM)
+	_bubble_hint.add_theme_font_size_override("font_size",16)
+	_bubble_hint.add_theme_color_override("font_color",Color("92ead8"))
 	_bubble_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(_bubble_hint)
 
@@ -301,7 +298,9 @@ func _on_move_used(user: Node, move: Dictionary) -> void :
 		var step: = String(LESSON[_lesson])
 		if step == "moves" and is_instance_valid(Battle.partner) and user == Battle.partner\
 		and _is_move(move, _status_slot):
-			_lesson_next()
+			# The move signal is emitted on cast. A chip doesn't exist until
+			# the effect reaches its target and the HUD draws the new value.
+			_wait_effect = 0.
 		return
 	if not _active:
 		return
@@ -500,8 +499,11 @@ func _enter_lesson() -> void :
 	Battle.clear_tut_lock()
 	Battle.tut_locked = true
 	Battle.tut_hold_foe = true
+	_wait_effect = -1.
 	if step == "moves":
 		Battle.tut_move = _status_slot
+		if is_instance_valid(Battle.wild):
+			_before_stage = int(Battle.wild.stages.get(_move_def(_status_slot).get("stat",""),0))
 	elif step == "attack":
 		Battle.tut_move = _attack_slot
 		Battle.tut_walk = true
@@ -516,8 +518,11 @@ func _enter_lesson() -> void :
 	_bubble_body.text = _lesson_line(step)
 	_bubble_hint.text = _dismiss_hint()
 	_bubble_hint.visible = not live
+	_bubble.open(_lesson,LESSON.size())
 	_bubble.visible = true
 	_place_bubble(target)
+	# After labels wrap, use the final size to avoid covering either fighter.
+	_reflow.call_deferred(_lesson)
 	print("[tutorial] lesson ", step)
 	card_shown.emit("lesson_" + step)
 
@@ -555,6 +560,18 @@ func _process_lesson(delta: float) -> void :
 	if step == "moves":
 
 
+		if _wait_effect >= 0.:
+			_wait_effect += delta
+			var stat := str(_move_def(_status_slot).get("stat",""))
+			var lowered: bool = is_instance_valid(Battle.wild) and int(Battle.wild.stages.get(stat,0)) < _before_stage
+			if lowered and (_lesson_target("stat").has_area() or DisplayServer.get_name()=="headless"):
+				_lesson_next()
+			elif _wait_effect>2.4:
+				# No drop (immunity, substituted moves, interrupted cast).
+				# Don't announce a result that didn't happen or lock the player.
+				_lesson=LESSON.find("attack")
+				_enter_lesson()
+			return
 		if _lesson_t >= GRID_HOLD:
 			var one: = _lesson_target("moves_one")
 			if one.size.x > 0.0:
@@ -706,20 +723,32 @@ func _is_move(move: Dictionary, slot: int) -> bool:
 
 
 
-func _place_bubble(rect: Rect2) -> void :
+func _reflow(page:int) -> void:
+	if page==_lesson and page>=0 and _bubble.visible:
+		_place_bubble(_lesson_target(LESSON[page]))
+
+func _place_bubble(rect: Rect2) -> void:
+	var screen := get_viewport().get_visible_rect().size
+	var width := minf(476.,maxf(254.,screen.x-36.))
+	_bubble_body.custom_minimum_size.x = width-127.
 	_bubble.reset_size()
-	var min: = _bubble.get_combined_minimum_size()
-	_bubble.size = Vector2(maxf(min.x, 440.0), min.y)
-	var vp: = get_viewport().get_visible_rect().size
-	var at: = Vector2(vp.x * 0.5 - _bubble.size.x * 0.5, 150.0)
-	if rect.size.x > 0.0:
-		at.x = clampf(rect.get_center().x - _bubble.size.x * 0.5, 16.0, maxf(16.0, vp.x - _bubble.size.x - 16.0))
-		at.y = rect.end.y + 14.0 if rect.position.y < 340.0 else rect.position.y - _bubble.size.y - 14.0
-		if _arrow_on and rect.position.y >= 340.0:
-
-			at.y -= _arrow.get_combined_minimum_size().y
-	_bubble.position = at
-
+	var limit := _bubble.get_combined_minimum_size()
+	_bubble.size = Vector2(maxf(limit.x,width),limit.y)
+	var half := _bubble.size*.5
+	var center := Vector2(screen.x*.5,half.y+77.)
+	var fixed: Array[Rect2] = []
+	if rect.has_area():
+		fixed.append(rect.grow(18.))
+		if _arrow_on:
+			fixed.append(Rect2(_arrow_at-Vector2(32.,72.),Vector2(64.,84.)))
+		if rect.position.y < screen.y*.6:
+			center.x = lerpf(center.x,rect.get_center().x,.43)
+		else:
+			center=Vector2(rect.get_center().x,rect.position.y-half.y-86.)
+	var layout := get_tree().get_first_node_in_group("battle_plate_layout")
+	if is_instance_valid(layout):
+		center=layout.clear_callout(center,half.x+16.,half.y+9.,false,fixed)
+	_bubble.position=(center-half).round()
 
 func _dismiss_held() -> bool:
 	return Input.is_action_pressed("interact") or Input.is_action_pressed("confirm") or Input.is_action_pressed("ui_accept")

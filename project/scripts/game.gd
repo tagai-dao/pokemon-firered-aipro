@@ -1692,6 +1692,10 @@ func _fetch_maybe_start() -> void :
 	_fetch_out_since = since
 	if not CompanionActionsScript.fetch_due(_fetch_last_tier, _act_now, _fetch_last_s, _fetch_last_cave):
 		return
+	# Carry the same formation through streamed borders. A sprint only
+	# postpones a foraging stop. The due reward stays pending at walking speed.
+	if not biking and p.riding_slot()<0 and Vector2(p.velocity.x,p.velocity.z).length_squared()>17.64:
+		return
 	var eligible: Array = []
 	for i in party.size():
 		if not is_out(i) or party[i].hp <= 0:
@@ -3024,13 +3028,15 @@ func receive_starter(sp_name: String, lv: = 5, m = null) -> void :
 	var mon = state.add_starter(sp_name, lv, m)
 	state.mark_caught(sp_name)
 	moment("starter_received", "获得初始伙伴", 4)
-	_msg("You received %s!" % sp_name, 3.0)
+	_msg(LocalLanguage.text("You received %s!") % LocalLanguage.text(sp_name), 3.0)
 	Audio.jingle("music/item_get")
 	print("[story] starter: %s Lv%d (%s)" % [sp_name, lv, mon.nature])
 	party_changed.emit()
 
 
 func _party_key(i: int, shift: = false) -> void :
+	if i < 0 or i >= party.size():
+		return
 	print("[pk] key=%d shift=%s picking=%s talking=%s menu=%s ambush=%s intro=%s ending=%s switching=%s cap=%s sending=%s partner=%s" % [i, shift, Battle._picking, state.talking, state.menu_open, Battle._ambush, Battle._intro, Battle._ending, Battle._switching, Progression._capturing, _sending.has(i), is_instance_valid(Battle.partner)])
 	if Battle.challenge and ( not BattleTower.is_rental(BattleTower.current) or shift) and not Battle._picking:
 		return
@@ -3046,7 +3052,7 @@ func _party_key(i: int, shift: = false) -> void :
 	if Battle.in_battle and Battle.is_spar():
 		_msg("Only the Pokémon learning the move may fight this spar.")
 		return
-	if i >= party.size() or state.talking or state.menu_open or Battle._ambush or Battle._intro or Battle._ending or Battle._switching or Progression._capturing or _sending.has(i):
+	if state.talking or state.menu_open or Battle._ambush or Battle._intro or Battle._ending or Battle._switching or Progression._capturing or _sending.has(i):
 		return
 	if is_out(i) and companions[i].evolving:
 		_msg("%s is evolving! It can't go back in its ball now." % party[i].display_name, 1.8)
@@ -3228,6 +3234,8 @@ func _send_spot(p: Node3D) -> Vector3:
 
 
 func send_out(i: int, at = null) -> CreatureDef:
+	if i < 0 or i >= party.size():
+		return null
 	if is_out(i) or _sending.has(i):
 		return companions.get(i)
 	if party[i].egg:
@@ -3269,7 +3277,7 @@ func send_out(i: int, at = null) -> CreatureDef:
 	if not is_instance_valid(p) or i >= party.size() or party[i] != sent_mon:
 		_sending.erase(i)
 		return null
-	await _throw_ball(p.global_position + Vector3(0, 1.2, 0), target, sent_mon.ball)
+	await _throw_ball(p.global_position + Vector3(0, 1.2, 0), target, sent_mon.ball, str(sent_mon.species))
 	if not is_instance_valid(p) or i >= party.size() or party[i] != sent_mon:
 		_sending.erase(i)
 		return null
@@ -3299,12 +3307,21 @@ func _release_body(i: int, sent_mon: RefCounted, target: Vector3) -> CreatureDef
 	var tw: Tween = get_node("/root/Vfx").send_out_reveal(c)
 	if tw != null:
 		await tw.finished
-	if is_instance_valid(c) and sent_mon.shiny:
-		get_node("/root/Vfx").shiny_sparkle(c)
 	_sending.erase(i)
-	if is_instance_valid(c) and c.mode == CreatureDef.Mode.IDLE:
+	# A recall, party reorder or transfer can finish while the reveal is playing.
+	# Only resume the original body if it still belongs to this party member.
+	var slot: int = party.find(sent_mon)
+	if slot < 0 or companions.get(slot) != c:
+		return null
+	if not is_instance_valid(c) or c.is_queued_for_deletion():
+		companions.erase(slot)
+		party_changed.emit()
+		return null
+	if sent_mon.shiny:
+		get_node("/root/Vfx").shiny_sparkle(c)
+	if c.mode == CreatureDef.Mode.IDLE:
 		c.mode = CreatureDef.Mode.FOLLOW
-		c.follow_slot = i
+		c.follow_slot = slot
 	party_changed.emit()
 	return c
 
@@ -3359,9 +3376,9 @@ func recall(i: int) -> void :
 	CaptureFX.recall(self, p.get_parent(), p, c, c.mon.ball if c.mon else "poke_ball")
 
 
-func _throw_ball(from: Vector3, to: Vector3, ball_id: = "poke_ball") -> void :
+func _throw_ball(from: Vector3, to: Vector3, ball_id: = "poke_ball", species := "") -> void :
 
-	await CaptureFX.send_out(self, get_player().get_parent(), from, to, ball_id)
+	await CaptureFX.send_out(self, get_player().get_parent(), from, to, ball_id, species)
 
 
 
@@ -3376,7 +3393,10 @@ func pet(i: int) -> bool:
 	var m = party[i]
 	m.set_friend(m.friend + PET_GAIN)
 	_cooldown[i] = PET_CD
-	companions[i].react_pet()
+	var player := get_player()
+	var kit := player.get_node_or_null("FieldKit") if player else null
+	if not kit or not kit.pat(companions[i]):
+		companions[i].react_pet()
 	_pet_notice(companions[i], "Enjoyed your pat!")
 	add_breeder_xp(BreederLevel.xp("pet"))
 	return true

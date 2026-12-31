@@ -16,7 +16,8 @@
    "neighbors": [
     "route_1",
     "pallet_woods",
-    "route_21"
+    "route_21",
+    "windward_cape"
    ],
    "scene": "res://scenes/world/zones/pallet_town.tscn",
    "spawns": [
@@ -1598,6 +1599,31 @@
     "path_edge_depth": 0.55,
     "path_edge_warp": 0.16,
     "ground_texture": "res://assets/textures/ground_grass.png"
+   }
+  },
+  {
+   "id": "windward_cape",
+   "name": "WINDWARD CAPE",
+   "stream_radius": 17.0,
+   "custom_terrain": true,
+   "rect": [
+    22.0,
+    -19.5,
+    113.0,
+    40.0
+   ],
+   "neighbors": [
+    "pallet_town"
+   ],
+   "scene": "res://scenes/world/zones/windward_cape.tscn",
+   "spawns": [
+    "cape_gate"
+   ],
+   "look": {
+    "fog_scale": 0.41,
+    "camera_distance": 8.4,
+    "fireflies": "lamps",
+    "sun_energy": 1.41
    }
   }
  ]

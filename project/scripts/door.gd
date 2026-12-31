@@ -71,6 +71,15 @@ func _flags_met() -> bool:
 	return true
 
 
+func item_met() -> bool:
+	return requires_item == "" or Game.flags.get(pass_flag,false) or Game.item_count(requires_item)>0
+
+
+## Exteriors can preview the same conditions as this Area3D without consuming a pass.
+func can_open() -> bool:
+	return target_scene != "" and _flags_met() and item_met()
+
+
 func _on_body_entered(body: Node) -> void :
 	if not body.is_in_group("player") or target_scene == "":
 		return
@@ -79,7 +88,7 @@ func _on_body_entered(body: Node) -> void :
 			return
 		await _refuse(_gate_lines())
 		return
-	if requires_item != "" and not Game.flags.get(pass_flag, false) and Game.item_count(requires_item) <= 0:
+	if not item_met():
 		if item_locked_lines.is_empty() or _refusing or Game.is_busy():
 			return
 		await _refuse(item_locked_lines)

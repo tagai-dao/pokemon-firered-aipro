@@ -1,0 +1,74 @@
+{
+  "assets": {
+    "prefix": "v0.2.0-tagai-wallet",
+    "manifest": "b5e106739abe7ac46d70efc7321b38ccbaf4f761bc7f9b489ed6083e53444e36",
+    "config": "fd770ed25461974b88acd95ca02a31ed39a3251a3c7601b536e4e892de1f18f8",
+    "web": "887e8d2a51c5d3c23342ffdc63bc75d405ad508246892c613be9d6f7c86857f0",
+    "studio": "dist-streamed-0.2.18",
+    "project": "0.2.9",
+    "sizes": {
+      "index.pck": {
+        "manifestBytes": 1026919484,
+        "localBytes": 1272452784,
+        "different": true
+      },
+      "index-boot.pck": {
+        "manifestBytes": 649025331,
+        "localBytes": 668167719,
+        "different": true
+      },
+      "index-world.pck": {
+        "manifestBytes": 140335754,
+        "localBytes": 274954793,
+        "different": true
+      },
+      "index-mobile-boot.pck": {
+        "manifestBytes": 160713107,
+        "localBytes": 178973735,
+        "different": true
+      },
+      "index-mobile-world.pck": {
+        "manifestBytes": 100039690,
+        "localBytes": 233710825,
+        "different": true
+      }
+    },
+    "mismatches": 5
+  },
+  "sqlite": {
+    "files": 12,
+    "tables": 21,
+    "preserved": 6,
+    "history": true
+  },
+  "node": {
+    "tests": 69,
+    "pass": 69,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "saves": {
+    "local_pair": {
+      "fixture": "f6cbe79f3bffc15306acb747425988c0638920f22fd5939c3bfb4ea1fd9e3cdf",
+      "marker": "PAIR trades=2 inputs=120 snapshots=80 failures=0"
+    },
+    "cloud_saves_test": {
+      "fixture": "b27a5b5bf86dc72d54d12e48ad0bf88a3182aec08247e17e7fbecc9af29202b7",
+      "marker": "RESULT: PASS (0 failure(s))"
+    },
+    "cloud_conflict": {
+      "fixture": "862503762625f9e7047633657409f0ea622ec718b16e47b878c4ebe686776bd5",
+      "marker": "Cloud third-slot discovery, resume, queue retry, conflicts and local recovery: true"
+    },
+    "save_roundtrip": {
+      "fixture": "20fded907fa69ce5949dc82cc2ae4623f452b39562f895499acbff9b4b19ffa6",
+      "marker": "ROUNDTRIP failures=0"
+    }
+  },
+  "checks": {
+    "source": "50f54c00c947fa353295ff24dc9562a7379baa1b99667dc947975a4663c365b6",
+    "script": "3782ee36cdd6465a729f71f73e096c500f960b7bee61a305f09cb5021290a4c4"
+  }
+}

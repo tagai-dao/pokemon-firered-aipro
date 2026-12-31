@@ -32,6 +32,8 @@ const Props: = preload("res://scripts/world/props.gd")
 
 @export var done_lines: PackedStringArray = PackedStringArray()
 
+var _town_label: Label3D
+
 var npc_name: String:
 	get:
 		return title
@@ -45,6 +47,14 @@ func _ready() -> void :
 	if model != "":
 
 		var opts: = {"scale": model_scale, "collide": "box", "rot": model_rot, "tint": model_tint}
+		if name == &"LabSign" and model == "hgss/common/sign_a":
+			opts["coast_detail"] = "lab_board"
+		elif name in [&"PlayerMailbox", &"RivalMailbox"] and model == "hgss/common/mailbox":
+			opts["coast_detail"] = "letterbox"
+		elif model == "pallet_kit/town_sign":
+			opts["coast_detail"] = "town_board"
+		if opts.has("coast_detail"):
+			opts["rot"] = 0.
 		if model == "hgss/route_1/sign_route":
 			opts["tint"] = model_tint * Color("a9b2ab")
 		if model_billboard:
@@ -63,19 +73,62 @@ func _ready() -> void :
 				board.position = Vector3(-0.075 if i == 0 else 0.08, 0.665 if i == 0 else 0.42, 0.09)
 				inst.add_child(board)
 				Props.pallet_decor(board)
-		if model == "pallet_kit/town_sign":
+		if inst.get_meta("coast_detail", "") in ["town_board", "lab_board"]:
+			var town := model == "pallet_kit/town_sign"
+			var crest := Label3D.new()
+			crest.font_size = 68 if town else 48
+			crest.position = Vector3(0.,1.13,.113) if town else Vector3(.097,.797,.104)
+			crest.outline_size = 0
+			crest.modulate = Color("ffe2a4")
+			crest.shaded = true
+			inst.add_child(crest)
+			Props.pallet_decor(crest)
+			if town:
+				_town_label = crest
+				_update_town_label()
+			else:
+				crest.text = "大木\n研究所" if TranslationServer.get_locale().begins_with("zh") else "OAK\nLAB"
+				crest.pixel_size = .00234
+		elif model == "pallet_kit/town_sign":
 			var label: = Label3D.new()
-			label.text = inscription
 			label.font_size = 40
-			label.pixel_size = 0.002
 			label.modulate = Color("593a20")
 			label.outline_size = 0
 			label.position = Vector3(0, 0.59, 0.1)
 			inst.add_child(label)
 			Props.pallet_decor(label)
-		if is_instance_valid(inst) and (model == "pallet_kit/town_sign" or model.ends_with("/sign_route")):
+			_town_label = label
+			_update_town_label()
+		if is_instance_valid(inst) and ("sign" in model.get_file() or "notice_board" in model.get_file() or inst.has_meta("coast_detail")):
 			# Register the visual only. The collider and interaction remain live.
 			Props.register_sight_prop(inst)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_instance_valid(_town_label):
+		_update_town_label()
+
+
+func _update_town_label() -> void:
+	# Each board owns its heading. Nearby zones can be loaded together,
+	# and Cerulean's training camp shares the city entrance model.
+	if _town_label.get_parent().get_meta("coast_detail", "") != "town_board":
+		_town_label.text = tr(inscription)
+		_town_label.pixel_size = .002
+		return
+	var heading := lines[0].get_slice("\n", 0) if not lines.is_empty() else ""
+	if heading.is_empty() or heading == "...":
+		heading = inscription.replace("\n", " ")
+	var caption := tr(heading)
+	var zh := TranslationServer.get_locale().begins_with("zh")
+	if zh and caption.length() == 3:
+		caption = "  ".join(caption.split(""))
+	elif caption.length() > 16:
+		caption = tr(inscription)
+	_town_label.text = caption
+	var font := _town_label.font if _town_label.font else ThemeDB.fallback_font
+	var width := font.get_multiline_string_size(caption, HORIZONTAL_ALIGNMENT_CENTER, -1, _town_label.font_size).x
+	_town_label.pixel_size = minf(.00347 if zh else .0025, 1.29 / maxf(1., width))
 
 
 func prompt_verb() -> String:

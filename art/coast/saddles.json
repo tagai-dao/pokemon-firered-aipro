@@ -1,0 +1,17 @@
+{
+  "saddle_sea": {
+    "parts": 1,
+    "triangles": 6146,
+    "bytes": 195392
+  },
+  "saddle_sky": {
+    "parts": 1,
+    "triangles": 6146,
+    "bytes": 195404
+  },
+  "saddle_land": {
+    "parts": 1,
+    "triangles": 6146,
+    "bytes": 195408
+  }
+}

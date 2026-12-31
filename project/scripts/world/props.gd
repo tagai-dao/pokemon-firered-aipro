@@ -397,12 +397,32 @@ static func walkthrough_foliage(id: String) -> bool:
 	return name.contains("bush") or name.contains("hedge")
 
 
+static var _trim: ShaderMaterial
+
+
+static func coat_joinery(inst: Node3D, paint: ShaderMaterial = null) -> void:
+	if not paint:
+		if not _trim:
+			_trim = ShaderMaterial.new()
+			_trim.shader = preload("res://shaders/coast_joinery.gdshader")
+		paint = _trim
+	for mi: MeshInstance3D in meshes(inst):
+		mi.material_override = paint
+
+
 static func place(parent: Node, id: String, pos: Vector3, opts: = {}) -> Node3D:
 	var hgss: = id.begins_with("hgss/")
 	var pallet_kit: = id.begins_with("pallet_kit/")
 	var authored_kit: = pallet_kit or id.begins_with("viridian_kit/") or id.begins_with("pewter_kit/") or id.begins_with("cerulean_kit/") or id.begins_with("rock_kit/") or id.begins_with("forest_kit/") or id.begins_with("indigo_kit/") or id.begins_with("vermilion_kit/") or id.begins_with("celadon_kit/")
 	var low_foliage: = id in ["pallet_kit/berry_bush_full", "pallet_kit/hedge_full", "pallet_kit/grass_low", "pallet_kit/grass_tall", "pallet_kit/flowers_white", "pallet_kit/flowers_yellow"]
 	var path := model_path(id, String(opts.get("root", "")))
+	var furnishing := String(opts.get("coast_detail",""))
+	if not furnishing.is_empty() and ResourceLoader.exists("res://assets/coast/" + furnishing + ".glb"):
+		path = "res://assets/coast/" + furnishing + ".glb"
+		hgss = false
+		authored_kit = true
+	else:
+		furnishing = ""
 	var packed := _scene(path) if ResourceLoader.exists(path) else null
 	var inst := packed.instantiate() as Node3D if packed != null and packed.can_instantiate() else null
 	if inst == null:
@@ -415,7 +435,9 @@ static func place(parent: Node, id: String, pos: Vector3, opts: = {}) -> Node3D:
 		return inst
 	inst.name = id.get_file().validate_node_name()
 	parent.add_child(inst)
-	var s: = float(opts.get("scale", 1.0))
+	if not furnishing.is_empty():
+		inst.set_meta("coast_detail", furnishing)
+	var s: = float(opts.get("scale", 1.0)) if furnishing.is_empty() else 1.0
 	inst.scale = Vector3.ONE * s
 	inst.rotation_degrees.y = float(opts.get("rot", 0.0))
 	inst.global_position = pos
@@ -438,7 +460,8 @@ static func place(parent: Node, id: String, pos: Vector3, opts: = {}) -> Node3D:
 
 			var r: = _hgss_material(m, bool(opts.get("billboard", false)), opts.get("tint", Color.WHITE), bool(opts.get("windows", false)), opts.get("sway", 0.04))\
 			if hgss else (_remap(m, tex, palette, stylizes(id)) if stylize else m)
-			if town_colour != "" and r is BaseMaterial3D:
+			# Some sign variants already carry their own baked colour.
+			if furnishing.is_empty() and town_colour != "" and not id.ends_with("_"+town_colour) and id!="pallet_kit/town_sign" and r is BaseMaterial3D:
 				r = _town_colour(r, id, town_colour)
 			if low_foliage and r is StandardMaterial3D:
 				var key: = "contact_foliage_%s" % r.get_instance_id()
@@ -477,6 +500,8 @@ static func place(parent: Node, id: String, pos: Vector3, opts: = {}) -> Node3D:
 			mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		geoms.append(mi)
 	inst.set_meta("geoms", geoms)
+	if not furnishing.is_empty() and furnishing != "andone":
+		coat_joinery(inst)
 	var body: StaticBody3D = null
 	match "" if walkthrough_foliage(id) else String(opts.get("collide", "")):
 		"mesh":
@@ -525,19 +550,24 @@ static func place(parent: Node, id: String, pos: Vector3, opts: = {}) -> Node3D:
 				inst.set_meta("rect", r)
 			register_fader(inst, r)
 		"building":
+			if body:
+				inst.set_meta("wall_body", body)
 			var bb2: = bounds(inst)
 			inst.add_to_group("fade_building")
 			inst.set_meta("rect", Rect2(bb2.position.x, bb2.position.z, bb2.size.x, bb2.size.z))
 			inst.set_meta("height", bb2.size.y)
 			inst.set_meta("back_z", bb2.position.z)
 			register_fader(inst, Rect2(bb2.position.x, bb2.position.z, bb2.size.x, bb2.size.z))
-	if id in ["pallet_kit/bench", "pallet_kit/lamp", "viridian_kit/lamp", "pewter_kit/lamp"]:
+	if id.get_file().begins_with("market_stall") or furnishing in ["bench","andone"] or id in ["pallet_kit/bench", "pallet_kit/lamp", "viridian_kit/lamp", "pewter_kit/lamp"]:
 		register_sight_prop(inst)
 	if id == "town/lantern" or bool(opts.get("light", false)):
-		_lantern_light(parent, inst, id in ["pallet_kit/lamp", "viridian_kit/lamp", "pewter_kit/lamp"], bool(opts.get("lamp_fireflies", false)), id == "pewter_kit/lamp", id == "viridian_kit/lamp", DOCK_LANTERN.get(id, Vector3.INF))
-	if id in ["viridian_kit/market_stall", "pewter_kit/market_stall", "cerulean_kit/market_stall", "cerulean_kit/market_stall_lavender", "cerulean_kit/market_stall_vermilion", "cerulean_kit/market_stall_fuchsia"]:
-		preload("res://scripts/world/market_goods.gd").place(inst, String(opts.get("stock", "berries")), id == "pewter_kit/market_stall")
-	if id == "viridian_kit/lamp":
+		_lantern_light(parent, inst, furnishing == "andone" or id in ["pallet_kit/lamp", "viridian_kit/lamp", "pewter_kit/lamp"], bool(opts.get("lamp_fireflies", false)), id == "pewter_kit/lamp", id == "viridian_kit/lamp", DOCK_LANTERN.get(id, Vector3.INF))
+	if furnishing in ["orchard","grocer","guild"] or id in ["viridian_kit/market_stall", "pewter_kit/market_stall", "cerulean_kit/market_stall", "cerulean_kit/market_stall_lavender", "cerulean_kit/market_stall_vermilion", "cerulean_kit/market_stall_fuchsia"]:
+		if furnishing.is_empty():
+			preload("res://scripts/world/market_goods.gd").place(inst, String(opts.get("stock", "berries")), id == "pewter_kit/market_stall")
+		else:
+			preload("res://scripts/coast/merchant.gd").place(inst, furnishing)
+	if id == "viridian_kit/lamp" and furnishing.is_empty():
 		preload("res://scripts/world/street_banner.gd").place(inst, town_colour)
 	if id == "pallet_kit/fountain":
 		inst.add_child(preload("res://scripts/world/garden_fountain.gd").new())
@@ -562,6 +592,9 @@ static func place(parent: Node, id: String, pos: Vector3, opts: = {}) -> Node3D:
 		plane.size = Vector2(local_box.size.x, local_box.size.z) * 1.05
 		shadow.mesh = plane
 		shadow.material_override = contact_shadow_material()
+		if float(opts.get("vis_range",0.))>0.:
+			shadow.visibility_range_end=minf(33.,float(opts.vis_range))
+			shadow.visibility_range_end_margin=2.
 		shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		inst.add_child(shadow)
 		shadow.global_position = Vector3(bb.get_center().x, pos.y + 0.025, bb.get_center().z)
@@ -607,6 +640,11 @@ static func _town_colour(m: BaseMaterial3D, id: String, colour: String) -> Mater
 	var key: = "town_colour_%s_%s_%s" % [id, colour, m.get_instance_id()]
 	if not _mats.has(key):
 		var path: = "res://assets/models/%s_%s.png" % [id, colour]
+		if colour == "lavender" and id == "viridian_kit/direction_sign" and not ResourceLoader.exists(path):
+			var plum := m.duplicate() as BaseMaterial3D
+			plum.albedo_color *= Color("e0cbea")
+			_mats[key] = plum
+			return plum
 		if not ResourceLoader.exists(path):
 			push_warning("props: no %s colour texture %s" % [colour, path])
 			_mats[key] = m
@@ -668,11 +706,19 @@ static func _lantern_light(parent: Node, inst: Node3D, pallet: = false, fireflie
 					mat.set_shader_parameter("globe_bottom", box.position.y + box.size.y * (lantern_at.y - 0.11))
 					mat.set_shader_parameter("globe_top", box.position.y + box.size.y * (lantern_at.y + 0.11))
 					mat.set_shader_parameter("glass_only", true)
-				if id_viridian:
+				if inst.get_meta("coast_detail", "") == "andone":
+					mat.set_shader_parameter("globe_bottom", 2.044)
+					mat.set_shader_parameter("globe_top", 2.513)
+					mat.set_shader_parameter("glass_only", true)
+					mat.set_shader_parameter("cream_glass", true)
+					mat.set_shader_parameter("timber", true)
+					light.light_energy = 1.32
+					light.global_position.y = bb.position.y + 2.28
+				elif id_viridian:
 					mat.set_shader_parameter("globe_bottom", box.position.y + box.size.y * 0.5)
 					mat.set_shader_parameter("glass_only", true)
 					mat.set_shader_parameter("cream_glass", true)
-				if stone:
+				elif stone:
 					mat.set_shader_parameter("globe_bottom", box.position.y + box.size.y * 0.76)
 					mat.set_shader_parameter("globe_top", box.position.y + box.size.y * 0.92)
 					mat.set_shader_parameter("glass_only", true)

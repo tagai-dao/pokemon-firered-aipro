@@ -54,7 +54,7 @@ static func choose(parent: Control, dialog: PkDialogBox, memories := {}) -> Dict
 		elif pick == "prev": page -= 1
 		elif pick.is_valid_int():
 			var card: Dictionary = cards[int(pick)]
-			if not card.has("edition"):
+			if not card.has("edition") and not card.has("previewSpecies"):
 				await dialog.say("Renaiss", [str(card.name), "该卡暂未开放可领取的伙伴。"])
 				continue
 			var preview := Preview.new()
@@ -62,7 +62,20 @@ static func choose(parent: Control, dialog: PkDialogBox, memories := {}) -> Dict
 			parent.add_child(preview)
 			preview.position = Vector2(340, 12)
 			preview.size = Vector2(520, 310)
-			preview.show_model(card.species, false, card.edition, card.id)
+			var shown_species := str(card.get("species",card.get("previewSpecies","")))
+			if not preview.show_model(shown_species, false, str(card.get("edition","prism")), card.id):
+				preview.queue_free()
+				await dialog.say("Renaiss",["模型暂不可用。" if TranslationServer.get_locale().begins_with("zh") else "Model unavailable."])
+				continue
+			if card.get("previewOnly",false):
+				var notice := "可旋转查看模型。领取与出战尚未开放。" if TranslationServer.get_locale().begins_with("zh") else "Drag to rotate. Claiming and battling are not available yet."
+				if card.has("previewSpecies"):
+					var zh := TranslationServer.get_locale().begins_with("zh")
+					var prefix := ("建议搭档" if zh else "Suggested companion") if card.get("suggested",false) else ("待评审" if zh else "Pending review")
+					notice = prefix + " · " + shown_species + "\n" + notice
+				await dialog.say("Renaiss",[str(card.name),notice])
+				preview.queue_free()
+				continue
 			var confirm := await dialog.ask_yes_no("Renaiss", "%s · %s\n拖动可旋转模型。领取或查看这只伙伴？" % [card.label,card.serial])
 			preview.queue_free()
 			if confirm: return card

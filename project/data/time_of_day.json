@@ -30,10 +30,10 @@
       "fireflies": 0.0
     },
     "midday": {
-      "sun_elevation": 21.75,
-      "sun_azimuth": 217.21,
-      "sun_color": "#fff7e8",
-      "sun_color_weight": 0.0,
+      "sun_elevation": 49.0,
+      "sun_azimuth": 222.0,
+      "sun_color": "#fff5e0",
+      "sun_color_weight": 0.72,
       "sun_energy_mult": 1.0,
       "sky_top": "#5c8cd9",
       "sky_top_weight": 0.0,

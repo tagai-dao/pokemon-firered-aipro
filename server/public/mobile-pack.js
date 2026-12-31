@@ -50,7 +50,7 @@
             mmap(stream, length, position, prot, flags) {
                 // The stock mmap implementation also handles mappings covering an entire file.
                 const contents = node.contents;
-                node.contents = contents.subarray(position, Math.min(size, position + length));
+                node.contents = contents.subarray(Math.min(size, position), Math.min(size, position + length));
                 try { return fs.filesystems.MEMFS.stream_ops.mmap(stream, length, 0, prot, flags); }
                 finally { node.contents = contents; }
             },

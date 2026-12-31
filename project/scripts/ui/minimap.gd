@@ -56,7 +56,7 @@ const CELL: = 8.0
 const DISC_N: = 8
 
 const TREE_CHUNK: = 120
-const BEZEL: = Color("394454")
+const BEZEL: = Color("123844")
 const BEZEL_CREAM: = Color("fff0b8")
 
 const Y_GROUND: = 0.0
@@ -191,8 +191,11 @@ func _draw_ring() -> void :
 	var k: = r / 85.0
 	_ring.draw_arc(c, r - 4.0 * k, 0.0, TAU, 96, BEZEL, 8.0 * k, true)
 	_ring.draw_arc(c, r - 0.8 * k, 0.0, TAU, 96, UiKit.SLATE_950, 1.6 * k, true)
-	_ring.draw_arc(c, r - 9.6 * k, 0.0, TAU, 96, UiKit.accent_border(), 2.6 * k, true)
+	_ring.draw_arc(c, r - 9.6 * k, 0.0, TAU, 96, Color("d8b26d"), 2.0 * k, true)
 	_ring.draw_arc(c, r - 11.9 * k, 0.0, TAU, 96, BEZEL_CREAM, 1.2 * k, true)
+	for i in 40:
+		var dir := Vector2.from_angle(i * TAU / 40.)
+		_ring.draw_line(c + dir*(r-2.*k), c + dir*(r-(8. if i%5 == 0 else 4.5)*k), Color("ffe3a2") if i%5==0 else Color("78c3b1"), 1.3*k, true)
 	_draw_meals(c, r)
 
 	var a: = deg_to_rad(_arrow_deg)
@@ -259,6 +262,8 @@ func _refresh_visible() -> void :
 func _sync_zones() -> void :
 	var loaded: Dictionary = _streamer.loaded
 	for id in loaded:
+		if not _data.has(id) and loaded[id].has_method("mini_atlas"):
+			_data[id]=loaded[id].mini_atlas()
 		if not _proxies.has(id) and _data.has(id):
 			var zone: = Node3D.new()
 			zone.add_child(_build_zone(_data[id]))
@@ -312,6 +317,14 @@ func _build_zone(d: Dictionary) -> MeshInstance3D:
 	for r in d.get("water", []):
 		_quad(st, _grow(r, 0.7), Y_SHORE, C_SHORE)
 		_quad(st, r, Y_WATER, C_WATER)
+	for trail in d.get("trails", []):
+		_seg(st,trail,trail[4]+.78,Y_PATH_EDGE,C_PATH_EDGE)
+	for trail in d.get("trails", []):
+		_seg(st,trail,trail[4],Y_PATH,C_PATH)
+	for stamp in d.get("seals", []):
+		_disc(st,stamp.x,stamp.z,1.24,.48,Color("083e41"))
+		_disc(st,stamp.x,stamp.z,.92,.49,Color("ffce5c"))
+		_disc(st,stamp.x,stamp.z,.52,.50,Color("ba332d"))
 	for r in d.get("paths", []):
 		_quad(st, _grow(r, 0.5), Y_PATH_EDGE, C_PATH_EDGE)
 	for r in d.get("paths", []):

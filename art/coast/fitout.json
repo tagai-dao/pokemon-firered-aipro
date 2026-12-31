@@ -1,0 +1,17 @@
+{
+  "shop_hall": {
+    "parts": 6,
+    "triangles": 43578,
+    "bytes": 2936480
+  },
+  "park_hall": {
+    "parts": 6,
+    "triangles": 32276,
+    "bytes": 2198544
+  },
+  "shop_dais": {
+    "parts": 1,
+    "triangles": 1476,
+    "bytes": 105348
+  }
+}

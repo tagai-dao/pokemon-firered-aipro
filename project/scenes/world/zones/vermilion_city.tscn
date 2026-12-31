@@ -550,15 +550,15 @@ sprite_sheet = ExtResource("9")
 lines = PackedStringArray("I\'ve watched ships come and go from this promenade for fifty years.", "None as grand as the S.S. ANNE.")
 
 [node name="NPC_VmMole" parent="NPCs" unique_id=168324667 instance=ExtResource("7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 458.5, 0, -63)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 457.38, 0, -63)
 script = ExtResource("14")
 routine_stops = [{
-"facing": 0,
-"pos": [458.5, -63.0],
+"facing": 1,
+"pos": [457.38, -63.0],
 "wait": 3.0
 }, {
-"facing": 0,
-"pos": [458.5, -55.6],
+"facing": 1,
+"pos": [457.38, -57.65],
 "wait": 5.0
 }]
 start_delay = 0.8

@@ -6,10 +6,10 @@ import html
 import json
 import hashlib
 import re
+import runpy
 import os
 import shutil
 import subprocess
-import sys
 import tempfile
 import threading
 import time
@@ -49,6 +49,10 @@ def godot_path():
 def _latest_source_mtime():
     latest = 0.0
     for rel in (
+        "server/export-web.py",
+        "server/coast-regions.json",
+        "server/mobile-audio-build.mjs",
+        "server/public/vendor/pako-inflate-1.0.11.js",
         "server/split-web-pack.py",
         "server/prepare-native.mjs",
         "server/public/game-loader.js",
@@ -88,12 +92,9 @@ def build(force=False):
         output = staging / "output"
         snapshot_ns = time.time_ns()
         source = ROOT / "project"
-        # Reuse imported assets in an isolated APFS clone on the development Mac.
-        # Godot still scans and imports changed resources before exporting.
-        if sys.platform == "darwin" and (source / ".godot/imported").is_dir():
-            subprocess.run(["/bin/cp", "-cR", str(source), str(project)], check=True)
-        else:
-            shutil.copytree(source, project, ignore=shutil.ignore_patterns(".godot"))
+        # Keep foliage sidecars, import quality and pack boundaries in step
+        # with the full local export, including on subsequent preview rebuilds.
+        runpy.run_path(str(ROOT / "server/export-web.py"))["stage_project"](source, project)
         output.mkdir()
         command = [executable, "--headless", "--path", str(project)]
         subprocess.run([*command, "--import"], check=True)
@@ -158,7 +159,7 @@ def serve():
             return None
 
     with ThreadingHTTPServer((host, port), PreviewHandler) as server:
-        if not has_web_build():
+        if not is_streamed_build_fresh():
             threading.Thread(target=prepare, daemon=True).start()
         server.serve_forever()
 

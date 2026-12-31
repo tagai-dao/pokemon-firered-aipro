@@ -1,0 +1,42 @@
+{
+  "moon_gate": {
+    "parts": 1,
+    "triangles": 31888,
+    "bytes": 2009508
+  },
+  "listening_pavilion": {
+    "parts": 1,
+    "triangles": 31200,
+    "bytes": 1837560
+  },
+  "seal_station": {
+    "parts": 1,
+    "triangles": 1094,
+    "bytes": 66520
+  },
+  "butterfly_0": {
+    "parts": 1,
+    "triangles": 105,
+    "bytes": 6224
+  },
+  "butterfly_1": {
+    "parts": 1,
+    "triangles": 105,
+    "bytes": 6232
+  },
+  "butterfly_2": {
+    "parts": 1,
+    "triangles": 105,
+    "bytes": 6232
+  },
+  "skylark": {
+    "parts": 1,
+    "triangles": 138,
+    "bytes": 5908
+  },
+  "flight_feathers": {
+    "parts": 1,
+    "triangles": 24,
+    "bytes": 3004
+  }
+}

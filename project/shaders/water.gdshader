@@ -66,6 +66,7 @@ uniform float foam : hint_range(0.0, 1.0) = 0.45;         // sea_line02 foam str
 // follows the time of day and overcast on every platform (Compatibility/web included, no SSR).
 uniform vec3 sky_top : source_color = vec3(0.36, 0.55, 0.85);
 uniform vec3 sun_color : source_color = vec3(1.0, 0.95, 0.85);  // DirectionalLight3D light_color
+uniform bool reef_water = false;
 uniform float sky_reflect : hint_range(0.0, 1.0) = 0.35;   // sheen strength at the far edge
 uniform float sky_grazing : hint_range(0.0, 1.5) = 0.40;   // view.y where the far-edge sheen starts
 uniform float sky_ramp : hint_range(0.5, 12.0) = 9.0;      // how fast the sheen ramps in
@@ -212,6 +213,23 @@ void fragment() {
 		float breaker = abs(shelf - 2.0 - 0.55 * sin(TIME * 1.6 + p.x * 0.65));
 		water += vec3(0.48, 0.63, 0.61) * (1.0 - smoothstep(0.06, 0.55, breaker)) * chop;
 	}
+	if (reef_water) {
+		// Deeper blue between the shoals. Evaluate the shelf on the
+		// original shoreline distance field so the ripples remain continuous.
+		float shelf_band=1.0-smoothstep(.17,6.86,-d0+.481*warp_wave-.473*chop);
+		float trace=abs(.50+.50*sin(3.4*phase_b+3.21*warp_wave)-.5);
+		float wave_tip=1.-smoothstep(.0,.119,trace);
+		float grain=glints*(.561+.439*wave_tip);
+		vec3 blue=mix(vec3(.014,.244,.35),vec3(.048,.658,.525),shelf_band);
+		float speckle=smoothstep(.806,.959,.50+.252*a+.248*b);
+		blue+=vec3(.037,.061,.05)*(warp_wave+chop-.65);
+		blue+=vec3(.55,.79,.813)*speckle*(.369+.584*detail);
+		blue+=vec3(.058,.202,.193)*wave_tip*detail*cross_crest;
+		blue=mix(blue,vec3(.73,.954,.966),grain*.815);
+		float lacy_foam=(1.-smoothstep(.0,.213,abs(-d0-.775-.192*a-.188*b)))*smoothstep(.161,.537,chop);
+		blue=mix(blue,vec3(.923,1.,.942),lacy_foam*.655);
+		water=mix(water,blue,.736-.192*warm);
+	}
 	vec3 col = mix(water, land, shore);
 	float backwash = -0.14 - (0.5 + 0.5 * sin(TIME * 1.4 + warp_wave * 4.0)) * 0.32;
 	float foam_line = 1.0 - smoothstep(0.025, 0.16, abs(d - backwash));
@@ -237,4 +255,10 @@ void fragment() {
 	ROUGHNESS = mix(0.14, beach_roughness, shore);
 	SPECULAR = mix(0.68, beach_specular, shore);
 	METALLIC = mix(water_metal, 0.0, shore);
+	if (reef_water) {
+		METALLIC*=.12;
+		SPECULAR*=.61;
+		ROUGHNESS+=wet_mask*.163;
+		EMISSION+=vec3(.001,.024,.017)*wet_mask*clamp(sky_lum/.327,0.,1.);
+	}
 }

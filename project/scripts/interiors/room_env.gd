@@ -12,6 +12,8 @@ var _path: = ""
 var _sun_scale: = -1.0
 var _default_sun_scale: = 0.4
 var _last_bucket: Node = null
+var _graded: Node
+var _graded_path := ""
 
 func _ready() -> void :
 	var sun: = get_parent().get_node_or_null("Sun")
@@ -94,6 +96,12 @@ func snap() -> void :
 	_maybe_use_flashlight()
 	var path: = _env_for_player()
 	var wanted_sun: = _sun_scale_for_player()
+	if RenderingServer.get_current_rendering_method()=="gl_compatibility" and (_graded_path!=path or _last_bucket!=_graded):
+		var post:=get_parent().get_node_or_null("PostFX")
+		if post and post.has_method("set_room_curve") and post.is_node_ready():
+			post.set_room_curve(preload("res://scripts/coast/room_grade.gd").for_room(_last_bucket,path))
+			_graded_path=path
+			_graded=_last_bucket
 	if wanted_sun < 0.0: wanted_sun = _default_sun_scale
 	if path == _path and wanted_sun == _sun_scale:
 		return

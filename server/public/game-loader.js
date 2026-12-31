@@ -607,16 +607,19 @@
         }
         async function load({part, paged, store, partial = {data: new Uint8Array(part.bytes), loaded: 0}}) {
             let attempt = 0;
+            let furthest = partial.loaded;
             while (true) {
                 if (abort.signal.aborted) throw new Error('Cancelled');
-                const before = partial.loaded;
                 try {
                     await timedDownload(part, abort.signal, (loaded, delta) => {
                         pending.set(part.url, loaded);
                         report(delta);
                     }, attempt, partial, batchFailures >= 2 || attempt >= 2);
                     if (partial.loaded < part.bytes) {
-                        attempt = 0;
+                        if (partial.loaded > furthest) {
+                            furthest = partial.loaded;
+                            attempt = 0;
+                        }
                         continue;
                     }
                     partial.loaded = 0;
@@ -630,7 +633,10 @@
                 } catch (error) {
                     if (partial.loaded >= part.bytes) partial.loaded = 0;
                     pending.set(part.url, partial.loaded);
-                    attempt = partial.loaded > before ? 0 : attempt + 1;
+                    if (partial.loaded > furthest) {
+                        furthest = partial.loaded;
+                        attempt = 0;
+                    } else attempt++;
                     if (abort.signal.aborted || attempt >= 5) throw error;
                     retries++;
                     retrying++;

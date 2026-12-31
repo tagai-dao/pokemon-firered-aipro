@@ -1,0 +1,22 @@
+{
+  "pilot_station": {
+    "parts": 4,
+    "triangles": 6784,
+    "bytes": 289548
+  },
+  "pilot_junk": {
+    "parts": 3,
+    "triangles": 7078,
+    "bytes": 384800
+  },
+  "pilot_tug": {
+    "parts": 3,
+    "triangles": 6738,
+    "bytes": 363668
+  },
+  "pilot_packet": {
+    "parts": 3,
+    "triangles": 6464,
+    "bytes": 356864
+  }
+}

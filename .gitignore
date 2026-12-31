@@ -4,6 +4,8 @@ project/.godot/
 web/
 /dist/
 /dist-streamed/
+/dist-streamed-*/
+__pycache__/
 /android/
 node_modules/
 .env

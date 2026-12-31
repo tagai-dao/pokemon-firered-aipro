@@ -1,0 +1,1101 @@
+{
+  "reload": {
+    "Web": {
+      "edition": "web",
+      "storage": "IndexedDB /userfs",
+      "sameOrigin": true,
+      "network": "loopback",
+      "cache": "no-store",
+      "source": "2ee17a01f44f318da3b1d72691ac218f431a23ae384002d87886c5a2949812ac",
+      "older": {
+        "record": {
+          "key": "/userfs/AIPRO/PBA-0.4.6-Remaster/save.json",
+          "bytes": 1558,
+          "sha256": "eec9b70e7851171fd57fb1a4d7071f72d95a88cb3948d939a4d50fcdc734ef5a",
+          "version": "0.2.9",
+          "slot": 0,
+          "schema": 1,
+          "scene": "res://scenes/world/overworld.tscn",
+          "valid": true
+        },
+        "html": "a3b84c7938b49bfd2d6b276480b4ec1c3b8cf84a9757e1d13eb31247ca6706ff",
+        "requests": 7,
+        "existing": false,
+        "arrived": true,
+        "pack": "ff65435a0097c39b6f4948ffc7b8c9febd7682fb7bb3bd4cb632df78fd6dc2ac"
+      },
+      "newer": {
+        "record": {
+          "key": "/userfs/AIPRO/PBA-0.4.6-Remaster/save.json",
+          "bytes": 1558,
+          "sha256": "eec9b70e7851171fd57fb1a4d7071f72d95a88cb3948d939a4d50fcdc734ef5a",
+          "version": "0.2.9",
+          "slot": 0,
+          "schema": 1,
+          "scene": "res://scenes/world/overworld.tscn",
+          "valid": true
+        },
+        "html": "277b0b0f6abc0ad3c4d8d6a766ec328e9d43cad42ed309a95ce580e6ac335d0d",
+        "requests": 7,
+        "existing": true,
+        "arrived": true,
+        "pack": "887e8d2a51c5d3c23342ffdc63bc75d405ad508246892c613be9d6f7c86857f0"
+      }
+    },
+    "Studio": {
+      "edition": "studio",
+      "storage": "IndexedDB /userfs",
+      "sameOrigin": true,
+      "network": "loopback",
+      "cache": "no-store",
+      "source": "2ee17a01f44f318da3b1d72691ac218f431a23ae384002d87886c5a2949812ac",
+      "older": {
+        "record": {
+          "key": "/userfs/AIPRO/PBA-0.4.6-Remaster/save.json",
+          "bytes": 1558,
+          "sha256": "267a5fed9c1a5b144b51482d3ba8e8d46d090b2a97dce07d9fe6f89dead872c6",
+          "version": "0.2.9",
+          "slot": 0,
+          "schema": 1,
+          "scene": "res://scenes/world/overworld.tscn",
+          "valid": true
+        },
+        "html": "59cbe04dac3b57c96e7faa58dc5013c91b1e82ec64944a01e842617a1128b357",
+        "requests": 94,
+        "existing": false,
+        "arrived": true,
+        "pack": "635a237f15fab95809366b5cf4a766285e7958b59b364b4f192c5e248d3a9f01"
+      },
+      "newer": {
+        "record": {
+          "key": "/userfs/AIPRO/PBA-0.4.6-Remaster/save.json",
+          "bytes": 1558,
+          "sha256": "267a5fed9c1a5b144b51482d3ba8e8d46d090b2a97dce07d9fe6f89dead872c6",
+          "version": "0.2.9",
+          "slot": 0,
+          "schema": 1,
+          "scene": "res://scenes/world/overworld.tscn",
+          "valid": true
+        },
+        "html": "b63d5856036c5f1a052a09f4f194b91ff34dda137e9bc8bfdc1562764a8af777",
+        "requests": 16,
+        "existing": true,
+        "arrived": true,
+        "pack": "c315e4805ee044c3008da3d4a808679dc298c52e27a1e1f48410742fe09ab636"
+      }
+    }
+  },
+  "restore": {
+    "Web": [
+      {
+        "badges": 0,
+        "drift": 0.0,
+        "flags": 10,
+        "items": 1,
+        "money": 5813,
+        "scene": "res://scenes/world/overworld.tscn",
+        "sha256": "61530959f8273b11ff90b830d3b29bf2937bcdef5e649251688ae9232b2e02f2",
+        "site": "pallet",
+        "slot": 0,
+        "sourceSchema": 1,
+        "sourceVersion": "0.2.0",
+        "team": [
+          [
+            "Squirtle",
+            5,
+            20
+          ]
+        ],
+        "tm03After": 0,
+        "tm03Before": 0,
+        "tm03Final": 0
+      },
+      {
+        "badges": 3,
+        "drift": 0.0,
+        "flags": 20,
+        "items": 6,
+        "money": 6054,
+        "scene": "res://scenes/interiors/celadon_interiors.tscn",
+        "sha256": "297dd5145e36fd68e1fa1832adb92130df5b2c56e215f27771c584d6de9317bc",
+        "site": "celadon_game_corner",
+        "slot": 1,
+        "sourceSchema": 1,
+        "sourceVersion": "0.2.0",
+        "team": [
+          [
+            "Charmeleon",
+            32,
+            88
+          ],
+          [
+            "Pidgeotto",
+            30,
+            78
+          ],
+          [
+            "Mankey",
+            29,
+            65
+          ],
+          [
+            "Geodude",
+            28,
+            61
+          ],
+          [
+            "Squirtle",
+            28,
+            65
+          ]
+        ],
+        "tm03After": 1,
+        "tm03Before": 0,
+        "tm03Final": 0
+      },
+      {
+        "badges": 8,
+        "drift": 0.0,
+        "flags": 27,
+        "items": 7,
+        "money": 6295,
+        "scene": "res://scenes/world/overworld.tscn",
+        "sha256": "475cc69434892b886324fffd5e8513678a4365ede907cca95f023069f08aa8eb",
+        "site": "indigo_plateau",
+        "slot": 2,
+        "sourceSchema": 1,
+        "sourceVersion": "0.2.0",
+        "team": [
+          [
+            "Blastoise",
+            58,
+            171
+          ],
+          [
+            "Machoke",
+            56,
+            160
+          ],
+          [
+            "Charizard",
+            58,
+            170
+          ],
+          [
+            "Pikachu",
+            56,
+            112
+          ]
+        ],
+        "tm03After": 1,
+        "tm03Before": 1,
+        "tm03Final": 1
+      }
+    ],
+    "Studio": [
+      {
+        "badges": 0,
+        "drift": 0.0,
+        "flags": 10,
+        "items": 1,
+        "money": 5813,
+        "scene": "res://scenes/world/overworld.tscn",
+        "sha256": "61530959f8273b11ff90b830d3b29bf2937bcdef5e649251688ae9232b2e02f2",
+        "site": "pallet",
+        "slot": 0,
+        "sourceSchema": 1,
+        "sourceVersion": "0.2.0",
+        "team": [
+          [
+            "Squirtle",
+            5,
+            20
+          ]
+        ],
+        "tm03After": 0,
+        "tm03Before": 0,
+        "tm03Final": 0
+      },
+      {
+        "badges": 3,
+        "drift": 0.0,
+        "flags": 20,
+        "items": 6,
+        "money": 6054,
+        "scene": "res://scenes/interiors/celadon_interiors.tscn",
+        "sha256": "297dd5145e36fd68e1fa1832adb92130df5b2c56e215f27771c584d6de9317bc",
+        "site": "celadon_game_corner",
+        "slot": 1,
+        "sourceSchema": 1,
+        "sourceVersion": "0.2.0",
+        "team": [
+          [
+            "Charmeleon",
+            32,
+            88
+          ],
+          [
+            "Pidgeotto",
+            30,
+            78
+          ],
+          [
+            "Mankey",
+            29,
+            65
+          ],
+          [
+            "Geodude",
+            28,
+            61
+          ],
+          [
+            "Squirtle",
+            28,
+            65
+          ]
+        ],
+        "tm03After": 1,
+        "tm03Before": 0,
+        "tm03Final": 0
+      },
+      {
+        "badges": 8,
+        "drift": 0.0,
+        "flags": 27,
+        "items": 7,
+        "money": 6295,
+        "scene": "res://scenes/world/overworld.tscn",
+        "sha256": "475cc69434892b886324fffd5e8513678a4365ede907cca95f023069f08aa8eb",
+        "site": "indigo_plateau",
+        "slot": 2,
+        "sourceSchema": 1,
+        "sourceVersion": "0.2.0",
+        "team": [
+          [
+            "Blastoise",
+            58,
+            171
+          ],
+          [
+            "Machoke",
+            56,
+            160
+          ],
+          [
+            "Charizard",
+            58,
+            170
+          ],
+          [
+            "Pikachu",
+            56,
+            112
+          ]
+        ],
+        "tm03After": 1,
+        "tm03Before": 1,
+        "tm03Final": 1
+      }
+    ]
+  },
+  "launch": {
+    "touch": {
+      "studio": true,
+      "mobile": true,
+      "touch": true,
+      "arrived": true,
+      "checkpoint": "",
+      "variant": "touch",
+      "entrySha256": "b63d5856036c5f1a052a09f4f194b91ff34dda137e9bc8bfdc1562764a8af777",
+      "requests": 62,
+      "shots": [
+        {
+          "name": "01-opening",
+          "world": false,
+          "status": "",
+          "canvas": [
+            844,
+            390
+          ],
+          "requests": 42
+        },
+        {
+          "name": "02-title",
+          "world": true,
+          "status": "",
+          "canvas": [
+            844,
+            390
+          ],
+          "requests": 42
+        },
+        {
+          "name": "03-slots",
+          "world": true,
+          "status": "",
+          "canvas": [
+            844,
+            390
+          ],
+          "requests": 42
+        },
+        {
+          "name": "04-welcome",
+          "world": true,
+          "status": "",
+          "canvas": [
+            844,
+            390
+          ],
+          "requests": 48
+        },
+        {
+          "name": "06-field",
+          "world": true,
+          "status": "",
+          "canvas": [
+            844,
+            390
+          ],
+          "requests": 58
+        }
+      ],
+      "play": [],
+      "story": [],
+      "journey": {
+        "woods": false,
+        "night": false,
+        "wake": false
+      },
+      "packs": [
+        "actor-lets_go_camper",
+        "actor-lets_go_fisherman",
+        "actor-lets_go_scientist_trainer",
+        "boot",
+        "dex-16",
+        "dex-20",
+        "dex-29",
+        "dex-32",
+        "dex-41",
+        "dex-43",
+        "dex-52",
+        "engine",
+        "kit-coast-ajisai",
+        "kit-coast-observatory",
+        "kit-coast-qing",
+        "kit-coast-song",
+        "kit-pallet_kit",
+        "mobile-zone-pallet_town",
+        "mobile-zone-pallet_woods",
+        "mobile-zone-route_1",
+        "music-pallet_town",
+        "world",
+        "zone-route_21"
+      ],
+      "errors": [],
+      "blockedOrigins": []
+    },
+    "surf": {
+      "studio": true,
+      "mobile": true,
+      "touch": false,
+      "arrived": true,
+      "checkpoint": "surf",
+      "variant": "mobile",
+      "entrySha256": "b63d5856036c5f1a052a09f4f194b91ff34dda137e9bc8bfdc1562764a8af777",
+      "requests": 82,
+      "shots": [
+        {
+          "name": "surf",
+          "world": true,
+          "status": "",
+          "canvas": [
+            844,
+            390
+          ],
+          "requests": 78
+        }
+      ],
+      "play": [],
+      "story": [],
+      "journey": {
+        "woods": false,
+        "night": false,
+        "wake": false
+      },
+      "packs": [
+        "actor-lets_go_bug_catcher",
+        "actor-lets_go_fat",
+        "actor-lets_go_gym_guide",
+        "actor-lets_go_super_nerd",
+        "actor-lets_go_swimmer_female",
+        "actor-lets_go_swimmer_male",
+        "boot",
+        "dex-116",
+        "dex-117",
+        "dex-118",
+        "dex-119",
+        "dex-120",
+        "dex-129",
+        "dex-130",
+        "dex-131",
+        "dex-54",
+        "dex-55",
+        "dex-60",
+        "dex-72",
+        "dex-79",
+        "dex-90",
+        "dex-91",
+        "engine",
+        "kit-celadon_kit",
+        "kit-cerulean_kit",
+        "kit-coast-academy",
+        "kit-coast-apricot",
+        "kit-coast-arena",
+        "kit-coast-clinic",
+        "kit-coast-song",
+        "kit-pallet_kit",
+        "kit-pewter_kit",
+        "kit-rock_kit",
+        "kit-vermilion_kit",
+        "kit-viridian_kit",
+        "mobile-zone-fuchsia_city",
+        "world",
+        "zone-route_19"
+      ],
+      "errors": [],
+      "blockedOrigins": []
+    },
+    "flight": {
+      "studio": true,
+      "mobile": true,
+      "touch": false,
+      "arrived": true,
+      "checkpoint": "flight",
+      "variant": "mobile",
+      "entrySha256": "b63d5856036c5f1a052a09f4f194b91ff34dda137e9bc8bfdc1562764a8af777",
+      "requests": 59,
+      "shots": [
+        {
+          "name": "flight",
+          "world": true,
+          "status": "",
+          "canvas": [
+            844,
+            390
+          ],
+          "requests": 59
+        }
+      ],
+      "play": [],
+      "story": [],
+      "journey": {
+        "woods": false,
+        "night": false,
+        "wake": false
+      },
+      "packs": [
+        "actor-lets_go_camper",
+        "actor-lets_go_scientist_trainer",
+        "boot",
+        "dex-10",
+        "dex-13",
+        "dex-16",
+        "dex-19",
+        "dex-20",
+        "dex-21",
+        "dex-60",
+        "engine",
+        "kit-coast-ajisai",
+        "kit-coast-observatory",
+        "kit-coast-qing",
+        "kit-coast-song",
+        "kit-pallet_kit",
+        "mobile-zone-pallet_town",
+        "mobile-zone-route_1",
+        "music-route_1",
+        "world"
+      ],
+      "errors": [],
+      "blockedOrigins": []
+    },
+    "duel": {
+      "studio": true,
+      "mobile": true,
+      "touch": false,
+      "arrived": true,
+      "checkpoint": "duel",
+      "variant": "mobile",
+      "entrySha256": "b63d5856036c5f1a052a09f4f194b91ff34dda137e9bc8bfdc1562764a8af777",
+      "requests": 62,
+      "shots": [
+        {
+          "name": "duel",
+          "world": true,
+          "status": "",
+          "canvas": [
+            844,
+            390
+          ],
+          "requests": 62
+        }
+      ],
+      "play": [],
+      "story": [],
+      "journey": {
+        "woods": false,
+        "night": false,
+        "wake": false
+      },
+      "packs": [
+        "actor-lets_go_ace_trainer_female",
+        "actor-lets_go_ace_trainer_male",
+        "actor-lets_go_gym_guide",
+        "boot",
+        "dex-18",
+        "dex-26",
+        "dex-65",
+        "dex-9",
+        "engine",
+        "kit-center_kit",
+        "kit-indigo_arena_kit",
+        "kit-indigo_hall_kit",
+        "kit-mart_kit",
+        "town-indigo_plateau",
+        "world"
+      ],
+      "errors": [],
+      "blockedOrigins": []
+    },
+    "desk": {
+      "studio": false,
+      "mobile": false,
+      "touch": false,
+      "arrived": true,
+      "checkpoint": "",
+      "variant": "desktop",
+      "entrySha256": "277b0b0f6abc0ad3c4d8d6a766ec328e9d43cad42ed309a95ce580e6ac335d0d",
+      "requests": 7,
+      "shots": [
+        {
+          "name": "01-opening",
+          "world": null,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 7
+        },
+        {
+          "name": "02-title",
+          "world": null,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 7
+        },
+        {
+          "name": "03-slots",
+          "world": null,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 7
+        },
+        {
+          "name": "04-welcome",
+          "world": null,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 7
+        },
+        {
+          "name": "06-field",
+          "world": null,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 7
+        }
+      ],
+      "play": [],
+      "story": [],
+      "journey": {
+        "woods": false,
+        "night": false,
+        "wake": false
+      },
+      "packs": [],
+      "errors": [],
+      "blockedOrigins": []
+    },
+    "daywalk": {
+      "studio": true,
+      "mobile": false,
+      "touch": false,
+      "arrived": true,
+      "checkpoint": "",
+      "variant": "zh",
+      "entrySha256": "b63d5856036c5f1a052a09f4f194b91ff34dda137e9bc8bfdc1562764a8af777",
+      "requests": 97,
+      "shots": [
+        {
+          "name": "01-opening",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 42
+        },
+        {
+          "name": "02-title",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 42
+        },
+        {
+          "name": "03-slots",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 42
+        },
+        {
+          "name": "04-welcome",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 48
+        },
+        {
+          "name": "06-field",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 90
+        }
+      ],
+      "play": [
+        {
+          "name": "field-watch",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 97
+        },
+        {
+          "name": "guide-off",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 97
+        },
+        {
+          "name": "guide-on",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 97
+        },
+        {
+          "name": "outfit-1",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 97
+        },
+        {
+          "name": "outfit-2",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 97
+        },
+        {
+          "name": "outfit-3",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 97
+        },
+        {
+          "name": "outfit-4",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 97
+        },
+        {
+          "name": "field-return",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 97
+        },
+        {
+          "name": "field-journal",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 97
+        }
+      ],
+      "story": [
+        {
+          "name": "lane",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 94
+        },
+        {
+          "name": "west-26",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 94
+        },
+        {
+          "name": "clearing",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 95
+        },
+        {
+          "name": "flypast",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 95
+        },
+        {
+          "name": "rival",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 95
+        },
+        {
+          "name": "night-11",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 97
+        },
+        {
+          "name": "morning",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 97
+        }
+      ],
+      "journey": {
+        "woods": true,
+        "night": true,
+        "wake": true
+      },
+      "packs": [
+        "actor-lets_go_camper",
+        "actor-lets_go_fisherman",
+        "actor-lets_go_scientist_trainer",
+        "actor-lets_go_swimmer_female",
+        "actor-lets_go_swimmer_male",
+        "boot",
+        "dex-10",
+        "dex-114",
+        "dex-116",
+        "dex-117",
+        "dex-118",
+        "dex-119",
+        "dex-120",
+        "dex-121",
+        "dex-129",
+        "dex-13",
+        "dex-130",
+        "dex-131",
+        "dex-151",
+        "dex-16",
+        "dex-19",
+        "dex-20",
+        "dex-21",
+        "dex-29",
+        "dex-32",
+        "dex-41",
+        "dex-43",
+        "dex-52",
+        "dex-54",
+        "dex-55",
+        "dex-60",
+        "dex-61",
+        "dex-72",
+        "dex-73",
+        "dex-79",
+        "dex-8",
+        "dex-80",
+        "dex-86",
+        "dex-87",
+        "dex-90",
+        "dex-91",
+        "dex-98",
+        "dex-99",
+        "engine",
+        "kit-coast-ajisai",
+        "kit-coast-observatory",
+        "kit-coast-qing",
+        "kit-coast-song",
+        "kit-pallet_house_comparison",
+        "kit-pallet_kit",
+        "music-pallet_town",
+        "town-celadon",
+        "town-celadon_blocks",
+        "town-celadon_dept",
+        "town-celadon_mansion",
+        "town-cerulean",
+        "town-cinnabar",
+        "town-digletts_cave",
+        "town-fuchsia",
+        "town-lavender",
+        "town-mt_moon",
+        "town-pallet",
+        "town-pallet_house_compare",
+        "town-pallet_house_test",
+        "town-pewter",
+        "town-power_plant",
+        "town-rock_tunnel",
+        "town-rocket_hideout",
+        "town-route_10",
+        "town-route_11",
+        "town-route_12",
+        "town-route_15",
+        "town-route_16",
+        "town-route_18",
+        "town-route_22",
+        "town-route_25",
+        "town-route_5",
+        "town-route_6",
+        "town-route_7",
+        "town-route_8",
+        "town-saffron",
+        "town-ship_kit",
+        "town-silph_co",
+        "town-ss_anne",
+        "town-vermilion",
+        "town-victory_road",
+        "town-viridian",
+        "town-viridian_forest",
+        "world",
+        "zone-pallet_town",
+        "zone-pallet_woods",
+        "zone-route_1",
+        "zone-route_21",
+        "zone-windward_cape"
+      ],
+      "errors": [],
+      "blockedOrigins": []
+    },
+    "coast": {
+      "studio": true,
+      "mobile": false,
+      "touch": false,
+      "arrived": true,
+      "checkpoint": "coast",
+      "variant": "desktop",
+      "entrySha256": "b63d5856036c5f1a052a09f4f194b91ff34dda137e9bc8bfdc1562764a8af777",
+      "requests": 99,
+      "shots": [
+        {
+          "name": "coast",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 95
+        }
+      ],
+      "play": [
+        {
+          "name": "companion-watch",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 99
+        },
+        {
+          "name": "companion-garden",
+          "world": true,
+          "status": "",
+          "canvas": [
+            1280,
+            720
+          ],
+          "requests": 99
+        }
+      ],
+      "story": [],
+      "journey": {
+        "woods": false,
+        "night": false,
+        "wake": false
+      },
+      "packs": [
+        "actor-lets_go_camper",
+        "actor-lets_go_fisherman",
+        "actor-lets_go_partner_eevee",
+        "actor-lets_go_pikachu",
+        "actor-lets_go_scientist_trainer",
+        "actor-lets_go_swimmer_female",
+        "actor-lets_go_swimmer_male",
+        "boot",
+        "dex-1",
+        "dex-10",
+        "dex-114",
+        "dex-116",
+        "dex-117",
+        "dex-118",
+        "dex-119",
+        "dex-120",
+        "dex-121",
+        "dex-129",
+        "dex-13",
+        "dex-130",
+        "dex-131",
+        "dex-16",
+        "dex-19",
+        "dex-20",
+        "dex-21",
+        "dex-29",
+        "dex-32",
+        "dex-4",
+        "dex-41",
+        "dex-43",
+        "dex-52",
+        "dex-54",
+        "dex-55",
+        "dex-60",
+        "dex-61",
+        "dex-7",
+        "dex-72",
+        "dex-73",
+        "dex-79",
+        "dex-8",
+        "dex-80",
+        "dex-86",
+        "dex-87",
+        "dex-90",
+        "dex-91",
+        "dex-98",
+        "dex-99",
+        "engine",
+        "kit-coast-ajisai",
+        "kit-coast-observatory",
+        "kit-coast-qing",
+        "kit-coast-song",
+        "kit-pallet_kit",
+        "music-pallet_town",
+        "world",
+        "zone-pallet_town",
+        "zone-pallet_woods",
+        "zone-route_1",
+        "zone-route_21",
+        "zone-windward_cape"
+      ],
+      "errors": [],
+      "blockedOrigins": []
+    }
+  },
+  "core": [
+    [
+      "previous",
+      "33",
+      "33",
+      "0"
+    ],
+    [
+      "current",
+      "33",
+      "7",
+      "26"
+    ]
+  ]
+}

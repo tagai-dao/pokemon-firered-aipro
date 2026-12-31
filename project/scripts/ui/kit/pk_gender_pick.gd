@@ -21,6 +21,7 @@ var _cards: Array[Control] = []
 var _t: = 0.0
 var _auto_t: = 0.0
 var _armed_frame: = -1
+var _live_cards:Dictionary={}
 
 
 func _init() -> void :
@@ -67,6 +68,17 @@ func _card(o: Dictionary) -> Control:
 
 
 
+func _ready()->void:
+	if DisplayServer.get_name()=="headless":return
+	for i in _cards.size():
+		var screen:=preload("res://scripts/coast/trainer_card.gd").new()
+		var holder:=_cards[i].get_child(0) as TextureRect
+		holder.add_child(screen)
+		if screen.mount(holder,0 if i==0 else 3):
+			_live_cards[i]=screen
+		else:screen.queue_free()
+
+
 func ask(default_gender: = "red") -> String:
 	index = 0 if default_gender != "green" else 1
 	_auto_t = 0.0
@@ -86,6 +98,7 @@ func _on_version() -> void :
 func _refresh() -> void :
 	for i in _cards.size():
 
+		if _live_cards.has(i):_live_cards[i].active=i==index
 		_cards[i].modulate = Color(1, 1, 1) if i == index else Color(0.8, 0.8, 0.85)
 		var label: = _cards[i].get_child(1) as Label
 		if label != null:

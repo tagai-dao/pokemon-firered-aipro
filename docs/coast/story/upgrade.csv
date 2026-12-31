@@ -1,0 +1,4 @@
+﻿槽位,地点,来源版本,存档格式,徽章,队伍,原背包种类,原进度标记,原有 TM03,首次恢复,使用或再次恢复后,Web 位置偏差,Studio 位置偏差,旧档 SHA256,旧版截图,新版 Web,Studio
+1,真新镇,0.2.0,1,0,1,1,10,0,0,0,0.0,0.0,61530959f8273b11ff90b830d3b29bf2937bcdef5e649251688ae9232b2e02f2,upgrade/source-pallet.webp,upgrade/web-pallet.webp,upgrade/studio-pallet.webp
+2,玉虹市游戏厅,0.2.0,1,3,5,6,20,0,1,0,0.0,0.0,297dd5145e36fd68e1fa1832adb92130df5b2c56e215f27771c584d6de9317bc,upgrade/source-celadon_game_corner.webp,upgrade/web-celadon_game_corner.webp,upgrade/studio-celadon_game_corner.webp
+3,石英高原,0.2.0,1,8,4,7,27,1,1,1,0.0,0.0,475cc69434892b886324fffd5e8513678a4365ede907cca95f023069f08aa8eb,upgrade/source-indigo_plateau.webp,upgrade/web-indigo_plateau.webp,upgrade/studio-indigo_plateau.webp

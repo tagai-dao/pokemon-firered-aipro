@@ -154,10 +154,9 @@ static func protected_restore(slot: int, snapshot: Dictionary) -> bool:
 			return false
 	var original := SaveGame.slot
 	SaveGame.set_slot(slot)
-	if SaveGame.write(snapshot.duplicate(true)):
-		return true
+	var ok := SaveGame.write(snapshot.duplicate(true))
 	SaveGame.set_slot(original)
-	return false
+	return ok
 
 # Summaries are display-only. Continue always retrieves the full snapshot and revision.
 static func menu_slots(local: Array, reply: Dictionary) -> Array:

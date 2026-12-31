@@ -143,7 +143,10 @@ class Pop extends Control:
 		callout_half_width = width * 0.5 + OUTLINE_NUM + absf(SKEW) * fs
 		_place()
 
+	var reserve := Rect2()
+
 	func _place() -> void :
+		reserve = Rect2()
 		var cam: = get_viewport().get_camera_3d()
 		if cam == null or cam.is_position_behind(world):
 			visible = false
@@ -168,7 +171,7 @@ class Pop extends Control:
 			if style == "move" and not owner_id.is_empty():
 				var source: Vector2 = layout.cast_origin(owner_id, rise)
 				if source.is_finite():
-					center = Vector2(clampf(source.x, inset, viewport_width - inset), maxf(source.y, 116.0))
+					center = Vector2(clampf(source.x, inset, viewport_width - inset), maxf(source.y, 27.0))
 				elif Battle.in_battle and not layout.active_fighter(owner_id.to_int()):
 					visible = false
 					return
@@ -184,7 +187,16 @@ class Pop extends Control:
 				if anchor.is_finite():
 					center = anchor + Vector2(0, -rise * 0.26 - stack)
 			var half_height := maxf(24.0, (_style_fs() * 0.55 + 8.0) * _scale() * scale_k)
-			center = layout.clear_callout(center, inset, half_height, _bottom_aligned())
+			var occupied: Array[Rect2] = []
+			if Battle.in_battle:
+				for earlier in get_parent().get_children():
+					if earlier == self:
+						break
+					if earlier.visible and earlier.modulate.a > 0.14 and earlier.reserve.has_area():
+						occupied.append(earlier.reserve)
+			center = layout.clear_callout(center, inset, half_height, _bottom_aligned(), occupied)
+			var radius := Vector2(inset, half_height)
+			reserve = Rect2(center - radius, radius * 2.)
 		position = center + Vector2(0, offset)
 
 

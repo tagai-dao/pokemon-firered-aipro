@@ -14,6 +14,8 @@ var frames := 0
 var before_title := -1
 
 func _initialize() -> void:
+	# This run skips badge prerequisites and uses lethal damage. Never submit it.
+	ProjectSettings.set_setting("aipro/league_online_enabled", false)
 	call_deferred("_run")
 
 func _process(_delta: float) -> bool:
@@ -168,4 +170,10 @@ func _run() -> void:
 			print("HOF expected ", record, " got ", restored)
 			return _fail("Hall of Fame changed")
 		print("PASS champion restore ", attempt + 1, " without duplicate payout or title")
+	# The second restore can still have portrait requests and fades in flight.
+	# Drain them before SceneTree releases the autoloads and resource cache.
+	unload_current_scene()
+	await process_frame
+	await load("res://scripts/async_assets.gd").release_abandoned()
+	await preload("compact.gd").settle(self)
 	quit()

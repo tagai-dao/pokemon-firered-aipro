@@ -113,7 +113,10 @@ static func prepare_species(species: String, shiny: = false) -> Dictionary:
 	if _cache.has(_key(species, shiny)):
 		return _cache[_key(species, shiny)]
 	var tree: = Engine.get_main_loop() as SceneTree
-	if Settings.mobile_web or tree == null or not OS.has_feature("threads"):
+	# The headless dummy renderer cannot register a batch of sprite
+	# textures from several loading threads at once. Keep its synchronous
+	# path identical to the single-threaded build.
+	if Settings.mobile_web or tree == null or not OS.has_feature("threads") or DisplayServer.get_name() == "headless":
 		return spec(species, shiny)
 	while _preparing.has(_key(species, shiny)):
 		await tree.process_frame
@@ -314,7 +317,7 @@ static func load_full(species: String, shiny: = false) -> void :
 			missing.append(String(a.path))
 	if missing.is_empty():
 		return
-	if tree == null or not OS.has_feature("threads"):
+	if tree == null or not OS.has_feature("threads") or DisplayServer.get_name() == "headless":
 		full_now(species, shiny)
 		return
 	_full_loading[k] = true

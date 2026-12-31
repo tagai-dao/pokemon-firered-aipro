@@ -26,21 +26,7 @@ var _footer_pill: PanelContainer
 var _footer_hints: PkHintBar
 var _compact_resume := false
 
-const PAUSE_SCRIM_SHADER_CODE := """
-shader_type canvas_item;
-uniform sampler2D backdrop : hint_screen_texture, repeat_disable, filter_linear_mipmap;
-uniform vec3 tint : source_color = vec3(0.06, 0.10, 0.18);
-uniform float center_alpha = 0.26;
-uniform float edge_alpha = 0.46;
-
-void fragment() {
-	vec2 d = (UV - vec2(0.5)) * vec2(1.42, 1.18);
-	float r = clamp(dot(d, d) * 1.45, 0.0, 1.0);
-	float a = mix(center_alpha, edge_alpha, smoothstep(0.05, 1.0, r));
-	vec3 scene = textureLod(backdrop, SCREEN_UV, 2.0 + r * 0.7).rgb;
-	COLOR = vec4(mix(scene, tint, a), 1.0);
-}
-"""
+const BACKDROP := preload("res://shaders/coast_projection.gdshader")
 
 
 class PartyOrbBar extends Control:
@@ -307,10 +293,9 @@ func _init() -> void :
 	_scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_scrim.color = Color(0.06, 0.10, 0.18, 0.36)
-	var scrim_shader := Shader.new()
-	scrim_shader.code = PAUSE_SCRIM_SHADER_CODE
 	var scrim_mat := ShaderMaterial.new()
-	scrim_mat.shader = scrim_shader
+	scrim_mat.shader = BACKDROP
+	scrim_mat.set_shader_parameter("pause_panel", true)
 	_scrim.material = scrim_mat
 	_scrim.visible = false
 	add_child(_scrim)
@@ -381,6 +366,9 @@ func _init() -> void :
 	_card.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_card.visible = false
 	_card.closed.connect( func():
+		if _from_watch:
+			close()
+			return
 		_win.visible = true
 		_win.modulate.a = 1.0
 		_list.active = true
@@ -400,6 +388,23 @@ func _init() -> void :
 	_options.reset_confirmed.connect(_on_reset_confirmed)
 	add_child(_options)
 	visible = false
+
+
+var _from_watch := false
+
+
+func open_from_watch(page: String) -> void:
+	if not can_open() or Battle.in_battle or Game.daily_build:
+		return
+	if page not in ["pokedex","map","bag","pokemon","trainer","save"]:
+		return
+	if (page == "pokedex" and not Game.flags.get("has_pokedex",false)) or (page == "map" and Game.item_count("town_map") < 1):
+		return
+	if (page == "save" and not SaveGame.enabled) or (page == "pokemon" and Game.party.is_empty()):
+		return
+	_from_watch = page != "save"
+	open()
+	_on_chosen(page)
 
 
 func can_open() -> bool:
@@ -493,6 +498,7 @@ func close(restore_controls: = true) -> void :
 	if not is_open:
 		return
 	is_open = false
+	_from_watch = false
 	Battle.set_paused(false)
 	_watching = null
 	_list.active = false
@@ -996,7 +1002,11 @@ func _rearm() -> void :
 		return
 	if Game.menu_open:
 		is_open = false
+		_from_watch = false
 		visible = false
+		return
+	if _from_watch:
+		close()
 		return
 	Game.menu_open = true
 	_win.visible = true

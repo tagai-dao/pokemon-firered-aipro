@@ -49,20 +49,27 @@ void vertex() {
 	VERTEX.x += local_dir.x * amp;
 	VERTEX.z += local_dir.y * amp;
 
-	// Push: cards part around the walkers, and shudder around the player before an ambush.
-	// Computed in world xz (the same space as the wind), then projected onto the card's axes.
+	// Each pusher is (world x, low companion clearance, world z, radius).
+	// Deflect progressively from the root. Ease through zero under the foot
+	// so blades never flip directions when a walker crosses their centre.
 	vec2 push = vec2(0.0);
-	for (int i = 0; i < 8; i++) {
-		if (pushers[i].w <= 0.0) {
-			continue;
-		}
-		vec2 d = MODEL_MATRIX[3].xz - pushers[i].xz;
+	float tuck = 0.0;
+	for (int i = 0; i < 16; i++) {
+		if (pushers[i].w <= 0.0) break;
+		vec2 d = world_pos.xz - pushers[i].xz;
 		float dist = length(d);
 		if (dist < pushers[i].w) {
-			float f = 1.0 - dist / pushers[i].w;
-			push += normalize(d + vec2(1e-4, 1e-4)) * f * f * pushers[i].w * 0.7;
+			float f = 1.0 - smoothstep(.055, pushers[i].w, dist);
+			push += d / max(dist, .145) * f * f * .40;
+			float low = pushers[i].y;
+			tuck = max(tuck, f * (.28 + .48 * low));
 		}
 	}
+	// Bound deflection when trainers and several companions overlap.
+	push *= min(1., .435 / max(length(push), .001));
+	float tip = 1.0 - UV.y;
+	push *= mix(.68, 1., tip);
+	VERTEX.y *= 1.0 - tuck;
 	if (shake.w > 0.0) {
 		vec2 d = MODEL_MATRIX[3].xz - shake.xz;
 		float dist = length(d);
@@ -72,7 +79,7 @@ void vertex() {
 					cos(wind_time * 30.0 + MODEL_MATRIX[3].z * 4.0)) * f * f * shake.w * 0.5;
 		}
 	}
-	push *= push_scale * (1.0 - UV.y);  // 0 at the pinned base, full at the tip
+	push *= push_scale * tip / max(.01, s);  // base pinned, world-space bend
 	VERTEX.x += dot(push, right);
 	VERTEX.z += dot(push, forward);
 

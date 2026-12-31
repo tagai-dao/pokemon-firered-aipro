@@ -74,4 +74,5 @@ func run():
 		print("EXIT ",p.global_position," ",hud.interact_verb()," ",p.focus_target())
 		check(not g.talking and p.controls_enabled and not hud.interact_available(),"exit sign and move away")
 	print("VIRIDIAN failures=",failures)
+	await preload("compact.gd").settle(self)
 	quit(0 if failures==0 else 1)

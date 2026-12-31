@@ -7,6 +7,8 @@ var frames := 0
 var fallback_frames := 0
 
 func _initialize() -> void:
+	# A local regression run must never submit a championship.
+	ProjectSettings.set_setting("aipro/league_online_enabled", false)
 	call_deferred("_run")
 
 func _process(_delta: float) -> bool:
@@ -46,6 +48,10 @@ func _run() -> void:
 			var hof: Array = game.flags.get("hall_of_fame", [])
 			var ok: bool = hof.size() == 1 and hof[0].team.size() == 6 and game.state.money > money and not game.flags.get("league_running", false) and fallback_frames == 0
 			print("LEAGUE STORY 0.7.2 ", "passed" if ok else "FAILED", "; player frames=", frames, "; sprite fallback=", fallback_frames, "; Hall of Fame=", hof.size())
+			unload_current_scene()
+			await process_frame
+			await load("res://scripts/async_assets.gd").release_abandoned()
+			await preload("compact.gd").settle(self)
 			quit(0 if ok else 1)
 			return
 	printerr("LEAGUE STORY timed out; running=", story.running, "; battle=", battle.in_battle, "; flags=", game.flags)

@@ -1,5 +1,7 @@
 extends Node
 
+var _duel_pose:=preload("res://scripts/coast/contact_pose.gd").new()
+
 
 
 
@@ -95,6 +97,7 @@ func _process(delta: float) -> void :
 		if not c.can_process():
 			continue
 		c.sim(delta)
+	_duel_pose.frame()
 
 
 func _physics_process(delta: float) -> void :

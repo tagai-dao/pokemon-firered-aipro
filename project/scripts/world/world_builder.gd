@@ -25,6 +25,7 @@ const AsyncAssets: = preload("res://scripts/async_assets.gd")
 const LEDGE_SCRIPT: = "res://scripts/world/ledge.gd"
 const TEX_GRASS: = preload("res://assets/textures/ground_grass.png")
 const GROUND_SHADER: = preload("res://shaders/ground.gdshader")
+const Littoral := preload("res://scripts/coast/littoral.gd")
 const CliffWall: = preload("res://scripts/world/terrain/cliff_wall.gd")
 const GrassLip: = preload("res://scripts/world/terrain/grass_lip.gd")
 const Steps: = preload("res://scripts/world/terrain/steps.gd")
@@ -104,11 +105,28 @@ static var _prefetch: = {}
 const PREFETCH_IN_FLIGHT: = 2
 
 
+static func _read_foliage(file: String) -> Variant:
+	if file.get_extension() != "bin":
+		return JSON.parse_string(FileAccess.get_file_as_string(file))
+	# Gzip stores the original length in the final four bytes. Validate it
+	# before allocating the buffer on Web, including on the prefetch thread.
+	var packed := FileAccess.get_file_as_bytes(file)
+	if packed.size() < 18:
+		return null
+	var size := packed.decode_u32(packed.size() - 4)
+	if size <= 0 or size > 64 * 1024 * 1024:
+		return null
+	var data := packed.decompress(size, FileAccess.COMPRESSION_GZIP)
+	if data.size() != size:
+		return null
+	return JSON.parse_string(data.get_string_from_utf8())
+
+
 static func _read_build_map(path: String) -> Variant:
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if parsed is Dictionary and parsed.has("foliage_file"):
 		var file: String = parsed.get("mobile_foliage_file", parsed.foliage_file) if Settings.mobile_web else parsed.foliage_file
-		var cards = JSON.parse_string(FileAccess.get_file_as_string(file))
+		var cards = _read_foliage(file)
 		if not cards is Array:
 			push_error("Missing foliage data for " + path)
 			return null
@@ -186,6 +204,7 @@ static func _warm_extra(d: Dictionary, map_path: String) -> Dictionary:
 						res[v] = true
 					elif k == "tex":
 						res["res://assets/textures/paving/%s.png" % v] = true
+						if QUARRY.has(v):res[STONE_TEXTURE % v]=true
 						res["res://assets/textures/%s.png" % v] = true
 					elif k == "tree_card":
 						cards[v] = true
@@ -243,6 +262,14 @@ static func _model_paths(d: Dictionary) -> Array:
 
 
 
+
+
+static func forget_prefetch(path: String) -> void:
+	if not _prefetch.has(path):
+		return
+	var entry: Dictionary = _prefetch[path]
+	AsyncAssets.abandon(entry.models, [int(entry.task)])
+	_prefetch.erase(path)
 
 
 static func drain_prefetch() -> void :
@@ -579,6 +606,8 @@ func _terrain_transition(mat: ShaderMaterial) -> void :
 func _plateau_top(p: Dictionary) -> Material:
 	if String(p.get("top", "")) != "rock":
 		return _ground_mat()
+	if String(data.get("id","")) in Littoral.SLOPES:
+		return Littoral.surface(data.id,true)
 	var rm: = StandardMaterial3D.new()
 	rm.albedo_color = Color("#7d7566")
 	rm.roughness = 0.95
@@ -651,6 +680,8 @@ func _plateaus() -> void :
 			for tr: Rect2 in _top_rects(p):
 				_plane(block, Vector3(tr.get_center().x, h + 0.002, tr.get_center().y), tr.size, top)
 		await _earth_walls(block, p, h)
+		if not is_instance_valid(block):return
+		Littoral.crown(block,p,String(data.get("id","")))
 		if _inset_ramps(p).is_empty():
 			Props.wall(block, c + Vector3(0, h / 2.0, 0), Vector3(r[2], h, r[3])).collision_layer = GROUND_LAYERS
 		else:
@@ -795,7 +826,10 @@ func _earth_walls(block: Node3D, p: Dictionary, h: float) -> void :
 		var mi: = MeshInstance3D.new()
 		mi.name = "Wall%d" % i
 		mi.mesh = meshes[i] if i < meshes.size() else CliffWall.build(line.points, line.normals, line.closed, top_at, base_at, wall_seed)
-		mi.material_override = _cliff_mat()
+		if p.get("top","")=="rock" and String(data.get("id","")) in Littoral.SLOPES:
+			mi.material_override=Littoral.surface(data.id)
+		else:
+			mi.material_override = _cliff_mat()
 		block.add_child(mi)
 		if data.get("look", {}).get("cliff_lip", true):
 			block.add_child(GrassLip.build(line.points, line.normals, top_at, wall_seed + 100, 4.0 if p.get("low_rim", false) else 10.0))
@@ -1231,7 +1265,53 @@ const PAVE_SHADER: = preload("res://shaders/paving.gdshader")
 const PLAZA_SHADER := preload("res://shaders/pallet_plaza.gdshader")
 
 const PAVE_SCALE: = {"slabs": 1.25, "herringbone": 0.3125, "flagstone": 0.625, "asphalt": 0.625, "sand": 0.625, "pallet_brick": 0.625, "rail_track": 1.0 / 2.4}
+# Number of old tiles per seamless relief sheet. Keep district scaling.
+const QUARRY := {"slabs":4.0,"herringbone":1.0,"flagstone":3.0,"asphalt":3.0}
+const STONE_TEXTURE := "res://assets/coast/stone/%s.png"
 const SAND_SHADER: = preload("res://shaders/sand_floor.gdshader")
+
+
+func _stone_material(mat:ShaderMaterial, kind:String) -> void:
+	mat.shader = PAVE_SHADER
+	if not QUARRY.has(kind):
+		return
+	var scale := float(data.get("look",{}).get("paving_scale",1.0))
+	mat.set_shader_parameter("stone_map",load(STONE_TEXTURE % kind))
+	mat.set_shader_parameter("stone_scale",float(PAVE_SCALE[kind])*scale/float(QUARRY[kind]))
+
+
+# Mask intersections leave many narrow rectangles. Submit nearby pieces
+# with the same material together. Plane heights, winding and cutouts are
+# unchanged. No collision, navigation or path mask data enters this mesh.
+func _paving_batch(parent:Node3D, mat:ShaderMaterial, pieces:Array) -> void:
+	var vertex:=PackedVector3Array()
+	var normal:=PackedVector3Array()
+	var index:=PackedInt32Array()
+	for e in pieces:
+		var b:Rect2=e.bounds
+		var h:=float(e.height)+float(e.get("lift",PAVE_LIFT))
+		var i:=vertex.size()
+		vertex.append(Vector3(b.end.x,h,b.end.y))
+		vertex.append(Vector3(b.position.x,h,b.end.y))
+		vertex.append(Vector3(b.end.x,h,b.position.y))
+		vertex.append(Vector3(b.position.x,h,b.position.y))
+		index.append_array(PackedInt32Array([i,i+1,i+2,i+1,i+3,i+2]))
+	normal.resize(vertex.size())
+	normal.fill(Vector3.UP)
+	var attrs:=[]
+	attrs.resize(Mesh.ARRAY_MAX)
+	attrs[Mesh.ARRAY_VERTEX]=vertex
+	attrs[Mesh.ARRAY_NORMAL]=normal
+	attrs[Mesh.ARRAY_INDEX]=index
+	var surface:=ArrayMesh.new()
+	surface.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,attrs)
+	var patch:=MeshInstance3D.new()
+	patch.name="Stone"
+	patch.mesh=surface
+	patch.material_override=mat
+	patch.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	patch.set_meta("paving_rects",pieces.size())
+	parent.add_child(patch)
 
 
 func _paving() -> void :
@@ -1256,9 +1336,27 @@ func _paving() -> void :
 	var has_tint: = tint != "" and Color.html_is_valid(tint)
 	var tint_color: = Color.html(tint) if has_tint else Color.WHITE
 	var g: = _group("Paving")
+	var batches:Dictionary={}
+	var finishes:Dictionary={}
 	for e in entries:
 		var r: Rect2 = e.bounds
 		var id: = String(e.tex)
+		if id=="sand" and data.get("id","") in ["route_19","route_20","route_21"]:
+			if data.id=="route_21":r=Lagoon.strand(r,data.water)
+			var dry:=float(e.height)+float(e.get("lift",PAVE_LIFT))
+			var beach:=Lagoon.sand_shader(r,dry,e.get("fade",[1,1,1,1]),float(e.get("soft",0.)))
+			_plane(g,Vector3(r.get_center().x,dry,r.get_center().y),r.size,beach)
+			if data.id!="route_19":Lagoon.beach_rim(g,r,dry,beach)
+			if not await _tick():return
+			continue
+		var combined:=QUARRY.has(id) and float(e.get("soft",0.))<=0. and float(e.get("round_radius",0.))<=0.
+		if combined:
+			var cell:=Vector2i((r.get_center()/24.).floor())
+			if not batches.has(id):batches[id]={}
+			var group:Dictionary=batches[id]
+			if not group.has(cell):group[cell]=[]
+			group[cell].append(e)
+			if finishes.has(id):continue
 		var tex: Texture2D = load("res://assets/textures/paving/%s.png" % id)
 		if tex == null:
 			push_warning("[world_builder] missing paving texture %s" % id)
@@ -1289,7 +1387,7 @@ func _paving() -> void :
 			if not await _tick():
 				return
 			continue
-		mat.shader = PAVE_SHADER
+		_stone_material(mat, id)
 		mat.set_shader_parameter("paving_contrast", float(data.get("look", {}).get("paving_contrast", 1.0)))
 		mat.set_shader_parameter("paving_brightness", float(data.get("look", {}).get("paving_brightness", 1.0)))
 		mat.set_shader_parameter("round_radius", float(e.get("round_radius", 0.0)))
@@ -1301,10 +1399,16 @@ func _paving() -> void :
 		mat.set_shader_parameter("use_paving_tint", has_tint and id not in ["asphalt", "rail_track"])
 		mat.set_shader_parameter("paving_tint", tint_color)
 		var centre: = Vector3(r.get_center().x, float(e.height) + float(e.get("lift", PAVE_LIFT)), r.get_center().y)
-		_plane(g, centre, r.size, mat)
+		if combined:
+			finishes[id]=mat
+		else:
+			_plane(g, centre, r.size, mat)
 		if not await _tick():
 			return
-
+	for kind in finishes:
+		for pieces:Array in batches[kind].values():
+			_paving_batch(g,finishes[kind],pieces)
+			if not await _tick():return
 
 
 var _plaza_beds: Array[Dictionary] = []
@@ -1458,7 +1562,7 @@ func _raised() -> void :
 		var tex_id: = String(e.get("tex", "slabs"))
 		var tex: Texture2D = load("res://assets/textures/paving/%s.png" % tex_id)
 		var mat: = ShaderMaterial.new()
-		mat.shader = PAVE_SHADER
+		_stone_material(mat, tex_id)
 		mat.set_shader_parameter("paving_contrast", float(data.get("look", {}).get("paving_contrast", 1.0)))
 		mat.set_shader_parameter("paving_brightness", float(data.get("look", {}).get("paving_brightness", 1.0)))
 		mat.set_shader_parameter("albedo_tex", tex)
@@ -1588,6 +1692,10 @@ func _water() -> void :
 				openings.append_array(Water.body_holes(basin))
 		ground.include_water(openings)
 	var g: = _group("Water")
+	if data.get("id","") in ["route_20","route_21"]:g.set_meta("coral_banks",true)
+	if data.get("id","") in Lagoon.WATERWAYS:
+		g.set_meta("surf_coast",true)
+		Lagoon.offing(g,ground,data.id)
 	var mat: = WATER_MAT as ShaderMaterial
 	mat.set_shader_parameter("shallow_width", Water.SHALLOW_WIDTH)
 	var margin: = float(mat.get_shader_parameter("margin"))
@@ -2001,9 +2109,10 @@ func _buildings() -> void :
 		var inst: = Props.place(g, b.model, _v(b.pos) + Vector3(0, float(b.get("dy", 0.0)), 0), {"scale": b.get("scale", 5.0), "texture": tex, 
 			"rot": b.get("rot", 0.0), "collide": "box", "fade": "building", "windows": true})
 		inst.name = String(b.id).to_pascal_case()
-		if b.has("board"):
+		var tailored := Remaster.Districts.available(String(data.get("id","")),b)
+		if b.has("board") and not tailored and not Remaster.Arcade.accepts(String(data.get("id","")),b):
 			_board(g, inst, b)
-		if b.has("plaque"):
+		if b.has("plaque") and not tailored:
 			_plaque(g, b)
 		if b.has("decor"):
 			_decor(inst, b.decor)
@@ -2011,7 +2120,8 @@ func _buildings() -> void :
 
 
 		if Remaster.has_building_model(map_file, b):
-			Remaster.replace_building(inst, b, map_file)
+			var door := get_node_or_null("../Doors/Door_"+String(b.id)) as Node3D if b.has("door") else null
+			Remaster.replace_building(inst,b,map_file,door)
 		elif String(b.model).begins_with("hgss/") and String(b.model).get_file().begins_with("house"):
 			_close_back(inst)
 
@@ -2483,10 +2593,11 @@ func _tree_lines() -> void :
 func _trees() -> void :
 	var g: = _group("Trees")
 	var varied_trees: bool = data.get("id", "") in ["pallet_town", "viridian_city"]
+	var highland: bool = data.get("id", "") in ["route_3","route_4","route_10","route_23","pewter_city","indigo_plateau"]
 	for t in data.trees:
 		if t.has("tree_card"):
 			var at := _v(t.pos)
-			var tree := preload("res://scripts/world/tree_cards.gd").place(g, at, t, _col_sink(g, at), varied_trees)
+			var tree := preload("res://scripts/world/tree_cards.gd").place(g, at, t, _col_sink(g, at), varied_trees, highland)
 			if varied_trees and tree.has_meta("solid_tree"):
 				# Vary only the visual mesh within its existing fade footprint.
 				# Roots, trunk colliders and the map RNG sequence stay unchanged.
@@ -2507,6 +2618,8 @@ func _trees() -> void :
 			_tree(g, _v(t.pos), [t.model], 0.0, not bool(t.get("cover", false)), bool(t.get("ordered", false)))
 		if not await _tick():
 			return
+	if not Engine.is_editor_hint() and is_instance_valid(g):
+		preload("res://scripts/coast/grove.gd").new().populate(g)
 
 
 
@@ -2594,6 +2707,30 @@ func _canopy_mesh(parent: Node3D, id: String, xs: Array, base_scale: float) -> v
 # turned posts with it and share the last post where two runs meet.
 func _garden_rail(parent: Node3D, a: Vector3, b: Vector3, size: float, corners: Dictionary, paint: StandardMaterial3D) -> void:
 	var span := a.distance_to(b)
+	if ResourceLoader.exists("res://assets/coast/rail.glb") and ResourceLoader.exists("res://assets/coast/pier.glb"):
+		var section := load("res://assets/coast/rail.glb") as PackedScene
+		var cap := load("res://assets/coast/pier.glb") as PackedScene
+		var segments := maxi(1, roundi(span / 1.55))
+		for j in segments + 1:
+			var point := a.lerp(b, float(j)/segments)
+			if not corners.has(point):
+				var post := cap.instantiate() as Node3D
+				parent.add_child(post)
+				Props.coat_joinery(post)
+				post.global_position = point
+				post.add_to_group("cast_prop")
+				corners[point] = true
+			if j == segments:
+				break
+			var unit := section.instantiate() as Node3D
+			parent.add_child(unit)
+			Props.coat_joinery(unit)
+			unit.name = "GardenRail"
+			unit.global_position = a.lerp(b, (j+.5)/segments)
+			unit.rotation.y = atan2(a.z - b.z, b.x - a.x)
+			unit.scale.x = span / (1.55*segments)
+			unit.add_to_group("cast_prop")
+		return
 	var intervals := maxi(2, roundi(span / (0.28 * size)))
 	var batch := SurfaceTool.new()
 	batch.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -2798,11 +2935,12 @@ func _rock_arch(parent: Node3D, p: Dictionary) -> void :
 	arch.position = _v(p.pos)
 	arch.rotation_degrees.y = float(p.get("rot", 0.0))
 	parent.add_child(arch)
-	var seed: = hash(str(p.pos))
-	_rock_block(arch, Rect2( - span / 2.0 - jw, back, jw, front - back), 0.0, top, seed)
-	_rock_block(arch, Rect2(span / 2.0, back, jw, front - back), 0.0, top, seed + 1)
-	_rock_block(arch, Rect2( - span / 2.0 - jw, back, span + 2.0 * jw, front - back), 
-		op_h - 0.1, top, seed + 2)
+	if not Littoral.cavern(arch,String(data.get("id","")),span,op_h):
+		var seed: = hash(str(p.pos))
+		_rock_block(arch, Rect2( - span / 2.0 - jw, back, jw, front - back), 0.0, top, seed)
+		_rock_block(arch, Rect2(span / 2.0, back, jw, front - back), 0.0, top, seed + 1)
+		_rock_block(arch, Rect2( - span / 2.0 - jw, back, span + 2.0 * jw, front - back),
+			op_h - 0.1, top, seed + 2)
 
 	var sb: = StaticBody3D.new()
 	var cs: = CollisionShape3D.new()
@@ -2895,8 +3033,12 @@ func _plaza_contact(node: Node3D, model: String) -> void:
 	shadow.add_to_group("pallet_contacts")
 
 
+const Lagoon:=preload("res://scripts/coast/lagoon.gd")
+var _reef_caps:Dictionary={}
+
 func _props() -> void :
 	var g: = _group("Props")
+	var shoals:=Lagoon.new() if data.get("id","") in Lagoon.WATERWAYS else null
 	var batches: = {}
 	var sprite_foliage: bool = data.get("roadside", {}).get("foliage_style", "") == "pallet_2d" or data.has("foliage_atlas")
 	var rock_pal: = _palette(data.get("look", {}).get("rock_palette", {}))
@@ -2906,6 +3048,7 @@ func _props() -> void :
 
 	var game: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Game")
 	for p in data.props:
+		if shoals and p.has("pos") and shoals.place(p,g,_v(p.pos).y):continue
 		if sprite_foliage and (p.get("roadside", false) or p.has("flower_patch") or p.get("rim_foliage", false) or p.get("wall_cover", false)):
 			continue
 
@@ -2956,6 +3099,30 @@ func _props() -> void :
 			opts["shadow"] = false
 			opts["vis_range"] = 50.0
 		var mid: = String(p.model)
+		if data.get("id") in Littoral.ROADS:
+			var range_limit:=.0
+			if mid.begins_with("rock_kit/"):
+				range_limit=31. if "-flat-" in mid else 45.
+			elif mid.begins_with("pallet_kit/"):
+				range_limit=32. if "bush" in mid else 53.
+			elif mid.begins_with("powerplant_kit/"):
+				range_limit=68.
+			if range_limit>0.:
+				opts["vis_range"]=minf(float(opts.get("vis_range",range_limit)),range_limit)
+		if data.get("id") in preload("res://scripts/coast/districts.gd").TOWNS:
+			match mid.get_file():
+				"lamp":
+					opts["coast_detail"] = "andone"
+					opts["light"] = true
+				"market_stall","market_stall_lavender","market_stall_vermilion","market_stall_fuchsia":
+					var stand := String(p.get("stock","berries" if int(p.pos[0])%2 else "ingredients"))
+					opts["coast_detail"] = {"berries":"orchard","ingredients":"grocer","gacha":"guild"}.get(stand,"")
+				"bench":
+					opts["coast_detail"] = "bench"
+				"crate":
+					opts["coast_detail"] = "tangerines"
+				"barrel":
+					opts["coast_detail"] = "wine_cask"
 		if String(opts.get("collide", "")) == "" and mid in BENCH_MODELS:
 			opts["collide"] = "box"
 
@@ -2990,7 +3157,7 @@ func _props() -> void :
 			_plaza_contact(node, mid)
 		if mid in [HGSS_TREE, HGSS_BUSH, HGSS_BOULDER]:
 			var kind := "tree" if mid == HGSS_TREE else ("shrub" if mid == HGSS_BUSH else "rock")
-			Remaster.replace_nature(node, kind, node.global_position)
+			Remaster.replace_nature(node, kind, node.global_position,String(data.get("id","")))
 		if node != null and p.has("decor"):
 			_decor(node, p.decor)
 		if node != null and p.get("rest", false):
@@ -3007,6 +3174,10 @@ func _props() -> void :
 			node.add_to_group(String(p["group"]))
 		if not await _tick():
 			return
+	if shoals:
+		if data.id!="route_19":shoals.shore_plants(data.get("floor",[]),data.water)
+		shoals.finish(g)
+		_reef_caps=shoals.caps
 	for key in batches:
 		var batch: Dictionary = batches[key]
 		_deck_tiles(g, batch.model, batch.transforms, String(key).get_file(), "", batch.color, batch.origin)
@@ -3028,6 +3199,9 @@ func _foam_ring(parent: Node3D, at: Vector3, r: float) -> void :
 	mat.shader = load("res://shaders/rock_foam.gdshader")
 	m.material_override = mat
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if String(data.get("id","")) in Littoral.ROADS:
+		m.visibility_range_end = 39.
+		m.visibility_range_end_margin = 3.5
 	m.position = at + Vector3(0, 0.03, 0)
 	parent.add_child(m)
 
@@ -3345,3 +3519,7 @@ func _walls() -> void :
 			var sb: = Props.wall(g, Vector3(s.get_center().x, wh / 2.0, s.get_center().y), Vector3(s.size.x, wh, s.size.y))
 			if water_wall:
 				sb.collision_layer = WATER_LAYER
+			elif not _reef_caps.is_empty() and s.size.is_equal_approx(Vector2(1.8,1.8)) and r.size()==4:
+				# Keep the route boundaries and all player collision masks intact.
+				sb.set_meta("reef_top",Lagoon.reef_top(s,_reef_caps)+sb.global_position.y-wh*.5)
+	_reef_caps={}

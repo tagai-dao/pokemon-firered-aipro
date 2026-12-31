@@ -72,9 +72,10 @@ static func rounded(ci: CanvasItem, r: Rect2, col: Color, radius: = 6.0, border:
 
 
 
-static func text(ci: CanvasItem, pos: Vector2, s: String, size: int, col: = COL_WHITE, outline: = 4, align: = HORIZONTAL_ALIGNMENT_LEFT, width: = -1.0, f: Font = null) -> void :
+static func text(ci: CanvasItem, pos: Vector2, s: String, size: int, col: = COL_WHITE, outline: = 4, align: = HORIZONTAL_ALIGNMENT_LEFT, width: = -1.0, f: Font = null, translate := true) -> void :
 	var fnt: = f if f != null else font()
-	s = LocalLanguage.text(s)
+	if translate:
+		s = LocalLanguage.text(s)
 	if outline > 0:
 		ci.draw_string_outline(fnt, pos, s, align, width, size, outline, Color(0, 0, 0, 0.85 * col.a))
 	ci.draw_string(fnt, pos, s, align, width, size, col)
@@ -389,7 +390,7 @@ static func status_pill(ci: CanvasItem, pos: Vector2, status: String, fs: = 12) 
 	var w: = text_width(t[0], fs) + 12.0
 	var h: = fs + 6.0
 	rounded(ci, Rect2(pos, Vector2(w, h)), t[1], 4)
-	ci.draw_string(font(), pos + Vector2(6, h - 4.5), t[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, COL_WHITE)
+	ci.draw_string(font(), pos + Vector2(6, h - 4.5), LocalLanguage.text(t[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, COL_WHITE)
 	return w
 
 
@@ -403,6 +404,8 @@ const COL_DEBUFF: = Color(0.93, 0.33, 0.3)
 
 
 static func _stage_text(label: String, stage: int) -> String:
+	if TranslationServer.get_locale().begins_with("zh"):
+		label = {"ATK":"攻击","DEF":"防御","SP.A":"特攻","SP.D":"特防","SPE":"速度","EVA":"闪避"}.get(label, label)
 	return "%s %+d" % [label, stage]
 
 
@@ -411,9 +414,9 @@ static func mod_chips_width(body: Object, fs: = 10) -> float:
 	for k in STAGE_ORDER:
 		var stage := int(body.stages.get(k, 0))
 		if stage != 0:
-			w += text_width(_stage_text(STAGE_SHORT[k], stage), fs) + 16.0
+			w += text_width(_stage_text(STAGE_SHORT[k], stage), fs) + 27.0
 	if body.evasion_t > 0.0:
-		w += text_width(_stage_text("EVA", 1), fs) + 16.0
+		w += text_width(_stage_text("EVA", 1), fs) + 27.0
 	return w
 
 
@@ -430,11 +433,15 @@ static func mod_chips(ci: CanvasItem, pos: Vector2, body: Object, fs: = 10, max_
 	for c in chips:
 		var stage: int = c[1]
 		var label := _stage_text(c[0], stage)
-		var w := text_width(label, fs) + 12.0
+		var w := text_width(label, fs) + 23.0
 		if x + w > max_x:
 			break
 		var col := COL_BUFF if stage > 0 else COL_DEBUFF
 		rounded(ci, Rect2(Vector2(x, pos.y), Vector2(w, h)), col.darkened(0.44), 6, 1.0, col.lightened(0.3))
-		ci.draw_string(font(), Vector2(x + 6, pos.y + h - 5), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, COL_WHITE)
+		# A direction cue remains legible without colour or a particular font.
+		var center := Vector2(x+10.,pos.y+h*.5)
+		var s := -1. if stage>0 else 1.
+		ci.draw_colored_polygon(PackedVector2Array([center+Vector2(-4.6,-3*s),center+Vector2(4.6,-3*s),center+Vector2(0.,3.9*s)]),COL_WHITE)
+		ci.draw_string(font(), Vector2(x + 17, pos.y + h - 5), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, COL_WHITE)
 		x += w + 4.0
 	return x - pos.x

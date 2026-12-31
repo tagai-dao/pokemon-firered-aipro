@@ -36,7 +36,7 @@ const LOOP_SLOTS: = ["music/league_entrance", "music/battle_champion", "music/ha
 
 const CFG_PATH: = "user://audio.cfg"
 
-const BUS_DEFAULTS: = {"Music": 0.8, "SFX": 1.0, "UI": 1.0, "Ambience": 0.6}
+const BUS_DEFAULTS: = {"Music": 0.8, "SFX": 1.0, "UI": 1.0, "Ambience": 0.6, "Guide": 0.88}
 
 
 const AMB_DB: = -20.0

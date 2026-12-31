@@ -90,4 +90,5 @@ func run():
 		print("RETURN pos=",p.global_position," prompt=",hud.interact_verb()," stool=",d8.visible," cam=",rig._arcade_shot," dialogue=",rig._dialog_shot)
 		check(d8.visible and not hud.interact_available(),"stool restored and prompt dismissed")
 	print("CELADON failures=",failures)
+	await preload("compact.gd").settle(self)
 	quit(0 if failures==0 else 1)

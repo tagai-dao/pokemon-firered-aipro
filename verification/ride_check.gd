@@ -54,4 +54,5 @@ func run() -> void:
 	player.stow_mount()
 	check(player.riding_slot() == -1 and buddy.visible and buddy.is_physics_processing(), "stow restores companion")
 	print("RIDE failures=", failures)
+	await preload("compact.gd").settle(self)
 	quit(0 if failures == 0 else 1)

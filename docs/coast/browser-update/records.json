@@ -1,0 +1,98 @@
+{
+  "web": {
+    "edition": "web",
+    "storage": "IndexedDB /userfs",
+    "sameOrigin": true,
+    "network": "loopback",
+    "cache": "no-store",
+    "source": "b7973cb77dc4d219a4eeeae5636f68e8bf71703bd886ba98a186ac1c84a364c8",
+    "older": {
+      "record": {
+        "key": "/userfs/AIPRO/PBA-0.4.6-Remaster/save.json",
+        "bytes": 1550,
+        "sha256": "28701f94b49a4fe5247c0fb75b9ea805969d2852bea8aae16f5db438d03f4398",
+        "version": "0.2.0",
+        "slot": 0,
+        "schema": 1,
+        "scene": "res://scenes/world/overworld.tscn",
+        "valid": true
+      },
+      "html": "6a14c8b1eb600e9e120f63c1f94ac7c37e4edaf576d3ddcce3b029be875af3a0",
+      "requests": 7,
+      "existing": false,
+      "arrived": true,
+      "pack": "ef13df0975aae9362b5effc30504cd308c77b1629a733f698d6ca50fa52c074a"
+    },
+    "newer": {
+      "record": {
+        "key": "/userfs/AIPRO/PBA-0.4.6-Remaster/save.json",
+        "bytes": 1550,
+        "sha256": "28701f94b49a4fe5247c0fb75b9ea805969d2852bea8aae16f5db438d03f4398",
+        "version": "0.2.0",
+        "slot": 0,
+        "schema": 1,
+        "scene": "res://scenes/world/overworld.tscn",
+        "valid": true
+      },
+      "html": "cc8aad393b29cd88d10c856a536b62bc327d312bafe64e7ef1d4a453ceb7cc9a",
+      "requests": 7,
+      "existing": true,
+      "arrived": true,
+      "pack": "6f0475c74ed6db03670b659b01219a1abf9fec0c5d037b422b7105883259e800"
+    },
+    "images": {
+      "previous-slots": "390313892c3595f238d06fe90b1961737e14d6f841e1315e29355e8c3c827366",
+      "previous-pallet": "38de93697b21f3762a17143e1e86e46427a9e44b4db240d2b20ecbee0860217f",
+      "current-slots": "e859c0469c6aeeb4c68a69b1b5839f377fbd4bd8d70717e477bf73c03004bae4",
+      "current-pallet": "db8fffe8b932a38ba328869e2dab3733786f9095e63c1998e92a674fcb43c6f2"
+    }
+  },
+  "studio": {
+    "edition": "studio",
+    "storage": "IndexedDB /userfs",
+    "sameOrigin": true,
+    "network": "loopback",
+    "cache": "no-store",
+    "source": "b7973cb77dc4d219a4eeeae5636f68e8bf71703bd886ba98a186ac1c84a364c8",
+    "older": {
+      "record": {
+        "key": "/userfs/AIPRO/PBA-0.4.6-Remaster/save.json",
+        "bytes": 1558,
+        "sha256": "3a4e22c8cc06d21bfc5cc8714aa5479990e89850216231024f94770443c44396",
+        "version": "0.2.9",
+        "slot": 0,
+        "schema": 1,
+        "scene": "res://scenes/world/overworld.tscn",
+        "valid": true
+      },
+      "html": "066d88169c50560c06134f650d4f8c90008e77c9ff5c453d803f0af8e2a38def",
+      "requests": 134,
+      "existing": false,
+      "arrived": true,
+      "pack": "030c1774d1c2504ec0e967603ea8c9ebc36f242b195090a75c8ac55afe1c1e12"
+    },
+    "newer": {
+      "record": {
+        "key": "/userfs/AIPRO/PBA-0.4.6-Remaster/save.json",
+        "bytes": 1558,
+        "sha256": "3a4e22c8cc06d21bfc5cc8714aa5479990e89850216231024f94770443c44396",
+        "version": "0.2.9",
+        "slot": 0,
+        "schema": 1,
+        "scene": "res://scenes/world/overworld.tscn",
+        "valid": true
+      },
+      "html": "e7609aa877be50b76329b2c66be036053c7c07fbcdaa6bbcc276c8d70437cb7d",
+      "requests": 92,
+      "existing": true,
+      "arrived": true,
+      "pack": "f6b21cfa207e632aa122719b30c92057407f8744b8346bd4015295f7700570e0"
+    },
+    "images": {
+      "previous-slots": "c74488eaa3f7d7ae352fd23b90f7682b0ec83a8364f3b13c60d3dc12ece15ca7",
+      "previous-pallet": "6b5ed06956d52e74488aa467487a8a353b77e98d4a95eaf80307938db410ef8c",
+      "current-slots": "acb85d161567b091c24b16028a76ddd4abf6f2494531468cd44c164d83362a17",
+      "current-pallet": "2d0f7c95da8cce656e0bf603b020304c50bf5fe74562444861a72334dd7641a5"
+    }
+  }
+}

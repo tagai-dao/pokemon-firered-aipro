@@ -1,0 +1,27 @@
+{
+  "pagoda": {
+    "parts": 3,
+    "triangles": 72608,
+    "bytes": 5043348
+  },
+  "guildhall": {
+    "parts": 3,
+    "triangles": 33480,
+    "bytes": 1962516
+  },
+  "loggia": {
+    "parts": 3,
+    "triangles": 36240,
+    "bytes": 2170956
+  },
+  "crane": {
+    "parts": 3,
+    "triangles": 55636,
+    "bytes": 3592284
+  },
+  "emporium": {
+    "parts": 3,
+    "triangles": 65176,
+    "bytes": 4344908
+  }
+}

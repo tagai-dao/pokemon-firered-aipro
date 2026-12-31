@@ -715,6 +715,23 @@ func _on_backdrop_input(e: InputEvent) -> void :
 
 
 
+func focus_slot(index:int) -> void:
+	if index<0 or index>=Game.party.size():
+		UiKit.sfx("error")
+		return
+	sel=index
+	_sync_rows()
+
+
+func _input(event:InputEvent) -> void:
+	if not _open or not is_visible_in_tree() or mode not in ["slots","switch","pick"] or _popover.visible:return
+	var index:=Controls.party_shortcut(event)
+	if index<0:return
+	get_viewport().set_input_as_handled()
+	if index!=sel and index<Game.party.size():UiKit.sfx("cursor")
+	focus_slot(index)
+
+
 func _step(d: int) -> void :
 	var n: = Game.party.size()
 	if n == 0:
