@@ -56,7 +56,8 @@ async function run() {
     const hardware=process.env.AIPRO_QA_METAL==="1";
     const gpu=hardware?["--enable-gpu","--use-angle=metal"]:["--use-angle=swiftshader","--enable-unsafe-swiftshader"];
     browser=await chromium.launch({headless:true,args:["--disable-sync","--no-first-run","--mute-audio","--autoplay-policy=no-user-gesture-required","--disable-background-networking","--disable-component-update",...gpu]});
-    const ctx=await browser.newContext({viewport:{width:640,height:360},locale:"zh-CN",serviceWorkers:"block",acceptDownloads:true});
+    const viewport=flags.includes("--hd")?{width:1600,height:900}:{width:640,height:360};
+    const ctx=await browser.newContext({viewport,locale:"zh-CN",serviceWorkers:"block",acceptDownloads:true});
     await ctx.route(/^https?:\/\//,r=>r.request().url().startsWith(url)?r.continue():r.abort("blockedbyclient"));
     await ctx.routeWebSocket(/.*/,socket=>socket.close());
     // Hold a real Route 1 request until the sprint fixture has exercised
@@ -73,6 +74,13 @@ async function run() {
         await route.continue();
       },{times:1});
     }
+    if(test==="moments_web") await ctx.addInitScript(()=>{
+      window.qaMoments=[];
+      window.TagClawPlayer={moments:{
+        setGameplay(active){window.qaMoments.push(active);},
+        capture({event,title,priority}){window.qaMoments.push([event,title,priority]);return true;}
+      }};
+    });
     const page=await ctx.newPage();
     let expected=-1,count=0,errors=0,fatal=false;
     const shutters=[], files=[];
@@ -127,6 +135,14 @@ async function run() {
         throw Error("Invalid or incomplete PNG "+shot.file);
       fs.writeFileSync(path.join(dest,"export-"+i+"-"+shot.label+".png"),buffer,{flag:"wx"});
       console.log("WEB_PNG",shot.label,shot.width,shot.height,buffer.length);
+    }
+    if(test==="moments_web") {
+      const events=await page.evaluate(()=>window.qaMoments);
+      while(events.length>1 && events[0]===false && events[1]===false) events.shift();
+      require("node:assert/strict").deepEqual(events,[false,true,
+        ["starter_received","获得初始伙伴",4],["pokemon_caught","捕获野生宝可梦",4],
+        ["evolution","宝可梦进化成功",5],["trainer_victory","击败训练家",4],false]);
+      console.log("MOMENTS_OK",JSON.stringify(events));
     }
     console.log("OFFSCREEN_OK",test,count,shutters.length,"downloads");
   } finally {

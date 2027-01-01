@@ -83,7 +83,8 @@ export async function prepareNative(source, output) {
     html = html.replace("setStatusMode('notice');", "setStatusMode('notice'); window.aiproAddLoadRetry(statusNotice);");
     await writeFile(join(output,'index.html'),html);
     const wire = file => file.parts.reduce((sum,part) => sum+part.bytes,0);
-    const report = {initialBytes:wire(engine)+wire(packs.boot),worldBytes:wire(packs.world),totalBytes:[...unique.values()].reduce((sum,n)=>sum+n,0),packs:Object.fromEntries(Object.entries(packs).map(([key,value])=>[key,{rawBytes:value.size,downloadBytes:wire(value)}]))};
+    const version = html.match(/window\.aiproVersion = "([0-9.]+)"/)?.[1];
+    const report = {version,initialBytes:wire(engine)+wire(packs.boot),worldBytes:wire(packs.world),totalBytes:[...unique.values()].reduce((sum,n)=>sum+n,0),packs:Object.fromEntries(Object.entries(packs).map(([key,value])=>[key,{rawBytes:value.size,downloadBytes:wire(value)}]))};
     await writeFile(join(output,'streaming-report.json'),JSON.stringify(report,null,2)+'\n');
     const count = unique.size + (await readdir(output)).filter(name=>name!=='chunks').length;
     if (count > 512) throw Error('Streaming build exceeds Studio file limit: '+count);

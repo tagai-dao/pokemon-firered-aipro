@@ -105,8 +105,9 @@ def local_assets():
     releases=json.loads(manifest_text.removeprefix("export const builds = ")[:-1])
     packages=releases.get(tag,{})
     digest=file_sha(ROOT/"web/index.pck")
+    from local_sync import REPORT as current
     reports=[json.loads(path.read_text()) for path in
-             (ROOT/"docs/coast/local-sync/builds.json",ROOT/"docs/coast/rc/builds.json",
+             (current,ROOT/"docs/coast/local-sync/builds.json",ROOT/"docs/coast/rc/builds.json",
               ROOT/"docs/coast/live/builds.json") if path.is_file()]
     report=next((r for r in reports if r["indexSha256"]==digest),None)
     require(report is not None,"unexpected Web build")

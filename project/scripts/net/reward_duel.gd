@@ -41,7 +41,8 @@ func _ready() -> void :
 		var pivot: = Node3D.new()
 		add_child(pivot)
 		var sprite: = Sprite3D.new()
-		sprite.texture = preload("res://assets/pokemon/pikachu/front_still.png")
+		sprite.texture = preload("res://scripts/pokemon_sprites.gd").icon_fitted("Pikachu", 192)
+		sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		sprite.pixel_size = 1.25 / sprite.texture.get_height()
 		sprite.offset.y = sprite.texture.get_height() * 0.5

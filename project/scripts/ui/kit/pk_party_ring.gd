@@ -15,7 +15,7 @@ const PpWarning: = preload("res://scripts/ui/pp_warning.gd")
 const HOLD_SECS: = 0.4
 const RADIUS: = 165.0
 const SLOT_R: = 44.0
-const ICON_PX: = 72
+const ICON_PX: = 144
 
 var is_open: = false
 var mode: = "overworld"
@@ -31,6 +31,9 @@ var pick_mode: = false
 var _legend: PkHintBar
 var _legend_sig: = -1
 
+var _focus_view
+var _focus_texture: Texture2D
+var _focus_slot := -1
 var _hold_slot: = -1
 var _hold_t: = 0.0
 var _t: = 0.0
@@ -53,7 +56,7 @@ func _init() -> void :
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	visible = false
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	UiKit.connect_version(queue_redraw)
 	_legend = PkHintBar.new()
 	_legend.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -141,6 +144,11 @@ func close() -> void :
 	if not is_open:
 		return
 	is_open = false
+	_focus_texture = null
+	_focus_slot = -1
+	if is_instance_valid(_focus_view):
+		_focus_view.queue_free()
+		_focus_view = null
 	pick_mode = false
 	visible = false
 	_hold_slot = -1
@@ -151,6 +159,14 @@ func _process(delta: float) -> void :
 	if not is_open:
 		return
 	_t += delta
+	_focus_texture = null
+	_focus_slot = highlight
+	if highlight >= 0 and highlight < Game.party.size() and DisplayServer.get_name() != "headless":
+		if not is_instance_valid(_focus_view):
+			_focus_view = load("res://scripts/ui/pokemon_model_preview.gd").new()
+			add_child(_focus_view)
+		_focus_texture = _focus_view.badge_texture(Game.party[highlight])
+		_focus_view._turn = 0.14 * sin(_t * 1.7)
 	if pick_mode and _legend_sig != Battle._pick_sup:
 		_refresh_legend()
 	if Input.is_action_just_pressed("pk_back") and not pick_mode:
@@ -442,9 +458,11 @@ func _draw_slot(i: int, c: Vector2) -> void :
 	var barred: bool = Battle.in_battle and not Battle.roster_ok(mon)
 	if fainted or barred or (pick_mode and not Battle.pick_eligible(i)):
 		tint = Color(0.4, 0.4, 0.4)
-	var d: = SLOT_R * 0.72
-	draw_texture_rect(PokemonSprites.disc_icon(mon.art_species, ICON_PX, 0.85, mon.shiny), 
-		Rect2(c - Vector2(d, d), Vector2(d, d) * 2.0), false, tint)
+	var live_badge := i == _focus_slot and i == highlight and _focus_texture != null
+	var d := SLOT_R * (0.83 if live_badge else 0.72)
+	var image := _focus_texture if live_badge else PokemonSprites.disc_icon(mon.art_species, ICON_PX, 0.91, mon.shiny)
+	if image:
+		draw_texture_rect(image, Rect2(c - Vector2(d, d), Vector2(d, d) * 2.0), false, tint)
 	var f := UiKit.body_font()
 	var label := LocalLanguage.text(String(mon.display_name))
 	var fs := 17

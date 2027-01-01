@@ -289,8 +289,12 @@ static func _take_prefetched(path: String) -> Variant:
 	WorkerThreadPool.wait_for_task_completion(int(e.task))
 	var warm: = {}
 	for mp: String in e.models:
-		if ResourceLoader.load_threaded_get_status(mp) == ResourceLoader.THREAD_LOAD_LOADED:
+		var status := ResourceLoader.load_threaded_get_status(mp)
+		if status == ResourceLoader.THREAD_LOAD_LOADED:
 			warm[mp] = ResourceLoader.load_threaded_get(mp)
+		elif status != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			# An arrival can overtake prefetch. The loader still owns a request.
+			AsyncAssets.abandon([mp])
 	Props.adopt(warm)
 	_held_last = warm.values()
 	if (e.out as Array).size() > 2 and e.out[2] is Dictionary:
@@ -412,7 +416,7 @@ func build() -> void :
 		_per_frame = GL_BUDGET
 	terrain_ready.emit()
 	if stream_details:
-		await get_tree().process_frame
+		await _next_build_frame()
 		if not is_inside_tree():
 			return
 		_new_frame()
@@ -522,7 +526,7 @@ func prewarm_programs() -> void :
 	add_child(sub)
 	cam.global_position = centre + Vector3(0.0, reach, 0.0)
 	cam.look_at(centre, Vector3.FORWARD)
-	await get_tree().process_frame
+	await _next_build_frame()
 	if is_instance_valid(sub):
 		sub.queue_free()
 
@@ -534,6 +538,23 @@ func prewarm_programs() -> void :
 
 
 
+
+
+# A SceneTree outlives every streamed map. Keep suspended builders on their
+# own signal so freeing a map also drops the pending continuation.
+signal _build_frame
+
+
+func _next_build_frame() -> Signal:
+	var tree := get_tree()
+	if tree and not tree.process_frame.is_connected(_emit_build_frame):
+		tree.process_frame.connect(_emit_build_frame, CONNECT_ONE_SHOT)
+	return _build_frame
+
+
+func _emit_build_frame() -> void:
+	if is_inside_tree() and not is_queued_for_deletion():
+		_build_frame.emit()
 
 
 func _tick() -> bool:
@@ -549,7 +570,7 @@ func _tick() -> bool:
 	_max_work = maxi(_max_work, work)
 	if work > limit * 2 and work > 8000:
 		P1Prof.span("%s slice overrun (tick)" % map_file.get_file().get_basename(), work)
-	await get_tree().process_frame
+	await _next_build_frame()
 	_new_frame()
 	return is_inside_tree()
 
@@ -3285,9 +3306,8 @@ func _run_off_thread(fn: Callable) -> bool:
 		P1Prof.span("%s slice overrun (before off-thread)" % map_file.get_file().get_basename(), work)
 	var task: = WorkerThreadPool.add_task(fn)
 	_tasks.append(task)
-	var tree: = Engine.get_main_loop() as SceneTree
 	while not WorkerThreadPool.is_task_completed(task):
-		await tree.process_frame
+		await _next_build_frame()
 	WorkerThreadPool.wait_for_task_completion(task)
 	_tasks.erase(task)
 	_new_frame()

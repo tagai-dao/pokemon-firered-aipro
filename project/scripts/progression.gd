@@ -553,10 +553,7 @@ func trade_evolve(i: int, into: String) -> void :
 		await Game.send_out(i)
 	var c = Game.state.companions[i] if Game.state.is_out(i) else null
 	if c == null:
-		var m = Game.state.party[i]
-		m.evolve(into)
-		Game.state.mark_caught(m.species)
-		Game.party_changed.emit()
+		_evolve_in_ball(i, into)
 	else:
 		await _run_evolution(i, c, into)
 	if SaveGame.enabled:
@@ -614,6 +611,8 @@ func _evolve_in_ball(i: int, into: String) -> void :
 	var m = Game.state.party[i]
 	var from: String = m.species
 	m.evolve(into)
+	if m.species != from:
+		Game.moment("evolution", "宝可梦进化成功", 5)
 	Analytics.track("evolution", {"from": from, "to": into, "cancelled": false})
 	Game.state.mark_caught(m.species)
 	Game.party_changed.emit()

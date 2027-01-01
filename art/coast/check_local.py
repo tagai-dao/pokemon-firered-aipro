@@ -214,7 +214,7 @@ def check(remeasure=False):
     # Historical galleries describe their own export. Match the installed
     # PCK against a fresh receipt before choosing the corresponding audit.
     rc=LIVE.parent/"rc"
-    current = LIVE.parent / "local-sync/builds.json"
+    from local_sync import REPORT as current
     if current.exists() and file_sha(ROOT/"web/index.pck") == json.loads(current.read_text())["indexSha256"]:
         from local_sync import verify
         verify()

@@ -42,7 +42,7 @@ class ChallengeButton extends Button:
 	var portrait: Texture2D
 	var cleared: Array[bool] = []
 	func _init() -> void :
-		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	func _draw() -> void :
 		var rental: bool = definition.mode == "rental"
 		if portrait:
@@ -457,7 +457,7 @@ func _refresh_selection() -> void :
 		icon.texture = PokemonSprites.icon_fitted(String(team[i].species), 40)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		icon.custom_minimum_size.y = 40
 		mon.add_child(icon)
 		var name_label: = label(mon, String(team[i].species), 12, UiKit.header_font())

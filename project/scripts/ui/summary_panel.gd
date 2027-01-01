@@ -135,7 +135,7 @@ class ArtFrame extends Control:
 
 	func _init() -> void :
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		set_process(true)
 		_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(_portrait)

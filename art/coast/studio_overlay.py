@@ -18,7 +18,7 @@ def fixture(script):
     files=sources(script)
     restore=script=="upgrade_save"
     standalone=script in ("expression_survey","png_uids","wrist_controls","electric_recovery",
-                          "sprint_stream","battle_interrupt","battle_pause")
+                          "sprint_stream","battle_interrupt","battle_pause","moments_web","partner_portraits")
     require("verification/live_world.gd" in files or restore or standalone,"Expected a world, portrait, or save fixture")
     body=(ROOT/"verification/stream_runner.gd").read_text()
     require(body.startswith('extends "player_views.gd"'),"Unexpected test entry")

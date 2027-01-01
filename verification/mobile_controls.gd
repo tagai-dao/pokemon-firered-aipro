@@ -82,4 +82,5 @@ func _run() -> void:
 			touch._end(5)
 	await battle.end_battle("fled")
 	print("Chinese glyph coverage, touch prompts, down button and all four skill hit targets passed.")
+	await preload("audio_shutdown.gd").drain(self)
 	quit()

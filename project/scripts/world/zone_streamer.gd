@@ -570,9 +570,12 @@ func _poll_loading() -> void :
 				continue
 			_loading.erase(id)
 			_code_hold.erase(id)
-			if not loaded.has(id):
-				var _p1_get: = Time.get_ticks_usec()
-				var _p1_scene: PackedScene = ResourceLoader.load_threaded_get(path)
+			# Arrival may have installed this zone while its prefetch was in flight.
+			var _p1_get: = Time.get_ticks_usec()
+			var _p1_scene: PackedScene = ResourceLoader.load_threaded_get(path)
+			if loaded.has(id):
+				WorldBuilderScript.forget_prefetch("res://data/maps/%s.json" % id)
+			elif _p1_scene != null:
 				P1Prof.span("streamer threaded_get %s" % id, Time.get_ticks_usec() - _p1_get)
 				_add_zone(id, _p1_scene)
 				return

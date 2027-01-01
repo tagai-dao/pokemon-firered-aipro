@@ -110,7 +110,7 @@ func _init() -> void :
 	add_child(_ball)
 	_mon = TextureRect.new()
 	_mon.texture = PokemonSprites.front(MON_SPECIES)
-	_mon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_mon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_mon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_mon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_mon.size = MON_SIZE

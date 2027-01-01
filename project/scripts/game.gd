@@ -1465,13 +1465,21 @@ var _evolving: Dictionary:
 
 func moments_playing(active: bool) -> void:
 	if OS.has_feature("web"):
-		JavaScriptBridge.eval("window.TagClawPlayer?.moments?.setGameplay(%s)" % JSON.stringify(active))
+		var bridge := JavaScriptBridge.get_interface("aiproMoments")
+		if bridge != null:
+			bridge.setGameplay(active)
+		else:
+			JavaScriptBridge.eval("try { window.TagClawPlayer?.moments?.setGameplay?.(%s) } catch {}" % JSON.stringify(active))
 
 
 func moment(event: String, title: String, priority: int) -> void:
 	if OS.has_feature("web"):
-		var payload := JSON.stringify({"event": event, "title": title, "priority": priority})
-		JavaScriptBridge.eval("window.TagClawPlayer?.moments?.capture(%s)" % payload)
+		var bridge := JavaScriptBridge.get_interface("aiproMoments")
+		if bridge != null:
+			bridge.capture(event, title, priority)
+		else:
+			var payload := JSON.stringify({"event": event, "title": title, "priority": priority})
+			JavaScriptBridge.eval("try { window.TagClawPlayer?.moments?.capture?.(%s) } catch {}" % payload)
 
 
 func _ready() -> void :

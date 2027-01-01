@@ -40,9 +40,14 @@ window.prepareNativeStudioGame = async function () {
         try {
             if (document.fullscreenElement) await document.exitFullscreen();
             await backend.openGacha();
-            notice("请点击游戏上方的「打开 NFT Gacha 商铺」，在商铺确认抽取。返回游戏后可在钱包刷新收藏卡。");
+            notice("请查看 TagClaw 商铺窗口。仅在出现「打开 NFT Gacha 商铺」链接后继续，抽取需在商铺单独确认。");
         } catch (error) {
-            notice("无法打开 NFT Gacha 商铺。" + (error.message || "请检查钱包绑定后重试。"));
+            const reason = String(error?.message || error || "");
+            if (reason.includes("当前游戏版本未获此商铺权限")) {
+                notice("当前游戏版本未获此商铺权限。请等待游戏发布方更新 TagClaw 商铺授权，无需重复绑定钱包或充值。");
+            } else {
+                notice("无法打开 NFT Gacha 商铺。" + (reason || "请稍后重试。"));
+            }
         } finally {
             opening = false;
         }
@@ -54,11 +59,13 @@ window.prepareNativeStudioGame = async function () {
         const url = new URL(input instanceof Request ? input.url : input,location.href);
         if ((url.origin !== "https://pokemon.tagai.fun" && url.origin !== selfOrigin) || !url.pathname.startsWith("/api/"))
             return fetchResource(input,init);
-        const request = input instanceof Request ? input : new Request(url.href,init);
+        const request = new Request(input instanceof Request ? input : url.href, init);
         const text = request.body ? await request.text() : "";
         const result = await backend.request(request.method,url.pathname+url.search,text ? JSON.parse(text) : {});
         if (result.code === 200 && url.pathname === "/api/session" && url.searchParams.has("profile")) {
-            const account = await window.TagClawPlayer.tagai?.getAccount().catch(() => null);
+            let account;
+            try { account = await window.TagClawPlayer?.tagai?.getAccount?.(); }
+            catch { /* The authenticated game profile remains available offline. */ }
             result.body.displayName = account?.name || result.body.displayName || account?.id || shortAddress;
         }
         if (result.code === 200 && url.pathname === "/api/wallet/assets" && shortAddress)

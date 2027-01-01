@@ -33,7 +33,7 @@ const ClockW: = 1536.0
 func _ready() -> void :
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	ClubUi.tapped(self, func() -> void : _confirmed = true)
 	add_child(_bgfx())
 	_cable = _CableLine.new()

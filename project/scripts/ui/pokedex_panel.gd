@@ -226,7 +226,7 @@ class ArtFrame extends "res://scripts/ui/pokemon_model_preview.gd":
 
 	func _init() -> void :
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
 	func _draw() -> void :
 		var r: = Rect2(Vector2.ZERO, size)

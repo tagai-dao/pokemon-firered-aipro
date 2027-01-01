@@ -85,7 +85,7 @@ func _fitout(_key:String, fit:Node3D)->void:
 			var spr:=Sprite3D.new()
 			spr.position=_map(4.05+(i%3-1)*.186,1.281-.14*floorf(i/3.),-2.577)
 			spr.pixel_size=.00238
-			spr.texture_filter=BaseMaterial3D.TEXTURE_FILTER_NEAREST
+			spr.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 			spr.shaded=false
 			spr.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(spr)

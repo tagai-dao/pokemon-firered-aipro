@@ -9,7 +9,8 @@ import re
 import runpy
 from verify_packs import ROOT, GAME, Mount, file_sha, log_assets, require, studio
 
-REPORT = ROOT / "docs/coast/local-sync/builds.json"
+VERSION = re.search(r'^config/version="([0-9.]+)"', (GAME / "project.godot").read_text(), re.M)[1]
+REPORT = ROOT / "docs/coast/local-sync" / VERSION / "builds.json"
 
 
 def tree(folder):
@@ -70,6 +71,16 @@ def inspect(web, target):
     web_hashes = tree(web)
     stream_hashes = tree(target)
     ledger = json.loads((target / "streaming-report.json").read_text())
+    require(ledger["version"] == VERSION == json.loads((ROOT / "tagclaw-scenes.json").read_text())["version"],
+            "Game, scene and Studio versions must match")
+    require(json.loads((ROOT / "tagclawgame.json").read_text())["nativeRelease"]["directory"] ==
+            "dist-streamed-" + VERSION, "Incorrect Studio directory")
+    public = ROOT / "server/public"
+    for document in (html, (target / "index.html").read_text()):
+        require(f'window.aiproVersion = "{VERSION}";' in document and
+                (public / "moments.js").read_text().strip() in document, "Version or moments bridge mismatch")
+    for script in ("game-loader.js", "native-studio.js", "mobile-pack.js"):
+        require(stream_hashes[script] == file_sha(public / script), "Stale Studio loader " + script)
     require(ledger["totalBytes"] == extra["networkBytes"], "Studio transfer mismatch")
     require(all(name == f"chunks/{digest}.bin" for name, digest in stream_hashes.items()
                 if name.startswith("chunks/")), "Studio chunk filename does not match its content")

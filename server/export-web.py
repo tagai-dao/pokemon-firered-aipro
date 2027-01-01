@@ -125,6 +125,9 @@ if (typeof window.aiproPreviewParam !== "function") {
         ? new URLSearchParams(location.search).get(key) || "" : "";
 }
 """
+    moments = (Path(__file__).parent / "public/moments.js").read_text(encoding="utf-8")
+    version = re.search(r'^config/version="([0-9.]+)"', (Path(__file__).resolve().parents[1] / "project/project.godot").read_text(), re.M)[1]
+    bridge += f'window.aiproVersion = "{version}";\n' + moments
     if bridge in page:
         return
     if page.count(marker) != 1:

@@ -36,6 +36,8 @@ var _port: Node3D
 var _tide: MeshInstance3D
 var _ground_body: StaticBody3D
 var _time_budget := 0
+signal _slice_ready
+var _leaving := false
 var _given_tips:Dictionary={}
 
 static func middle(x: float) -> float:
@@ -81,6 +83,7 @@ static func road(x: float,side:=0.,offset:=.0) -> Vector3:
 
 
 func _ready() -> void:
+	_leaving = false
 	_small=Settings.mobile_web
 	add_to_group("coast_cape")
 	_rng.seed=RNG_SEED
@@ -116,7 +119,7 @@ func _ready() -> void:
 	for i in 6:
 		_patch(36.+15.*i,51.+15.*i,-19.5,20.5,23,52)
 		if _yield_build():await _next_slice()
-		if not is_inside_tree():return
+		if _leaving or not is_inside_tree():return
 	_on_built()
 	await _finish_landscape()
 
@@ -128,8 +131,22 @@ func _yield_build() -> bool:
 func _next_slice() -> void:
 	# Exclude the time the renderer and the rest of the game used between
 	# slices. Otherwise a 16 ms frame forces the next row to yield immediately.
-	await get_tree().process_frame
+	get_tree().process_frame.connect(_resume_slice, CONNECT_ONE_SHOT)
+	await _slice_ready
 	_time_budget=Time.get_ticks_usec()
+
+
+func _resume_slice() -> void:
+	_slice_ready.emit()
+
+
+func _exit_tree() -> void:
+	# A quick trip indoors may unload the cape halfway through a slice.
+	# Unwind its builders now, while their owner is still alive.
+	_leaving = true
+	if get_tree().process_frame.is_connected(_resume_slice):
+		get_tree().process_frame.disconnect(_resume_slice)
+		_slice_ready.emit()
 
 
 func _patch(west: float,east: float,north: float,south: float,cols: int,rows: int,solid:=true) -> void:
@@ -212,11 +229,11 @@ func _finish_landscape() -> void:
 	_lookouts()
 	_plant_trees()
 	if _yield_build():await _next_slice()
-	if not is_inside_tree():return
+	if _leaving or not is_inside_tree():return
 	_terraces()
 	kits._flush()
 	await _plant_meadow()
-	if is_inside_tree():
+	if not _leaving and is_inside_tree():
 		_wings()
 		_on_decorated()
 
@@ -467,7 +484,7 @@ func _plant_meadow() -> void:
 				Meadow._add(blades,Meadow.SHRUB,pt,.724,.48,rot+.63)
 		if _yield_build():
 			await _next_slice()
-			if not is_inside_tree():return
+			if _leaving or not is_inside_tree():return
 	for key in blades:
 		blades[key]=PackedFloat32Array(blades[key])
 	await Meadow.display(fields,{"rows":blades,"flowers":bloom,"beds":0},Callable())

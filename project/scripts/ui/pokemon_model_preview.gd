@@ -379,6 +379,53 @@ func show_model(species: String, shiny := false, edition := "", token := "") -> 
 	return true
 
 
+# Small live displays sample this transparent stage directly. Keep loading
+# on WebRegion so closing a wheel never resumes a coroutine on a freed rig.
+var _badge_request := ""
+var _badge_key := ""
+
+func badge_texture(mon: RefCounted) -> Texture2D:
+	if mon == null or mon.egg or DisplayServer.get_name() == "headless":
+		return null
+	var species := String(mon.art_species)
+	var edition := str(mon.collection.get("edition", ""))
+	var token := str(mon.collection.get("id", ""))
+	var signature := "%s|%s|%s|%s" % [species, mon.shiny, edition, token]
+	if _badge_key != signature:
+		var part := "dex-" + str(preload("res://scripts/dex.gd").species(species).get("dex_no", 0))
+		if species == "Pikachu" and edition in ["tea", "ash", "burning_shadows"]:
+			part = "actor-lets_go_collector_pikachu"
+		elif species == "Articuno" and edition == "fossil":
+			part = "actor-lets_go_collector_articuno"
+		elif species == "Pikachu":
+			part = "actor-lets_go_pikachu"
+		elif species == "Eevee":
+			part = "actor-lets_go_partner_eevee"
+		if not WebRegion.mounted.has(part) and WebRegion.available(part):
+			if _badge_request != part:
+				_badge_request = part
+				WebRegion.ensure(part)
+			return null
+		full_body = true
+		pose_facing = Vector3(-0.12, 0, 1) if species != "Gyarados" else Vector3(1, 0, 0.4)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		position = Vector2(-4096,-4096)
+		size = Vector2(192,192)
+		if not show_model(species, mon.shiny, edition, token):
+			return null
+		_stage.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		_key_light.rotation_degrees = Vector3(-32,-23,0)
+		_key_light.light_energy = 1.7
+		_fill_light.rotation_degrees = Vector3(-10,49,0)
+		_fill_light.light_energy = 0.78
+		_badge_key = signature
+		# Keep the baked portrait through the first draw of the new stage.
+		return null
+	if not portrait_ready():
+		return null
+	return _stage.get_texture()
+
+
 func portrait_ready() -> bool:
 	return is_instance_valid(_model) and _model.visible and _preview.visible
 

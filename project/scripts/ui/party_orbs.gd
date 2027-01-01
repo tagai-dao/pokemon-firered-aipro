@@ -29,7 +29,7 @@ const CY0: = PAD + TILE * 0.5
 const PITCH: = CELL_H + CELL_GAP
 
 const TOP: = 64.0
-const ICON_PX: = 40
+const ICON_PX: = 112
 const ANIM: = 8.0
 const FLASH: = 0.2
 const NAME_HOLD: = 1.5
@@ -88,7 +88,7 @@ func panel_alpha() -> float:
 
 func _ready() -> void :
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	size = panel_size()
 	custom_minimum_size = size
 	mouse_exited.connect( func(): _hover = -1)
