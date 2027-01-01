@@ -112,5 +112,7 @@ func run():
 	check(not again.get("ok") and state.party.is_empty(), "former holder cannot reclaim")
 	await prompt("验收失败，请检查报告" if failed else "已撤销出战权限并保留培养纪念，结束预览")
 	await create_timer(0.5).timeout
+	if DisplayServer.get_name() == "headless":
+		await preload("audio_shutdown.gd").drain(self)
 	print("RENAISS_FLOW ", not failed)
 	quit(1 if failed else 0)

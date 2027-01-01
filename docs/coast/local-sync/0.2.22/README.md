@@ -34,3 +34,11 @@ python3 -B art/coast/release_checks.py --verify docs/coast/local-sync/0.2.22/off
 node art/coast/offscreen.cjs web "$(mktemp -d)" partner_portraits 24 --hd --extended
 node art/coast/offscreen.cjs dist-preview "$(mktemp -d)" partner_portraits 24 --hd --extended
 ```
+
+## PR #80 合并前复核
+
+在独立工作区从 Git 跟踪的资产重新导入 Godot 4.7.1。首次导入在字体缓存生成前提示缺少字体，第二次导入无错误。导入器重写的五处纹理缓存校验值未纳入提交。Web 与 Studio 复核使用本机已验收包的副本，包内清单、源码和两份镜像均通过校验。
+
+- 81 项 Node 测试、6 项 Python 测试、12 次数据库迁移、4 项存档及双账号测试通过。双账号记录为 2 次交易、120 次输入、80 次状态同步。
+- 海岸与普通地图各 5 个卸载时机通过。并行跑存档与伙伴用例时，Godot 无窗口模拟渲染器曾报告网格资源初始化错误，伙伴断言仍通过。随后连续两次独立执行扩展伙伴用例均无错误。另用 Studio 的 WebGL 验证 302 张头像、6 个治疗机实时视口、PvP 和塔内显形。并行模拟渲染的偶发问题仍需留意。
+- 卡片测试首次退出时报告资源未释放。测试脚本改用已有的场景和音频清理流程，连续两次隔离复测均通过，未再报告资源泄漏。更新了场景文件清单，补齐清理脚本与识别目录的引用。历史验收文件保留各自测试时的校验值。

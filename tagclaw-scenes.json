@@ -11,6 +11,7 @@
     "project/scripts/state/game_state.gd",
     "project/scripts/state/save_game.gd",
     "verification/renaiss_flow.gd",
+    "verification/audio_shutdown.gd",
     "verification/renaiss_flow.mjs",
     "server/renaiss-reviewed.mjs",
     "server/renaiss-kanto.json",
