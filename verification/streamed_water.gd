@@ -29,4 +29,5 @@ func run():
 			quit(1)
 			return
 	print("PASS Route 19 late water load and duplicate registration")
+	await preload("audio_shutdown.gd").drain(self)
 	quit()

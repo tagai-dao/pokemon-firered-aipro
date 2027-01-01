@@ -102,16 +102,128 @@ const rules = [
         ],
         "policy": "next",
         "history": true
+      },
+      {
+        "by": "id",
+        "attribute": "",
+        "value": "102215953072623909458359492794784963514519739591749453450294260054679850673425",
+        "asset": "Gengar #673425",
+        "model": "prism",
+        "scene": "partners",
+        "grants": [
+          "role",
+          "battle"
+        ],
+        "policy": "next",
+        "history": true
+      },
+      {
+        "by": "id",
+        "attribute": "",
+        "value": "58878058431577993535771826183801206150264003639905570335036239618533348054716",
+        "asset": "Venusaur #054716",
+        "model": "prism",
+        "scene": "partners",
+        "grants": [
+          "role",
+          "battle"
+        ],
+        "policy": "next",
+        "history": true
+      },
+      {
+        "by": "id",
+        "attribute": "",
+        "value": "98618683450392182991214953725626921936650729124366417891983463207208691652976",
+        "asset": "Eevee #652976",
+        "model": "prism",
+        "scene": "partners",
+        "grants": [
+          "role",
+          "battle"
+        ],
+        "policy": "next",
+        "history": true
+      },
+      {
+        "by": "id",
+        "attribute": "",
+        "value": "27817212555527770361503298019194266838206791715300651318517741940296094525410",
+        "asset": "Snorlax #525410",
+        "model": "prism",
+        "scene": "partners",
+        "grants": [
+          "role",
+          "battle"
+        ],
+        "policy": "next",
+        "history": true
+      },
+      {
+        "by": "id",
+        "attribute": "",
+        "value": "114156124222614092978983070740544869903815978934816489467826512760076820548575",
+        "asset": "Charizard #548575",
+        "model": "prism",
+        "scene": "partners",
+        "grants": [
+          "role",
+          "battle"
+        ],
+        "policy": "next",
+        "history": true
+      },
+      {
+        "by": "id",
+        "attribute": "",
+        "value": "75126025577217143199406270018083958946769222631612093557014301660618691985470",
+        "asset": "Psyduck #985470",
+        "model": "prism",
+        "scene": "partners",
+        "grants": [
+          "role",
+          "battle"
+        ],
+        "policy": "next",
+        "history": true
+      },
+      {
+        "by": "id",
+        "attribute": "",
+        "value": "62326182141364919470359190167406334405874582809537517917207065797478085815478",
+        "asset": "Mewtwo #815478",
+        "model": "prism",
+        "scene": "partners",
+        "grants": [
+          "role",
+          "battle"
+        ],
+        "policy": "next",
+        "history": true
+      },
+      {
+        "by": "id",
+        "attribute": "",
+        "value": "83068325889215238524477670766760961004433947140915879698370316175162321251580",
+        "asset": "Blastoise #251580",
+        "model": "prism",
+        "scene": "partners",
+        "grants": [
+          "role",
+          "battle"
+        ],
+        "policy": "next",
+        "history": true
       }
     ],
     "key": "renaiss_partner",
     "contract": "0xf8646a3ca093e97bb404c3b25e675c0394dd5b30",
     "matchId": null,
     "standard": "ERC-721",
-    "model": "茶会皮卡丘使用 project/assets/aipro_3d/lets_go_collector_pikachu.glb（27,048 三角面，保留蒙皮权重与 UV），游戏内装配绿漆茶帽、花饰、官方标记与 token 尾号。收藏版急冻鸟为 24,992 三角面，装配冰晶冠。",
+    "model": "茶会皮卡丘使用 project/assets/aipro_3d/lets_go_collector_pikachu.glb（27,048 三角面，保留蒙皮权重与 UV），游戏内装配绿漆茶帽、花饰、官方标记与 token 尾号。收藏版急冻鸟为 24,992 三角面，装配冰晶冠。 prism 使用关都物种模型与按完整 Token ID 生成的晶环。",
     "rights": "持有者可选择存档领取 5 级伙伴并培养、出战；外观随卡版，重复领取可恢复本机交付。队伍满员可送入盒子或替换已收回的队员。转让后再次核验确认失效时转为培养纪念；链路暂不可用时保留培养记录。",
     "display": "游戏开始页面与暂停菜单的 Renaiss 收藏伙伴入口共用卡片列表，可查看卡片并领取；出战入口核验资格，游戏内铭牌展示 token 尾号。",
-    "mapping": "日版 SM-P（2017，75）→ 皮卡丘（红帽与金边帽檐）；日版 SM-P（2019，325）→ 茶会皮卡丘（绿漆茶帽与花饰）；英文 Burning Shadows（2017，40）→ 皮卡丘（紫金头饰与焰色宝石）；英文 Fossil（1999，2）→ 急冻鸟（冰晶冠）。同卡版可匹配不同序号，按 BSC 合约与完整 token ID 区分领取记录。 按 Renaiss 官方元数据读取系列、卡号、年份及入库状态。茶会皮卡丘样本评级证书为 PSA130223771。"
+    "mapping": "日版 SM-P（2017，75）→ 皮卡丘（红帽与金边帽檐）；日版 SM-P（2019，325）→ 茶会皮卡丘（绿漆茶帽与花饰）；英文 Burning Shadows（2017，40）→ 皮卡丘（紫金头饰与焰色宝石）；英文 Fossil（1999，2）→ 急冻鸟（冰晶冠）。同卡版可匹配不同序号，按 BSC 合约与完整 token ID 区分领取记录。 按 Renaiss 官方元数据读取系列、卡号、年份及入库状态。茶会皮卡丘样本评级证书为 PSA130223771。 另有八枚按完整 Token ID 单独匹配的在库 Pokémon 评级卡，逐枚校验系列、年份、卡号与名称。"
   }
 ];
 export function entitlement(key, wallet, id, rpc) {

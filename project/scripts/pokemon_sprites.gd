@@ -461,12 +461,58 @@ static func _frame0(s: Dictionary) -> Texture2D:
 
 
 
+# The HUD is available before individual model packs. Read one paired render
+# at a time. A full PC box must not instantiate a viewport per slot.
+const PORTRAIT_PACK := "res://data/partner_portraits.bin"
+static var _portraits := {}
+
+
+static func _portrait_image(species: String, shiny: bool) -> Image:
+	var number := int(Dex.species(species).get("dex_no", 0))
+	if number < 1 or number > 151 or not FileAccess.file_exists(PORTRAIT_PACK):
+		return null
+	var file := FileAccess.open(PORTRAIT_PACK, FileAccess.READ)
+	if file == null or file.get_buffer(4).get_string_from_ascii() != "PRT1":
+		return null
+	file.seek(4 + ((number - 1) * 2 + int(shiny)) * 4)
+	var start := file.get_32()
+	var end := file.get_32()
+	if start < 1216 or end <= start or end > file.get_length():
+		return null
+	file.seek(start)
+	var image := Image.new()
+	if image.load_webp_from_buffer(file.get_buffer(end - start)) != OK:
+		return null
+	return image
+
+
+static func model_portrait(species: String, shiny := false) -> Texture2D:
+	var key := _key(species, shiny)
+	if _portraits.has(key):
+		return _portraits[key]
+	var image := _portrait_image(species, shiny)
+	if image == null:
+		return null
+	image.generate_mipmaps()
+	var texture := ImageTexture.create_from_image(image)
+	if _portraits.size() >= 48:
+		_portraits.erase(_portraits.keys()[0])
+	_portraits[key] = texture
+	return texture
+
+
 static func icon(species: String, shiny: = false) -> Texture2D:
+	var render := model_portrait(species, shiny)
+	if render != null:
+		return render
 	return spec(species, shiny).icon
 
 
 
 static func front(species: String, shiny: = false) -> Texture2D:
+	var render := model_portrait(species, shiny)
+	if render != null:
+		return render
 	return spec(species, shiny).front
 
 
@@ -475,6 +521,9 @@ static func back(species: String, shiny: = false) -> Texture2D:
 
 
 static func party_icon(species: String, shiny: = false) -> Texture2D:
+	var render := model_portrait(species, shiny)
+	if render != null:
+		return render
 	return spec(species, shiny).party_icon
 
 
@@ -499,6 +548,12 @@ static func _fit_icon(species: String, size_px: int, fill: float, circle: bool, 
 	var key: = "%s|%d|%.2f|%s|%s" % [species, size_px, fill, circle, shiny]
 	if _disc_cache.has(key):
 		return _disc_cache[key]
+	var portrait := _portrait_image(species, shiny)
+	if portrait != null:
+		var scaled := _fit_icon_image(portrait, size_px, fill, circle)
+		scaled.generate_mipmaps()
+		_disc_cache[key] = ImageTexture.create_from_image(scaled)
+		return _disc_cache[key]
 
 
 	if DisplayServer.get_name() != "headless" and OS.has_feature("threads"):
@@ -521,6 +576,12 @@ static func prepare_icon(species: String, size_px: int, fill: = 0.95, circle: = 
 	while _icons_preparing.has(key):
 		await tree.process_frame
 	if _disc_cache.has(key):
+		return _disc_cache[key]
+	var portrait := _portrait_image(species, shiny)
+	if portrait != null:
+		var scaled := _fit_icon_image(portrait, size_px, fill, circle)
+		scaled.generate_mipmaps()
+		_disc_cache[key] = ImageTexture.create_from_image(scaled)
 		return _disc_cache[key]
 	var texture: = ImageTexture.create_from_image(Image.create_empty(size_px, size_px, false, Image.FORMAT_RGBA8))
 	_disc_cache[key] = texture
@@ -553,7 +614,7 @@ static func _fit_icon_image(img: Image, size_px: int, fill: float, circle: bool)
 	var used: = img.get_used_rect()
 	var crop: Image = img.get_region(used) if used.size.x > 0 and used.size.y > 0 else img.duplicate()
 	var k: = (size_px * fill) / maxf(float(crop.get_width()), float(crop.get_height()))
-	crop.resize(maxi(1, int(round(crop.get_width() * k))), maxi(1, int(round(crop.get_height() * k))), Image.INTERPOLATE_NEAREST)
+	crop.resize(maxi(1, int(round(crop.get_width() * k))), maxi(1, int(round(crop.get_height() * k))), Image.INTERPOLATE_LANCZOS if img.get_width() >= 224 else Image.INTERPOLATE_NEAREST)
 	var canvas: = Image.create(size_px, size_px, false, Image.FORMAT_RGBA8)
 	canvas.fill(Color(0, 0, 0, 0))
 	canvas.blit_rect(crop, Rect2i(Vector2i.ZERO, crop.get_size()), 
@@ -573,6 +634,9 @@ static func _fit_icon_image(img: Image, size_px: int, fill: float, circle: bool)
 
 
 static func front_frames(species: String, shiny: = false) -> Dictionary:
+	var render := model_portrait(species, shiny)
+	if render != null:
+		return {"texture": render, "frames": 1, "frame": render}
 	return _strip_or(species, shiny, "front.png", spec(species, shiny).front)
 
 
@@ -589,10 +653,15 @@ static func _strip_or(species: String, shiny: bool, file: String, fallback: Text
 
 
 static func party_icon_frames(species: String, shiny: = false) -> Dictionary:
+	var render := model_portrait(species, shiny)
+	if render != null:
+		return {"texture": render, "frames": 1, "frame": render}
 	return spec(species, shiny).party_icon_frames
 
 
 static func tint(species: String, shiny: = false) -> Color:
+	if int(Dex.species(species).get("dex_no", 0)) in range(1, 152):
+		return Color.WHITE
 	return spec(species, shiny).tint
 
 
@@ -701,6 +770,12 @@ static func pmd_frame(d: Dictionary, t: float) -> int:
 
 static func draw_pmd(canvas: CanvasItem, species: String, dst: Rect2, t: float, 
 		tint: = Color.WHITE, frozen: = false, shiny: = false, centered := false) -> bool:
+	var portrait := model_portrait(species, shiny)
+	if portrait != null:
+		var side := minf(dst.size.x, dst.size.y)
+		var y_pos := dst.get_center().y - side * 0.5 if centered else dst.end.y - side
+		canvas.draw_texture_rect(portrait, Rect2(dst.get_center().x - side * 0.5, y_pos, side, side), false, tint)
+		return true
 	var d: = pmd_ui(species, shiny)
 	if d.is_empty() or dst.size.x < 1.0 or dst.size.y < 1.0:
 		return false
@@ -723,6 +798,8 @@ static func draw_pmd(canvas: CanvasItem, species: String, dst: Rect2, t: float,
 
 
 static func reload() -> void :
+	_portraits.clear()
+	_disc_cache.clear()
 	SpriteOutlines.clear()
 	_cache.clear()
 	_ui_cache.clear()

@@ -57,7 +57,9 @@ func show_secret(place_name: String) -> void :
 
 func _process(delta: float) -> void :
 	var hud: = Game.get_hud()
-	var interrupted: bool = Game.menu_open or Transitions.busy() or Battle.in_battle or (hud != null and hud.is_dialog_open())
+	var interrupted: bool = Game.menu_open or Transitions.busy() or Battle.in_battle
+	if hud != null:
+		interrupted = interrupted or hud.is_dialog_open() or (is_instance_valid(hud.party_ring) and hud.party_ring.is_open)
 	if interrupted:
 		visible = false
 		return

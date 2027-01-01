@@ -33,4 +33,5 @@ func _run() -> void:
 			quit(1)
 			return
 	print("Whiteout returned home, restored HP and control, and settled each loss once.")
+	await preload("audio_shutdown.gd").drain(self)
 	quit()

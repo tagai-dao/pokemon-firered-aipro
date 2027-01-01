@@ -36,16 +36,18 @@ export async function officialTrial(db,b,player,requireValue,wallet,env) {
         if (admission) {
             const {week,wallet,tokenId,hash}=admission;
             try {
-                await db.batch([create,db.prepare('INSERT INTO trial_shadow_runs VALUES(?,?,?,?,?)')
-                    .bind(id,week,wallet,tokenId,hash)]);
+                await db.batch([create,db.prepare(`INSERT INTO trial_shadow_runs(run,week,wallet,token_id,block_hash)
+                    SELECT ?,?,?,?,? WHERE EXISTS (SELECT 1 FROM official_runs WHERE id=?)`)
+                    .bind(id,week,wallet,tokenId,hash,id)]);
             } catch (error) {
                 if (String(error).includes('shadow_binding_conflict')) requireValue(false,409,'shadow_binding_conflict');
                 throw error;
             }
         } else await create.run();
-        const run=await db.prepare("SELECT * FROM official_runs WHERE player=? AND event=? AND outcome='active'")
+        const run=await db.prepare("SELECT r.*,s.run AS shadow FROM official_runs r LEFT JOIN trial_shadow_runs s ON s.run=r.id WHERE r.player=? AND r.event=? AND r.outcome='active'")
             .bind(player,event).first();
         requireValue(run,429,'try_later');
+        requireValue(!shadow || run.shadow,409,'finish_current_practice');
         return view(db,run);
     }
     requireValue(typeof b.id==='string' && b.id.length===36,400);

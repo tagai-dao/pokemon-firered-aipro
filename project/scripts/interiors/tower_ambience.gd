@@ -237,25 +237,26 @@ func _mist_nodes() -> Array:
 func _make_marowak(at: Vector3) -> void :
 	if _marowak != null and is_instance_valid(_marowak):
 		return
-	var tex: Texture2D = load("res://assets/pokemon/marowak/overworld.png")
-	if tex == null:
-		push_warning("[tower] marowak overworld sheet missing")
-		return
 	var s: = Sprite3D.new()
 	s.name = "TowerMarowak"
-	s.texture = tex
-	s.hframes = 4
-	s.vframes = 4
-	s.frame = 0
+	s.texture = load("res://scripts/pokemon_sprites.gd").icon_fitted("Marowak", 192)
 	s.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	s.shaded = true
 	s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	s.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
-	s.pixel_size = 1.15 / 32.0
-	s.position = Vector3(at.x, 0.575, at.z)
+	s.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	s.pixel_size = 1.15 / 192.0
+	s.offset.y = 96.0
+	s.position = Vector3(at.x, 0, at.z)
 	s.modulate = Color(0.86, 0.8, 1.0, 0.0)
 	add_child(s)
 	_marowak = s
+	load("res://scripts/aipro_model_visual.gd").attach(s, "Marowak", 1.15, false, true)
+	_set_spirit_presence(0.0)
+
+
+func _set_spirit_presence(amount: float) -> void:
+	if is_instance_valid(_marowak):
+		load("res://scripts/aipro_model_visual.gd").set_subject_opacity(amount, _marowak)
 
 
 
@@ -314,7 +315,7 @@ func condense() -> void :
 		var tw: = create_tween()
 		tw.tween_property(p, "amount_ratio", 0.0, 1.2)
 	var tw2: = create_tween()
-	tw2.tween_property(_marowak, "modulate:a", 1.0, 1.5)
+	tw2.tween_method(_set_spirit_presence, 0.0, 1.0, 1.5)
 	await tw2.finished
 	for p in _mist_nodes():
 		p.emitting = false
@@ -334,7 +335,7 @@ func hide_marowak() -> void :
 func show_marowak() -> void :
 	if _marowak != null and is_instance_valid(_marowak):
 		_marowak.visible = true
-		_marowak.modulate.a = 1.0
+		_set_spirit_presence(1.0)
 
 
 
@@ -354,7 +355,7 @@ func disperse() -> void :
 	var at: = mist_point()
 	if _marowak != null and is_instance_valid(_marowak):
 		var tw: = create_tween()
-		tw.tween_property(_marowak, "modulate:a", 0.0, 0.7)
+		tw.tween_method(_set_spirit_presence, _marowak.modulate.a, 0.0, 0.7)
 		await tw.finished
 
 	for i in 3:

@@ -50,6 +50,7 @@ func run() -> void:
 			unload_current_scene()
 			await process_frame
 			await load("res://scripts/async_assets.gd").release_abandoned()
+			await preload("audio_shutdown.gd").drain(self)
 			print("LAB CHECK: walked in and returned to Pallet Town")
 			quit()
 			return

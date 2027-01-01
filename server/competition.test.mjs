@@ -127,7 +127,9 @@ test('gift species, single redemption, account lookup limit',async()=>{
     assert.deepEqual((await call('gift',{action:'pending'})).items,[]);
     assert.equal((await call('gift',data,'b')).error,'used');
     for(let i=0;i<40;i++) await call('gift',{action:'check',code:'AA22'},'c');
-    assert.equal((await call('gift',{action:'check',code:'AA22'},'c')).status,429);
+    const limited=await call('gift',{action:'check',code:'AA22'},'c');
+    assert.equal(limited.status,429);
+    assert.equal(limited.error,'slow_down');
 });
 
 test('official duel resumes, settles from moves and grants one practice stamp',async()=>{

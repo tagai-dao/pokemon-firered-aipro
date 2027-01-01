@@ -1,4 +1,5 @@
 // Studio test entry. Only the local harness exposes transfer and outage actions.
+import batch from './renaiss/batch-01.json' with {type:'json'};
 import {sceneAccessFor} from '../tagclaw-economy.mjs';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
@@ -23,10 +24,18 @@ for(const grant of ['role','battle']){
     assert.equal(row.policy,'next');
     assert.equal(row.history,true);
   }
+  for (const card of batch) {
+    const asset={...owned,assetId:owned.assetId.replace(/:42$/,':'+card.id)};
+    const row=sceneAccessFor(asset,'partners',grant,{edition:'prism'});
+    assert.equal(row?.model,'prism');
+    assert.equal(row.policy,'next');
+    assert.equal(row.history,true);
+  }
+  assert.equal(sceneAccessFor(owned,'partners',grant,{edition:'prism'}),null);
   assert.equal(sceneAccessFor(owned,'partners',grant,{edition:'unknown'}),null);
   assert.equal(sceneAccessFor(null,'partners',grant,{edition:'tea'}),null);
 }
-console.log('PASS 四种卡版领取与出战映射');
+console.log('PASS 四种卡版及八枚独立卡片领取与出战映射');
 const args=process.argv.includes('--preview')?['--windowed','--preview']:[];
 const processTest=spawn(process.execPath,['verification/renaiss_flow.mjs',...args],{stdio:['ignore','pipe','inherit']});
 let output='';
@@ -34,6 +43,9 @@ processTest.stdout.setEncoding('utf8');
 processTest.stdout.on('data',chunk=>{output+=chunk;process.stdout.write(chunk)});
 const [exit]=await once(processTest,'close');
 const lines=new Set(output.split(/\r?\n/));
-for(const [key,label] of labels)if(lines.has('PASS '+key))console.log('PASS '+label);
+for(const [key,label] of labels){
+  assert.ok(lines.has('PASS '+key),key);
+  console.log('PASS '+label);
+}
 assert.equal(exit,0);
 assert.ok(lines.has('RENAISS_FLOW true'));

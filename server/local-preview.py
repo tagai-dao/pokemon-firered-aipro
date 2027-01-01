@@ -56,6 +56,7 @@ def _latest_source_mtime():
         "server/split-web-pack.py",
         "server/prepare-native.mjs",
         "server/public/game-loader.js",
+        "server/public/moments.js",
         "server/public/native-studio.js",
         "server/public/mobile-pack.js",
     ):
@@ -101,6 +102,9 @@ def build(force=False):
         subprocess.run([*command, "--export-release", "Web Local", str(output / "index.html")], check=True)
         if not all((output / name).is_file() for name in WEB_FILES):
             raise RuntimeError("Godot Web 导出不完整，请检查导出日志和模板。")
+        exporter = runpy.run_path(str(ROOT / "server/export-web.py"))
+        runpy.run_path(str(ROOT / "server/split-web-pack.py"))["compact_web"](output)
+        exporter["install_standalone_query"](output / "index.html")
         streamed = staging / "streamed"
         subprocess.run(
             ["node", str(ROOT / "server/prepare-native.mjs"), str(output), str(streamed)],

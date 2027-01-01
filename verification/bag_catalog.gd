@@ -221,4 +221,5 @@ func _run() -> void:
 	print("BAG CATALOG ", "PASS" if failures == 0 else "FAIL", " items=", visited.size(),
 		" pockets=", Items.POCKETS.size(), " models=", checked_models.size(), " rendered=", rendered,
 		" errors=", failures)
+	await preload("audio_shutdown.gd").drain(self)
 	quit(0 if failures == 0 else 1)

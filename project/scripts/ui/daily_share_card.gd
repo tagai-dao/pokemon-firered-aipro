@@ -43,7 +43,7 @@ func build(data: Dictionary) -> void :
 		var sprite: = TextureRect.new()
 		sprite.name = "Pokemon%d" % i
 		sprite.texture = atlas
-		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		sprite.position = Vector2(x + 12, 478)

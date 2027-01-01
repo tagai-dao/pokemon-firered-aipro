@@ -7,8 +7,12 @@ function fighter(x) {
     return {x, y:4, hp:100, dx:0, dy:0, attack:false, seq:0, inputAt:0, last:0, next:0};
 }
 
+function parseState(row) {
+    return row.state ? JSON.parse(row.state) : {tick:row.started, fighters:[fighter(3), fighter(9)]};
+}
+
 function advance(row, now) {
-    const game = row.state ? JSON.parse(row.state) : {tick:row.started, fighters:[fighter(3), fighter(9)]};
+    const game = parseState(row);
     const fighters = game.fighters;
     while (game.tick + tickMs <= now) {
         game.tick += tickMs;
@@ -33,6 +37,10 @@ function advance(row, now) {
         if (fighters.every(f => !f.hp)) return {game, phase:'draw', winner:null};
         if (fighters.some(f => !f.hp)) return {game, phase:'ko', winner:fighters[0].hp ? row.a : row.b};
     }
+    // Inputs can arrive between simulation ticks. Enforce the wall-clock
+    // deadline before refreshing last, even if no tick reached it yet.
+    if (fighters.some(f => now - (f.last || row.started) >= reconnectMs))
+        return {game, phase:'expired', winner:null};
     return {game, phase:'active', winner:null};
 }
 
@@ -51,7 +59,7 @@ export async function matchAction(db, command, player, requireValue, now = Date.
         requireValue(row, 404, 'unknown_match');
         const side = player === row.a ? 0 : 1;
         if (row.phase !== 'active') {
-            return {match:id, side, rewarded:false, phase:row.phase, won:row.winner === player, game:JSON.parse(row.state)};
+            return {match:id, side, rewarded:false, phase:row.phase, won:row.winner === player, game:parseState(row)};
         }
         now = Math.max(now,row.updated);
         const {game,phase,winner} = advance(row,now);

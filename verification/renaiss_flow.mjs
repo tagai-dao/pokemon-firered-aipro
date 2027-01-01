@@ -19,12 +19,23 @@ const env={LEAGUE_DB:{prepare(sql){
     const st=db.prepare(sql);
     return {bind:(...args)=>({first:()=>st.get(...args),run:()=>st.run(...args)})};
 }}};
-const fixture = token=>identifyCard({
+const batch=JSON.parse(readFileSync(new URL('./renaiss/batch-01.json',import.meta.url)));
+let active=id;
+const fixture = token=>{
+    const row=batch.find(r=>r.id===token);
+    if(row)return identifyCard({
+        product_type:'GRADED_CARD',name:row.name,
+        token_info:{token_id:token,chain:'BSC Mainnet',contract_address:contract},
+        attributes:Object.entries({Set:row.set,Year:row.year,'Card Number':row.number,Status:'IN_VAULT'})
+            .map(([trait_type,value])=>({trait_type,value}))
+    },token);
+    return identifyCard({
     product_type:'GRADED_CARD',name:'Tea Party',
     token_info:{token_id:token,chain:'BSC Mainnet',contract_address:contract},
     attributes:Object.entries({Set:'Pokémon Japanese SM-P-Sun and Moon Promotional Cards',Year:'2019','Card Number':'325',Status:'IN_VAULT'})
         .map(([trait_type,value])=>({trait_type,value}))
 },token);
+};
 const metadata=process.argv.includes('--live-metadata')?undefined:fixture;
 let owner=wallet, offline=false, height=100;
 const word=n=>'0x'+BigInt(n).toString(16).padStart(64,'0');
@@ -37,8 +48,8 @@ async function rpc(method,params) {
     const [{to,data},block]=params;
     assert.equal(to,contract);
     if(data==='0x70a08231'+word(wallet).slice(2)) return word(owner===wallet?1:0);
-    if(data==='0x2f745c59'+word(wallet).slice(2)+word(0).slice(2)) return word(id);
-    assert.equal(data,'0x6352211e'+word(id).slice(2));
+    if(data==='0x2f745c59'+word(wallet).slice(2)+word(0).slice(2)) return word(active);
+    assert.equal(data,'0x6352211e'+word(active).slice(2));
     assert.deepEqual(block,{blockHash:word(height),requireCanonical:true});
     return word(owner);
 }
@@ -56,7 +67,11 @@ const server=createServer(async(req,res)=>{
         for await(const chunk of req) chunks.push(chunk);
         const data=JSON.parse(Buffer.concat(chunks).toString());
         let result={status:200,body:{}};
-        if(req.url==='/test/offline') offline=true;
+        if(req.url==='/test/select'){
+            assert(data.id===id||batch.some(r=>r.id===data.id));
+            active=data.id;
+        }
+        else if(req.url==='/test/offline') offline=true;
         else if(req.url==='/test/transfer') {offline=false;owner=nextWallet;height++;}
         else if(req.url==='/api/collection') result=await call(data);
         else result.status=404;
@@ -73,6 +88,7 @@ try {
         {stdio:'inherit',timeout:mode.includes("--windowed") ? 300000 : 120000});
     const [code]=await once(game,'exit');
     assert.equal(code,0);
+    assert.deepEqual(history.splice(0,3*batch.length),batch.flatMap(()=>[['list',200],['claim',200],['verify',200]]));
     assert.deepEqual(history,[['list',200],['claim',200],['claim',200],['verify',200],['verify',503],['verify',403],['claim',403]]);
     const claim=await call({op:'claim',id,trainer:'new:1',slot:0},nextWallet);
     assert.equal(claim.status,200);

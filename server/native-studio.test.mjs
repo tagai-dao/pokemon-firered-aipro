@@ -67,3 +67,33 @@ test('only account playback can open a validated trainer slot',async()=>{
     }
     assert.equal((await boot(false,'#trainer-slot=4')).window.aiproLaunchAction,undefined);
 });
+test('version permission denial stays separate from wallet failures',async()=>{
+    const {window,backend,notices,requests}=await boot();
+    const before=requests.length;
+    let calls=0;
+    backend.openGacha=async()=>{calls++;throw Error('当前游戏版本未获此商铺权限');};
+    await Promise.all([window.aiproOpenDrawPanel(),window.aiproOpenDrawPanel()]);
+    assert.equal(calls,1);
+    assert.equal(requests.length,before);
+    assert.match(notices[0],/发布方更新 TagClaw 商铺授权/);
+    assert.doesNotMatch(notices[0],/请点击|检查钱包/);
+    assert.equal(window.aiproDrawPanelOpen(),false);
+});
+
+test('profile remains usable when the optional host account bridge is missing or throws', async()=>{
+    for (const tagai of [{}, {getAccount(){ throw Error('offline'); }}, {getAccount(){return null;}}]) {
+        const {window}=await boot();
+        window.TagClawPlayer.tagai=tagai;
+        const profile=await (await window.fetch(api+'session?profile=1')).json();
+        assert.equal(profile.displayName,'0xababab…ababab');
+    }
+});
+
+test('a Request with POST overrides forwards the updated trade payload exactly once', async()=>{
+    const {window,requests}=await boot();
+    const original=new Request(api+'collection');
+    const body={op:'verify',slot:2,id:'12345678901234567890'};
+    await window.fetch(original,{method:'POST',body:JSON.stringify(body)});
+    assert.equal(requests.length,2);
+    assert.deepEqual(JSON.parse(JSON.stringify(requests.at(-1))),{method:'POST',path:'/api/collection',body});
+});

@@ -5,6 +5,12 @@ const role = value => value === 'host' || value === 'guest';
 const sdp = value => typeof value === 'string' && value.startsWith('v=0') && value.length <= 16000;
 const response = (data, status = 200) => Response.json(data, {status, headers:{'Cache-Control':'no-store', 'Referrer-Policy':'no-referrer'}});
 const fail = (error, status) => response({error}, status);
+const clearIdentity = flow => {
+    delete flow.wallet;
+    delete flow.checkoutWallet;
+    delete flow.twitterId;
+    delete flow.accountId;
+};
 
 export async function roomRoute(req, env, player, parse) {
     const url = new URL(req.url);
@@ -42,7 +48,22 @@ export async function roomRoute(req, env, player, parse) {
 
 export class GameState {
     constructor(ctx) { this.store = ctx.storage; }
-    async alarm() { await this.store.deleteAll(); }
+    async alarm() {
+        // Alarms may be delivered after a room ID or login flow was reused.
+        // Read and expire each current record in the same transaction.
+        await this.store.transaction(async tx => {
+            const now = Date.now();
+            let next = Infinity;
+            for (const key of ['room','flow','joins','creates']) {
+                const record = await tx.get(key);
+                if (!record) continue;
+                const deadline = record.expires ?? (record.window + 2) * 60000;
+                if (deadline <= now) await tx.delete(key);
+                else next = Math.min(next, deadline);
+            }
+            if (Number.isFinite(next)) await tx.setAlarm(next);
+        });
+    }
     async fetch(req) {
         const path = new URL(req.url).pathname;
         if (path === '/start') {
@@ -69,16 +90,18 @@ export class GameState {
         const payload = req.method === 'POST' ? await req.text() : '';
         return this.store.transaction(async tx => {
             const flow = await tx.get('flow');
-            if (!flow || flow.expires < Date.now()) return fail('expired', 410);
-            if (flow.code && flow.codeExpires < Date.now()) {
+            if (!flow || flow.expires <= Date.now()) return fail('expired', 410);
+            if (flow.code && flow.codeExpires <= Date.now()) {
                 if (flow.appKey) return fail('expired', 410);
                 delete flow.code;
                 delete flow.player;
                 delete flow.codeExpires;
+                clearIdentity(flow);
                 await tx.put('flow',flow);
             }
             if (path === '/pending' && !flow.code) return response({action:flow.action,expectedPlayer:flow.expectedPlayer});
             if (path === '/issue' && !flow.code) {
+                clearIdentity(flow);
                 await tx.put('flow', {...flow, ...JSON.parse(payload), codeExpires:flow.appKey ? flow.expires : Date.now()+60000});
                 return response({});
             }
@@ -94,7 +117,7 @@ export class GameState {
 
     async room(tx, op, data) {
         let room = await tx.get('room');
-        if (room?.expires < Date.now()) room = null;
+        if (room?.expires <= Date.now()) room = null;
         const {pin, player, kind, v, side} = data;
         if (op === 'create') {
             if (room) return fail('full', 409);

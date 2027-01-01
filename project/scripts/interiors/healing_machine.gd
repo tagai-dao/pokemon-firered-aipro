@@ -6,6 +6,17 @@ var playing: = false
 var balls: Array[Node3D] = []
 var portraits: Array[Sprite3D] = []
 var lamps: Array[StandardMaterial3D] = []
+var _screens: Array[Control] = []
+
+func _process(_delta: float) -> void:
+	for i in mini(_screens.size(), Game.party.size()):
+		if not portraits[i].visible:
+			continue
+		var screen = _screens[i]
+		var texture: Texture2D = screen.badge_texture(Game.party[i])
+		if texture and portraits[i].texture != texture:
+			portraits[i].texture = texture
+
 
 func _material(color: Color, glow: = false) -> StandardMaterial3D:
 	var m: = StandardMaterial3D.new()
@@ -18,6 +29,7 @@ func _material(color: Color, glow: = false) -> StandardMaterial3D:
 	return m
 
 func _ready() -> void :
+	set_process(false)
 	scale = Vector3.ONE * unit_scale
 	var appliance: = load("res://assets/models/center_kit/pkmncenter_machine.glb").instantiate() as Node3D
 	appliance.name = "Appliance"
@@ -64,8 +76,8 @@ func _ready() -> void :
 		balls.append(ball)
 		var portrait: = Sprite3D.new()
 		portrait.position = Vector3((i % 3 - 1) * 0.52, 1.12 - floori(i / 3.0) * 0.22, - 0.22)
-		portrait.pixel_size = 0.0032
-		portrait.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		portrait.pixel_size = 0.2048 / 192.0
+		portrait.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		portrait.shaded = false
 		portrait.visible = false
 		add_child(portrait)
@@ -81,8 +93,13 @@ func play() -> void :
 		var tween: = create_tween()
 		tween.tween_property(balls[i], "position:y", 0.505, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		await tween.finished
-		portraits[i].texture = Sprites.icon_fitted(String(Game.party[i].species), 64, 0.95, Game.party[i].shiny)
+		portraits[i].texture = Sprites.icon_fitted(String(Game.party[i].art_species), 192, 0.95, Game.party[i].shiny)
 		portraits[i].visible = true
+		if DisplayServer.get_name() != "headless":
+			var screen = load("res://scripts/ui/pokemon_model_preview.gd").new()
+			add_child(screen)
+			_screens.append(screen)
+			set_process(true)
 		await get_tree().create_timer(0.12).timeout
 	Game.heal_party()
 	for pulse in 6:
@@ -93,6 +110,11 @@ func play() -> void :
 	for i in count:
 		balls[i].visible = false
 		portraits[i].visible = false
+		portraits[i].texture = null
 		lamps[i].emission_energy_multiplier = 0.4
 		await get_tree().create_timer(0.1).timeout
+	set_process(false)
+	for screen in _screens:
+		screen.queue_free()
+	_screens.clear()
 	playing = false

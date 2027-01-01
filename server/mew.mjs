@@ -124,6 +124,7 @@ export class MewCard {
                 !Array.isArray(m.moves2) || !m.ivs || !m.evs || !m.meal_buff) return reply({error:'invalid_mon'},400);
             claim.mon = m;
             claim.revision++;
+            claim.mon.card_revision = claim.revision;
             accepted = true;
         }
         if (data.op === 'claim' || data.op === 'save') await this.store.put('card',state);

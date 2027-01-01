@@ -1,7 +1,39 @@
 {
-  "version":"0.2.2",
-  "engine":"Godot",
-  "entry":"server/collection.mjs",
-  "files":["server/bsc-read.mjs","server/migrations/0012_collection_partners.sql","project/project.godot","project/scripts/collection/partners.gd","project/scripts/battle.gd","project/scripts/state/game_state.gd","project/scripts/state/save_game.gd","verification/renaiss_flow.gd","verification/renaiss_flow.mjs"],
-  "checks":["四种卡版领取与出战映射","卡版识别","领取 5 级伙伴","重复领取不增加角色","出战模型与动作","断网保留角色","转出后拒绝出战","保留培养纪念","读档不恢复权限","原持有者无法重领","新持有者领取"]
+  "version": "0.2.22",
+  "engine": "Godot",
+  "entry": "server/collection.mjs",
+  "files": [
+    "server/bsc-read.mjs",
+    "server/migrations/0012_collection_partners.sql",
+    "project/project.godot",
+    "project/scripts/collection/partners.gd",
+    "project/scripts/battle.gd",
+    "project/scripts/state/game_state.gd",
+    "project/scripts/state/save_game.gd",
+    "verification/renaiss_flow.gd",
+    "verification/audio_shutdown.gd",
+    "verification/renaiss_flow.mjs",
+    "server/renaiss-reviewed.mjs",
+    "server/renaiss-kanto.json",
+    "server/renaiss-catalog.json",
+    "verification/renaiss/batch-01.json",
+    "project/scripts/collection/prism.gd",
+    "project/scripts/aipro_model_visual.gd",
+    "project/scripts/aipro_model_motion.gd",
+    "project/scripts/ui/pokemon_model_preview.gd"
+  ],
+  "checks": [
+    "四种卡版领取与出战映射",
+    "卡版识别",
+    "领取 5 级伙伴",
+    "重复领取不增加角色",
+    "出战模型与动作",
+    "断网保留角色",
+    "转出后拒绝出战",
+    "保留培养纪念",
+    "读档不恢复权限",
+    "原持有者无法重领",
+    "新持有者领取",
+    "八枚实卡独立领取与出战核验"
+  ]
 }

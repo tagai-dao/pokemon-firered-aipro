@@ -235,7 +235,7 @@ class AnimSprite extends TextureRect:
 	func _init() -> void :
 		expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func set_species(sp: String, shiny: = false) -> void :
@@ -767,7 +767,7 @@ class PartyRail extends Control:
 		size = ClubUi.RAIL.size
 		custom_minimum_size = size
 		mouse_filter = Control.MOUSE_FILTER_STOP
-		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		ClubUi.tapped(self, _tap)
 
 

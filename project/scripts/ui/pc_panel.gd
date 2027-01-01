@@ -142,7 +142,7 @@ class PmdCanvas extends Control:
 
 	func _init() -> void :
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		set_process(true)
 
 	func _process(_delta: float) -> void :
@@ -157,6 +157,13 @@ class PmdCanvas extends Control:
 			return
 
 		var species: = String(mon.art_species)
+		var portrait := PokemonSprites.model_portrait(species, mon.shiny)
+		if portrait != null:
+			var side := maxf(4.0, minf(size.x, size.y) - 3.0)
+			var at := (size - Vector2.ONE * side) * 0.5
+			last_h = roundi(side)
+			draw_texture_rect(portrait, Rect2(at, Vector2.ONE * side), false, tint)
+			return
 		var d: Dictionary = PokemonSprites.pmd_ui(species, mon.shiny)
 		if not d.is_empty():
 			var used: Rect2i = d.used
@@ -262,7 +269,7 @@ func _ready() -> void :
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	UiKit.setup_input()
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	visible = false
 	_build()
 	UiKit.connect_version(_on_version)

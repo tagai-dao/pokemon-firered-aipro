@@ -1,6 +1,13 @@
 # Pokémon FireRed AIPRO · 场景重制开发版
 
-本地重制版 **v0.2.0** ，已接入冠军之路推石机关、石英高原、往返列车、16 人联盟赛及名人堂、发电厂电力机关、水上教学和城镇地图。角色、宝可梦、跟随、对战和新增名人堂沿用 AIPRO 的 3D 模型；新 NPC 复用同风格角色。旧三槽存档继续使用原路径和格式。恢复记录、范围和验证见。
+当前本机版本为 **v0.2.22**。可从[正式游戏](正式游戏.command)、[完整 Web](浏览器试玩.command) 或 [Studio 分包](Studio分包试玩.command) 进入已构建的本机游戏。构建输出不纳入版本控制。
+
+- [v0.2.21 账号、交易、PvP、高光和场景切换验收](docs/coast/local-sync/0.2.21/README.md)
+- [v0.2.22 伙伴显示及 Web 与 Studio 验收](docs/coast/local-sync/0.2.22/README.md) · [151 种模型头像](docs/coast/local-sync/0.2.22/kanto.png)
+
+## 版本沿革
+
+早期的本地重制版 **v0.2.0**，已接入冠军之路推石机关、石英高原、往返列车、16 人联盟赛及名人堂、发电厂电力机关、水上教学和城镇地图。角色、宝可梦、跟随、对战和新增名人堂沿用 AIPRO 的 3D 模型；新 NPC 复用同风格角色。旧三槽存档继续使用原路径和格式。恢复记录、范围和验证见 [0.7.2 升级说明](docs/upstream-0.7.2.md)。
 
 v0.1.1 曾加入 23 号道路、联盟关卡、常青市和尼比市的新住宅、六名训练家、三个存档槽、异色宝可梦和第二套招式配置。v0.1.0 的单槽存档在第一个槽位读取。
 
@@ -33,9 +40,9 @@ v0.1.1 曾加入 23 号道路、联盟关卡、常青市和尼比市的新住宅
 
 ## 复测
 
-TagClaw 右侧预览使用根目录的 `npm run dev`。首次启动会用 Godot 4.7.1 和同版本的 Web 导出模板构建 `dist/`。改动游戏后可运行 `npm run build` 刷新预览资源。如果 Godot 不在 PATH 或 macOS 的 Applications 目录，可以把 `GODOT` 设为其可执行文件的路径。
+TagClaw 右侧预览使用根目录的 `npm run dev`。它读取 `dist-preview/`。改动游戏后可用 `npm run build:preview` 重新构建本机预览，依赖 Godot 4.7.1 和同版本的 Web 导出模板。项目已指定本机 Studio 包时，`npm run build` 校验 `dist/` 与该目录的一致性。如果 Godot 不在 PATH 或 macOS 的 Applications 目录，可以把 `GODOT` 设为其可执行文件的路径。
 
-`verification/interior_rooms.gd` 逐个加载 213 个室内场景文件并执行场景初始化。`verification/remaster_assets.gd` 另有进化两种形态、骑车及游泳模型、训练家卡和联盟门的专项检查。
+`verification/interior_rooms.gd` 逐个加载 334 个室内场景文件并执行场景初始化。`verification/remaster_assets.gd` 另有进化两种形态、骑车及游泳模型、训练家卡和联盟门的专项检查。
 
 导入和浏览器导出使用 Godot 4.7.1。可用 `godot --headless --path project --editor --import` 与 `godot --headless --path project --export-release 'Web Local'`。测试 `verification/route1.gd` 对照固定波波遭遇，`verification/pallet_lab.gd` 复测原版研究所门点，`verification/remaster_flow.gd` 复测拉普拉斯尾流和华蓝道馆开战。用 `verification/checkpoint_parity.gd` 分别运行原版和重制版，已核对 17 个检查点的位置、队伍、背包、金钱和剧情旗标。`verification/story_continuity.gd` 会实际经过拦路触发区，再连续走到领取图鉴。通过 `-- red models` 或 `-- green models` 逐帧检查主角，原版运行时省略 `models`。追加 `route3` 会继续实走 2 号道路、常青森林南北门和尼比市，完成道馆两场战斗并走到 3 号道路。测试跳过沿途可选训练家战，使用原版调试接口控制战斗。男女主角和基线均已通过。`verification/night_prologue.gd` 单独验证梦幻绕飞和卧室换场。`verification/remaster_assets.gd` 验证研究所陈设、道馆外观、角色模型和图鉴预览。用 Blender 后台运行 `blender -b --python art/build_characters.py` 可重建训练家和 NPC 模型。
 
@@ -66,12 +73,12 @@ TagClaw 右侧预览使用根目录的 `npm run dev`。首次启动会用 Godot 
 
 ### Studio 按需加载构建
 
-Studio 发布使用 `tagclawgame.json` 中的 `nativeRelease.directory`，当前为 `dist-streamed`。不要再直接发布包含完整 `index.pck` 的原始导出目录。
+Studio 读取 `tagclawgame.json` 中的 `nativeRelease.directory`。该目录和本机 `dist/` 都使用按需加载的分包。`web/` 单独存放可离线启动的完整 Web 导出。
 
-先使用 `server/export-web.py` 导出经过纹理压缩和地图数据整理的 Web 版本，再运行：
+先使用 `server/export-web.py` 导出经过纹理压缩和地图数据整理的 Web 版本。用以下命令准备新的本机 Studio 目录。
 
 ```sh
-node server/prepare-native.mjs /path/to/web-export dist-streamed
+node server/prepare-native.mjs /path/to/web-export /path/to/empty-studio-folder
 ```
 
 输出目录必须为空。更新时使用新的输出目录，验证后再调整 `nativeRelease.directory`，避免旧分包混入新版本。脚本不会修改输入的完整导出。

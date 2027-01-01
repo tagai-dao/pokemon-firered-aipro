@@ -3,6 +3,78 @@ import assert from 'node:assert/strict';
 import {builds} from './build-manifest.mjs';
 const [release]=Object.keys(builds);
 import worker, {exchangePlayIdentity, GameState} from './worker.mjs';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {officialTrial} from './official-trial.mjs';
+import {trialWeek} from './trial-shadow.mjs';
+
+async function trialFixture(t, onFetch = () => {}) {
+    const sqlite = new DatabaseSync(':memory:');
+    t.after(() => sqlite.close());
+    for (const file of ['0004_official_trial.sql','0006_trial_shadow.sql'])
+        sqlite.exec(readFileSync(new URL('./migrations/' + file, import.meta.url), 'utf8'));
+    const player = 'a'.repeat(64), wallet = '0x' + 'ab'.repeat(20), now = Date.now();
+    const insert = sqlite.prepare("INSERT INTO official_runs(id,player,event,rules,seed,opened,outcome) VALUES(?,?,'cerulean-practice-v1',1,0,?,'loss')");
+    const db = {
+        prepare(sql) { return {bind(...args) { const statement = sqlite.prepare(sql); return {
+            first() { return statement.get(...args); },
+            run() { return {meta:statement.run(...args)}; },
+        }; }}; },
+        async batch(statements) {
+            sqlite.exec('BEGIN');
+            try { const result = statements.map(statement => statement.run()); sqlite.exec('COMMIT'); return result; }
+            catch (error) { sqlite.exec('ROLLBACK'); throw error; }
+        },
+    };
+    t.mock.method(globalThis, 'fetch', async (_url, options) => {
+        const {method,params} = JSON.parse(options.body);
+        if (method === 'eth_chainId') onFetch({sqlite,player,wallet,now});
+        const word = n => BigInt(n).toString(16).padStart(64,'0');
+        const result = {eth_chainId:'0x38',eth_getBlockByNumber:{number:'0x123',hash:'0x'+'e'.repeat(64)},
+            eth_call: params?.[0]?.data?.startsWith('0x70a08231') ? '0x'+word(1) : '0x'+word(32)+word(1)+word(1)}[method];
+        return Response.json({result});
+    });
+    const requireValue = (value, status = 422, error = 'invalid_data') => {
+        if (!value) throw Object.assign(new Error(error), {status});
+    };
+    return {sqlite,player,wallet,now,insert,start:()=>officialTrial(db,{action:'start_shadow'},player,requireValue,wallet,{})};
+}
+
+test('reward duel respects the hourly limit and binds below it', async t => {
+    const {sqlite,player,now,insert,start} = await trialFixture(t);
+    for (let i = 0; i < 60; i++) insert.run(crypto.randomUUID(), player, now);
+    await assert.rejects(start(),
+        {status:429,message:'try_later'});
+    assert.equal(sqlite.prepare('SELECT count(*) AS n FROM trial_shadow_runs').get().n,0);
+    assert.equal(sqlite.prepare('SELECT count(*) AS n FROM trial_shadow_entries').get().n,0);
+    sqlite.prepare('DELETE FROM official_runs WHERE id=(SELECT id FROM official_runs LIMIT 1)').run();
+    const run = await start();
+    assert.equal(run.outcome,'active');
+    assert.equal(sqlite.prepare('SELECT run FROM trial_shadow_runs').get().run,run.id);
+});
+
+test('reward duel rejects a practice run created during admission', async t => {
+    let inserted = false;
+    const {sqlite,start} = await trialFixture(t, ({sqlite,player,now}) => {
+        if (inserted) return;
+        inserted = true;
+        sqlite.prepare("INSERT INTO official_runs(id,player,event,rules,seed,opened) VALUES(?,?,'cerulean-practice-v1',1,0,?)").run(crypto.randomUUID(),player,now);
+    });
+    await assert.rejects(start(),{status:409,message:'finish_current_practice'});
+    assert.equal(sqlite.prepare('SELECT count(*) AS n FROM trial_shadow_runs').get().n,0);
+});
+
+test('reward duel rolls back when the wallet is bound during admission', async t => {
+    let inserted = false;
+    const {sqlite,start} = await trialFixture(t, ({sqlite,wallet}) => {
+        if (inserted) return;
+        inserted = true;
+        sqlite.prepare('INSERT INTO trial_shadow_entries VALUES(?,?,?,?)').run(trialWeek(),'b'.repeat(64),wallet,'1');
+    });
+    await assert.rejects(start(),{status:409,message:'shadow_binding_conflict'});
+    assert.equal(sqlite.prepare("SELECT count(*) AS n FROM official_runs WHERE outcome='active'").get().n,0);
+    assert.equal(sqlite.prepare('SELECT count(*) AS n FROM trial_shadow_runs').get().n,0);
+});
 
 test('login binds the redirect to the originating browser, and two players exchange room data', async (t) => {
     const states = new Map();

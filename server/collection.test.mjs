@@ -109,3 +109,75 @@ test('a checkout-only address cannot establish collection ownership', async () =
         () => assert.fail('unverified wallet reached request processing'), (_, status) => status);
     assert.equal(response, 401);
 });
+
+test('reviewed models require exact token, vault and edition and cannot cross cards',async()=>{
+    const rows=JSON.parse(readFileSync(new URL('../verification/renaiss/batch-01.json',import.meta.url)));
+    for(const row of rows){
+        const meta={...sample(row.id),name:row.name,attributes:Object.entries({
+            Set:row.set,Year:row.year,'Card Number':row.number,Status:'IN_VAULT'
+        }).map(([trait_type,value])=>({trait_type,value}))};
+        const card=identifyCard(meta,row.id);
+        assert.equal(card.species,row.species);
+        assert.equal(card.edition,'prism');
+        assert.equal(identifyCard({...meta,name:'other'},row.id).edition,undefined);
+        assert.equal(identifyCard({...meta,token_info:sample('1').token_info},'1').edition,undefined);
+        meta.attributes.at(-1).value='REDEEMED';
+        assert.equal(identifyCard(meta,row.id).edition,undefined);
+    }
+});
+
+test('a visual approval cannot grant role or battle without a matching project rule',async()=>{
+    const row={id:'98765432101234',species:'Eevee'};
+    const wallet='0x'+'5'.repeat(40);
+    const head={number:'0x20',hash:'0x'+'a'.repeat(64)};
+    const read=(_,fn)=>fn(head,async(address,data)=>{
+        assert.equal(address,contract);
+        return data.startsWith('0x70a08231')?'0x1':'0x'+BigInt(row.id).toString(16);
+    },null,null,async(method,params)=>{
+        if(method==='eth_chainId')return '0x38';
+        if(method==='eth_getBlockByNumber')return head;
+        assert.equal(method,'eth_call');
+        assert.equal(params[0].to,contract);
+        assert.equal(params[0].data,'0x6352211e'+BigInt(row.id).toString(16).padStart(64,'0'));
+        return '0x'+wallet.slice(2).padStart(64,'0');
+    });
+    const call=op=>collection(new Request(origin,{method:'POST',headers:{Origin:origin}}),
+        {GAME_ORIGIN:origin},{wallet,player:'qa'},async()=>({op,id:row.id,trainer:'RED',slot:0}),
+        (data,status)=>({data,status}),read,async id=>({id,species:row.species,edition:'prism'}));
+    const list=await call('list');
+    assert.equal(list.data.cards[0].previewOnly,true);
+    assert.equal((await call('claim')).status,422);
+});
+
+test('draft previews cannot populate edition or species used for grants', async()=>{
+    const {candidatePreview}=await import('./renaiss-reviewed.mjs');
+    const meta=sample('24');
+    meta.token_info.proof_of_integrity={fingerprint:'Pokémon | sample'};
+    meta.attributes[0].value='Pokémon Test';
+    meta.name='Pokémon Test 75 Charizard ex';
+    const preview=()=>candidatePreview(meta,identifyCard(meta,'24'));
+    const model=await preview();
+    assert.equal(model.previewSpecies,'Charizard');
+    assert.equal(model.suggested,false);
+    assert.equal(model.edition,undefined);
+    assert.equal(model.species,undefined);
+    meta.name='Pokémon Test 75 Energy';
+    const companion=await preview();
+    assert.equal(companion.suggested,true);
+    assert.deepEqual(companion,await preview());
+    assert.equal(companion.edition,undefined);
+    meta.token_info.proof_of_integrity.fingerprint='One Piece | sample';
+    assert.equal((await preview()).previewSpecies,undefined);
+    meta.token_info.proof_of_integrity.fingerprint='Pokémon | sample';
+    meta.attributes.at(-1).value='REDEEMED';
+    assert.equal((await preview()).previewSpecies,undefined);
+});
+
+test('non-string session wallets are rejected before processing a card request', async () => {
+    const req = new Request(origin, {method:'POST', headers:{Origin:origin}});
+    for (const wallet of [123, {}, ['0x'+'1'.repeat(40)]]) {
+        const response = await collection(req, {GAME_ORIGIN:origin}, {player:'qa',wallet},
+            () => assert.fail('malformed wallet reached processing'), (_,status) => status);
+        assert.equal(response,401);
+    }
+});
