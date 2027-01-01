@@ -25,7 +25,11 @@ test('one claim per continuous holder, including a finalized round trip between 
     assert.deepEqual(one,two);
     const mon={card_epoch:first.epoch,card_revision:1,species:'Mew',level:35,xp:42875,moves:['pound'],moves2:[],ivs:{},evs:{},meal_buff:{}};
     const save={epoch:first.epoch,revision:1,mon};
-    assert.equal((await call('save',save)).accepted,true);
+    const saved = await call('save',save);
+    assert.equal(saved.accepted,true);
+    assert.equal(saved.revision,2);
+    assert.equal(saved.mon.card_revision,saved.revision);
+    assert.equal((await call('status')).mon.card_revision,saved.revision);
     assert.equal((await call('save',{...save,mon:{...mon,level:5}})).mon.level,35);
     offline=true;
     assert.equal((await call('tick')).error,'unavailable');

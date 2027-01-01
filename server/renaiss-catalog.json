@@ -1,0 +1,6968 @@
+{
+ "Pokémon Base Set|10|Mewtwo": [
+  "en",
+  "base1-10",
+  150,
+  "Mewtwo"
+ ],
+ "Pokémon Base Set|11|Nidoking": [
+  "en",
+  "base1-11",
+  34,
+  "Nidoking"
+ ],
+ "Pokémon Base Set|12|Ninetales": [
+  "en",
+  "base1-12",
+  38,
+  "Ninetales"
+ ],
+ "Pokémon Base Set|13|Poliwrath": [
+  "en",
+  "base1-13",
+  62,
+  "Poliwrath"
+ ],
+ "Pokémon Base Set|14|Raichu": [
+  "en",
+  "base1-14",
+  26,
+  "Raichu"
+ ],
+ "Pokémon Base Set|15|Venusaur": [
+  "en",
+  "base1-15",
+  3,
+  "Venusaur"
+ ],
+ "Pokémon Base Set|16|Zapdos": [
+  "en",
+  "base1-16",
+  145,
+  "Zapdos"
+ ],
+ "Pokémon Base Set|1|Alakazam": [
+  "en",
+  "base1-1",
+  65,
+  "Alakazam"
+ ],
+ "Pokémon Base Set|24|Charmeleon": [
+  "en",
+  "base1-24",
+  5,
+  "Charmeleon"
+ ],
+ "Pokémon Base Set|26|Dratini": [
+  "en",
+  "base1-26",
+  147,
+  "Dratini"
+ ],
+ "Pokémon Base Set|27|Farfetch'd": [
+  "en",
+  "base1-27",
+  83,
+  "Farfetch’d"
+ ],
+ "Pokémon Base Set|2|Blastoise": [
+  "en",
+  "base1-2",
+  9,
+  "Blastoise"
+ ],
+ "Pokémon Base Set|30|Ivysaur": [
+  "en",
+  "base1-30",
+  2,
+  "Ivysaur"
+ ],
+ "Pokémon Base Set|35|Magikarp": [
+  "en",
+  "base1-35",
+  129,
+  "Magikarp"
+ ],
+ "Pokémon Base Set|3|Chansey": [
+  "en",
+  "base1-3",
+  113,
+  "Chansey"
+ ],
+ "Pokémon Base Set|42|Wartortle": [
+  "en",
+  "base1-42",
+  8,
+  "Wartortle"
+ ],
+ "Pokémon Base Set|47|Diglett": [
+  "en",
+  "base1-47",
+  50,
+  "Diglett"
+ ],
+ "Pokémon Base Set|4|Charizard": [
+  "en",
+  "base1-4",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Base Set|50|Gastly": [
+  "en",
+  "base1-50",
+  92,
+  "Gastly"
+ ],
+ "Pokémon Base Set|57|Pidgey": [
+  "en",
+  "base1-57",
+  16,
+  "Pidgey"
+ ],
+ "Pokémon Base Set|58|Pikachu": [
+  "en",
+  "base1-58",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Base Set|5|Clefairy": [
+  "en",
+  "base1-5",
+  35,
+  "Clefairy"
+ ],
+ "Pokémon Base Set|63|Squirtle": [
+  "en",
+  "base1-63",
+  7,
+  "Squirtle"
+ ],
+ "Pokémon Base Set|65|Staryu": [
+  "en",
+  "base1-65",
+  120,
+  "Staryu"
+ ],
+ "Pokémon Base Set|67|Voltorb": [
+  "en",
+  "base1-67",
+  100,
+  "Voltorb"
+ ],
+ "Pokémon Base Set|6|Gyarados": [
+  "en",
+  "base1-6",
+  130,
+  "Gyarados"
+ ],
+ "Pokémon Base Set|8|Machamp": [
+  "en",
+  "base1-8",
+  68,
+  "Machamp"
+ ],
+ "Pokémon Base Set|9|Magneton": [
+  "en",
+  "base1-9",
+  82,
+  "Magneton"
+ ],
+ "Pokémon Fossil|10|Lapras": [
+  "en",
+  "base3-10",
+  131,
+  "Lapras"
+ ],
+ "Pokémon Fossil|11|Magneton": [
+  "en",
+  "base3-11",
+  82,
+  "Magneton"
+ ],
+ "Pokémon Fossil|12|Moltres": [
+  "en",
+  "base3-12",
+  146,
+  "Moltres"
+ ],
+ "Pokémon Fossil|15|Zapdos": [
+  "en",
+  "base3-15",
+  145,
+  "Zapdos"
+ ],
+ "Pokémon Fossil|19|Dragonite": [
+  "en",
+  "base3-19",
+  149,
+  "Dragonite"
+ ],
+ "Pokémon Fossil|1|Aerodactyl": [
+  "en",
+  "base3-1",
+  142,
+  "Aerodactyl"
+ ],
+ "Pokémon Fossil|2|Articuno": [
+  "en",
+  "base3-2",
+  144,
+  "Articuno"
+ ],
+ "Pokémon Fossil|35|Golduck": [
+  "en",
+  "base3-35",
+  55,
+  "Golduck"
+ ],
+ "Pokémon Fossil|3|Ditto": [
+  "en",
+  "base3-3",
+  132,
+  "Ditto"
+ ],
+ "Pokémon Fossil|4|Dragonite": [
+  "en",
+  "base3-4",
+  149,
+  "Dragonite"
+ ],
+ "Pokémon Fossil|50|Kabuto": [
+  "en",
+  "base3-50",
+  140,
+  "Kabuto"
+ ],
+ "Pokémon Fossil|51|Krabby": [
+  "en",
+  "base3-51",
+  98,
+  "Krabby"
+ ],
+ "Pokémon Fossil|6|Haunter": [
+  "en",
+  "base3-6",
+  93,
+  "Haunter"
+ ],
+ "Pokémon Fossil|7|Hitmonlee": [
+  "en",
+  "base3-7",
+  106,
+  "Hitmonlee"
+ ],
+ "Pokémon Fossil|8|Hypno": [
+  "en",
+  "base3-8",
+  97,
+  "Hypno"
+ ],
+ "Pokémon Fossil|9|Kabutops": [
+  "en",
+  "base3-9",
+  141,
+  "Kabutops"
+ ],
+ "Pokémon Japanese CP2-Legendary Holo Collection|005|Palkia": [
+  "ja",
+  "CP2-005",
+  484,
+  "Palkia"
+ ],
+ "Pokémon Japanese CP2-Legendary Holo Collection|011|Wobbuffet": [
+  "ja",
+  "CP2-011",
+  202,
+  "Wobbuffet"
+ ],
+ "Pokémon Japanese CP2-Legendary Holo Collection|018|Latias": [
+  "ja",
+  "CP2-018",
+  380,
+  "Latias"
+ ],
+ "Pokémon Japanese CP2-Legendary Holo Collection|019|Latios": [
+  "ja",
+  "CP2-019",
+  381,
+  "Latios"
+ ],
+ "Pokémon Japanese CP2-Legendary Holo Collection|17|Dialga": [
+  "ja",
+  "CP2-017",
+  483,
+  "Dialga"
+ ],
+ "Pokémon Japanese CP2-Legendary Holo Collection|2|Reshiram": [
+  "ja",
+  "CP2-002",
+  643,
+  "Reshiram"
+ ],
+ "Pokémon Japanese CP2-Legendary Holo Collection|6|Froakie": [
+  "ja",
+  "CP2-006",
+  656,
+  "Froakie"
+ ],
+ "Pokémon Japanese CP2-Legendary Holo Collection|7|Frogadier": [
+  "ja",
+  "CP2-007",
+  657,
+  "Frogadier"
+ ],
+ "Pokémon Japanese CP2-Legendary Holo Collection|8|Pikachu-EX": [
+  "ja",
+  "CP2-008",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese E1-Base Expansion Pack|7|Ponyta": [
+  "ja",
+  "E1-007",
+  77,
+  "Ponyta"
+ ],
+ "Pokémon Japanese E3-Wind from the Sea|042|Kingdra": [
+  "ja",
+  "E3-042",
+  230,
+  "Kingdra"
+ ],
+ "Pokémon Japanese M-P-Mega Promotional Cards|17|Sprigatito": [
+  "ja",
+  "M-P-017",
+  906,
+  "Sprigatito"
+ ],
+ "Pokémon Japanese M-P-Mega Promotional Cards|18|Fuecoco": [
+  "ja",
+  "M-P-018",
+  909,
+  "Fuecoco"
+ ],
+ "Pokémon Japanese M-P-Mega Promotional Cards|19|Quaxly": [
+  "ja",
+  "M-P-019",
+  912,
+  "Quaxly"
+ ],
+ "Pokémon Japanese M-P-Mega Promotional Cards|20|Pikachu": [
+  "ja",
+  "M-P-020",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M-P-Mega Promotional Cards|21|Ralts": [
+  "ja",
+  "M-P-021",
+  280,
+  "Ralts"
+ ],
+ "Pokémon Japanese M-P-Mega Promotional Cards|22|Riolu": [
+  "ja",
+  "M-P-022",
+  447,
+  "Riolu"
+ ],
+ "Pokémon Japanese M1L-Mega Brave|64|Bulbasaur": [
+  "ja",
+  "M1L-064",
+  1,
+  "Bulbasaur"
+ ],
+ "Pokémon Japanese M1L-Mega Brave|66|Exeggutor": [
+  "ja",
+  "M1L-066",
+  103,
+  "Exeggutor"
+ ],
+ "Pokémon Japanese M1L-Mega Brave|67|Vulpix": [
+  "ja",
+  "M1L-067",
+  37,
+  "Vulpix"
+ ],
+ "Pokémon Japanese M1L-Mega Brave|68|Riolu": [
+  "ja",
+  "M1L-068",
+  447,
+  "Riolu"
+ ],
+ "Pokémon Japanese M1L-Mega Brave|69|Marshadow": [
+  "ja",
+  "M1L-069",
+  802,
+  "Marshadow"
+ ],
+ "Pokémon Japanese M1L-Mega Brave|70|Garganacl": [
+  "ja",
+  "M1L-070",
+  934,
+  "Garganacl"
+ ],
+ "Pokémon Japanese M1L-Mega Brave|71|Spiritomb": [
+  "ja",
+  "M1L-071",
+  442,
+  "Spiritomb"
+ ],
+ "Pokémon Japanese M1L-Mega Brave|72|Shroodle": [
+  "ja",
+  "M1L-072",
+  944,
+  "Shroodle"
+ ],
+ "Pokémon Japanese M1L-Mega Brave|73|Steelix": [
+  "ja",
+  "M1L-073",
+  208,
+  "Steelix"
+ ],
+ "Pokémon Japanese M1L-Mega Brave|74|Spearow": [
+  "ja",
+  "M1L-074",
+  21,
+  "Spearow"
+ ],
+ "Pokémon Japanese M1L-Mega Brave|75|Gumshoos": [
+  "ja",
+  "M1L-075",
+  735,
+  "Gumshoos"
+ ],
+ "Pokémon Japanese M1S-Mega Symphonia|64|Shuckle": [
+  "ja",
+  "M1S-064",
+  213,
+  "Shuckle"
+ ],
+ "Pokémon Japanese M1S-Mega Symphonia|65|Ninjask": [
+  "ja",
+  "M1S-065",
+  291,
+  "Ninjask"
+ ],
+ "Pokémon Japanese M1S-Mega Symphonia|66|Litleo": [
+  "ja",
+  "M1S-066",
+  667,
+  "Litleo"
+ ],
+ "Pokémon Japanese M1S-Mega Symphonia|67|Snover": [
+  "ja",
+  "M1S-067",
+  459,
+  "Snover"
+ ],
+ "Pokémon Japanese M1S-Mega Symphonia|68|Clawitzer": [
+  "ja",
+  "M1S-068",
+  693,
+  "Clawitzer"
+ ],
+ "Pokémon Japanese M1S-Mega Symphonia|69|Inteleon": [
+  "ja",
+  "M1S-069",
+  818,
+  "Inteleon"
+ ],
+ "Pokémon Japanese M1S-Mega Symphonia|70|Helioptile": [
+  "ja",
+  "M1S-070",
+  694,
+  "Helioptile"
+ ],
+ "Pokémon Japanese M1S-Mega Symphonia|71|Alakazam": [
+  "ja",
+  "M1S-071",
+  65,
+  "Alakazam"
+ ],
+ "Pokémon Japanese M1S-Mega Symphonia|72|Shedinja": [
+  "ja",
+  "M1S-072",
+  292,
+  "Shedinja"
+ ],
+ "Pokémon Japanese M1S-Mega Symphonia|73|Houndstone": [
+  "ja",
+  "M1S-073",
+  972,
+  "Houndstone"
+ ],
+ "Pokémon Japanese M1S-Mega Symphonia|74|Delibird": [
+  "ja",
+  "M1S-074",
+  225,
+  "Delibird"
+ ],
+ "Pokémon Japanese M1S-Mega Symphonia|75|Stufful": [
+  "ja",
+  "M1S-075",
+  759,
+  "Stufful"
+ ],
+ "Pokémon Japanese M2-Inferno X|086|Yamper": [
+  "ja",
+  "M2-086",
+  835,
+  "Yamper"
+ ],
+ "Pokémon Japanese M2-Inferno X|111|Oricorio ex": [
+  "ja",
+  "M2-111",
+  741,
+  "Oricorio"
+ ],
+ "Pokémon Japanese M2-Inferno X|112|Rotom ex": [
+  "ja",
+  "M2-112",
+  479,
+  "Rotom"
+ ],
+ "Pokémon Japanese M2-Inferno X|81|Ludicolo": [
+  "ja",
+  "M2-081",
+  272,
+  "Ludicolo"
+ ],
+ "Pokémon Japanese M2-Inferno X|82|Nymble": [
+  "ja",
+  "M2-082",
+  919,
+  "Nymble"
+ ],
+ "Pokémon Japanese M2-Inferno X|83|Charcadet": [
+  "ja",
+  "M2-083",
+  935,
+  "Charcadet"
+ ],
+ "Pokémon Japanese M2-Inferno X|84|Dewgong": [
+  "ja",
+  "M2-084",
+  87,
+  "Dewgong"
+ ],
+ "Pokémon Japanese M2-Inferno X|85|Piplup": [
+  "ja",
+  "M2-085",
+  393,
+  "Piplup"
+ ],
+ "Pokémon Japanese M2-Inferno X|87|Zacian": [
+  "ja",
+  "M2-087",
+  888,
+  "Zacian"
+ ],
+ "Pokémon Japanese M2-Inferno X|88|Flygon": [
+  "ja",
+  "M2-088",
+  330,
+  "Flygon"
+ ],
+ "Pokémon Japanese M2-Inferno X|89|Toxtricity": [
+  "ja",
+  "M2-089",
+  849,
+  "Toxtricity"
+ ],
+ "Pokémon Japanese M2-Inferno X|90|Togedemaru": [
+  "ja",
+  "M2-090",
+  777,
+  "Togedemaru"
+ ],
+ "Pokémon Japanese M2-Inferno X|91|Wigglytuff": [
+  "ja",
+  "M2-091",
+  40,
+  "Wigglytuff"
+ ],
+ "Pokémon Japanese M2-Inferno X|92|Ambipom": [
+  "ja",
+  "M2-092",
+  424,
+  "Ambipom"
+ ],
+ "Pokémon Japanese M2-Inferno X|95|Oricorio ex": [
+  "ja",
+  "M2-095",
+  741,
+  "Oricorio"
+ ],
+ "Pokémon Japanese M2-Inferno X|99|Empoleon ex": [
+  "ja",
+  "M2-099",
+  395,
+  "Empoleon"
+ ],
+ "Pokémon Japanese M2A-Mega Dream ex|194|Beautifly": [
+  "ja",
+  "M2a-194",
+  267,
+  "Beautifly"
+ ],
+ "Pokémon Japanese M2A-Mega Dream ex|195|Dustox": [
+  "ja",
+  "M2a-195",
+  269,
+  "Dustox"
+ ],
+ "Pokémon Japanese M2A-Mega Dream ex|196|Budew": [
+  "ja",
+  "M2a-196",
+  406,
+  "Budew"
+ ],
+ "Pokémon Japanese M2A-Mega Dream ex|198|Numel": [
+  "ja",
+  "M2a-198",
+  322,
+  "Numel"
+ ],
+ "Pokémon Japanese M2A-Mega Dream ex|199|Psyduck": [
+  "ja",
+  "M2a-199",
+  54,
+  "Psyduck"
+ ],
+ "Pokémon Japanese M2A-Mega Dream ex|200|Snorunt": [
+  "ja",
+  "M2a-200",
+  361,
+  "Snorunt"
+ ],
+ "Pokémon Japanese M2A-Mega Dream ex|201|Heliolisk": [
+  "ja",
+  "M2a-201",
+  695,
+  "Heliolisk"
+ ],
+ "Pokémon Japanese M2A-Mega Dream ex|202|Misdreavus": [
+  "ja",
+  "M2a-202",
+  200,
+  "Misdreavus"
+ ],
+ "Pokémon Japanese M2A-Mega Dream ex|203|Togekiss": [
+  "ja",
+  "M2a-203",
+  468,
+  "Togekiss"
+ ],
+ "Pokémon Japanese M2A-Mega Dream ex|207|Medicham": [
+  "ja",
+  "M2a-207",
+  308,
+  "Medicham"
+ ],
+ "Pokémon Japanese M2A-Mega Dream ex|211|Dreepy": [
+  "ja",
+  "M2a-211",
+  885,
+  "Dreepy"
+ ],
+ "Pokémon Japanese M2A-Mega Dream ex|212|Drakloak": [
+  "ja",
+  "M2a-212",
+  886,
+  "Drakloak"
+ ],
+ "Pokémon Japanese M2A-Mega Dream ex|234|Pikachu ex": [
+  "ja",
+  "M2a-234",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M2A-Mega Dream ex|244|Fezandipiti ex": [
+  "ja",
+  "M2a-244",
+  1016,
+  "Fezandipiti"
+ ],
+ "Pokémon Japanese M2A-Mega Dream ex|44|Pikachu ex": [
+  "ja",
+  "M2a-044",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M3-Nihil Zero|114|Meowth ex": [
+  "ja",
+  "M3-114",
+  52,
+  "Meowth"
+ ],
+ "Pokémon Japanese M3-Nihil Zero|81|Spewpa": [
+  "ja",
+  "M3-081",
+  665,
+  "Spewpa"
+ ],
+ "Pokémon Japanese M3-Nihil Zero|82|Rowlet": [
+  "ja",
+  "M3-082",
+  722,
+  "Rowlet"
+ ],
+ "Pokémon Japanese M3-Nihil Zero|83|Talonflame": [
+  "ja",
+  "M3-083",
+  663,
+  "Talonflame"
+ ],
+ "Pokémon Japanese M3-Nihil Zero|84|Aurorus": [
+  "ja",
+  "M3-084",
+  699,
+  "Aurorus"
+ ],
+ "Pokémon Japanese M3-Nihil Zero|85|Dedenne": [
+  "ja",
+  "M3-085",
+  702,
+  "Dedenne"
+ ],
+ "Pokémon Japanese M3-Nihil Zero|86|Clefairy": [
+  "ja",
+  "M3-086",
+  35,
+  "Clefairy"
+ ],
+ "Pokémon Japanese M3-Nihil Zero|87|Espurr": [
+  "ja",
+  "M3-087",
+  677,
+  "Espurr"
+ ],
+ "Pokémon Japanese M3-Nihil Zero|88|Probopass": [
+  "ja",
+  "M3-088",
+  476,
+  "Probopass"
+ ],
+ "Pokémon Japanese M3-Nihil Zero|89|Tyrunt": [
+  "ja",
+  "M3-089",
+  696,
+  "Tyrunt"
+ ],
+ "Pokémon Japanese M3-Nihil Zero|90|Drapion": [
+  "ja",
+  "M3-090",
+  452,
+  "Drapion"
+ ],
+ "Pokémon Japanese M3-Nihil Zero|91|Doublade": [
+  "ja",
+  "M3-091",
+  680,
+  "Doublade"
+ ],
+ "Pokémon Japanese M3-Nihil Zero|92|Raticate": [
+  "ja",
+  "M3-092",
+  20,
+  "Raticate"
+ ],
+ "Pokémon Japanese M4-Ninja Spinner|84|Chespin": [
+  "ja",
+  "M4-084",
+  650,
+  "Chespin"
+ ],
+ "Pokémon Japanese M4-Ninja Spinner|85|Fennekin": [
+  "ja",
+  "M4-085",
+  653,
+  "Fennekin"
+ ],
+ "Pokémon Japanese M4-Ninja Spinner|86|Froakie": [
+  "ja",
+  "M4-086",
+  656,
+  "Froakie"
+ ],
+ "Pokémon Japanese M4-Ninja Spinner|87|Frogadier": [
+  "ja",
+  "M4-087",
+  657,
+  "Frogadier"
+ ],
+ "Pokémon Japanese M4-Ninja Spinner|88|Ampharos": [
+  "ja",
+  "M4-088",
+  181,
+  "Ampharos"
+ ],
+ "Pokémon Japanese M4-Ninja Spinner|89|Xerneas": [
+  "ja",
+  "M4-089",
+  716,
+  "Xerneas"
+ ],
+ "Pokémon Japanese M4-Ninja Spinner|90|Claydol": [
+  "ja",
+  "M4-090",
+  344,
+  "Claydol"
+ ],
+ "Pokémon Japanese M4-Ninja Spinner|91|Crobat": [
+  "ja",
+  "M4-091",
+  169,
+  "Crobat"
+ ],
+ "Pokémon Japanese M4-Ninja Spinner|92|Metang": [
+  "ja",
+  "M4-092",
+  375,
+  "Metang"
+ ],
+ "Pokémon Japanese M4-Ninja Spinner|94|Tauros": [
+  "ja",
+  "M4-094",
+  128,
+  "Tauros"
+ ],
+ "Pokémon Japanese M4-Ninja Spinner|95|Watchog": [
+  "ja",
+  "M4-095",
+  505,
+  "Watchog"
+ ],
+ "Pokémon Japanese M5-Abyss Eye|85|Primarina": [
+  "ja",
+  "M5-085",
+  730,
+  "Primarina"
+ ],
+ "Pokémon Japanese M5-Abyss Eye|88|Dhelmise": [
+  "ja",
+  "M5-088",
+  781,
+  "Dhelmise"
+ ],
+ "Pokémon Japanese M5-Abyss Eye|90|Zarude": [
+  "ja",
+  "M5-090",
+  893,
+  "Zarude"
+ ],
+ "Pokémon Japanese M6-Storm Emeralda|80|Kyogre": [
+  "ja",
+  "M6-080",
+  382,
+  "Kyogre"
+ ],
+ "Pokémon Japanese M6-Storm Emeralda|84|Groudon": [
+  "ja",
+  "M6-084",
+  383,
+  "Groudon"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|106|Lapras": [
+  "ja",
+  "M6a-106",
+  131,
+  "Lapras"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|10|Slowpoke": [
+  "ja",
+  "M6a-010",
+  79,
+  "Slowpoke"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|110|Morpeko": [
+  "ja",
+  "M6a-110",
+  877,
+  "Morpeko"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|121|Ditto": [
+  "ja",
+  "M6a-121",
+  132,
+  "Ditto"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|124|Fuecoco  ex": [
+  "ja",
+  "M6a-124",
+  909,
+  "Fuecoco"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|126|Pikachu  ex": [
+  "ja",
+  "M6a-126",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|128|Mewtwo  ex": [
+  "ja",
+  "M6a-128",
+  150,
+  "Mewtwo"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|129|Mew  ex": [
+  "ja",
+  "M6a-129",
+  151,
+  "Mew"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|130|Sylveon  ex": [
+  "ja",
+  "M6a-130",
+  700,
+  "Sylveon"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|131|Gengar  ex": [
+  "ja",
+  "M6a-131",
+  94,
+  "Gengar"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|132|Jirachi  ex": [
+  "ja",
+  "M6a-132",
+  385,
+  "Jirachi"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|134|Mewtwo  ex": [
+  "ja",
+  "M6a-134",
+  150,
+  "Mewtwo"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|135|Mew  ex": [
+  "ja",
+  "M6a-135",
+  151,
+  "Mew"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|136|Pikachu": [
+  "ja",
+  "M6a-136",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|150|Gengar": [
+  "ja",
+  "M6a-150",
+  94,
+  "Gengar"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|163|Mew-VMAX": [
+  "ja",
+  "M6a-163",
+  151,
+  "Mew"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|165|Magikarp": [
+  "ja",
+  "M6a-165",
+  129,
+  "Magikarp"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|17|Pikachu": [
+  "ja",
+  "M6a-017",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|18|Pikachu": [
+  "ja",
+  "M6a-018",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|19|Pikachu": [
+  "ja",
+  "M6a-019",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|20|Pikachu": [
+  "ja",
+  "M6a-020",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|21|Pikachu": [
+  "ja",
+  "M6a-021",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|22|Pikachu": [
+  "ja",
+  "M6a-022",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|23|Pikachu": [
+  "ja",
+  "M6a-023",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|24|Pikachu": [
+  "ja",
+  "M6a-024",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|25|Pikachu": [
+  "ja",
+  "M6a-025",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|26|Pikachu": [
+  "ja",
+  "M6a-026",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|27|Pikachu": [
+  "ja",
+  "M6a-027",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|28|Pikachu": [
+  "ja",
+  "M6a-028",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|29|Pikachu": [
+  "ja",
+  "M6a-029",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|30|Pikachu": [
+  "ja",
+  "M6a-030",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|31|Pikachu": [
+  "ja",
+  "M6a-031",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|32|Pikachu": [
+  "ja",
+  "M6a-032",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|33|Pikachu": [
+  "ja",
+  "M6a-033",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|34|Pikachu": [
+  "ja",
+  "M6a-034",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|35|Pikachu": [
+  "ja",
+  "M6a-035",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|36|Pikachu": [
+  "ja",
+  "M6a-036",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|37|Pikachu": [
+  "ja",
+  "M6a-037",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|38|Pikachu": [
+  "ja",
+  "M6a-038",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|39|Pikachu": [
+  "ja",
+  "M6a-039",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|40|Pikachu": [
+  "ja",
+  "M6a-040",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|41|Pikachu": [
+  "ja",
+  "M6a-041",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|42|Pikachu": [
+  "ja",
+  "M6a-042",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|43|Pikachu": [
+  "ja",
+  "M6a-043",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|44|Pikachu": [
+  "ja",
+  "M6a-044",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|45|Pikachu": [
+  "ja",
+  "M6a-045",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|46|Pikachu": [
+  "ja",
+  "M6a-046",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|54|Mewtwo": [
+  "ja",
+  "M6a-054",
+  150,
+  "Mewtwo"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|56|Mew": [
+  "ja",
+  "M6a-056",
+  151,
+  "Mew"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|77|Umbreon": [
+  "ja",
+  "M6a-077",
+  197,
+  "Umbreon"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|85|Zacian": [
+  "ja",
+  "M6a-085",
+  888,
+  "Zacian"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|94|Eevee": [
+  "ja",
+  "M6a-094",
+  133,
+  "Eevee"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|95|Snorlax": [
+  "ja",
+  "M6a-095",
+  143,
+  "Snorlax"
+ ],
+ "Pokémon Japanese M6A-30th Celebration|97|Lugia": [
+  "ja",
+  "M6a-097",
+  249,
+  "Lugia"
+ ],
+ "Pokémon Japanese MBG-MEGA Starter Set Mega Gengar ex|22|Haunter": [
+  "ja",
+  "MBG-022",
+  93,
+  "Haunter"
+ ],
+ "Pokémon Japanese MC-Starter Decks 100 Battle Collection|225|Pikachu": [
+  "ja",
+  "MC-225",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese MC-Starter Decks 100 Battle Collection|749|Banette": [
+  "ja",
+  "MC-749",
+  354,
+  "Banette"
+ ],
+ "Pokémon Japanese MC-Starter Decks 100 Battle Collection|751|Hitmontop": [
+  "ja",
+  "MC-751",
+  237,
+  "Hitmontop"
+ ],
+ "Pokémon Japanese MC-Starter Decks 100 Battle Collection|753|Mightyena": [
+  "ja",
+  "MC-753",
+  262,
+  "Mightyena"
+ ],
+ "Pokémon Japanese MC-Starter Decks 100 Battle Collection|755|Eevee": [
+  "ja",
+  "MC-755",
+  133,
+  "Eevee"
+ ],
+ "Pokémon Japanese MC-Starter Decks 100 Battle Collection|764|Pikachu ex": [
+  "ja",
+  "MC-764",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese MC-Starter Decks 100 Battle Collection|83|Charmander": [
+  "ja",
+  "MC-083",
+  4,
+  "Charmander"
+ ],
+ "Pokémon Japanese MC-Starter Decks 100 Battle Collection|84|Charmeleon": [
+  "ja",
+  "MC-084",
+  5,
+  "Charmeleon"
+ ],
+ "Pokémon Japanese MF-30th Celebration Premium Deck Set Espeon & Umbreon|14|Espeon ex": [
+  "ja",
+  "MF-014",
+  196,
+  "Espeon"
+ ],
+ "Pokémon Japanese MF-30th Celebration Premium Deck Set Espeon & Umbreon|44|Umbreon ex": [
+  "ja",
+  "MF-044",
+  197,
+  "Umbreon"
+ ],
+ "Pokémon Japanese S10A-Dark Phantasma|014|Pikachu": [
+  "ja",
+  "S10a-014",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese S10A-Dark Phantasma|23|Gengar": [
+  "ja",
+  "S10a-023",
+  94,
+  "Gengar"
+ ],
+ "Pokémon Japanese S10A-Dark Phantasma|72|Parasect": [
+  "ja",
+  "S10a-072",
+  47,
+  "Parasect"
+ ],
+ "Pokémon Japanese S10A-Dark Phantasma|73|Pikachu": [
+  "ja",
+  "S10a-073",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese S10A-Dark Phantasma|74|Gengar": [
+  "ja",
+  "S10a-074",
+  94,
+  "Gengar"
+ ],
+ "Pokémon Japanese S10A-Dark Phantasma|76|Spiritomb": [
+  "ja",
+  "S10a-076",
+  442,
+  "Spiritomb"
+ ],
+ "Pokémon Japanese S10A-Dark Phantasma|77|Snorlax": [
+  "ja",
+  "S10a-077",
+  143,
+  "Snorlax"
+ ],
+ "Pokémon Japanese S10A-Dark Phantasma|88|Enamorus V": [
+  "ja",
+  "S10a-088",
+  905,
+  "Enamorus"
+ ],
+ "Pokémon Japanese S10D-Time Gazer|33|Machamp VMAX": [
+  "ja",
+  "S10D-033",
+  68,
+  "Machamp"
+ ],
+ "Pokémon Japanese S10D-Time Gazer|73|Machamp V": [
+  "ja",
+  "S10D-073",
+  68,
+  "Machamp"
+ ],
+ "Pokémon Japanese S10P-Space Juggler|069|Beedrill V": [
+  "ja",
+  "S10P-069",
+  15,
+  "Beedrill"
+ ],
+ "Pokémon Japanese S11-Lost Abyss|081|Giratina VSTAR": [
+  "ja",
+  "S11-081",
+  487,
+  "Giratina"
+ ],
+ "Pokémon Japanese S11-Lost Abyss|104|Rotom V": [
+  "ja",
+  "S11-104",
+  479,
+  "Rotom"
+ ],
+ "Pokémon Japanese S11-Lost Abyss|106|Aerodactyl V": [
+  "ja",
+  "S11-106",
+  142,
+  "Aerodactyl"
+ ],
+ "Pokémon Japanese S11-Lost Abyss|111|Giratina V": [
+  "ja",
+  "S11-111",
+  487,
+  "Giratina"
+ ],
+ "Pokémon Japanese S11-Lost Abyss|118|Aerodactyl VSTAR": [
+  "ja",
+  "S11-118",
+  142,
+  "Aerodactyl"
+ ],
+ "Pokémon Japanese S11-Lost Abyss|125|Giratina VSTAR": [
+  "ja",
+  "S11-125",
+  487,
+  "Giratina"
+ ],
+ "Pokémon Japanese S11A-Incandescent Arcana|069|Braixen": [
+  "ja",
+  "S11a-069",
+  654,
+  "Braixen"
+ ],
+ "Pokémon Japanese S11A-Incandescent Arcana|070|Milotic": [
+  "ja",
+  "S11a-070",
+  350,
+  "Milotic"
+ ],
+ "Pokémon Japanese S11A-Incandescent Arcana|071|Jynx": [
+  "ja",
+  "S11a-071",
+  124,
+  "Jynx"
+ ],
+ "Pokémon Japanese S11A-Incandescent Arcana|072|Gardevoir": [
+  "ja",
+  "S11a-072",
+  282,
+  "Gardevoir"
+ ],
+ "Pokémon Japanese S11A-Incandescent Arcana|074|Altaria": [
+  "ja",
+  "S11a-074",
+  334,
+  "Altaria"
+ ],
+ "Pokémon Japanese S11A-Incandescent Arcana|55|Ho-Oh V": [
+  "ja",
+  "S11a-055",
+  250,
+  "Ho-Oh"
+ ],
+ "Pokémon Japanese S11A-Incandescent Arcana|73|Smeargle": [
+  "ja",
+  "S11a-073",
+  235,
+  "Smeargle"
+ ],
+ "Pokémon Japanese S11A-Incandescent Arcana|84|Serperior V": [
+  "ja",
+  "S11a-084",
+  497,
+  "Serperior"
+ ],
+ "Pokémon Japanese S11A-Incandescent Arcana|88|Mawile VSTAR": [
+  "ja",
+  "S11a-088",
+  303,
+  "Mawile"
+ ],
+ "Pokémon Japanese S12-Paradigm Trigger|079|Lugia V": [
+  "ja",
+  "S12-079",
+  249,
+  "Lugia"
+ ],
+ "Pokémon Japanese S12-Paradigm Trigger|103|Unown V": [
+  "ja",
+  "S12-103",
+  201,
+  "Unown"
+ ],
+ "Pokémon Japanese S12-Paradigm Trigger|106|Skuntank V": [
+  "ja",
+  "S12-106",
+  435,
+  "Skuntank"
+ ],
+ "Pokémon Japanese S12-Paradigm Trigger|108|Regidrago V": [
+  "ja",
+  "S12-108",
+  895,
+  "Regidrago"
+ ],
+ "Pokémon Japanese S12-Paradigm Trigger|110|Lugia V": [
+  "ja",
+  "S12-110",
+  249,
+  "Lugia"
+ ],
+ "Pokémon Japanese S12-Paradigm Trigger|117|Regidrago VSTAR": [
+  "ja",
+  "S12-117",
+  895,
+  "Regidrago"
+ ],
+ "Pokémon Japanese S12-Paradigm Trigger|118|Lugia VSTAR": [
+  "ja",
+  "S12-118",
+  249,
+  "Lugia"
+ ],
+ "Pokémon Japanese S12-Paradigm Trigger|123|Lugia VSTAR": [
+  "ja",
+  "S12-123",
+  249,
+  "Lugia"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|035|Electivire": [
+  "ja",
+  "S12a-035",
+  466,
+  "Electivire"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|107|Rayquaza V": [
+  "ja",
+  "S12a-107",
+  384,
+  "Rayquaza"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|108|Rayquaza VMAX": [
+  "ja",
+  "S12a-108",
+  384,
+  "Rayquaza"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|13|Charizard V": [
+  "ja",
+  "S12a-013",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|14|Charizard VSTAR": [
+  "ja",
+  "S12a-014",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|174|Kricketune": [
+  "ja",
+  "S12a-174",
+  402,
+  "Kricketune"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|175|Magmortar": [
+  "ja",
+  "S12a-175",
+  467,
+  "Magmortar"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|176|Oricorio": [
+  "ja",
+  "S12a-176",
+  741,
+  "Oricorio"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|177|Lapras": [
+  "ja",
+  "S12a-177",
+  131,
+  "Lapras"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|178|Manaphy": [
+  "ja",
+  "S12a-178",
+  490,
+  "Manaphy"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|179|Keldeo": [
+  "ja",
+  "S12a-179",
+  647,
+  "Keldeo"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|180|Electivire": [
+  "ja",
+  "S12a-180",
+  466,
+  "Electivire"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|181|Toxtricity": [
+  "ja",
+  "S12a-181",
+  849,
+  "Toxtricity"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|183|Mew": [
+  "ja",
+  "S12a-183",
+  151,
+  "Mew"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|184|Lunatone": [
+  "ja",
+  "S12a-184",
+  337,
+  "Lunatone"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|185|Deoxys": [
+  "ja",
+  "S12a-185",
+  386,
+  "Deoxys"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|186|Diancie": [
+  "ja",
+  "S12a-186",
+  719,
+  "Diancie"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|187|Comfey": [
+  "ja",
+  "S12a-187",
+  764,
+  "Comfey"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|189|Solrock": [
+  "ja",
+  "S12a-189",
+  338,
+  "Solrock"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|191|Absol": [
+  "ja",
+  "S12a-191",
+  359,
+  "Absol"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|192|Thievul": [
+  "ja",
+  "S12a-192",
+  828,
+  "Thievul"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|193|Magnezone": [
+  "ja",
+  "S12a-193",
+  462,
+  "Magnezone"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|194|Altaria": [
+  "ja",
+  "S12a-194",
+  334,
+  "Altaria"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|195|Latias": [
+  "ja",
+  "S12a-195",
+  380,
+  "Latias"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|197|Ditto": [
+  "ja",
+  "S12a-197",
+  132,
+  "Ditto"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|198|Dunsparce": [
+  "ja",
+  "S12a-198",
+  206,
+  "Dunsparce"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|199|Miltank": [
+  "ja",
+  "S12a-199",
+  241,
+  "Miltank"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|200|Bibarel": [
+  "ja",
+  "S12a-200",
+  400,
+  "Bibarel"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|201|Riolu": [
+  "ja",
+  "S12a-201",
+  447,
+  "Riolu"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|202|Swablu": [
+  "ja",
+  "S12a-202",
+  333,
+  "Swablu"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|203|Duskull": [
+  "ja",
+  "S12a-203",
+  355,
+  "Duskull"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|204|Bidoof": [
+  "ja",
+  "S12a-204",
+  399,
+  "Bidoof"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|205|Pikachu": [
+  "ja",
+  "S12a-205",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|206|Turtwig": [
+  "ja",
+  "S12a-206",
+  387,
+  "Turtwig"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|207|Paras": [
+  "ja",
+  "S12a-207",
+  46,
+  "Paras"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|208|Poochyena": [
+  "ja",
+  "S12a-208",
+  261,
+  "Poochyena"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|209|Mareep": [
+  "ja",
+  "S12a-209",
+  179,
+  "Mareep"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|210|Leafeon VSTAR": [
+  "ja",
+  "S12a-210",
+  470,
+  "Leafeon"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|211|Charizard V": [
+  "ja",
+  "S12a-211",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|212|Charizard VSTAR": [
+  "ja",
+  "S12a-212",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|213|Entei V": [
+  "ja",
+  "S12a-213",
+  244,
+  "Entei"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|214|Simisear VSTAR": [
+  "ja",
+  "S12a-214",
+  514,
+  "Simisear"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|215|Suicune V": [
+  "ja",
+  "S12a-215",
+  245,
+  "Suicune"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|216|Lumineon V": [
+  "ja",
+  "S12a-216",
+  457,
+  "Lumineon"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|217|Glaceon VSTAR": [
+  "ja",
+  "S12a-217",
+  471,
+  "Glaceon"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|218|Raikou V": [
+  "ja",
+  "S12a-218",
+  243,
+  "Raikou"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|219|Zeraora VMAX": [
+  "ja",
+  "S12a-219",
+  807,
+  "Zeraora"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|220|Zeraora VSTAR": [
+  "ja",
+  "S12a-220",
+  807,
+  "Zeraora"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|221|Mewtwo VSTAR": [
+  "ja",
+  "S12a-221",
+  150,
+  "Mewtwo"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|222|Deoxys VMAX": [
+  "ja",
+  "S12a-222",
+  386,
+  "Deoxys"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|223|Deoxys VSTAR": [
+  "ja",
+  "S12a-223",
+  386,
+  "Deoxys"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|224|Hatterene VMAX": [
+  "ja",
+  "S12a-224",
+  858,
+  "Hatterene"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|225|Zacian V": [
+  "ja",
+  "S12a-225",
+  888,
+  "Zacian"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|226|Lucario VSTAR": [
+  "ja",
+  "S12a-226",
+  448,
+  "Lucario"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|228|Darkrai VSTAR": [
+  "ja",
+  "S12a-228",
+  491,
+  "Darkrai"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|231|Hoopa V": [
+  "ja",
+  "S12a-231",
+  720,
+  "Hoopa"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|232|Zamazenta V": [
+  "ja",
+  "S12a-232",
+  889,
+  "Zamazenta"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|233|Regigigas VSTAR": [
+  "ja",
+  "S12a-233",
+  486,
+  "Regigigas"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|261|Giratina VSTAR": [
+  "ja",
+  "S12a-261",
+  487,
+  "Giratina"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|262|Arceus VSTAR": [
+  "ja",
+  "S12a-262",
+  493,
+  "Arceus"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|41|Zeraora VMAX": [
+  "ja",
+  "S12a-041",
+  807,
+  "Zeraora"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|48|Gengar": [
+  "ja",
+  "S12a-048",
+  94,
+  "Gengar"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|50|Mewtwo V": [
+  "ja",
+  "S12a-050",
+  150,
+  "Mewtwo"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|51|Mewtwo VSTAR": [
+  "ja",
+  "S12a-051",
+  150,
+  "Mewtwo"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|52|Mew": [
+  "ja",
+  "S12a-052",
+  151,
+  "Mew"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|53|Mew V": [
+  "ja",
+  "S12a-053",
+  151,
+  "Mew"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|54|Mew VMAX": [
+  "ja",
+  "S12a-054",
+  151,
+  "Mew"
+ ],
+ "Pokémon Japanese S12A-VSTAR Universe|71|Machamp V": [
+  "ja",
+  "S12a-071",
+  68,
+  "Machamp"
+ ],
+ "Pokémon Japanese S5I-Single Strike Master|77|Tyranitar V": [
+  "ja",
+  "S5I-077",
+  248,
+  "Tyranitar"
+ ],
+ "Pokémon Japanese S5R-Rapid Strike Master|072|Victini V": [
+  "ja",
+  "S5R-072",
+  494,
+  "Victini"
+ ],
+ "Pokémon Japanese S5R-Rapid Strike Master|74|Empoleon V": [
+  "ja",
+  "S5R-074",
+  395,
+  "Empoleon"
+ ],
+ "Pokémon Japanese S6K-Jet-Black Spirit|004|Celebi VMAX": [
+  "ja",
+  "S6K-004",
+  251,
+  "Celebi"
+ ],
+ "Pokémon Japanese S6K-Jet-Black Spirit|27|Gengar": [
+  "ja",
+  "S6K-027",
+  94,
+  "Gengar"
+ ],
+ "Pokémon Japanese S6K-Jet-Black Spirit|3|Celebi V": [
+  "ja",
+  "S6K-003",
+  251,
+  "Celebi"
+ ],
+ "Pokémon Japanese S6K-Jet-Black Spirit|72|Arctovish V": [
+  "ja",
+  "S6K-072",
+  883,
+  "Arctovish"
+ ],
+ "Pokémon Japanese S6K-Jet-Black Spirit|74|Zeraora V": [
+  "ja",
+  "S6K-074",
+  807,
+  "Zeraora"
+ ],
+ "Pokémon Japanese S7D-Skyscraping Perfection|070|Golurk V": [
+  "ja",
+  "S7D-070",
+  623,
+  "Golurk"
+ ],
+ "Pokémon Japanese S7D-Skyscraping Perfection|076|Duraludon V": [
+  "ja",
+  "S7D-076",
+  884,
+  "Duraludon"
+ ],
+ "Pokémon Japanese S7D-Skyscraping Perfection|74|Noivern V": [
+  "ja",
+  "S7D-074",
+  715,
+  "Noivern"
+ ],
+ "Pokémon Japanese S8-Fusion Arts|106|Mew V": [
+  "ja",
+  "S8-106",
+  151,
+  "Mew"
+ ],
+ "Pokémon Japanese S8-Fusion Arts|116|Chandelure VMAX": [
+  "ja",
+  "S8-116",
+  609,
+  "Chandelure"
+ ],
+ "Pokémon Japanese S8-Fusion Arts|125|Flaaffy": [
+  "ja",
+  "S8-125",
+  180,
+  "Flaaffy"
+ ],
+ "Pokémon Japanese S8-Fusion Arts|39|Mew V": [
+  "ja",
+  "S8-039",
+  151,
+  "Mew"
+ ],
+ "Pokémon Japanese S8-Fusion Arts|40|Mew VMAX": [
+  "ja",
+  "S8-040",
+  151,
+  "Mew"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|015|Charmander": [
+  "ja",
+  "S8b-015",
+  4,
+  "Charmander"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|100|Umbreon V": [
+  "ja",
+  "S8b-100",
+  197,
+  "Umbreon"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|101|Umbreon VMAX": [
+  "ja",
+  "S8b-101",
+  197,
+  "Umbreon"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|119|Rayquaza V": [
+  "ja",
+  "S8b-119",
+  384,
+  "Rayquaza"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|120|Rayquaza VMAX": [
+  "ja",
+  "S8b-120",
+  384,
+  "Rayquaza"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|17|Charizard": [
+  "ja",
+  "S8b-017",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|185|Abomasnow": [
+  "ja",
+  "S8b-185",
+  460,
+  "Abomasnow"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|186|Flapple": [
+  "ja",
+  "S8b-186",
+  841,
+  "Flapple"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|187|Charizard": [
+  "ja",
+  "S8b-187",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|188|Flareon": [
+  "ja",
+  "S8b-188",
+  136,
+  "Flareon"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|189|Vaporeon": [
+  "ja",
+  "S8b-189",
+  134,
+  "Vaporeon"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|190|Kingdra": [
+  "ja",
+  "S8b-190",
+  230,
+  "Kingdra"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|191|Octillery": [
+  "ja",
+  "S8b-191",
+  224,
+  "Octillery"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|192|Frosmoth": [
+  "ja",
+  "S8b-192",
+  873,
+  "Frosmoth"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|193|Jolteon": [
+  "ja",
+  "S8b-193",
+  135,
+  "Jolteon"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|194|Flaaffy": [
+  "ja",
+  "S8b-194",
+  180,
+  "Flaaffy"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|195|Zekrom": [
+  "ja",
+  "S8b-195",
+  644,
+  "Zekrom"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|196|Gardevoir": [
+  "ja",
+  "S8b-196",
+  282,
+  "Gardevoir"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|197|Banette": [
+  "ja",
+  "S8b-197",
+  354,
+  "Banette"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|198|Dusknoir": [
+  "ja",
+  "S8b-198",
+  477,
+  "Dusknoir"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|199|Malamar": [
+  "ja",
+  "S8b-199",
+  687,
+  "Malamar"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|200|Dedenne": [
+  "ja",
+  "S8b-200",
+  702,
+  "Dedenne"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|201|Alcremie": [
+  "ja",
+  "S8b-201",
+  869,
+  "Alcremie"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|202|Rockruff": [
+  "ja",
+  "S8b-202",
+  744,
+  "Rockruff"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|203|Passimian": [
+  "ja",
+  "S8b-203",
+  766,
+  "Passimian"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|204|Falinks": [
+  "ja",
+  "S8b-204",
+  870,
+  "Falinks"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|205|Ariados": [
+  "ja",
+  "S8b-205",
+  168,
+  "Ariados"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|206|Houndoom": [
+  "ja",
+  "S8b-206",
+  229,
+  "Houndoom"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|208|Bronzong": [
+  "ja",
+  "S8b-208",
+  437,
+  "Bronzong"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|209|Druddigon": [
+  "ja",
+  "S8b-209",
+  621,
+  "Druddigon"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|20|Blaziken VMAX": [
+  "ja",
+  "S8b-020",
+  257,
+  "Blaziken"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|210|Eevee": [
+  "ja",
+  "S8b-210",
+  133,
+  "Eevee"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|211|Castform": [
+  "ja",
+  "S8b-211",
+  351,
+  "Castform"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|212|Oranguru": [
+  "ja",
+  "S8b-212",
+  765,
+  "Oranguru"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|217|Blaziken VMAX": [
+  "ja",
+  "S8b-217",
+  257,
+  "Blaziken"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|219|Centiskorch VMAX": [
+  "ja",
+  "S8b-219",
+  851,
+  "Centiskorch"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|222|Pikachu V": [
+  "ja",
+  "S8b-222",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|223|Pikachu VMAX": [
+  "ja",
+  "S8b-223",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|224|Zeraora V": [
+  "ja",
+  "S8b-224",
+  807,
+  "Zeraora"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|231|Sylveon V": [
+  "ja",
+  "S8b-231",
+  700,
+  "Sylveon"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|232|Sylveon VMAX": [
+  "ja",
+  "S8b-232",
+  700,
+  "Sylveon"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|233|Mimikyu V": [
+  "ja",
+  "S8b-233",
+  778,
+  "Mimikyu"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|234|Mimikyu VMAX": [
+  "ja",
+  "S8b-234",
+  778,
+  "Mimikyu"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|23|Centiskorch VMAX": [
+  "ja",
+  "S8b-023",
+  851,
+  "Centiskorch"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|243|Crobat V": [
+  "ja",
+  "S8b-243",
+  169,
+  "Crobat"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|244|Umbreon V": [
+  "ja",
+  "S8b-244",
+  197,
+  "Umbreon"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|245|Umbreon VMAX": [
+  "ja",
+  "S8b-245",
+  197,
+  "Umbreon"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|247|Eternatus VMAX": [
+  "ja",
+  "S8b-247",
+  890,
+  "Eternatus"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|249|Corviknight VMAX": [
+  "ja",
+  "S8b-249",
+  823,
+  "Corviknight"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|252|Rayquaza VMAX": [
+  "ja",
+  "S8b-252",
+  384,
+  "Rayquaza"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|254|Blissey V": [
+  "ja",
+  "S8b-254",
+  242,
+  "Blissey"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|279|Pikachu VMAX": [
+  "ja",
+  "S8b-279",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|280|Mew VMAX": [
+  "ja",
+  "S8b-280",
+  151,
+  "Mew"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|45|Pikachu V": [
+  "ja",
+  "S8b-045",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|46|Pikachu VMAX": [
+  "ja",
+  "S8b-046",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|74|Sylveon V": [
+  "ja",
+  "S8b-074",
+  700,
+  "Sylveon"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|75|Sylveon VMAX": [
+  "ja",
+  "S8b-075",
+  700,
+  "Sylveon"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|76|Mimikyu V": [
+  "ja",
+  "S8b-076",
+  778,
+  "Mimikyu"
+ ],
+ "Pokémon Japanese S8B-VMAX Climax|77|Mimikyu VMAX": [
+  "ja",
+  "S8b-077",
+  778,
+  "Mimikyu"
+ ],
+ "Pokémon Japanese S9-Star Birth|015|Charizard VSTAR": [
+  "ja",
+  "S9-015",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese S9-Star Birth|102|Charizard V": [
+  "ja",
+  "S9-102",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese S9-Star Birth|103|Charizard V": [
+  "ja",
+  "S9-103",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese S9-Star Birth|106|Raichu V": [
+  "ja",
+  "S9-106",
+  26,
+  "Raichu"
+ ],
+ "Pokémon Japanese S9-Star Birth|112|Arceus V": [
+  "ja",
+  "S9-112",
+  493,
+  "Arceus"
+ ],
+ "Pokémon Japanese S9-Star Birth|118|Charizard VSTAR": [
+  "ja",
+  "S9-118",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese S9-Star Birth|14|Charizard V": [
+  "ja",
+  "S9-014",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese S9A-Battle Region|068|Roserade": [
+  "ja",
+  "S9a-068",
+  407,
+  "Roserade"
+ ],
+ "Pokémon Japanese S9A-Battle Region|070|Wyrdeer": [
+  "ja",
+  "S9a-070",
+  899,
+  "Wyrdeer"
+ ],
+ "Pokémon Japanese S9A-Battle Region|071|Kleavor": [
+  "ja",
+  "S9a-071",
+  900,
+  "Kleavor"
+ ],
+ "Pokémon Japanese S9A-Battle Region|072|Mightyena": [
+  "ja",
+  "S9a-072",
+  262,
+  "Mightyena"
+ ],
+ "Pokémon Japanese S9A-Battle Region|073|Hoothoot": [
+  "ja",
+  "S9a-073",
+  163,
+  "Hoothoot"
+ ],
+ "Pokémon Japanese S9A-Battle Region|083|Starmie V": [
+  "ja",
+  "S9a-083",
+  121,
+  "Starmie"
+ ],
+ "Pokémon Japanese S9A-Battle Region|084|Garchomp V": [
+  "ja",
+  "S9a-084",
+  445,
+  "Garchomp"
+ ],
+ "Pokémon Japanese S9A-Battle Region|69|Chandelure": [
+  "ja",
+  "S9a-069",
+  609,
+  "Chandelure"
+ ],
+ "Pokémon Japanese SM10-Double Blaze|036|Mewtwo": [
+  "ja",
+  "SM10-036",
+  150,
+  "Mewtwo"
+ ],
+ "Pokémon Japanese SM10-Double Blaze|076|Snorlax": [
+  "ja",
+  "SM10-076",
+  143,
+  "Snorlax"
+ ],
+ "Pokémon Japanese SM10-Double Blaze|104|Persian-GX": [
+  "ja",
+  "SM10-104",
+  53,
+  "Persian"
+ ],
+ "Pokémon Japanese SM10B-Sky Legend|58|Naganadel-GX": [
+  "ja",
+  "SM10b-058",
+  804,
+  "Naganadel"
+ ],
+ "Pokémon Japanese SM11A-Remix Bout|17|Psyduck": [
+  "ja",
+  "SM11a-017",
+  54,
+  "Psyduck"
+ ],
+ "Pokémon Japanese SM11B-Dream League|16|Pikachu": [
+  "ja",
+  "SM11b-016",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese SM11B-Dream League|3|Vileplume-GX": [
+  "ja",
+  "SM11b-003",
+  45,
+  "Vileplume"
+ ],
+ "Pokémon Japanese SM11B-Dream League|50|Torkoal": [
+  "ja",
+  "SM11b-050",
+  324,
+  "Torkoal"
+ ],
+ "Pokémon Japanese SM11B-Dream League|51|Weavile": [
+  "ja",
+  "SM11b-051",
+  461,
+  "Weavile"
+ ],
+ "Pokémon Japanese SM11B-Dream League|52|Piplup": [
+  "ja",
+  "SM11b-052",
+  393,
+  "Piplup"
+ ],
+ "Pokémon Japanese SM11B-Dream League|53|Wishiwashi": [
+  "ja",
+  "SM11b-053",
+  746,
+  "Wishiwashi"
+ ],
+ "Pokémon Japanese SM11B-Dream League|54|Pikachu": [
+  "ja",
+  "SM11b-054",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese SM11B-Dream League|55|Magnemite": [
+  "ja",
+  "SM11b-055",
+  81,
+  "Magnemite"
+ ],
+ "Pokémon Japanese SM11B-Dream League|56|Koffing": [
+  "ja",
+  "SM11b-056",
+  109,
+  "Koffing"
+ ],
+ "Pokémon Japanese SM11B-Dream League|57|Gallade": [
+  "ja",
+  "SM11b-057",
+  475,
+  "Gallade"
+ ],
+ "Pokémon Japanese SM11B-Dream League|58|Mimikyu": [
+  "ja",
+  "SM11b-058",
+  778,
+  "Mimikyu"
+ ],
+ "Pokémon Japanese SM11B-Dream League|59|Excadrill": [
+  "ja",
+  "SM11b-059",
+  530,
+  "Excadrill"
+ ],
+ "Pokémon Japanese SM11B-Dream League|60|Steelix": [
+  "ja",
+  "SM11b-060",
+  208,
+  "Steelix"
+ ],
+ "Pokémon Japanese SM11B-Dream League|61|Stoutland": [
+  "ja",
+  "SM11b-061",
+  508,
+  "Stoutland"
+ ],
+ "Pokémon Japanese SM11B-Dream League|62|Vileplume-GX": [
+  "ja",
+  "SM11b-062",
+  45,
+  "Vileplume"
+ ],
+ "Pokémon Japanese SM11B-Dream League|65|Silvally-GX": [
+  "ja",
+  "SM11b-065",
+  773,
+  "Silvally"
+ ],
+ "Pokémon Japanese SM12A-Tag All Stars|019|Flareon": [
+  "ja",
+  "SM12a-019",
+  136,
+  "Flareon"
+ ],
+ "Pokémon Japanese SM12A-Tag All Stars|100|Rayquaza-GX": [
+  "ja",
+  "SM12a-100",
+  384,
+  "Rayquaza"
+ ],
+ "Pokémon Japanese SM12A-Tag All Stars|175|Dedenne Gx": [
+  "ja",
+  "SM12a-175",
+  702,
+  "Dedenne"
+ ],
+ "Pokémon Japanese SM12A-Tag All Stars|183|Weavile Gx": [
+  "ja",
+  "SM12a-183",
+  461,
+  "Weavile"
+ ],
+ "Pokémon Japanese SM12A-Tag All Stars|187|Eevee Gx": [
+  "ja",
+  "SM12a-187",
+  133,
+  "Eevee"
+ ],
+ "Pokémon Japanese SM12A-Tag All Stars|188|Eevee GX": [
+  "ja",
+  "SM12a-188",
+  133,
+  "Eevee"
+ ],
+ "Pokémon Japanese SM12A-Tag All Stars|29|Squirtle": [
+  "ja",
+  "SM12a-029",
+  7,
+  "Squirtle"
+ ],
+ "Pokémon Japanese SM12A-Tag All Stars|55|Mew": [
+  "ja",
+  "SM12a-055",
+  151,
+  "Mew"
+ ],
+ "Pokémon Japanese SM12A-Tag All Stars|77|Darkrai": [
+  "ja",
+  "SM12a-077",
+  491,
+  "Darkrai"
+ ],
+ "Pokémon Japanese SM1M-Collection Moon|37|Umbreon GX": [
+  "ja",
+  "SM1M-037",
+  197,
+  "Umbreon"
+ ],
+ "Pokémon Japanese SM1M-Collection Moon|63|Umbreon GX": [
+  "ja",
+  "SM1M-063",
+  197,
+  "Umbreon"
+ ],
+ "Pokémon Japanese SM1S-Collection Sun|024|Espeon Gx": [
+  "ja",
+  "SM1S-024",
+  196,
+  "Espeon"
+ ],
+ "Pokémon Japanese SM1S-Collection Sun|61|Lapras GX": [
+  "ja",
+  "SM1S-061",
+  131,
+  "Lapras"
+ ],
+ "Pokémon Japanese SM3H-Did You See The Fighting Rainbow|52|Charizard GX": [
+  "ja",
+  "SM3H-052",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese SM6-Forbidden Light|097|Yveltal GX": [
+  "ja",
+  "SM6-097",
+  717,
+  "Yveltal"
+ ],
+ "Pokémon Japanese SM6-Forbidden Light|105|Yveltal Gx": [
+  "ja",
+  "SM6-105",
+  717,
+  "Yveltal"
+ ],
+ "Pokémon Japanese SM6A-Dragon Storm|3|Charizard": [
+  "ja",
+  "SM6a-003",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese SM6B-Champion's Road|17|Feraligatr": [
+  "ja",
+  "SM6b-017",
+  160,
+  "Feraligatr"
+ ],
+ "Pokémon Japanese SM7-Charisma of the Ripped Sky|101|Rayquaza-GX": [
+  "ja",
+  "SM7-101",
+  384,
+  "Rayquaza"
+ ],
+ "Pokémon Japanese SM8-Super Burst Impact|099|Tyranitar Gx": [
+  "ja",
+  "SM8-099",
+  248,
+  "Tyranitar"
+ ],
+ "Pokémon Japanese SM8-Super Burst Impact|58|Umbreon": [
+  "ja",
+  "SM8-058",
+  197,
+  "Umbreon"
+ ],
+ "Pokémon Japanese SM8-Super Burst Impact|70|Smeargle": [
+  "ja",
+  "SM8-070",
+  235,
+  "Smeargle"
+ ],
+ "Pokémon Japanese SM8-Super Burst Impact|72|Lugia-GX": [
+  "ja",
+  "SM8-072",
+  249,
+  "Lugia"
+ ],
+ "Pokémon Japanese SM8A-Dark Order|53|Ampharos-GX": [
+  "ja",
+  "SM8a-053",
+  181,
+  "Ampharos"
+ ],
+ "Pokémon Japanese SM8B-GX Ultra Shiny|201|Eevee": [
+  "ja",
+  "SM8b-201",
+  133,
+  "Eevee"
+ ],
+ "Pokémon Japanese SM8B-GX Ultra Shiny|206|Leafeon GX": [
+  "ja",
+  "SM8b-206",
+  470,
+  "Leafeon"
+ ],
+ "Pokémon Japanese SM8B-GX Ultra Shiny|215|Glaceon GX": [
+  "ja",
+  "SM8b-215",
+  471,
+  "Glaceon"
+ ],
+ "Pokémon Japanese SM8B-GX Ultra Shiny|234|Metagross GX": [
+  "ja",
+  "SM8b-234",
+  376,
+  "Metagross"
+ ],
+ "Pokémon Japanese SM8B-GX Ultra Shiny|237|Gardevoir GX": [
+  "ja",
+  "SM8b-237",
+  282,
+  "Gardevoir"
+ ],
+ "Pokémon Japanese SM8B-GX Ultra Shiny|238|Sylveon GX": [
+  "ja",
+  "SM8b-238",
+  700,
+  "Sylveon"
+ ],
+ "Pokémon Japanese SM8B-GX Ultra Shiny|240|Rayquaza-GX": [
+  "ja",
+  "SM8b-240",
+  384,
+  "Rayquaza"
+ ],
+ "Pokémon Japanese SM8B-GX Ultra Shiny|47|Lunala": [
+  "ja",
+  "SM8b-047",
+  792,
+  "Lunala"
+ ],
+ "Pokémon Japanese SM8B-GX Ultra Shiny|58|Diancie": [
+  "ja",
+  "SM8b-058",
+  719,
+  "Diancie"
+ ],
+ "Pokémon Japanese SM8B-GX Ultra Shiny|6|Shaymin": [
+  "ja",
+  "SM8b-006",
+  492,
+  "Shaymin"
+ ],
+ "Pokémon Japanese SM9-Tag Bolt|013|Charizard": [
+  "ja",
+  "SM9-013",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese SM9A-Night Unison|028|Greninja": [
+  "ja",
+  "SM9a-028",
+  658,
+  "Greninja"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|059|Bulbasaur": [
+  "ja",
+  "SV-P-059",
+  1,
+  "Bulbasaur"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|120|Pikachu": [
+  "ja",
+  "SV-P-120",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|129|Pachirisu": [
+  "ja",
+  "SV-P-129",
+  417,
+  "Pachirisu"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|134|Dragonite EX": [
+  "ja",
+  "SV-P-134",
+  149,
+  "Dragonite"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|192|Meowth": [
+  "ja",
+  "SV-P-192",
+  52,
+  "Meowth"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|196|Eevee": [
+  "ja",
+  "SV-P-196",
+  133,
+  "Eevee"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|197|Pikachu": [
+  "ja",
+  "SV-P-197",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|1|Pikachu": [
+  "ja",
+  "SV-P-001",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|201|Tatsugiri": [
+  "ja",
+  "SV-P-201",
+  978,
+  "Tatsugiri"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|216|Pikachu": [
+  "ja",
+  "SV-P-216",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|218|Pikachu": [
+  "ja",
+  "SV-P-218",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|241|Feraligatr": [
+  "ja",
+  "SV-P-241",
+  160,
+  "Feraligatr"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|242|Pikachu": [
+  "ja",
+  "SV-P-242",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|262|Psyduck": [
+  "ja",
+  "SV-P-262",
+  54,
+  "Psyduck"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|271|Victini": [
+  "ja",
+  "SV-P-271",
+  494,
+  "Victini"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|33|Eevee": [
+  "ja",
+  "SV-P-033",
+  133,
+  "Eevee"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|36|Charcadet": [
+  "ja",
+  "SV-P-036",
+  935,
+  "Charcadet"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|48|Miraidon": [
+  "ja",
+  "SV-P-048",
+  1008,
+  "Miraidon"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|49|Koraidon": [
+  "ja",
+  "SV-P-049",
+  1007,
+  "Koraidon"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|5|Miraidon": [
+  "ja",
+  "SV-P-005",
+  1008,
+  "Miraidon"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|60|Charmander": [
+  "ja",
+  "SV-P-060",
+  4,
+  "Charmander"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|61|Squirtle": [
+  "ja",
+  "SV-P-061",
+  7,
+  "Squirtle"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|62|Eevee": [
+  "ja",
+  "SV-P-062",
+  133,
+  "Eevee"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|63|Vaporeon": [
+  "ja",
+  "SV-P-063",
+  134,
+  "Vaporeon"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|64|Jolteon": [
+  "ja",
+  "SV-P-064",
+  135,
+  "Jolteon"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|65|Flareon": [
+  "ja",
+  "SV-P-065",
+  136,
+  "Flareon"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|66|Espeon": [
+  "ja",
+  "SV-P-066",
+  196,
+  "Espeon"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|67|Umbreon": [
+  "ja",
+  "SV-P-067",
+  197,
+  "Umbreon"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|68|Leafeon": [
+  "ja",
+  "SV-P-068",
+  470,
+  "Leafeon"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|69|Glaceon": [
+  "ja",
+  "SV-P-069",
+  471,
+  "Glaceon"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|70|Sylveon": [
+  "ja",
+  "SV-P-070",
+  700,
+  "Sylveon"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|7|Koraidon": [
+  "ja",
+  "SV-P-007",
+  1007,
+  "Koraidon"
+ ],
+ "Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards|99|Gimmighoul": [
+  "ja",
+  "SV-P-099",
+  999,
+  "Gimmighoul"
+ ],
+ "Pokémon Japanese SV10-Glory of Team Rocket|101|Blaziken": [
+  "ja",
+  "SV10-101",
+  257,
+  "Blaziken"
+ ],
+ "Pokémon Japanese SV10-Glory of Team Rocket|102|Clamperl": [
+  "ja",
+  "SV10-102",
+  366,
+  "Clamperl"
+ ],
+ "Pokémon Japanese SV10-Glory of Team Rocket|107|Zamazenta": [
+  "ja",
+  "SV10-107",
+  889,
+  "Zamazenta"
+ ],
+ "Pokémon Japanese SV10-Glory of Team Rocket|110|Kangaskhan": [
+  "ja",
+  "SV10-110",
+  115,
+  "Kangaskhan"
+ ],
+ "Pokémon Japanese SV10-Glory of Team Rocket|115|Regirock ex": [
+  "ja",
+  "SV10-115",
+  377,
+  "Regirock"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|006|Petilil": [
+  "ja",
+  "SV11B-006",
+  548,
+  "Petilil"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|011|Amoonguss": [
+  "ja",
+  "SV11B-011",
+  591,
+  "Amoonguss"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|012|Victini": [
+  "ja",
+  "SV11B-012",
+  494,
+  "Victini"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|014|Darmanitan": [
+  "ja",
+  "SV11B-014",
+  555,
+  "Darmanitan"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|017|Chandelure": [
+  "ja",
+  "SV11B-017",
+  609,
+  "Chandelure"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|022|Tympole": [
+  "ja",
+  "SV11B-022",
+  535,
+  "Tympole"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|028|Cubchoo": [
+  "ja",
+  "SV11B-028",
+  613,
+  "Cubchoo"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|030|Cryogonal": [
+  "ja",
+  "SV11B-030",
+  615,
+  "Cryogonal"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|033|Tynamo": [
+  "ja",
+  "SV11B-033",
+  602,
+  "Tynamo"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|039|Musharna": [
+  "ja",
+  "SV11B-039",
+  518,
+  "Musharna"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|042|Reuniclus": [
+  "ja",
+  "SV11B-042",
+  579,
+  "Reuniclus"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|044|Beheeyem": [
+  "ja",
+  "SV11B-044",
+  606,
+  "Beheeyem"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|046|Golurk": [
+  "ja",
+  "SV11B-046",
+  623,
+  "Golurk"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|050|Timburr": [
+  "ja",
+  "SV11B-050",
+  532,
+  "Timburr"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|051|Gurdurr": [
+  "ja",
+  "SV11B-051",
+  533,
+  "Gurdurr"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|060|Sandile": [
+  "ja",
+  "SV11B-060",
+  551,
+  "Sandile"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|061|Krokorok": [
+  "ja",
+  "SV11B-061",
+  552,
+  "Krokorok"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|064|Mandibuzz": [
+  "ja",
+  "SV11B-064",
+  630,
+  "Mandibuzz"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|074|Tranquill": [
+  "ja",
+  "SV11B-074",
+  520,
+  "Tranquill"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|100|Litwick": [
+  "ja",
+  "SV11B-100",
+  607,
+  "Litwick"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|101|Lampent": [
+  "ja",
+  "SV11B-101",
+  608,
+  "Lampent"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|102|Chandelure": [
+  "ja",
+  "SV11B-102",
+  609,
+  "Chandelure"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|103|Larvesta": [
+  "ja",
+  "SV11B-103",
+  636,
+  "Larvesta"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|104|Volcarona": [
+  "ja",
+  "SV11B-104",
+  637,
+  "Volcarona"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|105|Panpour": [
+  "ja",
+  "SV11B-105",
+  515,
+  "Panpour"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|106|Simipour": [
+  "ja",
+  "SV11B-106",
+  516,
+  "Simipour"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|107|Tympole": [
+  "ja",
+  "SV11B-107",
+  535,
+  "Tympole"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|108|Palpitoad": [
+  "ja",
+  "SV11B-108",
+  536,
+  "Palpitoad"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|109|Seismitoad": [
+  "ja",
+  "SV11B-109",
+  537,
+  "Seismitoad"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|110|Tirtouga": [
+  "ja",
+  "SV11B-110",
+  564,
+  "Tirtouga"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|111|Carracosta": [
+  "ja",
+  "SV11B-111",
+  565,
+  "Carracosta"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|112|Alomomola": [
+  "ja",
+  "SV11B-112",
+  594,
+  "Alomomola"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|113|Cubchoo": [
+  "ja",
+  "SV11B-113",
+  613,
+  "Cubchoo"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|114|Beartic": [
+  "ja",
+  "SV11B-114",
+  614,
+  "Beartic"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|115|Cryogonal": [
+  "ja",
+  "SV11B-115",
+  615,
+  "Cryogonal"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|117|Tynamo": [
+  "ja",
+  "SV11B-117",
+  602,
+  "Tynamo"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|118|Eelektrik": [
+  "ja",
+  "SV11B-118",
+  603,
+  "Eelektrik"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|119|Eelektross": [
+  "ja",
+  "SV11B-119",
+  604,
+  "Eelektross"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|120|Thundurus": [
+  "ja",
+  "SV11B-120",
+  642,
+  "Thundurus"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|121|Munna": [
+  "ja",
+  "SV11B-121",
+  517,
+  "Munna"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|122|Musharna": [
+  "ja",
+  "SV11B-122",
+  518,
+  "Musharna"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|123|Solosis": [
+  "ja",
+  "SV11B-123",
+  577,
+  "Solosis"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|124|Duosion": [
+  "ja",
+  "SV11B-124",
+  578,
+  "Duosion"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|125|Reuniclus": [
+  "ja",
+  "SV11B-125",
+  579,
+  "Reuniclus"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|126|Elgyem": [
+  "ja",
+  "SV11B-126",
+  605,
+  "Elgyem"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|127|Beheeyem": [
+  "ja",
+  "SV11B-127",
+  606,
+  "Beheeyem"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|128|Golett": [
+  "ja",
+  "SV11B-128",
+  622,
+  "Golett"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|129|Golurk": [
+  "ja",
+  "SV11B-129",
+  623,
+  "Golurk"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|130|Drilbur": [
+  "ja",
+  "SV11B-130",
+  529,
+  "Drilbur"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|131|Timburr": [
+  "ja",
+  "SV11B-131",
+  532,
+  "Timburr"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|132|Gurdurr": [
+  "ja",
+  "SV11B-132",
+  533,
+  "Gurdurr"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|133|Conkeldurr": [
+  "ja",
+  "SV11B-133",
+  534,
+  "Conkeldurr"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|134|Throh": [
+  "ja",
+  "SV11B-134",
+  538,
+  "Throh"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|135|Dwebble": [
+  "ja",
+  "SV11B-135",
+  557,
+  "Dwebble"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|136|Crustle": [
+  "ja",
+  "SV11B-136",
+  558,
+  "Crustle"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|137|Landorus": [
+  "ja",
+  "SV11B-137",
+  645,
+  "Landorus"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|138|Venipede": [
+  "ja",
+  "SV11B-138",
+  543,
+  "Venipede"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|139|Whirlipede": [
+  "ja",
+  "SV11B-139",
+  544,
+  "Whirlipede"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|140|Scolipede": [
+  "ja",
+  "SV11B-140",
+  545,
+  "Scolipede"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|141|Sandile": [
+  "ja",
+  "SV11B-141",
+  551,
+  "Sandile"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|142|Krokorok": [
+  "ja",
+  "SV11B-142",
+  552,
+  "Krokorok"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|143|Krookodile": [
+  "ja",
+  "SV11B-143",
+  553,
+  "Krookodile"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|144|Vullaby": [
+  "ja",
+  "SV11B-144",
+  629,
+  "Vullaby"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|145|Mandibuzz": [
+  "ja",
+  "SV11B-145",
+  630,
+  "Mandibuzz"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|146|Escavalier": [
+  "ja",
+  "SV11B-146",
+  589,
+  "Escavalier"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|147|Pawniard": [
+  "ja",
+  "SV11B-147",
+  624,
+  "Pawniard"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|148|Bisharp": [
+  "ja",
+  "SV11B-148",
+  625,
+  "Bisharp"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|149|Cobalion": [
+  "ja",
+  "SV11B-149",
+  638,
+  "Cobalion"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|150|Axew": [
+  "ja",
+  "SV11B-150",
+  610,
+  "Axew"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|151|Fraxure": [
+  "ja",
+  "SV11B-151",
+  611,
+  "Fraxure"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|152|Haxorus": [
+  "ja",
+  "SV11B-152",
+  612,
+  "Haxorus"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|153|Pidove": [
+  "ja",
+  "SV11B-153",
+  519,
+  "Pidove"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|154|Tranquill": [
+  "ja",
+  "SV11B-154",
+  520,
+  "Tranquill"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|155|Unfezant": [
+  "ja",
+  "SV11B-155",
+  521,
+  "Unfezant"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|156|Audino": [
+  "ja",
+  "SV11B-156",
+  531,
+  "Audino"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|157|Minccino": [
+  "ja",
+  "SV11B-157",
+  572,
+  "Minccino"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|158|Cinccino": [
+  "ja",
+  "SV11B-158",
+  573,
+  "Cinccino"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|159|Serperior ex": [
+  "ja",
+  "SV11B-159",
+  497,
+  "Serperior"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|160|Kyurem ex": [
+  "ja",
+  "SV11B-160",
+  646,
+  "Kyurem"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|161|Zekrom ex": [
+  "ja",
+  "SV11B-161",
+  644,
+  "Zekrom"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|167|Serperior ex": [
+  "ja",
+  "SV11B-167",
+  497,
+  "Serperior"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|168|Kyurem ex": [
+  "ja",
+  "SV11B-168",
+  646,
+  "Kyurem"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|169|Zekrom ex": [
+  "ja",
+  "SV11B-169",
+  644,
+  "Zekrom"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|170|Meloetta ex": [
+  "ja",
+  "SV11B-170",
+  648,
+  "Meloetta"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|172|Genesect ex": [
+  "ja",
+  "SV11B-172",
+  649,
+  "Genesect"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|174|Zekrom ex": [
+  "ja",
+  "SV11B-174",
+  644,
+  "Zekrom"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|57|Venipede": [
+  "ja",
+  "SV11B-057",
+  543,
+  "Venipede"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|72|Haxorus": [
+  "ja",
+  "SV11B-072",
+  612,
+  "Haxorus"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|87|Snivy": [
+  "ja",
+  "SV11B-087",
+  495,
+  "Snivy"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|88|Servine": [
+  "ja",
+  "SV11B-088",
+  496,
+  "Servine"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|89|Pansage": [
+  "ja",
+  "SV11B-089",
+  511,
+  "Pansage"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|90|Simisage": [
+  "ja",
+  "SV11B-090",
+  512,
+  "Simisage"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|91|Petilil": [
+  "ja",
+  "SV11B-091",
+  548,
+  "Petilil"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|92|Lilligant": [
+  "ja",
+  "SV11B-092",
+  549,
+  "Lilligant"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|93|Maractus": [
+  "ja",
+  "SV11B-093",
+  556,
+  "Maractus"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|94|Karrablast": [
+  "ja",
+  "SV11B-094",
+  588,
+  "Karrablast"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|95|Foongus": [
+  "ja",
+  "SV11B-095",
+  590,
+  "Foongus"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|96|Amoonguss": [
+  "ja",
+  "SV11B-096",
+  591,
+  "Amoonguss"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|97|Victini": [
+  "ja",
+  "SV11B-097",
+  494,
+  "Victini"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|98|Darumaka": [
+  "ja",
+  "SV11B-098",
+  554,
+  "Darumaka"
+ ],
+ "Pokémon Japanese SV11B-Black Bolt|99|Darmanitan": [
+  "ja",
+  "SV11B-099",
+  555,
+  "Darmanitan"
+ ],
+ "Pokémon Japanese SV11W-White Flare|001|Sewaddle": [
+  "ja",
+  "SV11W-001",
+  540,
+  "Sewaddle"
+ ],
+ "Pokémon Japanese SV11W-White Flare|003|Leavanny": [
+  "ja",
+  "SV11W-003",
+  542,
+  "Leavanny"
+ ],
+ "Pokémon Japanese SV11W-White Flare|006|Deerling": [
+  "ja",
+  "SV11W-006",
+  585,
+  "Deerling"
+ ],
+ "Pokémon Japanese SV11W-White Flare|008|Shelmet": [
+  "ja",
+  "SV11W-008",
+  616,
+  "Shelmet"
+ ],
+ "Pokémon Japanese SV11W-White Flare|009|Accelgor": [
+  "ja",
+  "SV11W-009",
+  617,
+  "Accelgor"
+ ],
+ "Pokémon Japanese SV11W-White Flare|012|Pignite": [
+  "ja",
+  "SV11W-012",
+  499,
+  "Pignite"
+ ],
+ "Pokémon Japanese SV11W-White Flare|013|Emboar": [
+  "ja",
+  "SV11W-013",
+  500,
+  "Emboar"
+ ],
+ "Pokémon Japanese SV11W-White Flare|023|Swanna": [
+  "ja",
+  "SV11W-023",
+  581,
+  "Swanna"
+ ],
+ "Pokémon Japanese SV11W-White Flare|028|Blitzle": [
+  "ja",
+  "SV11W-028",
+  522,
+  "Blitzle"
+ ],
+ "Pokémon Japanese SV11W-White Flare|029|Zebstrika": [
+  "ja",
+  "SV11W-029",
+  523,
+  "Zebstrika"
+ ],
+ "Pokémon Japanese SV11W-White Flare|030|Joltik": [
+  "ja",
+  "SV11W-030",
+  595,
+  "Joltik"
+ ],
+ "Pokémon Japanese SV11W-White Flare|031|Galvantula": [
+  "ja",
+  "SV11W-031",
+  596,
+  "Galvantula"
+ ],
+ "Pokémon Japanese SV11W-White Flare|038|Gothita": [
+  "ja",
+  "SV11W-038",
+  574,
+  "Gothita"
+ ],
+ "Pokémon Japanese SV11W-White Flare|039|Gothorita": [
+  "ja",
+  "SV11W-039",
+  575,
+  "Gothorita"
+ ],
+ "Pokémon Japanese SV11W-White Flare|044|Boldore": [
+  "ja",
+  "SV11W-044",
+  525,
+  "Boldore"
+ ],
+ "Pokémon Japanese SV11W-White Flare|050|Mienshao": [
+  "ja",
+  "SV11W-050",
+  620,
+  "Mienshao"
+ ],
+ "Pokémon Japanese SV11W-White Flare|051|Terrakion": [
+  "ja",
+  "SV11W-051",
+  639,
+  "Terrakion"
+ ],
+ "Pokémon Japanese SV11W-White Flare|053|Liepard": [
+  "ja",
+  "SV11W-053",
+  510,
+  "Liepard"
+ ],
+ "Pokémon Japanese SV11W-White Flare|060|Deino": [
+  "ja",
+  "SV11W-060",
+  633,
+  "Deino"
+ ],
+ "Pokémon Japanese SV11W-White Flare|065|Klink": [
+  "ja",
+  "SV11W-065",
+  599,
+  "Klink"
+ ],
+ "Pokémon Japanese SV11W-White Flare|069|Druddigon": [
+  "ja",
+  "SV11W-069",
+  621,
+  "Druddigon"
+ ],
+ "Pokémon Japanese SV11W-White Flare|072|Lillipup": [
+  "ja",
+  "SV11W-072",
+  506,
+  "Lillipup"
+ ],
+ "Pokémon Japanese SV11W-White Flare|077|Braviary": [
+  "ja",
+  "SV11W-077",
+  628,
+  "Braviary"
+ ],
+ "Pokémon Japanese SV11W-White Flare|100|Simisear": [
+  "ja",
+  "SV11W-100",
+  514,
+  "Simisear"
+ ],
+ "Pokémon Japanese SV11W-White Flare|101|Heatmor": [
+  "ja",
+  "SV11W-101",
+  631,
+  "Heatmor"
+ ],
+ "Pokémon Japanese SV11W-White Flare|102|Oshawott": [
+  "ja",
+  "SV11W-102",
+  501,
+  "Oshawott"
+ ],
+ "Pokémon Japanese SV11W-White Flare|103|Dewott": [
+  "ja",
+  "SV11W-103",
+  502,
+  "Dewott"
+ ],
+ "Pokémon Japanese SV11W-White Flare|104|Samurott": [
+  "ja",
+  "SV11W-104",
+  503,
+  "Samurott"
+ ],
+ "Pokémon Japanese SV11W-White Flare|105|Basculin": [
+  "ja",
+  "SV11W-105",
+  550,
+  "Basculin"
+ ],
+ "Pokémon Japanese SV11W-White Flare|106|Ducklett": [
+  "ja",
+  "SV11W-106",
+  580,
+  "Ducklett"
+ ],
+ "Pokémon Japanese SV11W-White Flare|107|Swanna": [
+  "ja",
+  "SV11W-107",
+  581,
+  "Swanna"
+ ],
+ "Pokémon Japanese SV11W-White Flare|108|Vanillite": [
+  "ja",
+  "SV11W-108",
+  582,
+  "Vanillite"
+ ],
+ "Pokémon Japanese SV11W-White Flare|109|Vanillish": [
+  "ja",
+  "SV11W-109",
+  583,
+  "Vanillish"
+ ],
+ "Pokémon Japanese SV11W-White Flare|110|Vanilluxe": [
+  "ja",
+  "SV11W-110",
+  584,
+  "Vanilluxe"
+ ],
+ "Pokémon Japanese SV11W-White Flare|111|Blitzle": [
+  "ja",
+  "SV11W-111",
+  522,
+  "Blitzle"
+ ],
+ "Pokémon Japanese SV11W-White Flare|112|Zebstrika": [
+  "ja",
+  "SV11W-112",
+  523,
+  "Zebstrika"
+ ],
+ "Pokémon Japanese SV11W-White Flare|113|Joltik": [
+  "ja",
+  "SV11W-113",
+  595,
+  "Joltik"
+ ],
+ "Pokémon Japanese SV11W-White Flare|114|Galvantula": [
+  "ja",
+  "SV11W-114",
+  596,
+  "Galvantula"
+ ],
+ "Pokémon Japanese SV11W-White Flare|115|Stunfisk": [
+  "ja",
+  "SV11W-115",
+  618,
+  "Stunfisk"
+ ],
+ "Pokémon Japanese SV11W-White Flare|116|Woobat": [
+  "ja",
+  "SV11W-116",
+  527,
+  "Woobat"
+ ],
+ "Pokémon Japanese SV11W-White Flare|117|Swoobat": [
+  "ja",
+  "SV11W-117",
+  528,
+  "Swoobat"
+ ],
+ "Pokémon Japanese SV11W-White Flare|118|Sigilyph": [
+  "ja",
+  "SV11W-118",
+  561,
+  "Sigilyph"
+ ],
+ "Pokémon Japanese SV11W-White Flare|119|Yamask": [
+  "ja",
+  "SV11W-119",
+  562,
+  "Yamask"
+ ],
+ "Pokémon Japanese SV11W-White Flare|120|Cofagrigus": [
+  "ja",
+  "SV11W-120",
+  563,
+  "Cofagrigus"
+ ],
+ "Pokémon Japanese SV11W-White Flare|121|Gothita": [
+  "ja",
+  "SV11W-121",
+  574,
+  "Gothita"
+ ],
+ "Pokémon Japanese SV11W-White Flare|122|Gothorita": [
+  "ja",
+  "SV11W-122",
+  575,
+  "Gothorita"
+ ],
+ "Pokémon Japanese SV11W-White Flare|123|Gothitelle": [
+  "ja",
+  "SV11W-123",
+  576,
+  "Gothitelle"
+ ],
+ "Pokémon Japanese SV11W-White Flare|124|Frillish": [
+  "ja",
+  "SV11W-124",
+  592,
+  "Frillish"
+ ],
+ "Pokémon Japanese SV11W-White Flare|125|Roggenrola": [
+  "ja",
+  "SV11W-125",
+  524,
+  "Roggenrola"
+ ],
+ "Pokémon Japanese SV11W-White Flare|126|Boldore": [
+  "ja",
+  "SV11W-126",
+  525,
+  "Boldore"
+ ],
+ "Pokémon Japanese SV11W-White Flare|127|Gigalith": [
+  "ja",
+  "SV11W-127",
+  526,
+  "Gigalith"
+ ],
+ "Pokémon Japanese SV11W-White Flare|128|Sawk": [
+  "ja",
+  "SV11W-128",
+  539,
+  "Sawk"
+ ],
+ "Pokémon Japanese SV11W-White Flare|129|Archen": [
+  "ja",
+  "SV11W-129",
+  566,
+  "Archen"
+ ],
+ "Pokémon Japanese SV11W-White Flare|130|Archeops": [
+  "ja",
+  "SV11W-130",
+  567,
+  "Archeops"
+ ],
+ "Pokémon Japanese SV11W-White Flare|131|Mienfoo": [
+  "ja",
+  "SV11W-131",
+  619,
+  "Mienfoo"
+ ],
+ "Pokémon Japanese SV11W-White Flare|132|Mienshao": [
+  "ja",
+  "SV11W-132",
+  620,
+  "Mienshao"
+ ],
+ "Pokémon Japanese SV11W-White Flare|133|Terrakion": [
+  "ja",
+  "SV11W-133",
+  639,
+  "Terrakion"
+ ],
+ "Pokémon Japanese SV11W-White Flare|134|Purrloin": [
+  "ja",
+  "SV11W-134",
+  509,
+  "Purrloin"
+ ],
+ "Pokémon Japanese SV11W-White Flare|135|Liepard": [
+  "ja",
+  "SV11W-135",
+  510,
+  "Liepard"
+ ],
+ "Pokémon Japanese SV11W-White Flare|136|Scraggy": [
+  "ja",
+  "SV11W-136",
+  559,
+  "Scraggy"
+ ],
+ "Pokémon Japanese SV11W-White Flare|137|Scrafty": [
+  "ja",
+  "SV11W-137",
+  560,
+  "Scrafty"
+ ],
+ "Pokémon Japanese SV11W-White Flare|138|Trubbish": [
+  "ja",
+  "SV11W-138",
+  568,
+  "Trubbish"
+ ],
+ "Pokémon Japanese SV11W-White Flare|139|Garbodor": [
+  "ja",
+  "SV11W-139",
+  569,
+  "Garbodor"
+ ],
+ "Pokémon Japanese SV11W-White Flare|140|Zorua": [
+  "ja",
+  "SV11W-140",
+  570,
+  "Zorua"
+ ],
+ "Pokémon Japanese SV11W-White Flare|141|Zoroark": [
+  "ja",
+  "SV11W-141",
+  571,
+  "Zoroark"
+ ],
+ "Pokémon Japanese SV11W-White Flare|142|Deino": [
+  "ja",
+  "SV11W-142",
+  633,
+  "Deino"
+ ],
+ "Pokémon Japanese SV11W-White Flare|143|Zweilous": [
+  "ja",
+  "SV11W-143",
+  634,
+  "Zweilous"
+ ],
+ "Pokémon Japanese SV11W-White Flare|144|Ferroseed": [
+  "ja",
+  "SV11W-144",
+  597,
+  "Ferroseed"
+ ],
+ "Pokémon Japanese SV11W-White Flare|145|Ferrothorn": [
+  "ja",
+  "SV11W-145",
+  598,
+  "Ferrothorn"
+ ],
+ "Pokémon Japanese SV11W-White Flare|146|Klink": [
+  "ja",
+  "SV11W-146",
+  599,
+  "Klink"
+ ],
+ "Pokémon Japanese SV11W-White Flare|147|Klang": [
+  "ja",
+  "SV11W-147",
+  600,
+  "Klang"
+ ],
+ "Pokémon Japanese SV11W-White Flare|148|Klinklang": [
+  "ja",
+  "SV11W-148",
+  601,
+  "Klinklang"
+ ],
+ "Pokémon Japanese SV11W-White Flare|149|Durant": [
+  "ja",
+  "SV11W-149",
+  632,
+  "Durant"
+ ],
+ "Pokémon Japanese SV11W-White Flare|150|Druddigon": [
+  "ja",
+  "SV11W-150",
+  621,
+  "Druddigon"
+ ],
+ "Pokémon Japanese SV11W-White Flare|151|Patrat": [
+  "ja",
+  "SV11W-151",
+  504,
+  "Patrat"
+ ],
+ "Pokémon Japanese SV11W-White Flare|152|Watchog": [
+  "ja",
+  "SV11W-152",
+  505,
+  "Watchog"
+ ],
+ "Pokémon Japanese SV11W-White Flare|153|Lillipup": [
+  "ja",
+  "SV11W-153",
+  506,
+  "Lillipup"
+ ],
+ "Pokémon Japanese SV11W-White Flare|154|Herdier": [
+  "ja",
+  "SV11W-154",
+  507,
+  "Herdier"
+ ],
+ "Pokémon Japanese SV11W-White Flare|155|Stoutland": [
+  "ja",
+  "SV11W-155",
+  508,
+  "Stoutland"
+ ],
+ "Pokémon Japanese SV11W-White Flare|156|Rufflet": [
+  "ja",
+  "SV11W-156",
+  627,
+  "Rufflet"
+ ],
+ "Pokémon Japanese SV11W-White Flare|157|Braviary": [
+  "ja",
+  "SV11W-157",
+  628,
+  "Braviary"
+ ],
+ "Pokémon Japanese SV11W-White Flare|158|Tornadus": [
+  "ja",
+  "SV11W-158",
+  641,
+  "Tornadus"
+ ],
+ "Pokémon Japanese SV11W-White Flare|160|Reshiram ex": [
+  "ja",
+  "SV11W-160",
+  643,
+  "Reshiram"
+ ],
+ "Pokémon Japanese SV11W-White Flare|161|Keldeo ex": [
+  "ja",
+  "SV11W-161",
+  647,
+  "Keldeo"
+ ],
+ "Pokémon Japanese SV11W-White Flare|167|Whimsicott ex": [
+  "ja",
+  "SV11W-167",
+  547,
+  "Whimsicott"
+ ],
+ "Pokémon Japanese SV11W-White Flare|168|Reshiram ex": [
+  "ja",
+  "SV11W-168",
+  643,
+  "Reshiram"
+ ],
+ "Pokémon Japanese SV11W-White Flare|169|Keldeo ex": [
+  "ja",
+  "SV11W-169",
+  647,
+  "Keldeo"
+ ],
+ "Pokémon Japanese SV11W-White Flare|170|Jellicent ex": [
+  "ja",
+  "SV11W-170",
+  593,
+  "Jellicent"
+ ],
+ "Pokémon Japanese SV11W-White Flare|171|Hydreigon ex": [
+  "ja",
+  "SV11W-171",
+  635,
+  "Hydreigon"
+ ],
+ "Pokémon Japanese SV11W-White Flare|174|Reshiram ex": [
+  "ja",
+  "SV11W-174",
+  643,
+  "Reshiram"
+ ],
+ "Pokémon Japanese SV11W-White Flare|87|Sewaddle": [
+  "ja",
+  "SV11W-087",
+  540,
+  "Sewaddle"
+ ],
+ "Pokémon Japanese SV11W-White Flare|88|Swadloon": [
+  "ja",
+  "SV11W-088",
+  541,
+  "Swadloon"
+ ],
+ "Pokémon Japanese SV11W-White Flare|89|Leavanny": [
+  "ja",
+  "SV11W-089",
+  542,
+  "Leavanny"
+ ],
+ "Pokémon Japanese SV11W-White Flare|90|Cottonee": [
+  "ja",
+  "SV11W-090",
+  546,
+  "Cottonee"
+ ],
+ "Pokémon Japanese SV11W-White Flare|91|Deerling": [
+  "ja",
+  "SV11W-091",
+  585,
+  "Deerling"
+ ],
+ "Pokémon Japanese SV11W-White Flare|92|Sawsbuck": [
+  "ja",
+  "SV11W-092",
+  586,
+  "Sawsbuck"
+ ],
+ "Pokémon Japanese SV11W-White Flare|93|Shelmet": [
+  "ja",
+  "SV11W-093",
+  616,
+  "Shelmet"
+ ],
+ "Pokémon Japanese SV11W-White Flare|94|Accelgor": [
+  "ja",
+  "SV11W-094",
+  617,
+  "Accelgor"
+ ],
+ "Pokémon Japanese SV11W-White Flare|95|Virizion": [
+  "ja",
+  "SV11W-095",
+  640,
+  "Virizion"
+ ],
+ "Pokémon Japanese SV11W-White Flare|97|Pignite": [
+  "ja",
+  "SV11W-097",
+  499,
+  "Pignite"
+ ],
+ "Pokémon Japanese SV11W-White Flare|98|Emboar": [
+  "ja",
+  "SV11W-098",
+  500,
+  "Emboar"
+ ],
+ "Pokémon Japanese SV11W-White Flare|99|Pansear": [
+  "ja",
+  "SV11W-099",
+  513,
+  "Pansear"
+ ],
+ "Pokémon Japanese SV1A-Triplet Beat|007|Meowscarada ex": [
+  "ja",
+  "SV1a-007",
+  908,
+  "Meowscarada"
+ ],
+ "Pokémon Japanese SV1A-Triplet Beat|074|Tropius": [
+  "ja",
+  "SV1a-074",
+  357,
+  "Tropius"
+ ],
+ "Pokémon Japanese SV1A-Triplet Beat|088|Quaquaval ex": [
+  "ja",
+  "SV1a-088",
+  914,
+  "Quaquaval"
+ ],
+ "Pokémon Japanese SV1A-Triplet Beat|090|Lycanroc ex": [
+  "ja",
+  "SV1a-090",
+  745,
+  "Lycanroc"
+ ],
+ "Pokémon Japanese SV1A-Triplet Beat|096|Meowscarada ex": [
+  "ja",
+  "SV1a-096",
+  908,
+  "Meowscarada"
+ ],
+ "Pokémon Japanese SV1A-Triplet Beat|75|Sprigatito": [
+  "ja",
+  "SV1a-075",
+  906,
+  "Sprigatito"
+ ],
+ "Pokémon Japanese SV1A-Triplet Beat|76|Floragato": [
+  "ja",
+  "SV1a-076",
+  907,
+  "Floragato"
+ ],
+ "Pokémon Japanese SV1A-Triplet Beat|77|Pyroar": [
+  "ja",
+  "SV1a-077",
+  668,
+  "Pyroar"
+ ],
+ "Pokémon Japanese SV1A-Triplet Beat|78|Fuecoco": [
+  "ja",
+  "SV1a-078",
+  909,
+  "Fuecoco"
+ ],
+ "Pokémon Japanese SV1A-Triplet Beat|79|Crocalor": [
+  "ja",
+  "SV1a-079",
+  910,
+  "Crocalor"
+ ],
+ "Pokémon Japanese SV1A-Triplet Beat|80|Magikarp": [
+  "ja",
+  "SV1a-080",
+  129,
+  "Magikarp"
+ ],
+ "Pokémon Japanese SV1A-Triplet Beat|81|Quaxly": [
+  "ja",
+  "SV1a-081",
+  912,
+  "Quaxly"
+ ],
+ "Pokémon Japanese SV1A-Triplet Beat|82|Quaxwell": [
+  "ja",
+  "SV1a-082",
+  913,
+  "Quaxwell"
+ ],
+ "Pokémon Japanese SV1A-Triplet Beat|83|Mismagius": [
+  "ja",
+  "SV1a-083",
+  429,
+  "Mismagius"
+ ],
+ "Pokémon Japanese SV1A-Triplet Beat|89|Dedenne ex": [
+  "ja",
+  "SV1a-089",
+  702,
+  "Dedenne"
+ ],
+ "Pokémon Japanese SV1A-Triplet Beat|97|Skeledirge ex": [
+  "ja",
+  "SV1a-097",
+  911,
+  "Skeledirge"
+ ],
+ "Pokémon Japanese SV1A-Triplet Beat|98|Quaquaval ex": [
+  "ja",
+  "SV1a-098",
+  914,
+  "Quaquaval"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|083|Ralts": [
+  "ja",
+  "SV1S-083",
+  280,
+  "Ralts"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|091|Gyarados ex": [
+  "ja",
+  "SV1S-091",
+  130,
+  "Gyarados"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|092|Gardevoir ex": [
+  "ja",
+  "SV1S-092",
+  282,
+  "Gardevoir"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|101|Gardevoir ex": [
+  "ja",
+  "SV1S-101",
+  282,
+  "Gardevoir"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|102|Great Tusk ex": [
+  "ja",
+  "SV1S-102",
+  984,
+  "Great Tusk"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|103|Koraidon ex": [
+  "ja",
+  "SV1S-103",
+  1007,
+  "Koraidon"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|49|Great Tusk ex": [
+  "ja",
+  "SV1S-049",
+  984,
+  "Great Tusk"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|79|Dolliv": [
+  "ja",
+  "SV1S-079",
+  929,
+  "Dolliv"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|80|Armarouge": [
+  "ja",
+  "SV1S-080",
+  936,
+  "Armarouge"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|81|Wiglett": [
+  "ja",
+  "SV1S-081",
+  960,
+  "Wiglett"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|82|Dondozo": [
+  "ja",
+  "SV1S-082",
+  977,
+  "Dondozo"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|84|Kirlia": [
+  "ja",
+  "SV1S-084",
+  281,
+  "Kirlia"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|85|Fidough": [
+  "ja",
+  "SV1S-085",
+  926,
+  "Fidough"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|86|Riolu": [
+  "ja",
+  "SV1S-086",
+  447,
+  "Riolu"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|87|Sandile": [
+  "ja",
+  "SV1S-087",
+  551,
+  "Sandile"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|88|Klawf": [
+  "ja",
+  "SV1S-088",
+  950,
+  "Klawf"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|89|Kingambit": [
+  "ja",
+  "SV1S-089",
+  983,
+  "Kingambit"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|90|Starly": [
+  "ja",
+  "SV1S-090",
+  396,
+  "Starly"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|94|Koraidon ex": [
+  "ja",
+  "SV1S-094",
+  1007,
+  "Koraidon"
+ ],
+ "Pokémon Japanese SV1S-Scarlet ex|95|Toxicroak ex": [
+  "ja",
+  "SV1S-095",
+  454,
+  "Toxicroak"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|037|Miraidon ex": [
+  "ja",
+  "SV1V-037",
+  1008,
+  "Miraidon"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|096|Iron Treads ex": [
+  "ja",
+  "SV1V-096",
+  990,
+  "Iron Treads"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|101|Spidops ex": [
+  "ja",
+  "SV1V-101",
+  918,
+  "Spidops"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|102|Miraidon ex": [
+  "ja",
+  "SV1V-102",
+  1008,
+  "Miraidon"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|106|Miraidon ex": [
+  "ja",
+  "SV1V-106",
+  1008,
+  "Miraidon"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|60|Blissey": [
+  "ja",
+  "SV1V-060",
+  242,
+  "Blissey"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|79|Tarountula": [
+  "ja",
+  "SV1V-079",
+  917,
+  "Tarountula"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|80|Toedscool": [
+  "ja",
+  "SV1V-080",
+  948,
+  "Toedscool"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|81|Scovillain": [
+  "ja",
+  "SV1V-081",
+  952,
+  "Scovillain"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|82|Slowpoke": [
+  "ja",
+  "SV1V-082",
+  79,
+  "Slowpoke"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|83|Clauncher": [
+  "ja",
+  "SV1V-083",
+  692,
+  "Clauncher"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|84|Pachirisu": [
+  "ja",
+  "SV1V-084",
+  417,
+  "Pachirisu"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|85|Pawmot": [
+  "ja",
+  "SV1V-085",
+  923,
+  "Pawmot"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|86|Drowzee": [
+  "ja",
+  "SV1V-086",
+  96,
+  "Drowzee"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|87|Greavard": [
+  "ja",
+  "SV1V-087",
+  971,
+  "Greavard"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|88|Mabosstiff": [
+  "ja",
+  "SV1V-088",
+  943,
+  "Mabosstiff"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|89|Bombirdier": [
+  "ja",
+  "SV1V-089",
+  962,
+  "Bombirdier"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|90|Skwovet": [
+  "ja",
+  "SV1V-090",
+  819,
+  "Skwovet"
+ ],
+ "Pokémon Japanese SV1V-Violet ex|92|Arcanine ex": [
+  "ja",
+  "SV1V-092",
+  59,
+  "Arcanine"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|035|Tinkaton ex": [
+  "ja",
+  "SV2D-035",
+  959,
+  "Tinkaton"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|072|Heracross": [
+  "ja",
+  "SV2D-072",
+  214,
+  "Heracross"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|085|Chi-YU ex": [
+  "ja",
+  "SV2D-085",
+  1004,
+  "Chi-Yu"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|087|Tinkaton ex": [
+  "ja",
+  "SV2D-087",
+  959,
+  "Tinkaton"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|16|Chi-Yu ex": [
+  "ja",
+  "SV2D-016",
+  1004,
+  "Chi-Yu"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|25|Bellibolt ex": [
+  "ja",
+  "SV2D-025",
+  939,
+  "Bellibolt"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|49|Ting-Lu ex": [
+  "ja",
+  "SV2D-049",
+  1003,
+  "Ting-Lu"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|58|Noivern ex": [
+  "ja",
+  "SV2D-058",
+  715,
+  "Noivern"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|73|Fletchinder": [
+  "ja",
+  "SV2D-073",
+  662,
+  "Fletchinder"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|74|Raichu": [
+  "ja",
+  "SV2D-074",
+  26,
+  "Raichu"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|75|Sandygast": [
+  "ja",
+  "SV2D-075",
+  769,
+  "Sandygast"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|76|Tinkatink": [
+  "ja",
+  "SV2D-076",
+  957,
+  "Tinkatink"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|77|Tinkatuff": [
+  "ja",
+  "SV2D-077",
+  958,
+  "Tinkatuff"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|78|Nacli": [
+  "ja",
+  "SV2D-078",
+  932,
+  "Nacli"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|79|Tyranitar": [
+  "ja",
+  "SV2D-079",
+  248,
+  "Tyranitar"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|80|Grafaiai": [
+  "ja",
+  "SV2D-080",
+  945,
+  "Grafaiai"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|81|Maushold": [
+  "ja",
+  "SV2D-081",
+  925,
+  "Maushold"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|82|Flamigo": [
+  "ja",
+  "SV2D-082",
+  973,
+  "Flamigo"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|83|Farigiraf": [
+  "ja",
+  "SV2D-083",
+  981,
+  "Farigiraf"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|84|Forretress ex": [
+  "ja",
+  "SV2D-084",
+  205,
+  "Forretress"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|86|Bellibolt ex": [
+  "ja",
+  "SV2D-086",
+  939,
+  "Bellibolt"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|88|Ting-Lu ex": [
+  "ja",
+  "SV2D-088",
+  1003,
+  "Ting-Lu"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|92|Chi-Yu ex": [
+  "ja",
+  "SV2D-092",
+  1004,
+  "Chi-Yu"
+ ],
+ "Pokémon Japanese SV2D-Clay Burst|94|Ting-Lu ex": [
+  "ja",
+  "SV2D-094",
+  1003,
+  "Ting-Lu"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|086|Slowking ex": [
+  "ja",
+  "SV2P-086",
+  199,
+  "Slowking"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|15|Wo-Chien ex": [
+  "ja",
+  "SV2P-015",
+  1001,
+  "Wo-Chien"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|27|Baxcalibur": [
+  "ja",
+  "SV2P-027",
+  998,
+  "Baxcalibur"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|28|Chien-Pao ex": [
+  "ja",
+  "SV2P-028",
+  1002,
+  "Chien-Pao"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|30|Slowking ex": [
+  "ja",
+  "SV2P-030",
+  199,
+  "Slowking"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|34|Mimikyu": [
+  "ja",
+  "SV2P-034",
+  778,
+  "Mimikyu"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|40|Annihilape ex": [
+  "ja",
+  "SV2P-040",
+  979,
+  "Annihilape"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|54|Copperajah ex": [
+  "ja",
+  "SV2P-054",
+  879,
+  "Copperajah"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|65|Squawkabilly ex": [
+  "ja",
+  "SV2P-065",
+  931,
+  "Squawkabilly"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|72|Bramblin": [
+  "ja",
+  "SV2P-072",
+  946,
+  "Bramblin"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|73|Marill": [
+  "ja",
+  "SV2P-073",
+  183,
+  "Marill"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|74|Eiscue": [
+  "ja",
+  "SV2P-074",
+  875,
+  "Eiscue"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|75|Frigibax": [
+  "ja",
+  "SV2P-075",
+  996,
+  "Frigibax"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|76|Arctibax": [
+  "ja",
+  "SV2P-076",
+  997,
+  "Arctibax"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|77|Baxcalibur": [
+  "ja",
+  "SV2P-077",
+  998,
+  "Baxcalibur"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|78|Gothorita": [
+  "ja",
+  "SV2P-078",
+  575,
+  "Gothorita"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|79|Rabsca": [
+  "ja",
+  "SV2P-079",
+  954,
+  "Rabsca"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|80|Sudowoodo": [
+  "ja",
+  "SV2P-080",
+  185,
+  "Sudowoodo"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|81|Orthworm": [
+  "ja",
+  "SV2P-081",
+  968,
+  "Orthworm"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|82|Rookidee": [
+  "ja",
+  "SV2P-082",
+  821,
+  "Rookidee"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|83|Dudunsparce": [
+  "ja",
+  "SV2P-083",
+  982,
+  "Dudunsparce"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|84|Wo-Chien ex": [
+  "ja",
+  "SV2P-084",
+  1001,
+  "Wo-Chien"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|85|Chien-Pao ex": [
+  "ja",
+  "SV2P-085",
+  1002,
+  "Chien-Pao"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|89|Squawkabilly ex": [
+  "ja",
+  "SV2P-089",
+  931,
+  "Squawkabilly"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|93|Chien-Pao ex": [
+  "ja",
+  "SV2P-093",
+  1002,
+  "Chien-Pao"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|94|Squawkabilly ex": [
+  "ja",
+  "SV2P-094",
+  931,
+  "Squawkabilly"
+ ],
+ "Pokémon Japanese SV2P-Snow Hazard|97|Chien-Pao ex": [
+  "ja",
+  "SV2P-097",
+  1002,
+  "Chien-Pao"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|109|Gloom": [
+  "ja",
+  "SV3-109",
+  44,
+  "Gloom"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|110|Ninetales": [
+  "ja",
+  "SV3-110",
+  38,
+  "Ninetales"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|111|Palafin": [
+  "ja",
+  "SV3-111",
+  964,
+  "Palafin"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|112|Bellibolt": [
+  "ja",
+  "SV3-112",
+  939,
+  "Bellibolt"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|113|Cleffa": [
+  "ja",
+  "SV3-113",
+  173,
+  "Cleffa"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|114|Larvitar": [
+  "ja",
+  "SV3-114",
+  246,
+  "Larvitar"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|115|Houndour": [
+  "ja",
+  "SV3-115",
+  228,
+  "Houndour"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|116|Scizor": [
+  "ja",
+  "SV3-116",
+  212,
+  "Scizor"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|117|Varoom": [
+  "ja",
+  "SV3-117",
+  965,
+  "Varoom"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|118|Pidgey": [
+  "ja",
+  "SV3-118",
+  16,
+  "Pidgey"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|119|Pidgeotto": [
+  "ja",
+  "SV3-119",
+  17,
+  "Pidgeotto"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|120|Lechonk": [
+  "ja",
+  "SV3-120",
+  915,
+  "Lechonk"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|125|Charizard ex": [
+  "ja",
+  "SV3-125",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|128|Pidgeot ex": [
+  "ja",
+  "SV3-128",
+  18,
+  "Pidgeot"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|134|Charizard ex": [
+  "ja",
+  "SV3-134",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|139|Charizard ex": [
+  "ja",
+  "SV3-139",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|20|Eiscue ex": [
+  "ja",
+  "SV3-020",
+  875,
+  "Eiscue"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|65|Glimmora ex": [
+  "ja",
+  "SV3-065",
+  970,
+  "Glimmora"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|66|Charizard ex": [
+  "ja",
+  "SV3-066",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese SV3-Ruler of the Black Flame|73|Absol ex": [
+  "ja",
+  "SV3-073",
+  359,
+  "Absol"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|063|Snorunt": [
+  "ja",
+  "SV3a-063",
+  361,
+  "Snorunt"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|064|Mantyke": [
+  "ja",
+  "SV3a-064",
+  458,
+  "Mantyke"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|071|Yveltal": [
+  "ja",
+  "SV3a-071",
+  717,
+  "Yveltal"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|085|Garchomp ex": [
+  "ja",
+  "SV3a-085",
+  445,
+  "Garchomp"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|35|Gengar": [
+  "ja",
+  "SV3a-035",
+  94,
+  "Gengar"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|65|Plusle": [
+  "ja",
+  "SV3a-065",
+  311,
+  "Plusle"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|66|Minun": [
+  "ja",
+  "SV3a-066",
+  312,
+  "Minun"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|67|Joltik": [
+  "ja",
+  "SV3a-067",
+  595,
+  "Joltik"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|68|Gimmighoul": [
+  "ja",
+  "SV3a-068",
+  999,
+  "Gimmighoul"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|69|Groudon": [
+  "ja",
+  "SV3a-069",
+  383,
+  "Groudon"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|70|Minior": [
+  "ja",
+  "SV3a-070",
+  774,
+  "Minior"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|72|Ferrothorn": [
+  "ja",
+  "SV3a-072",
+  598,
+  "Ferrothorn"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|73|Aegislash": [
+  "ja",
+  "SV3a-073",
+  681,
+  "Aegislash"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|74|Cyclizar": [
+  "ja",
+  "SV3a-074",
+  967,
+  "Cyclizar"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|76|Garchomp ex": [
+  "ja",
+  "SV3a-076",
+  445,
+  "Garchomp"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|78|Hoopa ex": [
+  "ja",
+  "SV3a-078",
+  720,
+  "Hoopa"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|80|Bombirdier ex": [
+  "ja",
+  "SV3a-080",
+  962,
+  "Bombirdier"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|86|Tapu Koko ex": [
+  "ja",
+  "SV3a-086",
+  785,
+  "Tapu Koko"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|87|Gholdengo ex": [
+  "ja",
+  "SV3a-087",
+  1000,
+  "Gholdengo"
+ ],
+ "Pokémon Japanese SV3A-Raging Surf|90|Garchomp ex": [
+  "ja",
+  "SV3a-090",
+  445,
+  "Garchomp"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|115|Charizard ex": [
+  "ja",
+  "SV4a-115",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|210|Charmander": [
+  "ja",
+  "SV4a-210",
+  4,
+  "Charmander"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|236|Pikachu": [
+  "ja",
+  "SV4a-236",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|237|Raichu": [
+  "ja",
+  "SV4a-237",
+  26,
+  "Raichu"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|253|Abra": [
+  "ja",
+  "SV4a-253",
+  63,
+  "Abra"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|25|Charmander": [
+  "ja",
+  "SV4a-025",
+  4,
+  "Charmander"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|265|Mimikyu": [
+  "ja",
+  "SV4a-265",
+  778,
+  "Mimikyu"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|299|Scizor": [
+  "ja",
+  "SV4a-299",
+  212,
+  "Scizor"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|309|Ditto": [
+  "ja",
+  "SV4a-309",
+  132,
+  "Ditto"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|310|Snorlax": [
+  "ja",
+  "SV4a-310",
+  143,
+  "Snorlax"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|321|Meowscarada ex": [
+  "ja",
+  "SV4a-321",
+  908,
+  "Meowscarada"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|324|Skeledirge ex": [
+  "ja",
+  "SV4a-324",
+  911,
+  "Skeledirge"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|327|Mew ex": [
+  "ja",
+  "SV4a-327",
+  151,
+  "Mew"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|328|Gardevoir ex": [
+  "ja",
+  "SV4a-328",
+  282,
+  "Gardevoir"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|331|Charizard ex": [
+  "ja",
+  "SV4a-331",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|338|Wugtrio": [
+  "ja",
+  "SV4a-338",
+  961,
+  "Wugtrio"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|339|Palafin": [
+  "ja",
+  "SV4a-339",
+  964,
+  "Palafin"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|340|Pawmi": [
+  "ja",
+  "SV4a-340",
+  921,
+  "Pawmi"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|341|Mimikyu": [
+  "ja",
+  "SV4a-341",
+  778,
+  "Mimikyu"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|347|Mew ex": [
+  "ja",
+  "SV4a-347",
+  151,
+  "Mew"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|348|Gardevoir ex": [
+  "ja",
+  "SV4a-348",
+  282,
+  "Gardevoir"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|349|Charizard ex": [
+  "ja",
+  "SV4a-349",
+  6,
+  "Charizard"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|55|Pikachu": [
+  "ja",
+  "SV4a-055",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|64|Toxel": [
+  "ja",
+  "SV4a-064",
+  848,
+  "Toxel"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|65|Toxtricity": [
+  "ja",
+  "SV4a-065",
+  849,
+  "Toxtricity"
+ ],
+ "Pokémon Japanese SV4A-Shiny Treasure ex|76|Mew ex": [
+  "ja",
+  "SV4a-076",
+  151,
+  "Mew"
+ ],
+ "Pokémon Japanese SV4K-Ancient Roar|67|Crustle": [
+  "ja",
+  "SV4K-067",
+  558,
+  "Crustle"
+ ],
+ "Pokémon Japanese SV4K-Ancient Roar|68|Magby": [
+  "ja",
+  "SV4K-068",
+  240,
+  "Magby"
+ ],
+ "Pokémon Japanese SV4K-Ancient Roar|69|Wimpod": [
+  "ja",
+  "SV4K-069",
+  767,
+  "Wimpod"
+ ],
+ "Pokémon Japanese SV4K-Ancient Roar|70|Veluza": [
+  "ja",
+  "SV4K-070",
+  976,
+  "Veluza"
+ ],
+ "Pokémon Japanese SV4K-Ancient Roar|71|Scream Tail": [
+  "ja",
+  "SV4K-071",
+  985,
+  "Scream Tail"
+ ],
+ "Pokémon Japanese SV4K-Ancient Roar|72|Mienshao": [
+  "ja",
+  "SV4K-072",
+  620,
+  "Mienshao"
+ ],
+ "Pokémon Japanese SV4K-Ancient Roar|73|Garganacl": [
+  "ja",
+  "SV4K-073",
+  934,
+  "Garganacl"
+ ],
+ "Pokémon Japanese SV4K-Ancient Roar|74|Slither Wing": [
+  "ja",
+  "SV4K-074",
+  988,
+  "Slither Wing"
+ ],
+ "Pokémon Japanese SV4K-Ancient Roar|75|Garbodor": [
+  "ja",
+  "SV4K-075",
+  569,
+  "Garbodor"
+ ],
+ "Pokémon Japanese SV4K-Ancient Roar|76|Morpeko": [
+  "ja",
+  "SV4K-076",
+  877,
+  "Morpeko"
+ ],
+ "Pokémon Japanese SV4K-Ancient Roar|77|Brute Bonnet": [
+  "ja",
+  "SV4K-077",
+  986,
+  "Brute Bonnet"
+ ],
+ "Pokémon Japanese SV4K-Ancient Roar|78|Loudred": [
+  "ja",
+  "SV4K-078",
+  294,
+  "Loudred"
+ ],
+ "Pokémon Japanese SV4K-Ancient Roar|80|Tsareena ex": [
+  "ja",
+  "SV4K-080",
+  763,
+  "Tsareena"
+ ],
+ "Pokémon Japanese SV4K-Ancient Roar|88|Golisopod ex": [
+  "ja",
+  "SV4K-088",
+  768,
+  "Golisopod"
+ ],
+ "Pokémon Japanese SV4K-Ancient Roar|90|Roaring Moon ex": [
+  "ja",
+  "SV4K-090",
+  1005,
+  "Roaring Moon"
+ ],
+ "Pokémon Japanese SV4M-Future Flash|41|Steelix": [
+  "ja",
+  "SV4M-041",
+  208,
+  "Steelix"
+ ],
+ "Pokémon Japanese SV4M-Future Flash|52|Ambipom": [
+  "ja",
+  "SV4M-052",
+  424,
+  "Ambipom"
+ ],
+ "Pokémon Japanese SV4M-Future Flash|67|Dottler": [
+  "ja",
+  "SV4M-067",
+  825,
+  "Dottler"
+ ],
+ "Pokémon Japanese SV4M-Future Flash|68|Toedscruel": [
+  "ja",
+  "SV4M-068",
+  949,
+  "Toedscruel"
+ ],
+ "Pokémon Japanese SV4M-Future Flash|69|Iron Moth": [
+  "ja",
+  "SV4M-069",
+  994,
+  "Iron Moth"
+ ],
+ "Pokémon Japanese SV4M-Future Flash|70|Vanillish": [
+  "ja",
+  "SV4M-070",
+  583,
+  "Vanillish"
+ ],
+ "Pokémon Japanese SV4M-Future Flash|71|Iron Bundle": [
+  "ja",
+  "SV4M-071",
+  991,
+  "Iron Bundle"
+ ],
+ "Pokémon Japanese SV4M-Future Flash|72|Blitzle": [
+  "ja",
+  "SV4M-072",
+  522,
+  "Blitzle"
+ ],
+ "Pokémon Japanese SV4M-Future Flash|73|Espathra": [
+  "ja",
+  "SV4M-073",
+  956,
+  "Espathra"
+ ],
+ "Pokémon Japanese SV4M-Future Flash|74|Steelix": [
+  "ja",
+  "SV4M-074",
+  208,
+  "Steelix"
+ ],
+ "Pokémon Japanese SV4M-Future Flash|75|Aipom": [
+  "ja",
+  "SV4M-075",
+  190,
+  "Aipom"
+ ],
+ "Pokémon Japanese SV4M-Future Flash|76|Swablu": [
+  "ja",
+  "SV4M-076",
+  333,
+  "Swablu"
+ ],
+ "Pokémon Japanese SV4M-Future Flash|78|Iron Jugulis": [
+  "ja",
+  "SV4M-078",
+  993,
+  "Iron Jugulis"
+ ],
+ "Pokémon Japanese SV4M-Future Flash|89|Iron Valiant ex": [
+  "ja",
+  "SV4M-089",
+  1006,
+  "Iron Valiant"
+ ],
+ "Pokémon Japanese SV4M-Future Flash|90|Altaria ex": [
+  "ja",
+  "SV4M-090",
+  334,
+  "Altaria"
+ ],
+ "Pokémon Japanese SV4M-Future Flash|93|Iron Valiant ex": [
+  "ja",
+  "SV4M-093",
+  1006,
+  "Iron Valiant"
+ ],
+ "Pokémon Japanese SV5A-Crimson Haze|67|Pinsir": [
+  "ja",
+  "SV5a-067",
+  127,
+  "Pinsir"
+ ],
+ "Pokémon Japanese SV5A-Crimson Haze|68|Poltchageist": [
+  "ja",
+  "SV5a-068",
+  1012,
+  "Poltchageist"
+ ],
+ "Pokémon Japanese SV5A-Crimson Haze|69|Torkoal": [
+  "ja",
+  "SV5a-069",
+  324,
+  "Torkoal"
+ ],
+ "Pokémon Japanese SV5A-Crimson Haze|70|Infernape": [
+  "ja",
+  "SV5a-070",
+  392,
+  "Infernape"
+ ],
+ "Pokémon Japanese SV5A-Crimson Haze|71|Phione": [
+  "ja",
+  "SV5a-071",
+  489,
+  "Phione"
+ ],
+ "Pokémon Japanese SV5A-Crimson Haze|72|Cramorant": [
+  "ja",
+  "SV5a-072",
+  845,
+  "Cramorant"
+ ],
+ "Pokémon Japanese SV5A-Crimson Haze|73|Heliolisk": [
+  "ja",
+  "SV5a-073",
+  695,
+  "Heliolisk"
+ ],
+ "Pokémon Japanese SV5A-Crimson Haze|74|Enamorus": [
+  "ja",
+  "SV5a-074",
+  905,
+  "Enamorus"
+ ],
+ "Pokémon Japanese SV5A-Crimson Haze|76|Probopass": [
+  "ja",
+  "SV5a-076",
+  476,
+  "Probopass"
+ ],
+ "Pokémon Japanese SV5A-Crimson Haze|77|Applin": [
+  "ja",
+  "SV5a-077",
+  840,
+  "Applin"
+ ],
+ "Pokémon Japanese SV5A-Crimson Haze|78|Eevee": [
+  "ja",
+  "SV5a-078",
+  133,
+  "Eevee"
+ ],
+ "Pokémon Japanese SV5A-Crimson Haze|83|Greninja ex": [
+  "ja",
+  "SV5a-083",
+  658,
+  "Greninja"
+ ],
+ "Pokémon Japanese SV5A-Crimson Haze|90|Greninja ex": [
+  "ja",
+  "SV5a-090",
+  658,
+  "Greninja"
+ ],
+ "Pokémon Japanese SV5K-Wild Force|079|Arbok": [
+  "ja",
+  "SV5K-079",
+  24,
+  "Arbok"
+ ],
+ "Pokémon Japanese SV5K-Wild Force|47|Gengar ex": [
+  "ja",
+  "SV5K-047",
+  94,
+  "Gengar"
+ ],
+ "Pokémon Japanese SV5K-Wild Force|72|Grotle": [
+  "ja",
+  "SV5K-072",
+  388,
+  "Grotle"
+ ],
+ "Pokémon Japanese SV5K-Wild Force|73|Snom": [
+  "ja",
+  "SV5K-073",
+  872,
+  "Snom"
+ ],
+ "Pokémon Japanese SV5K-Wild Force|74|Bronzor": [
+  "ja",
+  "SV5K-074",
+  436,
+  "Bronzor"
+ ],
+ "Pokémon Japanese SV5K-Wild Force|75|Reuniclus": [
+  "ja",
+  "SV5K-075",
+  579,
+  "Reuniclus"
+ ],
+ "Pokémon Japanese SV5K-Wild Force|76|Flutter Mane": [
+  "ja",
+  "SV5K-076",
+  987,
+  "Flutter Mane"
+ ],
+ "Pokémon Japanese SV5K-Wild Force|77|Relicanth": [
+  "ja",
+  "SV5K-077",
+  369,
+  "Relicanth"
+ ],
+ "Pokémon Japanese SV5K-Wild Force|78|Mudsdale": [
+  "ja",
+  "SV5K-078",
+  750,
+  "Mudsdale"
+ ],
+ "Pokémon Japanese SV5K-Wild Force|81|Chatot": [
+  "ja",
+  "SV5K-081",
+  441,
+  "Chatot"
+ ],
+ "Pokémon Japanese SV5K-Wild Force|82|Minccino": [
+  "ja",
+  "SV5K-082",
+  572,
+  "Minccino"
+ ],
+ "Pokémon Japanese SV5K-Wild Force|83|Cinccino": [
+  "ja",
+  "SV5K-083",
+  573,
+  "Cinccino"
+ ],
+ "Pokémon Japanese SV5K-Wild Force|88|Gengar ex": [
+  "ja",
+  "SV5K-088",
+  94,
+  "Gengar"
+ ],
+ "Pokémon Japanese SV5K-Wild Force|94|Walking Wake ex": [
+  "ja",
+  "SV5K-094",
+  1009,
+  "Walking Wake"
+ ],
+ "Pokémon Japanese SV5K-Wild Force|95|Raging Bolt ex": [
+  "ja",
+  "SV5K-095",
+  1021,
+  "Raging Bolt"
+ ],
+ "Pokémon Japanese SV5M-Cyber Judge|23|Pikachu": [
+  "ja",
+  "SV5M-023",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese SV5M-Cyber Judge|72|Shiftry": [
+  "ja",
+  "SV5M-072",
+  275,
+  "Shiftry"
+ ],
+ "Pokémon Japanese SV5M-Cyber Judge|73|Deerling": [
+  "ja",
+  "SV5M-073",
+  585,
+  "Deerling"
+ ],
+ "Pokémon Japanese SV5M-Cyber Judge|74|Sawsbuck": [
+  "ja",
+  "SV5M-074",
+  586,
+  "Sawsbuck"
+ ],
+ "Pokémon Japanese SV5M-Cyber Judge|75|Litten": [
+  "ja",
+  "SV5M-075",
+  725,
+  "Litten"
+ ],
+ "Pokémon Japanese SV5M-Cyber Judge|76|Charjabug": [
+  "ja",
+  "SV5M-076",
+  737,
+  "Charjabug"
+ ],
+ "Pokémon Japanese SV5M-Cyber Judge|77|Iron Thorns": [
+  "ja",
+  "SV5M-077",
+  995,
+  "Iron Thorns"
+ ],
+ "Pokémon Japanese SV5M-Cyber Judge|78|Cutiefly": [
+  "ja",
+  "SV5M-078",
+  742,
+  "Cutiefly"
+ ],
+ "Pokémon Japanese SV5M-Cyber Judge|79|Excadrill": [
+  "ja",
+  "SV5M-079",
+  530,
+  "Excadrill"
+ ],
+ "Pokémon Japanese SV5M-Cyber Judge|80|Metagross": [
+  "ja",
+  "SV5M-080",
+  376,
+  "Metagross"
+ ],
+ "Pokémon Japanese SV5M-Cyber Judge|81|Meltan": [
+  "ja",
+  "SV5M-081",
+  808,
+  "Meltan"
+ ],
+ "Pokémon Japanese SV5M-Cyber Judge|82|Lickitung": [
+  "ja",
+  "SV5M-082",
+  108,
+  "Lickitung"
+ ],
+ "Pokémon Japanese SV5M-Cyber Judge|83|Drampa": [
+  "ja",
+  "SV5M-083",
+  780,
+  "Drampa"
+ ],
+ "Pokémon Japanese SV5M-Cyber Judge|93|Iron Leaves ex": [
+  "ja",
+  "SV5M-093",
+  1010,
+  "Iron Leaves"
+ ],
+ "Pokémon Japanese SV5M-Cyber Judge|94|Iron Crown ex": [
+  "ja",
+  "SV5M-094",
+  1023,
+  "Iron Crown"
+ ],
+ "Pokémon Japanese SV6-Mask of Change|102|Sunflora": [
+  "ja",
+  "SV6-102",
+  192,
+  "Sunflora"
+ ],
+ "Pokémon Japanese SV6-Mask of Change|103|Dipplin": [
+  "ja",
+  "SV6-103",
+  1011,
+  "Dipplin"
+ ],
+ "Pokémon Japanese SV6-Mask of Change|104|Froslass": [
+  "ja",
+  "SV6-104",
+  478,
+  "Froslass"
+ ],
+ "Pokémon Japanese SV6-Mask of Change|105|Wattrel": [
+  "ja",
+  "SV6-105",
+  940,
+  "Wattrel"
+ ],
+ "Pokémon Japanese SV6-Mask of Change|106|Chimecho": [
+  "ja",
+  "SV6-106",
+  358,
+  "Chimecho"
+ ],
+ "Pokémon Japanese SV6-Mask of Change|107|Munkidori": [
+  "ja",
+  "SV6-107",
+  1015,
+  "Munkidori"
+ ],
+ "Pokémon Japanese SV6-Mask of Change|108|Fezandipiti": [
+  "ja",
+  "SV6-108",
+  1016,
+  "Fezandipiti"
+ ],
+ "Pokémon Japanese SV6-Mask of Change|109|Timburr": [
+  "ja",
+  "SV6-109",
+  532,
+  "Timburr"
+ ],
+ "Pokémon Japanese SV6-Mask of Change|110|Okidogi": [
+  "ja",
+  "SV6-110",
+  1014,
+  "Okidogi"
+ ],
+ "Pokémon Japanese SV6-Mask of Change|111|Lairon": [
+  "ja",
+  "SV6-111",
+  305,
+  "Lairon"
+ ],
+ "Pokémon Japanese SV6-Mask of Change|112|Tatsugiri": [
+  "ja",
+  "SV6-112",
+  978,
+  "Tatsugiri"
+ ],
+ "Pokémon Japanese SV6-Mask of Change|113|Chansey": [
+  "ja",
+  "SV6-113",
+  113,
+  "Chansey"
+ ],
+ "Pokémon Japanese SV6A-Night Wanderer|65|Tapu Bulu": [
+  "ja",
+  "SV6a-065",
+  787,
+  "Tapu Bulu"
+ ],
+ "Pokémon Japanese SV6A-Night Wanderer|66|Houndoom": [
+  "ja",
+  "SV6a-066",
+  229,
+  "Houndoom"
+ ],
+ "Pokémon Japanese SV6A-Night Wanderer|67|Horsea": [
+  "ja",
+  "SV6a-067",
+  116,
+  "Horsea"
+ ],
+ "Pokémon Japanese SV6A-Night Wanderer|68|Duskull": [
+  "ja",
+  "SV6a-068",
+  355,
+  "Duskull"
+ ],
+ "Pokémon Japanese SV6A-Night Wanderer|69|Dusclops": [
+  "ja",
+  "SV6a-069",
+  356,
+  "Dusclops"
+ ],
+ "Pokémon Japanese SV6A-Night Wanderer|70|Dusknoir": [
+  "ja",
+  "SV6a-070",
+  477,
+  "Dusknoir"
+ ],
+ "Pokémon Japanese SV6A-Night Wanderer|71|Cresselia": [
+  "ja",
+  "SV6a-071",
+  488,
+  "Cresselia"
+ ],
+ "Pokémon Japanese SV6A-Night Wanderer|72|Zorua": [
+  "ja",
+  "SV6a-072",
+  570,
+  "Zorua"
+ ],
+ "Pokémon Japanese SV6A-Night Wanderer|73|Cufant": [
+  "ja",
+  "SV6a-073",
+  878,
+  "Cufant"
+ ],
+ "Pokémon Japanese SV6A-Night Wanderer|74|Fraxure": [
+  "ja",
+  "SV6a-074",
+  611,
+  "Fraxure"
+ ],
+ "Pokémon Japanese SV6A-Night Wanderer|75|Persian": [
+  "ja",
+  "SV6a-075",
+  53,
+  "Persian"
+ ],
+ "Pokémon Japanese SV6A-Night Wanderer|76|Bewear": [
+  "ja",
+  "SV6a-076",
+  760,
+  "Bewear"
+ ],
+ "Pokémon Japanese SV6A-Night Wanderer|89|Fezandipiti ex": [
+  "ja",
+  "SV6a-089",
+  1016,
+  "Fezandipiti"
+ ],
+ "Pokémon Japanese SV7-Stellar Miracle|103|Ledian": [
+  "ja",
+  "SV7-103",
+  166,
+  "Ledian"
+ ],
+ "Pokémon Japanese SV7-Stellar Miracle|104|Lileep": [
+  "ja",
+  "SV7-104",
+  345,
+  "Lileep"
+ ],
+ "Pokémon Japanese SV7-Stellar Miracle|105|Turtonator": [
+  "ja",
+  "SV7-105",
+  776,
+  "Turtonator"
+ ],
+ "Pokémon Japanese SV7-Stellar Miracle|106|Raboot": [
+  "ja",
+  "SV7-106",
+  814,
+  "Raboot"
+ ],
+ "Pokémon Japanese SV7-Stellar Miracle|107|Crabominable": [
+  "ja",
+  "SV7-107",
+  740,
+  "Crabominable"
+ ],
+ "Pokémon Japanese SV7-Stellar Miracle|108|Joltik": [
+  "ja",
+  "SV7-108",
+  595,
+  "Joltik"
+ ],
+ "Pokémon Japanese SV7-Stellar Miracle|109|Zeraora": [
+  "ja",
+  "SV7-109",
+  807,
+  "Zeraora"
+ ],
+ "Pokémon Japanese SV7-Stellar Miracle|110|Milcery": [
+  "ja",
+  "SV7-110",
+  868,
+  "Milcery"
+ ],
+ "Pokémon Japanese SV7-Stellar Miracle|111|Meditite": [
+  "ja",
+  "SV7-111",
+  307,
+  "Meditite"
+ ],
+ "Pokémon Japanese SV7-Stellar Miracle|112|Gulpin": [
+  "ja",
+  "SV7-112",
+  316,
+  "Gulpin"
+ ],
+ "Pokémon Japanese SV7-Stellar Miracle|113|Archaludon": [
+  "ja",
+  "SV7-113",
+  1018,
+  "Archaludon"
+ ],
+ "Pokémon Japanese SV7-Stellar Miracle|114|Noctowl": [
+  "ja",
+  "SV7-114",
+  164,
+  "Noctowl"
+ ],
+ "Pokémon Japanese SV7-Stellar Miracle|117|Lapras ex": [
+  "ja",
+  "SV7-117",
+  131,
+  "Lapras"
+ ],
+ "Pokémon Japanese SV7-Stellar Miracle|127|Hydrapple ex": [
+  "ja",
+  "SV7-127",
+  1019,
+  "Hydrapple"
+ ],
+ "Pokémon Japanese SV7-Stellar Miracle|130|Terapagos ex": [
+  "ja",
+  "SV7-130",
+  1024,
+  "Terapagos"
+ ],
+ "Pokémon Japanese SV7-Stellar Miracle|133|Terapagos ex": [
+  "ja",
+  "SV7-133",
+  1024,
+  "Terapagos"
+ ],
+ "Pokémon Japanese SV7A-Paradise Dragona|65|Exeggcute": [
+  "ja",
+  "SV7a-065",
+  102,
+  "Exeggcute"
+ ],
+ "Pokémon Japanese SV7A-Paradise Dragona|66|Shiinotic": [
+  "ja",
+  "SV7a-066",
+  756,
+  "Shiinotic"
+ ],
+ "Pokémon Japanese SV7A-Paradise Dragona|68|Bruxish": [
+  "ja",
+  "SV7a-068",
+  779,
+  "Bruxish"
+ ],
+ "Pokémon Japanese SV7A-Paradise Dragona|69|Cetitan": [
+  "ja",
+  "SV7a-069",
+  975,
+  "Cetitan"
+ ],
+ "Pokémon Japanese SV7A-Paradise Dragona|70|Latios": [
+  "ja",
+  "SV7a-070",
+  381,
+  "Latios"
+ ],
+ "Pokémon Japanese SV7A-Paradise Dragona|71|Vibrava": [
+  "ja",
+  "SV7a-071",
+  329,
+  "Vibrava"
+ ],
+ "Pokémon Japanese SV7A-Paradise Dragona|72|Clobbopus": [
+  "ja",
+  "SV7a-072",
+  852,
+  "Clobbopus"
+ ],
+ "Pokémon Japanese SV7A-Paradise Dragona|73|Skarmory": [
+  "ja",
+  "SV7a-073",
+  227,
+  "Skarmory"
+ ],
+ "Pokémon Japanese SV7A-Paradise Dragona|74|Flapple": [
+  "ja",
+  "SV7a-074",
+  841,
+  "Flapple"
+ ],
+ "Pokémon Japanese SV7A-Paradise Dragona|75|Appletun": [
+  "ja",
+  "SV7a-075",
+  842,
+  "Appletun"
+ ],
+ "Pokémon Japanese SV7A-Paradise Dragona|76|Braviary": [
+  "ja",
+  "SV7a-076",
+  628,
+  "Braviary"
+ ],
+ "Pokémon Japanese SV7A-Paradise Dragona|87|Latias ex": [
+  "ja",
+  "SV7a-087",
+  380,
+  "Latias"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|107|Vivillon": [
+  "ja",
+  "SV8-107",
+  666,
+  "Vivillon"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|108|Larvesta": [
+  "ja",
+  "SV8-108",
+  636,
+  "Larvesta"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|109|Ceruledge": [
+  "ja",
+  "SV8-109",
+  937,
+  "Ceruledge"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|110|Feebas": [
+  "ja",
+  "SV8-110",
+  349,
+  "Feebas"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|111|Spheal": [
+  "ja",
+  "SV8-111",
+  363,
+  "Spheal"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|112|Magneton": [
+  "ja",
+  "SV8-112",
+  82,
+  "Magneton"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|113|Stunfisk": [
+  "ja",
+  "SV8-113",
+  618,
+  "Stunfisk"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|114|Mesprit": [
+  "ja",
+  "SV8-114",
+  481,
+  "Mesprit"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|115|Phanpy": [
+  "ja",
+  "SV8-115",
+  231,
+  "Phanpy"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|117|Slakoth": [
+  "ja",
+  "SV8-117",
+  287,
+  "Slakoth"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|118|Kecleon": [
+  "ja",
+  "SV8-118",
+  352,
+  "Kecleon"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|122|Pikachu ex": [
+  "ja",
+  "SV8-122",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|124|Hydreigon ex": [
+  "ja",
+  "SV8-124",
+  635,
+  "Hydreigon"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|130|Durant ex": [
+  "ja",
+  "SV8-130",
+  632,
+  "Durant"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|131|Milotic ex": [
+  "ja",
+  "SV8-131",
+  350,
+  "Milotic"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|132|Pikachu ex": [
+  "ja",
+  "SV8-132",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|133|Hydreigon ex": [
+  "ja",
+  "SV8-133",
+  635,
+  "Hydreigon"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|136|Pikachu ex": [
+  "ja",
+  "SV8-136",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese SV8-Super Electric Breaker|33|Pikachu ex": [
+  "ja",
+  "SV8-033",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese SV8A-High Class Pack: Terastal Fest ex - sv8a|210|Iron Hands ex": [
+  "ja",
+  "SV8a-210",
+  992,
+  "Iron Hands"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|002|Leafeon": [
+  "ja",
+  "SV8a-002",
+  470,
+  "Leafeon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|009|Dipplin": [
+  "ja",
+  "SV8a-009",
+  1011,
+  "Dipplin"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|011|Bramblin": [
+  "ja",
+  "SV8a-011",
+  946,
+  "Bramblin"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|012|Brambleghast": [
+  "ja",
+  "SV8a-012",
+  947,
+  "Brambleghast"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|013|Rellor": [
+  "ja",
+  "SV8a-013",
+  953,
+  "Rellor"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|015|Wo-Chien": [
+  "ja",
+  "SV8a-015",
+  1001,
+  "Wo-Chien"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|021|Flareon": [
+  "ja",
+  "SV8a-021",
+  136,
+  "Flareon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|030|Vaporeon": [
+  "ja",
+  "SV8a-030",
+  134,
+  "Vaporeon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|036|Milotic": [
+  "ja",
+  "SV8a-036",
+  350,
+  "Milotic"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|037|Snorunt": [
+  "ja",
+  "SV8a-037",
+  361,
+  "Snorunt"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|040|Glaceon": [
+  "ja",
+  "SV8a-040",
+  471,
+  "Glaceon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|045|Palafin": [
+  "ja",
+  "SV8a-045",
+  964,
+  "Palafin"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|057|Abra": [
+  "ja",
+  "SV8a-057",
+  63,
+  "Abra"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|058|Kadabra": [
+  "ja",
+  "SV8a-058",
+  64,
+  "Kadabra"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|066|Dusknoir": [
+  "ja",
+  "SV8a-066",
+  477,
+  "Dusknoir"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|072|Flutter Mane": [
+  "ja",
+  "SV8a-072",
+  987,
+  "Flutter Mane"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|079|Relicanth": [
+  "ja",
+  "SV8a-079",
+  369,
+  "Relicanth"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|083|Drilbur": [
+  "ja",
+  "SV8a-083",
+  529,
+  "Drilbur"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|084|Hawlucha": [
+  "ja",
+  "SV8a-084",
+  701,
+  "Hawlucha"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|089|Ting-Lu": [
+  "ja",
+  "SV8a-089",
+  1003,
+  "Ting-Lu"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|092|Umbreon": [
+  "ja",
+  "SV8a-092",
+  197,
+  "Umbreon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|100|Roaring Moon": [
+  "ja",
+  "SV8a-100",
+  1005,
+  "Roaring Moon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|106|Beldum": [
+  "ja",
+  "SV8a-106",
+  374,
+  "Beldum"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|109|Honedge": [
+  "ja",
+  "SV8a-109",
+  679,
+  "Honedge"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|110|Doublade": [
+  "ja",
+  "SV8a-110",
+  680,
+  "Doublade"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|115|Revavroom": [
+  "ja",
+  "SV8a-115",
+  966,
+  "Revavroom"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|116|Iron Treads": [
+  "ja",
+  "SV8a-116",
+  990,
+  "Iron Treads"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|118|Dreepy": [
+  "ja",
+  "SV8a-118",
+  885,
+  "Dreepy"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|121|Tatsugiri": [
+  "ja",
+  "SV8a-121",
+  978,
+  "Tatsugiri"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|122|Koraidon": [
+  "ja",
+  "SV8a-122",
+  1007,
+  "Koraidon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|125|Eevee": [
+  "ja",
+  "SV8a-125",
+  133,
+  "Eevee"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|126|Eevee ex": [
+  "ja",
+  "SV8a-126",
+  133,
+  "Eevee"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|127|Hoothoot": [
+  "ja",
+  "SV8a-127",
+  163,
+  "Hoothoot"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|128|Noctowl": [
+  "ja",
+  "SV8a-128",
+  164,
+  "Noctowl"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|129|Dunsparce": [
+  "ja",
+  "SV8a-129",
+  206,
+  "Dunsparce"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|130|Dudunsparce": [
+  "ja",
+  "SV8a-130",
+  982,
+  "Dudunsparce"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|133|Bouffalant": [
+  "ja",
+  "SV8a-133",
+  626,
+  "Bouffalant"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|135|Iron Jugulis": [
+  "ja",
+  "SV8a-135",
+  993,
+  "Iron Jugulis"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|17|Poltchageist": [
+  "ja",
+  "SV8a-017",
+  1012,
+  "Poltchageist"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|200|Leafeon ex": [
+  "ja",
+  "SV8a-200",
+  470,
+  "Leafeon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|202|Flareon ex": [
+  "ja",
+  "SV8a-202",
+  136,
+  "Flareon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|203|Ceruledge ex": [
+  "ja",
+  "SV8a-203",
+  937,
+  "Ceruledge"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|205|Vaporeon ex": [
+  "ja",
+  "SV8a-205",
+  134,
+  "Vaporeon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|206|Glaceon ex": [
+  "ja",
+  "SV8a-206",
+  471,
+  "Glaceon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|207|Palafin ex": [
+  "ja",
+  "SV8a-207",
+  964,
+  "Palafin"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|209|Jolteon ex": [
+  "ja",
+  "SV8a-209",
+  135,
+  "Jolteon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|211|Espeon ex": [
+  "ja",
+  "SV8a-211",
+  196,
+  "Espeon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|212|Sylveon ex": [
+  "ja",
+  "SV8a-212",
+  700,
+  "Sylveon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|213|Iron Valiant ex": [
+  "ja",
+  "SV8a-213",
+  1006,
+  "Iron Valiant"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|214|Iron Crown ex": [
+  "ja",
+  "SV8a-214",
+  1023,
+  "Iron Crown"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|215|Sandy Shocks ex": [
+  "ja",
+  "SV8a-215",
+  989,
+  "Sandy Shocks"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|217|Umbreon ex": [
+  "ja",
+  "SV8a-217",
+  197,
+  "Umbreon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|218|Roaring Moon ex": [
+  "ja",
+  "SV8a-218",
+  1005,
+  "Roaring Moon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|219|Pecharunt ex": [
+  "ja",
+  "SV8a-219",
+  1025,
+  "Pecharunt"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|220|Gholdengo ex": [
+  "ja",
+  "SV8a-220",
+  1000,
+  "Gholdengo"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|222|Raging Bolt ex": [
+  "ja",
+  "SV8a-222",
+  1021,
+  "Raging Bolt"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|223|Eevee ex": [
+  "ja",
+  "SV8a-223",
+  133,
+  "Eevee"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|224|Eevee ex": [
+  "ja",
+  "SV8a-224",
+  133,
+  "Eevee"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|233|Iron Leaves ex": [
+  "ja",
+  "SV8a-233",
+  1010,
+  "Iron Leaves"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|236|Pikachu ex": [
+  "ja",
+  "SV8a-236",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|237|Terapagos ex": [
+  "ja",
+  "SV8a-237",
+  1024,
+  "Terapagos"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|28|Goldeen": [
+  "ja",
+  "SV8a-028",
+  118,
+  "Goldeen"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|29|Seaking": [
+  "ja",
+  "SV8a-029",
+  119,
+  "Seaking"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|31|Vaporeon ex": [
+  "ja",
+  "SV8a-031",
+  134,
+  "Vaporeon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|32|Totodile": [
+  "ja",
+  "SV8a-032",
+  158,
+  "Totodile"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|42|Wiglett": [
+  "ja",
+  "SV8a-042",
+  960,
+  "Wiglett"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|43|Wugtrio": [
+  "ja",
+  "SV8a-043",
+  961,
+  "Wugtrio"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|48|Chien-Pao": [
+  "ja",
+  "SV8a-048",
+  1002,
+  "Chien-Pao"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|4|Cottonee": [
+  "ja",
+  "SV8a-004",
+  546,
+  "Cottonee"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|51|Jolteon": [
+  "ja",
+  "SV8a-051",
+  135,
+  "Jolteon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|52|Jolteon ex": [
+  "ja",
+  "SV8a-052",
+  135,
+  "Jolteon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|55|Iron Thorns": [
+  "ja",
+  "SV8a-055",
+  995,
+  "Iron Thorns"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|62|Espeon": [
+  "ja",
+  "SV8a-062",
+  196,
+  "Espeon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|68|Sylveon": [
+  "ja",
+  "SV8a-068",
+  700,
+  "Sylveon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|69|Sylveon ex": [
+  "ja",
+  "SV8a-069",
+  700,
+  "Sylveon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|70|Ceruledge": [
+  "ja",
+  "SV8a-070",
+  937,
+  "Ceruledge"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|76|Fezandipiti": [
+  "ja",
+  "SV8a-076",
+  1016,
+  "Fezandipiti"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|77|Iron Boulder": [
+  "ja",
+  "SV8a-077",
+  1022,
+  "Iron Boulder"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|80|Groudon": [
+  "ja",
+  "SV8a-080",
+  383,
+  "Groudon"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|81|Gible": [
+  "ja",
+  "SV8a-081",
+  443,
+  "Gible"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|82|Gabite": [
+  "ja",
+  "SV8a-082",
+  444,
+  "Gabite"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|86|Great Tusk": [
+  "ja",
+  "SV8a-086",
+  984,
+  "Great Tusk"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|94|Trubbish": [
+  "ja",
+  "SV8a-094",
+  568,
+  "Trubbish"
+ ],
+ "Pokémon Japanese SV8A-Terastal Fest ex|95|Garbodor": [
+  "ja",
+  "SV8a-095",
+  569,
+  "Garbodor"
+ ],
+ "Pokémon Japanese SV9-Battle Partners|101|Maractus": [
+  "ja",
+  "SV9-101",
+  556,
+  "Maractus"
+ ],
+ "Pokémon Japanese SV9-Battle Partners|102|Articuno": [
+  "ja",
+  "SV9-102",
+  144,
+  "Articuno"
+ ],
+ "Pokémon Japanese SV9-Battle Partners|103|Wailord": [
+  "ja",
+  "SV9-103",
+  321,
+  "Wailord"
+ ],
+ "Pokémon Japanese SV9-Battle Partners|106|Swinub": [
+  "ja",
+  "SV9-106",
+  220,
+  "Swinub"
+ ],
+ "Pokémon Japanese SV9-Battle Partners|107|Lycanroc": [
+  "ja",
+  "SV9-107",
+  745,
+  "Lycanroc"
+ ],
+ "Pokémon Japanese SV9-Battle Partners|110|Furret": [
+  "ja",
+  "SV9-110",
+  162,
+  "Furret"
+ ],
+ "Pokémon Japanese SV9-Battle Partners|111|Noibat": [
+  "ja",
+  "SV9-111",
+  714,
+  "Noibat"
+ ],
+ "Pokémon Japanese SV9-Battle Partners|124|Volcanion ex": [
+  "ja",
+  "SV9-124",
+  721,
+  "Volcanion"
+ ],
+ "Pokémon Japanese SV9-Battle Partners|129|Salamence ex": [
+  "ja",
+  "SV9-129",
+  373,
+  "Salamence"
+ ],
+ "Pokémon Japanese SV9A-Heat Wave Arena|64|Yanma": [
+  "ja",
+  "SV9a-064",
+  193,
+  "Yanma"
+ ],
+ "Pokémon Japanese SV9A-Heat Wave Arena|66|Shaymin": [
+  "ja",
+  "SV9a-066",
+  492,
+  "Shaymin"
+ ],
+ "Pokémon Japanese SV9A-Heat Wave Arena|67|Crustle": [
+  "ja",
+  "SV9a-067",
+  558,
+  "Crustle"
+ ],
+ "Pokémon Japanese SV9A-Heat Wave Arena|68|Hydrapple": [
+  "ja",
+  "SV9a-068",
+  1019,
+  "Hydrapple"
+ ],
+ "Pokémon Japanese SV9A-Heat Wave Arena|69|Rapidash": [
+  "ja",
+  "SV9a-069",
+  78,
+  "Rapidash"
+ ],
+ "Pokémon Japanese SV9A-Heat Wave Arena|73|Electrike": [
+  "ja",
+  "SV9a-073",
+  309,
+  "Electrike"
+ ],
+ "Pokémon Japanese SV9A-Heat Wave Arena|74|Rotom": [
+  "ja",
+  "SV9a-074",
+  479,
+  "Rotom"
+ ],
+ "Pokémon Japanese WCS23-World Championships 2023 Yokohama Deck –Pikachu–|1|Pikachu ex": [
+  "ja",
+  "WCS23-001",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon Jungle|12|Vaporeon": [
+  "en",
+  "base2-12",
+  134,
+  "Vaporeon"
+ ],
+ "Pokémon Jungle|1|Clefable": [
+  "en",
+  "base2-1",
+  36,
+  "Clefable"
+ ],
+ "Pokémon Jungle|27|Snorlax": [
+  "en",
+  "base2-27",
+  143,
+  "Snorlax"
+ ],
+ "Pokémon Jungle|2|Electrode": [
+  "en",
+  "base2-2",
+  101,
+  "Electrode"
+ ],
+ "Pokémon Jungle|3|Flareon": [
+  "en",
+  "base2-3",
+  136,
+  "Flareon"
+ ],
+ "Pokémon Jungle|4|Jolteon": [
+  "en",
+  "base2-4",
+  135,
+  "Jolteon"
+ ],
+ "Pokémon Jungle|58|Oddish": [
+  "en",
+  "base2-58",
+  43,
+  "Oddish"
+ ],
+ "Pokémon Jungle|5|Kangaskhan": [
+  "en",
+  "base2-5",
+  115,
+  "Kangaskhan"
+ ],
+ "Pokémon Jungle|60|Pikachu": [
+  "en",
+  "base2-60",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|013|Miraidon": [
+  "en",
+  "svp-013",
+  1008,
+  "Miraidon"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|046|Bulbasaur": [
+  "en",
+  "svp-046",
+  1,
+  "Bulbasaur"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|051|Snorlax": [
+  "en",
+  "svp-051",
+  143,
+  "Snorlax"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|052|Mewtwo": [
+  "en",
+  "svp-052",
+  150,
+  "Mewtwo"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|075|Mimikyu": [
+  "en",
+  "svp-075",
+  778,
+  "Mimikyu"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|11|Arcanine": [
+  "en",
+  "svp-011",
+  59,
+  "Arcanine"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|129|Pecharunt": [
+  "en",
+  "svp-129",
+  1025,
+  "Pecharunt"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|131|Kingdra ex": [
+  "en",
+  "svp-131",
+  230,
+  "Kingdra"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|132|Greninja ex": [
+  "en",
+  "svp-132",
+  658,
+  "Greninja"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|139|Latias": [
+  "en",
+  "svp-139",
+  380,
+  "Latias"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|141|Noctowl": [
+  "en",
+  "svp-141",
+  164,
+  "Noctowl"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|153|Magneton": [
+  "en",
+  "svp-153",
+  82,
+  "Magneton"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|159|Magneton": [
+  "en",
+  "svp-159",
+  82,
+  "Magneton"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|165|Terapagos ex": [
+  "en",
+  "svp-165",
+  1024,
+  "Terapagos"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|168|Vaporeon": [
+  "en",
+  "svp-168",
+  134,
+  "Vaporeon"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|172|Sylveon": [
+  "en",
+  "svp-172",
+  700,
+  "Sylveon"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|173|Eevee": [
+  "en",
+  "svp-173",
+  133,
+  "Eevee"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|174|Eevee ex": [
+  "en",
+  "svp-174",
+  133,
+  "Eevee"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|175|Espeon ex": [
+  "en",
+  "svp-175",
+  196,
+  "Espeon"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|190|Pikachu": [
+  "en",
+  "svp-190",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|196|Charizard ex": [
+  "en",
+  "svp-196",
+  6,
+  "Charizard"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|209|Thundurus": [
+  "en",
+  "svp-209",
+  642,
+  "Thundurus"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|213|Feraligatr": [
+  "en",
+  "svp-213",
+  160,
+  "Feraligatr"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|214|Pikachu": [
+  "en",
+  "svp-214",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|225|Pikachu": [
+  "en",
+  "svp-225",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|27|Pikachu": [
+  "en",
+  "svp-027",
+  25,
+  "Pikachu"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|44|Charmander": [
+  "en",
+  "svp-044",
+  4,
+  "Charmander"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|47|Charmander": [
+  "en",
+  "svp-047",
+  4,
+  "Charmander"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|53|Mew ex": [
+  "en",
+  "svp-053",
+  151,
+  "Mew"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|56|Charizard ex": [
+  "en",
+  "svp-056",
+  6,
+  "Charizard"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|74|Charizard ex": [
+  "en",
+  "svp-074",
+  6,
+  "Charizard"
+ ],
+ "Pokémon SVP-Scarlet & Violet Promos|88|Pikachu": [
+  "en",
+  "svp-088",
+  25,
+  "Pikachu"
+ ]
+}

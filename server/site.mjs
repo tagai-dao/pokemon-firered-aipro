@@ -212,7 +212,7 @@ async function choose(action) {
         status.textContent = '暂时无法打开 TagAI 登录，请重试。';
         busy = false;
         choices.forEach(button => button.disabled = false);
-        start.hidden = false;
+        if (menu.hidden) start.hidden = false;
         (choices.find(button => button.dataset.action === action) || start).focus();
     }
 }

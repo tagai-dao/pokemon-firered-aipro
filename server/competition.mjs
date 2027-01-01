@@ -227,7 +227,7 @@ async function gift(db,b,player) {
     const quota=await db.prepare(`INSERT INTO gift_checks VALUES(?,?,1) ON CONFLICT(player) DO UPDATE
         SET count=CASE WHEN hour=excluded.hour THEN count+1 ELSE 1 END,hour=excluded.hour
         WHERE hour<>excluded.hour OR count<40`).bind(player,hour).run();
-    requireValue(quota.meta.changes,429,'rate_limited');
+    requireValue(quota.meta.changes,429,'slow_down');
     const row=await db.prepare('SELECT * FROM gifts WHERE code=?').bind(b.code).first();
     requireValue(row,404,'bad_code');
     if (row.player===player && row.receipt) {

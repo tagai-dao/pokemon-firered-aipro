@@ -456,8 +456,8 @@ export async function exchangePlayIdentity(env, {accountId, wallet, proof, legac
     } else if (verified) {
         link={player:verified.player,accountId,wallet,twitterId:verified.subject};
     }
-    if (verified && (link?.player!==verified.player || link.wallet!==wallet ||
-        String(link.twitterId).toLowerCase()!==verified.subject.toLowerCase())) return null;
+    if (verified && (link?.player!==verified.player || (link.wallet ?? link.checkoutWallet)?.toLowerCase()!==wallet ||
+        typeof link.twitterId!=='string' || link.twitterId.toLowerCase()!==verified.subject.toLowerCase())) return null;
     if (!proof && link) {
         const data = base64(enc.encode(JSON.stringify(link)));
         proof = data+'.'+await sign(domain+data);

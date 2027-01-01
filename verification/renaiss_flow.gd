@@ -43,6 +43,25 @@ func run():
 	state.party.clear()
 	state.box.clear()
 	game.party_changed.emit()
+	var fixtures = JSON.parse_string(FileAccess.get_file_as_string("res://../verification/renaiss/batch-01.json"))
+	for row in fixtures:
+		await net.api.call(HTTPClient.METHOD_POST, "/test/select", {"id":row.id})
+		var page = await partners.api({"op":"list","page":0})
+		var item = page.body.cards[0]
+		check(item.get("edition")=="prism" and not item.get("previewOnly",true) and item.id==row.id, "exact mapping " + row.species)
+		var delivered = await partners.claim(state,save.slot,item,true)
+		if not delivered.get("ok") or state.party.size()!=1:
+			printerr("Prism claim failed ",delivered)
+			quit(1)
+			return
+		var partner = state.party[0]
+		game.party_changed.emit()
+		check(partner.species==row.species and partner.collection.id==row.id and partner.level==5, "claim " + row.species)
+		check(await battle._collection_ready(), "battle eligibility " + row.species)
+		state.party.clear()
+		game.party_changed.emit()
+	if not failed: print("PASS 八枚实卡独立领取与出战核验")
+	await net.api.call(HTTPClient.METHOD_POST, "/test/select", {"id":"75469098360480165347779714559009350456256309307481336422664095179559284489643"})
 	var listed = await partners.api({"op":"list","page":0})
 	if listed.code != 200 or listed.body.get("cards", []).size() != 1:
 		printerr("Failed to list card ", listed)
