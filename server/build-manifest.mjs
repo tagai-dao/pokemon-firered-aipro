@@ -7,7 +7,7 @@ export const builds = {
       ]
     },
     "index.js": {
-      "size": 286958,
+      "size": 287014,
       "parts": [
         "v0.2.24/index.js"
       ]
@@ -914,12 +914,12 @@ export const builds = {
           "sha256": "9c7df97c00aed434671c3c43b4e21e6f451619666c230690bf51a2d6b0a2a9c4"
         },
         {
-          "url": "/payload/sha256/73e29040fa7c618c81f4a121bd76abad10146652db20633e85bfe1d0c1112b10.bin",
+          "url": "/payload/sha256/ffe56aa925da5fca46b6315f577a66b60c41263ca0a8377a049cb29f22f72eea.bin",
           "offset": 52428800,
           "length": 1048576,
           "bytes": 1048576,
           "gzip": false,
-          "sha256": "73e29040fa7c618c81f4a121bd76abad10146652db20633e85bfe1d0c1112b10"
+          "sha256": "ffe56aa925da5fca46b6315f577a66b60c41263ca0a8377a049cb29f22f72eea"
         },
         {
           "url": "/payload/sha256/d47b13f882ac3f75a565c8961d8c06b016632fe0856c37ec62ef3a8483708b6c.bin",
@@ -946,12 +946,12 @@ export const builds = {
           "sha256": "79d6f20c840ab51b71eeef7f6354223d4ff016ea80d611f1501ca242c70e92d5"
         },
         {
-          "url": "/payload/sha256/ae35e473b662ad0f10730221db2126fefade4d8a687aa9351771ab5f71f55bf9.bin",
+          "url": "/payload/sha256/f89c3240e477011b68ea862f86cebb44f2e92e8cbacd720cec7a04be12ec74bd.bin",
           "offset": 56623104,
           "length": 183431,
-          "bytes": 79748,
+          "bytes": 79747,
           "gzip": true,
-          "sha256": "ae35e473b662ad0f10730221db2126fefade4d8a687aa9351771ab5f71f55bf9"
+          "sha256": "f89c3240e477011b68ea862f86cebb44f2e92e8cbacd720cec7a04be12ec74bd"
         }
       ],
       "bundles": [
@@ -996,7 +996,7 @@ export const builds = {
           "count": 6
         },
         {
-          "url": "/payload/sha256/714332ea00934b67a327cb18b5b6bb76423e55865e9b334f8e5bc572eae06282.bin",
+          "url": "/payload/sha256/cdc1f7cd1d0c4d0d9f5088362f3086ef58c2cb66b3d01960ea6b4da2f55be259.bin",
           "first": 48,
           "count": 6
         }
@@ -1099,20 +1099,20 @@ export const builds = {
           "sha256": "8ae2e3fe29fa1d65dc38308186bd1172d6fd8d1f6e8ef5bbd07490d8627b4250"
         },
         {
-          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.5fe6708deeed7ee9f0986823b07fe947df5f3ffdc326c8dfd4c80a3e8ab24d09.bin",
+          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.782adb6504073eb47ed9fb0af3b57b16fe7f6c2683231f22875ada40c8d851ec.bin",
           "offset": 50331648,
           "length": 4194304,
           "bytes": 4194304,
           "gzip": false,
-          "sha256": "5fe6708deeed7ee9f0986823b07fe947df5f3ffdc326c8dfd4c80a3e8ab24d09"
+          "sha256": "782adb6504073eb47ed9fb0af3b57b16fe7f6c2683231f22875ada40c8d851ec"
         },
         {
-          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.dfe8a42663643c100fa3bf0863a433411f6264a3e81ba160396007c1ffc91b12.bin",
+          "url": "/payload/v0.1.0-web-recovery/index-boot.pck.2d652c1c08bf3b1ab07d2e7e25ecf1b918fe40f455fe52e6679c2ccbc1f6f30b.bin",
           "offset": 54525952,
           "length": 2280583,
-          "bytes": 1699655,
+          "bytes": 1699654,
           "gzip": true,
-          "sha256": "dfe8a42663643c100fa3bf0863a433411f6264a3e81ba160396007c1ffc91b12"
+          "sha256": "2d652c1c08bf3b1ab07d2e7e25ecf1b918fe40f455fe52e6679c2ccbc1f6f30b"
         }
       ]
     },
@@ -9022,12 +9022,12 @@ export const builds = {
           "sha256": "19f3123ed2acbed284ea40f71446af0a6463b13d2149b16f24fcb5523f422c8f"
         },
         {
-          "url": "/payload/sha256/e67b172a7312d3a7e576a77a1ce622e4848f84f94a110768c537c6194ba54c3a.bin",
+          "url": "/payload/sha256/ec0baac3f42d8a47121a58ff3b8bff6e9548de1ff0b08c053020be7fdd8132a0.bin",
           "offset": 50331648,
           "length": 1048576,
           "bytes": 1048576,
           "gzip": false,
-          "sha256": "e67b172a7312d3a7e576a77a1ce622e4848f84f94a110768c537c6194ba54c3a"
+          "sha256": "ec0baac3f42d8a47121a58ff3b8bff6e9548de1ff0b08c053020be7fdd8132a0"
         },
         {
           "url": "/payload/sha256/73337f2c28a3b524d580d5f7769a0f3f6df39d305ad9e12019611e1a8c1bbf96.bin",
@@ -9046,12 +9046,12 @@ export const builds = {
           "sha256": "36111685477dd8e09494dced95897404e6f31fb61ed932f5361a0c5b1c1c259c"
         },
         {
-          "url": "/payload/sha256/289b9e6467a956d105cd001a89060b7c75e516c598859ac56fa17e34ebffc393.bin",
+          "url": "/payload/sha256/2a3289cc5fc3ea4b690b98f13c7a983ef36af990f1b22c5d854f90b54a1937e1.bin",
           "offset": 53477376,
           "length": 944263,
-          "bytes": 387045,
+          "bytes": 387044,
           "gzip": true,
-          "sha256": "289b9e6467a956d105cd001a89060b7c75e516c598859ac56fa17e34ebffc393"
+          "sha256": "2a3289cc5fc3ea4b690b98f13c7a983ef36af990f1b22c5d854f90b54a1937e1"
         }
       ],
       "bundles": [
@@ -9096,7 +9096,7 @@ export const builds = {
           "count": 6
         },
         {
-          "url": "/payload/sha256/ab52db888fe32dc56cd14c66c202973b7823bc10fd7b3af0b609f87b250eec44.bin",
+          "url": "/payload/sha256/7383fecf6674298296428310ec42b21b11a054a62a67e4edd5780632a9008300.bin",
           "first": 48,
           "count": 4
         }
