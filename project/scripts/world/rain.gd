@@ -186,7 +186,6 @@ func _build_audio() -> void :
 	_audio.bus = "SFX"
 	_audio.volume_db = -80.0
 	add_child(_audio)
-	_audio.play()
 
 
 func _apply_quality() -> void :
@@ -276,7 +275,13 @@ func _set_audio(cover: float) -> void :
 	if _audio == null:
 		return
 	var v: = clampf(cover, 0.0, 1.0) * 0.9
-	_audio.volume_db = linear_to_db(v) if v > 0.001 else -80.0
+	if v <= 0.001:
+		if _audio.playing:
+			_audio.stop()
+		return
+	_audio.volume_db = linear_to_db(v)
+	if not _audio.playing:
+		_audio.play()
 
 
 
