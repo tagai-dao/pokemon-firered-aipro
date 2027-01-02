@@ -80,6 +80,7 @@ var is_decorated: = false
 var boosted: = false
 var _held: Array = []
 var _paced: = false
+var _desktop_web := false
 var canopy: Node3D
 var backdrop: MeshInstance3D
 var _root: Node3D
@@ -353,6 +354,7 @@ func build() -> void :
 	var gl: = _on_gl() and frame_budget > 0
 	_per_frame = GL_BUDGET if gl else frame_budget
 	_paced = Settings.mobile_web or OS.has_feature("mobile") or "--mobile-build" in OS.get_cmdline_user_args() + OS.get_cmdline_args()
+	_desktop_web = OS.has_feature("web") and not _paced
 	var slice_ms: = MOBILE_FRAME_MS if _paced else frame_ms
 	_limit_usec = int(minf(frame_ms, slice_ms) * 1000.0 * (0.5 if gl else 1.0))
 	# Instantiating the live town also starts the NPCs, signs and doors.
@@ -512,6 +514,11 @@ func _pace() -> void :
 
 
 func _slice() -> int:
+	# Collision work still gets its full slice near an approaching player.
+	# Once terrain is ready, share the desktop frame across all decorators.
+	if _desktop_web and terrain_complete and not boosted and not urgent:
+		var remaining := _slice_usec - maxi(0, _work_usec - _pace_usec)
+		return mini(_limit_usec, maxi(SLICE_MIN, remaining))
 	if boosted or urgent or not _paced:
 		return _limit_usec
 	return mini(_limit_usec, _slice_usec)

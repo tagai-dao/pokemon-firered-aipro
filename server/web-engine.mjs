@@ -150,9 +150,78 @@ function patchHooks(source, edits) {
     return source;
 }
 
+// The macOS GL driver enumerates every struct member of every light when
+// Firefox links a program. Keep the exact std140 bytes but expose 16-byte
+// rows and read only the individual fields that the shader actually uses.
+export function packSceneLights(source) {
+    if (!source.includes('struct LightData {') || !source.includes('uniform OmniLightData {')) return source;
+    const layouts = {
+        LightData: 'vec3 float vec3 float vec3 float float float float float vec3 uint vec4 vec4',
+        DirectionalLightData: 'vec3 float vec3 float uint float float uint',
+        PositionalShadowData: 'mat4 vec3 float vec3 float',
+        DirectionalShadowData: 'vec3 float vec4 vec4 mat4 mat4 mat4 mat4 float float vec2',
+    };
+    // Only these known layouts have no implicit padding between fields.
+    const structs = new Map();
+    for (const [type, layout] of Object.entries(layouts)) {
+        const definition = source.split('struct ' + type + ' {')[1]?.split('};')[0];
+        if (!definition) return source;
+        const fields = new Map();
+        let offset = 0;
+        for (const line of definition.replace(/\/\/[^\n]*/g, '').split(';')) {
+            if (!line.trim()) continue;
+            const field = line.trim().match(/^(?:(?:highp|mediump|lowp)\s+)?(float|uint|vec[234]|mat4)\s+(\w+)$/);
+            if (!field) return source;
+            const [, kind, name] = field;
+            const width = kind === 'mat4' ? 16 : Number(kind.at(-1)) || 1;
+            fields.set(name, {kind, width, offset});
+            offset += width;
+        }
+        if ([...fields.values()].map(f => f.kind).join(' ') !== layout) return source;
+        structs.set(type, {fields, stride: offset / 4});
+    }
+    const arrays = new Map();
+    const block = /layout\(std140\) uniform (OmniLightData|SpotLightData|AreaLightData|DirectionalLights|PositionalShadows|DirectionalShadows) \{[^\n]*\n\s*(\w+) (\w+)\[(MAX_\w+)\];\s*\};/g;
+    let result = source.replace(block, (original, binding, type, name, count) => {
+        const spec = structs.get(type);
+        if (!spec) return original;
+        arrays.set(name, spec);
+        return 'layout(std140) uniform ' + binding + ' { highp uvec4 ' + name + '_rows[' + count + '*' + spec.stride + ']; };';
+    });
+    if (arrays.size !== 6) return source;
+    const access = /\b((?:omni|spot|area|directional)_lights|(?:directional|positional)_shadows)\[(\w+)\]\.(\w+)/g;
+    result = result.replace(access, (original, array, index, member) => {
+        const spec = arrays.get(array);
+        const field = spec?.fields.get(member);
+        if (!field) return original;
+        const {offset, width, kind} = field;
+        const row = i => array + '_rows[int(' + index + ')*' + spec.stride + '+' + (Math.floor(offset/4)+i) + ']';
+        if (kind === 'mat4') return 'mat4(' + [0,1,2,3].map(i => 'uintBitsToFloat(' + row(i) + ')').join(',') + ')';
+        const value = row(0) + '.' + 'xyzw'.slice(offset % 4, offset % 4 + width);
+        return kind === 'uint' ? value : 'uintBitsToFloat(' + value + ')';
+    });
+    for (const name of arrays.keys()) {
+        if (new RegExp('\\b' + name + '\\s*\\[').test(result)) return source;
+    }
+    return result;
+}
+
+// isEnabled reads the same SCISSOR_TEST flag without a synchronous
+// getParameter round trip on every desktop frame. Keep mobile blits intact.
+function desktopHooks(source) {
+    return patchHooks(source, [
+        ['var prevScissorTest=gl.getParameter(3089)',
+            'var prevScissorTest=window.aiproMobileGraphics?gl.getParameter(3089):gl.isEnabled(3089)'],
+        ['GLctx.shaderSource(GL.shaders[shader],source)',
+            'if(!window.aiproMobileGraphics && /Macintosh/.test(navigator.userAgent) && /Firefox\\//.test(navigator.userAgent) && !(navigator.maxTouchPoints>1))' +
+            'source=(' + packSceneLights.toString() + ')(source);GLctx.shaderSource(GL.shaders[shader],source)'],
+    ]);
+}
+
 const previous = '/* AIPRO web runtime v3 */';
 const reused = '/* AIPRO web runtime v4 */';
-const marker = '/* AIPRO web runtime v5 */';
+const desktopQuality = '/* AIPRO web runtime v5 */';
+const marker = '/* AIPRO web runtime v6 */';
 
 // Previously patched exports carry their own copy of prepareRenderer.
 function upgradeRenderer(source) {
@@ -160,7 +229,8 @@ function upgradeRenderer(source) {
 }
 export function patchWebEngine(original) {
     if (original.startsWith(marker)) return original;
-    if (original.startsWith(reused)) return marker + upgradeRenderer(original.slice(reused.length));
+    if (original.startsWith(desktopQuality)) return marker + desktopHooks(original.slice(desktopQuality.length));
+    if (original.startsWith(reused)) return marker + desktopHooks(upgradeRenderer(original.slice(reused.length)));
     const tables = ['buffers', 'framebuffers', 'renderbuffers', 'textures', 'queries', 'vaos', 'syncs'];
     const graphics = patchHooks(original, [
         ['getNewId:table=>{var ret=GL.counter++;',
@@ -168,7 +238,7 @@ export function patchWebEngine(original) {
             'if(table.releasedNames?.length)return table.releasedNames.pop();var ret=GL.counter++;'],
         ...tables.map(name => ['GL.' + name + '[id]=null', 'GL.releaseName(GL.' + name + ',id)']),
     ]);
-    if (original.startsWith(previous)) return marker + upgradeRenderer(graphics.slice(previous.length));
+    if (original.startsWith(previous)) return marker + desktopHooks(upgradeRenderer(graphics.slice(previous.length)));
     const edits = [
         ['FS.syncfs(true,function(err){', '(' + prepareRenderer.toString() + ')(FS);(' + readLocalSaves.toString() + ')(FS,function(err){'],
         ['return fetch(file).then(function (response)',
@@ -186,7 +256,7 @@ export function patchWebEngine(original) {
         ['GodotDisplayScreen.hidpi?window.devicePixelRatio||1:1',
             'GodotDisplayScreen.hidpi?(window.aiproDisplayScale?.()??(window.devicePixelRatio||1)):1'],
     ];
-    const source = patchHooks(patchMobileAudio(graphics), edits);
+    const source = desktopHooks(patchHooks(patchMobileAudio(graphics), edits));
     return marker + '\n(' + standaloneDisplay.toString() + ')();\n(' + bindCanvasKeys.toString() + ')();\n' + source;
 }
 
