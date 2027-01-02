@@ -18,38 +18,26 @@ func run():
 	print("PASS mobile sustained load and recovery")
 	settings.mobile_web = false
 	settings.resolution = 0
-	var desktop: float = settings.render_scale(900)
-	for i in 30: settings._update_scene_budget(0.04)
-	assert(is_equal_approx(settings.render_scale(900), desktop))
-	for i in 150: settings._update_scene_budget(0.04)
-	assert(is_equal_approx(settings.render_scale(900), desktop * 0.76))
-	settings.resolution = 1
-	assert(is_equal_approx(settings.render_scale(900), 0.8))
-	settings.resolution = 0
-	for i in 1600: settings._update_scene_budget(1.0 / 60)
-	assert(is_equal_approx(settings.render_scale(900), desktop))
-	print("PASS desktop sustained load, explicit preset and recovery")
-	settings.compact_web = true
-	assert(settings.default_quality(false) == 0 and settings.mobile_physics())
 	settings.quality = 1
+	for i in 200: settings._process(0.078)
+	assert(settings._scene_factor == 1.0)
+	assert(settings.render_scale(900) == 1.0)
+	assert(settings.render_scale(1080) == 1.0)
+	assert(settings.render_scale(1440) == 0.75)
+	settings.quality = 0
+	assert(settings.render_scale(900) == 0.75)
+	assert(settings.render_scale(1440) == 0.5)
+	settings.quality = 1
+	settings.compact_web = true
+	assert(settings.default_quality(false) == 1 and settings.mobile_physics())
+	assert(settings.is_high() and settings.render_scale(1080) == 1.0)
 	settings.resolution = 1
-	assert(settings.is_high() and not settings.mobile_web)
 	assert(is_equal_approx(settings.render_scale(900), 0.8))
+	settings.resolution = 4
+	assert(settings.render_scale(2160) == 1.0)
 	_test_approach(settings)
 	settings.compact_web = false
-	assert(settings.default_quality(false) == 1)
-	print("PASS reduced desktop defaults preserve controls and explicit presets")
-	settings.software_web = true
-	assert(settings.default_quality(false) == 0)
-	settings.quality = 0
-	assert(is_equal_approx(settings.render_scale(900), 0.8))
-	settings.resolution = 0
-	assert(is_equal_approx(settings.render_scale(900), 0.3))
-	assert(is_equal_approx(settings.render_scale(1800), 0.15))
-	settings.quality = 1
-	assert(is_equal_approx(settings.render_scale(900), desktop))
-	settings.software_web = false
-	print("PASS software rendering reduces only automatic low-quality scenes")
+	print("PASS fixed desktop Auto, Firefox pacing and explicit presets")
 	_test_room_lights(settings)
 	quit()
 

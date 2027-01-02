@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Pokemon FireRed AIPRO（3D）"
 config/description="Pokemon FireRed AIPRO（3D） — local 3D remaster based on Pokémon Battle Advanced 0.7.2."
-config/version="0.2.23"
+config/version="0.2.24"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="AIPRO/PBA-0.4.6-Remaster"
 run/main_scene="res://scenes/front/boot.tscn"

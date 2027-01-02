@@ -6,6 +6,6 @@
     "tagclaw/game-release": true
   },
   "nativeRelease": {
-    "directory": "dist-streamed-0.2.23"
+    "directory": "dist-streamed-0.2.24"
   }
 }
