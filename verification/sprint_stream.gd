@@ -227,7 +227,9 @@ func _budget_cycle(settings: Node) -> void:
 			settings._update_scene_budget(0.05 if slow else 1.0 / 60.0)
 		await frames(24)
 		_report("scale%d" % (i+1))
-		if i == 1:
+		if not settings.mobile_web:
+			check(is_equal_approx(root.scaling_3d_scale, original), "desktop resolution stable")
+		elif i == 1:
 			check(root.scaling_3d_scale < original, "scene budget reduced")
 	check(is_equal_approx(root.scaling_3d_scale, original), "scene budget restored")
 	settings.set_process(processing)

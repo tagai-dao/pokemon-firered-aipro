@@ -88,14 +88,12 @@ export function standaloneDisplay() {
     }
 }
 
-// On macOS Gecko, linking each GLES3 material spends seconds enumerating
-// uniforms for 32 lights. Set the budget before Godot creates the renderer.
-// Only /userfs is persisted. This file lives in the page's temporary MEMFS.
+// macOS Gecko spends seconds enumerating uniforms per material with 32
+// lights. Keep nearby lights and leave resolution and MSAA at desktop defaults.
 export function prepareRenderer(fs) {
     const ua = navigator.userAgent;
     if (!/Macintosh/.test(ua) || !/Firefox\//.test(ua) || navigator.maxTouchPoints > 1) return;
-    fs.writeFile('/override.cfg',
-        '[aipro]\ncompact_web=true\n[rendering]\nlimits/opengl/max_renderable_lights.web=8\nanti_aliasing/quality/msaa_3d.web=0\n');
+    fs.writeFile('/override.cfg', '[aipro]\ncompact_web=true\n[rendering]\nlimits/opengl/max_renderable_lights.web=8\n');
 }
 
 // IDBFS can wait for a different tab to release an older database. This
@@ -153,9 +151,16 @@ function patchHooks(source, edits) {
 }
 
 const previous = '/* AIPRO web runtime v3 */';
-const marker = '/* AIPRO web runtime v4 */';
+const reused = '/* AIPRO web runtime v4 */';
+const marker = '/* AIPRO web runtime v5 */';
+
+// Previously patched exports carry their own copy of prepareRenderer.
+function upgradeRenderer(source) {
+    return source.replace(/function prepareRenderer\(fs\) \{[^{}]*\}/, () => prepareRenderer.toString());
+}
 export function patchWebEngine(original) {
     if (original.startsWith(marker)) return original;
+    if (original.startsWith(reused)) return marker + upgradeRenderer(original.slice(reused.length));
     const tables = ['buffers', 'framebuffers', 'renderbuffers', 'textures', 'queries', 'vaos', 'syncs'];
     const graphics = patchHooks(original, [
         ['getNewId:table=>{var ret=GL.counter++;',
@@ -163,7 +168,7 @@ export function patchWebEngine(original) {
             'if(table.releasedNames?.length)return table.releasedNames.pop();var ret=GL.counter++;'],
         ...tables.map(name => ['GL.' + name + '[id]=null', 'GL.releaseName(GL.' + name + ',id)']),
     ]);
-    if (original.startsWith(previous)) return marker + graphics.slice(previous.length);
+    if (original.startsWith(previous)) return marker + upgradeRenderer(graphics.slice(previous.length));
     const edits = [
         ['FS.syncfs(true,function(err){', '(' + prepareRenderer.toString() + ')(FS);(' + readLocalSaves.toString() + ')(FS,function(err){'],
         ['return fetch(file).then(function (response)',

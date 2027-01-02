@@ -16,15 +16,7 @@ const LOW_RENDER_SCALE: = 0.75
 
 
 const LOW_MAX_RENDER_HEIGHT: = 720.0
-const SOFTWARE_RENDER_HEIGHT := 270.0
-
-
-
 const HIGH_MAX_RENDER_HEIGHT: = 1080.0
-# Crossing 1.0 switches the WebGL renderer between integrated and separate
-# tone mapping. That recompiles every visible shader, including the sky.
-# Keep Auto on the same path at every load level and window size.
-const WEB_AUTO_SCALE := 15.0 / 16.0
 
 
 const RESOLUTION_NAMES: = ["Auto", "720p", "1080p", "1440p", "Native"]
@@ -76,7 +68,6 @@ var mobile_web := false
 # A desktop renderer with expensive WebGL shader linking. Keep the desktop
 # UI, input scheme and asset packs, including the user's graphics presets.
 var compact_web := false
-var software_web := false
 var web_light_limit := 0
 
 
@@ -84,7 +75,8 @@ func _ready() -> void :
 	mobile_web = OS.has_feature("web_ios") or (OS.has_feature("web") and (JavaScriptBridge.get_interface("window").aiproMobileGraphics == true))
 	if OS.has_feature("web") and not mobile_web:
 		var browser := JavaScriptBridge.get_interface("window")
-		software_web = browser.aiproSoftwareRendering != null and browser.aiproSoftwareRendering() == true
+		if browser.aiproSoftwareRendering != null:
+			browser.aiproSoftwareRendering() # Show the hardware acceleration hint.
 	compact_web = OS.has_feature("web") and ProjectSettings.get_setting("aipro/compact_web", false)
 	if compact_web:
 		web_light_limit = int(ProjectSettings.get_setting_with_override("rendering/limits/opengl/max_renderable_lights"))
@@ -111,16 +103,13 @@ func _ready() -> void :
 
 
 
-# Change only the scene buffer after sustained load. Menus and text keep
-# their original raster size. Respect fixed desktop resolution presets.
+# Dynamic resolution is mobile-only. Keep desktop Auto stable under load.
 var _scene_factor := 1.0
 var _slow_time := 0.0
 var _fast_time := 0.0
 
 func _process(delta: float) -> void:
-	if not mobile_web and (not OS.has_feature("web") or resolution != 0):
-		return
-	if software_web and not is_high():
+	if not mobile_web:
 		return
 	# A single new area, returning from the background or a battle speed
 	# change is not evidence that the GPU cannot sustain the current scale.
@@ -132,8 +121,8 @@ func _process(delta: float) -> void:
 func _update_scene_budget(seconds: float) -> void:
 	if seconds <= 0.0 or seconds > 0.25:
 		return
-	var slow := 0.046 if mobile_web else 0.029
-	var fast := 0.037 if mobile_web else 0.019
+	var slow := 0.046
+	var fast := 0.037
 	_slow_time = maxf(0.0, _slow_time + (seconds if seconds > slow else -seconds))
 	_fast_time = maxf(0.0, _fast_time + (seconds if seconds < fast else -seconds * 4.0))
 	if _slow_time >= 2.5 or _fast_time >= 12.0:
@@ -156,14 +145,8 @@ func render_scale(short_edge: float) -> float:
 	if resolution > 0 and not OS.has_feature("mobile"):
 		return minf(1.0, RESOLUTION_HEIGHTS[resolution] / edge)
 	if is_high():
-		var ceiling := WEB_AUTO_SCALE if OS.has_feature("web") else 1.0
-		return _scene_factor * minf(ceiling, HIGH_MAX_RENDER_HEIGHT / edge)
-	# The ordinary automatic budget is still several seconds per frame
-	# under SwiftShader. Keep the HUD sharp and allow manual overrides.
-	if software_web:
-		return minf(LOW_RENDER_SCALE, SOFTWARE_RENDER_HEIGHT / edge)
-	return _scene_factor * minf(LOW_RENDER_SCALE, LOW_MAX_RENDER_HEIGHT / edge)
-
+		return minf(1.0, HIGH_MAX_RENDER_HEIGHT / edge)
+	return minf(LOW_RENDER_SCALE, LOW_MAX_RENDER_HEIGHT / edge)
 
 
 func apply_render_scale() -> void :
@@ -280,7 +263,7 @@ func set_value(key: String, v) -> void :
 
 
 func default_quality(is_mobile: = OS.has_feature("mobile")) -> int:
-	return 0 if is_mobile or compact_web or software_web else 1
+	return 0 if is_mobile else 1
 
 
 
