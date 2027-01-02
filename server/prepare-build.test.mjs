@@ -28,8 +28,10 @@ test('hosted build carries shared kits and mobile variants and rejects missing d
     await dependencies('kit-missing');
     await assert.rejects(run(),/Missing kit-missing/);
     await dependencies('kit-coast-qing');
+    await writeFile(join(folder,'build-manifest.mjs'), 'export const builds = {"v0.2.22":{"index.js":{"size":123}}};');
     await run();
     const {builds} = await import(pathToFileURL(join(folder,'build-manifest.mjs')));
+    assert.equal(builds['v0.2.22']['index.js'].size,123);
     const files = builds['v0.2.23-test'];
     assert.deepEqual(files['index-zone-pallet_town.pck'].requires,['kit-coast-qing']);
     for (const key of ['index-kit-coast-qing.pck','index-mobile-kit-coast-qing.pck']) {
