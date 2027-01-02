@@ -1,0 +1,32 @@
+{
+  "scope": "local-only",
+  "tests": {
+    "game": 118,
+    "studio": 366,
+    "api": 13,
+    "split": 10,
+    "local": 10
+  },
+  "stagedWeb": {
+    "entries": 526,
+    "total": 1357,
+    "mobile": 75,
+    "bundles": 88
+  },
+  "packagedStudio": {
+    "mode": "isolated",
+    "files": 483,
+    "bytes": 729910565,
+    "puts": 502,
+    "opens": 1,
+    "commits": 1,
+    "reads": 5,
+    "blockedDuplicates": 3,
+    "version": "0.2.26",
+    "hash": "32751a9932dc39f947a6245387252fce7c5b5bf17f229f6463d4665f63d643d9"
+  },
+  "headless": {
+    "dist": "[zones] active: pallet_town (loaded: pallet_town, pallet_woods, route_1)",
+    "web": "[zones] active: pallet_town (loaded: pallet_town, pallet_woods, route_1)"
+  }
+}

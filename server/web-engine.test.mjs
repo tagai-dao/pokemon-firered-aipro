@@ -191,7 +191,9 @@ test('blocked initial save sync leaves the database intact and continues in the 
 });
 
 const tables = ['buffers', 'framebuffers', 'renderbuffers', 'textures', 'queries', 'vaos', 'syncs'];
+const graphicsHooks = 'function blit(gl){var prevScissorTest=gl.getParameter(3089);return prevScissorTest}function upload(shader,source){GLctx.shaderSource(GL.shaders[shader],source)}';
 const handles = [
+    graphicsHooks,
     'var GL={counter:1,getNewId:table=>{var ret=GL.counter++;for(var i=table.length;i<ret;i++){table[i]=null}return ret},',
     ...tables.map(name => name + ':[],drop_' + name + ':id=>{GL.' + name + '[id]=null},'),
     'programs:[],dropProgram:id=>{GL.programs[id]=null}}; GL',
@@ -245,7 +247,7 @@ test('WebGL reuses deleted names only in the same table, with no alias of live h
 });
 
 test('repacking v4 drops the Firefox MSAA override and keeps existing GL hooks', () => {
-    const old = "/* AIPRO web runtime v4 */\n(function prepareRenderer(fs) { fs.writeFile('/override.cfg', 'msaa_3d.web=0'); })(FS);";
+    const old = "/* AIPRO web runtime v4 */\n(function prepareRenderer(fs) { fs.writeFile('/override.cfg', 'msaa_3d.web=0'); })(FS);"+graphicsHooks;
     const patched = patchWebEngine(old);
     assert.ok(patched.includes(prepareRenderer.toString()));
     assert.doesNotMatch(patched, /msaa_3d/);
@@ -254,7 +256,7 @@ test('repacking v4 drops the Firefox MSAA override and keeps existing GL hooks',
 
 test('the prior web runtime upgrades exactly once and rejects ambiguous GL hooks', () => {
     const patched = patchWebEngine(oldEngine);
-    assert.ok(patched.startsWith('/* AIPRO web runtime v5 */'));
+    assert.ok(patched.startsWith('/* AIPRO web runtime v6 */'));
     assert.equal(patchWebEngine(patched), patched);
     for (const table of tables) {
         const hook = 'GL.' + table + '[id]=null';
@@ -283,4 +285,76 @@ test('the standalone export and both packagers safely share one runtime patch',(
     }
     assert.throws(()=>patchWebEngine(snippets.filter((_,i)=>i!==1).join('\n')),/template/);
     assert.throws(()=>patchWebEngine(snippets.concat(snippets[1]).join('\n')),/template/);
+});
+
+// Synthetic std140 declarations with the same types and offsets as the
+// desktop export. Member names intentionally differ from the engine.
+function lightFixture() {
+    const structs = [
+        'struct LightData { vec3 pos; float radius; vec3 dir; float size; vec3 color; float falloff; float a; float b; float c; float alpha; vec3 pad; uint mode; vec4 width; vec4 height; };',
+        'struct DirectionalLightData { vec3 dir; float energy; vec3 color; float size; uint bake; float opacity; float spec; highp uint mask; };',
+        'struct PositionalShadowData { mat4 matrix; vec3 pos; float bias; vec3 pad; float scale; };',
+        'struct DirectionalShadowData { vec3 dir; float pixel; vec4 bias; vec4 offsets; mat4 a; mat4 b; mat4 c; mat4 d; float from; float to; vec2 pad; };',
+    ];
+    for (const [binding,type,name] of [
+        ['OmniLightData','LightData','omni_lights'],
+        ['SpotLightData','LightData','spot_lights'],
+        ['AreaLightData','LightData','area_lights'],
+        ['DirectionalLights','DirectionalLightData','directional_lights'],
+        ['PositionalShadows','PositionalShadowData','positional_shadows'],
+        ['DirectionalShadows','DirectionalShadowData','directional_shadows'],
+    ]) structs.push('layout(std140) uniform '+binding+' {\n'+type+' '+name+'[MAX_COUNT];\n};');
+    return structs.join('\n') + '\n' + [
+        'omni_lights[i].pos', 'spot_lights[idx].alpha', 'area_lights[7].height',
+        'directional_lights[i].mask', 'positional_shadows[i].scale',
+        'directional_shadows[i].d', 'directional_shadows[i].to',
+    ].join(';');
+}
+
+test('v5 desktop blits query SCISSOR_TEST without changing mobile state reads', () => {
+    const patched = patchWebEngine('/* AIPRO web runtime v5 */\n' + graphicsHooks);
+    assert.equal(patchWebEngine(patched), patched);
+    const calls = [];
+    const gl = {
+        isEnabled(key) { calls.push(['enabled',key]); return true; },
+        getParameter(key) { calls.push(['parameter',key]); return false; },
+    };
+    const context = {gl, window:{}};
+    vm.runInNewContext(patched, context);
+    assert.equal(context.blit(gl),true);
+    context.window.aiproMobileGraphics = true;
+    assert.equal(context.blit(gl),false);
+    assert.deepEqual(calls,[['enabled',3089],['parameter',3089]]);
+});
+
+test('only Mac Firefox uses packed light blocks, preserving all std140 offsets and integer masks', () => {
+    const shader = lightFixture();
+    const patched = patchWebEngine('/* AIPRO web runtime v5 */\n' + graphicsHooks);
+    function upload(userAgent,source=shader,maxTouchPoints=0,mobile=false) {
+        let output;
+        const context = {window:{aiproMobileGraphics:mobile},navigator:{userAgent,maxTouchPoints},
+            GL:{shaders:[1]},GLctx:{shaderSource(id,text){assert.equal(id,1);output=text;}}};
+        vm.runInNewContext(patched,context);
+        context.upload(0,source);
+        return output;
+    }
+    const mac = 'Macintosh Firefox/151';
+    const result = upload(mac);
+    for (const expr of [
+        'uintBitsToFloat(omni_lights_rows[int(i)*7+0].xyz)',
+        'uintBitsToFloat(spot_lights_rows[int(idx)*7+3].w)',
+        'uintBitsToFloat(area_lights_rows[int(7)*7+6].xyzw)',
+        'directional_lights_rows[int(i)*3+2].w',
+        'uintBitsToFloat(positional_shadows_rows[int(i)*6+5].w)',
+        'mat4(uintBitsToFloat(directional_shadows_rows[int(i)*20+15])',
+        'uintBitsToFloat(directional_shadows_rows[int(i)*20+18])',
+        'uintBitsToFloat(directional_shadows_rows[int(i)*20+19].y)',
+    ]) assert.ok(result.includes(expr), expr);
+    assert.equal(upload(mac,shader,5),shader);
+    assert.equal(upload(mac,shader,0,true),shader);
+    assert.equal(upload('Macintosh Chrome/150'),shader);
+    assert.equal(upload('Windows Firefox/151'),shader);
+    for (const changed of [shader.replace('vec3 pos','vec4 pos'), shader+'\nomni_lights[i+1].pos',
+        shader.replace('mat4 a;', 'mat4 a[2];'), shader.replace('SpotLightData','UnknownBlock'), 'void main(){}'])
+        assert.equal(upload(mac,changed),changed);
 });

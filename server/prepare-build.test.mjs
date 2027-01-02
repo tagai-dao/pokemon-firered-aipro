@@ -20,7 +20,7 @@ test('hosted build carries shared kits and mobile variants and rejects missing d
         'index-boot.pck','index-world.pck','index-zone-pallet_town.pck',
         'index-kit-coast-qing.pck','index-mobile-kit-coast-qing.pck'])
         await writeFile(join(source,name),name);
-    await writeFile(join(source,'index.js'),'/* AIPRO web runtime v4 */');
+    await writeFile(join(source,'index.js'),'/* AIPRO web runtime v6 */');
     const run = () => promisify(execFile)(process.execPath,[join(folder,'prepare-build.mjs'),source,'v0.2.23-test']);
     const dependencies = kit => writeFile(join(source,'native-dependencies.json'),
         JSON.stringify({'zone-pallet_town':[kit]}));
