@@ -59,6 +59,8 @@ func set_period_mult(lamps: float, windows: float) -> void :
 
 
 func set_budget(on: bool) -> void :
+	if _budget == on:
+		return
 	_budget = on
 	_apply()
 

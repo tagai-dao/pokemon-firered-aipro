@@ -18,7 +18,9 @@ def fixture(script):
     files=sources(script)
     restore=script=="upgrade_save"
     standalone=script in ("expression_survey","png_uids","wrist_controls","electric_recovery",
-                          "sprint_stream","battle_interrupt","battle_pause","moments_web","partner_portraits")
+                          "sprint_stream","viridian_walk","input_recovery","mobile_controls","checkpoint_parity",
+                          "battle_interrupt","battle_pause","tower_media","moments_web","partner_portraits",
+                          "cache_lifetime","battle_replacements","plaza_walk","field_arrival")
     require("verification/live_world.gd" in files or restore or standalone,"Expected a world, portrait, or save fixture")
     body=(ROOT/"verification/stream_runner.gd").read_text()
     require(body.startswith('extends "player_views.gd"'),"Unexpected test entry")
@@ -69,11 +71,44 @@ def build(folder,script,out):
     prepare(tmp,script,out,fixture=fixture(script))
     tmp.unlink()
     info=json.loads((out/"segment.json").read_text())
-    if script == "sprint_stream":
-        chunk = base["zone-route_1"]["parts"][0]["url"]
-        require({key for key, entry in base.items() if any(p["url"] == chunk for p in entry["parts"])}
-                == {"zone-route_1"}, "Cannot independently delay Route 1")
-        info["delayChunk"] = chunk
+    if script == "field_arrival":
+        info["areaChunks"] = [p["url"] for key, spec in base.items()
+                              if key not in ("engine", "world", "boot") for p in spec["parts"]]
+        # Only fault a landing dependency if no other pack needs that chunk.
+        info["gateChunks"] = {}
+        for zone in ("safari_zone", "viridian_forest"):
+            for prefix in ("zone-", "mobile-zone-"):
+                key = prefix + zone
+                if key not in base or not base[key]["parts"]:
+                    continue
+                chunk = base[key]["parts"][0]["url"]
+                if not any(name != key and any(p["url"] == chunk for p in entry["parts"])
+                           for name, entry in base.items()):
+                    info["gateChunks"][key] = chunk
+        (out/"segment.json").write_text(json.dumps(info))
+    if script in ("battle_pause", "tower_media"):
+        # Shared chunks must still be available if a required pack owns them.
+        owners = {}
+        for name, spec in base.items():
+            for part in spec["parts"]:
+                owners.setdefault(part["url"], set()).add(name)
+        optional = ("portrait-",) if script == "tower_media" else ("music-", "actor-", "dex-", "portrait-")
+        info["mediaChunks"] = {url: sorted(names) for url, names in owners.items()
+                               if all(name.startswith(optional) for name in names)}
+        (out/"segment.json").write_text(json.dumps(info))
+    if script in ("sprint_stream", "viridian_walk"):
+        delayed = [("zone-route_1", "delayChunk"), ("mobile-zone-route_1", "mobileDelayChunk")]
+        if script == "viridian_walk":
+            # The interior pack itself can be shared by several towns.
+            # Intercept the center's actual building dependency.
+            delayed = [("kit-center_kit", "doorChunk")] if "kit-center_kit" in base.get("town-viridian", {}).get("requires", []) else []
+        for key, field in delayed:
+            if key not in base and key.startswith("mobile-"):
+                continue
+            chunk = base[key]["parts"][0]["url"]
+            require({name for name, entry in base.items() if any(p["url"] == chunk for p in entry["parts"])}
+                    == {key}, "Cannot independently delay " + key)
+            info[field] = chunk
         (out/"segment.json").write_text(json.dumps(info))
     head=(out/"prefix.bin").read_bytes()
     raw[:len(head)]=head

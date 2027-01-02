@@ -252,26 +252,66 @@
         resume();
     }
 
+    // Only confirmed destinations belong in the transition panel. A neighbouring
+    // map or an optional portrait must never keep it open or reset its timeout.
+    let arrival, readArrival;
+    window.aiproArrival = active => {
+        if (arrival) {
+            clearTimeout(arrival.timer);
+            arrival.panel?.remove();
+            arrival = null;
+        }
+        if (!active) return;
+        const current = arrival = {keys:new Set(), changed:performance.now()};
+        let label, bar, reload, previous;
+        function update() {
+            if (arrival !== current) return;
+            const {loaded=0, total=0, pending=0, failed=false} = readArrival?.(current.keys) ?? {};
+            const state = [loaded, total, pending, failed].join('/');
+            const now = performance.now();
+            if (state !== previous) current.changed = now;
+            previous = state;
+            const stalled = now - current.changed >= 60000;
+            if (failed) {
+                // The retry button resumes this transition without a reload.
+                if (current.panel) current.panel.hidden = true;
+            } else {
+                if (!current.panel) {
+                    const panel = current.panel = document.createElement('div');
+                    panel.id = 'aipro-arrival-progress';
+                    panel.setAttribute('role', 'status');
+                    panel.style.cssText = 'position:fixed;z-index:9;top:50%;left:50%;transform:translate(-50%,-50%);width:min(88%,26rem);padding:14px;box-sizing:border-box;background:#19172f;color:white;border:1px solid #8174aa;border-radius:12px;font:16px/1.4 system-ui;text-align:center';
+                    label = document.createElement('div');
+                    bar = document.createElement('progress');
+                    bar.style.cssText = 'width:100%;margin-top:8px';
+                    reload = document.createElement('button');
+                    reload.type = 'button';
+                    reload.textContent = message('重新加载', 'Reload');
+                    reload.style.cssText = 'margin-top:10px;padding:10px 18px;cursor:pointer';
+                    reload.onclick = () => location.reload();
+                    panel.append(label, bar, reload);
+                    document.body.appendChild(panel);
+                }
+                current.panel.hidden = false;
+                const fetching = pending > 0 && loaded < total;
+                const text = stalled
+                    ? message('地图加载时间较长。可继续等待，重新加载会丢失未保存的进度。', 'The map is taking longer. You can wait. Reloading will lose unsaved progress.')
+                    : fetching ? message('正在下载区域资源 ', 'Downloading area ') + mib(loaded) + ' / ' + mib(total) + ' MiB'
+                    : message('正在准备场景，完成后会自动继续。', 'Preparing the scene. The game will continue automatically.');
+                if (label.textContent !== text) label.textContent = text;
+                reload.hidden = !stalled;
+                bar.hidden = stalled;
+                if (fetching) {
+                    bar.max = total;
+                    bar.value = loaded;
+                } else bar.removeAttribute('value');
+            }
+            current.timer = setTimeout(update, 500);
+        }
+        current.timer = setTimeout(update, 6000);
+    };
+
     function setupDisplayRecovery() {
-        let timer, notice;
-        window.aiproArrival = active => {
-            clearTimeout(timer);
-            notice?.remove();
-            notice = null;
-            if (!active) return;
-            timer = setTimeout(() => {
-                notice = document.createElement('div');
-                notice.setAttribute('role', 'status');
-                notice.style.cssText = 'position:fixed;z-index:9;top:5%;left:50%;transform:translateX(-50%);width:min(85%,28rem);padding:14px;background:#19172f;color:white;border-radius:12px;font:16px system-ui;text-align:center';
-                notice.append(message('地图加载时间较长。可继续等待，重新加载会丢失未保存的进度。', 'Map loading is taking longer. You can wait or reload and lose unsaved progress.'));
-                const reload = document.createElement('button');
-                reload.textContent = message('重新加载', 'Reload');
-                reload.style.cssText = 'display:block;margin:10px auto 0;padding:8px 16px';
-                reload.onclick = () => location.reload();
-                notice.append(reload);
-                document.body.appendChild(notice);
-            }, 60000);
-        };
         const canvas = document.getElementById('canvas');
         if (!canvas?.addEventListener) return;
         canvas.addEventListener('webglcontextlost', event => {
@@ -395,7 +435,7 @@
         return fetch(path);
     };
 
-    async function timedDownload(part, signal, report, attempt, partial, smallResponses) {
+    async function timedDownload(part, signal, report, attempt, partial, smallResponses, inGame) {
         const controller = new AbortController();
         const cancel = () => controller.abort();
         signal.addEventListener('abort', cancel, {once: true});
@@ -403,7 +443,7 @@
         let timer;
         const watchdog = (firstByte = false) => {
             clearTimeout(timer);
-            timer = setTimeout(cancel, (firstByte ? 25000 : 40000) + 10000 * attempt);
+            timer = setTimeout(cancel, inGame ? 12000 : (firstByte ? 25000 : 40000) + 10000 * attempt);
         };
         try {
             watchdog(true);
@@ -425,7 +465,7 @@
                 const expected = 'bytes ' + start + '-' + (end - 1) + '/' + part.bytes;
                 if (response.headers.get('Content-Range') !== expected) {
                     partial.loaded = 0;
-                    await response.body.cancel();
+                    void response.body.cancel().catch(() => {});
                     throw new Error('Invalid download range');
                 }
             } else {
@@ -462,8 +502,10 @@
         const digest = await crypto.subtle.digest('SHA-256', bytes);
         const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
         if (hex !== part.sha256) throw new Error('Download checksum mismatch');
-        // Verified mobile PCK pages are inflated on their first filesystem read.
-        if (paged && part.gzip) return bytes;
+        // Small pages are inflated lazily. Studio also has 6–16 MiB pages.
+        // Inflate those asynchronously while downloading, never inside a
+        // synchronous Godot filesystem read on the browser main thread.
+        if (paged && part.gzip && part.length <= 2 * 1024 * 1024) return bytes;
         const content = part.gzip
             ? new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
             : bytes;
@@ -516,21 +558,85 @@
         };
     }
 
-    async function download(build, progress, lanes = 4) {
+    // Storage can stall indefinitely (particularly after a tab resumes on iOS).
+    // Cache failures must never hold the world or the next collision zone hostage.
+    let cacheStalled = false;
+    let pendingWrites = 0;
+    async function cachedOperation(operation) {
+        if (cacheStalled) return null;
+        let timer;
+        try {
+            return await Promise.race([operation(), new Promise(resolve => {
+                timer = setTimeout(() => { cacheStalled = true; resolve(null); }, 1800);
+            })]);
+        } catch { return null; }
+        finally { clearTimeout(timer); }
+    }
+    function remember(cache, part, bytes) {
+        // Do not retain an unbounded queue of pack copies on slow storage.
+        if (!cache || cacheStalled || pendingWrites >= 8) return;
+        pendingWrites++;
+        void cachedOperation(() => cache.put(part.url, bytes)).finally(() => { pendingWrites--; });
+    }
+
+    // Maps, the shared world and optional art can all be requested together.
+    // A browser can leave fetch() waiting for a connection longer than our
+    // idle timeout on a healthy slow link. Count transfers, not just packs.
+    const waitingTransfers = [];
+    const transferLimit = 5;
+    let transfers = 0;
+    function pumpTransfers() {
+        while (waitingTransfers.length && transfers < transferLimit) {
+            // Re-evaluate promotions (e.g. a prefetched town just entered).
+            // FIFO within each priority, with capacity left for urgent maps.
+            let next = 0;
+            for (let i = 1; i < waitingTransfers.length; i++) {
+                if (waitingTransfers[i].priority() < waitingTransfers[next].priority()) next = i;
+            }
+            if (transfers + waitingTransfers[next].priority() >= transferLimit) return;
+            const [request] = waitingTransfers.splice(next, 1);
+            request.signal.removeEventListener('abort', request.cancel);
+            transfers++;
+            request.start();
+        }
+    }
+    async function transfer(signal, priority, run) {
+        if (!priority) return run(); // Initial engine and boot, before map requests.
+        if (signal.aborted) throw Error('Cancelled');
+        await new Promise((start, reject) => {
+            const request = {start, priority, signal, cancel() {
+                waitingTransfers.splice(waitingTransfers.indexOf(request), 1);
+                reject(Error('Cancelled'));
+            }};
+            signal.addEventListener('abort', request.cancel, {once:true});
+            waitingTransfers.push(request);
+            pumpTransfers();
+        });
+        try {
+            if (signal.aborted) throw Error('Cancelled');
+            return await run();
+        } finally {
+            transfers--;
+            pumpTransfers();
+        }
+    }
+
+    async function download(build, progress, lanes = 4, inGame = false, priority = inGame ? () => 0 : null) {
         // Local exports serve whole region packs directly from the loopback server.
         if (build.length === 1 && build[0].localUrl) {
             const pack = build[0];
             const started = performance.now();
-            const response = await fetch(pack.localUrl);
-            if (!response.ok) throw new Error('Could not load ' + pack.localUrl);
-            pack.buffer = new Uint8Array(await response.arrayBuffer());
-            if (pack.buffer.byteLength !== pack.size) throw new Error('Incomplete ' + pack.localUrl);
-            progress(pack.size, pack.size, false, {cached: 0, rate: pack.size * 1000 / Math.max(1, performance.now() - started)});
+            const partial = {data:new Uint8Array(pack.size), loaded:0};
+            const {signal} = new AbortController();
+            await transfer(signal, priority, () => timedDownload({url:pack.localUrl, bytes:pack.size}, signal,
+                loaded => progress(loaded, pack.size, false, {cached:0, rate:loaded * 1000 / Math.max(1, performance.now() - started)}),
+                0, partial, false, true));
+            pack.buffer = partial.data;
             return;
         }
         const jobs = [];
         const abort = new AbortController();
-        const cache = await (payloadCache ??= openPayloadCache());
+        const cache = await (payloadCache ??= cachedOperation(openPayloadCache));
         let cached = 0;
         const total = build.reduce((sum, file) => sum + file.parts.reduce((n, p) => n + p.bytes, 0), 0);
         for (const file of build) {
@@ -539,7 +645,7 @@
             else file.buffer = new Uint8Array(file.size);
             const store = (part, index, content, wire) => {
                 if (file.paged) {
-                    file.pages[index] = {length:part.length, gzip:part.gzip && !!wire, bytes:wire || content};
+                    file.pages[index] = {length:part.length, gzip:part.gzip && wire === content, bytes:content};
                     return;
                 }
                 if (file.stream) file.blocks[index] = content;
@@ -548,7 +654,7 @@
             const reused = new Set();
             for (const old of cache && !file.paged ? file.legacy || [] : []) {
                 try {
-                    const hit = await cache.match(old.url);
+                    const hit = await cachedOperation(() => cache.match(old.url));
                     if (!hit) continue;
                     const raw = await unpack(old, hit);
                     file.parts.forEach((part, index) => {
@@ -591,7 +697,7 @@
         async function restore({part, paged, store}) {
             if (cache) {
                 try {
-                    const wire = await cache.match(part.url);
+                    const wire = await cachedOperation(() => cache.match(part.url));
                     if (wire) {
                         store(await unpack(part, wire, paged), wire);
                         completed += part.bytes;
@@ -600,7 +706,7 @@
                         return true;
                     }
                 } catch {
-                    await cache.delete(part.url).catch(() => {});
+                    await cachedOperation(() => cache.delete(part.url));
                 }
             }
             return false;
@@ -611,10 +717,10 @@
             while (true) {
                 if (abort.signal.aborted) throw new Error('Cancelled');
                 try {
-                    await timedDownload(part, abort.signal, (loaded, delta) => {
+                    await transfer(abort.signal, priority, () => timedDownload(part, abort.signal, (loaded, delta) => {
                         pending.set(part.url, loaded);
                         report(delta);
-                    }, attempt, partial, batchFailures >= 2 || attempt >= 2);
+                    }, attempt, partial, batchFailures >= 2 || attempt >= 2, inGame));
                     if (partial.loaded < part.bytes) {
                         if (partial.loaded > furthest) {
                             furthest = partial.loaded;
@@ -628,7 +734,7 @@
                     completed += part.bytes;
                     pending.delete(part.url);
                     report();
-                    if (cache) await cache.put(part.url, bytes).catch(() => {});
+                    remember(cache, part, bytes);
                     return;
                 } catch (error) {
                     if (partial.loaded >= part.bytes) partial.loaded = 0;
@@ -637,11 +743,14 @@
                         furthest = partial.loaded;
                         attempt = 0;
                     } else attempt++;
-                    if (abort.signal.aborted || attempt >= 5) throw error;
+                    // Keep the startup resume policy. During play surface stalled
+                    // connections promptly, and retry ordinary transient errors in place.
+                    if (abort.signal.aborted || attempt >= (inGame ? 3 : 5) ||
+                        (inGame && (error.name === 'AbortError' || navigator.onLine === false))) throw error;
                     retries++;
                     retrying++;
                     report();
-                    await wait(600 * 2 ** attempt + Math.random() * 400);
+                    await wait((inGame ? 180 : 600) * 2 ** attempt + Math.random() * 250);
                     retrying--;
                 }
             }
@@ -652,7 +761,7 @@
             const cancel = () => controller.abort();
             abort.signal.addEventListener('abort', cancel, {once:true});
             let timer, reader, buffer, offset = 0;
-            const touch = () => { clearTimeout(timer); timer = setTimeout(cancel, 15000); };
+            const touch = () => { clearTimeout(timer); timer = setTimeout(cancel, inGame ? 8000 : 15000); };
             try {
                 if (abort.signal.aborted) return;
                 touch();
@@ -680,7 +789,7 @@
                             completed += part.bytes;
                             pending.delete(bundle.url);
                             missing.shift();
-                            if (cache) await cache.put(part.url, buffer).catch(() => {});
+                            remember(cache, part, buffer);
                             offset = 0;
                             buffer = null;
                         }
@@ -697,7 +806,7 @@
                 pending.delete(bundle.url);
                 abort.signal.removeEventListener('abort', cancel);
                 if (reader) {
-                    if (missing.length) await reader.cancel().catch(() => {});
+                    if (missing.length) void reader.cancel().catch(() => {});
                     reader.releaseLock();
                 }
             }
@@ -707,7 +816,8 @@
                 const {entries, bundle} = jobs[cursor++];
                 const missing = [];
                 for (const entry of entries) if (!await restore(entry)) missing.push(entry);
-                if (bundle && batchFailures < 2 && missing.length === entries.length) await loadBundle(bundle, missing);
+                if (bundle && batchFailures < 2 && missing.length === entries.length)
+                    await transfer(abort.signal, priority, () => loadBundle(bundle, missing));
                 for (const entry of missing) await load(entry);
             }
         }
@@ -742,106 +852,142 @@
 
     function setupRegions(engine) {
         const states = new Map();
-        const regionRetries = new Map();
         const regions = window.aiproRegions || {};
         window.aiproRegionDependencies = key => regions[key]?.requires || [];
         const urgentQueue = [];
         const prefetchQueue = [];
         const speculative = new Set();
+        const required = new Set();
+        const failedAt = new Map();
+        const received = new Map();
+        const source = key => (mobileWeb && regions['mobile-' + key]) || regions[key];
+        readArrival = keys => {
+            let loaded = 0, total = 0, pending = 0;
+            for (const key of keys) {
+                const pack = source(key);
+                const size = pack.localUrl ? pack.size : pack.parts.reduce((sum,p) => sum + p.bytes, 0);
+                total += size;
+                if (states.get(key) === 'ready') loaded += size;
+                else {
+                    pending++;
+                    loaded += Math.min(received.get(key)?.bytes || 0, size);
+                }
+            }
+            return {loaded,total,pending,failed:!!retry};
+        };
         let active = 0;
-        const maxActive = mobileWeb ? 2 : 6;
+        const maxActive = mobileWeb ? 3 : 6;
         const regionLanes = mobileWeb ? 2 : 4;
-        function nextKey() {
-            if (urgentQueue.length) return urgentQueue.shift();
-            if (prefetchQueue.length) return prefetchQueue.shift();
-            return null;
+        let retry;
+
+        function retryFailed() {
+            retry?.remove();
+            retry = null;
+            for (const key of failedAt.keys()) {
+                failedAt.delete(key);
+                states.delete(key);
+                if (required.has(key)) window.aiproRegionStatus(key);
+            }
+        }
+        function failed(key) {
+            states.set(key, 'failed');
+            failedAt.set(key, performance.now());
+            if (!required.has(key) || retry) return;
+            // One action retries the destination and every failed dependency.
+            retry = document.createElement('button');
+            retry.id = 'aipro-region-retry';
+            retry.type = 'button';
+            retry.style.cssText = 'position:fixed;z-index:12;left:50%;top:18%;transform:translate(-50%,-50%);padding:12px 20px;background:#19172f;color:#fff;border:1px solid #8174aa;border-radius:10px;font:15px system-ui;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)';
+            retry.textContent = message('区域资源加载中断，点击重试','Area download interrupted. Tap to retry.');
+            retry.onclick = retryFailed;
+            document.body.appendChild(retry);
+        }
+        function priority(key) {
+            if (required.has(key)) return 0;
+            return /^(zone|town|kit)-/.test(key) ? 1 : 2;
         }
         function enqueueUrgent(key) {
             const prefIdx = prefetchQueue.indexOf(key);
             if (prefIdx !== -1) prefetchQueue.splice(prefIdx, 1);
             if (urgentQueue.includes(key)) return;
-            if (/^(town|zone)-/.test(key)) urgentQueue.unshift(key);
-            else urgentQueue.push(key);
+            const index = urgentQueue.findIndex(queued => priority(queued) > priority(key));
+            if (index < 0) urgentQueue.push(key);
+            else urgentQueue.splice(index, 0, key);
         }
         function pump() {
-            while (active < maxActive && (urgentQueue.length || prefetchQueue.length)) {
-                const key = nextKey();
+            while (active < maxActive) {
+                // On mobile, a model or music download can span several
+                // seconds. Leave room for the next terrain AND an urgent
+                // door/border even if both background transfers stall.
+                const rank = priority(urgentQueue[0]);
+                if (rank > 0 && active >= maxActive - 1) break;
+                if (rank === 2 && mobileWeb && active > 0) break;
+                const key = urgentQueue.shift() || prefetchQueue.shift();
                 if (!key) break;
-                const pack = (mobileWeb && regions['mobile-' + key]) || regions[key];
-                pack.paged = pagePacks;
+                // Each attempt owns its buffers. A cancelled lane may finish after a retry.
+                const pack = {...source(key)};
+                const progress = {bytes:0};
+                received.set(key, progress);
+                pack.paged = pagePacks && !pack.localUrl;
                 active++;
-                download([pack], () => {}, regionLanes).then(() => {
-                    regionRetries.delete(key);
+                download([pack], bytes => { progress.bytes = bytes; }, regionLanes, true, () => priority(key)).then(() => {
                     mount(engine, 'index-' + key + '.pck', pack);
-                    states.set(key,'ready');
+                    states.set(key, 'ready');
                 }).catch(error => {
                     console.warn('[AIPRO region download]', key, error);
-                    if (speculative.delete(key)) {
-                        states.delete(key);
-                        return;
-                    }
-                    const tried = (regionRetries.get(key) || 0) + 1;
-                    if (tried <= 3) {
-                        regionRetries.set(key, tried);
-                        setTimeout(() => {
-                            if (states.get(key) === 'loading') {
-                                enqueueUrgent(key);
-                                pump();
-                            }
-                        }, 1200 * tried);
-                    } else {
-                        regionRetries.delete(key);
-                        failed(key);
-                    }
+                    if (speculative.has(key)) states.delete(key);
+                    else failed(key);
                 }).finally(() => {
-                    delete pack.buffer;
+                    if (received.get(key) === progress) received.delete(key);
+                    speculative.delete(key);
                     active--;
                     pump();
                 });
             }
         }
-        const failed = key => {
-            states.set(key,'failed');
-            const id = 'aipro-region-retry-' + key;
-            if (document.getElementById && document.getElementById(id)) return;
-            const button = document.createElement('button');
-            button.id = id;
-            button.type = 'button';
-            if (button.style) button.style.cssText = 'position:fixed;z-index:12;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 20px;background:#19172f;color:#fff;border:1px solid #8174aa;border-radius:10px;font:15px system-ui;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)';
-            button.textContent = message('区域资源加载中断，点击重试','Area download interrupted. Tap to retry.');
-            button.onclick = () => { button.remove(); states.delete(key); window.aiproRegionStatus(key); };
-            document.body.appendChild(button);
-        };
         window.aiproRegionFailed = failed;
+        window.addEventListener('online', retryFailed);
         window.aiproPrefetchRegion = key => {
             if (mobileWeb || !regions[key] || states.has(key)) return;
             speculative.add(key);
-            states.set(key,'loading');
+            states.set(key, 'loading');
             if (/^(town|zone)-/.test(key)) prefetchQueue.unshift(key);
             else prefetchQueue.push(key);
             pump();
         };
-        window.aiproRegionStatus = key => {
+        window.aiproRegionStatus = (key, optional = false) => {
+            if (!regions[key]) return 'bundled';
+            if (arrival && !optional && states.get(key) !== 'ready' && /^(zone|town|kit)-/.test(key))
+                arrival.keys.add(key);
+            const promoted = !optional && !required.has(key);
+            if (promoted) {
+                required.add(key);
+                pumpTransfers();
+            }
+            if (failedAt.has(key) && (promoted || (optional && !required.has(key) &&
+                performance.now() - failedAt.get(key) >= 15000))) {
+                failedAt.delete(key);
+                states.delete(key);
+            }
             const wasSpeculative = speculative.delete(key);
-            const pack = regions[key];
-            if (!pack) return 'bundled';
             if (!states.has(key)) {
-                states.set(key,'loading');
+                states.set(key, 'loading');
                 enqueueUrgent(key);
                 pump();
-            } else if (wasSpeculative && states.get(key) === 'loading') {
-                const prefIdx = prefetchQueue.indexOf(key);
-                if (prefIdx !== -1) {
-                    enqueueUrgent(key);
-                    pump();
-                }
+            } else if (wasSpeculative && prefetchQueue.includes(key)) {
+                enqueueUrgent(key);
+                pump();
+            } else if (promoted && urgentQueue.includes(key)) {
+                urgentQueue.splice(urgentQueue.indexOf(key), 1);
+                enqueueUrgent(key);
+                pump();
             }
             return states.get(key);
         };
     }
 
     function setupWorldDownload(engine, world) {
-        world.paged = pagePacks;
+        world.paged = pagePacks && !world.localUrl;
         const panel = document.createElement('div');
         panel.setAttribute('role', 'status');
         panel.style.cssText = 'position:fixed;z-index:10;inset:auto 0 9%;width:min(90%,26rem);margin:auto;text-align:center;background:#19172f;color:#fff;border:1px solid #8174aa;border-radius:12px;padding:14px;font:16px system-ui;box-sizing:border-box';
@@ -874,15 +1020,16 @@
             active = true;
             retry.hidden = true;
             try {
-                await download([world], (loaded, total, retrying, stats) => {
+                const attempt = {...world};
+                await download([attempt], (loaded, total, retrying, stats) => {
                     text.textContent = (retrying ? message('正在重试 · ', 'Retrying · ') : '') +
                         message('正在加载冒险地图 ', 'Downloading the world ') + mib(loaded) + ' / ' + mib(total) + ' MiB' + details(stats);
                     bar.max = total;
                     bar.value = loaded;
-                }, window.aiproNativeStreaming && !mobileWeb ? 6 : 4);
+                }, window.aiproNativeStreaming && !mobileWeb ? 6 : 4, true);
                 text.textContent = message('正在打开地图…', 'Opening the world…');
                 markLaunch(true);
-                mount(engine, 'index-world.pck', world);
+                mount(engine, 'index-world.pck', attempt);
                 window.aiproWorldReady = true;
                 if (!waitingForWorld) markLaunch(false);
             } catch (error) {
@@ -891,22 +1038,25 @@
                 text.textContent = message('地图下载中断，重试可继续。', 'World download interrupted. Retry to resume.');
                 retry.hidden = false;
             } finally {
-                delete world.buffer;
                 active = false;
             }
         }
         retry.addEventListener('click', loadWorld);
+        window.addEventListener('online', () => { if (!retry.hidden) void loadWorld(); });
+        let fallback;
         window.aiproWorldMountFailed = () => {
-            text.textContent = message('地图无法打开，请使用完整包重试。', 'Could not open the world. Restart with the full pack.');
-            retry.hidden = true;
-            bar.hidden = true;
+            window.aiproWorldReady = false;
+            text.textContent = message('地图无法打开，请重试。', 'Could not open the world. Retry to continue.');
+            retry.hidden = false;
+            if (fallback) return;
             const full = document.createElement('a');
             const url = new URL(location.href);
             if (!window.aiproNativeStreaming) url.searchParams.set('full', '1');
             if (launchAction) url.hash = new URLSearchParams({play: launchAction}).toString();
             full.href = url.href;
             full.textContent = window.aiproNativeStreaming ? message('重新加载游戏', 'Reload game') : message('加载完整包', 'Load full game');
-            full.style.color = 'white';
+            full.style.cssText = 'color:white;margin-left:1em';
+            fallback = full;
             panel.appendChild(full);
             document.body.appendChild(panel);
         };

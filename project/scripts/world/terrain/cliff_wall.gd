@@ -151,60 +151,48 @@ static func build(points: PackedVector2Array, normals: PackedVector2Array, close
 	var rows: = clampi(int(ceil(tallest / ROW)), 2, 40)
 	var cols: = n + (1 if closed else 0)
 
-	var grid: Array = []
-	var colors: Array = []
-	var uvs: Array = []
-	var along: = 0.0
+	# Each grid vertex belongs to several adjacent triangles. Keep distinct
+	# UVs at the closed seam and reuse the others via triangle indices.
+	var positions := PackedVector3Array()
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var along := 0.0
 	for c in cols:
-		var i: = c % n
-		var p: = points[i]
-		var nrm: = normals[i]
+		var i := c % n
+		var p := points[i]
+		var nrm := normals[i]
 		if c > 0:
 			along += points[(c - 1) % n].distance_to(p)
-		var col: Array = []
-		var ccol: Array = []
-		var ucol: Array = []
 		for k in rows + 1:
-			var t: = float(k) / rows
-			var y: = lerpf(tops[i], bases[i], t)
-			var disp: = noise.get_noise_3d(p.x, y * 0.6, p.y) * AMP + streak.get_noise_3d(p.x * 2.0, y * 0.15, p.y * 2.0) * AMP * 0.5
+			var t := float(k) / rows
+			var y := lerpf(tops[i], bases[i], t)
+			var disp := noise.get_noise_3d(p.x, y * 0.6, p.y) * AMP + streak.get_noise_3d(p.x * 2.0, y * 0.15, p.y * 2.0) * AMP * 0.5
 			if k == 0:
-				disp = - LIP_IN
+				disp = -LIP_IN
 			elif k == 1:
 				disp = maxf(disp, 0.0) + 0.06
 			elif k == rows:
 				disp = FLARE + disp * 0.3
-			col.append(Vector3(p.x + nrm.x * disp, y, p.y + nrm.y * disp))
-			ccol.append(Color(1.0 - t, 0.0, 0.0))
-			ucol.append(Vector2(along, y))
-		grid.append(col)
-		colors.append(ccol)
-		uvs.append(ucol)
-	var st: = SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+			var v := Vector3(p.x + nrm.x * disp, y, p.y + nrm.y * disp)
+			positions.append(v)
+			st.set_color(Color(1.0 - t, 0.0, 0.0))
+			st.set_uv(Vector2(along, y))
+			st.add_vertex(v)
 	for c in cols - 1:
-		var i: = c % n
-		var j: = (c + 1) % n
-		var facing: = Vector3((normals[i].x + normals[j].x) * 0.5, 0.0, (normals[i].y + normals[j].y) * 0.5)
+		var i := c % n
+		var j := (c + 1) % n
+		var facing := Vector3((normals[i].x + normals[j].x) * 0.5, 0.0, (normals[i].y + normals[j].y) * 0.5)
 		for k in rows:
-			var a: = [grid[c][k], colors[c][k], uvs[c][k]]
-			var b: = [grid[c + 1][k], colors[c + 1][k], uvs[c + 1][k]]
-			var d: = [grid[c][k + 1], colors[c][k + 1], uvs[c][k + 1]]
-			var e: = [grid[c + 1][k + 1], colors[c + 1][k + 1], uvs[c + 1][k + 1]]
-			_tri(st, a, b, d, facing)
-			_tri(st, b, e, d, facing)
+			var a := c * (rows + 1) + k
+			var b := a + rows + 1
+			_face(st, positions, a, b, a + 1, facing)
+			_face(st, positions, b, b + 1, a + 1, facing)
 	st.generate_normals()
-	var mesh: = st.commit()
-	return mesh
+	return st.commit()
 
 
-
-static func _tri(st: SurfaceTool, a: Array, b: Array, c: Array, facing: Vector3) -> void :
-	if (c[0] - a[0]).cross(b[0] - a[0]).dot(facing) < 0.0:
-		var t: = b
-		b = c
-		c = t
-	for v in [a, b, c]:
-		st.set_color(v[1])
-		st.set_uv(v[2])
-		st.add_vertex(v[0])
+static func _face(st: SurfaceTool, points: PackedVector3Array, a: int, b: int, c: int, facing: Vector3) -> void:
+	var flip := (points[c] - points[a]).cross(points[b] - points[a]).dot(facing) < 0.0
+	st.add_index(a)
+	st.add_index(c if flip else b)
+	st.add_index(b if flip else c)

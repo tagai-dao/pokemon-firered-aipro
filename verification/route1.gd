@@ -17,6 +17,43 @@ func shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("/tmp/pba-3d-" + name + ".png")
 
+func check_web_roaming(w: Node3D) -> void:
+	var creatures := root.get_node("Creatures")
+	var old: bool = creatures._web_roam
+	creatures._web_roam = true
+	# Move only the test camera and target. The actual encounter remains
+	# at its original coordinates and immediately takes part in the battle.
+	var vp := SubViewport.new()
+	vp.size = Vector2i(1280, 720)
+	root.add_child(vp)
+	var cam := Camera3D.new()
+	var target := Node3D.new()
+	vp.add_child(cam)
+	vp.add_child(target)
+	target.global_position = w.global_position + Vector3.BACK * 7.0
+	cam.global_position = w.global_position + Vector3.FORWARD * 24.0
+	check(creatures._tier_for(w, cam, target) == 0, "nearby encounter active even behind camera")
+	target.global_position = w.global_position + Vector3.BACK * 24.0
+	check(creatures._tier_for(w, cam, target) == 4, "distant unseen wanderer sleeps")
+	cam.global_position = target.global_position
+	check(creatures._tier_for(w, cam, target) == 2, "distant visible wanderer resumes")
+	target.global_position = w.global_position + Vector3.BACK * 11.0
+	check(creatures._tier_for(w, cam, target) == 1, "nearby wanderer animates")
+	var plate: Control = w.get("_wild_nameplate")
+	if plate != null:
+		var requested: bool = plate.requested
+		plate.requested = true
+		var box := vp.get_visible_rect()
+		var lv: int = root.get_node("Game").state.breeder_level()
+		check(plate._evaluate(cam, box, lv).is_empty(), "distant nameplate culled")
+		cam.global_position = w.model_nameplate_anchor() + Vector3.BACK * 5.0
+		check(not plate._evaluate(cam, box, lv).is_empty(), "near nameplate restored")
+		plate.requested = requested
+	else:
+		check(false, "wild encounter has a nameplate")
+	creatures._web_roam = old
+	vp.free()
+
 func run() -> void:
 	# Hold scene dependencies before threaded transitions on headless Godot.
 	var _scene_overworld = load("res://scenes/world/overworld.tscn")
@@ -55,6 +92,7 @@ func run() -> void:
 	var w = e.spawn_creature(entry, p.get_parent(), p.global_position + Vector3(0.9, 0, -3.2))
 	w.peace_timer = 10.0
 	await create_timer(0.25).timeout
+	check_web_roaming(w)
 	check(not use_models or w.sprite.layers == 0, "3D Pidgey visible in original encounter")
 	var follower = null
 	if use_models and OS.get_cmdline_user_args().has("follower"):
@@ -166,4 +204,5 @@ func run() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(saves.path))
 	saves.path = old_path
 	print("PARITY zone=", g.event_zone(p), " events=", events, " damage=", damage, " pp=", pp, " caught=", caught, " save=", same_party)
+	await preload("compact.gd").settle(self)
 	quit(1 if failed else 0)

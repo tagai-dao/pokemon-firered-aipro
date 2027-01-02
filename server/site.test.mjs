@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {runInNewContext} from 'node:vm';
-import {script} from './site.mjs';
+import {script, gameLogin} from './site.mjs';
 
-function makePage(authResponses) {
+function makePage(authResponses, environment = {}) {
     const requests = [];
     const listeners = new Map();
     const document = {
@@ -30,6 +30,7 @@ function makePage(authResponses) {
             requests.push(JSON.parse(options.body).action);
             const response = authResponses.shift();
             if (response instanceof Error) throw response;
+            if (typeof response === 'function') return response(options);
             return response;
         }
         if (path === '/api/session') return {ok: false};
@@ -38,6 +39,7 @@ function makePage(authResponses) {
     runInNewContext('(async () => {\n' + script + '\n})()', {
         document, window: {}, location: {hash: '', pathname: '/', search: ''},
         history: {}, localStorage: {getItem: () => null}, navigator: {}, fetch, URLSearchParams,
+        AbortController, setTimeout, clearTimeout, ...environment,
     });
     return {document, elements, choices, requests, keydown: event => listeners.get('keydown')(event)};
 }
@@ -45,6 +47,57 @@ function makePage(authResponses) {
 const authenticated = () => ({ok: true, json: async () => ({authenticated: true})});
 const failed = () => ({ok: false, status: 500});
 const flush = () => new Promise(resolve => setImmediate(resolve));
+
+const stalled = ({signal}) => new Promise((_, reject) => {
+    signal.addEventListener('abort', () => reject(signal.reason), {once:true});
+});
+
+test('a stuck login re-enables the title, and the next click can launch the menu', async () => {
+    let expire;
+    const page = makePage([stalled, authenticated()], {
+        setTimeout(fn, ms) { assert.equal(ms, 20000); expire = fn; }, clearTimeout() {},
+    });
+    page.elements.start.click();
+    await flush();
+    assert.ok(page.choices.every(button => button.disabled));
+    expire();
+    await flush();
+    assert.equal(page.document.activeElement, page.elements.start);
+    assert.ok(page.choices.every(button => !button.disabled));
+    page.elements.start.click();
+    await flush();
+    assert.equal(page.elements.menu.hidden, false);
+    assert.deepEqual(page.requests, ['menu', 'menu']);
+});
+
+test('an in-game login with stalled JSON returns control to Godot once', async () => {
+    let expire, cleared = 0, failures = 0;
+    const window = {};
+    runInNewContext(gameLogin, {
+        window, location:{hash:''}, AbortController, URLSearchParams,
+        setTimeout(fn) { expire = fn; return 7; },
+        clearTimeout(timer) { assert.equal(timer, 7); cleared++; },
+        fetch: async (_, options) => ({ok:true, json:()=>stalled(options)}),
+    });
+    const login = window.aiproLogin('continue', ()=>failures++);
+    await flush();
+    assert.equal(cleared, 0);
+    expire();
+    await login;
+    assert.equal(failures, 1);
+    assert.equal(cleared, 1);
+});
+
+test('an installed browser can retry while waiting for a previous sign-in', async () => {
+    const page = makePage([], {
+        navigator:{standalone:true}, window:{addEventListener() {}}, setInterval() {},
+        localStorage:{getItem:()=>String(Date.now()+60000)},
+        fetch:async ()=>({ok:true, status:202}),
+    });
+    await flush();
+    assert.equal(page.elements.start.hidden, false);
+    assert.ok(page.choices.every(button => !button.disabled));
+});
 
 test('failed menu action preserves menu and S retries the focused button', async () => {
     const page = makePage([authenticated(), failed(), failed()]);

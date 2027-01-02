@@ -29,5 +29,6 @@ func run():
 	if not zone.is_decorated or player.global_position.y < pos.y - 2:
 		quit(1)
 		return
+	await preload("compact.gd").settle(self)
 	print("PASS mobile arrival and decoration")
 	quit()

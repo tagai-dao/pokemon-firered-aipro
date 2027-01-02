@@ -43,6 +43,8 @@ const FIELD_MODELS := {
 	"trainer": "red", "trainer_green": "green",
 }
 var _field_visual: Node3D
+var _visual_pending := false
+var _visual_check := 0.0
 var _cycling := false
 
 const WALK_CYCLE: = [0, 1, 0, 2]
@@ -214,6 +216,7 @@ func _trainer_class_visual(_sheet: String) -> String:
 
 
 func _refresh_field_visual() -> void:
+	_visual_pending = false
 	if is_instance_valid(_field_visual):
 		_field_visual.set_enabled(false)
 		sprite.remove_child(_field_visual)
@@ -221,6 +224,17 @@ func _refresh_field_visual() -> void:
 		_field_visual = null
 	if sprite.texture == null or lying:
 		return
+	# Keep the authored sprite, movement and interactions live. Bind a full
+	# rig only as the player approaches a distant resident on the Web.
+	if OS.has_feature("web") and not scripted and not talking and is_inside_tree():
+		var hero := Game.get_player()
+		var origin := Transitions.terrain_focus
+		if not origin.is_finite() and hero:
+			origin = hero.global_position
+		if origin.is_finite() and origin.distance_squared_to(global_position) > 36.0 * 36.0:
+			_visual_pending = true
+			_visual_check = 0.25
+			return
 	var sheet := sprite.texture.resource_path.get_file().get_basename()
 	_cycling = sheet in CYCLISTS
 	var model := String(FIELD_ROLES.get(npc_name, FIELD_MODELS.get(sheet, "")))
@@ -331,6 +345,10 @@ func _advance(delta: float) -> void :
 		_zone_wait = _find_zone()
 	if _zone_wait != null and not _zone_wait.is_built:
 		return
+	if _visual_pending:
+		_visual_check -= delta
+		if _visual_check <= 0.0 or scripted or talking:
+			_refresh_field_visual()
 	var v: = Vector3.ZERO
 	var spd: = 1.4
 	if _walk_target != null:

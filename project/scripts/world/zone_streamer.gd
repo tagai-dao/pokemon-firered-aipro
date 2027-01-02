@@ -12,7 +12,9 @@ extends Node
 
 const AsyncAssets: = preload("res://scripts/async_assets.gd")
 const WorldBuilderScript: = preload("res://scripts/world/world_builder.gd")
+const SignPost := preload("res://scripts/world/sign_post.gd")
 const PokemonSprites: = preload("res://scripts/pokemon_sprites.gd")
+const Props := preload("res://scripts/world/props.gd")
 
 signal zone_changed(zone_id: String, zone_name: String)
 
@@ -25,6 +27,8 @@ signal zone_changed(zone_id: String, zone_name: String)
 @export var unload_margin: = 18.0
 
 const URGENT_RANGE: = 14.0
+const RUN_LOOKAHEAD := 10.0
+const RUN_THRESHOLD := 5.0
 
 @export var announce: = true
 
@@ -39,6 +43,7 @@ var _last_instantiated_frame: = -1
 var _sprites_loading: = {}
 var _pending: = {}
 var _web_pending := {}
+var _retry_after := {}
 var active: = ""
 var _booted: = false
 var _preparing: = ""
@@ -66,6 +71,8 @@ func _ready() -> void :
 	if Settings.mobile_web:
 		neighbor_range = minf(neighbor_range, 36.0)
 		unload_margin = minf(unload_margin, 10.0)
+	elif OS.has_feature("web"):
+		neighbor_range = minf(neighbor_range, 44.0)
 	var title_layer: = CanvasLayer.new()
 	title_layer.layer = 5
 	add_child(title_layer)
@@ -101,7 +108,8 @@ func prepare(spawn: String, report := Callable()) -> String:
 	_blocked_zone = ""
 	_waiting_zone = ""
 	_waiting_toast_t = 0.0
-	_reap_all()
+	if not OS.has_feature("web"):
+		_reap_all()
 	var _p1_t0: = Time.get_ticks_usec()
 	var zid := ""
 	if Transitions.pending_point.is_finite():
@@ -124,11 +132,7 @@ func prepare(spawn: String, report := Callable()) -> String:
 		if report.is_valid():
 			report.call(0.64)
 		var _p1_load: = Time.get_ticks_usec()
-		var packed: PackedScene
-		if _threads:
-			packed = await AsyncAssets.resource(zones[zid].scene)
-		else:
-			packed = load(zones[zid].scene)
+		var packed: PackedScene = await _arrival_scene(zid)
 		if packed == null:
 			_preparing = ""
 			push_error("zones: cannot load arrival %s" % zid)
@@ -142,10 +146,22 @@ func prepare(spawn: String, report := Callable()) -> String:
 
 	if report.is_valid():
 		report.call(0.72)
-	var nearby := _arrival_neighbours(zid, spawn)
+	var at := _arrival_position(zid, spawn)
+	if at.is_finite():
+		Transitions.preview_terrain(at)
+	# A gate can belong to the town while its exit stands on the next
+	# map. Keep the marker's owner and require the terrain under the player.
+	var landing := zid
+	var nearby := _arrival_neighbours(zid, at)
+	if at.is_finite() and not _contains(zid, Vector2(at.x, at.z)):
+		var ground := _zone_at(at, 0.0)
+		if ground != "":
+			landing = ground
+			nearby.erase(ground)
+			nearby.push_front(ground)
 	for n in nearby:
 		if not loaded.has(n):
-			WebRegion.request_destination("zone-" + str(n))
+			WebRegion.request_destination("zone-" + str(n), n != landing)
 	if not loaded[zid].is_built or not loaded[zid].is_decorated:
 		var _p1_build: = Time.get_ticks_usec()
 		var _p1_f: = Engine.get_frames_drawn()
@@ -164,19 +180,19 @@ func prepare(spawn: String, report := Callable()) -> String:
 	if report.is_valid():
 		report.call(0.90)
 	var border_start := Time.get_ticks_usec()
-	await _prepare_neighbours(nearby)
+	await _prepare_neighbours(nearby, landing)
 	P1Prof.span("zone %s borders" % zid, Time.get_ticks_usec() - border_start)
 	if report.is_valid():
 		report.call(0.97)
 	preload("res://scripts/world/spawn_queue.gd").flush()
 
 	var pw: Node = loaded[zid].get_node_or_null("World")
-	if not Settings.mobile_web and pw != null and pw.has_method("prewarm_programs"):
+	if not OS.has_feature("web") and not Settings.mobile_web and pw != null and pw.has_method("prewarm_programs"):
 		var _p1_pw: = Time.get_ticks_usec()
 		await pw.prewarm_programs()
 		P1Prof.span("zone prepare %s prewarm" % zid, Time.get_ticks_usec() - _p1_pw)
 	_preparing = ""
-	_set_active(zid, false)
+	_set_active(landing if _collision_ready(landing) else zid, false)
 	_prep_keep.clear()
 	_booted = true
 	P1Prof.span("zone prepare %s TOTAL" % zid, Time.get_ticks_usec() - _p1_t0)
@@ -186,35 +202,54 @@ func prepare(spawn: String, report := Callable()) -> String:
 
 
 
+func _arrival_scene(id: String) -> PackedScene:
+	var path: String = zones[id].scene
+	if _threads or OS.has_feature("web"):
+		return await AsyncAssets.resource(path)
+	return load(path)
+
+
 func _wait_for_terrain(zone: Node) -> void:
 	var world := zone.get_node_or_null("World")
-	if Settings.mobile_web and world is WorldBuilderScript:
+	if (OS.has_feature("web") or Settings.mobile_web) and world is WorldBuilderScript:
 		if not world.terrain_complete:
 			await world.terrain_ready
 	elif not zone.is_decorated:
 		await zone.decorated
 
-func _arrival_neighbours(zid: String, spawn: String) -> Array:
-	var nearby := []
-	var at: = Vector3.INF
+func _arrival_position(zid: String, spawn: String) -> Vector3:
 	if Transitions.pending_point.is_finite():
-		at = Transitions.pending_point
-	else:
-		for sp in get_tree().get_nodes_in_group("spawn_point"):
-			if sp.name == spawn and loaded.has(zid) and loaded[zid].is_ancestor_of(sp):
-				at = sp.global_position
-				break
+		return Transitions.pending_point
+	for sp in get_tree().get_nodes_in_group("spawn_point"):
+		if sp.name == spawn and loaded.has(zid) and loaded[zid].is_ancestor_of(sp):
+			return sp.global_position
+	return Vector3.INF
+
+
+func _arrival_neighbours(zid: String, at: Vector3) -> Array:
+	var nearby := []
 	if not at.is_finite():
 		return nearby
-	# Nearby borders must be ready at arrival. Stream more distant zones during play.
+	# Compile the closest visible scenery under the transition. More
+	# distant zones are built on approach, with collision checks at the edge.
+	var visible_range := 18.0 if OS.has_feature("web") else URGENT_RANGE
 	for n: String in zones[zid].neighbors:
-		if not zones.has(n) or _rect_dist(n, at) > minf(URGENT_RANGE, neighbor_range):
+		if not zones.has(n) or _rect_dist(n, at) > minf(visible_range, neighbor_range):
 			continue
 		nearby.append(n)
+	nearby.sort_custom(func(a, b): return _rect_dist(a, at) < _rect_dist(b, at))
 	return nearby
 
-func _prepare_neighbours(nearby: Array) -> void:
+func _prepare_neighbours(nearby: Array, landing: String) -> void:
 	for n: String in nearby:
+		if OS.has_feature("web") and not loaded.has(n):
+			if n == landing:
+				# Promote a pending prefetch and stay in the transition through
+				# retries. A scenic neighbour can still finish during play.
+				await WebRegion.ensure("zone-" + n)
+			elif _in_flight(n) or not await WebRegion.ensure("zone-" + n, true, Time.get_ticks_msec()):
+				continue
+			await get_tree().process_frame
 		_prep_keep.append(n)
 		if not loaded.has(n):
 			var waited: = 0
@@ -224,8 +259,7 @@ func _prepare_neighbours(nearby: Array) -> void:
 				if loaded.has(n):
 					break
 			if not loaded.has(n):
-				await WebRegion.ensure("zone-" + n)
-				var packed: PackedScene = await AsyncAssets.resource(zones[n].scene) if _threads else load(zones[n].scene)
+				var packed: PackedScene = await _arrival_scene(n)
 				if packed == null:
 					continue
 				await _add_zone(n, packed)
@@ -275,14 +309,14 @@ func blocks_step(pos: Vector3, motion: Vector3) -> bool:
 
 
 func _process(_d: float) -> void :
-	if not _doomed.is_empty():
-		_reap.call_deferred(REAP_MS)
+	if not _doomed.is_empty() or not _trim_work.is_empty():
+		_advance_cleanup.call_deferred()
 	if debug_goto != "" and _booted:
 		var target: = debug_goto
 		debug_goto = ""
 		teleport(target)
 	_poll_loading()
-	if not _booted:
+	if not _booted or _preparing != "":
 		return
 	var p: Node3D = Game.get_player()
 	if p == null:
@@ -291,14 +325,17 @@ func _process(_d: float) -> void :
 	if here != "" and here != active and _collision_ready(here):
 		_set_active(here, announce)
 	if not Settings.mobile_web or not Transitions.busy():
-		_request_nearby(p.global_position)
+		_request_nearby(p)
 	_unload_far(p.global_position)
 
 	var target := _blocked_zone if _blocked_zone != "" else here
 	_blocked_zone = ""
 	if target != "" and not Transitions.busy() and _preparing == "" and not _collision_ready(target):
+		if _waiting_zone != target:
+			# Promote any in-flight background download, including shared kits.
+			WebRegion.request_destination("zone-" + target)
 		if not loaded.has(target) and not _in_flight(target):
-			_start_load(target)
+			_start_load(target, true)
 		if _waiting_zone != target:
 			_waiting_zone = target
 			_waiting_toast_t = 0.15
@@ -377,6 +414,11 @@ func _apply_look(id: String) -> void :
 	if env:
 		var path: = String(look.get("env", ""))
 		var next_env: Environment = load(path if path != "" and ResourceLoader.exists(path) else DEFAULT_ENV)
+		# Crossing the 0.001 threshold for solar fog scattering compiles
+		# another variant of every lit material. Keep dim town fog just
+		# above that threshold on Web, retaining the route shaders.
+		if OS.has_feature("web") and next_env and next_env.fog_enabled:
+			next_env.fog_sun_scatter = maxf(next_env.fog_sun_scatter, 0.0011)
 		if env.environment != next_env:
 			env.environment = next_env
 
@@ -455,23 +497,61 @@ func _set_active(id: String, _show_name: bool) -> void :
 		_place_card.request(id, zones[id].name)
 	_apply_canopies()
 	_apply_backdrops()
-	for n: String in zones[id].neighbors:
-		WebRegion.prefetch("zone-" + n)
 	print("[zones] active: %s (loaded: %s)" % [id, ", ".join(loaded.keys())])
 
 
 
 
 
-func _request_nearby(pos: Vector3) -> void :
+func _approach_point(player: Node3D) -> Vector3:
+	# Expensive shader links can outlast the usual approach to the next
+	# town. Look ahead only while running, inside the unload boundary.
+	if not Settings.compact_web or not player is CharacterBody3D or Transitions.busy():
+		return Vector3.INF
+	var motion: Vector3 = player.velocity
+	motion.y = 0.0
+	if motion.length_squared() <= RUN_THRESHOLD * RUN_THRESHOLD:
+		return Vector3.INF
+	return player.global_position + motion.normalized() * minf(RUN_LOOKAHEAD, unload_margin)
+
+
+func _near_enough(id: String, distance: float, ahead: Vector3) -> bool:
+	if zones[id].has("stream_radius"):
+		return distance <= minf(neighbor_range, float(zones[id].stream_radius))
+	if distance <= neighbor_range:
+		return true
+	return ahead.is_finite() and _rect_dist(id, ahead) <= neighbor_range
+
+
+func _request_nearby(player: Node3D) -> void :
 	if active == "":
 		return
+	var pos := player.global_position
+	var ahead := _approach_point(player)
 	for n in [active] + Array(zones[active].neighbors):
 		if not zones.has(n) or loaded.has(n) or _in_flight(n):
 			continue
-		if n != active and _rect_dist(n, pos) > minf(neighbor_range, float(zones[n].get("stream_radius", neighbor_range))):
+		var distance := _rect_dist(n, pos)
+		if n != active and not _near_enough(n, distance, ahead):
 			continue
-		_start_load(n)
+		if OS.has_feature("web") and distance > 18.0 and _behind_camera(n):
+			continue
+		if Time.get_ticks_msec() >= int(_retry_after.get(n, 0)):
+			_start_load(n)
+
+
+# Do not start a large rear-facing area just because it is a direct neighbour.
+# Inside the approach margin always stream, even when walking backwards.
+func _behind_camera(id: String) -> bool:
+	var cam := get_viewport().get_camera_3d()
+	if not cam:
+		return false
+	for r: Array in _regions(id):
+		for x in [r[0], r[0] + r[2]]:
+			for z in [r[1], r[1] + r[3]]:
+				if not cam.is_position_behind(Vector3(x, 0.0, z)):
+					return false
+	return true
 
 
 func _unstuck_player(p: Node3D) -> void :
@@ -514,16 +594,23 @@ func _apply_backdrops() -> void :
 			z.set_backdrop_visible(zid == active)
 
 
-func _start_load(id: String) -> void :
+func _start_load(id: String, required := false) -> void :
 	_web_pending[id] = true
-	await WebRegion.ensure("zone-" + id)
+	if not await WebRegion.ensure("zone-" + id, not required):
+		_web_pending.erase(id)
+		_retry_after[id] = Time.get_ticks_msec() + 15000
+		return
+	_retry_after.erase(id)
+	if not is_inside_tree():
+		_web_pending.erase(id)
+		return
 	var scripts := await AsyncAssets.prime_scene_scripts(zones[id].scene)
 	_web_pending.erase(id)
 	if not is_inside_tree() or loaded.has(id):
 		return
 	_loading[id] = zones[id].scene
+	_code_hold[id] = scripts
 	if _threads:
-		_code_hold[id] = scripts
 		ResourceLoader.load_threaded_request(zones[id].scene)
 		if not zones[id].get("custom_terrain", false):
 			WorldBuilderScript.prefetch("res://data/maps/%s.json" % id)
@@ -545,6 +632,29 @@ func _load_order(queue: Dictionary) -> Array:
 	return order
 
 
+# Sign collision must exist when the zone joins the tree. Its GLBs are
+# referenced by string, so loading the PackedScene alone doesn't prepare them.
+func _sign_models(scene: PackedScene) -> Array:
+	var paths := {}
+	var state := scene.get_state()
+	for i in state.get_node_count():
+		var sign := false
+		var model := ""
+		var flag := ""
+		for j in state.get_node_property_count(i):
+			match state.get_node_property_name(i, j):
+				&"script": sign = state.get_node_property_value(i, j) == SignPost
+				&"model": model = state.get_node_property_value(i, j)
+				&"hidden_by_flag": flag = state.get_node_property_value(i, j)
+		if not sign or model.is_empty() or (flag != "" and Game.flags.get(flag, false)):
+			continue
+		var detail := SignPost.coast_detail(state.get_node_name(i), model)
+		var path := "res://assets/coast/" + detail + ".glb" if detail != "" else SignPost.Props.model_path(model)
+		if not ResourceLoader.has_cached(path) and ResourceLoader.exists(path):
+			paths[path] = true
+	return paths.keys()
+
+
 func _poll_loading() -> void :
 	var p: Node3D = Game.get_player()
 	var pos: = p.global_position if p else Vector3.INF
@@ -553,12 +663,34 @@ func _poll_loading() -> void :
 	for id in _load_order(_pending):
 		if not _in_range(id, pos):
 			continue
-		var path: String = _pending[id]
+		if loaded.has(id):
+			_code_hold.erase(id)
+			_pending.erase(id)
+			continue
+		# A single-threaded build must not read, instantiate and start
+		# multiple terrain builders in the same frame.
+		if OS.has_feature("web") and id != _blocked_zone and id != _waiting_zone:
+			for building in loaded:
+				if not _collision_ready(building):
+					return
+		var request = _pending[id]
+		var scene: PackedScene
+		if request is String:
+			scene = ResourceLoader.load(request)
+			_code_hold.erase(id)
+			if scene and OS.has_feature("web"):
+				_pending[id] = {"scene": scene, "models": _sign_models(scene), "hold": []}
+				return
+		else:
+			scene = request.scene
+			# Decode at most one board per frame. Dropping a distant request
+			# releases these temporary references along with its scene.
+			if not request.models.is_empty():
+				request.hold.append(load(request.models.pop_back()))
+				return
 		_pending.erase(id)
-		if not loaded.has(id):
-			var scene: PackedScene = ResourceLoader.load(path)
-			if scene != null:
-				_add_zone(id, scene)
+		if scene:
+			_add_zone(id, scene)
 		return
 	for id in _load_order(_loading):
 		var path: String = _loading[id]
@@ -590,7 +722,11 @@ func _in_flight(id: String) -> bool:
 
 
 func _in_range(id: String, pos: Vector3) -> bool:
-	return id == active or id == _preparing or _prep_keep.has(id) or not pos.is_finite() or _rect_dist(id, pos) <= neighbor_range
+	if id == active or id == _preparing or _prep_keep.has(id) or not pos.is_finite():
+		return true
+	# Continue an already requested load through bends in the road.
+	var lead := minf(RUN_LOOKAHEAD, unload_margin) if Settings.compact_web else 0.0
+	return _rect_dist(id, pos) <= neighbor_range + lead
 
 
 func _add_zone(id: String, scene: PackedScene) -> void :
@@ -599,6 +735,15 @@ func _add_zone(id: String, scene: PackedScene) -> void :
 	if loaded.has(id):
 		return
 	_sprites_loading[id] = true
+	# A quick U-turn must not instantiate a second copy of a half-retired
+	# town. Drain only on re-entry, in slices, before claiming its sprites.
+	while OS.has_feature("web") and is_instance_valid(_doomed_ids.get(id)):
+		_advance_cleanup()
+		if is_instance_valid(_doomed_ids.get(id)):
+			await get_tree().process_frame
+			if not is_inside_tree():
+				_sprites_loading.erase(id)
+				return
 	await Encounters.prepare_scene(scene, "zone:" + id)
 	if not is_inside_tree():
 		_sprites_loading.erase(id)
@@ -609,7 +754,7 @@ func _add_zone(id: String, scene: PackedScene) -> void :
 	_sprites_loading.erase(id)
 	var _p1_i: = Time.get_ticks_usec()
 	SpikeLog.mark("zone_add:%s" % id)
-	if _doomed_ids.has(id):
+	if not OS.has_feature("web") and _doomed_ids.has(id):
 		_reap_all()
 	var z: Node3D = scene.instantiate()
 	P1Prof.span("streamer _add_zone %s instantiate" % id, Time.get_ticks_usec() - _p1_i)
@@ -647,7 +792,7 @@ func _unload_far(pos: Vector3) -> void :
 	if active == "":
 		return
 	var keep: = [active]
-	if not Settings.mobile_web:
+	if not Settings.mobile_web and not OS.has_feature("web"):
 		keep.append_array(zones[active].neighbors)
 	if _preparing != "":
 		keep.append(_preparing)
@@ -660,6 +805,7 @@ func _unload_far(pos: Vector3) -> void :
 		for id in _pending.keys():
 			if not keep.has(id) and _rect_dist(id,pos) > free_at:
 				_pending.erase(id)
+				_code_hold.erase(id)
 		var retired := false
 		for id in _loading.keys():
 			if keep.has(id) or _rect_dist(id,pos) <= free_at:
@@ -690,6 +836,39 @@ func _unload_far(pos: Vector3) -> void :
 const REAP_MS: = 2.0
 var _doomed: Array = []
 var _doomed_ids: = {}
+var _trim_work: Array = []
+var _cleanup_frame := -1
+var _cleanup_started := 0
+var _cleanup_ms := REAP_MS
+
+
+func _cleanup_budget(frame: int, now_usec: int) -> float:
+	# Arrival and background streaming share a single slice per frame.
+	if frame == _cleanup_frame:
+		return 0.0
+	if frame != _cleanup_frame + 1 or _cleanup_started == 0:
+		_cleanup_ms = REAP_MS
+	else:
+		# Smooth the budget towards a tenth of the frame time on slow
+		# devices. Ignore long gaps such as returning from a hidden tab.
+		var interval := (now_usec - _cleanup_started) / 1000.0
+		if interval < 250.0:
+			_cleanup_ms = lerpf(_cleanup_ms, clampf(interval * 0.10, REAP_MS, 10.0), 0.25)
+	_cleanup_frame = frame
+	_cleanup_started = now_usec
+	return _cleanup_ms
+
+
+func _advance_cleanup() -> void:
+	var budget := REAP_MS
+	if OS.has_feature("web"):
+		budget = _cleanup_budget(Engine.get_process_frames(), Time.get_ticks_usec())
+		if budget == 0.0:
+			return
+		if _preparing != "" and Transitions.busy() and is_instance_valid(_doomed_ids.get(_preparing)):
+			# A direct return to this town is waiting behind the fade.
+			budget = 12.0
+	_reap(budget)
 
 
 func _doom(id: String, z: Node) -> void :
@@ -697,46 +876,55 @@ func _doom(id: String, z: Node) -> void :
 	# sees a partially dismantled set of child fields or boats.
 	z.set_process(false)
 	_doomed_ids[id] = z
-	_doomed.append([z, false])
+	_doomed.append([z, z.get_children()])
 
 
-	var gone: = PokemonSprites.release("zone:" + id, PokemonSprites.party_keys(Game.party))
+	var keep := PokemonSprites.party_keys(Game.party, Creatures.active_bodies() if OS.has_feature("web") else [])
+	var gone: = PokemonSprites.release("zone:" + id, keep)
 	print("[zones] %s: released %d species sprites" % [id, gone])
 
 
-
-
-
 func _reap_descends(n: Node) -> bool:
-	if n.get_child_count() == 0:
-		return false
-	return n.get_class() == "Node3D" and (n.get_script() == null or n.name == "World" or _doomed_ids.values().has(n))
+	# A tree or prop can release its small mesh hierarchy in one native call.
+	return n.get_child_count() > 0 and n.get_class() == "Node3D" \
+			and not n.has_meta(&"_prop_source") and not n.has_meta(&"tree_card") \
+			and (n.get_script() == null or n.name == "World")
 
 
-
-func _reap(budget_ms: float) -> void :
+func _reap(budget_ms: float) -> void:
 	SpikeLog.mark("zone_reap")
-	var t0: = Time.get_ticks_usec()
+	var t0 := Time.get_ticks_usec()
 	while not _doomed.is_empty() and (Time.get_ticks_usec() - t0) / 1000.0 < budget_ms:
-		var e: Array = _doomed.pop_back()
-		var n = e[0]
-		if not is_instance_valid(n):
+		# Snapshot each branch once. Consume from the end to avoid
+		# shifting thousands of siblings or rebuilding a child list.
+		var branch: Array = _doomed.back()
+		var parent = branch[0]
+		if not is_instance_valid(parent):
+			_doomed.pop_back()
 			continue
-		if e[1] or not _reap_descends(n):
-
-
-
-			var parent: Node = n.get_parent()
-			if parent != null and parent.get_node_or_null(NodePath(String(n.name))) != n:
-				continue
-			n.free()
+		var children: Array = branch[1]
+		if children.is_empty():
+			_doomed.pop_back()
+			parent.free()
 			continue
-		_doomed.append([n, true])
-		var kids: Array = n.get_children()
-		for i in range(kids.size() - 1, -1, -1):
-			_doomed.append([kids[i], false])
-	if _doomed.is_empty():
+		var child = children.pop_back()
+		if not is_instance_valid(child) or child.get_parent() != parent:
+			continue
+		if _reap_descends(child):
+			_doomed.append([child, child.get_children()])
+		else:
+			child.free()
+	if not _doomed.is_empty():
+		return
+	if not _doomed_ids.is_empty():
 		_doomed_ids.clear()
+		if OS.has_feature("web"):
+			# A city-to-city walk keeps the overworld alive. Reclaim unused
+			# resources here as well as on full scene changes.
+			PokemonSprites.trim_unowned(PokemonSprites.party_keys(Game.party, Creatures.active_bodies()))
+		_trim_work = Props.trim_work(OS.has_feature("web"))
+	if not _trim_work.is_empty() and is_finite(budget_ms):
+		Props.trim_slice(_trim_work, t0 + int(budget_ms * 1000.0))
 
 
 

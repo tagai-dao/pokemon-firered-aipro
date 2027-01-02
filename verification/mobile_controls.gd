@@ -58,8 +58,28 @@ func _run() -> void:
 			return
 		touch._end(5)
 	var battle = root.get_node("Battle")
+	var sizes := [Vector2i(844, 390), Vector2i(667, 290), Vector2i(390, 844), Vector2i(1024, 768)]
+	var pause = hud.pause_menu
+	pause.open()
+	for window_size in sizes:
+		root.size = window_size
+		for frame in 10:
+			await process_frame
+		var bounds := root.get_visible_rect()
+		var menu: Rect2 = pause._win.get_global_rect()
+		var partner: Rect2 = pause._showcase.get_global_rect()
+		var clear: bool = touch.visible and not pause._footer_pill.visible and pause._showcase.visible
+		clear = clear and bounds.encloses(menu) and bounds.encloses(partner) and not menu.intersects(partner)
+		for pad in [touch.dpad_rect(0), touch.dpad_rect(1), touch.dpad_rect(2), touch.dpad_rect(3), touch.a_rect(), touch.b_rect()]:
+			clear = clear and not pad.intersects(menu) and not pad.intersects(partner)
+		print("Pause layout ", window_size, " ", bounds, " ", menu, " ", partner)
+		if not clear:
+			printerr("Pause menu overlaps touch controls at ", window_size)
+			quit(1)
+			return
+	pause.close()
 	await battle.start_battle(wild)
-	for window_size in [Vector2i(844, 390), Vector2i(667, 290), Vector2i(390, 844), Vector2i(1024, 768)]:
+	for window_size in sizes:
 		root.size = window_size
 		await process_frame
 		await process_frame

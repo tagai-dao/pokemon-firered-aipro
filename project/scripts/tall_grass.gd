@@ -34,6 +34,7 @@ const Remaster := preload("res://scripts/world/remaster_scenery.gd")
 
 const TILE: = 0.8
 const TUFT_PER_TILE: = 2
+const WEB_GRASS_END := 52.0
 
 
 
@@ -162,6 +163,7 @@ func _build_tufts() -> void :
 	_pushers.resize(MAX_PUSHERS)
 	_mat.set_shader_parameter("pushers", _pushers)
 	_steps.resize(MAX_STEPS)
+	_mat.set_shader_parameter("steps_live", _steps_live)
 	_mat.set_shader_parameter("steps", _steps)
 	_mat.set_shader_parameter("shake", Vector4.ZERO)
 	_mat.set_shader_parameter("hide_rect", Vector4.ZERO)
@@ -169,6 +171,11 @@ func _build_tufts() -> void :
 	var mmi: = MultiMeshInstance3D.new()
 	mmi.name = "_gen_tufts"
 	mmi.multimesh = mm
+	if OS.has_feature("web"):
+		# The shader shrinks each tuft first. Only cull the batch when
+		# even its closest corner and jittered outer row are out of range.
+		_mat.set_shader_parameter("fade_end", WEB_GRASS_END)
+		mmi.visibility_range_end = WEB_GRASS_END + size.length() * 0.5 + 3.0 * TILE
 	mmi.material_override = _mat
 	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mmi)
@@ -220,6 +227,7 @@ func _process(delta: float) -> void :
 		_mat.set_shader_parameter("shake", shake)
 		_sent_shake = shake
 	if _steps != _sent_steps:
+		_mat.set_shader_parameter("steps_live", _steps_live)
 		_mat.set_shader_parameter("steps", _steps)
 		_sent_steps = _steps.duplicate()
 	if walkers.is_empty() and _walk.is_empty():

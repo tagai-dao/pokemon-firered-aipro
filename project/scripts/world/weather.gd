@@ -307,9 +307,7 @@ func _wet_step(delta: float) -> void :
 	if battle != null and battle.in_battle:
 		for c in ([battle.partner, battle.wild] + battle.allies):
 			_wet_apply(vfx, c, until)
-		var trainer = battle.trainer_battle.get("node")
-		if trainer is Node3D:
-			_wet_apply(vfx, trainer, until)
+		_wet_apply(vfx, battle.trainer_battle.get("node"), until)
 
 	for grp in ["wild", "npc"]:
 		for c in get_tree().get_nodes_in_group(grp):

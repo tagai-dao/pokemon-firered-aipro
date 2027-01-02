@@ -41,4 +41,5 @@ func run():
 				found[j]+=1
 	p.debug_move=Vector2.ZERO
 	print("Plaza dusk actual physics walk from ",start," to ",p.global_position," transitions=",transitions," frames hidden=",masked," center checks=",found," final hidden=",hidden)
+	await preload("compact.gd").settle(self)
 	quit(0 if transitions == [2, 2] and not hidden[0] and not hidden[1] and found[0]>0 and found[1]>0 else 1)

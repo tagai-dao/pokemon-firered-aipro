@@ -2,7 +2,8 @@
 # Local builds only. Reuse a server only when it serves this copy of the game.
 set -euo pipefail
 cd -- "${0:A:h:h}"
-case "${1:-}" in
+mode="${1:-}"
+case "$mode" in
     web)
         label='Web 整包'
         folder=web
@@ -33,7 +34,9 @@ for item in "${compare[@]}" "${large[@]}"; do
     [[ -s "$folder/$item" ]] || { print -u2 "$label 缺少 $folder/$item。"; exit 1; }
 done
 
-base_url="http://127.0.0.1:$port/"
+# Keep the existing origin for saves. The previous root URL and its
+# unversioned scripts may still be fresh in the browser's HTTP cache.
+base_url="http://127.0.0.1:$port/play/"
 curl_flags=(-q --noproxy '*' --fail --silent --max-time 3)
 local_game_matches() {
     local item length
@@ -60,7 +63,7 @@ if local_game_matches; then
     exit 0
 fi
 # The trap belongs only to our own loopback server, never an existing one.
-python3 -m http.server "$port" --bind 127.0.0.1 --directory "$folder" &
+python3 -B server/local-preview.py --play "$mode" &
 local_game_pid=$!
 trap 'kill "$local_game_pid" 2>/dev/null || true' EXIT
 for attempt in {1..45}; do
@@ -75,5 +78,5 @@ for attempt in {1..45}; do
     fi
     sleep .12
 done
-print -u2 "无法验证 $label。请检查端口 $port 是否被其他服务占用，以及 $folder 目录是否完整。"
+print -u2 "无法验证 $label。请先保存进度并关闭旧试玩窗口，检查端口 $port 和 $folder 目录后重试。"
 exit 1

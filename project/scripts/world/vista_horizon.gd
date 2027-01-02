@@ -21,10 +21,16 @@ func unregister_distant(paint:ShaderMaterial)->void:
 	_surfaces.erase(paint)
 
 
+# Used by both the Web export bake and the editor/runtime fallback.
+const RINGS := [
+	["Juniper", 144., 17.9, 1040, 91, Color("#2c8264"), Color("#72ad67"), .082],
+	["FoothillsRing", 218., 39., 960, 83, Color("#2c756c"), Color("#5f9b78"), .196],
+	["MountainRing", 319., 72., 864, 27, Color("#326693"), Color("#608bb1"), .34],
+]
+
 func _ready() -> void:
-	_build_ring("Juniper", 144., 17.9, 1040, 91, Color("#2c8264"),Color("#72ad67"),.082)
-	_build_ring("FoothillsRing", 218., 39., 960, 83, Color("#2c756c"),Color("#5f9b78"),.196)
-	_build_ring("MountainRing", 319., 72., 864, 27, Color("#326693"),Color("#608bb1"),.34)
+	for ring in RINGS:
+		_build_ring.callv(ring)
 	if ResourceLoader.exists(SKY_TEXTURE):
 		var sphere := SphereMesh.new()
 		sphere.radius = 414.
@@ -89,7 +95,11 @@ func _surface(label: String, mesh: Mesh, mat: ShaderMaterial) -> MeshInstance3D:
 
 func _build_ring(label: String, radius: float, max_h: float, segs: int, seed_value: int, grass: Color, crest: Color, haze: float) -> void:
 	if not _meshes.has(label):
-		_meshes[label] = _ridge_mesh(radius,max_h,segs,seed_value,grass.srgb_to_linear(),crest.srgb_to_linear())
+		var path := "res://data/web_geometry/vista/" + label + ".res"
+		if ResourceLoader.exists(path):
+			_meshes[label] = load(path)
+		else:
+			_meshes[label] = _ridge_mesh(radius,max_h,segs,seed_value,grass.srgb_to_linear(),crest.srgb_to_linear())
 	var paint := ShaderMaterial.new()
 	paint.shader = MOUNTAINS
 	paint.set_shader_parameter("haze_strength",haze)

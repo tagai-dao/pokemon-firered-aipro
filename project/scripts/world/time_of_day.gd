@@ -575,15 +575,22 @@ func _apply_lamp_budget() -> void :
 		if n.light != null:
 			lamps.append(n)
 	var cam: = get_viewport().get_camera_3d()
-	if Settings.is_high() or _lamps_mult <= 0.001 or cam == null:
+	var limit := Settings.web_light_limit
+	if (Settings.is_high() and limit == 0) or _lamps_mult <= 0.001 or cam == null:
 		for n in lamps:
 			n.set_budget(true)
 		return
 	var eye: = cam.global_position
+	if limit > 0:
+		var player := Game.get_player()
+		if is_instance_valid(player):
+			eye = player.global_position
+	else:
+		limit = LOW_LAMPS
 	lamps.sort_custom( func(a, b):
 		return a.global_position.distance_squared_to(eye) < b.global_position.distance_squared_to(eye))
 	for i in lamps.size():
-		lamps[i].set_budget(i < LOW_LAMPS)
+		lamps[i].set_budget(i < limit)
 
 
 

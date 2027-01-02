@@ -2,17 +2,40 @@ extends RefCounted
 
 
 
+# Synchronous GDScript compilation on Web can pull in the entire HUD,
+# inventory and battle UI in one frame. Prime dependencies leaf-first.
+const SCRIPT_INDEX := "res://data/web_scripts.json"
+static var _web_deps := {}
+static var _shared_code := {}
+
+
+static func _script_order(path: String, visited: Dictionary, order: Array[String]) -> void:
+	if visited.has(path) or ResourceLoader.has_cached(path):
+		return
+	visited[path] = true
+	for dep: String in _web_deps.get(path, []):
+		_script_order(dep, visited, order)
+	order.append(path)
+
+
 # Godot 4.7: compiling GDScript preload()s from a threaded PackedScene can
 # leak LoadTokens at shutdown (godotengine/godot#120661). Prime just the
 # scripts on the main thread. Keep models, images and the scene asynchronous.
 # The caller holds the result only until the PackedScene takes ownership.
 static func prime_scene_scripts(path: String) -> Array[Resource]:
 	var hold: Array[Resource] = []
-	if not path.ends_with(".tscn") or not OS.has_feature("threads") or ResourceLoader.has_cached(path):
+	if not path.ends_with(".tscn") or ResourceLoader.has_cached(path):
 		return hold
-	var version := Engine.get_version_info()
-	if version.major != 4 or version.minor != 7:
-		return hold
+	var web := OS.has_feature("web")
+	if web:
+		if _web_deps.is_empty() and FileAccess.file_exists(SCRIPT_INDEX):
+			var deps = JSON.parse_string(FileAccess.get_file_as_string(SCRIPT_INDEX))
+			if deps is Dictionary:
+				_web_deps = deps
+	else:
+		var version := Engine.get_version_info()
+		if not OS.has_feature("threads") or version.major != 4 or version.minor != 7:
+			return hold
 	var tree := Engine.get_main_loop() as SceneTree
 	var budget := Time.get_ticks_usec()
 	var visited := {}
@@ -27,9 +50,20 @@ static func prime_scene_scripts(path: String) -> Array[Resource]:
 			if file.ends_with(".tscn"):
 				stack.append(file)
 			elif file.ends_with(".gd") and not visited.has(file):
-				visited[file] = true
-				var code: Resource = load(file)
-				if code: hold.append(code)
+				var order: Array[String] = []
+				_script_order(file, visited, order)
+				for script in order:
+					if ResourceLoader.has_cached(script):
+						continue
+					var code: Resource = load(script)
+					if code:
+						hold.append(code)
+						# These three common scripts are needed again after every door.
+						if web and script in ["res://scripts/hud.gd", "res://scripts/player.gd", "res://scripts/camera_rig.gd"]:
+							_shared_code[script] = code
+					if web and tree and Time.get_ticks_usec() - budget > 8000:
+						await tree.process_frame
+						budget = Time.get_ticks_usec()
 			if tree and Time.get_ticks_usec()-budget > 4700:
 				await tree.process_frame
 				budget = Time.get_ticks_usec()
@@ -42,9 +76,9 @@ static func resource(path: String) -> Resource:
 	if ResourceLoader.has_cached(path):
 		return ResourceLoader.get_cached_ref(path)
 	var tree: = Engine.get_main_loop() as SceneTree
+	var _code := await prime_scene_scripts(path)
 	if tree == null or not OS.has_feature("threads"):
 		return load(path)
-	var _code := await prime_scene_scripts(path)
 	var status: = ResourceLoader.load_threaded_get_status(path)
 	if status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 		if ResourceLoader.load_threaded_request(path) != OK:

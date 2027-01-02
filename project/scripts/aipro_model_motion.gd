@@ -56,6 +56,8 @@ var _load_pitch := 0.0
 var _paw_pivot := 0.0
 var _paw_heading := 0.0
 var _cycle_distance := 1.10
+const PIVOT_SECS := 0.20
+var _pivot_time := 0.0
 const GATHER_SECS := .27
 var _landing_time := 0.0
 var _landing_lift := 0.0
@@ -178,6 +180,14 @@ func bind_trainer(player: AnimationPlayer) -> bool:
 # A compact heel can pivot quickly without sweeping a long contact arc.
 func compact_pivot() -> bool:
 	return _toe > 0.0 and absf(_heel) < 0.2 * _toe
+
+
+# A running companion can reverse direction in one physics tick. Gather
+# the paws for a short pivot instead of dragging the heel through a U-turn.
+func turning_step(yaw_error: float) -> bool:
+	if _pivot_time <= 0.0 and _step_weight > 0.85 and absf(yaw_error) > 0.6 * PI:
+		_pivot_time = PIVOT_SECS
+	return _pivot_time > 0.0
 
 
 func bind_short_legs(heel: float, toe: float, stance_z: float, step_scale: float, swing_pitch: float,
@@ -591,6 +601,7 @@ func clear_pose() -> void:
 		leg.planted = false
 		leg.turn_offset = Vector3.ZERO
 	_stride_weight = 0.0
+	_pivot_time = 0.0
 	_landing_time = 0.0
 	_landing_lift = 0.0
 	if not _cycles:
@@ -629,6 +640,8 @@ func update_pose(clip: StringName, delta: float, progress: float, distance := -1
 	if _support: position.y -= _support.shift
 	position.y -= _landing_lift
 	_landing_lift = 0.0
+	if not center_steps:
+		_pivot_time = 0.0
 	if not center_steps or clip != &"Idle":
 		_landing_time = 0.0
 	var running := clip == &"Run"
@@ -658,7 +671,9 @@ func update_pose(clip: StringName, delta: float, progress: float, distance := -1
 		# Gather the short paws in a final bound before turning to the trainer.
 		# Only full running strides qualify, never a tap, walk or battle pose.
 		if _profile == &"partner_mouse" and center_steps and clip == &"Idle" and _step_weight > .85 and _cycle_distance > 1.2:
-			_landing_time = GATHER_SECS
+			# A stop during the turn completes the same arc.
+			if _pivot_time <= 0.0:
+				_landing_time = GATHER_SECS
 		_step_weight = 0.0
 		for leg in _legs:
 			leg.planted = false
@@ -1233,9 +1248,12 @@ func update_pose(clip: StringName, delta: float, progress: float, distance := -1
 		_skeleton.set_bone_pose_rotation(joint.index, joint.current)
 	if short_steps:
 		_place_short_steps()
-	if _landing_time > 0.0:
+	if _pivot_time > 0.0:
+		_pivot_time = maxf(0.0, _pivot_time - delta)
+		_landing_lift = 4.9 * _pivot_time * (PIVOT_SECS - _pivot_time)
+	elif _landing_time > 0.0:
 		_landing_time = maxf(0.0, _landing_time - delta)
 		_landing_lift = 4.9 * _landing_time * (GATHER_SECS - _landing_time)
-		position.y += _landing_lift
+	position.y += _landing_lift
 	if _support:
 		position.y += _support.solve(_skeleton, transform, moving or clip == &"Idle", delta)

@@ -76,6 +76,10 @@ var _pois_loaded: = false
 var _sprites_ready: = false
 var _filled: = false
 static var _fill_frame: = -1
+static var _web_fill_frame := -1
+var _web_fill := OS.has_feature("web")
+var _first_bodies := -1
+var _first_herds := 0
 var _win: = -1.0
 var _events: Array = []
 
@@ -102,6 +106,10 @@ func _physics_process(delta: float) -> void :
 		return
 	_alive = _alive.filter( func(c): return is_instance_valid(c))
 	_herds = _herds.filter( func(h): return is_instance_valid(h) and _herd_alive(h))
+
+	if _web_fill and not _filled:
+		_fill_near_player()
+		return
 
 	while _live() + _pending.size() < max_alive:
 		_pending.append(randf_range(respawn_min, respawn_max))
@@ -149,7 +157,43 @@ func _physics_process(delta: float) -> void :
 
 
 
+# Streaming a neighbouring map used to spawn its entire population,
+# including groups over 100 m away, in just a few physics ticks. Activate
+# each patch on approach and share one initial group per rendered frame.
+func _fill_near_player() -> void:
+	if Battle.in_battle or _web_fill_frame == Engine.get_process_frames():
+		return
+	# Before place_player, the new scene still holds its placeholder position.
+	var origin := Transitions.terrain_focus
+	if not origin.is_finite():
+		if Transitions.busy() and not Transitions.preview_field:
+			return
+		var p := Game.get_player()
+		if not is_instance_valid(p):
+			return
+		origin = p.global_position
+	var rect := _zone_rect()
+	var at := Vector2(origin.x, origin.z)
+	var reach := NEAR_RANGE + 5.0
+	if at.distance_squared_to(at.clamp(rect.position, rect.end)) > reach * reach:
+		return
+	_web_fill_frame = Engine.get_process_frames()
+	if _first_bodies < 0:
+		_first_bodies = max_alive
+		_first_herds = max_herds()
+	if _first_bodies > 0:
+		_first_bodies -= 1
+		if _spawn(false) <= 0:
+			_first_bodies = 0
+	elif _first_herds > 0:
+		_first_herds -= 1
+		_spawn_herd(false)
+	_filled = _first_bodies == 0 and _first_herds == 0
+
+
 func _near_player(pos: Vector3) -> bool:
+	if Transitions.terrain_focus.is_finite():
+		return pos.distance_to(Transitions.terrain_focus) <= NEAR_RANGE
 	var p: = Game.get_player()
 	return p != null and pos.distance_to(p.global_position) <= NEAR_RANGE
 

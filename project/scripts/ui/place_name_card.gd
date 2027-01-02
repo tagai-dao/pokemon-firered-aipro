@@ -72,6 +72,11 @@ func _process(delta: float) -> void :
 		Audio.play_exact(DISCOVERY_SOUND, -7.0)
 	if elapsed < 0.0:
 		return
+	# The player can request directions during the opening town title.
+	if hud and Game.night_prologue_active() and not hud.notice_text().is_empty():
+		elapsed = -1.0
+		visible = false
+		return
 	elapsed += delta
 	visible = elapsed < 4.2
 	if not visible:

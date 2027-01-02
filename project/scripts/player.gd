@@ -369,6 +369,10 @@ func _resume_pilot(slot: int) -> void :
 		return
 
 
+func cancel_interaction_hold() -> void:
+	_hold_armed = false
+
+
 func _process(delta: float) -> void :
 	if not debug_physics_move:
 		_advance(delta)

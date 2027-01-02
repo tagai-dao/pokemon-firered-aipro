@@ -1641,13 +1641,23 @@ func _warm_battle_model(species: String) -> void:
 		key = "actor-lets_go_pikachu" if species == "Pikachu" else "actor-lets_go_partner_eevee"
 	if WebRegion.available(key) and not WebRegion.mounted.has(key):
 		# Overlap the download with the VS animation or the throw, never stall simulation.
-		WebRegion.ensure(key)
+		WebRegion.ensure(key, true)
+
+
+func _warm_fighter(mon) -> void:
+	if OS.has_feature("web"):
+		_warm_battle_model(String(mon.species))
+		# Start the actual fighter's actions during the intro or throw.
+		# Candidates on the bench only need the model download.
+		PokemonSprites.want_full(String(mon.species), bool(mon.shiny))
 
 
 func _cancel_trainer_intro(foe = null) -> String:
 	# end_battle() is a no-op before the encounter has actually started.
 	if is_instance_valid(foe):
 		foe.queue_free()
+	if OS.has_feature("web"):
+		_drop_battle_sheets()
 	trainer_battle = {}
 	online = false
 	challenge = false
@@ -1674,7 +1684,7 @@ func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, op
 	var learner: = int(opts.get("learner", -1))
 	if learner >= 0 and (learner >= Game.party.size() or Game.party[learner].hp <= 0):
 		return "aborted"
-	_warm_battle_model(String(mons[0].species))
+	_warm_fighter(mons[0])
 	if mons.size() > 1:
 		_warm_battle_model(String(mons[1].species))
 	_warm_battle_model(String(Game.party[Game.state.first_healthy()].species))
@@ -1851,7 +1861,7 @@ func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, op
 	if not is_instance_valid(p) or not is_instance_valid(trainer):
 		return _cancel_trainer_intro()
 	await Game._throw_ball(trainer.global_position + Vector3(0, 1.0, 0), at, "poke_ball", str(mons[0].species))
-	await PokemonSprites.prepare_species(String(mons[0].species))
+	await PokemonSprites.prepare_species(String(mons[0].species), bool(mons[0].shiny))
 	await PokemonSprites.load_full(String(mons[0].species), bool(mons[0].shiny))
 	if not is_instance_valid(p) or not is_instance_valid(trainer):
 		return _cancel_trainer_intro()
@@ -1876,6 +1886,7 @@ func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, op
 			return _cancel_trainer_intro(w)
 		w.set_meta("foe_line", "a")
 		var smons: Array = sec.mons
+		_warm_fighter(smons[0])
 		var at_b: Vector3 = center + axis * (spread * 0.4) + side_v * 1.0
 		at_b = nearest_ok(at_b, smons[0], _trainer_rect(trainer_battle), _blocked_at(at.y, false, _arena_clear_rids()))
 		at_b.y = Transitions.ground_y(at_b, at.y)
@@ -1884,7 +1895,7 @@ func start_trainer_battle(trainer: Node3D, trainer_name: String, mons: Array, op
 		if not is_instance_valid(p) or not is_instance_valid(sec.node) or not is_instance_valid(w):
 			return _cancel_trainer_intro(w)
 		await Game._throw_ball(sec.node.global_position + Vector3(0, 1.0, 0), at_b, "poke_ball", str(smons[0].species))
-		await PokemonSprites.prepare_species(String(smons[0].species))
+		await PokemonSprites.prepare_species(String(smons[0].species), bool(smons[0].shiny))
 		await PokemonSprites.load_full(String(smons[0].species), bool(smons[0].shiny))
 		if not is_instance_valid(p) or not is_instance_valid(sec.node) or not is_instance_valid(trainer) or not is_instance_valid(w):
 			return _cancel_trainer_intro(w)
@@ -2105,54 +2116,75 @@ func _next_trainer_mon() -> int:
 
 
 
+func _same_battle(tb: Dictionary) -> bool:
+	return in_battle and not _ending and is_same(tb, trainer_battle)
+
+
+# A trainer can leave while the recall, pose or throw is playing. Its
+# actor is optional after the intro. The opponent's roster lives in tb.
+func _prepare_replacement(tb: Dictionary, trainer, at: Vector3, mon) -> bool:
+	if is_instance_valid(trainer):
+		await _throw_pose(trainer, at)
+		if not _same_battle(tb):
+			return false
+		if is_instance_valid(trainer):
+			await Game._throw_ball(trainer.global_position + Vector3(0, 1.0, 0), at, "poke_ball", String(mon.species))
+	if not _same_battle(tb):
+		return false
+	await PokemonSprites.prepare_species(String(mon.species), bool(mon.shiny))
+	if not _same_battle(tb):
+		return false
+	await PokemonSprites.load_full(String(mon.species), bool(mon.shiny))
+	if not _same_battle(tb):
+		return false
+	if not is_instance_valid(Dialogue.player()):
+		await end_battle("aborted")
+		return false
+	return true
+
+
 func _send_trainer_mon(index: int, entry_cd: = true) -> void :
+	var tb := trainer_battle
 	var old: = wild
 	wild = null
 	if is_instance_valid(old):
-		var tb0: = trainer_battle
 
 		for a in allies + guest_allies:
 			if is_instance_valid(a) and a.opponent == old:
 				a.opponent = null
 		Dialogue.msg("Come back, %s!" % old.species, 1.2, "trainer")
-		trainer_callout(tb0.get("node"), "Come back, %s!" % old.species, old.mon.ball if old.mon else "poke_ball")
+		trainer_callout(tb.get("node"), "Come back, %s!" % old.species, old.mon.ball if old.mon else "poke_ball")
 		_combatants.erase(old)
 		var p0: = Dialogue.player()
-		if p0:
-			CaptureFX.recall(self, p0.get_parent(), tb0.get("node"), old, old.mon.ball if old.mon else "poke_ball")
+		if p0 and is_instance_valid(tb.get("node")):
+			CaptureFX.recall(self, p0.get_parent(), tb.get("node"), old, old.mon.ball if old.mon else "poke_ball")
 		else:
 			old.recalling = true
 			_fade_body(old, true)
 		await get_tree().create_timer(Game.RECALL_SECS).timeout
 		if is_instance_valid(old):
 			old.queue_free()
-	if not in_battle or _ending:
+	if not _same_battle(tb):
 		return
-	var tb: = trainer_battle
 	var mons: Array = tb.get("mons", [])
 	if index < 0 or index >= mons.size():
 		return
 	tb["index"] = index
-	var trainer: Node3D = tb.get("node")
+	var trainer = tb.get("node")
 	var species: = String(mons[index].species)
 	# Use the recall/throw window to mount the replacement, including tactical swaps.
-	_warm_battle_model(species)
+	_warm_fighter(mons[index])
 	var following := _next_trainer_mon()
 	if following >= 0:
 		_warm_battle_model(String(mons[following].species))
 	await get_tree().create_timer(1.4).timeout
-	if not in_battle or _ending:
+	if not _same_battle(tb):
 		return
 	var at: Vector3 = tb.get("spot", tb.get("center", Vector3.ZERO))
 	at = nearest_ok(at, mons[index], _trainer_rect(tb), _blocked_at(at.y))
 	at = _off_tombs(at, _blocked_at(at.y))
 	at.y = Transitions.ground_y(at, at.y)
-	if is_instance_valid(trainer):
-		await _throw_pose(trainer, at)
-		await Game._throw_ball(trainer.global_position + Vector3(0, 1.0, 0), at, "poke_ball", str(mons[index].species))
-	await PokemonSprites.prepare_species(String(mons[index].species))
-	await PokemonSprites.load_full(String(mons[index].species), bool(mons[index].shiny))
-	if not in_battle or _ending:
+	if not await _prepare_replacement(tb, trainer, at, mons[index]):
 		return
 	var p: = Dialogue.player()
 	var w: = Encounters.spawn_mon(mons[index], p.get_parent(), at, true)
@@ -2169,7 +2201,10 @@ func _send_trainer_mon(index: int, entry_cd: = true) -> void :
 	trainer_callout(trainer, "GO! %s!" % species.to_upper(), String(mons[index].ball))
 	w.mode = CreatureDef.Mode.IDLE
 	await Vfx.warm_combatants([w])
-	if not is_instance_valid(w) or not in_battle or _ending:
+	if not is_instance_valid(w):
+		return
+	if not _same_battle(tb):
+		w.queue_free()
 		return
 	_bind_foe(w)
 
@@ -2203,38 +2238,29 @@ func _double_foe_fainted(c, key: String, fell_at: Vector3, foe_mon, ev_recipient
 
 	var cid: int = c.get_instance_id() if is_instance_valid(c) else 0
 	var others: Array = foes().filter( func(f): return is_instance_valid(f) and f.get_instance_id() != cid)
-	var last: = nxt < 0 and others.is_empty()
+	# Both trainers can lose a fighter in the same hit. The other side
+	# may still be showing the faint animation or throwing its next ball.
+	var last: bool = nxt < 0 and others.is_empty() and trainer_battle.pending_lines.size() == 1
 	if not online and not challenge and not is_spar():
 		_exp_results.append_array(Progression.award_exp(foe_mon, true, last))
 		_foe_levels.append(int(foe_mon.level))
 		var rec: = Progression._body_of(ev_recipient) if ev_recipient != null else null
 		if rec:
 			rec.combat.show_ev_popup(earned_evs)
-	var was_wild: bool = c == wild
 	extra_foes.erase(c)
 	for a in allies:
 		if is_instance_valid(a) and a.opponent == c:
 			a.opponent = null
-	if nxt >= 0:
-		if key == "a":
+	if not last:
+		if nxt >= 0 and key == "a":
 			trainer_battle["fainted"] = int(trainer_battle.get("fainted", 0)) + 1
-		Game.party_changed.emit()
-		if was_wild and not others.is_empty():
-
-			wild = others[0]
-			extra_foes.erase(wild)
-			was_wild = false
-		elif was_wild:
-			wild = null
-		_retarget_allies()
-		await _send_line_mon(line, key, nxt, fell_at, was_wild)
-		return
-	if not others.is_empty():
-		if was_wild:
-			wild = others[0]
+		if not others.has(wild):
+			wild = others[0] if not others.is_empty() else null
 			extra_foes.erase(wild)
 		_retarget_allies()
 		Game.party_changed.emit()
+		if nxt >= 0:
+			await _send_line_mon(line, key, nxt, fell_at)
 		return
 	Audio.clear_jingles()
 	var holds: bool = not (trainer_battle.get("defeat", []) as Array).is_empty()
@@ -2244,31 +2270,32 @@ func _double_foe_fainted(c, key: String, fell_at: Vector3, foe_mon, ev_recipient
 
 
 
-func _send_line_mon(line: Dictionary, key: String, index: int, fell_at: Vector3, as_wild: bool) -> void :
-	line["index"] = index
-	await get_tree().create_timer(1.4).timeout
-	if not in_battle or _ending:
-		return
+func _send_line_mon(line: Dictionary, key: String, index: int, fell_at: Vector3) -> void :
+	var tb := trainer_battle
 	var mons: Array = line.get("mons", [])
-	var trainer: Node3D = line.get("node")
+	line["index"] = index
+	_warm_fighter(mons[index])
+	await get_tree().create_timer(1.4).timeout
+	if not _same_battle(tb):
+		return
+	var trainer = line.get("node")
 	var at: Vector3 = line.get("spot", Vector3.INF)
 	if not at.is_finite():
 		at = fell_at
 	at = nearest_ok(at, mons[index], _trainer_rect(trainer_battle), _blocked_at(at.y))
 	at.y = Transitions.ground_y(at, at.y)
-	if is_instance_valid(trainer):
-		await _throw_pose(trainer, at)
-		await Game._throw_ball(trainer.global_position + Vector3(0, 1.0, 0), at, "poke_ball", str(mons[index].species))
-	await PokemonSprites.prepare_species(String(mons[index].species))
-	await PokemonSprites.load_full(String(mons[index].species), bool(mons[index].shiny))
-	if not in_battle or _ending:
+	if not await _prepare_replacement(tb, trainer, at, mons[index]):
 		return
 	var p: = Dialogue.player()
 	var w: = _spawn_line_mon(line, key, index, at, p)
 	await Vfx.warm_combatants([w])
-	if not is_instance_valid(w) or not in_battle or _ending:
+	if not is_instance_valid(w):
 		return
-	if as_wild:
+	if not _same_battle(tb):
+		w.queue_free()
+		return
+	# A second replacement may have arrived or fainted during the throw.
+	if not is_instance_valid(wild) or not wild.alive():
 		_bind_foe(w)
 	else:
 		extra_foes.append(w)
@@ -3221,7 +3248,7 @@ func _deploy_fighter(i: int, control: = true) -> void :
 		if control and not _intro and not is_instance_valid(partner):
 			await end_battle("aborted")
 		return
-	_warm_battle_model(String(Game.party[i].species))
+	_warm_fighter(Game.party[i])
 	_free_entry = _ko_entry or free_switch_t > 0.0
 	if not _ko_entry:
 		free_switch_t = 0.0
@@ -3446,11 +3473,16 @@ func _on_fainted(c: CreatureDef) -> void :
 
 	var dbl_key: = String(c.get_meta("foe_line", "")) if trainer_battle.has("second") else ""
 	var dbl_at: Vector3 = c.global_position
+	var bout := trainer_battle
+	if dbl_key != "":
+		var pending: Dictionary = bout.get_or_add("pending_lines", {})
+		pending[dbl_key] = true
 	await _faint_beat(c)
-	if not in_battle or _ending:
+	if not _same_battle(bout):
 		return
 	if dbl_key != "":
 		await _double_foe_fainted(c, dbl_key, dbl_at, foe_mon, ev_recipient, earned_evs)
+		bout.pending_lines.erase(dbl_key)
 		return
 	if (c == wild or extra_foes.has(c)) and foes().size() > 0:
 
@@ -3767,7 +3799,7 @@ func end_battle(result: String) -> void :
 			wild.velocity = Vector3.ZERO
 			if roster_lost:
 
-				var tnode: Node3D = trainer_battle.get("node")
+				var tnode = trainer_battle.get("node")
 				var p1: = Dialogue.player()
 				var old_w: = wild
 				_combatants.erase(old_w)

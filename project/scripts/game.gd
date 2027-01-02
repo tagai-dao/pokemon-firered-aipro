@@ -1444,6 +1444,27 @@ func start_night_prologue() -> void :
 	state.clock_minutes = 0.0
 
 
+# Both the northern exit and the menu are locked until the night walk.
+# Explain the next step without opening a dialog or interrupting movement.
+func show_night_path(from_menu: bool) -> bool:
+	if not night_prologue_active() or is_busy():
+		return false
+	var hud := get_hud()
+	var p := get_player()
+	if not hud or not p:
+		return false
+	var zh := TranslationServer.get_locale().begins_with("zh")
+	var title := "天亮后可以打开菜单" if zh else "The menu opens at dawn"
+	var route := "从家门口向下走到小路，再向左进树林。" if zh else "Step down from your door, then follow the path left into the woods."
+	if not from_menu:
+		title = "北边的路暂时不通" if zh else "The north road is closed"
+		route = "回到家门前的小路，向左走进树林。" if zh else "Return to the path in front of your house and go left into the woods."
+	elif event_zone(p) == "pallet_woods":
+		route = "沿小路往西走，到林间的空地上。" if zh else "Follow the path west to the clearing."
+	hud.show_notice(title, route, "", 4.0)
+	return true
+
+
 var item_cd: float:
 	get:
 		return Progression.item_cd
@@ -2042,8 +2063,9 @@ func egg_walk(metres: float) -> void :
 			return
 
 
-func is_busy() -> bool:
-	return Battle.in_battle or Battle._ambush or state.talking or Transitions.busy() or state.menu_open or state.cutscene
+func is_busy(ignore_transition := false) -> bool:
+	return Battle.in_battle or Battle._ambush or state.talking or state.menu_open or state.cutscene \
+		or (not ignore_transition and Transitions.busy())
 
 
 

@@ -90,7 +90,9 @@ const assets = {
 
 async function gameAsset(req, env, pathname, player) {
     const [, , version, file = 'index.html', extra] = pathname.split('/');
-    if (extra || version !== env.ASSET_PREFIX || !Object.hasOwn(assets, file || 'index.html')) return json({}, 404);
+    if (extra || !Object.hasOwn(builds, version) || !Object.hasOwn(assets, file || 'index.html')) return json({}, 404);
+    // Old pages may still request their original engine, PCK or audio worklet.
+    // New HTML navigations are redirected to the active version below.
     const name = file || 'index.html';
     if (!['GET', 'HEAD'].includes(req.method)) return json({}, 405);
     const fileInfo = builds[version]?.[name];
@@ -112,18 +114,18 @@ async function gameAsset(req, env, pathname, player) {
         const payload = (staged ? ['index.wasm', 'index-boot.pck', 'index-world.pck'] : ['index.wasm', 'index.pck']).map(file => ({
             size: builds[version][file].size, parts: files[file].payload, legacy: files[file].legacy, bundles: files[file].bundles,
         }));
-        const regions = Object.fromEntries(Object.entries(files).filter(([name]) => /^index-(?:mobile-)?(zone|town|music|dex|actor|portrait)-/.test(name)).map(([name, info]) =>
-            [name.slice(6, -4), {size: info.size, parts: info.payload}]));
+        const regions = Object.fromEntries(Object.entries(files).filter(([name]) => /^index-(?:mobile-)?(zone|town|kit|music|dex|actor|portrait)-/.test(name)).map(([name, info]) =>
+            [name.slice(6, -4), {size: info.size, parts: info.payload, requires: info.requires}]));
         const mobileCore = ['index-mobile-boot.pck', 'index-mobile-world.pck'].map(name => {
             const pack = files[name];
             return pack ? {size:pack.size, parts:pack.payload, bundles:pack.bundles} : null;
         });
         if (payload.every(file => file.parts)) {
             html = html.replace('user-scalable=no, initial-scale=1.0', 'user-scalable=no, initial-scale=1.0, viewport-fit=cover')
-                .replace('src="index.js"', 'src="index.js?payload=6"')
+                .replace('src="index.js"', 'src="index.js?payload=8"')
                 .replace('engine.startGame({', 'window.aiproStartGame(engine, GODOT_CONFIG, {')
                 .replace("setStatusMode('notice');", "setStatusMode('notice'); window.aiproAddLoadRetry(statusNotice);")
-                .replace('</head>', '<style>.aipro-load-detail{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:white;text-shadow:0 1px 3px black;font:16px system-ui;pointer-events:none} #status-notice button{margin-top:1em;padding:0.5em 1em}</style><script>window.aiproBuildPayload=' + JSON.stringify(payload) + ';window.aiproMobileCore=' + JSON.stringify(mobileCore) + ';window.aiproRegions=' + JSON.stringify(regions) + ';</script><script src="/public/vendor/pako-inflate-1.0.11.js"></script><script src="/public/mobile-pack.js?v=3"></script><script src="/public/game-loader.js?v=33"></script></head>');
+                .replace('</head>', '<style>.aipro-load-detail{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:white;text-shadow:0 1px 3px black;font:16px system-ui;pointer-events:none} #status-notice button{margin-top:1em;padding:0.5em 1em}</style><script>window.aiproBuildPayload=' + JSON.stringify(payload) + ';window.aiproMobileCore=' + JSON.stringify(mobileCore) + ';window.aiproRegions=' + JSON.stringify(regions) + ';</script><script src="/public/vendor/pako-inflate-1.0.11.js"></script><script src="/public/mobile-pack.js?v=4"></script><script src="/public/game-loader.js?v=34"></script></head>');
         }
         return new Response(html.replace('</head>', installHead + '<script>window.aiproPlayer=' + JSON.stringify(player ?? '') + ';</script><script src="/game-login.js"></script><script src="/public/game-draw.js"></script></head>'), {headers});
     }
@@ -280,7 +282,7 @@ export default {
             headers: { ...confidential, 'Content-Type': 'text/javascript; charset=utf-8' },
         });
         if (['GET', 'HEAD'].includes(req.method) &&
-            /^\/game\/(?:v0\.2\.0-[a-z0-9-]+|v0\.1\.1-web(?:-mobile|-paged|-touch)?|v0\.1\.0-(?:title-login|web-compact|web-staged|web-recovery|web-regions|web-lean|web-return))(?:\/index\.html|\/)?$/.test(path) &&
+            /^\/game\/(?:v0\.2\.[1-9][0-9]*|v0\.2\.0-[a-z0-9-]+|v0\.1\.1-web(?:-mobile|-paged|-touch)?|v0\.1\.0-(?:title-login|web-compact|web-staged|web-recovery|web-regions|web-lean|web-return))(?:\/index\.html|\/)?$/.test(path) &&
             path.split('/')[2] !== env.ASSET_PREFIX) {
             const target = '/game/' + env.ASSET_PREFIX + '/index.html' + url.search;
             return new Response(null, {status: 302, headers: {...confidential, Location: target}});

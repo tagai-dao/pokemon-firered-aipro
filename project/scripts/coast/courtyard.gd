@@ -415,6 +415,11 @@ func _plantings(tag: String) -> void:
 		"observatory":[[-2.09,.68,1.07],[-2.84,.77,1.2],[-3.42,.31,1.],[-3.78,-.44,.88],
 			[1.96,.77,.9],[2.62,.53,1.11],[3.24,.88,1.25],[3.61,.16,.9],[3.69,-.72,1.2]]
 	}
+	# The full flower mesh has almost five times as many triangles.
+	# Keep it for close shots on Web and use the existing baked variant
+	# at normal walking distance. Both levels need the same switch point.
+	var close := 4.5 if OS.has_feature("web") else 6.45
+	var bounds := _flower_meshes[0].get_aabb().merge(_flower_meshes[1].get_aabb())
 	for placement in positions[tag]:
 		var x := float(placement[0])
 		var scale_factor := float(placement[2])
@@ -424,8 +429,10 @@ func _plantings(tag: String) -> void:
 			m.position = Vector3(x,-.03,float(placement[1]))
 			m.rotation.y = x * 4.71
 			m.scale = Vector3(scale_factor,scale_factor*(.95+.16*sin(x*5.81)),scale_factor)
-			m.visibility_range_begin = 0. if i == 0 else 6.45
-			m.visibility_range_end = 6.45 if i == 0 else 35.
+			if OS.has_feature("web"):
+				m.custom_aabb = bounds
+			m.visibility_range_begin = 0. if i == 0 else close
+			m.visibility_range_end = close if i == 0 else 35.
 			m.extra_cull_margin = .09
 			m.name = "Hydrangea" if i == 0 else "HydrangeaMid"
 			add_child(m)

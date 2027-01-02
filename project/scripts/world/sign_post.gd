@@ -39,6 +39,16 @@ var npc_name: String:
 		return title
 
 
+static func coast_detail(sign_name: StringName, sign_model: String) -> String:
+	if sign_name == &"LabSign" and sign_model == "hgss/common/sign_a":
+		return "lab_board"
+	if sign_name in [&"PlayerMailbox", &"RivalMailbox"] and sign_model == "hgss/common/mailbox":
+		return "letterbox"
+	if sign_model == "pallet_kit/town_sign":
+		return "town_board"
+	return ""
+
+
 func _ready() -> void :
 	if hidden_by_flag != "" and Game.flags.get(hidden_by_flag, false):
 		queue_free()
@@ -47,13 +57,9 @@ func _ready() -> void :
 	if model != "":
 
 		var opts: = {"scale": model_scale, "collide": "box", "rot": model_rot, "tint": model_tint}
-		if name == &"LabSign" and model == "hgss/common/sign_a":
-			opts["coast_detail"] = "lab_board"
-		elif name in [&"PlayerMailbox", &"RivalMailbox"] and model == "hgss/common/mailbox":
-			opts["coast_detail"] = "letterbox"
-		elif model == "pallet_kit/town_sign":
-			opts["coast_detail"] = "town_board"
-		if opts.has("coast_detail"):
+		var detail := coast_detail(name, model)
+		if detail != "":
+			opts["coast_detail"] = detail
 			opts["rot"] = 0.
 		if model == "hgss/route_1/sign_route":
 			opts["tint"] = model_tint * Color("a9b2ab")

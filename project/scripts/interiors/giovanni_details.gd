@@ -57,15 +57,18 @@ func _window_spot(at: Vector3, target: Vector3) -> void :
 	light.spot_angle = 30
 	light.spot_attenuation = 0.65
 	light.light_size = 0.35
-	light.shadow_enabled = true
-	if _window_cookie == null:
+	# Preserve the four beams without drawing the entire gym again for
+	# every window. The sun and the characters' contact shadows remain.
+	light.shadow_enabled = not OS.has_feature("web")
+	if light.shadow_enabled and _window_cookie == null:
 		var image: = Image.create(64, 64, false, Image.FORMAT_RGBA8)
 		for y in 64:
 			for x in 64:
 				var value: float = (1.0 - smoothstep(0.24, 0.37, absf(x / 63.0 - 0.5))) * (1.0 - smoothstep(0.38, 0.49, absf(y / 63.0 - 0.5)))
 				image.set_pixel(x, y, Color(value, value, value, 1))
 		_window_cookie = ImageTexture.create_from_image(image)
-	light.light_projector = _window_cookie
+	if light.shadow_enabled:
+		light.light_projector = _window_cookie
 	add_child(light)
 	light.look_at(to_global(target), Vector3.UP)
 

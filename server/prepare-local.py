@@ -45,7 +45,7 @@ def prepare():
     pack = WEB / "index.pck"
     stat = pack.stat()
     signature = hashlib.sha256(f"{stat.st_size}:{stat.st_mtime_ns}".encode())
-    for source in (SPLITTER, LOADER, Path(__file__)):
+    for source in (SPLITTER, SPLITTER.with_name("coast-regions.json"), LOADER, Path(__file__)):
         signature.update(source.read_bytes())
     cache = WEB / "local-packs"
     target = cache / signature.hexdigest()[:16]
@@ -61,12 +61,15 @@ def prepare():
         with tempfile.TemporaryDirectory(dir=cache) as temp:
             stage = Path(temp) / "packs"
             stage.mkdir()
-            runpy.run_path(str(SPLITTER))["split"](pack, stage, local=True)
+            runpy.run_path(str(SPLITTER))["split"](pack, stage, local=True, native=True)
+            dependencies = json.loads((stage / "native-dependencies.json").read_text())
             packs = {}
             for path in sorted(stage.glob("index-*.pck")):
                 key = path.stem[len("index-"):]
                 packs[key] = {"size": path.stat().st_size,
                               "localUrl": (target / path.name).relative_to(WEB).as_posix()}
+                if key in dependencies:
+                    packs[key]["requires"] = dependencies[key]
             (stage / "start.js").write_text(LOADER.read_text() + "\nexport default " + json.dumps(packs) + ";\n")
             try:
                 stage.rename(target)

@@ -141,7 +141,9 @@ func _run() -> void:
 	print("MOON STATE ", JSON.stringify({"flags": flags, "bag": game.bag, "money": game.state.money,
 		"zone": game.event_zone(game.get_player())}))
 	print("MOON VISUAL ", frames, " frames, ", fallback_frames, " sprite fallback frames")
-	quit(0 if flags.size() == expected.size() and fallback_frames == 0 else 1)
+	var passed := flags.size() == expected.size() and fallback_frames == 0
+	await preload("compact.gd").settle(self)
+	quit(0 if passed else 1)
 
 
 func _continue_celadon() -> bool:

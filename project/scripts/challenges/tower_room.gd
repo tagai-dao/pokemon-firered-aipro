@@ -116,7 +116,11 @@ func _ready() -> void :
 	for d in BattleTower.challenges:
 		var b: = ChallengeButton.new()
 		b.definition = d
-		b.portrait = load("res://assets/ui/portraits/trainers/" + String(d.trainer_class) + "_1.png") if BattleTower.is_rental(d) else PokemonSprites.icon_fitted(String(d.rental.species), 40)
+		if BattleTower.is_rental(d):
+			# The room is playable while optional trainer packs arrive.
+			_load_portrait(b, String(d.trainer_class) + "_1")
+		else:
+			b.portrait = PokemonSprites.icon_fitted(String(d.rental.species), 40)
 		b.custom_minimum_size.y = 46
 		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		b.toggle_mode = true
@@ -240,9 +244,11 @@ func _ready() -> void :
 	panel.hide()
 
 func _load_portrait(button_node: ChallengeButton, portrait_name: String) -> void:
-	await WebRegion.ensure("portrait-" + portrait_name)
-	if is_instance_valid(button_node):
-		button_node.portrait = load("res://assets/ui/portraits/trainers/" + portrait_name + ".png")
+	if not await WebRegion.ensure("portrait-" + portrait_name, true):
+		return
+	var path := "res://assets/ui/portraits/trainers/" + portrait_name + ".png"
+	if is_instance_valid(button_node) and ResourceLoader.exists(path):
+		button_node.portrait = load(path)
 		button_node.queue_redraw()
 
 

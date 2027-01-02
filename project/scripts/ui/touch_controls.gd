@@ -101,6 +101,7 @@ var _roles: = {}
 var _tap_cand: = {}
 
 var _pulses: Array = []
+var _browser_input: JavaScriptObject
 var stick_origin: = Vector2.ZERO
 var stick_vec: = Vector2.ZERO
 
@@ -131,12 +132,65 @@ func ui_scale() -> float:
 
 
 func _ready() -> void :
+	if OS.has_feature("web"):
+		# Godot's Web template reports touchcancel as a normal touchend.
+		# Capture the browser event before it can commit a tap or a held slot.
+		var window := JavaScriptBridge.get_interface("window")
+		_browser_input = JavaScriptBridge.create_callback(_on_browser_input)
+		for event in ["touchcancel", "pagehide", "blur"]:
+			window.addEventListener(event, _browser_input, event == "touchcancel")
+		var canvas = window.document.getElementById("canvas")
+		if canvas:
+			canvas.addEventListener("blur", _browser_input)
+		window.document.addEventListener("visibilitychange", _browser_input)
 	Controls.setup_menus()
 	_read_settings()
 	if OS.get_cmdline_user_args().has("--touch"):
 		forced = true
 		_enable_mouse_touch()
 		_refresh()
+
+
+func _exit_tree() -> void:
+	if _browser_input:
+		var window := JavaScriptBridge.get_interface("window")
+		for event in ["touchcancel", "pagehide", "blur"]:
+			window.removeEventListener(event, _browser_input, event == "touchcancel")
+		var canvas = window.document.getElementById("canvas")
+		if canvas:
+			canvas.removeEventListener("blur", _browser_input)
+		window.document.removeEventListener("visibilitychange", _browser_input)
+		_browser_input = null
+
+
+func _on_browser_input(args: Array) -> void:
+	var event: JavaScriptObject = args[0]
+	if event.type == "touchcancel":
+		var touches: JavaScriptObject = event.changedTouches
+		for i in int(touches.length):
+			_end(int(touches.item(i).identifier), true)
+	elif event.type != "visibilitychange" or event.target.hidden:
+		_cancel_focus()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		_cancel_focus()
+
+
+func _cancel_focus() -> void:
+	# A missing keyup recovered by the browser is a cancellation. Do
+	# not send out a companion or confirm a selection in another tab.
+	Controls.cancel_party_keys()
+	if is_inside_tree():
+		var hud := _hud()
+		var ring = hud.get("party_ring") if hud else null
+		if is_instance_valid(ring):
+			ring.cancel_slot()
+		var player := Game.get_player()
+		if player and player.has_method("cancel_interaction_hold"):
+			player.cancel_interaction_hold()
+	_release_all()
 
 
 func _read_settings() -> void :
@@ -171,9 +225,19 @@ func _refresh() -> void :
 		_surface.queue_redraw()
 
 
+func _map_loading() -> bool:
+	return Transitions.busy() or (is_inside_tree() and get_tree().has_group("web_world_loading"))
+
+
 func _process(delta: float) -> void :
 	if visible and _surface:
 		_surface.queue_redraw()
+	# A full scene change can outlast a tap or a held direction. Drop
+	# pending touches once, without releasing unrelated keyboard input.
+	if _map_loading():
+		if not _roles.is_empty() or not _tap_cand.is_empty() or not _pulses.is_empty():
+			_cancel_contacts()
+		return
 	_alt_verb = alt_verb() if visible else ""
 	_stats_verb = bar_verb("pk_stats") if visible else ""
 	_start_verb = bar_verb("pk_pause") if visible else ""
@@ -203,26 +267,28 @@ func _process(delta: float) -> void :
 func _input(e: InputEvent) -> void :
 	if e is InputEventScreenTouch:
 		Controls.note_device(e)
-		if Controls.emulate_touch:
+		if Controls.emulate_touch and e.device == InputEvent.DEVICE_ID_EMULATION:
 			return
 		_seen = true
 		_refresh()
 		if not visible:
 			return
-		if e.pressed:
+		if e.canceled:
+			_end(e.index, true)
+		elif e.pressed:
 			_begin(e.index, e.position)
 		else:
 			_end(e.index)
 		get_viewport().set_input_as_handled()
 	elif e is InputEventScreenDrag:
 		Controls.note_device(e)
-		if Controls.emulate_touch:
+		if Controls.emulate_touch and e.device == InputEvent.DEVICE_ID_EMULATION:
 			return
 		if visible:
 			_drag(e.index, e.position)
 		get_viewport().set_input_as_handled()
 	elif e is InputEventMouseButton or e is InputEventMouseMotion:
-		if Controls.emulate_touch:
+		if Controls.emulate_touch and e.device != InputEvent.DEVICE_ID_EMULATION:
 			_input_mouse(e)
 	elif e is InputEventKey or e is InputEventJoypadButton or e is InputEventJoypadMotion:
 		Controls.note_device(e)
@@ -259,6 +325,11 @@ func _hides(e: InputEvent) -> bool:
 
 
 func _begin(idx: int, p: Vector2) -> void :
+	# Browsers may reuse an identifier after interrupting a gesture.
+	if _roles.has(idx) or _tap_cand.has(idx):
+		_end(idx, true)
+	if _map_loading():
+		return
 
 	if _confirm_mode():
 		if a_rect().has_point(p):
@@ -357,7 +428,7 @@ func _begin(idx: int, p: Vector2) -> void :
 				return
 	if Battle.in_battle:
 		_tap_cand[idx] = {"p": p, "t": Time.get_ticks_msec(), "moved": 0.0}
-	if p.x < _vp().x * 0.5:
+	if p.x < _vp().x * 0.5 and not _has_stick():
 		stick_origin = p
 		stick_vec = Vector2.ZERO
 		_roles[idx] = {"kind": "stick"}
@@ -382,10 +453,11 @@ func _drag(idx: int, p: Vector2) -> void :
 	_apply_stick(v)
 
 
-func _end(idx: int) -> void :
+func _end(idx: int, canceled := false) -> void :
+	canceled = canceled or _map_loading()
 	var cand = _tap_cand.get(idx)
 	_tap_cand.erase(idx)
-	if cand != null and (Time.get_ticks_msec() - int(cand.t)) / 1000.0 <= TAP_MAX_SECS and float(cand.moved) <= TAP_MAX_PX * ui_scale():
+	if not canceled and cand != null and (Time.get_ticks_msec() - int(cand.t)) / 1000.0 <= TAP_MAX_SECS and float(cand.moved) <= TAP_MAX_PX * ui_scale():
 		_tap_foe(cand.p)
 	var role = _roles.get(idx)
 	if role == null:
@@ -393,15 +465,21 @@ func _end(idx: int) -> void :
 	_roles.erase(idx)
 	match String(role.kind):
 		"move_wait":
-
-
+			if canceled:
+				return
 			_fire_event(String(role.action), true)
 			_pulses.append({"action": String(role.action), "until": Time.get_ticks_msec() + PULSE_MS})
 		"stick":
 			_release_stick()
 		"ring":
-			role.ring.release_slot()
+			if is_instance_valid(role.ring):
+				if canceled:
+					role.ring.cancel_slot()
+				else:
+					role.ring.release_slot()
 		"action":
+			if _held(String(role.action)):
+				return
 			if String(role.action) == _repeat_action:
 				_repeat_action = ""
 				_repeat_started = false
@@ -499,18 +577,20 @@ func _release_stick() -> void :
 
 
 func _release_all() -> void :
-	for idx in _roles.keys():
-		var role: Dictionary = _roles[idx]
-		match String(role.kind):
-			"ring":
-				role.ring.release_slot()
-			"action":
-				_fire(String(role.action), false)
-	_roles.clear()
-	_repeat_action = ""
+	_cancel_contacts()
 	_release_stick()
 
 
+func _cancel_contacts() -> void:
+	for idx in _roles.keys():
+		_end(idx, true)
+	_tap_cand.clear()
+	for pulse in _pulses:
+		_fire_event(String(pulse.action), false)
+	_pulses.clear()
+	_repeat_action = ""
+	_repeat_t = 0.0
+	_repeat_started = false
 
 
 func _hud() -> Node:
@@ -671,7 +751,7 @@ func _prompt_rect() -> Rect2:
 
 
 func blocks_menu_pointer(p: Vector2) -> bool:
-	if not visible:
+	if not visible or _map_loading():
 		return false
 	if _confirm_mode():
 		return a_rect().has_point(p)
@@ -915,7 +995,7 @@ func dpad_action_at(p: Vector2) -> String:
 
 
 func draw_pad(s: Control) -> void :
-	if _vp().x <= 0.0:
+	if _map_loading() or _vp().x <= 0.0:
 		return
 	if _confirm_mode():
 		_draw_a(s, "Continue", "confirm")

@@ -91,23 +91,25 @@ func _init() -> void :
 
 func play(vs: Dictionary, hero_n: int, foe_n: int) -> void :
 	add_to_group("battle_versus")
-	# A streamed actor must be ready before the short card starts. The
-	# same cast may already be mounted for the field encounter.
-	var actors:Array[String]=[]
+	# Load the optional art in parallel. A slow portrait must not lock the
+	# battle intro. Keep the existing sprite fallback when the budget expires.
+	var packs: Array[String] = []
 	if OS.has_feature("web"):
-		for side in ["hero_cast","foe_cast"]:
-			var id:=str(vs.get(side,""))
-			if id.is_empty():continue
-			var key:="actor-"+id
-			if WebRegion.available(key) and not WebRegion.mounted.has(key):
-				actors.append(key)
-				WebRegion.prefetch(key)
+		for side in ["hero_cast", "foe_cast"]:
+			var id := str(vs.get(side, ""))
+			if not id.is_empty():
+				packs.append("actor-" + id)
+		for path: String in [String(vs.hero), String(vs.foe)]:
+			if path.begins_with("res://assets/ui/portraits/trainers/"):
+				packs.append("portrait-" + path.get_file().get_basename())
+		var deadline := Time.get_ticks_msec() + 900
+		for key in packs:
+			WebRegion.request_destination(key, true)
+		for key in packs:
+			await WebRegion.ensure(key, true, deadline)
 	for path in [String(vs.hero), String(vs.foe), VS_LOGO]:
-		if not path.is_empty():
-			if String(path).begins_with("res://assets/ui/portraits/trainers/"):
-				await WebRegion.ensure("portrait-" + String(path).get_file().get_basename())
+		if not path.is_empty() and ResourceLoader.exists(path):
 			_prepared[path] = await AsyncAssets.resource(path)
-	for key in actors:await WebRegion.ensure(key)
 	for i in 2:
 		var face:=str(vs.get("hero_face" if i==0 else "foe_face",""))
 		if not face.is_empty() and ResourceLoader.exists(face):_faces[i]=load(face)

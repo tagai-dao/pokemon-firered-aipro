@@ -96,4 +96,5 @@ func _run() -> void:
 		await create_timer(0.55).timeout
 	await _shot("gym")
 	print("REMASTER FLOW wake=", wake_seen, " gym=", is_instance_valid(light), " zone=", game.event_zone(player))
+	await preload("compact.gd").settle(self)
 	quit(1 if _failed else 0)

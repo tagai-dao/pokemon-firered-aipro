@@ -516,8 +516,7 @@ static func _activate_binding_context(context: String, force: = false) -> void :
 	if context == _active_binding_context and not force:
 		return
 	_active_binding_context = context
-	_party_down.clear()
-	_party_held.clear()
+	cancel_party_keys()
 	for action in binding_actions(context):
 		if ACTIONS.has(action) and ACTIONS[action].mode == "menu":
 			continue
@@ -852,6 +851,11 @@ static var _party_down: = {}
 static var _party_held: = {}
 
 
+static func cancel_party_keys() -> void:
+	_party_down.clear()
+	_party_held.clear()
+
+
 
 
 # Selection only. A number held across a menu boundary must not recall
@@ -869,8 +873,7 @@ static func party_shortcut(e:InputEvent) -> int:
 static func handle_input(game) -> void :
 	_activate_binding_context("battle" if in_battle() else "overworld")
 	if game.menu_open:
-		_party_down.clear()
-		_party_held.clear()
+		cancel_party_keys()
 		return
 	for i in game.MAX_PARTY:
 		var a: = "party_%d" % (i + 1)

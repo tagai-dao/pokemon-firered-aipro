@@ -266,6 +266,11 @@ func release_slot() -> void :
 	_release()
 
 
+func cancel_slot() -> void:
+	_hold_slot = -1
+	_hold_t = 0.0
+
+
 
 
 

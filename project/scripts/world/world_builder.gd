@@ -17,6 +17,7 @@ extends Node3D
 signal built
 signal decorated
 signal terrain_ready
+signal scatter_generated(before: int, after: int, placements: Dictionary)
 var terrain_complete := false
 
 const Remaster := preload("res://scripts/world/remaster_scenery.gd")
@@ -106,6 +107,8 @@ const PREFETCH_IN_FLIGHT: = 2
 
 
 static func _read_foliage(file: String) -> Variant:
+	if not FileAccess.file_exists(file):
+		return null
 	if file.get_extension() != "bin":
 		return JSON.parse_string(FileAccess.get_file_as_string(file))
 	# Gzip stores the original length in the final four bytes. Validate it
@@ -122,14 +125,31 @@ static func _read_foliage(file: String) -> Variant:
 	return JSON.parse_string(data.get_string_from_utf8())
 
 
+static func draw_cache_path(file: String) -> String:
+	return file.get_base_dir() + "/draw/" + file.get_file().get_basename() + ".bin"
+
+
 static func _read_build_map(path: String) -> Variant:
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if parsed is Dictionary and parsed.has("foliage_file"):
 		var file: String = parsed.get("mobile_foliage_file", parsed.foliage_file) if Settings.mobile_web else parsed.foliage_file
+		# Web has no background thread. The export already grouped these
+		# plants into GPU instance buffers, so avoid thousands of dictionaries.
+		var cache := draw_cache_path(file)
+		if FileAccess.file_exists(cache):
+			var stream := FileAccess.open_compressed(cache, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
+			if stream and stream.get_length() <= 64 * 1024 * 1024:
+				var baked = stream.get_var(false)
+				if baked is Dictionary and baked.has("source_count") and (baked.has("rows") or baked.has("groups")):
+					parsed["foliage_draw"] = baked
+					parsed["foliage_count"] = baked.source_count
+					return parsed
 		var cards = _read_foliage(file)
 		if not cards is Array:
-			push_error("Missing foliage data for " + path)
-			return null
+			# Decorative cards have no colliders. A missing file must not
+			# strand an arrival waiting for the map's built signal.
+			push_warning("Missing foliage data for " + path)
+			cards = []
 		parsed["foliage_cards"] = cards
 	return parsed
 
@@ -162,6 +182,11 @@ static func prefetch_done(path: String) -> bool:
 	if not WorkerThreadPool.is_task_completed(int(e.task)):
 		return false
 
+	# The dummy renderer has no render thread to serialize mesh creation.
+	# Keep the map/image CPU prefetch, but load models on the scene thread
+	# alongside foliage and other procedural meshes in headless runs.
+	if DisplayServer.get_name() == "headless":
+		return true
 
 	var todo: Array = e.out[1] if (e.out as Array).size() > 1 else []
 	var flying: = 0
@@ -215,7 +240,7 @@ static func _warm_extra(d: Dictionary, map_path: String) -> Dictionary:
 				for tree in m.get("trees", []):
 					if cards.has(tree.get("id", "")) and tree.has("texture"):
 						res[String(tree.texture)] = true
-	if d.has("foliage_cards"):
+	if d.has("foliage_cards") or d.has("foliage_draw"):
 		res["res://assets/sprites/foliage/pallet_roadside_atlas_v1.png"] = true
 		res["res://assets/sprites/foliage/pallet_bushes_atlas_v1.png"] = true
 	var images: = {}
@@ -323,12 +348,19 @@ func build() -> void :
 		push_error("world_builder: cannot read %s" % map_file)
 		return
 	data = parsed
+	_index_terrain()
 	_rng.seed = hash(map_file)
 	var gl: = _on_gl() and frame_budget > 0
 	_per_frame = GL_BUDGET if gl else frame_budget
-	_paced = OS.has_feature("mobile") or "--mobile-build" in OS.get_cmdline_user_args() + OS.get_cmdline_args()
+	_paced = Settings.mobile_web or OS.has_feature("mobile") or "--mobile-build" in OS.get_cmdline_user_args() + OS.get_cmdline_args()
 	var slice_ms: = MOBILE_FRAME_MS if _paced else frame_ms
 	_limit_usec = int(minf(frame_ms, slice_ms) * 1000.0 * (0.5 if gl else 1.0))
+	# Instantiating the live town also starts the NPCs, signs and doors.
+	# Let their first draw finish before uploading the first terrain mesh.
+	if OS.has_feature("web") and frame_budget > 0 and not Transitions.busy():
+		await _next_build_frame()
+		if not is_inside_tree():
+			return
 	_new_frame()
 
 	var _p1_tag: String = map_file.get_file().get_basename()
@@ -409,7 +441,7 @@ func build() -> void :
 	# Tree collisions and canopy are complete. Keep decoration and encounter
 	# readiness separate so the remaining visual work can run in small slices.
 	terrain_complete = true
-	var stream_details := Settings.mobile_web and boosted and frame_budget > 0
+	var stream_details := (OS.has_feature("web") or Settings.mobile_web) and boosted and frame_budget > 0
 	if stream_details:
 		boosted = false
 		_limit_usec = 2500
@@ -470,7 +502,7 @@ func _pace() -> void :
 		return
 	var now: = Time.get_ticks_usec()
 	if f == _pace_frame + 1:
-		if now - _pace_usec > FRAME_OK_USEC:
+		if now - _pace_usec > (35000 if Settings.mobile_web else FRAME_OK_USEC):
 			_slice_usec = maxi(SLICE_MIN, int(_slice_usec * 0.6))
 		else:
 			_slice_usec = mini(_limit_usec, _slice_usec + SLICE_UP)
@@ -489,13 +521,13 @@ func _slice() -> int:
 
 
 func boost_build() -> void :
-	if terrain_complete and Settings.mobile_web:
+	if terrain_complete and (OS.has_feature("web") or Settings.mobile_web):
 		return
 	if Engine.is_editor_hint() or frame_budget <= 0:
 		return
 	boosted = true
 	_per_frame = maxi(_per_frame, 900)
-	_limit_usec = maxi(_limit_usec, 40000)
+	_limit_usec = maxi(_limit_usec, 14000 if OS.has_feature("web") else 40000)
 
 
 
@@ -584,8 +616,56 @@ func _group(n: String) -> Node3D:
 
 
 
+# The largest meadow tests nearly 30,000 positions. Keep the exact tests
+# below, but skip rectangles that cannot touch the current cell. Populate
+# the index once, before any background mesh jobs can read it.
+const TERRAIN_CELL := 8.0
+const EMPTY_TERRAIN := {"plateaus": [], "paths": [], "water": [], "buildings": [], "tall_grass": []}
+var _terrain_cells := {}
+
+
+func _index_terrain() -> void:
+	_terrain_cells.clear()
+	var plateaus: Array = data.get("plateaus", [])
+	if plateaus.size() < 16 and data.get("scatter", []).is_empty():
+		return
+	# Ramps and shaped edges can sample other levels beyond their own rect.
+	for plateau in plateaus:
+		if plateau.has("round_rim") or float(plateau.get("bevel", 0.0)) > 0.0 or not plateau.get("ramps", []).is_empty():
+			return
+	for plateau in plateaus:
+		_index_rect("plateaus", plateau, plateau.rect)
+	if data.get("scatter", []).is_empty():
+		return
+	for path in data.get("paths", []):
+		_index_rect("paths", path, path)
+	for water in data.get("water", []):
+		_index_rect("water", water, water.rect)
+	for building in data.get("buildings", []):
+		_index_rect("buildings", building, [building.pos[0] - 6.0, building.pos[1] - 5.5, 12.0, 11.0])
+	for grass in data.get("tall_grass", []):
+		_index_rect("tall_grass", grass, [grass.pos[0] - grass.size[0] * 0.5, grass.pos[1] - grass.size[1] * 0.5,
+			grass.size[0], grass.size[1]])
+
+
+func _index_rect(kind: String, item: Variant, rect: Array) -> void:
+	# Include the largest clearance used by _blocked (water, one metre).
+	for x in range(floori((rect[0] - 1.0) / TERRAIN_CELL), floori((rect[0] + rect[2] + 1.0) / TERRAIN_CELL) + 1):
+		for z in range(floori((rect[1] - 1.0) / TERRAIN_CELL), floori((rect[1] + rect[3] + 1.0) / TERRAIN_CELL) + 1):
+			var cell := Vector2i(x, z)
+			if not _terrain_cells.has(cell):
+				_terrain_cells[cell] = EMPTY_TERRAIN.duplicate(true)
+			_terrain_cells[cell][kind].append(item)
+
+
+func _terrain_near(x: float, z: float) -> Dictionary:
+	if _terrain_cells.is_empty():
+		return data
+	return _terrain_cells.get(Vector2i(floori(x / TERRAIN_CELL), floori(z / TERRAIN_CELL)), EMPTY_TERRAIN)
+
+
 func height_at(x: float, z: float) -> float:
-	return PathMask.height_at(data, x, z)
+	return PathMask.height_at(_terrain_near(x, z), x, z)
 
 
 func _v(a: Array) -> Vector3:
@@ -676,7 +756,9 @@ func _plateaus() -> void :
 		block.name = String(p.id).to_pascal_case()
 		g.add_child(block)
 		if p.has("round_rim"):
-			preload("res://scripts/world/terrain/round_rim.gd").place(block, p, top)
+			preload("res://scripts/world/terrain/round_rim.gd").place(block, p, top, String(data.id))
+			if not await _tick():
+				return
 			continue
 
 		if float(p.get("bevel", 0.0)) > 0.0:
@@ -692,6 +774,8 @@ func _plateaus() -> void :
 			shape.shape = built.shape
 			body.add_child(shape)
 			block.add_child(body)
+			if not await _tick():
+				return
 			continue
 
 
@@ -820,33 +904,51 @@ func _cliff_mat() -> ShaderMaterial:
 
 
 
+static func cliff_cache_path(zone_id: String, plateau_id: String, i: int) -> String:
+	return "res://data/web_geometry/%s/%s_cliff_%d.res" % [zone_id, plateau_id, i]
+
+
+func cliff_lines(p: Dictionary) -> Array:
+	var r: Array = p.rect
+	return CliffWall.outline(Rect2(r[0], r[1], r[2], r[3]), _cuts(p), 0.25 if p.get("low_rim", false) else 0.8)
+
+
+func cliff_mesh(p: Dictionary, line: Dictionary, i: int) -> ArrayMesh:
+	var h := float(p.h)
+	var top_at := func(_x: float, _z: float) -> float: return h
+	var base_at := func(x: float, z: float) -> float: return _height_excluding(x, z, p)
+	return CliffWall.build(line.points, line.normals, line.closed, top_at, base_at, hash(String(p.id)) + i)
+
+
 func _earth_walls(block: Node3D, p: Dictionary, h: float) -> void :
 	if p.has("masonry"):
 		preload("res://scripts/world/garden_wall.gd").build(block, {
 			"id": String(p.id) + "_retaining", "segments": p.masonry, "height": h + 0.56, 
 			"width": 0.3, "stone_length": 0.75, "courses": 10, "color": "#c6c7c7"}, 0.0)
 		return
-	var r: Array = p.rect
 	var top_at: = func(_x: float, _z: float) -> float: return h
-	var base_at: = func(x: float, z: float) -> float: return _height_excluding(x, z, p)
-	var lines: Array = CliffWall.outline(Rect2(r[0], r[1], r[2], r[3]), _cuts(p), 0.25 if p.get("low_rim", false) else 0.8)
-
-
-
+	var lines := cliff_lines(p)
 
 	var meshes: Array = []
-	if _off_thread_ok():
-		var id_hash: = hash(String(p.id))
+	# CliffWall.build commits an ArrayMesh, unlike the CPU-only jobs below.
+	if _off_thread_ok() and DisplayServer.get_name() != "headless":
 		if not await _run_off_thread( func() -> void :
 			for j in lines.size():
-				meshes.append(CliffWall.build(lines[j].points, lines[j].normals, lines[j].closed, top_at, base_at, id_hash + j))):
+				meshes.append(cliff_mesh(p, lines[j], j))):
 			return
 	var i: = 0
 	for line in lines:
 		var wall_seed: = hash(String(p.id)) + i
 		var mi: = MeshInstance3D.new()
 		mi.name = "Wall%d" % i
-		mi.mesh = meshes[i] if i < meshes.size() else CliffWall.build(line.points, line.normals, line.closed, top_at, base_at, wall_seed)
+		if i < meshes.size():
+			mi.mesh = meshes[i]
+		elif OS.has_feature("web"):
+			var path := cliff_cache_path(data.id, p.id, i)
+			if ResourceLoader.exists(path):
+				mi.mesh = load(path)
+		if mi.mesh == null:
+			mi.mesh = cliff_mesh(p, line, i)
 		if p.get("top","")=="rock" and String(data.get("id","")) in Littoral.SLOPES:
 			mi.material_override=Littoral.surface(data.id)
 		else:
@@ -1169,7 +1271,7 @@ func _ledge_lines() -> void :
 
 func _height_excluding(x: float, z: float, skip: Dictionary) -> float:
 	var h: = 0.0
-	for p in data.get("plateaus", []):
+	for p in _terrain_near(x, z).get("plateaus", []):
 		if p == skip:
 			continue
 		if float(p.get("bevel", 0.0)) > 0.0:
@@ -2117,18 +2219,50 @@ func _backdrop() -> void :
 
 
 
+func _prime_facade_textures(spec: Dictionary, held: Array[Resource]) -> bool:
+	var town := String(data.get("id", ""))
+	if not (town in Remaster.Districts.TOWNS or town in Remaster.Districts.GUARDED):
+		return true
+	const Courtyard := preload("res://scripts/coast/courtyard.gd")
+	var tag: String = Courtyard.plan(town, spec).tag
+	var path := Courtyard.ROOT + tag + ".glb"
+	if tag.is_empty() or ResourceLoader.has_cached(path) or not ResourceLoader.exists(path):
+		return true
+	return await _prime_model_textures(path, held)
+
+
+func _prime_model_textures(path: String, held: Array[Resource]) -> bool:
+	# Decoding the colour, surface and normal maps inside one synchronous
+	# load() blocks movement on the single-threaded Web. Hold them until the
+	# caller instantiates the model, including across a yield after the last one.
+	for descriptor in ResourceLoader.get_dependencies(path):
+		var file := descriptor.split("::")[-1]
+		if file.get_extension() not in ["jpg", "png"] or ResourceLoader.has_cached(file):
+			continue
+		if not await _tick():
+			return false
+		var texture := load(file)
+		if texture:
+			held.append(texture)
+	return held.is_empty() or await _tick()
+
+
 func _buildings() -> void :
 	var g: = _group("Buildings")
+	var facade_textures: Array[Resource] = []
 	for b in data.buildings:
-
-
+		var replaced := Remaster.has_building_model(map_file, b)
+		if replaced and OS.has_feature("web") and not Transitions.busy():
+			if not await _prime_facade_textures(b, facade_textures):
+				return
 		var tex: Texture2D = null
 		if b.has("tex"):
 			tex = load(String(b["tex"]))
 		elif b.has("roof") and ROOFS.has(b.roof):
 			tex = load(ROOFS[b.roof])
 		var inst: = Props.place(g, b.model, _v(b.pos) + Vector3(0, float(b.get("dy", 0.0)), 0), {"scale": b.get("scale", 5.0), "texture": tex, 
-			"rot": b.get("rot", 0.0), "collide": "box", "fade": "building", "windows": true})
+			"rot": b.get("rot", 0.0), "collide": "box", "fade": "building", "windows": not replaced,
+			"building_guide": replaced and OS.has_feature("web")})
 		inst.name = String(b.id).to_pascal_case()
 		var tailored := Remaster.Districts.available(String(data.get("id","")),b)
 		if b.has("board") and not tailored and not Remaster.Arcade.accepts(String(data.get("id","")),b):
@@ -2140,9 +2274,10 @@ func _buildings() -> void :
 
 
 
-		if Remaster.has_building_model(map_file, b):
+		if replaced:
 			var door := get_node_or_null("../Doors/Door_"+String(b.id)) as Node3D if b.has("door") else null
 			Remaster.replace_building(inst,b,map_file,door)
+			facade_textures.clear()
 		elif String(b.model).begins_with("hgss/") and String(b.model).get_file().begins_with("house"):
 			_close_back(inst)
 
@@ -2515,6 +2650,8 @@ const HGSS_TREE_TINT: = Color(0.74, 0.86, 0.72)
 
 
 const HGSS_SCALE: = 0.8
+const PASSABLE_HEDGE := "hgss/common/bush_tall"
+var _hedge_card := AABB()
 const KENNEY_TREE_SCALE: = 3.2
 
 const HGSS_TREE: = "hgss/common/tree"
@@ -2552,6 +2689,11 @@ func _tree(parent: Node3D, p: Vector3, models: Array, scale: = 0.0, collide: = t
 	if ordered:
 		opts["scale"] = scale
 		opts["rot"] = 0.0
+	if id == PASSABLE_HEDGE and _hedge_card.size.x > 0.0 and parent.global_basis.is_equal_approx(Basis.IDENTITY):
+		# The remastered tree replaces the billboard completely. Keep the
+		# source bounds and RNG draws, without thousands of hidden GLBs.
+		Remaster.place_passable_hedge(parent, p, _hedge_card, opts.scale, opts.rot)
+		return
 	if collide:
 		opts["collide_into"] = _col_sink(parent, p)
 	if hgss:
@@ -2577,6 +2719,12 @@ func _tree(parent: Node3D, p: Vector3, models: Array, scale: = 0.0, collide: = t
 func _model_width(id: String, scale: float) -> float:
 	var probe: = Props.place(self, id, Vector3.ZERO, {"scale": scale})
 	var w: = Props.bounds(probe).size.x
+	if id == PASSABLE_HEDGE and not Engine.is_editor_hint() and Props.walkthrough_foliage(id):
+		_hedge_card = AABB()
+		var parts := Props.meshes(probe)
+		if parts.size() == 1 and parts[0].global_transform.is_equal_approx(probe.global_transform) \
+				and probe.find_children("*", "CollisionObject3D", true, false).is_empty():
+			_hedge_card = parts[0].get_aabb()
 	probe.free()
 	return w
 
@@ -3059,6 +3207,7 @@ var _reef_caps:Dictionary={}
 
 func _props() -> void :
 	var g: = _group("Props")
+	var model_textures: Array[Resource] = []
 	var shoals:=Lagoon.new() if data.get("id","") in Lagoon.WATERWAYS else null
 	var batches: = {}
 	var sprite_foliage: bool = data.get("roadside", {}).get("foliage_style", "") == "pallet_2d" or data.has("foliage_atlas")
@@ -3148,9 +3297,14 @@ func _props() -> void :
 			opts["collide"] = "box"
 
 
-		if not ResourceLoader.exists((String(p.get("root", "res://assets/models/")) if p.has("root") or mid.begins_with("hgss/") or mid.begins_with("pallet_kit/") or mid.begins_with("viridian_kit/") or mid.begins_with("pewter_kit/") or mid.begins_with("cerulean_kit/") or mid.begins_with("rock_kit/") or mid.begins_with("forest_kit/") or mid.begins_with("indigo_kit/") or mid.begins_with("vermilion_kit/") or mid.begins_with("celadon_kit/") else "res://assets/models/kenney/") + mid + ".glb"):
+		var model_path := Props.model_path(mid, String(opts.get("root", "")))
+		if not ResourceLoader.exists(model_path):
 			push_warning("[world_builder] missing prop model %s (skipped)" % mid)
 			continue
+		if OS.has_feature("web") and mid.contains("_kit/") and not opts.has("coast_detail") \
+				and not ResourceLoader.has_cached(model_path) and not Transitions.busy():
+			if not await _prime_model_textures(model_path, model_textures):
+				return
 		if mid == HGSS_TREE or mid == HGSS_BUSH:
 
 
@@ -3174,6 +3328,7 @@ func _props() -> void :
 		if String(opts.get("collide", "")) != "" and not opts.has("collide_layer"):
 			opts["collide_into"] = _col_sink(g, _v(p.pos))
 		var node: = Props.place(g, p.model, _v(p.pos) + Vector3(0, float(p.get("dy", 0.0)), 0), opts)
+		model_textures.clear()
 		if data.get("id") == "pallet_town" and p.get("on_path", false):
 			_plaza_contact(node, mid)
 		if mid in [HGSS_TREE, HGSS_BUSH, HGSS_BOULDER]:
@@ -3263,15 +3418,54 @@ const SCATTER_CELL: = 16.0
 const SCATTER_RANGE: = 90.0
 
 
+static func scatter_cache_path(zone_id: String) -> String:
+	return "res://data/web_geometry/%s/scatter.bin" % zone_id
+
+
+static func scatter_signature(source: Dictionary) -> int:
+	return hash([source.scatter, source.paths, source.water, source.buildings,
+			source.get("tall_grass", []), source.get("plateaus", [])])
+
+
+static func read_scatter(path: String, source: Dictionary) -> Array:
+	if not FileAccess.file_exists(path):
+		return []
+	var file := FileAccess.open_compressed(path, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
+	if not file or file.get_length() > 32 * 1024 * 1024:
+		return []
+	var cache = file.get_var(false)
+	if cache is Dictionary and cache.get("map") == scatter_signature(source) and cache.get("layers") is Array:
+		return cache.layers
+	return []
+
+
 func _scatter() -> void :
-	for layer in data.get("scatter", []):
+	var layers: Array = data.get("scatter", [])
+	if layers.is_empty():
+		return
+	var cached := read_scatter(scatter_cache_path(data.id), data) if OS.has_feature("web") else []
+	var hits := 0
+	for i in layers.size():
+		var layer: Dictionary = layers[i]
+		var before := _rng.state
 		var per_model: Dictionary
-		if _off_thread_ok():
-			per_model = await _layer_transforms_threaded(layer)
+		# Water, trees and flowers consume this same RNG. Only skip the
+		# placement pass when we reached the exact same point in its sequence.
+		if cached.size() == layers.size() and cached[i] is Dictionary and cached[i].get("before") == before \
+				and cached[i].get("after") is int and cached[i].get("placements") is Dictionary:
+			per_model = cached[i].placements
+			_rng.state = cached[i].after
+			hits += 1
 		else:
-			per_model = await _layer_transforms(layer)
+			if _off_thread_ok():
+				per_model = await _layer_transforms_threaded(layer)
+			else:
+				per_model = await _layer_transforms(layer)
+			scatter_generated.emit(before, _rng.state, per_model)
 		for id in per_model:
 			await _scatter_mesh(layer, id, per_model[id])
+	if OS.has_feature("web"):
+		P1Prof.note("%s baked scatter layers %d/%d" % [data.id, hits, layers.size()])
 
 
 
@@ -3388,9 +3582,9 @@ func _scatter_mesh(layer: Dictionary, id: String, xs: Array) -> void :
 				sm.emission_energy_multiplier = glow
 			m = sm
 		mesh.surface_set_material(s, m)
-
-
-
+	# The source is detached from the scene tree. Drop it before a yield
+	# so a scene change during the per-cell work cannot orphan the node.
+	src.free()
 	var cells: = {}
 	for t: Transform3D in xs:
 		var key: = Vector2i(floori(t.origin.x / SCATTER_CELL), floori(t.origin.z / SCATTER_CELL))
@@ -3417,7 +3611,6 @@ func _scatter_mesh(layer: Dictionary, id: String, xs: Array) -> void :
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mmi.visibility_range_end = SCATTER_RANGE
 		_root.add_child(mmi)
-	src.free()
 
 
 
@@ -3460,22 +3653,23 @@ func _volcanoes() -> void :
 
 
 func _blocked(p: Vector3) -> bool:
-	for r in data.paths:
+	var nearby := _terrain_near(p.x, p.z)
+	for r in nearby.paths:
 		if p.x > r[0] - 0.4 and p.x < r[0] + r[2] + 0.4 and p.z > r[1] - 0.4 and p.z < r[1] + r[3] + 0.4:
 			return true
-	for w in data.water:
+	for w in nearby.water:
 		var r: Array = w.rect
 		if p.x > r[0] - 1.0 and p.x < r[0] + r[2] + 1.0 and p.z > r[1] - 1.0 and p.z < r[1] + r[3] + 1.0:
 			return true
-	for b in data.buildings:
+	for b in nearby.buildings:
 		if absf(p.x - b.pos[0]) < 6.0 and absf(p.z - b.pos[1]) < 5.5:
 			return true
-	for g in data.get("tall_grass", []):
+	for g in nearby.get("tall_grass", []):
 		var gp: Array = g.pos
 		var gs: Array = g.size
 		if absf(p.x - gp[0]) < gs[0] / 2.0 + 0.5 and absf(p.z - gp[1]) < gs[1] / 2.0 + 0.5:
 			return true
-	for pl in data.get("plateaus", []):
+	for pl in nearby.get("plateaus", []):
 		var r: Array = pl.rect
 		var near_x: = absf(p.x - r[0]) < 0.6 or absf(p.x - (r[0] + r[2])) < 0.6
 		var near_z: = absf(p.z - r[1]) < 0.6 or absf(p.z - (r[1] + r[3])) < 0.6

@@ -22,8 +22,9 @@ class DelayedPack:
 	static var mounted := {}
 	static func available(_key: String) -> bool:
 		return true
-	static func ensure(_key: String) -> void:
+	static func ensure(_key: String, _optional: bool) -> bool:
 		await Engine.get_main_loop().process_frame
+		return true
 """
 	if actor.reload() != OK:
 		quit(1)

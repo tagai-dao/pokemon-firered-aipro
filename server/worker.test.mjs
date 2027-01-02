@@ -214,6 +214,13 @@ test('login binds the redirect to the originating browser, and two players excha
     const previous = await call('/game/v0.1.1-web-touch/index.html?title=1');
     assert.equal(previous.headers.get('Location'), '/game/' + release + '/index.html?title=1');
     assert.equal((await call('/game/' + release + '/index.html')).headers.get('Location'),'/');
+    for (const old of Object.keys(builds).filter(version => version !== release)) {
+        const bookmark = await call('/game/' + old + '/index.html?source=old');
+        assert.equal(bookmark.headers.get('Location'), '/game/' + release + '/index.html?source=old');
+        const runtime = await call('/game/' + old + '/index.js', 'HEAD');
+        assert.equal(runtime.status, 200);
+        assert.equal(Number(runtime.headers.get('Content-Length')), builds[old]['index.js'].size);
+    }
     const title = await call('/game/' + release + '/index.html','GET',null,null,await login('1','menu'));
     assert.equal(title.status, 200);
     const titlePage = await title.text();
