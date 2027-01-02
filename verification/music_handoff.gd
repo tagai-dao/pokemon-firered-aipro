@@ -64,4 +64,5 @@ func _check() -> void:
 	rain.queue_free()
 	print("battle return, cancelled jingle and rain start/stop passed")
 	print("total overlapping frames: ",overlap)
+	await preload("audio_shutdown.gd").drain(self)
 	quit(0 if overlap == 0 else 1)
