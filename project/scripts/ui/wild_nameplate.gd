@@ -113,30 +113,25 @@ static func _is_dialogue_active() -> bool:
 	return h != null and h.has_method("is_dialog_open") and bool(h.is_dialog_open())
 
 
-func _evaluate(camera: Camera3D, vp_rect: Rect2) -> Dictionary:
-	visible = false
-	if Game.night_prologue_active() or _is_dialogue_active() or (Battle.in_battle and body==Battle.wild):
-		return {}
-	if not requested or not is_instance_valid(body) or not body.is_visible_in_tree():
+func _evaluate(camera: Camera3D, vp_rect: Rect2, breeder_lv: int) -> Dictionary:
+	if not requested or not is_instance_valid(body) or not body.is_visible_in_tree() or (Battle.in_battle and body == Battle.wild):
 		return {}
 	if not body.is_wild or body.trainer_owned or body.mode not in [body.Mode.WANDER, body.Mode.IDLE]:
 		return {}
-	var lv: int = Game.state.breeder_level()
-	if lv != _breeder_lv and body.mon != null:
+	# Most plates belong to distant groups on adjacent maps. Check the
+	# actual head position before querying the herd, Pokédex or layout.
+	var anchor: Vector3 = body.model_nameplate_anchor()
+	var d2 := camera.global_position.distance_squared_to(anchor)
+	if d2 > MAX_DISTANCE * MAX_DISTANCE or camera.is_position_behind(anchor):
+		return {}
+	if body.mon != null and (breeder_lv != _breeder_lv or Game.state.dex_caught.has(body.mon.species) != _caught):
 		update_mon(body.mon)
-	_breeder_lv = lv
-	if body.mon != null and Game.state.dex_caught.has(body.mon.species) != _caught:
-		update_mon(body.mon)
+	_breeder_lv = breeder_lv
 	var pips: = Herd.pips(body)
 	if pips != _herd_pips:
 		_herd_pips = pips
 		queue_redraw()
-	var anchor: Vector3 = body.model_nameplate_anchor()
-	if camera.is_position_behind(anchor):
-		return {}
-	var dist: = camera.global_position.distance_to(anchor)
-	if dist > MAX_DISTANCE:
-		return {}
+	var dist := sqrt(d2)
 	var pos: = camera.unproject_position(anchor) - Vector2(_width * 0.5, HEIGHT + 8.0)
 	var rect: = Rect2(pos, size)
 	if not vp_rect.grow(-6.0).encloses(rect):
@@ -162,6 +157,7 @@ static func _resolve_all(vp: Viewport) -> void :
 		return
 	var hide_all := _is_dialogue_active() or Game.night_prologue_active()
 	var camera: = vp.get_camera_3d()
+	var breeder_lv := Game.state.breeder_level() if not hide_all and camera != null else 0
 	var vp_rect: = vp.get_visible_rect()
 	var candidates: Array = []
 	var i: = _plates.size() - 1
@@ -175,8 +171,10 @@ static func _resolve_all(vp: Viewport) -> void :
 			if hide_all or camera == null:
 				p.visible = false
 			else:
-				var info: Dictionary = p._evaluate(camera, vp_rect)
-				if not info.is_empty():
+				var info: Dictionary = p._evaluate(camera, vp_rect, breeder_lv)
+				if info.is_empty():
+					p.visible = false
+				else:
 					candidates.append(info)
 		i -= 1
 	if candidates.is_empty():

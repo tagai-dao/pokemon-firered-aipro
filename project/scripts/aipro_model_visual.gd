@@ -239,6 +239,11 @@ static func attach(sprite: Sprite3D, species: String, height: float, shiny := fa
 		rig._attach_flame_glow()
 	return rig
 
+# Even resident models can take several milliseconds to instantiate and
+# bind. Spread a crowd across frames while their fallback sprites remain live.
+static var _crowd_frame := -1
+
+
 func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bounds: bool, authored_rig: bool, shiny_dex: int) -> void:
 	_sprite = sprite
 	_layers = sprite.layers
@@ -254,10 +259,19 @@ func _setup(sprite: Sprite3D, path: String, size: float, winged: bool, fit_bound
 	var key := _pack_key(path)
 	if key != "" and WebRegion.available(key) and not WebRegion.mounted.has(key):
 		add_to_group("pending_web_model")
-		await WebRegion.ensure(key)
+		var ready_pack := await WebRegion.ensure(key, true)
 		remove_from_group("pending_web_model")
+		if not ready_pack:
+			return
 		if is_queued_for_deletion() or not is_instance_valid(_sprite) or get_parent() != _sprite:
 			return
+	if OS.has_feature("web") and is_inside_tree() and not Battle.in_battle and (
+			sprite.get_parent().is_in_group("npc") or sprite.get_parent().is_in_group("wild")):
+		while _crowd_frame == Engine.get_process_frames():
+			await get_tree().process_frame
+			if not is_inside_tree() or is_queued_for_deletion() or not is_instance_valid(_sprite) or get_parent() != _sprite:
+				return
+		_crowd_frame = Engine.get_process_frames()
 	var asset := load(path) as PackedScene
 	if not asset:
 		push_error("Unable to load model " + path)
@@ -752,7 +766,7 @@ func _calibrate_materials(model: Node3D) -> void:
 
 
 func _process(delta: float) -> void:
-	if visible:
+	if is_visible_in_tree():
 		expression.tick(delta)
 		if not _trainer_gait and not _listening and _model_ready and _sprite and not Battle.in_battle:
 			var subject := _sprite.get_parent() as CharacterBody3D
@@ -1054,7 +1068,8 @@ func pose(direction: Vector3, clip: StringName, delta: float, progress := -1.0) 
 		var inv_xz := 1.0 / sqrt(clampf(breath_scale_y, 0.96, 1.04))
 		_motion.scale = _motion.scale.lerp(Vector3(inv_xz, breath_scale_y, inv_xz), blend)
 	else:
-		_face(direction, delta, 32.0 if distance > 0.0 and _motion.compact_pivot() else 18.0)
+		var compact: bool = distance > 0.0 and _motion.compact_pivot()
+		_face(direction, delta, 32.0 if compact else 18.0, compact and center_steps)
 	# 150's rest box reaches the tail tip. In the supplied clips the tail
 	# lifts and both feet start 29.5% above that anchor. Keep combat on the
 	# authored skeleton so a change of action never swaps its ground plane.
@@ -1110,12 +1125,14 @@ func _settle_raised_heel() -> void:
 	_motion.position.y += _motion._support.solve(_motion._skeleton, _motion.transform, moving, get_process_delta_time())
 
 
-func _face(direction: Vector3, delta: float, response := 18.0) -> void:
+func _face(direction: Vector3, delta: float, response := 18.0, pivot := false) -> void:
 	var target_bank := 0.0
 	if Vector2(direction.x, direction.z).length_squared() > 0.001:
 		var desired := atan2(direction.x, direction.z)
 		var prev_heading := _heading
 		_heading = lerp_angle(_heading, desired, 1.0 - exp(-response * delta))
+		if pivot and _motion.turning_step(angle_difference(prev_heading, desired)):
+			_heading = rotate_toward(prev_heading, _heading, 32.0 * delta)
 		var turn_rate := angle_difference(prev_heading, _heading) / maxf(delta, 0.001)
 		target_bank = clampf(-turn_rate * 0.022, -0.11, 0.11)
 		rotation.y = _heading

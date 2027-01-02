@@ -90,4 +90,5 @@ func _run() -> void:
 	_check(not battle.in_battle and is_instance_valid(foe) and foe._model_visual == original, "same rig after exit")
 	_check_body(foe, 1.0, "exit")
 	print("COMBAT SCALE ", "failed" if failed else "passed")
+	await preload("compact.gd").settle(self)
 	quit(1 if failed else 0)

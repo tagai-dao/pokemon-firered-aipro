@@ -417,6 +417,9 @@ func can_open() -> bool:
 
 func _unhandled_input(e: InputEvent) -> void :
 	var battle_pause := Battle.in_battle and e.is_action_pressed("pause")
+	if not is_open and e.is_action_pressed("pk_pause") and Game.show_night_path(true):
+		get_viewport().set_input_as_handled()
+		return
 	if is_open and _list.active and Battle.in_battle and (battle_pause or e.is_action_pressed("pk_pause")):
 		get_viewport().set_input_as_handled()
 		close()
@@ -488,9 +491,12 @@ func open() -> void :
 	_showcase_idx = 0
 	_sync_showcase_visibility(true)
 	UiKit.sfx("menu_open")
-	UiKit.pop_in(_win)
-	if _showcase != null and _showcase.visible:
-		UiKit.pop_in(_showcase)
+	if not Battle.in_battle and Touch.visible:
+		_fit_menu()
+	else:
+		UiKit.pop_in(_win)
+		if _showcase != null and _showcase.visible:
+			UiKit.pop_in(_showcase)
 	_list.active = true
 
 
@@ -779,24 +785,47 @@ func _open_club() -> void :
 	_watching = opened
 
 
-var _stacked := false
+var _fitted := false
 
-func _fit_portrait() -> void:
-	var stack := not Battle.in_battle and size.y > size.x
-	if not stack:
-		if _stacked:
-			_stacked = false
+func _fit_menu() -> void:
+	var touch := not Battle.in_battle and Touch.visible
+	_footer_pill.visible = _scrim.visible and not touch
+	if Battle.in_battle or (not touch and size.y <= size.x):
+		if _fitted:
+			_fitted = false
 			for panel in [_showcase, _win, _footer_pill]:
 				panel.scale = Vector2.ONE
 			_showcase.position = Vector2(44, size.y * 0.5 - 270)
 			_footer_pill.position = Vector2(44, size.y - 24 - _footer_pill.size.y)
 			_place()
 		return
-	_stacked = true
+	_fitted = true
+	# Touch has first claim on the D-pad and A/B hit targets. Keep the list
+	# between them in landscape and above them in portrait, even after rotation.
+	var bottom := size.y
+	if touch:
+		var inset := 20.0
+		if size.x >= size.y:
+			var left := Touch.dpad_rect(3).end.x + inset
+			var right := Touch.b_rect().position.x - inset
+			var gap_x := inset if _showcase.visible else 0.0
+			var extent := _win.size
+			if _showcase.visible:
+				extent.x += _showcase.size.x
+				extent.y = maxf(extent.y, _showcase.size.y)
+			var factor := minf(1.25, (size.y - 2.0 * inset) / maxf(1.0, extent.y))
+			factor = minf(factor, (right - left - gap_x) / extent.x)
+			var x := (left + right - gap_x - extent.x * factor) * 0.5
+			for panel in [_showcase, _win]:
+				if panel.visible:
+					_fit_panel(panel, factor, Vector2(x, (size.y - panel.size.y * factor) * 0.5))
+					x += panel.size.x * factor + gap_x
+			return
+		bottom = minf(Touch.dpad_rect(0).position.y, Touch.a_rect().position.y)
 	# Use the final translated row widths, including any extra online actions.
-	var gap := size.y * 0.014
-	var hints := minf(3.2, size.x * 0.95 / maxf(1.0, _footer_pill.size.x))
-	var room := size.y - gap * 4.0 - _footer_pill.size.y * hints
+	var gap := bottom * 0.014
+	var hints := 0.0 if touch else minf(3.2, size.x * 0.95 / maxf(1.0, _footer_pill.size.x))
+	var room := bottom - gap * 4.0 - _footer_pill.size.y * hints
 	var share := 0.57 if _showcase.visible else 1.0
 	var menu := minf(size.x * 0.90 / maxf(1.0, _win.size.x), room * share / maxf(1.0, _win.size.y))
 	var card := minf(size.x * 0.76 / _showcase.size.x, (room - _win.size.y * menu) / _showcase.size.y)
@@ -804,19 +833,21 @@ func _fit_portrait() -> void:
 		card = 0.0
 	var y := gap + (room - _win.size.y * menu - _showcase.size.y * card) * 0.5
 	for panel in [_showcase, _win, _footer_pill]:
-		if panel == _showcase and not panel.visible:
+		if not panel.visible:
 			continue
 		var factor := card if panel == _showcase else (menu if panel == _win else hints)
-		if panel.oversampling_with_scale != Control.OVERSAMPLING_WITH_SCALE_ENABLED:
-			panel.oversampling_with_scale = Control.OVERSAMPLING_WITH_SCALE_ENABLED
-		panel.pivot_offset = Vector2.ZERO
-		panel.scale = Vector2.ONE * factor
-		panel.position = Vector2((size.x - panel.size.x * factor) * 0.5, y)
+		_fit_panel(panel, factor, Vector2((size.x - panel.size.x * factor) * 0.5, y))
 		y += panel.size.y * factor + gap
+
+func _fit_panel(panel: Control, factor: float, at: Vector2) -> void:
+	panel.oversampling_with_scale = Control.OVERSAMPLING_WITH_SCALE_ENABLED
+	panel.pivot_offset = Vector2.ZERO
+	panel.scale = Vector2.ONE * factor
+	panel.position = at
 
 func _process(_delta: float) -> void :
 	if is_open and _win.visible:
-		_fit_portrait()
+		_fit_menu()
 	if _watching != null and not _watching.visible:
 		_rearm()
 	if _showcase != null:
@@ -866,7 +897,7 @@ func _sync_showcase_visibility(refresh_model: = false) -> void:
 	if _scrim != null:
 		_scrim.visible = show_chrome
 	if _footer_pill != null:
-		_footer_pill.visible = show_chrome
+		_footer_pill.visible = show_chrome and (Battle.in_battle or not Touch.visible)
 		if show_chrome and refresh_model:
 			_refresh_footer_hints()
 	if _showcase == null:

@@ -16,10 +16,15 @@ const LOW_RENDER_SCALE: = 0.75
 
 
 const LOW_MAX_RENDER_HEIGHT: = 720.0
+const SOFTWARE_RENDER_HEIGHT := 270.0
 
 
 
 const HIGH_MAX_RENDER_HEIGHT: = 1080.0
+# Crossing 1.0 switches the WebGL renderer between integrated and separate
+# tone mapping. That recompiles every visible shader, including the sky.
+# Keep Auto on the same path at every load level and window size.
+const WEB_AUTO_SCALE := 15.0 / 16.0
 
 
 const RESOLUTION_NAMES: = ["Auto", "720p", "1080p", "1440p", "Native"]
@@ -68,13 +73,24 @@ const MOBILE_PHYSICS_HZ: = 30
 
 
 var mobile_web := false
+# A desktop renderer with expensive WebGL shader linking. Keep the desktop
+# UI, input scheme and asset packs, including the user's graphics presets.
+var compact_web := false
+var software_web := false
+var web_light_limit := 0
 
 
 func _ready() -> void :
 	mobile_web = OS.has_feature("web_ios") or (OS.has_feature("web") and (JavaScriptBridge.get_interface("window").aiproMobileGraphics == true))
+	if OS.has_feature("web") and not mobile_web:
+		var browser := JavaScriptBridge.get_interface("window")
+		software_web = browser.aiproSoftwareRendering != null and browser.aiproSoftwareRendering() == true
+	compact_web = OS.has_feature("web") and ProjectSettings.get_setting("aipro/compact_web", false)
+	if compact_web:
+		web_light_limit = int(ProjectSettings.get_setting_with_override("rendering/limits/opengl/max_renderable_lights"))
 	if mobile_web:
 		Engine.max_fps = 30
-	if mobile_web or OS.has_feature("mobile") or "--mobile-physics-cap" in OS.get_cmdline_user_args():
+	if mobile_web or compact_web or OS.has_feature("mobile") or "--mobile-physics-cap" in OS.get_cmdline_user_args():
 		Engine.max_physics_steps_per_frame = MOBILE_MAX_PHYSICS_STEPS
 	if mobile_physics():
 		Engine.physics_ticks_per_second = MOBILE_PHYSICS_HZ
@@ -95,22 +111,36 @@ func _ready() -> void :
 
 
 
-# Sustained slow frames reduce only the scene buffer. Recover more slowly
-# to avoid reallocating the viewport around the 30 Hz frame boundary.
+# Change only the scene buffer after sustained load. Menus and text keep
+# their original raster size. Respect fixed desktop resolution presets.
 var _scene_factor := 1.0
 var _slow_time := 0.0
 var _fast_time := 0.0
 
 func _process(delta: float) -> void:
-	if not mobile_web or delta <= 0.0 or delta > 0.25:
+	if not mobile_web and (not OS.has_feature("web") or resolution != 0):
 		return
-	_slow_time = maxf(0.0,_slow_time + (delta if delta > 0.046 else -delta))
-	_fast_time = maxf(0.0,_fast_time + (delta if delta < 0.037 else -delta*4.0))
+	if software_web and not is_high():
+		return
+	# A single new area, returning from the background or a battle speed
+	# change is not evidence that the GPU cannot sustain the current scale.
+	if Transitions.busy() or Engine.time_scale <= 0.0:
+		return
+	_update_scene_budget(delta / Engine.time_scale)
+
+
+func _update_scene_budget(seconds: float) -> void:
+	if seconds <= 0.0 or seconds > 0.25:
+		return
+	var slow := 0.046 if mobile_web else 0.029
+	var fast := 0.037 if mobile_web else 0.019
+	_slow_time = maxf(0.0, _slow_time + (seconds if seconds > slow else -seconds))
+	_fast_time = maxf(0.0, _fast_time + (seconds if seconds < fast else -seconds * 4.0))
 	if _slow_time >= 2.5 or _fast_time >= 12.0:
-		var next := clampf(_scene_factor + (-0.12 if _slow_time >= 2.5 else 0.12),0.76,1.0)
+		var next := clampf(_scene_factor + (-0.12 if _slow_time >= 2.5 else 0.12), 0.76, 1.0)
 		_slow_time = 0.0
 		_fast_time = 0.0
-		if not is_equal_approx(next,_scene_factor):
+		if not is_equal_approx(next, _scene_factor):
 			_scene_factor = next
 			apply_render_scale()
 
@@ -126,8 +156,13 @@ func render_scale(short_edge: float) -> float:
 	if resolution > 0 and not OS.has_feature("mobile"):
 		return minf(1.0, RESOLUTION_HEIGHTS[resolution] / edge)
 	if is_high():
-		return minf(1.0, HIGH_MAX_RENDER_HEIGHT / edge)
-	return minf(LOW_RENDER_SCALE, LOW_MAX_RENDER_HEIGHT / edge)
+		var ceiling := WEB_AUTO_SCALE if OS.has_feature("web") else 1.0
+		return _scene_factor * minf(ceiling, HIGH_MAX_RENDER_HEIGHT / edge)
+	# The ordinary automatic budget is still several seconds per frame
+	# under SwiftShader. Keep the HUD sharp and allow manual overrides.
+	if software_web:
+		return minf(LOW_RENDER_SCALE, SOFTWARE_RENDER_HEIGHT / edge)
+	return _scene_factor * minf(LOW_RENDER_SCALE, LOW_MAX_RENDER_HEIGHT / edge)
 
 
 
@@ -153,30 +188,35 @@ func display_summary() -> String:
 	var scale: = get_viewport().scaling_3d_scale
 	var rendered: = Vector2i(maxi(1, roundi(output.x * scale)), maxi(1, roundi(output.y * scale)))
 	var mode: = DisplayServer.window_get_mode()
+	var upscaler := "Native rendering"
+	if scale < 1.0:
+		upscaler = "FSR upscale" if get_viewport().scaling_3d_mode == Viewport.SCALING_3D_MODE_FSR else "Bilinear upscale"
 	var fullscreen: = mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
 	return "3D: %d × %d · Output/UI: %d × %d\n%s · %s" % [rendered.x, rendered.y, output.x, output.y, 
-		"Fullscreen" if fullscreen else "Windowed", "FSR upscale" if scale < 1.0 else "Native rendering"]
+		"Fullscreen" if fullscreen else "Windowed", upscaler]
 
 
 
 
 func mobile_physics() -> bool:
-	return mobile_web or OS.has_feature("mobile") or "--physics-30" in OS.get_cmdline_user_args()
+	return mobile_web or compact_web or OS.has_feature("mobile") or "--physics-30" in OS.get_cmdline_user_args()
 
 
 func _on_node_added(n: Node) -> void :
 	if n is WorldEnvironment:
-		_apply_env_node.call_deferred(n)
+		# A preview or streamed room can close again in this same frame.
+		_apply_env_node.call_deferred(n.get_instance_id())
 
 
 
 
-func _apply_env_node(n: Node) -> void :
-	if is_instance_valid(n) and n is WorldEnvironment and (n as WorldEnvironment).environment:
+func _apply_env_node(id: int) -> void :
+	var n := instance_from_id(id) as WorldEnvironment
+	if n != null and n.is_inside_tree() and not n.is_queued_for_deletion() and n.environment:
 		# Transparent model previews use their own light rig, and cannot use SSR.
 		if n.get_viewport().transparent_bg or n.has_meta("independent_lighting"):
 			return
-		apply_quality_env((n as WorldEnvironment).environment)
+		apply_quality_env(n.environment)
 
 
 
@@ -218,6 +258,9 @@ func set_value(key: String, v) -> void :
 			quality = clampi(int(v), 0, QUALITY_NAMES.size() - 1)
 			apply_quality()
 		"resolution":
+			_scene_factor = 1.0
+			_slow_time = 0.0
+			_fast_time = 0.0
 			resolution = clampi(int(v), 0, RESOLUTION_NAMES.size() - 1)
 			apply_render_scale()
 		"battle_speed":
@@ -237,7 +280,7 @@ func set_value(key: String, v) -> void :
 
 
 func default_quality(is_mobile: = OS.has_feature("mobile")) -> int:
-	return 0 if is_mobile else 1
+	return 0 if is_mobile or compact_web or software_web else 1
 
 
 

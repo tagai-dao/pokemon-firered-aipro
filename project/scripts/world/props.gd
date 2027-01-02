@@ -66,13 +66,16 @@ static var _mats: = {}
 
 const CELL: = 8.0
 static var _cells: = {}
+static var _tree_cells := {}
 
 
 static func release_scene_cache() -> void:
 	_scenes.clear()
 	_mats.clear()
 	_masks.clear()
+	_hull_cache.clear()
 	_cells.clear()
+	_tree_cells.clear()
 
 
 static func register_sight_prop(inst: Node3D) -> void:
@@ -84,47 +87,110 @@ static func register_sight_prop(inst: Node3D) -> void:
 
 
 static func register_fader(n: Node3D, rect: Rect2) -> void :
+	var cells := _cells
+	if n.has_meta("solid_tree"):
+		var mesh := n.get_meta("solid_tree") as MeshInstance3D
+		if is_instance_valid(mesh) and mesh.is_inside_tree():
+			# Solid trees are static. Index the rotated canopy with the
+			# larger exit margin used by the camera's exact segment test.
+			var scales := mesh.global_basis.get_scale().abs()
+			var margin := 0.55 / maxf(0.001, scales[scales.min_axis_index()])
+			var bounds := mesh.global_transform * mesh.get_aabb().grow(margin)
+			rect = rect.merge(Rect2(bounds.position.x, bounds.position.z, bounds.size.x, bounds.size.z))
+			cells = _tree_cells
 	var a: = Vector2i(floori(rect.position.x / CELL), floori(rect.position.y / CELL))
 	var b: = Vector2i(floori(rect.end.x / CELL), floori(rect.end.y / CELL))
 	for cx in range(a.x, b.x + 1):
 		for cz in range(a.y, b.y + 1):
 			var k: = Vector2i(cx, cz)
-			if not _cells.has(k):
-				_cells[k] = []
-			_cells[k].append(n)
+			if not cells.has(k):
+				cells[k] = []
+			cells[k].append(n)
 
 
 
-static func faders_near(p: Vector3, radius: float) -> Array:
+static func faders_near(p: Vector3, radius: float, sight := Rect2()) -> Array:
 	var out: = {}
-	var a: = Vector2i(floori((p.x - radius) / CELL), floori((p.z - radius) / CELL))
-	var b: = Vector2i(floori((p.x + radius) / CELL), floori((p.z + radius) / CELL))
+	var area := Rect2(p.x - radius, p.z - radius, radius * 2.0, radius * 2.0)
+	_collect_faders(_cells, area, out)
+	# Other callers (including camera verification) request the whole area.
+	if sight.has_area():
+		area = area.intersection(sight)
+		if not area.has_area():
+			return out.keys()
+	_collect_faders(_tree_cells, area, out)
+	return out.keys()
+
+
+static func _collect_faders(cells: Dictionary, area: Rect2, out: Dictionary) -> void:
+	var a := Vector2i((area.position / CELL).floor())
+	var b := Vector2i((area.end / CELL).floor())
 	for cx in range(a.x, b.x + 1):
 		for cz in range(a.y, b.y + 1):
 			var k: = Vector2i(cx, cz)
-			if not _cells.has(k):
+			if not cells.has(k):
 				continue
-			var arr: Array = _cells[k]
+			var arr: Array = cells[k]
 			for i in range(arr.size() - 1, -1, -1):
 				if not is_instance_valid(arr[i]):
 					arr.remove_at(i)
 				else:
 					out[arr[i]] = true
-	return out.keys()
 
 
 
 
 
+
+
+static func trim_work(include_assets := true) -> Array:
+	# Pop scenes first. Releasing the last copy can also release a material.
+	# Keep only keys in the snapshot, and recheck live references on removal.
+	# Camera queries visit only nearby cells. Without a sweep, distant cells
+	# retain a dead node entry for every visit to the same town.
+	var work := [[_cells, _cells.keys()], [_tree_cells, _tree_cells.keys()]]
+	if include_assets:
+		work.append_array([[_masks, _masks.keys()], [_hull_cache, _hull_cache.keys()],
+				[_mats, _mats.keys()], [_scenes, _scenes.keys()]])
+	return work
 
 
 static func trim_unused() -> int:
-	var dropped: = 0
-	for cache: Dictionary in [_scenes, _mats]:
-		for k in cache.keys():
-			if _refs(cache, k) <= 2:
-				cache.erase(k)
-				dropped += 1
+	return trim_slice(trim_work(), 0)
+
+
+static func trim_slice(work: Array, deadline_usec: int) -> int:
+	var dropped := 0
+	while not work.is_empty():
+		var cache: Dictionary = work.back()[0]
+		var keys: Array = work.back()[1]
+		if keys.is_empty():
+			work.pop_back()
+			continue
+		if deadline_usec and Time.get_ticks_usec() >= deadline_usec:
+			break
+		var key: Variant = keys.pop_back()
+		if not cache.has(key):
+			continue
+		if key is Vector2i:
+			var entries: Array = cache[key]
+			var live := 0
+			for i in entries.size():
+				if is_instance_valid(entries[i]):
+					if live != i:
+						entries[live] = entries[i]
+					live += 1
+			if live == 0:
+				cache.erase(key)
+			elif live < entries.size():
+				entries.resize(live)
+			continue
+		# A texture or mesh ID is a non-owning key. The other caches hold
+		# a resource, with one reference here and one in _refs().
+		var stale := not is_instance_id_valid(key) if key is int else _refs(cache, key) <= 2
+		if stale:
+			cache.erase(key)
+			dropped += 1
 	return dropped
 
 
@@ -149,6 +215,9 @@ static func model_path(id: String, root: = "") -> String:
 		root = HGSS_ROOT if authored else ROOT
 	return root + id + ".glb"
 
+
+static func building_guide_path(id: String) -> String:
+	return "res://data/web_geometry/buildings/" + id + ".scn"
 
 
 
@@ -272,15 +341,16 @@ static var _masks: = {}
 static func _window_mask(tex: Texture2D) -> ImageTexture:
 	if tex == null:
 		return null
-	if _masks.has(tex):
-		return _masks[tex]
+	var key := tex.get_instance_id()
+	if _masks.has(key):
+		return _masks[key]
 
 	if String(tex.resource_path).to_lower().contains("door"):
-		_masks[tex] = null
+		_masks[key] = null
 		return null
 	var img: = tex.get_image()
 	if img == null or img.is_empty():
-		_masks[tex] = null
+		_masks[key] = null
 		return null
 	img = img.duplicate()
 	img.convert(Image.FORMAT_RGBA8)
@@ -313,10 +383,10 @@ static func _window_mask(tex: Texture2D) -> ImageTexture:
 				out.set_pixel(x, y, Color.WHITE)
 				lit += 1
 	if tot == 0 or float(lit) / float(tot) < WINDOW_MIN_COVER:
-		_masks[tex] = null
+		_masks[key] = null
 		return null
 	var it: = ImageTexture.create_from_image(out)
-	_masks[tex] = it
+	_masks[key] = it
 	return it
 
 
@@ -416,6 +486,10 @@ static func place(parent: Node, id: String, pos: Vector3, opts: = {}) -> Node3D:
 	var authored_kit: = pallet_kit or id.begins_with("viridian_kit/") or id.begins_with("pewter_kit/") or id.begins_with("cerulean_kit/") or id.begins_with("rock_kit/") or id.begins_with("forest_kit/") or id.begins_with("indigo_kit/") or id.begins_with("vermilion_kit/") or id.begins_with("celadon_kit/")
 	var low_foliage: = id in ["pallet_kit/berry_bush_full", "pallet_kit/hedge_full", "pallet_kit/grass_low", "pallet_kit/grass_tall", "pallet_kit/flowers_white", "pallet_kit/flowers_yellow"]
 	var path := model_path(id, String(opts.get("root", "")))
+	if authored_kit and opts.get("building_guide", false):
+		var guide := building_guide_path(id)
+		if ResourceLoader.exists(guide):
+			path = guide
 	var furnishing := String(opts.get("coast_detail",""))
 	if not furnishing.is_empty() and ResourceLoader.exists("res://assets/coast/" + furnishing + ".glb"):
 		path = "res://assets/coast/" + furnishing + ".glb"
@@ -434,6 +508,10 @@ static func place(parent: Node, id: String, pos: Vector3, opts: = {}) -> Node3D:
 		inst.global_position = pos
 		return inst
 	inst.name = id.get_file().validate_node_name()
+	if OS.has_feature("web"):
+		# Instances own the shared source until the last visible copy exits.
+		# Otherwise trimming an old town also evicts the next town's models.
+		inst.set_meta(&"_prop_source", packed)
 	parent.add_child(inst)
 	if not furnishing.is_empty():
 		inst.set_meta("coast_detail", furnishing)
@@ -761,10 +839,11 @@ static func _hull_collider(parent: Node, inst: Node3D, min_h: = 1.0, sink: Stati
 	for mi: MeshInstance3D in meshes(inst):
 		if mi.mesh == null:
 			continue
-		if not _hull_cache.has(mi.mesh):
+		var key := mi.mesh.get_instance_id()
+		if not _hull_cache.has(key):
 			var cv: ConvexPolygonShape3D = mi.mesh.create_convex_shape(true, true)
-			_hull_cache[mi.mesh] = cv.points if cv != null else PackedVector3Array()
-		for v: Vector3 in _hull_cache[mi.mesh]:
+			_hull_cache[key] = cv.points if cv != null else PackedVector3Array()
+		for v: Vector3 in _hull_cache[key]:
 			var w: = mi.global_transform * v
 			pts.append(Vector2(w.x, w.z))
 			y0 = minf(y0, w.y)

@@ -39,6 +39,8 @@ func _ready() -> void :
 	add_child(zone)
 	zone.body_entered.connect( func(body: Node):
 		if body.is_in_group("player"):
+			if until_flag == "night_prologue_done":
+				Game.show_night_path(false)
 			Analytics.track("blocked_exit_hit", {"wall": until_flag, "zone": SaveGame.location_name()}))
 
 

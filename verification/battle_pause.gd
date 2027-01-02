@@ -187,8 +187,11 @@ func _hits_and_switch() -> void:
 func _run() -> void:
 	# Hold the world scene while checkpoint dependencies load in headless mode.
 	var _world_scene = load("res://scenes/world/overworld.tscn")
-	if DisplayServer.get_name() != "headless":
-		printerr("Use --headless for offline battle checks.")
+	# The WebGL fixture runs in a disposable loopback browser profile.
+	var browser_fixture: bool = OS.has_feature("web") and "user://proof" in OS.get_cmdline_user_args() and \
+			JavaScriptBridge.get_interface("window").location.hostname == "127.0.0.1"
+	if DisplayServer.get_name() != "headless" and not browser_fixture:
+		printerr("Use --headless or the offline loopback browser fixture.")
 		quit(1)
 		return
 	game = root.get_node("Game")

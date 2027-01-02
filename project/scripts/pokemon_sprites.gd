@@ -42,11 +42,17 @@ static var _cache: = {}
 static var _preparing: = {}
 const CORE_ANIMS := ["Idle", "Walk", "Sleep", "Hop", "Fly", "Hover"]
 static var _full_loading := {}
+const WEB_SHEET_US := 4500
+static var _sheet_frame := -1
+static var _sheet_start := 0
 
 
 static func release_scene_cache() -> void:
 	_cache.clear()
+	_owners.clear()
 	_ui_cache.clear()
+	if OS.has_feature("web"):
+		_full_loading.clear()
 
 
 
@@ -55,9 +61,15 @@ static func release_scene_cache() -> void:
 
 static func trim(keep: Dictionary) -> int:
 	_owners.clear()
+	return trim_unowned(keep)
+
+
+static func trim_unowned(keep: Dictionary) -> int:
+	# Companions, transformed creatures and late spawns can acquire a sheet
+	# outside the map's encounter table. Do not drop other zones' claims.
 	var dropped: = 0
 	for k in _cache.keys():
-		if not keep.has(k) and not _preparing.has(k):
+		if not _owners.has(k) and not keep.has(k) and not _preparing.has(k) and not _full_loading.has(k):
 			_cache.erase(k)
 			dropped += 1
 	return dropped
@@ -85,16 +97,21 @@ static func release(owner: String, keep: Dictionary) -> int:
 			continue
 		if by.is_empty():
 			_owners.erase(k)
-			if not keep.has(k) and not _preparing.has(k) and _cache.erase(k):
+			if not keep.has(k) and not _preparing.has(k) and not _full_loading.has(k) and _cache.erase(k):
 				dropped += 1
 	return dropped
 
 
 
-static func party_keys(party: Array) -> Dictionary:
+static func party_keys(party: Array, bodies: Array = []) -> Dictionary:
 	var keep: = {}
 	for mon in party:
 		keep[_key(String(mon.species), bool(mon.shiny))] = true
+	for body in bodies:
+		if is_instance_valid(body):
+			keep[_key(body.look_species(), body.is_shiny())] = true
+			if body.mon != null:
+				keep[_key(body.mon.species, body.mon.shiny)] = true
 	return keep
 
 
@@ -111,17 +128,16 @@ static func slug(species: String) -> String:
 
 static func prepare_species(species: String, shiny: = false) -> Dictionary:
 	if _cache.has(_key(species, shiny)):
-		return _cache[_key(species, shiny)]
+		return spec(species, shiny)
 	var tree: = Engine.get_main_loop() as SceneTree
 	# The headless dummy renderer cannot register a batch of sprite
-	# textures from several loading threads at once. Keep its synchronous
-	# path identical to the single-threaded build.
+	# textures from several loading threads at once.
 	if Settings.mobile_web or tree == null or not OS.has_feature("threads") or DisplayServer.get_name() == "headless":
 		return spec(species, shiny)
 	while _preparing.has(_key(species, shiny)):
 		await tree.process_frame
 	if _cache.has(_key(species, shiny)):
-		return _cache[_key(species, shiny)]
+		return spec(species, shiny)
 	_preparing[_key(species, shiny)] = true
 	var paths: = _texture_paths(species, shiny)
 	var requested: Array[String] = []
@@ -176,6 +192,13 @@ static func _texture_paths(species: String, shiny: = false) -> Array[String]:
 
 
 static func spec(species: String, shiny: = false) -> Dictionary:
+	var data := _field_spec(species, shiny)
+	if not data.has("icon"):
+		_pack_sprites(data, data.dir, shiny)
+	return data
+
+
+static func _field_spec(species: String, shiny: = false) -> Dictionary:
 	if _cache.has(_key(species, shiny)):
 		return _cache[_key(species, shiny)]
 	var sp: = Dex.species(species)
@@ -210,7 +233,13 @@ static func spec(species: String, shiny: = false) -> Dictionary:
 		s = {"texture": tex2, "hframes": 2, "vframes": 4, "rows": DEFAULT_ROWS, "frames_per_row": 2, 
 			"pixel_size": PLACEHOLDER_PIXEL * float(sp.get("placeholder_scale", 1.0)), "offset_y": 16.0, "static": false, "faces": "left", "real": false, 
 			"visible_m": 1.0, "tint": Color(sp.get("placeholder_tint", "#ffffff"))}
-	_pack_sprites(s, dir, shiny)
+	# Overworld actors need an idle pose before appearing. Delay the UI
+	# strips until a portrait is requested. Preserve the original frame
+	# for species with no icon before PMD replaces the overworld sheet.
+	if OS.has_feature("web") and ResourceLoader.exists(_picked(dir, "icon.png", shiny)):
+		s["dir"] = dir
+	else:
+		_pack_sprites(s, dir, shiny)
 	_pack_pmd(s, (dir + "pmd_shiny/") if shiny and ResourceLoader.exists(dir + "pmd_shiny/anims.json") else (dir + "pmd/"))
 	_cache[_key(species, shiny)] = s
 	return s
@@ -226,15 +255,18 @@ static func _pack_pmd(s: Dictionary, pmd_dir: String) -> void :
 	if not raw is Dictionary:
 		return
 	var pmd: = {}
+	var web := OS.has_feature("web")
 	for name in raw:
 		var a: Dictionary = raw[name]
 		var path: = pmd_dir + String(a.file)
 		var tex: Texture2D = null
-		if name in CORE_ANIMS or ResourceLoader.has_cached(path):
+		if name == "Idle" or (not web and (name in CORE_ANIMS or ResourceLoader.has_cached(path))):
 			tex = load(path)
 			if tex == null:
 				continue
-		elif not ResourceLoader.exists(path):
+		# Export verification checks the targets. Avoid parsing each import
+		# again on the browser's main thread just to list available actions.
+		elif not (web and FileAccess.file_exists(path + ".import")) and not ResourceLoader.exists(path):
 			continue
 		var secs: Array = []
 		for t in a.durations:
@@ -279,11 +311,17 @@ static func pmd_anims() -> Dictionary:
 
 
 
+# Web builds have a single rendering thread. Fetch the exact pose needed
+# now without also reading every other move in the species' catalogue.
+static func action_ready(animation: Dictionary) -> bool:
+	return animation.texture != null or (OS.has_feature("web") and animation_texture(animation) != null)
+
+
 static func resolve_chain(species: String, chain: Array, shiny: = false) -> String:
-	var pmd: Dictionary = spec(species, shiny).get("pmd", {})
+	var pmd: Dictionary = _field_spec(species, shiny).get("pmd", {})
 	for name in chain:
 		if pmd.has(name):
-			if pmd[name].texture != null:
+			if action_ready(pmd[name]):
 				return String(name)
 			want_full(species, shiny)
 	return ""
@@ -291,7 +329,7 @@ static func resolve_chain(species: String, chain: Array, shiny: = false) -> Stri
 
 
 static func is_full(species: String, shiny: = false) -> bool:
-	for a in spec(species, shiny).get("pmd", {}).values():
+	for a in _field_spec(species, shiny).get("pmd", {}).values():
 		if a.texture == null:
 			return false
 	return true
@@ -309,10 +347,13 @@ static func want_full(species: String, shiny: = false) -> void :
 static func load_full(species: String, shiny: = false) -> void :
 	var k: = _key(species, shiny)
 	var tree: = Engine.get_main_loop() as SceneTree
+	if tree != null and OS.has_feature("web"):
+		await _load_web_actions(tree, k, _field_spec(species, shiny).get("pmd", {}))
+		return
 	while _full_loading.has(k) and tree != null:
 		await tree.process_frame
 	var missing: Array[String] = []
-	for a in spec(species, shiny).get("pmd", {}).values():
+	for a in _field_spec(species, shiny).get("pmd", {}).values():
 		if a.texture == null and not missing.has(String(a.path)):
 			missing.append(String(a.path))
 	if missing.is_empty():
@@ -330,15 +371,40 @@ static func load_full(species: String, shiny: = false) -> void :
 		if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_LOADED:
 			got[path] = ResourceLoader.load_threaded_get(path)
 
-	for a in spec(species, shiny).get("pmd", {}).values():
+	for a in _field_spec(species, shiny).get("pmd", {}).values():
 		if a.texture == null and got.has(String(a.path)):
 			a.texture = got[String(a.path)]
 	_full_loading.erase(k)
 
 
 
+# Both sides of a battle share the same per-frame budget. The first
+# request owns the load. Ending the battle can cancel an obsolete request
+# without clearing or repopulating a newer one for the same species.
+static func _load_web_actions(tree: SceneTree, key: String, pmd: Dictionary) -> void:
+	if _full_loading.has(key):
+		var pending = _full_loading[key]
+		while _full_loading.get(key) == pending:
+			await tree.process_frame
+		return
+	var request := RefCounted.new()
+	_full_loading[key] = request
+	for action in pmd.values():
+		if action.texture != null:
+			continue
+		while _sheet_frame == Engine.get_process_frames() and Time.get_ticks_usec() - _sheet_start >= WEB_SHEET_US:
+			await tree.process_frame
+			if _full_loading.get(key) != request:
+				return
+		if _sheet_frame != Engine.get_process_frames():
+			_sheet_frame = Engine.get_process_frames()
+			_sheet_start = Time.get_ticks_usec()
+		animation_texture(action)
+	_full_loading.erase(key)
+
+
 static func full_now(species: String, shiny: = false) -> Dictionary:
-	var pmd: Dictionary = spec(species, shiny).get("pmd", {})
+	var pmd: Dictionary = _field_spec(species, shiny).get("pmd", {})
 	for a in pmd.values():
 		if a.texture == null:
 			a.texture = load(String(a.path))
@@ -353,6 +419,8 @@ static func drop_full(keep: Dictionary) -> int:
 	for k in _cache:
 		if keep.has(k):
 			continue
+		if OS.has_feature("web"):
+			_full_loading.erase(k)
 		for name in _cache[k].get("pmd", {}):
 			var a: Dictionary = _cache[k].pmd[name]
 			if a.texture != null and not name in CORE_ANIMS:
@@ -387,7 +455,7 @@ static func _metric_rect(slug_id: String, key: String) -> Rect2i:
 static func footprint_m(species: String) -> float:
 	if _footprint_cache.has(species):
 		return _footprint_cache[species]
-	var s: = spec(species)
+	var s: = _field_spec(species)
 	var w: = 0.0
 	if bool(s.get("real", false)):
 
@@ -691,7 +759,7 @@ static func apply_look(sprite: Sprite3D, s: Dictionary) -> Dictionary:
 
 
 static func apply(sprite: Sprite3D, species: String, shiny: = false) -> Dictionary:
-	return apply_look(sprite, spec(species, shiny))
+	return apply_look(sprite, _field_spec(species, shiny))
 
 
 
@@ -724,7 +792,7 @@ static func pmd_ui(species: String, shiny: = false) -> Dictionary:
 	var ck: = _key(species, shiny)
 	if _ui_cache.has(ck):
 		return _ui_cache[ck]
-	var pmd: Dictionary = spec(species, shiny).get("pmd", {})
+	var pmd: Dictionary = _field_spec(species, shiny).get("pmd", {})
 	var name: = "Walk" if pmd.has("Walk") else ("Idle" if pmd.has("Idle") else "")
 	var d: = {}
 	if name != "":

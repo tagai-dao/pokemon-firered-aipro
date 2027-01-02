@@ -398,6 +398,12 @@ func focus_follow(t: Node3D, frame_with: Node3D = null) -> void :
 
 
 func _process(delta: float) -> void :
+	if Transitions.terrain_focus.is_finite():
+		# The player remains in the old zone until all destination collisions
+		# are ready. Only the hidden camera follows the incremental builder.
+		global_position = Transitions.terrain_focus
+		_apply(delta)
+		return
 	var focus: = global_position
 	var want: = _base_dist()
 	var zooming: = false
@@ -745,8 +751,6 @@ func _fade_buildings(delta: float) -> void :
 	var f: = global_position
 
 	var radius: = maxf(FADE_RADIUS, camera.global_position.distance_to(f) + 4.0)
-	for n in Props.faders_near(f, radius):
-		_fading[n] = true
 	var eye: = camera.global_position
 	var at: = target.global_position if is_instance_valid(target) else f
 	_make_room(eye,at)
@@ -765,6 +769,13 @@ func _fade_buildings(delta: float) -> void :
 				# Bridge the gap while the pair crosses a narrow foreground prop.
 				if buddy.global_position.distance_squared_to(at) <= 9.0:
 					sight_points.append(at.lerp(buddy.global_position, 0.5) + Vector3.UP * 0.9)
+	# Query solid trees only in cells touched by a sight line. Keep the
+	# previous frame's hidden trees until they have been restored below.
+	var sight := Rect2(Vector2(eye.x, eye.z), Vector2.ZERO)
+	for point in sight_points:
+		sight = sight.expand(Vector2(point.x, point.z))
+	for n in Props.faders_near(f, radius, sight.grow(0.01)):
+		_fading[n] = true
 	RenderingServer.global_shader_parameter_set("meadow_center", at)
 	RenderingServer.global_shader_parameter_set("meadow_friend", closest_friend)
 	for n in _fading.keys():
@@ -796,7 +807,8 @@ func _fade_buildings(delta: float) -> void :
 				if prop_box.intersects_segment(eye, point) != null:
 					overlaps = true
 					break
-			n.visible = not overlaps
+			if n.visible == overlaps:
+				n.visible = not overlaps
 			if not overlaps:
 				_fading.erase(n)
 			continue
@@ -807,7 +819,8 @@ func _fade_buildings(delta: float) -> void :
 				var inv_tree := tree_mesh.global_transform.affine_inverse()
 				var local_eye := inv_tree * eye
 				# World-space clearance for shoulders and near plane, with hysteresis on exit.
-				var hidden := tree_mesh.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+				var current_shadow := tree_mesh.cast_shadow
+				var hidden := current_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 				var margin := 0.55 if hidden else 0.34
 				var scales := tree_mesh.global_basis.get_scale().abs()
 				var box := tree_mesh.get_aabb().grow(margin / maxf(0.001, scales[scales.min_axis_index()]))
@@ -816,10 +829,13 @@ func _fade_buildings(delta: float) -> void :
 					if blocked or box.intersects_segment(local_eye, inv_tree * point) != null:
 						blocked = true
 						break
+				# Avoid resubmitting shadow state for every nearby tree every frame.
 				if blocked:
-					tree_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+					if not hidden:
+						tree_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 					continue
-				tree_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+				if current_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_ON:
+					tree_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 			_fading.erase(n)
 			continue
 		var want: = _fade_target(n, f)
@@ -1011,7 +1027,7 @@ func _apply(delta: = 1.0 / 60.0) -> void :
 	if not dialog_active and _dialog_shot < 0.005:
 		_dialog_shot = 0.0
 	var follow_player := not _in_battle() and not _flat_camera() and is_instance_valid(target) \
-		and target.is_in_group("player") and not Game.biking and (not Game.is_busy() or dialog_active or get_tree().has_group("raised_watch"))
+		and target.is_in_group("player") and not Game.biking and (not Game.is_busy(Transitions.preview_field) or dialog_active or get_tree().has_group("raised_watch"))
 	var zone := Game.event_zone(target) if follow_player else ""
 	var mounted: bool = follow_player and target.riding_slot() >= 0
 	var flying: bool = mounted and target.is_flying()
@@ -1028,7 +1044,11 @@ func _apply(delta: = 1.0 / 60.0) -> void :
 		route_shot = is_instance_valid(target) and target.is_in_group("player") and not _flat_camera() and not _in_battle() and not Battle.in_battle and not _fixed
 	# Ease from the two-shot into the close camera instead of completing
 	# most of the dolly on the first two frames of player control.
-	if _return_age < 1.0 and gallery and route_shot:
+	if Transitions.preview_field and route_shot and not at_home:
+		# The elevated transition camera misses the horizon and its shaders.
+		# Select the same view the first playable frame will use.
+		_trail_shot = 1.0
+	elif _return_age < 1.0 and gallery and route_shot:
 		_trail_shot = smoothstep(.0, .773, _return_age)
 	else:
 		_trail_shot = lerpf(_trail_shot, 1.0 if route_shot else 0.0, 1.0 - exp(-(10.5 if at_home else 4.5) * delta))
@@ -1037,7 +1057,7 @@ func _apply(delta: = 1.0 / 60.0) -> void :
 	_saddle_shot = lerpf(_saddle_shot, float(rider_view), 1.0 - exp(-6.8 * delta))
 	if _saddle_shot < .0009: _saddle_shot = 0.
 	# Panoramic yaw orbit via [ / ] or right-mouse drag (avoids conflicting with E Pokemon hotkey).
-	if route_shot and not _in_battle() and not dialog_active:
+	if route_shot and not _in_battle() and not dialog_active and not Transitions.preview_field:
 		var yaw_input := 0.0
 		if Input.is_key_pressed(KEY_BRACKETLEFT):
 			yaw_input -= 1.0

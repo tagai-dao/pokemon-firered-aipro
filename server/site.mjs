@@ -40,13 +40,31 @@ button.secondary{background:transparent;color:#fff;text-decoration:underline}
 @media(pointer:coarse){#start .keyboard{display:none}}
 `;
 
-const logoutScript = `
+const titleRequests = `
+// The title disables input while requesting login. Keep the timer through
+// the JSON read so a stalled response body also releases the menu.
+async function titleRequest(path, options, readBody = true) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), path === '/api/session?profile=1' ? 46000 : 20000);
+    try {
+        const response = await fetch(path, {...options, signal:controller.signal});
+        const data = readBody && response.ok && response.status !== 202 ? await response.json() : null;
+        return {ok:response.ok, status:response.status, data};
+    } finally {
+        clearTimeout(timer);
+    }
+}
+async function post(path, body) {
+    const res = await titleRequest(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+    if (!res.ok) throw Error('Request failed');
+    return res.data;
+}
 async function logoutGame() {
     if (!confirm('退出当前游戏账号？')) return;
     try {
         window.aiproFlushCheckpoint?.();
         await window.aiproFinishUploads?.();
-        const result = await fetch('/auth/logout', {method:'POST'});
+        const result = await titleRequest('/auth/logout', {method:'POST'}, false);
         if (!result.ok) throw Error();
         localStorage.removeItem('aipro-app-login-until');
         location.replace('/');
@@ -55,7 +73,7 @@ async function logoutGame() {
 `;
 
 export const script = `
-${logoutScript}
+${titleRequests}
 const gamePath = document.body.dataset.gamePath;
 const code = new URLSearchParams(location.hash.slice(1)).get('code');
 const start = document.getElementById('start');
@@ -88,13 +106,13 @@ async function checkAppLogin() {
     }
     checking = true;
     try {
-        const response = await fetch('/auth/app-finish', {method: 'POST'});
+        const response = await titleRequest('/auth/app-finish', {method: 'POST'});
         if (response.status === 410) {
             pendingUntil(0);
             openLogin.hidden = true;
             showTitle('登录已过期，请重新选择游戏模式。');
         } else if (response.ok && response.status !== 202) {
-            const {action} = await response.json();
+            const {action} = response.data;
             pendingUntil(0);
             launch(action);
         }
@@ -124,13 +142,13 @@ async function showSaveSummary() {
     const button = choices[0];
     button.textContent = '继续游戏';
     try {
-        const session = await fetch('/api/session', {cache:'no-store'});
+        const session = await titleRequest('/api/session', {cache:'no-store'});
         if (!session.ok) return;
-        const {player} = await session.json();
+        const {player} = session.data;
         if (!player) return;
-        const response = await fetch('/api/saves?action=list&account=' + encodeURIComponent(player), {cache:'no-store'});
+        const response = await titleRequest('/api/saves?action=list&account=' + encodeURIComponent(player), {cache:'no-store'});
         if (!response.ok) return;
-        const {slots} = await response.json();
+        const {slots} = response.data;
         let summary = slots.length === 1 ? slots[0] : null;
         let source = '云端';
         try {
@@ -164,11 +182,6 @@ function launch(action, checkout) {
     }
     location.replace(gamePath + (['cloud', 'trial', 'collection'].includes(action) ? '?title=1' : '') + '#' + new URLSearchParams({play: action}));
 }
-async function post(path, body) {
-    const res = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
-    if (!res.ok) throw Error('Request failed');
-    return res.json();
-}
 async function choose(action) {
     if (busy) return;
     if (action === 'settings') {
@@ -179,10 +192,10 @@ async function choose(action) {
         wallet.hidden = true;
         account.textContent = '正在读取当前账号…';
         try {
-            const result = await fetch('/api/session?profile=1', {cache:'no-store'});
+            const result = await titleRequest('/api/session?profile=1', {cache:'no-store'});
             if (result.status === 401) { location.replace('/'); return; }
             if (!result.ok) throw Error();
-            const {address, displayName, profileNeedsLogin} = await result.json();
+            const {address, displayName, profileNeedsLogin} = result.data;
             account.textContent = displayName ? 'TagAI 账户：' + displayName : profileNeedsLogin ? '重新登录后可查看 TagAI 账户名称' : '暂时无法显示 TagAI 账户名称';
             if (address) {
                 wallet.textContent = '当前钱包 ' + address.slice(0,6) + '…' + address.slice(-6);
@@ -248,13 +261,15 @@ if (code) {
     start.textContent = location.pathname === '/wallet' ? '使用 TagAI 登录并打开钱包' : '使用 TagAI 登录并验证购买钱包';
     status.textContent = '请使用与游戏相同的 TagAI 账号。';
 } else {
-    if (installed && pendingUntil()) void checkAppLogin();
-    else showTitle();
+    if (installed && pendingUntil()) {
+        showTitle('正在确认登录，可返回游戏或重新登录。');
+        void checkAppLogin();
+    } else showTitle();
 }
 `;
 
 export const gameLogin = `
-${logoutScript}
+${titleRequests}
 window.aiproLogout = logoutGame;
 const action = new URLSearchParams(location.hash.slice(1)).get('play');
 if (['new_game', 'continue', 'cloud', 'trial', 'collection', 'pvp'].includes(action)) {
@@ -263,11 +278,7 @@ if (['new_game', 'continue', 'cloud', 'trial', 'collection', 'pvp'].includes(act
 }
 window.aiproLogin = async (action, onFailure) => {
     try {
-        const res = await fetch('/auth/start', {
-            method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action}),
-        });
-        if (!res.ok) throw Error('Login request failed');
-        const {login, authenticated} = await res.json();
+        const {login, authenticated} = await post('/auth/start', {action});
         if (authenticated) { location.hash = "play=" + encodeURIComponent(action); location.reload(); }
         else if (login) location.assign(login);
         else throw Error("Login unavailable");

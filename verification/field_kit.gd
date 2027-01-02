@@ -36,6 +36,11 @@ func _run() -> void:
 		game.flags["aipro_preview_trainer"] = "chase"
 	elif args.has("elaine"):
 		game.state.player_gender = "green"
+	# Keep the dummy renderer's texture registration on the main thread
+	# while loading-screen text is drawn. The browser uses the normal path.
+	var _world: PackedScene
+	if DisplayServer.get_name() == "headless":
+		_world = load("res://scenes/world/overworld.tscn")
 	await preview._run("coast")
 	player = game.get_player()
 	_check(player != null and game.party.size()==6,"six party members")

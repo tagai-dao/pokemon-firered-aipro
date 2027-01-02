@@ -152,12 +152,14 @@ class Leaf:
 	var grow: = 0.0
 	var pending_lift: = false
 	var delay: = 0.0
+	var rest_slot := -1
 
 
 
 	func begin_air(from: Vector3, to: Vector3, dur_s: float, arc_h: float, swirl_a: float, 
 			side_v: Vector3, ph: float) -> void :
 		state = State.AIR
+		rest_slot = -1
 		start = from
 		land = to
 		pos = from
@@ -200,6 +202,10 @@ var _piles: = {}
 var _im: ImmediateMesh
 var _lines: MeshInstance3D
 var _leaf_mm: Array = []
+# Four small palettes share the same six MultiMeshes. Retain the materials
+# for the life of this scene so every crossing doesn't delete and recompile
+# the lit or unlit leaf shader.
+var _leaf_materials := {}
 var _leaf_scale: = LEAF_SIZE
 var _buckets: = [0, 0, 0, 0, 0, 0]
 var _theme_id: = ""
@@ -222,6 +228,9 @@ func _ready() -> void :
 func _exit_tree() -> void :
 	_clear()
 
+
+func streak_material() -> Material:
+	return _lines.material_override
 
 
 func _line_material() -> StandardMaterial3D:
@@ -330,7 +339,8 @@ func _spawn_at(origin: Vector3, w: Node) -> void :
 
 
 func _draw() -> void :
-	_im.clear_surfaces()
+	if _im.get_surface_count() > 0:
+		_im.clear_surfaces()
 	if _streaks.is_empty():
 		return
 	var cam: = _camera_pos()
@@ -415,14 +425,35 @@ func _clear() -> void :
 
 
 func _build_leaf_meshes(theme_id: String) -> void :
-	for n in _leaf_mm:
-		if is_instance_valid(n):
-			n.queue_free()
-	_leaf_mm.clear()
+	_hide_leaves()
 	_theme_id = theme_id
 	_leaf_scale = 0.18 if theme_id == "leaf_pallet" else (PETAL_SIZE if theme_id == "petal_pink" else LEAF_SIZE)
-	var quad: = QuadMesh.new()
-	quad.size = Vector2.ONE
+	if not _leaf_materials.has(theme_id):
+		_leaf_materials[theme_id] = _make_leaf_materials(theme_id)
+	var materials: Array = _leaf_materials[theme_id]
+	if _leaf_mm.size() < materials.size():
+		var quad := QuadMesh.new()
+		quad.size = Vector2.ONE
+		while _leaf_mm.size() < materials.size():
+			var mm := MultiMesh.new()
+			mm.transform_format = MultiMesh.TRANSFORM_3D
+			mm.use_colors = true
+			mm.mesh = quad
+			mm.instance_count = LEAF_CAP
+			mm.visible_instance_count = 0
+			var mi := MultiMeshInstance3D.new()
+			mi.multimesh = mm
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(mi)
+			_leaf_mm.append(mi)
+	for i in _leaf_mm.size():
+		_leaf_mm[i].visible = i < materials.size()
+		if i < materials.size():
+			_leaf_mm[i].material_override = materials[i]
+
+
+func _make_leaf_materials(theme_id: String) -> Array:
+	var materials := []
 	for v in 3:
 		var strip: Texture2D = load("res://assets/textures/fx/%s_%d.png" % [theme_id, v])
 		if strip == null:
@@ -445,18 +476,8 @@ func _build_leaf_meshes(theme_id: String) -> void :
 			m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 			m.vertex_color_use_as_albedo = true
 			m.cull_mode = BaseMaterial3D.CULL_DISABLED
-			var mm: = MultiMesh.new()
-			mm.transform_format = MultiMesh.TRANSFORM_3D
-			mm.use_colors = true
-			mm.mesh = quad
-			mm.instance_count = LEAF_CAP
-			mm.visible_instance_count = 0
-			var mi: = MultiMeshInstance3D.new()
-			mi.multimesh = mm
-			mi.material_override = m
-			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			add_child(mi)
-			_leaf_mm.append(mi)
+			materials.append(m)
+	return materials
 
 
 func _hide_leaves() -> void :
@@ -480,7 +501,8 @@ func _update_piles(delta: float, g: float, high: bool, w: Node) -> void :
 		if Vector2(p.anchor.x - focus.x, p.anchor.z - focus.z).length() > SEED_RADIUS + PILE_CELL:
 			_piles.erase(key)
 
-	if _piles.size() < MAX_PILES:
+	var limit := 4 if OS.has_feature("web") and not high else MAX_PILES
+	if _piles.size() < limit:
 		var cells: Array = []
 		for dz in range( - reach, reach + 1):
 			for dx in range( - reach, reach + 1):
@@ -493,7 +515,7 @@ func _update_piles(delta: float, g: float, high: bool, w: Node) -> void :
 					cells.append([dist, key, center])
 		cells.sort_custom( func(a, b): return a[0] < b[0])
 		for c in cells:
-			if _piles.size() >= MAX_PILES:
+			if _piles.size() >= limit:
 				break
 			var pile: = _try_seed(c[1], c[2], focus)
 			if pile != null:
@@ -623,16 +645,30 @@ func _render_leaves() -> void :
 		_buckets[i] = 0
 	for key in _piles:
 		var pile: Pile = _piles[key]
-		for leaf in pile.leaves:
-			if leaf.pos.distance_squared_to(eye)<2.89:continue
-			var b: int = leaf.variant * 2 + _leaf_frame(leaf)
-			if b >= _leaf_mm.size() or _buckets[b] >= LEAF_CAP:
+		for leaf: Leaf in pile.leaves:
+			if leaf.pos.distance_squared_to(eye) < 2.89:
+				leaf.rest_slot = -1
 				continue
-			_leaf_mm[b].multimesh.set_instance_transform(_buckets[b], _leaf_xform(leaf))
-			_leaf_mm[b].multimesh.set_instance_color(_buckets[b], Color(leaf.tint, leaf.tint, leaf.tint))
+			var frame := _leaf_frame(leaf)
+			var b: int = leaf.variant * 2 + frame
+			if b >= _leaf_mm.size() or _buckets[b] >= LEAF_CAP:
+				leaf.rest_slot = -1
+				continue
+			var index: int = _buckets[b]
 			_buckets[b] += 1
+			# At rest the transform and tint are unchanged until another
+			# animation frame or a nearby leaf reshuffles the draw order.
+			var slot := b * LEAF_CAP + index
+			var still := leaf.state == Leaf.State.REST and leaf.grow >= 1.0
+			if still and leaf.rest_slot == slot:
+				continue
+			leaf.rest_slot = slot if still else -1
+			var mesh: MultiMesh = _leaf_mm[b].multimesh
+			mesh.set_instance_transform(index, _leaf_xform(leaf, frame))
+			mesh.set_instance_color(index, Color(leaf.tint, leaf.tint, leaf.tint))
 	for i in _leaf_mm.size():
-		_leaf_mm[i].multimesh.visible_instance_count = _buckets[i]
+		if _leaf_mm[i].multimesh.visible_instance_count != _buckets[i]:
+			_leaf_mm[i].multimesh.visible_instance_count = _buckets[i]
 
 
 
@@ -641,7 +677,7 @@ func _leaf_frame(leaf: Leaf) -> int:
 	return int(leaf.t * hz + leaf.phase) % 2
 
 
-func _leaf_xform(leaf: Leaf) -> Transform3D:
+func _leaf_xform(leaf: Leaf, frame: int) -> Transform3D:
 	var s: = _leaf_scale * maxf(leaf.grow, 0.001)
 	var basis: Basis
 	if leaf.state == Leaf.State.AIR:
@@ -650,7 +686,7 @@ func _leaf_xform(leaf: Leaf) -> Transform3D:
 	else:
 
 		basis = Basis(Vector3.UP, leaf.yaw) * Basis(Vector3.RIGHT, leaf.tilt)
-	var flip: = -1.0 if _leaf_frame(leaf) == 1 else 1.0
+	var flip: = -1.0 if frame == 1 else 1.0
 	basis = basis.scaled(Vector3(s * flip, s, s))
 	return Transform3D(basis, leaf.pos)
 

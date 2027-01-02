@@ -404,7 +404,7 @@ func badge_texture(mon: RefCounted) -> Texture2D:
 		if not WebRegion.mounted.has(part) and WebRegion.available(part):
 			if _badge_request != part:
 				_badge_request = part
-				WebRegion.ensure(part)
+				WebRegion.ensure(part, true)
 			return null
 		full_body = true
 		pose_facing = Vector3(-0.12, 0, 1) if species != "Gyarados" else Vector3(1, 0, 0.4)

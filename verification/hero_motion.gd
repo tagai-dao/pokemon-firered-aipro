@@ -249,4 +249,5 @@ func _run() -> void:
 	_key(KEY_LEFT, false)
 	await _leg("brake", Vector3.LEFT, &"Idle", 42)
 	print("HERO motion failures=", failures)
+	await preload("compact.gd").settle(self)
 	quit(1 if failures else 0)

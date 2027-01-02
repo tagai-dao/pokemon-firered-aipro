@@ -538,6 +538,12 @@ func _ready() -> void :
 		return
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	reset_physics_interpolation.call_deferred()
+	# apply_species() attaches the model. Register first so the browser
+	# also staggers a herd whose models have already been downloaded.
+	if trainer_owned:
+		add_to_group("npc")
+	elif is_wild:
+		add_to_group("wild")
 	combat = Combatant.new(self)
 	if mon:
 		species = mon.species
@@ -551,10 +557,8 @@ func _ready() -> void :
 	_wander_to = _home
 	_strafe = 1.0 if randf() < 0.5 else -1.0
 	if trainer_owned:
-		add_to_group("npc")
 		label.modulate = Color(1.0, 0.9, 0.6)
 	elif is_wild:
-		add_to_group("wild")
 		var plate_layer: = CanvasLayer.new()
 		plate_layer.name = "WildNameplate"
 		plate_layer.layer = 0
@@ -1308,7 +1312,7 @@ func style_a_attack(dir: Vector3, stop: float) -> void :
 func _play_pin_pose(pin: Dictionary) -> void :
 	var name: = String(pin.get("atk_pose", ""))
 	var a: Dictionary = _pmd().get(name, {})
-	if name == "" or a.is_empty() or a.texture == null:
+	if name == "" or a.is_empty() or not PokemonSprites.action_ready(a):
 		return
 	var frames: = maxi(int(a.get("frames", 1)), 1)
 	var frame: = clampi(int(float(pin.get("atk_phase", 0.55)) * float(frames)), 0, frames - 1)
@@ -4514,7 +4518,7 @@ func _pmd_play(name: String, oneshot: bool, hold: = -1, hold_dash: = false, hold
 	var a: Dictionary = _pmd().get(name, {})
 	if a.is_empty():
 		return
-	if a.texture == null:
+	if not PokemonSprites.action_ready(a):
 		PokemonSprites.want_full(look_species(), is_shiny())
 		return
 	_pmd_anim = name

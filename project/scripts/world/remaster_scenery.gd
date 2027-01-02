@@ -490,6 +490,32 @@ static func _replace(inst: Node3D) -> Node3D:
 	return pivot
 
 
+static func _shape_tree(mi: MeshInstance3D, origin: Vector3, width: float, height: float, shrub: bool) -> void:
+	mi.mesh = _tree_mesh(shrub, posmod(hash(origin), LEAF_COLORS.size()))
+	mi.scale = Vector3(width, height, width)
+
+
+# These tree lines use a single walk-through billboard as a sizing guide.
+# Keep the same rotated bounds, visible mesh, camera fade and leaf source.
+static func place_passable_hedge(parent: Node3D, origin: Vector3, card: AABB, size: float, yaw: float) -> void:
+	var basis := Basis(Vector3.UP, deg_to_rad(yaw)).scaled(Vector3.ONE * size)
+	var bounds := Transform3D(basis, origin) * card
+	var width := maxf(bounds.size.x, bounds.size.z)
+	var tree := MeshInstance3D.new()
+	tree.name = "bush_tall"
+	tree.visibility_range_end = 105.0
+	parent.add_child(tree)
+	tree.global_position = origin
+	_shape_tree(tree, origin, width, maxf(bounds.size.y, 0.36), false)
+	tree.set_meta("geoms", [tree])
+	tree.set_meta("solid_tree", tree)
+	tree.add_to_group("leaf_source")
+	var center := bounds.get_center()
+	var rect := Rect2(Vector2(center.x, center.z) - Vector2.ONE * width * 0.5, Vector2.ONE * width)
+	tree.set_meta("rect", rect)
+	Props.register_fader(tree, rect)
+
+
 static func replace_nature(inst: Node3D, kind: String, origin: Vector3, zone:String="") -> void:
 	var bounds := Props.bounds(inst)
 	var pivot := _replace(inst)
@@ -511,8 +537,7 @@ static func replace_nature(inst: Node3D, kind: String, origin: Vector3, zone:Str
 	else:
 		if kind == "tree":
 			inst.set_meta("solid_tree", mi)
-		mi.mesh = _tree_mesh(kind == "shrub", posmod(hash(origin), LEAF_COLORS.size()))
-		mi.scale = Vector3(width, height, width)
+		_shape_tree(mi, origin, width, height, kind == "shrub")
 	mi.visibility_range_end = 105.0
 	pivot.add_child(mi)
 	inst.set_meta("geoms", [mi])

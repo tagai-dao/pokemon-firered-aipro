@@ -135,7 +135,7 @@ func _ready() -> void :
 			_gate.list.active = true)
 	add_child(_options)
 
-	if Prewarm.wanted() and not _staged_web():
+	if Prewarm.wanted() and not OS.has_feature("web"):
 		_loading = PkLoadingScript.new()
 		_loading.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_loading.z_index = 100
@@ -942,14 +942,16 @@ func _wait_for_web_world() -> void:
 	if not _staged_web() or OS.get_meta(&"aipro_world_loaded", false):
 		return
 	state = S.BUSY
-	JavaScriptBridge.get_interface("window").aiproRequireWorld()
-	while not (JavaScriptBridge.get_interface("window").aiproWorldReady == true):
+	add_to_group("web_world_loading")
+	var window := JavaScriptBridge.get_interface("window")
+	window.aiproRequireWorld()
+	while is_inside_tree() and not OS.get_meta(&"aipro_world_loaded", false):
+		if window.aiproWorldReady == true:
+			if ProjectSettings.load_resource_pack("/index-world.pck", false):
+				OS.set_meta(&"aipro_world_loaded", true)
+				window.aiproWorldMounted()
+				break
+			# Retry downloads replace the failed pack in place, preserving the selected save.
+			window.aiproWorldMountFailed()
 		await get_tree().process_frame
-	if ProjectSettings.load_resource_pack("/index-world.pck", false):
-		OS.set_meta(&"aipro_world_loaded", true)
-		JavaScriptBridge.get_interface("window").aiproWorldMounted()
-	else:
-		JavaScriptBridge.get_interface("window").aiproWorldMountFailed()
-		# Keep the transition paused while the player retries with the full pack.
-		while is_inside_tree():
-			await get_tree().process_frame
+	remove_from_group("web_world_loading")

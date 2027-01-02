@@ -103,14 +103,19 @@ static func _sort(data: Dictionary) -> Dictionary:
 		if plant.get("wall_cover", false): stats.bushes += 1
 	for key in groups:
 		groups[key]["buffer"] = PackedFloat32Array(groups[key].rows)
+		groups[key].erase("rows")
 	return {"groups": groups, "stats": stats}
 
 
 
 func build(prop_root: Node3D, data: Dictionary, tick: = Callable(), off_thread: = Callable()) -> void :
-	var sorted: = {}
+	var sorted: Dictionary = data.get("foliage_draw", {})
+	data.erase("foliage_draw")
 	var coastal_road:bool=data.get("id","") in preload("res://scripts/coast/littoral.gd").ROADS
 	if data.get("id","") in preload("res://scripts/coast/districts.gd").GREEN:
+		if not sorted.is_empty():
+			count = await Meadow.display(self, sorted, tick)
+			return
 		var mobile := Settings.mobile_web
 		if off_thread.is_valid():
 			if not await off_thread.call(func() -> void: sorted.merge(Meadow.sample(data, mobile))):
@@ -119,10 +124,11 @@ func build(prop_root: Node3D, data: Dictionary, tick: = Callable(), off_thread: 
 			sorted = Meadow.sample(data,mobile)
 		count = await Meadow.display(self,sorted,tick)
 		return
-	if off_thread.is_valid():
-		if not await off_thread.call( func() -> void : sorted.merge(_sort(data))): return
-	else:
-		sorted = _sort(data)
+	if sorted.is_empty():
+		if off_thread.is_valid():
+			if not await off_thread.call( func() -> void : sorted.merge(_sort(data))): return
+		else:
+			sorted = _sort(data)
 	var groups: Dictionary = sorted.groups
 	set_meta("flower_sprites", sorted.stats.flowers)
 	set_meta("planter_flower_sprites", sorted.stats.planter)

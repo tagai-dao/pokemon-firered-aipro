@@ -17,6 +17,15 @@ var pending_point: = Vector3.INF
 var pending_facing: = 0
 
 var _transitioning: = false
+# Render the arrival with the actual field camera while the fade still
+# covers it. Controls, encounters and story triggers stay locked as usual.
+var preview_field := false
+var terrain_focus := Vector3.INF
+# Keep the shared shader resources alive across doors, without retaining
+# textures, cameras or a reference to any particular map.
+var _field_shaders: Array[Shader] = []
+var _field_normal: StandardMaterial3D
+var _field_wind: Material
 
 var _fader: ColorRect
 var _loading: Control
@@ -31,6 +40,13 @@ func _ready() -> void :
 
 func busy() -> bool:
 	return _transitioning
+
+
+# Stream far-away scenery under the black fade. Rendering the whole town
+# for the first time after placement compiles every new material in one frame.
+func preview_terrain(at: Vector3) -> void:
+	if OS.has_feature("web") and _transitioning and _fader.modulate.a >= 0.99:
+		terrain_focus = at
 
 
 func _build_fader() -> void :
@@ -65,6 +81,11 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3, 
 	var _p1_all: = Time.get_ticks_usec()
 	P1Prof.note("go_to %s spawn=%s BEGIN" % [_p1_tag, spawn])
 	_transitioning = true
+	preview_field = false
+	terrain_focus = Vector3.INF
+	var browser := JavaScriptBridge.get_interface("window") if OS.has_feature("web") else null
+	if browser and browser.aiproArrival != null:
+		browser.aiproArrival(true)
 	Game.moments_playing(false)
 	if OS.has_feature("web") and not pending_point.is_finite():
 		if scene_path == "res://scenes/world/overworld.tscn" and FileAccess.file_exists("res://data/world.json"):
@@ -93,8 +114,6 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3, 
 		# Draw together with the fade, before the single-threaded web scene load.
 		_loading.begin()
 		_loading.visible = true
-		if JavaScriptBridge.get_interface("window").aiproArrival != null:
-			JavaScriptBridge.get_interface("window").aiproArrival(true)
 	if fade_time > 0.0:
 		var _p1_fade: = Time.get_ticks_usec()
 		await fade(1.0, fade_time)
@@ -156,8 +175,11 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3, 
 	if streamer:
 		_loading.stage(0.5)
 		pending_spawn = await streamer.prepare(pending_spawn, _loading.stage)
+		terrain_focus = Vector3.INF
 	P1Prof.span("go_to %s streamer.prepare" % _p1_tag, Time.get_ticks_usec() - _p1_prep)
-	_loading.stage(1.0)
+	var warm_field := entering_world and streamer != null and _field_shaders.is_empty()
+	if not warm_field:
+		_loading.stage(1.0)
 
 
 	var cs: = get_tree().current_scene
@@ -167,6 +189,7 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3, 
 	p = Game.get_player()
 	if p:
 		p.controls_enabled = false
+		preview_field = OS.has_feature("web") and streamer != null and fade_time > 0.0
 		place_player(p)
 		snap_arrival_hooks()
 		for i in out_idx:
@@ -187,6 +210,9 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3, 
 
 
 	await _warm_black(fade_time > 0.0)
+	if warm_field:
+		await _warm_field_shaders()
+		_loading.stage(1.0)
 	await _loading_hold()
 	if fade_time > 0.0:
 		var _p1_fin: = Time.get_ticks_usec()
@@ -195,11 +221,11 @@ func go_to(scene_path: String, spawn: String, force: = false, fade_time: = 0.3, 
 	_loading.end()
 	if is_instance_valid(p):
 		Game.moments_playing(true)
-	if entering_world:
-		if JavaScriptBridge.get_interface("window").aiproArrival != null:
-			JavaScriptBridge.get_interface("window").aiproArrival(false)
+	if browser and browser.aiproArrival != null:
+		browser.aiproArrival(false)
 	if p and not Game.cutscene:
 		p.controls_enabled = true
+	preview_field = false
 	_transitioning = false
 	P1Prof.span("go_to %s TOTAL (fades included)" % _p1_tag, Time.get_ticks_usec() - _p1_all)
 	if DisplayServer.get_name() != "headless":
@@ -279,6 +305,86 @@ func _warm_black(hold: bool) -> void :
 	var _p1: = Time.get_ticks_usec()
 	await RenderingServer.frame_post_draw
 	P1Prof.span("go_to warm 1 frame", Time.get_ticks_usec() - _p1)
+
+
+# The nearest-filtered wild mark, the linear-filtered condition badge and
+# its text each need a separate WebGL program, even with the same texture.
+# One tiny draw per frame primes Godot's billboard variants before play.
+func _warm_field_marks(camera: Camera3D) -> void:
+	var texture := ImageTexture.create_from_image(Image.create(1, 1, false, Image.FORMAT_RGBA8))
+	for filter in [BaseMaterial3D.TEXTURE_FILTER_NEAREST, BaseMaterial3D.TEXTURE_FILTER_LINEAR]:
+		if not is_instance_valid(camera) or _fader.modulate.a < 0.99:
+			return
+		var sprite := Sprite3D.new()
+		sprite.texture = texture
+		sprite.texture_filter = filter
+		sprite.pixel_size = 0.0001
+		sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		sprite.no_depth_test = true
+		sprite.position.z = -0.5
+		camera.add_child(sprite)
+		await RenderingServer.frame_post_draw
+		if is_instance_valid(sprite):
+			sprite.free()
+	if not is_instance_valid(camera) or _fader.modulate.a < 0.99:
+		return
+	var label := Label3D.new()
+	label.text = "!"
+	label.pixel_size = 0.0001
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.no_depth_test = true
+	label.position.z = -0.5
+	camera.add_child(label)
+	await RenderingServer.frame_post_draw
+	if is_instance_valid(label):
+		label.free()
+
+
+# WebGL compiles these programs synchronously the first time a town comes
+# into view. A tiny surface in the actual field camera uses the same fog,
+# lighting and 3D scaling as play. Draw it only under a fully opaque fade.
+func _warm_field_shaders() -> void:
+	var camera := get_viewport().get_camera_3d()
+	if not camera or _fader.modulate.a < 0.99:
+		return
+	var started := Time.get_ticks_usec()
+	var surface := MeshInstance3D.new()
+	surface.mesh = QuadMesh.new()
+	surface.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	surface.position.z = -1.0
+	surface.scale = Vector3.ONE * 0.01
+	camera.add_child(surface)
+	# Normal-mapped town props otherwise compile a new WebGL program in
+	# the same frame that the adjoining town builds its first colliders.
+	_field_normal = StandardMaterial3D.new()
+	_field_normal.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_field_normal.normal_enabled = true
+	surface.material_override = _field_normal
+	await RenderingServer.frame_post_draw
+	await _warm_field_marks(camera)
+	var scene := get_tree().current_scene
+	var wind := scene.get_node_or_null("WindStreaks") if scene else null
+	if wind and wind.has_method("streak_material") and is_instance_valid(surface) and _fader.modulate.a >= 0.99:
+		_field_wind = wind.streak_material()
+		surface.material_override = _field_wind
+		await RenderingServer.frame_post_draw
+	var names := ["cliff_earth", "garden_stone", "paving", "water",
+			"prop_stylize", "garden_water", "sprite_water_foam", "hgss_foliage"]
+	for i in names.size():
+		if not is_instance_valid(surface) or _fader.modulate.a < 0.99:
+			break
+		var shader := load("res://shaders/%s.gdshader" % names[i]) as Shader
+		if not shader:
+			continue
+		_field_shaders.append(shader)
+		var material := ShaderMaterial.new()
+		material.shader = shader
+		surface.material_override = material
+		_loading.stage(0.98 + 0.02 * i / names.size())
+		await RenderingServer.frame_post_draw
+	if is_instance_valid(surface):
+		surface.free()
+	P1Prof.span("go_to first field shaders", Time.get_ticks_usec() - started)
 
 
 

@@ -8,17 +8,9 @@ import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { patchMobileAudio } from './mobile-audio-build.mjs';
+import { patchWebEngine } from './web-engine.mjs';
 
-export function patchNativeEngine(original) {
-  const fetchCall = 'return fetch(file).then(function (response)';
-  const fileWrite = 'FS.writeFile(path,new Uint8Array(buffer))';
-  if (![fetchCall, fileWrite].every(token => original.split(token).length === 2))
-    throw Error('Unsupported Godot web template: review native streaming hooks');
-  return patchMobileAudio(original)
-    .replace(fetchCall, 'return (window.aiproFetchEngine || fetch)(file).then(function (response)')
-    .replace(fileWrite, 'if(buffer.pages){window.aiproMountPack(FS,path,buffer);return}FS.writeFile(path,new Uint8Array(buffer),{canOwn:buffer instanceof ArrayBuffer})');
-}
+export { patchWebEngine as patchNativeEngine };
 
 export async function prepareNative(source, output) {
   source = resolve(source); output = resolve(output);
@@ -61,7 +53,7 @@ export async function prepareNative(source, output) {
       const level = key === 'boot' || key === 'world' ? 9 : 6;
       packs[key] = await payload(join(temporary,name), packChunk, level);
     }
-    await writeFile(join(output,'index.js'),patchNativeEngine(await readFile(join(source,'index.js'),'utf8')));
+    await writeFile(join(output,'index.js'),patchWebEngine(await readFile(join(source,'index.js'),'utf8')));
     for (const name of ['index.png','index.icon.png','index.apple-touch-icon.png','index.audio.worklet.js','index.audio.position.worklet.js'])
       await cp(join(source,name),join(output,name));
     for (const name of ['native-studio.js','game-loader.js','mobile-pack.js'])

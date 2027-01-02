@@ -127,6 +127,11 @@ func _ready() -> void :
 	_load_volumes()
 	_mus_a = _make_player("Music")
 	_mus_b = _make_player("Music")
+	if OS.has_feature("web"):
+		# Sample playback decodes an entire song on the browser main thread
+		# at every first play. Stream long tracks and keep short cues as samples.
+		_mus_a.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
+		_mus_b.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	_jingle = _make_player("Music")
 	_jingle.finished.connect( func(): _jingle_ended(_jingle_gen))
 	if FileAccess.file_exists(JINGLE_LENGTHS_PATH):
@@ -135,6 +140,9 @@ func _ready() -> void :
 			_jingle_audible = data
 	_amb_a = _make_player("Ambience")
 	_amb_b = _make_player("Ambience")
+	if OS.has_feature("web"):
+		_amb_a.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
+		_amb_b.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	for i in SFX_VOICES:
 		_sfx.append(_make_player("SFX"))
 	for i in SFX3D_VOICES:
@@ -339,7 +347,8 @@ func _apply(fade: float) -> void :
 	var st: AudioStream = null
 	if target != "":
 		if OS.has_feature("web") and target.begins_with("music/"):
-			await WebRegion.ensure("music-" + target.get_file())
+			if not await WebRegion.ensure("music-" + target.get_file(), true):
+				return
 			if target != _target() or _jingle_active or target == current_music:
 				return
 			if _streams.has(target) and _streams[target] == null:

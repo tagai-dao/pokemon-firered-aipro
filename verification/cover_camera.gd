@@ -50,6 +50,33 @@ func run() -> void:
 		quit(1)
 		return
 	blocker.queue_free()
+	# Include a rotated canopy in the sight query even when the registered
+	# trunk is in another cell. Moving away must restore a previously hidden tree.
+	var tree := MeshInstance3D.new()
+	tree.mesh = BoxMesh.new()
+	tree.rotation.y = 0.61
+	tree.scale = Vector3(1.8, 2.1, 1.7)
+	player.get_parent().add_child(tree)
+	tree.global_position = rig.camera.global_position.lerp(player.global_position + Vector3.UP, 0.6)
+	tree.set_meta("solid_tree", tree)
+	var props = load("res://scripts/world/props.gd")
+	props.register_fader(tree, Rect2(tree.global_position.x + 10.0, tree.global_position.z, 0.1, 0.1))
+	rig._fade_buildings(0.1)
+	if tree.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
+		printerr("Solid tree still blocks the trainer")
+		quit(1)
+		return
+	var shift := Vector3.RIGHT * 32.0
+	rig.global_position += shift
+	player.global_position += shift
+	rig._fade_buildings(0.1)
+	if tree.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_ON:
+		printerr("Tree left hidden after leaving sight cells")
+		quit(1)
+		return
+	rig.global_position -= shift
+	player.global_position -= shift
+	tree.queue_free()
 	# The short orbit now cuts away the actual obstructing facade instead of
 	# pitching the camera above every house in town. Exercise both directions
 	# with a streamed building, its original meshes and the real wall body.

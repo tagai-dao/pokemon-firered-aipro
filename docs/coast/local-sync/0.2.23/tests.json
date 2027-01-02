@@ -1,0 +1,5052 @@
+{
+  "version": "0.2.23",
+  "scope": "local",
+  "artifacts": {
+    "web": "7ae7d5fd538a4b92b2fc8c80c99b2138873a9933d0a6c749f6b351f1c55994da",
+    "pck": "b78278dcb5816c7b8ab4482c0e8c19dcf23cfdca6bf316fefde60689330e7547",
+    "studioEntry": "e8c00ea869012d5a95256f60054bf09fb845df63c31238a51f639e00d8953ee2",
+    "compiledGameFiles": 28455
+  },
+  "checks": {
+    "engineScripts": 679,
+    "toolAndTestScripts": 225,
+    "shaders": 122,
+    "nodePassed": 115,
+    "pythonPassed": 19,
+    "offlineSaveExercises": [
+      "local_pair",
+      "cloud_saves_test",
+      "cloud_conflict",
+      "save_roundtrip"
+    ],
+    "native": [
+      [
+        "full_story",
+        "0",
+        "[]"
+      ],
+      [
+        "green_story",
+        "0",
+        "[]"
+      ],
+      [
+        "moon_to_cerulean",
+        "0",
+        "[]"
+      ],
+      [
+        "story_continuity",
+        "0",
+        "[]"
+      ],
+      [
+        "badge_league_chain",
+        "0",
+        "[]"
+      ],
+      [
+        "interior_rooms",
+        "0",
+        "[]"
+      ],
+      [
+        "cycle_thread",
+        "0",
+        "[]"
+      ],
+      [
+        "league_forfeit",
+        "0",
+        "[]"
+      ],
+      [
+        "cycle_single",
+        "0",
+        "[]"
+      ],
+      [
+        "checkpoint_parity",
+        "0",
+        "[]"
+      ],
+      [
+        "night_prologue",
+        "0",
+        "[]"
+      ],
+      [
+        "electric_recovery",
+        "0",
+        "[]"
+      ],
+      [
+        "cycle_mobile",
+        "0",
+        "[]"
+      ],
+      [
+        "town_signs",
+        "0",
+        "[]"
+      ],
+      [
+        "route1",
+        "0",
+        "[]"
+      ],
+      [
+        "cover_camera",
+        "0",
+        "[]"
+      ],
+      [
+        "indigo_express",
+        "0",
+        "[]"
+      ],
+      [
+        "north_live",
+        "0",
+        "[]"
+      ],
+      [
+        "streamed_water",
+        "0",
+        "[]"
+      ],
+      [
+        "surf_reflections",
+        "0",
+        "[]"
+      ],
+      [
+        "battle_interrupt",
+        "0",
+        "[]"
+      ],
+      [
+        "sprint_crowds",
+        "0",
+        "[]"
+      ],
+      [
+        "battle_pause",
+        "0",
+        "[]"
+      ],
+      [
+        "league_story_072",
+        "0",
+        "[]"
+      ],
+      [
+        "hero_green",
+        "0",
+        "[]"
+      ],
+      [
+        "psyduck_turn",
+        "0",
+        "[]"
+      ],
+      [
+        "companion_motion",
+        "0",
+        "[]"
+      ],
+      [
+        "wrist_controls",
+        "0",
+        "[]"
+      ],
+      [
+        "sprint_edge_phone",
+        "0",
+        "[]"
+      ],
+      [
+        "psyduck",
+        "0",
+        "[]"
+      ],
+      [
+        "sprint_stream",
+        "0",
+        "[]"
+      ],
+      [
+        "north_mobile",
+        "0",
+        "[]"
+      ],
+      [
+        "viridian_walk",
+        "0",
+        "[]"
+      ],
+      [
+        "sprint_normal",
+        "0",
+        "[]"
+      ],
+      [
+        "whiteout_return",
+        "0",
+        "[]"
+      ],
+      [
+        "wartortle_turn",
+        "0",
+        "[]"
+      ],
+      [
+        "remaster_flow",
+        "0",
+        "[]"
+      ],
+      [
+        "mobile_arrival",
+        "0",
+        "[]"
+      ],
+      [
+        "wartortle",
+        "0",
+        "[]"
+      ],
+      [
+        "cape_pavilion",
+        "0",
+        "[]"
+      ],
+      [
+        "pikachu_turn",
+        "0",
+        "[]"
+      ],
+      [
+        "mobile_controls",
+        "0",
+        "[]"
+      ],
+      [
+        "ride_check",
+        "0",
+        "[]"
+      ],
+      [
+        "hero_motion",
+        "0",
+        "[]"
+      ],
+      [
+        "plaza_walk",
+        "0",
+        "[]"
+      ],
+      [
+        "pikachu",
+        "0",
+        "[]"
+      ],
+      [
+        "save_roundtrip",
+        "0",
+        "[]"
+      ],
+      [
+        "pallet_lab",
+        "0",
+        "[]"
+      ],
+      [
+        "night_guide",
+        "0",
+        "[]"
+      ],
+      [
+        "tree_occlusion",
+        "0",
+        "[]"
+      ],
+      [
+        "sprint_mobile",
+        "0",
+        "[]"
+      ],
+      [
+        "charmander",
+        "0",
+        "[]"
+      ],
+      [
+        "intro_cleanup",
+        "0",
+        "[]"
+      ],
+      [
+        "combat_scale",
+        "0",
+        "[]"
+      ],
+      [
+        "sprint_single",
+        "0",
+        "[]"
+      ],
+      [
+        "deployment_recovery",
+        "0",
+        "[]"
+      ],
+      [
+        "species_motion",
+        "0",
+        "[]"
+      ],
+      [
+        "charmeleon",
+        "0",
+        "[]"
+      ],
+      [
+        "cape_porch",
+        "0",
+        "[]"
+      ],
+      [
+        "charmeleon_turn",
+        "0",
+        "[]"
+      ],
+      [
+        "charmander_turn",
+        "0",
+        "[]"
+      ],
+      [
+        "victory_switches",
+        "0",
+        "[]"
+      ],
+      [
+        "continuous_motion",
+        "0",
+        "[]"
+      ],
+      [
+        "arcade_walk",
+        "0",
+        "[]"
+      ],
+      [
+        "portrait_switch",
+        "0",
+        "[]"
+      ],
+      [
+        "gym_deck",
+        "0",
+        "[]"
+      ],
+      [
+        "rescue_cleanup",
+        "0",
+        "[]"
+      ],
+      [
+        "ridge_ring",
+        "0",
+        "[]"
+      ],
+      [
+        "braking_phases",
+        "0",
+        "[]"
+      ],
+      [
+        "close_check",
+        "0",
+        "[]"
+      ],
+      [
+        "bag_catalog",
+        "0",
+        "[]"
+      ],
+      [
+        "trainer_group",
+        "0",
+        "[]"
+      ],
+      [
+        "gate_hints",
+        "0",
+        "[]"
+      ],
+      [
+        "assets_live",
+        "0",
+        "[]"
+      ],
+      [
+        "spray_turntable",
+        "0",
+        "[]"
+      ],
+      [
+        "menu_readability",
+        "0",
+        "[]"
+      ],
+      [
+        "tower_media",
+        "0",
+        "[]"
+      ],
+      [
+        "cache_lifetime",
+        "0",
+        "[]"
+      ],
+      [
+        "terrain_index",
+        "0",
+        "[]"
+      ],
+      [
+        "tree_line_geometry",
+        "0",
+        "[]"
+      ],
+      [
+        "battle_replacements",
+        "0",
+        "[]"
+      ],
+      [
+        "web_population",
+        "0",
+        "[]"
+      ],
+      [
+        "league_ui",
+        "0",
+        "[]"
+      ],
+      [
+        "impact_motion",
+        "0",
+        "[]"
+      ],
+      [
+        "cape_unload",
+        "0",
+        "[]"
+      ],
+      [
+        "png_uids",
+        "0",
+        "[]"
+      ],
+      [
+        "minimap_budget",
+        "0",
+        "[]"
+      ],
+      [
+        "portrait_touch",
+        "0",
+        "[]"
+      ],
+      [
+        "shop_test",
+        "0",
+        "[]"
+      ],
+      [
+        "flight_endurance",
+        "0",
+        "[]"
+      ],
+      [
+        "label_edges",
+        "0",
+        "[]"
+      ],
+      [
+        "dialogue_locale",
+        "0",
+        "[]"
+      ],
+      [
+        "champion_retry",
+        "0",
+        "[]"
+      ],
+      [
+        "model_stream_state",
+        "0",
+        "[]"
+      ],
+      [
+        "cloud_conflict",
+        "0",
+        "[]"
+      ],
+      [
+        "mobile_budget",
+        "0",
+        "[]"
+      ],
+      [
+        "input_recovery",
+        "0",
+        "[]"
+      ]
+    ],
+    "frozenRuntimeFiles": 737
+  },
+  "capturesAndInputs": {
+    "method": "The allocation and deletion functions from the shared engine were exercised against browser WebGL2 contexts, using pinned and rotating textures, framebuffer color readbacks and repeated deletion. Separately, a test entry captured the same seven scene states per browser profile with the old and revised hooks, at 60 simulated frames per second. Actual scene content and assets were unchanged. Changes in motion, character position, animated effects and resolution may affect a pixel comparison. The figures are not frame times or asset quality scores. RGB differences are absolute, averaged over all pixels and channels on a scale of 0 to 255. largeChangePercent counts pixels with a mean channel change above 48.",
+    "mockGL": {
+      "generatedAndDeleted": 564000,
+      "includingDuplicateDeleteTests": true,
+      "nextName": 122
+    },
+    "browserGL": [
+      {
+        "engine": "chromium",
+        "version": "151.0.7922.34",
+        "cycles": 128,
+        "peak": 81,
+        "readbacks": 256,
+        "created": 9351,
+        "deleted": 9351,
+        "registered": 81,
+        "tables": 7,
+        "errors": []
+      },
+      {
+        "engine": "webkit",
+        "version": "26.5",
+        "cycles": 128,
+        "peak": 81,
+        "readbacks": 256,
+        "created": 9351,
+        "deleted": 9351,
+        "registered": 81,
+        "tables": 7,
+        "errors": []
+      },
+      {
+        "engine": "firefox",
+        "version": "153.0",
+        "cycles": 128,
+        "peak": 81,
+        "readbacks": 256,
+        "created": 9351,
+        "deleted": 9351,
+        "registered": 81,
+        "tables": 7,
+        "errors": []
+      }
+    ],
+    "captures": [
+      {
+        "profile": "hd",
+        "route": "viridian_walk",
+        "key": "city",
+        "width": 1600,
+        "height": 900,
+        "rgbDelta": 0.426,
+        "changedPercent": 53.122,
+        "largeChangePercent": 0.003,
+        "luminance": [
+          107.789,
+          107.905
+        ],
+        "contrast": [
+          36.942,
+          36.992
+        ],
+        "blackPercent": 0
+      },
+      {
+        "profile": "hd",
+        "route": "viridian_walk",
+        "key": "inside",
+        "width": 1600,
+        "height": 900,
+        "rgbDelta": 0.318,
+        "changedPercent": 56.989,
+        "largeChangePercent": 0.001,
+        "luminance": [
+          109.433,
+          109.433
+        ],
+        "contrast": [
+          47.39,
+          47.39
+        ],
+        "blackPercent": 0
+      },
+      {
+        "profile": "hd",
+        "route": "viridian_walk",
+        "key": "returned",
+        "width": 1600,
+        "height": 900,
+        "rgbDelta": 0.397,
+        "changedPercent": 59.207,
+        "largeChangePercent": 0.006,
+        "luminance": [
+          127.038,
+          127.035
+        ],
+        "contrast": [
+          43.466,
+          43.465
+        ],
+        "blackPercent": 0
+      },
+      {
+        "profile": "phone",
+        "route": "viridian_walk",
+        "key": "city",
+        "width": 1412,
+        "height": 652,
+        "rgbDelta": 0.405,
+        "changedPercent": 54.365,
+        "largeChangePercent": 0.031,
+        "luminance": [
+          89.967,
+          89.962
+        ],
+        "contrast": [
+          31.893,
+          31.884
+        ],
+        "blackPercent": 0
+      },
+      {
+        "profile": "phone",
+        "route": "viridian_walk",
+        "key": "inside",
+        "width": 1412,
+        "height": 652,
+        "rgbDelta": 1.615,
+        "changedPercent": 76.122,
+        "largeChangePercent": 0.439,
+        "luminance": [
+          119.522,
+          119.632
+        ],
+        "contrast": [
+          52.8,
+          52.963
+        ],
+        "blackPercent": 0
+      },
+      {
+        "profile": "phone",
+        "route": "viridian_walk",
+        "key": "returned",
+        "width": 1412,
+        "height": 652,
+        "rgbDelta": 0.35,
+        "changedPercent": 57.914,
+        "largeChangePercent": 0.004,
+        "luminance": [
+          106.596,
+          106.587
+        ],
+        "contrast": [
+          36.216,
+          36.217
+        ],
+        "blackPercent": 0
+      },
+      {
+        "profile": "wk",
+        "route": "viridian_walk",
+        "key": "city",
+        "width": 1412,
+        "height": 652,
+        "rgbDelta": 0.409,
+        "changedPercent": 53.118,
+        "largeChangePercent": 0.009,
+        "luminance": [
+          90.047,
+          90.075
+        ],
+        "contrast": [
+          31.723,
+          31.698
+        ],
+        "blackPercent": 0
+      },
+      {
+        "profile": "wk",
+        "route": "viridian_walk",
+        "key": "inside",
+        "width": 1412,
+        "height": 652,
+        "rgbDelta": 1.524,
+        "changedPercent": 75.17,
+        "largeChangePercent": 0.532,
+        "luminance": [
+          119.674,
+          119.289
+        ],
+        "contrast": [
+          52.569,
+          52.546
+        ],
+        "blackPercent": 0
+      },
+      {
+        "profile": "wk",
+        "route": "viridian_walk",
+        "key": "returned",
+        "width": 1412,
+        "height": 652,
+        "rgbDelta": 0.34,
+        "changedPercent": 56.603,
+        "largeChangePercent": 0.002,
+        "luminance": [
+          106.664,
+          106.661
+        ],
+        "contrast": [
+          36,
+          36.006
+        ],
+        "blackPercent": 0
+      },
+      {
+        "profile": "hd",
+        "route": "battle_pause",
+        "key": "wild-battle",
+        "width": 1600,
+        "height": 900,
+        "rgbDelta": 14.214,
+        "changedPercent": 95.545,
+        "largeChangePercent": 5.95,
+        "luminance": [
+          105.99,
+          105.755
+        ],
+        "contrast": [
+          44.887,
+          44.927
+        ],
+        "blackPercent": 0.048
+      },
+      {
+        "profile": "hd",
+        "route": "battle_pause",
+        "key": "trainer-battle",
+        "width": 1600,
+        "height": 900,
+        "rgbDelta": 6.179,
+        "changedPercent": 86.534,
+        "largeChangePercent": 2.295,
+        "luminance": [
+          88.311,
+          88.255
+        ],
+        "contrast": [
+          39.747,
+          39.782
+        ],
+        "blackPercent": 0.016
+      },
+      {
+        "profile": "hd",
+        "route": "battle_pause",
+        "key": "trainer-resume",
+        "width": 1600,
+        "height": 900,
+        "rgbDelta": 4.464,
+        "changedPercent": 80.488,
+        "largeChangePercent": 0.481,
+        "luminance": [
+          72.093,
+          72.203
+        ],
+        "contrast": [
+          33.725,
+          33.757
+        ],
+        "blackPercent": 0
+      },
+      {
+        "profile": "hd",
+        "route": "battle_pause",
+        "key": "wheel",
+        "width": 1600,
+        "height": 900,
+        "rgbDelta": 4.064,
+        "changedPercent": 86.45,
+        "largeChangePercent": 0.027,
+        "luminance": [
+          51.957,
+          51.914
+        ],
+        "contrast": [
+          25.042,
+          25
+        ],
+        "blackPercent": 0
+      },
+      {
+        "profile": "phone",
+        "route": "battle_pause",
+        "key": "wild-battle",
+        "width": 1412,
+        "height": 652,
+        "rgbDelta": 1.798,
+        "changedPercent": 66.303,
+        "largeChangePercent": 0.473,
+        "luminance": [
+          84.584,
+          84.577
+        ],
+        "contrast": [
+          39.265,
+          39.265
+        ],
+        "blackPercent": 0.017
+      },
+      {
+        "profile": "phone",
+        "route": "battle_pause",
+        "key": "trainer-battle",
+        "width": 1412,
+        "height": 652,
+        "rgbDelta": 3.373,
+        "changedPercent": 82.49,
+        "largeChangePercent": 0.67,
+        "luminance": [
+          71.416,
+          71.339
+        ],
+        "contrast": [
+          31.288,
+          31.238
+        ],
+        "blackPercent": 0
+      },
+      {
+        "profile": "phone",
+        "route": "battle_pause",
+        "key": "trainer-resume",
+        "width": 1412,
+        "height": 652,
+        "rgbDelta": 0.586,
+        "changedPercent": 47.62,
+        "largeChangePercent": 0.008,
+        "luminance": [
+          60.687,
+          60.674
+        ],
+        "contrast": [
+          29.122,
+          29.121
+        ],
+        "blackPercent": 0
+      },
+      {
+        "profile": "phone",
+        "route": "battle_pause",
+        "key": "wheel",
+        "width": 1412,
+        "height": 652,
+        "rgbDelta": 0.473,
+        "changedPercent": 48.014,
+        "largeChangePercent": 0.013,
+        "luminance": [
+          44.017,
+          44.028
+        ],
+        "contrast": [
+          21.914,
+          21.921
+        ],
+        "blackPercent": 0
+      },
+      {
+        "profile": "wk",
+        "route": "battle_pause",
+        "key": "wild-battle",
+        "width": 1412,
+        "height": 652,
+        "rgbDelta": 2.743,
+        "changedPercent": 74.432,
+        "largeChangePercent": 0.775,
+        "luminance": [
+          84.347,
+          84.358
+        ],
+        "contrast": [
+          38.949,
+          38.962
+        ],
+        "blackPercent": 0.017
+      },
+      {
+        "profile": "wk",
+        "route": "battle_pause",
+        "key": "trainer-battle",
+        "width": 1412,
+        "height": 652,
+        "rgbDelta": 3.656,
+        "changedPercent": 83.824,
+        "largeChangePercent": 0.531,
+        "luminance": [
+          71.586,
+          71.426
+        ],
+        "contrast": [
+          31.08,
+          31.031
+        ],
+        "blackPercent": 0
+      },
+      {
+        "profile": "wk",
+        "route": "battle_pause",
+        "key": "trainer-resume",
+        "width": 1412,
+        "height": 652,
+        "rgbDelta": 2.554,
+        "changedPercent": 74.707,
+        "largeChangePercent": 0.103,
+        "luminance": [
+          60.653,
+          60.716
+        ],
+        "contrast": [
+          29.059,
+          29.069
+        ],
+        "blackPercent": 0
+      },
+      {
+        "profile": "wk",
+        "route": "battle_pause",
+        "key": "wheel",
+        "width": 1412,
+        "height": 652,
+        "rgbDelta": 3.035,
+        "changedPercent": 85.001,
+        "largeChangePercent": 0.022,
+        "luminance": [
+          44.066,
+          44.183
+        ],
+        "contrast": [
+          21.849,
+          21.874
+        ],
+        "blackPercent": 0
+      }
+    ],
+    "partyWheel": {
+      "method": "In the live trainer battle, a verification script reported button bounds. Playwright used the browser keyboard or touchscreen to open the party wheel and close it again three times per profile. Desktop pairs used C, including one canvas blur while held and one pair without an artificial press delay. The touch test tapped the party button and then empty space. Checks require trusted DOM input and in-game wheel, battle, menu, overlay and key state after each interaction. These runs did not use the screenshot hook.",
+      "profiles": [
+        {
+          "engine": "Chromium",
+          "layout": "desktop",
+          "steps": [
+            {
+              "input": "key",
+              "wheelOpen": true,
+              "hudVisible": false
+            },
+            {
+              "input": "key",
+              "wheelOpen": false,
+              "hudVisible": true
+            },
+            {
+              "input": "blur",
+              "wheelOpen": true,
+              "hudVisible": false
+            },
+            {
+              "input": "key",
+              "wheelOpen": false,
+              "hudVisible": true
+            },
+            {
+              "input": "rapid",
+              "wheelOpen": true,
+              "hudVisible": false
+            },
+            {
+              "input": "rapid",
+              "wheelOpen": false,
+              "hudVisible": true
+            }
+          ],
+          "stuckKeys": 0,
+          "fightActive": true
+        },
+        {
+          "engine": "Chromium",
+          "layout": "touch",
+          "steps": [
+            {
+              "input": "touch",
+              "wheelOpen": true,
+              "hudVisible": false
+            },
+            {
+              "input": "touch",
+              "wheelOpen": false,
+              "hudVisible": true
+            },
+            {
+              "input": "touch",
+              "wheelOpen": true,
+              "hudVisible": false
+            },
+            {
+              "input": "touch",
+              "wheelOpen": false,
+              "hudVisible": true
+            },
+            {
+              "input": "touch",
+              "wheelOpen": true,
+              "hudVisible": false
+            },
+            {
+              "input": "touch",
+              "wheelOpen": false,
+              "hudVisible": true
+            }
+          ],
+          "stuckKeys": 0,
+          "fightActive": true
+        },
+        {
+          "engine": "WebKit",
+          "layout": "touch",
+          "steps": [
+            {
+              "input": "touch",
+              "wheelOpen": true,
+              "hudVisible": false
+            },
+            {
+              "input": "touch",
+              "wheelOpen": false,
+              "hudVisible": true
+            },
+            {
+              "input": "touch",
+              "wheelOpen": true,
+              "hudVisible": false
+            },
+            {
+              "input": "touch",
+              "wheelOpen": false,
+              "hudVisible": true
+            },
+            {
+              "input": "touch",
+              "wheelOpen": true,
+              "hudVisible": false
+            },
+            {
+              "input": "touch",
+              "wheelOpen": false,
+              "hudVisible": true
+            }
+          ],
+          "stuckKeys": 0,
+          "fightActive": true
+        },
+        {
+          "engine": "Firefox",
+          "layout": "desktop",
+          "steps": [
+            {
+              "input": "key",
+              "wheelOpen": true,
+              "hudVisible": false
+            },
+            {
+              "input": "key",
+              "wheelOpen": false,
+              "hudVisible": true
+            },
+            {
+              "input": "blur",
+              "wheelOpen": true,
+              "hudVisible": false
+            },
+            {
+              "input": "key",
+              "wheelOpen": false,
+              "hudVisible": true
+            },
+            {
+              "input": "rapid",
+              "wheelOpen": true,
+              "hudVisible": false
+            },
+            {
+              "input": "rapid",
+              "wheelOpen": false,
+              "hudVisible": true
+            }
+          ],
+          "stuckKeys": 0,
+          "fightActive": true
+        }
+      ]
+    }
+  },
+  "destinations": {
+    "files": 42,
+    "rooms": 284,
+    "zones": 40,
+    "interiorStarts": 477,
+    "exteriorStarts": 412,
+    "repeated": 43,
+    "count": 644,
+    "groups": {
+      "indoor-indoor": 267,
+      "indoor-outdoor": 188,
+      "outdoor-indoor": 189
+    },
+    "unresolved": [
+      {
+        "source": "res://scenes/interiors/pallet_house_compare/BedroomDP.tscn",
+        "door": "ExitDoor",
+        "target": "res://scenes/tests/pallet_house_compare.tscn",
+        "key": "dp_stairs",
+        "resolved": null
+      },
+      {
+        "source": "res://scenes/interiors/pallet_house_compare/HouseBW2.tscn",
+        "door": "ExitDoor",
+        "target": "res://scenes/tests/pallet_house_compare.tscn",
+        "key": "housebw2",
+        "resolved": null
+      },
+      {
+        "source": "res://scenes/interiors/pallet_house_compare/HouseDP.tscn",
+        "door": "StairsUp",
+        "target": "res://scenes/tests/pallet_house_compare.tscn",
+        "key": "bedroom_dp",
+        "resolved": null
+      },
+      {
+        "source": "res://scenes/interiors/pallet_house_compare/HouseDP.tscn",
+        "door": "ExitDoor",
+        "target": "res://scenes/tests/pallet_house_compare.tscn",
+        "key": "housedp",
+        "resolved": null
+      },
+      {
+        "source": "res://scenes/interiors/pallet_house_compare/HousePlatinum.tscn",
+        "door": "ExitDoor",
+        "target": "res://scenes/tests/pallet_house_compare.tscn",
+        "key": "houseplatinum",
+        "resolved": null
+      },
+      {
+        "source": "res://scenes/interiors/pallet_house_test/Bedroom.tscn",
+        "door": "ExitDoor",
+        "target": "res://scenes/tests/pallet_house_bw2.tscn",
+        "key": "player_house_stairs",
+        "resolved": null
+      },
+      {
+        "source": "res://scenes/interiors/pallet_house_test/PlayerHouse.tscn",
+        "door": "StairsUp",
+        "target": "res://scenes/tests/pallet_house_bw2.tscn",
+        "key": "bedroom",
+        "resolved": null
+      },
+      {
+        "source": "res://scenes/interiors/pallet_house_test/PlayerHouse.tscn",
+        "door": "ExitDoor",
+        "target": "res://scenes/tests/pallet_house_bw2.tscn",
+        "key": "player_house",
+        "resolved": null
+      },
+      {
+        "source": "res://scenes/interiors/ship_kit/ShipCabin.tscn",
+        "door": "ExitDoor",
+        "target": "res://scenes/world/overworld.tscn",
+        "key": "ship_cabin_door",
+        "resolved": null
+      },
+      {
+        "source": "res://scenes/interiors/ss_anne/SSAnneDeck.tscn",
+        "door": "ExitDoor",
+        "target": "res://scenes/interiors/ss_anne_interiors.tscn",
+        "key": "ssa_3f_fromdeck",
+        "resolved": null
+      }
+    ],
+    "unreachableByStaticLinks": [
+      "res://scenes/interiors/cable_club/Colosseum.tscn",
+      "res://scenes/interiors/cable_club/PromoColosseum.tscn",
+      "res://scenes/interiors/celadon_dept/CeladonDeptElevator.tscn",
+      "res://scenes/interiors/ship_kit/ShipCabin.tscn",
+      "res://scenes/interiors/vermilion/VermilionDailyTower.tscn"
+    ],
+    "noStaticOutwardPath": [
+      "res://scenes/interiors/cable_club/Colosseum.tscn",
+      "res://scenes/interiors/cable_club/PromoColosseum.tscn",
+      "res://scenes/interiors/celadon_dept/CeladonDeptElevator.tscn",
+      "res://scenes/interiors/ship_kit/ShipCabin.tscn",
+      "res://scenes/interiors/vermilion/VermilionDailyTower.tscn"
+    ]
+  },
+  "landings": {
+    "30": {
+      "outdoors": 412,
+      "indoor": 477,
+      "minIndoorMotionM": 0.7461,
+      "alternateDirection": 7,
+      "indoorOffsetOver35cm": [
+        {
+          "after": "MtMoonB1F",
+          "attempt": 207,
+          "error": "",
+          "exact": 0.0,
+          "facing": 0,
+          "file": "mt_moon.json",
+          "floor": true,
+          "height": 0.000997454510070384,
+          "mapped": "MtMoonB1F",
+          "mask": 9,
+          "matchingPosition": true,
+          "name": "mm_b1f_from_b2f_1",
+          "offset": 0.699466705322266,
+          "owned": "MtMoonB1F",
+          "pass": true,
+          "playerLayer": 0,
+          "progress": [
+            0.746073961257935
+          ],
+          "ready": true,
+          "room": "MtMoonB1F",
+          "stand": "(109.2099, 0.000997, -3.749757)",
+          "target": "(108.85, 0.0, -3.15)"
+        },
+        {
+          "after": "RockTunnelB1F",
+          "attempt": 257,
+          "error": "",
+          "exact": 0.0,
+          "facing": 2,
+          "file": "rock_tunnel.json",
+          "floor": true,
+          "height": 0.000476988090667874,
+          "mapped": "RockTunnelB1F",
+          "mask": 9,
+          "matchingPosition": true,
+          "name": "rt_b1f_from_1f_4",
+          "offset": 0.450061798095703,
+          "owned": "RockTunnelB1F",
+          "pass": true,
+          "playerLayer": 0,
+          "progress": [
+            1.06668090820312
+          ],
+          "ready": true,
+          "room": "RockTunnelB1F",
+          "stand": "(22.25006, 0.000477, -13.05)",
+          "target": "(21.8, 0.0, -13.05)"
+        }
+      ],
+      "ladderTrips": [
+        "LADDER_OK mm_b1f_from_b2f_1 frames=15 hz=30 ready=true offset=0.0 driven_m=2.5455756187439",
+        "LADDER_OK mm_b2f_from_b1f_1 frames=15 hz=30 ready=true offset=0.0 driven_m=2.54558658599854",
+        "LADDER_OK mm_b1f_from_b2f_1 frames=15 hz=30 ready=true offset=0.0 driven_m=2.5455756187439",
+        "LADDER_OK mm_b2f_from_b1f_1 frames=15 hz=30 ready=true offset=0.0 driven_m=2.54558658599854",
+        "LADDER_OK rt_b1f_from_1f_4 frames=9 hz=30 ready=true offset=0.4500620663166 driven_m=1.80000114440918",
+        "LADDER_OK rt_1f_from_b1f_4 frames=12 hz=30 ready=true offset=0.0 driven_m=1.8554128408432",
+        "LADDER_OK rt_b1f_from_1f_4 frames=9 hz=30 ready=true offset=0.4500620663166 driven_m=1.80000114440918",
+        "LADDER_OK rt_1f_from_b1f_4 frames=12 hz=30 ready=true offset=0.0 driven_m=1.8554128408432"
+      ],
+      "warnings": [
+        "WARNING: [audio] missing slot: None"
+      ]
+    },
+    "60": {
+      "outdoors": 412,
+      "indoor": 477,
+      "minIndoorMotionM": 0.8127,
+      "alternateDirection": 7,
+      "indoorOffsetOver35cm": [
+        {
+          "after": "MtMoonB1F",
+          "attempt": 207,
+          "error": "",
+          "exact": 0.0,
+          "facing": 0,
+          "file": "mt_moon.json",
+          "floor": true,
+          "height": 0.000997454510070384,
+          "mapped": "MtMoonB1F",
+          "mask": 9,
+          "matchingPosition": true,
+          "name": "mm_b1f_from_b2f_1",
+          "offset": 0.699466705322266,
+          "owned": "MtMoonB1F",
+          "pass": true,
+          "playerLayer": 0,
+          "progress": [
+            0.812740325927734
+          ],
+          "ready": true,
+          "room": "MtMoonB1F",
+          "stand": "(109.2099, 0.000997, -3.749757)",
+          "target": "(108.85, 0.0, -3.15)"
+        },
+        {
+          "after": "RockTunnelB1F",
+          "attempt": 257,
+          "error": "",
+          "exact": 0.0,
+          "facing": 2,
+          "file": "rock_tunnel.json",
+          "floor": true,
+          "height": 0.000476988090667874,
+          "mapped": "RockTunnelB1F",
+          "mask": 9,
+          "matchingPosition": true,
+          "name": "rt_b1f_from_1f_4",
+          "offset": 0.450061798095703,
+          "owned": "RockTunnelB1F",
+          "pass": true,
+          "playerLayer": 0,
+          "progress": [
+            1.13334846496582
+          ],
+          "ready": true,
+          "room": "RockTunnelB1F",
+          "stand": "(22.25006, 0.000477, -13.05)",
+          "target": "(21.8, 0.0, -13.05)"
+        }
+      ],
+      "ladderTrips": [
+        "LADDER_OK mm_b1f_from_b2f_1 frames=28 hz=60 ready=true offset=0.0 driven_m=2.5455756187439",
+        "LADDER_OK mm_b2f_from_b1f_1 frames=27 hz=60 ready=true offset=0.0 driven_m=2.54558658599854",
+        "LADDER_OK mm_b1f_from_b2f_1 frames=28 hz=60 ready=true offset=0.0 driven_m=2.5455756187439",
+        "LADDER_OK mm_b2f_from_b1f_1 frames=27 hz=60 ready=true offset=0.0 driven_m=2.54558658599854",
+        "LADDER_OK rt_b1f_from_1f_4 frames=16 hz=60 ready=true offset=0.4500620663166 driven_m=1.80000114440918",
+        "LADDER_OK rt_1f_from_b1f_4 frames=21 hz=60 ready=true offset=0.0 driven_m=1.8554128408432",
+        "LADDER_OK rt_b1f_from_1f_4 frames=16 hz=60 ready=true offset=0.4500620663166 driven_m=1.80000114440918",
+        "LADDER_OK rt_1f_from_b1f_4 frames=21 hz=60 ready=true offset=0.0 driven_m=1.8554128408432"
+      ],
+      "warnings": [
+        "WARNING: [audio] missing slot: None"
+      ]
+    }
+  },
+  "developmentTiming": {
+    "method": "Three alternating runs per browser and build. The newer timing build predates the last spawn, shader prewarm, launcher and WebGL handle changes. These measurements are not a benchmark of the final distribution.",
+    "sourcePack": "670751bb2226bf301ebab8da0b0990a97e2f2753c18aaa07871d72a0b7ff5235",
+    "profiles": {
+      "hd": {
+        "old": {
+          "runs": [
+            {
+              "timesMs": {
+                "pallet_arrival_ms": 10913,
+                "prefetch_collision_ms": 3112,
+                "crossing_ms": 5097,
+                "ready_lead_ms": 2833,
+                "stage": 4,
+                "blocked_frames": 0,
+                "max_frame_ms": 719
+              },
+              "statsMs": {
+                "arrival": {
+                  "frames": 45,
+                  "mean": 229.94,
+                  "p50": 25.79,
+                  "p95": 1029.65,
+                  "p99": 3712.45,
+                  "max": 3712.45,
+                  "over50": 22
+                },
+                "run": {
+                  "frames": 118,
+                  "mean": 53.8,
+                  "p50": 31.45,
+                  "p95": 184.36,
+                  "p99": 288.04,
+                  "max": 720.5,
+                  "over50": 24
+                },
+                "repeat": {
+                  "frames": 185,
+                  "mean": 37.18,
+                  "p50": 32.66,
+                  "p95": 49.91,
+                  "p99": 123.35,
+                  "max": 132.5,
+                  "over50": 9
+                },
+                "settled": {
+                  "frames": 120,
+                  "mean": 29.17,
+                  "p50": 29.28,
+                  "p95": 31.24,
+                  "p99": 31.99,
+                  "max": 32.43,
+                  "over50": 0
+                }
+              },
+              "display": "mobile=false 3D: 1600 × 900 · Output/UI: 1600 × 900",
+              "population": "activated=56/56 alive=90"
+            },
+            {
+              "timesMs": {
+                "pallet_arrival_ms": 11126,
+                "prefetch_collision_ms": 3052,
+                "crossing_ms": 4569,
+                "ready_lead_ms": 2747,
+                "stage": 4,
+                "blocked_frames": 0,
+                "max_frame_ms": 513
+              },
+              "statsMs": {
+                "arrival": {
+                  "frames": 44,
+                  "mean": 243.21,
+                  "p50": 19.01,
+                  "p95": 1031.77,
+                  "p99": 3801.98,
+                  "max": 3801.98,
+                  "over50": 21
+                },
+                "run": {
+                  "frames": 114,
+                  "mean": 51.16,
+                  "p50": 31.93,
+                  "p95": 180.06,
+                  "p99": 293.8,
+                  "max": 325.85,
+                  "over50": 25
+                },
+                "repeat": {
+                  "frames": 183,
+                  "mean": 38.04,
+                  "p50": 33.27,
+                  "p95": 52.63,
+                  "p99": 125.99,
+                  "max": 143.57,
+                  "over50": 11
+                },
+                "settled": {
+                  "frames": 120,
+                  "mean": 30.97,
+                  "p50": 31.16,
+                  "p95": 32.35,
+                  "p99": 33.06,
+                  "max": 33.42,
+                  "over50": 0
+                }
+              },
+              "display": "mobile=false 3D: 1600 × 900 · Output/UI: 1600 × 900",
+              "population": "activated=56/56 alive=95"
+            },
+            {
+              "timesMs": {
+                "pallet_arrival_ms": 10707,
+                "prefetch_collision_ms": 2966,
+                "crossing_ms": 4901,
+                "ready_lead_ms": 2560,
+                "stage": 4,
+                "blocked_frames": 0,
+                "max_frame_ms": 744
+              },
+              "statsMs": {
+                "arrival": {
+                  "frames": 44,
+                  "mean": 234.66,
+                  "p50": 30.89,
+                  "p95": 887.2,
+                  "p99": 3797.82,
+                  "max": 3797.82,
+                  "over50": 21
+                },
+                "run": {
+                  "frames": 107,
+                  "mean": 58.13,
+                  "p50": 33.65,
+                  "p95": 146.75,
+                  "p99": 255.78,
+                  "max": 731.87,
+                  "over50": 26
+                },
+                "repeat": {
+                  "frames": 188,
+                  "mean": 36.69,
+                  "p50": 32.8,
+                  "p95": 48.73,
+                  "p99": 113.28,
+                  "max": 114.72,
+                  "over50": 9
+                },
+                "settled": {
+                  "frames": 120,
+                  "mean": 31.06,
+                  "p50": 31.2,
+                  "p95": 32.62,
+                  "p99": 33.32,
+                  "max": 33.73,
+                  "over50": 0
+                }
+              },
+              "display": "mobile=false 3D: 1600 × 900 · Output/UI: 1600 × 900",
+              "population": "activated=56/56 alive=84"
+            }
+          ],
+          "median": {
+            "run": {
+              "mean": 53.8,
+              "p50": 31.93,
+              "p95": 180.06,
+              "p99": 288.04,
+              "max": 720.5,
+              "longFramesPct": 22.12
+            },
+            "repeat": {
+              "mean": 37.18,
+              "p50": 32.8,
+              "p95": 49.91,
+              "p99": 123.35,
+              "max": 132.5,
+              "longFramesPct": 5.22
+            },
+            "settled": {
+              "mean": 30.97,
+              "p50": 31.16,
+              "p95": 32.35,
+              "p99": 33.06,
+              "max": 33.42,
+              "longFramesPct": 0.0
+            },
+            "arrival": {
+              "mean": 234.66,
+              "p50": 25.79,
+              "p95": 1029.65,
+              "p99": 3797.82,
+              "max": 3797.82,
+              "longFramesPct": 48.12
+            },
+            "pallet_arrival_ms": 10913,
+            "ready_lead_ms": 2747,
+            "crossing_ms": 4901,
+            "blocked_frames": 0
+          }
+        },
+        "new": {
+          "runs": [
+            {
+              "timesMs": {
+                "prefetch_collision_ms": 743,
+                "pallet_arrival_ms": 10085,
+                "crossing_ms": 4024,
+                "ready_lead_ms": 5646,
+                "stage": 4,
+                "blocked_frames": 0,
+                "max_frame_ms": 103
+              },
+              "statsMs": {
+                "arrival": {
+                  "frames": 119,
+                  "mean": 84.34,
+                  "p50": 41.32,
+                  "p95": 248.28,
+                  "p99": 565.44,
+                  "max": 1078.86,
+                  "over50": 51
+                },
+                "run": {
+                  "frames": 288,
+                  "mean": 17.97,
+                  "p50": 16.83,
+                  "p95": 22.07,
+                  "p99": 74.5,
+                  "max": 102.94,
+                  "over50": 3
+                },
+                "repeat": {
+                  "frames": 389,
+                  "mean": 17.44,
+                  "p50": 17.0,
+                  "p95": 20.11,
+                  "p99": 27.44,
+                  "max": 50.96,
+                  "over50": 1
+                },
+                "settled": {
+                  "frames": 120,
+                  "mean": 17.07,
+                  "p50": 16.71,
+                  "p95": 18.84,
+                  "p99": 20.95,
+                  "max": 59.22,
+                  "over50": 1
+                }
+              },
+              "display": "mobile=false 3D: 1500 × 844 · Output/UI: 1600 × 900",
+              "population": "activated=13/22 alive=34"
+            },
+            {
+              "timesMs": {
+                "prefetch_collision_ms": 620,
+                "pallet_arrival_ms": 9888,
+                "crossing_ms": 4039,
+                "ready_lead_ms": 5425,
+                "stage": 4,
+                "blocked_frames": 0,
+                "max_frame_ms": 104
+              },
+              "statsMs": {
+                "arrival": {
+                  "frames": 123,
+                  "mean": 80.14,
+                  "p50": 38.74,
+                  "p95": 263.2,
+                  "p99": 473.96,
+                  "max": 1088.06,
+                  "over50": 48
+                },
+                "run": {
+                  "frames": 292,
+                  "mean": 17.77,
+                  "p50": 16.84,
+                  "p95": 20.43,
+                  "p99": 77.56,
+                  "max": 104.02,
+                  "over50": 3
+                },
+                "repeat": {
+                  "frames": 407,
+                  "mean": 16.78,
+                  "p50": 16.69,
+                  "p95": 18.59,
+                  "p99": 20.02,
+                  "max": 43.3,
+                  "over50": 0
+                },
+                "settled": {
+                  "frames": 120,
+                  "mean": 16.67,
+                  "p50": 16.61,
+                  "p95": 18.71,
+                  "p99": 19.02,
+                  "max": 19.82,
+                  "over50": 0
+                }
+              },
+              "display": "mobile=false 3D: 1500 × 844 · Output/UI: 1600 × 900",
+              "population": "activated=13/22 alive=31"
+            },
+            {
+              "timesMs": {
+                "prefetch_collision_ms": 585,
+                "pallet_arrival_ms": 9712,
+                "crossing_ms": 4004,
+                "ready_lead_ms": 5395,
+                "stage": 4,
+                "blocked_frames": 0,
+                "max_frame_ms": 125
+              },
+              "statsMs": {
+                "arrival": {
+                  "frames": 118,
+                  "mean": 81.95,
+                  "p50": 38.84,
+                  "p95": 272.46,
+                  "p99": 457.04,
+                  "max": 1163.43,
+                  "over50": 47
+                },
+                "run": {
+                  "frames": 284,
+                  "mean": 18.19,
+                  "p50": 16.83,
+                  "p95": 21.84,
+                  "p99": 87.39,
+                  "max": 124.56,
+                  "over50": 3
+                },
+                "repeat": {
+                  "frames": 408,
+                  "mean": 16.78,
+                  "p50": 16.65,
+                  "p95": 18.52,
+                  "p99": 19.38,
+                  "max": 48.29,
+                  "over50": 0
+                },
+                "settled": {
+                  "frames": 120,
+                  "mean": 16.66,
+                  "p50": 16.59,
+                  "p95": 18.44,
+                  "p99": 19.18,
+                  "max": 19.23,
+                  "over50": 0
+                }
+              },
+              "display": "mobile=false 3D: 1500 × 844 · Output/UI: 1600 × 900",
+              "population": "activated=13/22 alive=31"
+            }
+          ],
+          "median": {
+            "run": {
+              "mean": 17.97,
+              "p50": 16.83,
+              "p95": 21.84,
+              "p99": 77.56,
+              "max": 104.02,
+              "longFramesPct": 1.04
+            },
+            "repeat": {
+              "mean": 16.78,
+              "p50": 16.69,
+              "p95": 18.59,
+              "p99": 20.02,
+              "max": 48.29,
+              "longFramesPct": 0.08
+            },
+            "settled": {
+              "mean": 16.67,
+              "p50": 16.61,
+              "p95": 18.71,
+              "p99": 19.18,
+              "max": 19.82,
+              "longFramesPct": 0.28
+            },
+            "arrival": {
+              "mean": 81.95,
+              "p50": 38.84,
+              "p95": 263.2,
+              "p99": 473.96,
+              "max": 1088.06,
+              "longFramesPct": 40.56
+            },
+            "pallet_arrival_ms": 9888,
+            "ready_lead_ms": 5425,
+            "crossing_ms": 4024,
+            "blocked_frames": 0
+          }
+        }
+      },
+      "phone": {
+        "old": {
+          "runs": [
+            {
+              "timesMs": {
+                "pallet_arrival_ms": 11061,
+                "prefetch_collision_ms": 2923,
+                "crossing_ms": 5686,
+                "ready_lead_ms": 2688,
+                "stage": 4,
+                "blocked_frames": 0,
+                "max_frame_ms": 1092
+              },
+              "statsMs": {
+                "arrival": {
+                  "frames": 49,
+                  "mean": 224.24,
+                  "p50": 34.69,
+                  "p95": 679.1,
+                  "p99": 4537.41,
+                  "max": 4537.41,
+                  "over50": 18
+                },
+                "run": {
+                  "frames": 123,
+                  "mean": 57.04,
+                  "p50": 33.41,
+                  "p95": 149.82,
+                  "p99": 240.75,
+                  "max": 1091.47,
+                  "over50": 30
+                },
+                "repeat": {
+                  "frames": 204,
+                  "mean": 34.15,
+                  "p50": 32.88,
+                  "p95": 37.72,
+                  "p99": 95.74,
+                  "max": 105.8,
+                  "over50": 8
+                },
+                "settled": {
+                  "frames": 120,
+                  "mean": 33.32,
+                  "p50": 33.41,
+                  "p95": 34.18,
+                  "p99": 35.05,
+                  "max": 35.39,
+                  "over50": 0
+                }
+              },
+              "display": "mobile=true 3D: 890 × 411 · Output/UI: 2532 × 1170",
+              "population": "activated=56/56 alive=90"
+            },
+            {
+              "timesMs": {
+                "pallet_arrival_ms": 10047,
+                "prefetch_collision_ms": 2743,
+                "crossing_ms": 5715,
+                "ready_lead_ms": 2910,
+                "stage": 4,
+                "blocked_frames": 0,
+                "max_frame_ms": 1073
+              },
+              "statsMs": {
+                "arrival": {
+                  "frames": 48,
+                  "mean": 208.02,
+                  "p50": 34.44,
+                  "p95": 671.58,
+                  "p99": 3894.53,
+                  "max": 3894.53,
+                  "over50": 18
+                },
+                "run": {
+                  "frames": 126,
+                  "mean": 55.88,
+                  "p50": 33.25,
+                  "p95": 154.4,
+                  "p99": 234.87,
+                  "max": 1073.55,
+                  "over50": 33
+                },
+                "repeat": {
+                  "frames": 203,
+                  "mean": 34.27,
+                  "p50": 33.11,
+                  "p95": 39.53,
+                  "p99": 95.98,
+                  "max": 107.72,
+                  "over50": 8
+                },
+                "settled": {
+                  "frames": 120,
+                  "mean": 33.27,
+                  "p50": 33.42,
+                  "p95": 34.3,
+                  "p99": 36.84,
+                  "max": 39.33,
+                  "over50": 0
+                }
+              },
+              "display": "mobile=true 3D: 890 × 411 · Output/UI: 2532 × 1170",
+              "population": "activated=56/56 alive=90"
+            },
+            {
+              "timesMs": {
+                "pallet_arrival_ms": 10618,
+                "prefetch_collision_ms": 2620,
+                "crossing_ms": 5931,
+                "ready_lead_ms": 3035,
+                "stage": 4,
+                "blocked_frames": 0,
+                "max_frame_ms": 1137
+              },
+              "statsMs": {
+                "arrival": {
+                  "frames": 52,
+                  "mean": 203.49,
+                  "p50": 34.55,
+                  "p95": 735.67,
+                  "p99": 4049.0,
+                  "max": 4049.0,
+                  "over50": 18
+                },
+                "run": {
+                  "frames": 131,
+                  "mean": 56.28,
+                  "p50": 33.42,
+                  "p95": 130.79,
+                  "p99": 264.83,
+                  "max": 1136.96,
+                  "over50": 29
+                },
+                "repeat": {
+                  "frames": 206,
+                  "mean": 33.82,
+                  "p50": 33.11,
+                  "p95": 37.95,
+                  "p99": 94.41,
+                  "max": 95.8,
+                  "over50": 8
+                },
+                "settled": {
+                  "frames": 120,
+                  "mean": 33.36,
+                  "p50": 33.34,
+                  "p95": 34.2,
+                  "p99": 35.02,
+                  "max": 36.43,
+                  "over50": 0
+                }
+              },
+              "display": "mobile=true 3D: 890 × 411 · Output/UI: 2532 × 1170",
+              "population": "activated=56/56 alive=80"
+            }
+          ],
+          "median": {
+            "run": {
+              "mean": 56.28,
+              "p50": 33.41,
+              "p95": 149.82,
+              "p99": 240.75,
+              "max": 1091.47,
+              "longFramesPct": 24.21
+            },
+            "repeat": {
+              "mean": 34.15,
+              "p50": 33.11,
+              "p95": 37.95,
+              "p99": 95.74,
+              "max": 105.8,
+              "longFramesPct": 3.92
+            },
+            "settled": {
+              "mean": 33.32,
+              "p50": 33.41,
+              "p95": 34.2,
+              "p99": 35.05,
+              "max": 36.43,
+              "longFramesPct": 0.0
+            },
+            "arrival": {
+              "mean": 208.02,
+              "p50": 34.55,
+              "p95": 679.1,
+              "p99": 4049.0,
+              "max": 4049.0,
+              "longFramesPct": 36.24
+            },
+            "pallet_arrival_ms": 10618,
+            "ready_lead_ms": 2910,
+            "crossing_ms": 5715,
+            "blocked_frames": 0
+          }
+        },
+        "new": {
+          "runs": [
+            {
+              "timesMs": {
+                "prefetch_collision_ms": 630,
+                "pallet_arrival_ms": 9904,
+                "crossing_ms": 4027,
+                "ready_lead_ms": 5425,
+                "stage": 4,
+                "blocked_frames": 0,
+                "max_frame_ms": 98
+              },
+              "statsMs": {
+                "arrival": {
+                  "frames": 113,
+                  "mean": 87.29,
+                  "p50": 44.66,
+                  "p95": 256.06,
+                  "p99": 478.85,
+                  "max": 999.71,
+                  "over50": 54
+                },
+                "run": {
+                  "frames": 156,
+                  "mean": 33.49,
+                  "p50": 33.26,
+                  "p95": 34.63,
+                  "p99": 76.5,
+                  "max": 98.03,
+                  "over50": 2
+                },
+                "repeat": {
+                  "frames": 212,
+                  "mean": 33.33,
+                  "p50": 33.26,
+                  "p95": 34.02,
+                  "p99": 34.34,
+                  "max": 43.54,
+                  "over50": 0
+                },
+                "settled": {
+                  "frames": 120,
+                  "mean": 33.32,
+                  "p50": 33.26,
+                  "p95": 34.02,
+                  "p99": 34.14,
+                  "max": 34.8,
+                  "over50": 0
+                }
+              },
+              "display": "mobile=true 3D: 890 × 411 · Output/UI: 1412 × 652",
+              "population": "activated=13/22 alive=30"
+            },
+            {
+              "timesMs": {
+                "prefetch_collision_ms": 598,
+                "pallet_arrival_ms": 9896,
+                "crossing_ms": 4024,
+                "ready_lead_ms": 5411,
+                "stage": 4,
+                "blocked_frames": 0,
+                "max_frame_ms": 101
+              },
+              "statsMs": {
+                "arrival": {
+                  "frames": 113,
+                  "mean": 87.14,
+                  "p50": 43.6,
+                  "p95": 268.1,
+                  "p99": 465.35,
+                  "max": 979.86,
+                  "over50": 48
+                },
+                "run": {
+                  "frames": 155,
+                  "mean": 33.48,
+                  "p50": 33.42,
+                  "p95": 35.62,
+                  "p99": 77.72,
+                  "max": 100.97,
+                  "over50": 2
+                },
+                "repeat": {
+                  "frames": 211,
+                  "mean": 33.32,
+                  "p50": 33.2,
+                  "p95": 35.24,
+                  "p99": 35.85,
+                  "max": 37.62,
+                  "over50": 0
+                },
+                "settled": {
+                  "frames": 120,
+                  "mean": 33.33,
+                  "p50": 32.85,
+                  "p95": 34.99,
+                  "p99": 35.09,
+                  "max": 35.1,
+                  "over50": 0
+                }
+              },
+              "display": "mobile=true 3D: 890 × 411 · Output/UI: 1412 × 652",
+              "population": "activated=13/22 alive=32"
+            },
+            {
+              "timesMs": {
+                "prefetch_collision_ms": 573,
+                "pallet_arrival_ms": 9687,
+                "crossing_ms": 4063,
+                "ready_lead_ms": 5441,
+                "stage": 4,
+                "blocked_frames": 0,
+                "max_frame_ms": 106
+              },
+              "statsMs": {
+                "arrival": {
+                  "frames": 111,
+                  "mean": 86.92,
+                  "p50": 43.69,
+                  "p95": 251.93,
+                  "p99": 433.85,
+                  "max": 1065.74,
+                  "over50": 47
+                },
+                "run": {
+                  "frames": 155,
+                  "mean": 33.57,
+                  "p50": 33.33,
+                  "p95": 35.45,
+                  "p99": 71.63,
+                  "max": 106.32,
+                  "over50": 2
+                },
+                "repeat": {
+                  "frames": 211,
+                  "mean": 33.32,
+                  "p50": 33.2,
+                  "p95": 34.88,
+                  "p99": 35.02,
+                  "max": 35.1,
+                  "over50": 0
+                },
+                "settled": {
+                  "frames": 120,
+                  "mean": 33.33,
+                  "p50": 33.13,
+                  "p95": 34.49,
+                  "p99": 34.93,
+                  "max": 35.74,
+                  "over50": 0
+                }
+              },
+              "display": "mobile=true 3D: 890 × 411 · Output/UI: 1412 × 652",
+              "population": "activated=13/22 alive=30"
+            }
+          ],
+          "median": {
+            "run": {
+              "mean": 33.49,
+              "p50": 33.33,
+              "p95": 35.45,
+              "p99": 76.5,
+              "max": 100.97,
+              "longFramesPct": 1.29
+            },
+            "repeat": {
+              "mean": 33.32,
+              "p50": 33.2,
+              "p95": 34.88,
+              "p99": 35.02,
+              "max": 37.62,
+              "longFramesPct": 0.0
+            },
+            "settled": {
+              "mean": 33.33,
+              "p50": 33.13,
+              "p95": 34.49,
+              "p99": 34.93,
+              "max": 35.1,
+              "longFramesPct": 0.0
+            },
+            "arrival": {
+              "mean": 87.14,
+              "p50": 43.69,
+              "p95": 256.06,
+              "p99": 465.35,
+              "max": 999.71,
+              "longFramesPct": 44.21
+            },
+            "pallet_arrival_ms": 9896,
+            "ready_lead_ms": 5425,
+            "crossing_ms": 4027,
+            "blocked_frames": 0
+          }
+        }
+      },
+      "wk": {
+        "old": {
+          "runs": [
+            {
+              "timesMs": {
+                "pallet_arrival_ms": 8272,
+                "prefetch_collision_ms": 2265,
+                "crossing_ms": 5229,
+                "ready_lead_ms": 2889,
+                "stage": 4,
+                "blocked_frames": 0,
+                "max_frame_ms": 853
+              },
+              "statsMs": {
+                "arrival": {
+                  "frames": 58,
+                  "mean": 141.75,
+                  "p50": 34.24,
+                  "p95": 562.02,
+                  "p99": 2606.18,
+                  "max": 2606.18,
+                  "over50": 18
+                },
+                "run": {
+                  "frames": 138,
+                  "mean": 47.26,
+                  "p50": 32.84,
+                  "p95": 133.64,
+                  "p99": 199.04,
+                  "max": 853.14,
+                  "over50": 19
+                },
+                "repeat": {
+                  "frames": 204,
+                  "mean": 34.36,
+                  "p50": 33.04,
+                  "p95": 37.78,
+                  "p99": 105.58,
+                  "max": 108.6,
+                  "over50": 8
+                },
+                "settled": {
+                  "frames": 120,
+                  "mean": 33.34,
+                  "p50": 33.18,
+                  "p95": 35.22,
+                  "p99": 36.1,
+                  "max": 36.42,
+                  "over50": 0
+                }
+              },
+              "display": "mobile=true 3D: 624 × 288 · Output/UI: 2532 × 1170",
+              "population": "activated=56/56 alive=88"
+            },
+            {
+              "timesMs": {
+                "pallet_arrival_ms": 7851,
+                "prefetch_collision_ms": 1810,
+                "crossing_ms": 5052,
+                "ready_lead_ms": 3156,
+                "stage": 4,
+                "blocked_frames": 0,
+                "max_frame_ms": 844
+              },
+              "statsMs": {
+                "arrival": {
+                  "frames": 49,
+                  "mean": 159.48,
+                  "p50": 34.88,
+                  "p95": 573.74,
+                  "p99": 2475.88,
+                  "max": 2475.88,
+                  "over50": 21
+                },
+                "run": {
+                  "frames": 137,
+                  "mean": 46.14,
+                  "p50": 33.06,
+                  "p95": 118.0,
+                  "p99": 181.36,
+                  "max": 843.58,
+                  "over50": 18
+                },
+                "repeat": {
+                  "frames": 207,
+                  "mean": 33.99,
+                  "p50": 33.14,
+                  "p95": 36.92,
+                  "p99": 94.38,
+                  "max": 103.24,
+                  "over50": 8
+                },
+                "settled": {
+                  "frames": 120,
+                  "mean": 33.34,
+                  "p50": 33.52,
+                  "p95": 35.02,
+                  "p99": 38.2,
+                  "max": 39.92,
+                  "over50": 0
+                }
+              },
+              "display": "mobile=true 3D: 624 × 288 · Output/UI: 2532 × 1170",
+              "population": "activated=56/56 alive=88"
+            },
+            {
+              "timesMs": {
+                "pallet_arrival_ms": 8169,
+                "prefetch_collision_ms": 1951,
+                "crossing_ms": 5214,
+                "ready_lead_ms": 3177,
+                "stage": 4,
+                "blocked_frames": 0,
+                "max_frame_ms": 860
+              },
+              "statsMs": {
+                "arrival": {
+                  "frames": 53,
+                  "mean": 153.43,
+                  "p50": 34.28,
+                  "p95": 608.78,
+                  "p99": 2540.2,
+                  "max": 2540.2,
+                  "over50": 20
+                },
+                "run": {
+                  "frames": 137,
+                  "mean": 47.6,
+                  "p50": 33.68,
+                  "p95": 128.9,
+                  "p99": 246.86,
+                  "max": 859.62,
+                  "over50": 17
+                },
+                "repeat": {
+                  "frames": 206,
+                  "mean": 34.05,
+                  "p50": 33.1,
+                  "p95": 36.7,
+                  "p99": 96.92,
+                  "max": 104.46,
+                  "over50": 8
+                },
+                "settled": {
+                  "frames": 120,
+                  "mean": 33.33,
+                  "p50": 33.46,
+                  "p95": 35.22,
+                  "p99": 35.86,
+                  "max": 36.74,
+                  "over50": 0
+                }
+              },
+              "display": "mobile=true 3D: 624 × 288 · Output/UI: 2532 × 1170",
+              "population": "activated=56/56 alive=86"
+            }
+          ],
+          "median": {
+            "run": {
+              "mean": 47.26,
+              "p50": 33.06,
+              "p95": 128.9,
+              "p99": 199.04,
+              "max": 853.14,
+              "longFramesPct": 13.11
+            },
+            "repeat": {
+              "mean": 34.05,
+              "p50": 33.1,
+              "p95": 36.92,
+              "p99": 96.92,
+              "max": 104.46,
+              "longFramesPct": 3.89
+            },
+            "settled": {
+              "mean": 33.34,
+              "p50": 33.46,
+              "p95": 35.22,
+              "p99": 36.1,
+              "max": 36.74,
+              "longFramesPct": 0.0
+            },
+            "arrival": {
+              "mean": 153.43,
+              "p50": 34.28,
+              "p95": 573.74,
+              "p99": 2540.2,
+              "max": 2540.2,
+              "longFramesPct": 36.88
+            },
+            "pallet_arrival_ms": 8169,
+            "ready_lead_ms": 3156,
+            "crossing_ms": 5214,
+            "blocked_frames": 0
+          }
+        },
+        "new": {
+          "runs": [
+            {
+              "timesMs": {
+                "prefetch_collision_ms": 507,
+                "pallet_arrival_ms": 8501,
+                "crossing_ms": 4019,
+                "ready_lead_ms": 5436,
+                "stage": 4,
+                "blocked_frames": 0,
+                "max_frame_ms": 119
+              },
+              "statsMs": {
+                "arrival": {
+                  "frames": 110,
+                  "mean": 76.89,
+                  "p50": 37.22,
+                  "p95": 229.18,
+                  "p99": 395.22,
+                  "max": 875.6,
+                  "over50": 41
+                },
+                "run": {
+                  "frames": 154,
+                  "mean": 33.56,
+                  "p50": 33.28,
+                  "p95": 34.92,
+                  "p99": 67.66,
+                  "max": 118.98,
+                  "over50": 2
+                },
+                "repeat": {
+                  "frames": 204,
+                  "mean": 33.33,
+                  "p50": 33.5,
+                  "p95": 34.56,
+                  "p99": 35.7,
+                  "max": 43.3,
+                  "over50": 0
+                },
+                "settled": {
+                  "frames": 120,
+                  "mean": 33.34,
+                  "p50": 33.44,
+                  "p95": 34.58,
+                  "p99": 35.18,
+                  "max": 37.04,
+                  "over50": 0
+                }
+              },
+              "display": "mobile=true 3D: 624 × 288 · Output/UI: 1412 × 652",
+              "population": "activated=13/22 alive=27"
+            },
+            {
+              "timesMs": {
+                "prefetch_collision_ms": 508,
+                "pallet_arrival_ms": 8489,
+                "crossing_ms": 4051,
+                "ready_lead_ms": 5367,
+                "stage": 4,
+                "blocked_frames": 0,
+                "max_frame_ms": 119
+              },
+              "statsMs": {
+                "arrival": {
+                  "frames": 110,
+                  "mean": 76.81,
+                  "p50": 37.18,
+                  "p95": 222.6,
+                  "p99": 392.72,
+                  "max": 951.38,
+                  "over50": 40
+                },
+                "run": {
+                  "frames": 155,
+                  "mean": 33.56,
+                  "p50": 33.3,
+                  "p95": 35.32,
+                  "p99": 65.7,
+                  "max": 119.26,
+                  "over50": 2
+                },
+                "repeat": {
+                  "frames": 204,
+                  "mean": 33.33,
+                  "p50": 33.34,
+                  "p95": 34.28,
+                  "p99": 34.76,
+                  "max": 36.36,
+                  "over50": 0
+                },
+                "settled": {
+                  "frames": 120,
+                  "mean": 33.33,
+                  "p50": 33.36,
+                  "p95": 34.02,
+                  "p99": 34.52,
+                  "max": 35.72,
+                  "over50": 0
+                }
+              },
+              "display": "mobile=true 3D: 624 × 288 · Output/UI: 1412 × 652",
+              "population": "activated=13/22 alive=33"
+            },
+            {
+              "timesMs": {
+                "prefetch_collision_ms": 511,
+                "pallet_arrival_ms": 8264,
+                "crossing_ms": 4052,
+                "ready_lead_ms": 5358,
+                "stage": 4,
+                "blocked_frames": 0,
+                "max_frame_ms": 120
+              },
+              "statsMs": {
+                "arrival": {
+                  "frames": 109,
+                  "mean": 75.44,
+                  "p50": 36.66,
+                  "p95": 228.94,
+                  "p99": 405.38,
+                  "max": 924.42,
+                  "over50": 40
+                },
+                "run": {
+                  "frames": 155,
+                  "mean": 33.57,
+                  "p50": 33.3,
+                  "p95": 35.12,
+                  "p99": 66.06,
+                  "max": 120.26,
+                  "over50": 2
+                },
+                "repeat": {
+                  "frames": 204,
+                  "mean": 33.33,
+                  "p50": 33.3,
+                  "p95": 34.34,
+                  "p99": 34.78,
+                  "max": 38.88,
+                  "over50": 0
+                },
+                "settled": {
+                  "frames": 120,
+                  "mean": 33.32,
+                  "p50": 33.1,
+                  "p95": 34.74,
+                  "p99": 34.92,
+                  "max": 35.12,
+                  "over50": 0
+                }
+              },
+              "display": "mobile=true 3D: 624 × 288 · Output/UI: 1412 × 652",
+              "population": "activated=13/22 alive=28"
+            }
+          ],
+          "median": {
+            "run": {
+              "mean": 33.56,
+              "p50": 33.3,
+              "p95": 35.12,
+              "p99": 66.06,
+              "max": 119.26,
+              "longFramesPct": 1.29
+            },
+            "repeat": {
+              "mean": 33.33,
+              "p50": 33.34,
+              "p95": 34.34,
+              "p99": 34.78,
+              "max": 38.88,
+              "longFramesPct": 0.0
+            },
+            "settled": {
+              "mean": 33.33,
+              "p50": 33.36,
+              "p95": 34.58,
+              "p99": 34.92,
+              "max": 35.72,
+              "longFramesPct": 0.0
+            },
+            "arrival": {
+              "mean": 76.81,
+              "p50": 37.18,
+              "p95": 228.94,
+              "p99": 395.22,
+              "max": 924.42,
+              "longFramesPct": 36.78
+            },
+            "pallet_arrival_ms": 8489,
+            "ready_lead_ms": 5367,
+            "crossing_ms": 4051,
+            "blocked_frames": 0
+          }
+        }
+      }
+    }
+  },
+  "priorHookChecks": {
+    "stage": "Same gameplay and data as installed, before the final WebGL handle recycling update.",
+    "gates": [
+      "r2_forest_gate_back-hd-retry",
+      "r2_forest_gate_back-phone-retry",
+      "r2_forest_gate_back-wk-retry",
+      "r2n_gate_door-hd-retry",
+      "r2n_gate_door-phone-retry",
+      "r2n_gate_door-wk-retry",
+      "sz_gate-ff-counter",
+      "sz_gate-hd-counter",
+      "sz_gate-hd-normal",
+      "sz_gate-phone-counter",
+      "sz_gate-phone-normal",
+      "sz_gate-wk-counter",
+      "sz_gate-wk-normal"
+    ],
+    "live": [
+      "live-studio-hd",
+      "live-studio-phone",
+      "live-studio-wk",
+      "live-web-hd",
+      "live-web-phone"
+    ],
+    "restore": [
+      "restore-studio",
+      "restore-web"
+    ],
+    "recovery": {
+      "delay": [
+        "SPRINT_HELD_MS 7071",
+        "OFFSCREEN_OK sprint_stream 0 0 downloads"
+      ],
+      "offline": [
+        "SPRINT_HELD_MS 7984",
+        "SPRINT_RETRY_RESUMED",
+        "OFFSCREEN_OK sprint_stream 0 0 downloads"
+      ],
+      "retry": [
+        "SPRINT_HELD_MS 7825",
+        "SPRINT_RETRY_RESUMED",
+        "OFFSCREEN_OK sprint_stream 0 0 downloads"
+      ],
+      "stall": [
+        "SPRINT_HELD_MS 7986",
+        "SPRINT_STALLED_MS 12987",
+        "SPRINT_RETRY_RESUMED",
+        "OFFSCREEN_OK sprint_stream 0 0 downloads"
+      ],
+      "wk-retry": [
+        "SPRINT_HELD_MS 6528",
+        "SPRINT_RETRY_RESUMED",
+        "OFFSCREEN_OK sprint_stream 0 0 downloads"
+      ],
+      "wk-stall": [
+        "SPRINT_HELD_MS 6735",
+        "SPRINT_STALLED_MS 12119",
+        "SPRINT_RETRY_RESUMED",
+        "OFFSCREEN_OK sprint_stream 0 0 downloads"
+      ],
+      "key-hd": [
+        "CONTEXT_LOSS_OK",
+        "OFFSCREEN_OK input_recovery 0 0 downloads"
+      ],
+      "key-full": [
+        "CONTEXT_LOSS_OK",
+        "OFFSCREEN_OK input_recovery 0 0 downloads"
+      ],
+      "wk-key": [
+        "CONTEXT_LOSS_OK",
+        "OFFSCREEN_OK input_recovery 0 0 downloads"
+      ],
+      "missing-media": [
+        "MEDIA_RECOVERED 13 actor-lets_go_ace_trainer_female actor-lets_go_ace_trainer_male actor-lets_go_gym_guide actor-lets_go_sc",
+        "OFFSCREEN_OK battle_pause 0 0 downloads"
+      ],
+      "mobile-controls": [
+        "OFFSCREEN_OK mobile_controls 0 0 downloads"
+      ],
+      "battle-pause2": [
+        "OFFSCREEN_OK battle_pause 0 0 downloads"
+      ]
+    }
+  },
+  "webGLMemory": {
+    "probe": {
+      "method": "Extra diagnostic in a local touch-profile Chromium session. The QA copies expose table sizes, live handles and released names for each type, with duplicate or active entries in the free list treated as errors. Same graphics settings and 40-map circuit. These counters are absent from the installed engine.",
+      "artifacts": {
+        "worker": {
+          "files": 1400,
+          "onlyChange": "v0.2.23-web-local/index.js"
+        },
+        "worker-play": {
+          "files": 8,
+          "onlyChange": "index.js"
+        },
+        "legacy": {
+          "files": 487,
+          "onlyChange": "index.js"
+        },
+        "web": {
+          "files": 9,
+          "onlyChange": "index.js"
+        },
+        "studio": {
+          "files": 483,
+          "onlyChange": "index.js"
+        },
+        "sourceBefore": "20b9e9238bce5eeafb2c8e6883bda9178854e841d926f9a7a4616fb8da43c281",
+        "sourceAfter": "7ae7d5fd538a4b92b2fc8c80c99b2138873a9933d0a6c749f6b351f1c55994da",
+        "parts": {
+          "files": 526,
+          "parts": 1357,
+          "bundles": 88,
+          "bodies": 9,
+          "bytes": 1045208277
+        },
+        "manifest": "226574179fd96ac4317e2e0383ff768ff988a3c5297644056e1d4aa76c3769af"
+      },
+      "initial": {
+        "laps": [
+          {
+            "lap": 1,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 239,
+              "buffers_mib": 228,
+              "nodes": 9105,
+              "bodies": 34,
+              "mounted_bytes": 521510303,
+              "decoded_bytes": 4585513,
+              "models": 23,
+              "materials": 42,
+              "species": 11,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 339,
+              "buffers_mib": 239,
+              "nodes": 13190,
+              "bodies": 63,
+              "mounted_bytes": 521510303,
+              "decoded_bytes": 6318434,
+              "models": 57,
+              "materials": 98,
+              "species": 38,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 52720296,
+                "totalSize": 127221760,
+                "embedderHeapUsedSize": 8510672,
+                "backingStorageSize": 540267406
+              },
+              "after": {
+                "usedSize": 50215688,
+                "totalSize": 51724288,
+                "embedderHeapUsedSize": 2254192,
+                "backingStorageSize": 534773048
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 289,
+              "graphics": {
+                "counter": 541093,
+                "buffers": {
+                  "live": 6936,
+                  "length": 541052,
+                  "released": 0
+                },
+                "framebuffers": {
+                  "live": 13,
+                  "length": 534181,
+                  "released": 0
+                },
+                "renderbuffers": {
+                  "live": 0,
+                  "length": 0,
+                  "released": 0
+                },
+                "textures": {
+                  "live": 414,
+                  "length": 537401,
+                  "released": 0
+                },
+                "queries": {
+                  "live": 768,
+                  "length": 770,
+                  "released": 0
+                },
+                "vaos": {
+                  "live": 438,
+                  "length": 541051,
+                  "released": 0
+                },
+                "syncs": {
+                  "live": 86,
+                  "length": 541093,
+                  "released": 0
+                },
+                "contexts": {
+                  "live": 1,
+                  "length": 2,
+                  "released": 0
+                },
+                "shaders": {
+                  "live": 992,
+                  "length": 535341,
+                  "released": 0
+                },
+                "programs": {
+                  "live": 496,
+                  "length": 535339,
+                  "released": 0
+                }
+              }
+            }
+          },
+          {
+            "lap": 2,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 242,
+              "buffers_mib": 230,
+              "nodes": 9132,
+              "bodies": 35,
+              "mounted_bytes": 523630517,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 12,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 345,
+              "buffers_mib": 249,
+              "nodes": 13558,
+              "bodies": 64,
+              "mounted_bytes": 523630517,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 37,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 79049956,
+                "totalSize": 114229248,
+                "embedderHeapUsedSize": 16913832,
+                "backingStorageSize": 545508138
+              },
+              "after": {
+                "usedSize": 72655576,
+                "totalSize": 73859072,
+                "embedderHeapUsedSize": 2318384,
+                "backingStorageSize": 538080237
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 237,
+              "graphics": {
+                "counter": 1045861,
+                "buffers": {
+                  "live": 7092,
+                  "length": 1045819,
+                  "released": 0
+                },
+                "framebuffers": {
+                  "live": 13,
+                  "length": 1039566,
+                  "released": 0
+                },
+                "renderbuffers": {
+                  "live": 0,
+                  "length": 0,
+                  "released": 0
+                },
+                "textures": {
+                  "live": 426,
+                  "length": 1045070,
+                  "released": 0
+                },
+                "queries": {
+                  "live": 768,
+                  "length": 770,
+                  "released": 0
+                },
+                "vaos": {
+                  "live": 438,
+                  "length": 1045818,
+                  "released": 0
+                },
+                "syncs": {
+                  "live": 86,
+                  "length": 1045861,
+                  "released": 0
+                },
+                "contexts": {
+                  "live": 1,
+                  "length": 2,
+                  "released": 0
+                },
+                "shaders": {
+                  "live": 1012,
+                  "length": 1040630,
+                  "released": 0
+                },
+                "programs": {
+                  "live": 506,
+                  "length": 1040628,
+                  "released": 0
+                }
+              }
+            }
+          }
+        ],
+        "readyForInput": 80,
+        "collisionAndPositionChecks": 80,
+        "checkedBuildingLayouts": 80,
+        "staleReferences": 0,
+        "indexChecks": 160,
+        "orphanNodesAtSamples": 0,
+        "passed": true
+      },
+      "reused": {
+        "laps": [
+          {
+            "lap": 1,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 242,
+              "buffers_mib": 221,
+              "nodes": 9123,
+              "bodies": 35,
+              "mounted_bytes": 521178281,
+              "decoded_bytes": 4585513,
+              "models": 23,
+              "materials": 42,
+              "species": 12,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 339,
+              "buffers_mib": 240,
+              "nodes": 13193,
+              "bodies": 63,
+              "mounted_bytes": 521178281,
+              "decoded_bytes": 6318434,
+              "models": 57,
+              "materials": 98,
+              "species": 40,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 62643160,
+                "totalSize": 112869376,
+                "embedderHeapUsedSize": 7110856,
+                "backingStorageSize": 538615417
+              },
+              "after": {
+                "usedSize": 35917800,
+                "totalSize": 36847616,
+                "embedderHeapUsedSize": 2379032,
+                "backingStorageSize": 533836953
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 363,
+              "graphics": {
+                "counter": 28542,
+                "buffers": {
+                  "live": 6976,
+                  "length": 26404,
+                  "released": 15067
+                },
+                "framebuffers": {
+                  "live": 13,
+                  "length": 28452,
+                  "released": 1
+                },
+                "renderbuffers": {
+                  "live": 0,
+                  "length": 0,
+                  "released": 0
+                },
+                "textures": {
+                  "live": 422,
+                  "length": 26605,
+                  "released": 283
+                },
+                "queries": {
+                  "live": 768,
+                  "length": 770,
+                  "released": 0
+                },
+                "vaos": {
+                  "live": 434,
+                  "length": 27911,
+                  "released": 2205
+                },
+                "syncs": {
+                  "live": 82,
+                  "length": 8088,
+                  "released": 0
+                },
+                "contexts": {
+                  "live": 1,
+                  "length": 2,
+                  "released": 0
+                },
+                "shaders": {
+                  "live": 1012,
+                  "length": 28542,
+                  "released": 0
+                },
+                "programs": {
+                  "live": 506,
+                  "length": 28540,
+                  "released": 0
+                }
+              }
+            }
+          },
+          {
+            "lap": 2,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 240,
+              "buffers_mib": 222,
+              "nodes": 9145,
+              "bodies": 36,
+              "mounted_bytes": 522444759,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 11,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 346,
+              "buffers_mib": 241,
+              "nodes": 13559,
+              "bodies": 64,
+              "mounted_bytes": 522444759,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 40,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 51041632,
+                "totalSize": 120733696,
+                "embedderHeapUsedSize": 21899160,
+                "backingStorageSize": 545835589
+              },
+              "after": {
+                "usedSize": 37100508,
+                "totalSize": 38682624,
+                "embedderHeapUsedSize": 2396488,
+                "backingStorageSize": 536582082
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 287,
+              "graphics": {
+                "counter": 29401,
+                "buffers": {
+                  "live": 7106,
+                  "length": 28848,
+                  "released": 14994
+                },
+                "framebuffers": {
+                  "live": 13,
+                  "length": 28452,
+                  "released": 1
+                },
+                "renderbuffers": {
+                  "live": 0,
+                  "length": 0,
+                  "released": 0
+                },
+                "textures": {
+                  "live": 424,
+                  "length": 28918,
+                  "released": 312
+                },
+                "queries": {
+                  "live": 768,
+                  "length": 770,
+                  "released": 0
+                },
+                "vaos": {
+                  "live": 445,
+                  "length": 28951,
+                  "released": 2206
+                },
+                "syncs": {
+                  "live": 82,
+                  "length": 8088,
+                  "released": 0
+                },
+                "contexts": {
+                  "live": 1,
+                  "length": 2,
+                  "released": 0
+                },
+                "shaders": {
+                  "live": 1024,
+                  "length": 29401,
+                  "released": 0
+                },
+                "programs": {
+                  "live": 512,
+                  "length": 29399,
+                  "released": 0
+                }
+              }
+            }
+          },
+          {
+            "lap": 3,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 242,
+              "buffers_mib": 248,
+              "nodes": 9147,
+              "bodies": 36,
+              "mounted_bytes": 523028037,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 12,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 345,
+              "buffers_mib": 266,
+              "nodes": 13558,
+              "bodies": 64,
+              "mounted_bytes": 523028037,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 36,
+              "cells_refs": 542,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 58733548,
+                "totalSize": 119046144,
+                "embedderHeapUsedSize": 19256912,
+                "backingStorageSize": 547115447
+              },
+              "after": {
+                "usedSize": 37254980,
+                "totalSize": 38305792,
+                "embedderHeapUsedSize": 2395840,
+                "backingStorageSize": 538080496
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 279,
+              "graphics": {
+                "counter": 30480,
+                "buffers": {
+                  "live": 7280,
+                  "length": 29918,
+                  "released": 15076
+                },
+                "framebuffers": {
+                  "live": 12,
+                  "length": 28452,
+                  "released": 2
+                },
+                "renderbuffers": {
+                  "live": 0,
+                  "length": 0,
+                  "released": 0
+                },
+                "textures": {
+                  "live": 426,
+                  "length": 28918,
+                  "released": 310
+                },
+                "queries": {
+                  "live": 768,
+                  "length": 770,
+                  "released": 0
+                },
+                "vaos": {
+                  "live": 459,
+                  "length": 29982,
+                  "released": 2196
+                },
+                "syncs": {
+                  "live": 94,
+                  "length": 29413,
+                  "released": 0
+                },
+                "contexts": {
+                  "live": 1,
+                  "length": 2,
+                  "released": 0
+                },
+                "shaders": {
+                  "live": 1024,
+                  "length": 30480,
+                  "released": 0
+                },
+                "programs": {
+                  "live": 512,
+                  "length": 30478,
+                  "released": 0
+                }
+              }
+            }
+          }
+        ],
+        "readyForInput": 120,
+        "collisionAndPositionChecks": 120,
+        "checkedBuildingLayouts": 120,
+        "staleReferences": 0,
+        "indexChecks": 240,
+        "orphanNodesAtSamples": 0,
+        "passed": true
+      }
+    },
+    "method": "Same 0.2.23 game data in a Chromium phone profile. Same 40-zone circuit, ten laps per build. The only runtime change between these controls is WebGL handle reuse. Both collected runs read V8 usedSize after a diagnostic collection per lap. No collection requested by the game. Excludes browser, GPU and WASM memory. The old ordinary run is recorded for reference only. The new ordinary run was stopped early on request and is excluded.",
+    "development": {
+      "ordinary": {
+        "laps": [
+          {
+            "lap": 1,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 240,
+              "buffers_mib": 241,
+              "nodes": 9108,
+              "bodies": 34,
+              "mounted_bytes": 522188649,
+              "decoded_bytes": 4585513,
+              "models": 23,
+              "materials": 42,
+              "species": 11,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 339,
+              "buffers_mib": 252,
+              "nodes": 13204,
+              "bodies": 64,
+              "mounted_bytes": 522188649,
+              "decoded_bytes": 6318434,
+              "models": 57,
+              "materials": 98,
+              "species": 37,
+              "cells_refs": 542,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "usedSize": 60035968,
+              "totalSize": 76365824,
+              "embedderHeapUsedSize": 19318512,
+              "backingStorageSize": 551983981
+            }
+          },
+          {
+            "lap": 2,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 240,
+              "buffers_mib": 242,
+              "nodes": 9129,
+              "bodies": 35,
+              "mounted_bytes": 524373713,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 11,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 344,
+              "buffers_mib": 261,
+              "nodes": 13544,
+              "bodies": 62,
+              "mounted_bytes": 524373713,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 38,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "usedSize": 109920176,
+              "totalSize": 162103296,
+              "embedderHeapUsedSize": 37082240,
+              "backingStorageSize": 556297711
+            }
+          },
+          {
+            "lap": 3,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 238,
+              "buffers_mib": 244,
+              "nodes": 9142,
+              "bodies": 36,
+              "mounted_bytes": 524373713,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 10,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 344,
+              "buffers_mib": 262,
+              "nodes": 13541,
+              "bodies": 63,
+              "mounted_bytes": 524373713,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 36,
+              "cells_refs": 542,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 8
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "usedSize": 104995312,
+              "totalSize": 172310528,
+              "embedderHeapUsedSize": 19195176,
+              "backingStorageSize": 548335303
+            }
+          },
+          {
+            "lap": 4,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 239,
+              "buffers_mib": 245,
+              "nodes": 9112,
+              "bodies": 34,
+              "mounted_bytes": 525036009,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 10,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 344,
+              "buffers_mib": 265,
+              "nodes": 13574,
+              "bodies": 65,
+              "mounted_bytes": 525036009,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 37,
+              "cells_refs": 542,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "usedSize": 129913024,
+              "totalSize": 143622144,
+              "embedderHeapUsedSize": 15320560,
+              "backingStorageSize": 547122469
+            }
+          },
+          {
+            "lap": 5,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 240,
+              "buffers_mib": 246,
+              "nodes": 9165,
+              "bodies": 37,
+              "mounted_bytes": 526339118,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 12,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 346,
+              "buffers_mib": 266,
+              "nodes": 13562,
+              "bodies": 64,
+              "mounted_bytes": 526339118,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 35,
+              "cells_refs": 542,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 6
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "usedSize": 136346780,
+              "totalSize": 197361664,
+              "embedderHeapUsedSize": 8498056,
+              "backingStorageSize": 544565980
+            }
+          },
+          {
+            "lap": 6,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 239,
+              "buffers_mib": 251,
+              "nodes": 9161,
+              "bodies": 37,
+              "mounted_bytes": 526339118,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 10,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 346,
+              "buffers_mib": 268,
+              "nodes": 13573,
+              "bodies": 64,
+              "mounted_bytes": 526339118,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 40,
+              "cells_refs": 542,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 17
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "usedSize": 172505216,
+              "totalSize": 239468544,
+              "embedderHeapUsedSize": 28673552,
+              "backingStorageSize": 555814559
+            }
+          },
+          {
+            "lap": 7,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 237,
+              "buffers_mib": 253,
+              "nodes": 9127,
+              "bodies": 35,
+              "mounted_bytes": 526339118,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 10,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 346,
+              "buffers_mib": 272,
+              "nodes": 13588,
+              "bodies": 64,
+              "mounted_bytes": 526339118,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 38,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "usedSize": 183982028,
+              "totalSize": 245760000,
+              "embedderHeapUsedSize": 6205336,
+              "backingStorageSize": 543254166
+            }
+          },
+          {
+            "lap": 8,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 240,
+              "buffers_mib": 254,
+              "nodes": 9160,
+              "bodies": 37,
+              "mounted_bytes": 526339118,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 11,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 345,
+              "buffers_mib": 273,
+              "nodes": 13576,
+              "bodies": 65,
+              "mounted_bytes": 526339118,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 40,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "usedSize": 178838160,
+              "totalSize": 248119296,
+              "embedderHeapUsedSize": 17289352,
+              "backingStorageSize": 551807774
+            }
+          },
+          {
+            "lap": 9,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 239,
+              "buffers_mib": 256,
+              "nodes": 9182,
+              "bodies": 38,
+              "mounted_bytes": 526339118,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 10,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 346,
+              "buffers_mib": 275,
+              "nodes": 13586,
+              "bodies": 64,
+              "mounted_bytes": 526339118,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 36,
+              "cells_refs": 542,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "usedSize": 248670380,
+              "totalSize": 270647296,
+              "embedderHeapUsedSize": 32341144,
+              "backingStorageSize": 557594661
+            }
+          },
+          {
+            "lap": 10,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 239,
+              "buffers_mib": 257,
+              "nodes": 9149,
+              "bodies": 36,
+              "mounted_bytes": 526339118,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 10,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 347,
+              "buffers_mib": 276,
+              "nodes": 13610,
+              "bodies": 66,
+              "mounted_bytes": 526339118,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 37,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "usedSize": 233076980,
+              "totalSize": 266715136,
+              "embedderHeapUsedSize": 16253544,
+              "backingStorageSize": 549943674
+            }
+          }
+        ],
+        "readyForInput": 400,
+        "collisionAndPositionChecks": 400,
+        "checkedBuildingLayouts": 400,
+        "staleReferences": 0,
+        "indexChecks": 800,
+        "orphanNodesAtSamples": 0,
+        "passed": true
+      },
+      "collected": {
+        "laps": [
+          {
+            "lap": 1,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 243,
+              "buffers_mib": 237,
+              "nodes": 9126,
+              "bodies": 35,
+              "mounted_bytes": 523393862,
+              "decoded_bytes": 4585513,
+              "models": 23,
+              "materials": 42,
+              "species": 13,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 339,
+              "buffers_mib": 248,
+              "nodes": 13215,
+              "bodies": 64,
+              "mounted_bytes": 523393862,
+              "decoded_bytes": 6318434,
+              "models": 57,
+              "materials": 98,
+              "species": 39,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 67491780,
+                "totalSize": 130891776,
+                "embedderHeapUsedSize": 32266800,
+                "backingStorageSize": 573242782
+              },
+              "after": {
+                "usedSize": 50294444,
+                "totalSize": 52510720,
+                "embedderHeapUsedSize": 2246520,
+                "backingStorageSize": 536330003
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 245
+            }
+          },
+          {
+            "lap": 2,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 242,
+              "buffers_mib": 239,
+              "nodes": 9131,
+              "bodies": 35,
+              "mounted_bytes": 524745172,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 12,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 345,
+              "buffers_mib": 257,
+              "nodes": 13543,
+              "bodies": 62,
+              "mounted_bytes": 524745172,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 36,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 106694892,
+                "totalSize": 149094400,
+                "embedderHeapUsedSize": 22557856,
+                "backingStorageSize": 550623600
+              },
+              "after": {
+                "usedSize": 72383068,
+                "totalSize": 73859072,
+                "embedderHeapUsedSize": 2407584,
+                "backingStorageSize": 539642684
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 152
+            }
+          },
+          {
+            "lap": 3,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 242,
+              "buffers_mib": 240,
+              "nodes": 9151,
+              "bodies": 36,
+              "mounted_bytes": 525407468,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 12,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 344,
+              "buffers_mib": 258,
+              "nodes": 13541,
+              "bodies": 64,
+              "mounted_bytes": 525407468,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 38,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 107148968,
+                "totalSize": 170999808,
+                "embedderHeapUsedSize": 22141520,
+                "backingStorageSize": 550266113
+              },
+              "after": {
+                "usedSize": 91401144,
+                "totalSize": 92618752,
+                "embedderHeapUsedSize": 2397080,
+                "backingStorageSize": 540715319
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 247
+            }
+          },
+          {
+            "lap": 4,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 242,
+              "buffers_mib": 242,
+              "nodes": 9130,
+              "bodies": 35,
+              "mounted_bytes": 525407468,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 11,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 344,
+              "buffers_mib": 261,
+              "nodes": 13561,
+              "bodies": 64,
+              "mounted_bytes": 525407468,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 39,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 142463136,
+                "totalSize": 205455360,
+                "embedderHeapUsedSize": 22398168,
+                "backingStorageSize": 550647370
+              },
+              "after": {
+                "usedSize": 118550256,
+                "totalSize": 120553472,
+                "embedderHeapUsedSize": 2403560,
+                "backingStorageSize": 540715365
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 335
+            }
+          },
+          {
+            "lap": 5,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 241,
+              "buffers_mib": 242,
+              "nodes": 9130,
+              "bodies": 35,
+              "mounted_bytes": 526719203,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 13,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 345,
+              "buffers_mib": 260,
+              "nodes": 13556,
+              "bodies": 65,
+              "mounted_bytes": 526719203,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 40,
+              "cells_refs": 542,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 2
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 160843656,
+                "totalSize": 199720960,
+                "embedderHeapUsedSize": 30344992,
+                "backingStorageSize": 556905077
+              },
+              "after": {
+                "usedSize": 119079072,
+                "totalSize": 120029184,
+                "embedderHeapUsedSize": 2411960,
+                "backingStorageSize": 542547483
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 324
+            }
+          },
+          {
+            "lap": 6,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 240,
+              "buffers_mib": 244,
+              "nodes": 9146,
+              "bodies": 36,
+              "mounted_bytes": 526719203,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 12,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 346,
+              "buffers_mib": 262,
+              "nodes": 13572,
+              "bodies": 65,
+              "mounted_bytes": 526719203,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 37,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 242671480,
+                "totalSize": 298729472,
+                "embedderHeapUsedSize": 30208032,
+                "backingStorageSize": 556556664
+              },
+              "after": {
+                "usedSize": 160236524,
+                "totalSize": 161873920,
+                "embedderHeapUsedSize": 2422760,
+                "backingStorageSize": 542547663
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 337
+            }
+          },
+          {
+            "lap": 7,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 240,
+              "buffers_mib": 245,
+              "nodes": 9142,
+              "bodies": 36,
+              "mounted_bytes": 526719203,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 11,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 345,
+              "buffers_mib": 264,
+              "nodes": 13590,
+              "bodies": 64,
+              "mounted_bytes": 526719203,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 38,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 180190708,
+                "totalSize": 248381440,
+                "embedderHeapUsedSize": 6087656,
+                "backingStorageSize": 543654926
+              },
+              "after": {
+                "usedSize": 160297940,
+                "totalSize": 161087488,
+                "embedderHeapUsedSize": 2448696,
+                "backingStorageSize": 542547503
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 63
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 222
+            }
+          },
+          {
+            "lap": 8,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 240,
+              "buffers_mib": 247,
+              "nodes": 9190,
+              "bodies": 39,
+              "mounted_bytes": 526719203,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 12,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 346,
+              "buffers_mib": 266,
+              "nodes": 13571,
+              "bodies": 66,
+              "mounted_bytes": 526719203,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 39,
+              "cells_refs": 545,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 170380132,
+                "totalSize": 247332864,
+                "embedderHeapUsedSize": 6109864,
+                "backingStorageSize": 543650403
+              },
+              "after": {
+                "usedSize": 160317324,
+                "totalSize": 161349632,
+                "embedderHeapUsedSize": 2483496,
+                "backingStorageSize": 542547659
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 244
+            }
+          },
+          {
+            "lap": 9,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 242,
+              "buffers_mib": 252,
+              "nodes": 9161,
+              "bodies": 37,
+              "mounted_bytes": 526719203,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 12,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 345,
+              "buffers_mib": 271,
+              "nodes": 13585,
+              "bodies": 66,
+              "mounted_bytes": 526719203,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 38,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 227279252,
+                "totalSize": 238665728,
+                "embedderHeapUsedSize": 8565912,
+                "backingStorageSize": 545203398
+              },
+              "after": {
+                "usedSize": 221955200,
+                "totalSize": 222674944,
+                "embedderHeapUsedSize": 2463272,
+                "backingStorageSize": 542548024
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 271
+            }
+          },
+          {
+            "lap": 10,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 253,
+              "buffers_mib": 254,
+              "nodes": 9255,
+              "bodies": 43,
+              "mounted_bytes": 526719203,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 14,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 345,
+              "buffers_mib": 271,
+              "nodes": 13586,
+              "bodies": 65,
+              "mounted_bytes": 526719203,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 37,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 248632776,
+                "totalSize": 305774592,
+                "embedderHeapUsedSize": 36676256,
+                "backingStorageSize": 559522545
+              },
+              "after": {
+                "usedSize": 221984968,
+                "totalSize": 222937088,
+                "embedderHeapUsedSize": 2496144,
+                "backingStorageSize": 542697852
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 355
+            }
+          }
+        ],
+        "readyForInput": 400,
+        "collisionAndPositionChecks": 400,
+        "checkedBuildingLayouts": 400,
+        "staleReferences": 0,
+        "indexChecks": 800,
+        "orphanNodesAtSamples": 0,
+        "passed": true
+      }
+    },
+    "release": {
+      "collected": {
+        "laps": [
+          {
+            "lap": 1,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 239,
+              "buffers_mib": 182,
+              "nodes": 9129,
+              "bodies": 35,
+              "mounted_bytes": 520922977,
+              "decoded_bytes": 4585513,
+              "models": 23,
+              "materials": 42,
+              "species": 11,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 339,
+              "buffers_mib": 194,
+              "nodes": 13205,
+              "bodies": 64,
+              "mounted_bytes": 520922977,
+              "decoded_bytes": 6318434,
+              "models": 57,
+              "materials": 98,
+              "species": 41,
+              "cells_refs": 542,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 52733880,
+                "totalSize": 74481664,
+                "embedderHeapUsedSize": 6046456,
+                "backingStorageSize": 536228852
+              },
+              "after": {
+                "usedSize": 35502068,
+                "totalSize": 36732928,
+                "embedderHeapUsedSize": 2263864,
+                "backingStorageSize": 534185185
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 266
+            }
+          },
+          {
+            "lap": 2,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 241,
+              "buffers_mib": 186,
+              "nodes": 9143,
+              "bodies": 36,
+              "mounted_bytes": 521396521,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 10,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 345,
+              "buffers_mib": 202,
+              "nodes": 13557,
+              "bodies": 64,
+              "mounted_bytes": 521396521,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 37,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 71271724,
+                "totalSize": 114327552,
+                "embedderHeapUsedSize": 20690128,
+                "backingStorageSize": 545634822
+              },
+              "after": {
+                "usedSize": 37235480,
+                "totalSize": 38305792,
+                "embedderHeapUsedSize": 2267920,
+                "backingStorageSize": 536119291
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 267
+            }
+          },
+          {
+            "lap": 3,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 241,
+              "buffers_mib": 187,
+              "nodes": 9144,
+              "bodies": 36,
+              "mounted_bytes": 522249834,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 10,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 346,
+              "buffers_mib": 206,
+              "nodes": 13541,
+              "bodies": 64,
+              "mounted_bytes": 522249834,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 37,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 70262980,
+                "totalSize": 121143296,
+                "embedderHeapUsedSize": 5930352,
+                "backingStorageSize": 538077477
+              },
+              "after": {
+                "usedSize": 37249052,
+                "totalSize": 38567936,
+                "embedderHeapUsedSize": 2392904,
+                "backingStorageSize": 536973098
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 221
+            }
+          },
+          {
+            "lap": 4,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 241,
+              "buffers_mib": 189,
+              "nodes": 9148,
+              "bodies": 36,
+              "mounted_bytes": 525480761,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 12,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 346,
+              "buffers_mib": 208,
+              "nodes": 13577,
+              "bodies": 62,
+              "mounted_bytes": 525480761,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 38,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 58021200,
+                "totalSize": 119832576,
+                "embedderHeapUsedSize": 3582664,
+                "backingStorageSize": 540753565
+              },
+              "after": {
+                "usedSize": 37232576,
+                "totalSize": 38305792,
+                "embedderHeapUsedSize": 2362376,
+                "backingStorageSize": 540737377
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 210
+            }
+          },
+          {
+            "lap": 5,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 243,
+              "buffers_mib": 203,
+              "nodes": 9156,
+              "bodies": 37,
+              "mounted_bytes": 525480761,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 12,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 348,
+              "buffers_mib": 214,
+              "nodes": 13581,
+              "bodies": 65,
+              "mounted_bytes": 525480761,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 37,
+              "cells_refs": 542,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 43888132,
+                "totalSize": 115900416,
+                "embedderHeapUsedSize": 14274416,
+                "backingStorageSize": 548180455
+              },
+              "after": {
+                "usedSize": 38031040,
+                "totalSize": 40402944,
+                "embedderHeapUsedSize": 2383664,
+                "backingStorageSize": 540736659
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 97
+            }
+          },
+          {
+            "lap": 6,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 243,
+              "buffers_mib": 204,
+              "nodes": 9165,
+              "bodies": 37,
+              "mounted_bytes": 525480761,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 12,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 348,
+              "buffers_mib": 223,
+              "nodes": 13561,
+              "bodies": 62,
+              "mounted_bytes": 525480761,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 38,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 58766368,
+                "totalSize": 120356864,
+                "embedderHeapUsedSize": 18556472,
+                "backingStorageSize": 550567666
+              },
+              "after": {
+                "usedSize": 38275008,
+                "totalSize": 39616512,
+                "embedderHeapUsedSize": 2400712,
+                "backingStorageSize": 541073274
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 231
+            }
+          },
+          {
+            "lap": 7,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 245,
+              "buffers_mib": 205,
+              "nodes": 9157,
+              "bodies": 37,
+              "mounted_bytes": 525480761,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 14,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 348,
+              "buffers_mib": 224,
+              "nodes": 13561,
+              "bodies": 66,
+              "mounted_bytes": 525480761,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 39,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 64854568,
+                "totalSize": 112492544,
+                "embedderHeapUsedSize": 17693752,
+                "backingStorageSize": 550085215
+              },
+              "after": {
+                "usedSize": 38593656,
+                "totalSize": 39616512,
+                "embedderHeapUsedSize": 2417144,
+                "backingStorageSize": 541437819
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 252
+            }
+          },
+          {
+            "lap": 8,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 240,
+              "buffers_mib": 210,
+              "nodes": 9181,
+              "bodies": 38,
+              "mounted_bytes": 525480761,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 12,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 349,
+              "buffers_mib": 224,
+              "nodes": 13573,
+              "bodies": 67,
+              "mounted_bytes": 525480761,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 36,
+              "cells_refs": 542,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 15
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 57200316,
+                "totalSize": 82935808,
+                "embedderHeapUsedSize": 22491784,
+                "backingStorageSize": 550968961
+              },
+              "after": {
+                "usedSize": 38530804,
+                "totalSize": 39419904,
+                "embedderHeapUsedSize": 2408696,
+                "backingStorageSize": 541438002
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 342
+            }
+          },
+          {
+            "lap": 9,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 242,
+              "buffers_mib": 252,
+              "nodes": 9160,
+              "bodies": 37,
+              "mounted_bytes": 525480761,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 12,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 347,
+              "buffers_mib": 267,
+              "nodes": 13570,
+              "bodies": 67,
+              "mounted_bytes": 525480761,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 38,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 69163800,
+                "totalSize": 116555776,
+                "embedderHeapUsedSize": 30870536,
+                "backingStorageSize": 555086945
+              },
+              "after": {
+                "usedSize": 38610748,
+                "totalSize": 39485440,
+                "embedderHeapUsedSize": 2456408,
+                "backingStorageSize": 541443641
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 59
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 447
+            }
+          },
+          {
+            "lap": 10,
+            "visits": 40,
+            "returnToPallet": {
+              "textures_mib": 242,
+              "buffers_mib": 253,
+              "nodes": 9162,
+              "bodies": 37,
+              "mounted_bytes": 525480761,
+              "decoded_bytes": 5771647,
+              "models": 23,
+              "materials": 42,
+              "species": 13,
+              "cells_refs": 65,
+              "tree_cells_refs": 2668,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "maxSample": {
+              "textures_mib": 347,
+              "buffers_mib": 272,
+              "nodes": 13591,
+              "bodies": 64,
+              "mounted_bytes": 525480761,
+              "decoded_bytes": 6318434,
+              "models": 58,
+              "materials": 98,
+              "species": 36,
+              "cells_refs": 570,
+              "tree_cells_refs": 5082,
+              "orphan_nodes": 0,
+              "extra_frames": 0
+            },
+            "loadedOnReturn": [
+              "windward_cape",
+              "pallet_town",
+              "pallet_woods",
+              "route_1"
+            ],
+            "runtime": {
+              "before": {
+                "usedSize": 51777972,
+                "totalSize": 121536512,
+                "embedderHeapUsedSize": 18869936,
+                "backingStorageSize": 550961948
+              },
+              "after": {
+                "usedSize": 38634108,
+                "totalSize": 40796160,
+                "embedderHeapUsedSize": 2439920,
+                "backingStorageSize": 541438547
+              },
+              "counters": {
+                "documents": 1,
+                "nodes": 66,
+                "jsEventListeners": 61
+              },
+              "dom": {
+                "elements": 20,
+                "canvases": 1
+              },
+              "elapsedMs": 201
+            }
+          }
+        ],
+        "readyForInput": 400,
+        "collisionAndPositionChecks": 400,
+        "checkedBuildingLayouts": 400,
+        "staleReferences": 0,
+        "indexChecks": 800,
+        "orphanNodesAtSamples": 0,
+        "passed": true
+      }
+    }
+  },
+  "scopeNotes": [
+    "Headless native landing tests isolate movement by suppressing automatic area detection. Additional ladder trips keep normal area triggers active after the Moon story event.",
+    "Mobile numbers are touch-enabled desktop browser windows, not physical handsets. Tests use local disposable storage. No remote service was updated.",
+    "The new ordinary heap run and additional repeat timing suite were cut short on request. Only completed trials count."
+  ]
+}

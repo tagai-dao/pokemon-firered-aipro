@@ -20,10 +20,37 @@ func _ready() -> void :
 	if sun != null: _default_sun_scale = sun.energy_scale
 
 
-	for b in get_parent().get_children():
-		for c in b.get_children():
-			if c is OmniLight3D and String(c.name).begins_with("Lamp"):
-				(c as OmniLight3D).shadow_enabled = false
+	for room in get_parent().get_children():
+		_configure_lamps(room)
+	# Streamed rooms often arrive after the environment's _ready. Apply
+	# the same lamp budget before their first WebGL shadow pass.
+	if OS.has_feature("web"):
+		get_parent().child_entered_tree.connect(_configure_lamps)
+
+
+func _configure_lamps(room: Node) -> void:
+	for child in room.get_children():
+		if child is OmniLight3D and String(child.name).begins_with("Lamp"):
+			child.shadow_enabled = false
+			if Settings.web_light_limit > 0 and child.visible:
+				child.add_to_group("web_room_lamp")
+
+
+# Large rooms can exceed the compact renderer's light array. Keep lights
+# by the player in preference to lamps at the other end of the building.
+func _nearest_lamps() -> void:
+	var lamps := get_tree().get_nodes_in_group("web_room_lamp")
+	var player := Game.get_player()
+	if not is_instance_valid(player):
+		return
+	if lamps.size() > Settings.web_light_limit:
+		var focus := player.global_position
+		lamps.sort_custom(func(a, b):
+			return a.global_position.distance_squared_to(focus) < b.global_position.distance_squared_to(focus))
+	for i in lamps.size():
+		var on := i < Settings.web_light_limit
+		if lamps[i].visible != on:
+			lamps[i].visible = on
 
 
 func _process(delta: float) -> void :
@@ -89,6 +116,8 @@ func force() -> void :
 
 func snap() -> void :
 	_poll = 0.0
+	if Settings.web_light_limit > 0:
+		_nearest_lamps()
 	for grp in ["player", "npc", "wild"]:
 		for n in get_tree().get_nodes_in_group(grp):
 			if n is CharacterBody3D:

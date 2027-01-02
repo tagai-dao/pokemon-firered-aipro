@@ -1,0 +1,192 @@
+// The standalone page, Studio and the Worker must all use the same Godot
+// memory, audio and display hooks. The two packagers may receive an engine
+// that was already patched at export time.
+import {readFile, writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {patchMobileAudio} from './mobile-audio-build.mjs';
+
+// Godot releases action overrides on blur, but its physical-key state can
+// survive a lost keyup. Replay the missing releases through the same canvas
+// binding, including remapped keys. Never capture text fields on the page.
+export function bindCanvasKeys() {
+    const canvas = document.getElementById('canvas');
+    if (!canvas) return;
+    const held = new Map();
+    canvas.addEventListener('keydown', event => {
+        if (!event.isComposing && event.code)
+            held.set(event.code, {code:event.code, key:event.key, location:event.location});
+    }, true);
+    canvas.addEventListener('keyup', event => held.delete(event.code), true);
+    function release() {
+        const missed = [...held.values()];
+        held.clear();
+        for (const key of missed)
+            canvas.dispatchEvent(new KeyboardEvent('keyup', {...key, cancelable:true, bubbles:true}));
+    }
+    canvas.addEventListener('blur', release);
+    window.addEventListener('blur', release);
+    window.addEventListener('pagehide', release);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) release(); });
+}
+
+// The single-PCK export has no game-loader.js. Leave the loader's safe-area
+// and viewport handling in charge when it is present.
+export function standaloneDisplay() {
+    // Settings calls this once after Godot has opened its own context. No
+    // extra GPU context is created, and the renderer name stays local.
+    window.aiproSoftwareRendering = () => {
+        try {
+            const gl = document.getElementById('canvas')?.getContext('webgl2');
+            const info = gl?.getExtension('WEBGL_debug_renderer_info');
+            if (!info || !/SwiftShader|llvmpipe|softpipe|Software Rasterizer|Microsoft Basic Render Driver/i.test(
+                gl.getParameter(info.UNMASKED_RENDERER_WEBGL))) return false;
+        } catch {
+            // Browsers can withhold this extension or block the query.
+            return false;
+        }
+        const hint = document.createElement('div');
+        hint.id = 'aipro-software-rendering';
+        hint.setAttribute('role', 'status');
+        hint.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:86%;padding:10px 16px;border-radius:8px;background:#19172fee;color:white;font:15px/1.5 system-ui;z-index:12;pointer-events:none';
+        hint.textContent = (navigator.language || '').startsWith('zh')
+            ? '浏览器正在用软件渲染，游戏可能很慢。请检查浏览器的硬件加速设置。'
+            : 'Software rendering can slow the game down. Check hardware acceleration in your browser settings.';
+        document.body.append(hint);
+        setTimeout(() => hint.remove(), 18000);
+        return true;
+    };
+    // The complete local PCK has no staged loader to handle WebGL loss.
+    // Keep the current page until the player explicitly chooses to reload.
+    if (!window.aiproStartGame) {
+        const canvas = document.getElementById?.('canvas');
+        canvas?.addEventListener('webglcontextlost', event => {
+            event.preventDefault();
+            if (document.getElementById('aipro-context-recovery')) return;
+            const zh = (navigator.language || '').startsWith('zh');
+            const panel = document.createElement('div');
+            panel.id = 'aipro-context-recovery';
+            panel.setAttribute('role', 'alert');
+            panel.style.cssText = 'position:fixed;inset:0;z-index:20;display:grid;place-content:center;gap:16px;text-align:center;padding:24px;background:#19172f;color:white;font:16px system-ui';
+            const reload = document.createElement('button');
+            reload.type = 'button';
+            reload.textContent = zh ? '重新加载' : 'Reload';
+            reload.onclick = () => location.reload();
+            panel.append(zh ? '画面已中断，重新加载后未保存的进度可能丢失。' :
+                'Display interrupted. Reloading may lose unsaved progress.', reload);
+            document.body.append(panel);
+        }, {once:true});
+    }
+    if (window.aiproDisplayScale) return;
+    const apple = /iP(hone|od|ad)/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (apple || /Android/i.test(navigator.userAgent)) {
+        window.aiproMobileGraphics = true;
+        window.aiproCompactScene = () => apple || document.wasDiscarded === true;
+        window.aiproDisplayScale = () => Math.min(devicePixelRatio || 1, 3,
+            Math.sqrt(1280 * 720 / Math.max(1, innerWidth * innerHeight)));
+    }
+}
+
+// On macOS Gecko, linking each GLES3 material spends seconds enumerating
+// uniforms for 32 lights. Set the budget before Godot creates the renderer.
+// Only /userfs is persisted. This file lives in the page's temporary MEMFS.
+export function prepareRenderer(fs) {
+    const ua = navigator.userAgent;
+    if (!/Macintosh/.test(ua) || !/Firefox\//.test(ua) || navigator.maxTouchPoints > 1) return;
+    fs.writeFile('/override.cfg',
+        '[aipro]\ncompact_web=true\n[rendering]\nlimits/opengl/max_renderable_lights.web=8\nanti_aliasing/quality/msaa_3d.web=0\n');
+}
+
+// IDBFS can wait for a different tab to release an older database. This
+// initial sync owns the user's saves. Never race it with an empty filesystem.
+export function readLocalSaves(fs, ready) {
+    let panel;
+    const timer = setTimeout(() => {
+        const zh = (navigator.language || '').startsWith('zh');
+        panel = document.createElement('div');
+        panel.id = 'aipro-save-recovery';
+        panel.setAttribute('role', 'status');
+        panel.style.cssText = 'position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;text-align:center;background:#19172f;color:white;font:16px/1.6 system-ui';
+        const reload = document.createElement('button');
+        reload.type = 'button';
+        reload.textContent = zh ? '重新加载' : 'Reload';
+        reload.style.cssText = 'padding:12px 24px;font:inherit;cursor:pointer';
+        reload.onclick = () => location.reload();
+        panel.append(zh ? '正在等待读取本机存档。请先保存并关闭其他游戏标签页。这里会自动继续，也可以重新加载。' :
+            'Waiting for local saves. Save and close any other game tabs. This page will continue automatically, or you can reload.', reload);
+        document.body.append(panel);
+    }, 12000);
+    function clear() {
+        clearTimeout(timer);
+        panel?.remove();
+    }
+    try {
+        fs.syncfs(true, error => {
+            clear();
+            ready(error);
+        });
+    } catch (error) {
+        clear();
+        throw error;
+    }
+}
+
+// The engine gives each WebGL resource a new global number and fills the
+// gaps in every handle table with nulls. Deleting the object alone leaves
+// all those array slots behind as maps come and go. A retired number can
+// be used again in the same table. Leave program/shader IDs (deferred
+// deletion), uniform locations, and context handles under engine control.
+function releaseName(table, id) {
+    if (!(id > 0) || !table[id]) return;
+    table[id] = null;
+    (table.releasedNames ??= []).push(id);
+}
+
+function patchHooks(source, edits) {
+    for (const [needle, replacement] of edits) {
+        if (source.split(needle).length !== 2)
+            throw Error('Unsupported Godot web template. Check hook ' + needle);
+        source = source.replace(needle, replacement);
+    }
+    return source;
+}
+
+const previous = '/* AIPRO web runtime v3 */';
+const marker = '/* AIPRO web runtime v4 */';
+export function patchWebEngine(original) {
+    if (original.startsWith(marker)) return original;
+    const tables = ['buffers', 'framebuffers', 'renderbuffers', 'textures', 'queries', 'vaos', 'syncs'];
+    const graphics = patchHooks(original, [
+        ['getNewId:table=>{var ret=GL.counter++;',
+            'releaseName:' + releaseName.toString() + ',getNewId:table=>{' +
+            'if(table.releasedNames?.length)return table.releasedNames.pop();var ret=GL.counter++;'],
+        ...tables.map(name => ['GL.' + name + '[id]=null', 'GL.releaseName(GL.' + name + ',id)']),
+    ]);
+    if (original.startsWith(previous)) return marker + graphics.slice(previous.length);
+    const edits = [
+        ['FS.syncfs(true,function(err){', '(' + prepareRenderer.toString() + ')(FS);(' + readLocalSaves.toString() + ')(FS,function(err){'],
+        ['return fetch(file).then(function (response)',
+            'return (window.aiproFetchEngine || fetch)(file).then(function (response)'],
+        // A PCK is read-only after mounting. Transfer the buffer to MEMFS,
+        // avoiding a second copy of the entire pack at startup.
+        ['FS.writeFile(path,new Uint8Array(buffer))',
+            'if(buffer.pages){window.aiproMountPack(FS,path,buffer);return}FS.writeFile(path,new Uint8Array(buffer),{canOwn:path.endsWith(".pck")&&buffer instanceof ArrayBuffer})'],
+        // Voices have separate source nodes, but share read-only decoded PCM.
+        ['getAudioBuffer(){return this._duplicateAudioBuffer()}', 'getAudioBuffer(){return this._audioBuffer}'],
+        ['GodotAudio.ctx=ctx;', 'GodotAudio.ctx=ctx;window.aiproBindAudio?.(ctx);'],
+        ['GodotAudio.ctx.resume()', 'GodotAudio.ctx.resume().catch(()=>{})'],
+        ['width=Math.floor(window.innerWidth*scale);height=Math.floor(window.innerHeight*scale)',
+            'const area=window.aiproCanvasArea;width=Math.floor((area?.width??window.innerWidth)*scale);height=Math.floor((area?.height??window.innerHeight)*scale)'],
+        ['GodotDisplayScreen.hidpi?window.devicePixelRatio||1:1',
+            'GodotDisplayScreen.hidpi?(window.aiproDisplayScale?.()??(window.devicePixelRatio||1)):1'],
+    ];
+    const source = patchHooks(patchMobileAudio(graphics), edits);
+    return marker + '\n(' + standaloneDisplay.toString() + ')();\n(' + bindCanvasKeys.toString() + ')();\n' + source;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+    const file = process.argv[2];
+    const original = await readFile(file, 'utf8');
+    await writeFile(file, patchWebEngine(original));
+}

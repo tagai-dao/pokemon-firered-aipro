@@ -1,4 +1,4 @@
-import {patchMobileAudio} from './mobile-audio-build.mjs';
+import {patchWebEngine} from './web-engine.mjs';
 import { access, readdir, cp, mkdir, open, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
@@ -16,8 +16,26 @@ const files = ['index.html','index.js','index.wasm','index.pck','index.png','ind
 const stageFiles = ['index-boot.pck', 'index-world.pck'];
 const staged = await Promise.all(stageFiles.map(name => access(join(source, name)).then(() => true, () => false)));
 if (staged.some(Boolean) && !staged.every(Boolean)) throw Error('Both staged PCK files are required');
+let dependencies = {};
 if (staged[0]) {
-    stageFiles.push(...(await readdir(source)).filter(name => /^index-(?:mobile-(?:boot|world)|(?:mobile-)?(?:zone|town|music|dex|actor|portrait)-[a-z0-9_]+)\.pck$/.test(name)));
+    const names = await readdir(source);
+    stageFiles.push(...names.filter(name => /^index-(?:mobile-(?:boot|world)|(?:mobile-)?(?:zone|town|kit|music|dex|actor|portrait)-[a-z0-9_-]+)\.pck$/.test(name)));
+    // A streamed area may share architecture with other areas. Both
+    // desktop and mobile use the same logical names for these dependencies.
+    if (names.includes('native-dependencies.json')) {
+        dependencies = JSON.parse(await readFile(join(source, 'native-dependencies.json'), 'utf8'));
+    }
+    const kits = new Set(stageFiles.filter(name => name.startsWith('index-kit-')));
+    for (const [area, requires] of Object.entries(dependencies)) {
+        if (!/^(zone|town)-/.test(area) || !stageFiles.includes('index-'+area+'.pck') || !Array.isArray(requires))
+            throw Error('Invalid map dependency list for '+area);
+        for (const kit of requires) {
+            const name = 'index-'+kit+'.pck';
+            if (!kit.startsWith('kit-') || !stageFiles.includes(name)) throw Error('Missing '+kit+' for '+area);
+            kits.delete(name);
+        }
+    }
+    if (kits.size) throw Error('Unlinked map resources: '+[...kits].join(', '));
     files.push(...stageFiles);
 }
 const chunkSize = 24 * 1024 * 1024;
@@ -31,26 +49,7 @@ await writeFile(join(payloadRoot, '..', '_headers'), '/payload/*\n  Cache-Contro
 for (const name of files) {
     if (name === 'index.js') {
         const original = await readFile(join(source, name), 'utf8');
-        const fetchCall = 'return fetch(file).then(function (response)';
-        const fileWrite = 'FS.writeFile(path,new Uint8Array(buffer))';
-        // Each voice has its own source node. The decoded PCM can be shared
-        // across simultaneous voices, including a new source created on resume.
-        const sampleBuffer = 'getAudioBuffer(){return this._duplicateAudioBuffer()}';
-        const audioInit = 'GodotAudio.ctx=ctx;';
-        const audioResume = 'GodotAudio.ctx.resume()';
-        const screenScale = 'GodotDisplayScreen.hidpi?window.devicePixelRatio||1:1';
-        const viewportSize = 'width=Math.floor(window.innerWidth*scale);height=Math.floor(window.innerHeight*scale)';
-        if (![viewportSize, fetchCall, fileWrite, sampleBuffer, audioInit, audioResume, screenScale].every(token => original.includes(token))) {
-            throw Error('Unsupported Godot web template: review the loader hooks');
-        }
-        const script = patchMobileAudio(original)
-            .replace(fetchCall, 'return (window.aiproFetchEngine || fetch)(file).then(function (response)')
-            .replace(sampleBuffer, 'getAudioBuffer(){return this._audioBuffer}')
-            .replace(audioInit, audioInit + 'window.aiproBindAudio?.(ctx);')
-            .replace(audioResume, audioResume + '.catch(()=>{})')
-            .replace(viewportSize, 'const area=window.aiproCanvasArea;width=Math.floor((area?.width??window.innerWidth)*scale);height=Math.floor((area?.height??window.innerHeight)*scale)')
-            .replace(screenScale, 'GodotDisplayScreen.hidpi?(window.aiproDisplayScale?.()??(window.devicePixelRatio||1)):1')
-            .replace(fileWrite, 'if(buffer.pages){window.aiproMountPack(FS,path,buffer);return}FS.writeFile(path,new Uint8Array(buffer),{canOwn:(path==="index.pck"||path.startsWith("index-")&&path.endsWith(".pck"))&&buffer instanceof ArrayBuffer})');
+        const script = patchWebEngine(original);
         await writeFile(join(target, name), script);
         manifest[name] = {size: Buffer.byteLength(script), parts: [version + '/' + name]};
         continue;
@@ -69,6 +68,8 @@ for (const name of files) {
             parts.push(version+'/'+part);
         }
         manifest[name] = {size,parts};
+        const requires = dependencies[name.slice(6, -4)];
+        if (requires) manifest[name].requires = requires;
         if (name === 'index.wasm' || stageFiles.includes(name) || (!staged[0] && name === 'index.pck')) {
             const payload = [];
             for (let offset = 0; offset < size; offset += payloadSize) {

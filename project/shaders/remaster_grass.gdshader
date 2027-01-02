@@ -11,6 +11,8 @@ uniform float sway = 0.07;
 uniform float push_scale = 1.6;
 uniform vec4 pushers[16];
 uniform vec4 steps[8];
+uniform bool steps_live = false;
+uniform float fade_end = 0.0;
 uniform vec4 shake;
 uniform vec4 hide_rect;
 uniform float hide_amount;
@@ -86,6 +88,7 @@ void vertex() {
 	// Step flick: squash the card down at a walker's feet, then let it spring back past level.
 	float squash = 0.0;
 	for (int i = 0; i < 8; i++) {
+		if (!steps_live) break;
 		if (steps[i].w <= 0.0) {
 			continue;
 		}
@@ -101,6 +104,10 @@ void vertex() {
 	}
 	// Vertical scale about the pinned base (no shear), clamped so a card can never invert.
 	VERTEX.y *= (1.0 + clamp(squash * 2.0, -0.75, 0.6)) * (1.0 - 0.12 * wet_grass);
+	if (fade_end > 0.0) {
+		float range_m = distance(MODEL_MATRIX[3].xyz, CAMERA_POSITION_WORLD);
+		VERTEX *= 1.0 - smoothstep(fade_end - 10.0, fade_end, range_m);
+	}
 }
 
 void fragment() {

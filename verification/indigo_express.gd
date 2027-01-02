@@ -54,6 +54,7 @@ func _run():
 		quit(1)
 		return
 	print("PASS Indigo express round trip")
+	await preload("compact.gd").settle(self)
 	quit(0)
 
 func _idle():

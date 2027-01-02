@@ -32,6 +32,12 @@ const TIER_DIST: = [0.0, 18.0, 34.0, 55.0]
 
 const NEAR_FULL_RATE: = 14.0
 
+# A wild creature reacts to the player within 6 m. Keep a margin for
+# running, then share the cost of distant, unengaged wanderers across ticks.
+const WEB_FULL_RATE := 9.0
+const WEB_SLEEP_RANGE := 20.0
+var _web_roam := OS.has_feature("web")
+
 
 const FREEZE_DIST: = 45.0
 
@@ -104,6 +110,7 @@ func _physics_process(delta: float) -> void :
 	var t_loop: = Time.get_ticks_usec() if prof_on else 0
 	_frame += 1
 	var cam: = _camera()
+	var player := Game.get_player() if Game != null else null
 	for i in range(_all.size() - 1, -1, -1):
 		var c = _all[i]
 		if not is_instance_valid(c) or c.is_queued_for_deletion():
@@ -126,7 +133,7 @@ func _physics_process(delta: float) -> void :
 		var t: = 0
 		if throttled:
 			var t_tier: = Time.get_ticks_usec() if prof_on else 0
-			t = _tier_for(c, cam)
+			t = _tier_for(c, cam, player)
 			if prof_on:
 				stats.tier_us += Time.get_ticks_usec() - t_tier
 		if t != int(_tier.get(id, 0)):
@@ -155,6 +162,10 @@ func _physics_process(delta: float) -> void :
 		_next[id] = _frame + tier_interval(t, float(Engine.physics_ticks_per_second))
 		if c is Creature:
 			c.light_roam = light_roam and t > 0
+			if c.light_roam and _web_roam and player != null:
+				# Preserve the original near-player collision checks even
+				# when a distant animation is running at a lower rate.
+				c.light_roam = player.global_position.distance_squared_to(c.global_position) >= NEAR_FULL_RATE * NEAR_FULL_RATE
 			c.offscreen_far = light_roam and t >= 3
 		if prof_skip_sim:
 			continue
@@ -190,14 +201,26 @@ func _physics_process(delta: float) -> void :
 
 
 
-func _tier_for(c: Node3D, cam: Camera3D) -> int:
+func _tier_for(c: Node3D, cam: Camera3D, player: Node3D) -> int:
 	if cam == null or not cam.is_inside_tree():
 		return 0
 	var p: = c.global_position
+	if _web_roam and player != null and c is Creature and c.is_wild and not c.trainer_owned \
+			and c.mode == Creature.Mode.WANDER and not c.leaving and not c.observed and c.visit_left < 0.0:
+		var offset := p - player.global_position
+		var d2 := offset.x * offset.x + offset.z * offset.z
+		if d2 <= WEB_FULL_RATE * WEB_FULL_RATE:
+			return 0
+		if not cam.is_position_in_frustum(p + Vector3.UP * 0.65):
+			if freeze_far and d2 > WEB_SLEEP_RANGE * WEB_SLEEP_RANGE:
+				return 4
+			return 3
+		if d2 <= 16.0 * 16.0:
+			return 1
+		return 2
 
 
-	var player: Node3D = Game.get_player() if Game != null else null
-	if player != null and player.global_position.distance_to(p) < NEAR_FULL_RATE:
+	if player != null and player.global_position.distance_squared_to(p) < NEAR_FULL_RATE * NEAR_FULL_RATE:
 		return 0
 	if c.has_method("sim_tier_locked") and c.sim_tier_locked():
 		return 0
@@ -225,12 +248,22 @@ func add(c: Node) -> void :
 
 
 func remove(c: Node) -> void :
+	# _exit_tree removes a live creature before the invalid-object sweep.
+	# Drop its simulation timers here too, especially on repeated zone visits.
+	var id := c.get_instance_id()
+	_tier.erase(id)
+	_next.erase(id)
+	_accum.erase(id)
 	_all.erase(c)
 
 
 
 func count() -> int:
 	return _all.size()
+
+
+func active_bodies() -> Array:
+	return _all.duplicate()
 
 
 func tiers() -> Dictionary:

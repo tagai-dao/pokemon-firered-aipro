@@ -2,17 +2,18 @@
 """Build and serve the existing Godot Web Local preset for OhMyGame."""
 
 import argparse
+import hashlib
 import html
 import json
-import hashlib
+import os
 import re
 import runpy
-import os
 import shutil
 import subprocess
 import tempfile
 import threading
 import time
+from functools import partial
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -50,8 +51,10 @@ def _latest_source_mtime():
     latest = 0.0
     for rel in (
         "server/export-web.py",
+        "server/bake-web.gd",
         "server/coast-regions.json",
         "server/mobile-audio-build.mjs",
+        "server/web-engine.mjs",
         "server/public/vendor/pako-inflate-1.0.11.js",
         "server/split-web-pack.py",
         "server/prepare-native.mjs",
@@ -87,7 +90,8 @@ def build(force=False):
         return
     executable = godot_path()
     # Godot rewrites import metadata. Keep the source project untouched.
-    with tempfile.TemporaryDirectory(prefix="godot-preview-") as directory:
+    DIST.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".godot-preview-", dir=DIST.parent) as directory:
         staging = Path(directory)
         project = staging / "project"
         output = staging / "output"
@@ -95,14 +99,14 @@ def build(force=False):
         source = ROOT / "project"
         # Keep foliage sidecars, import quality and pack boundaries in step
         # with the full local export, including on subsequent preview rebuilds.
-        runpy.run_path(str(ROOT / "server/export-web.py"))["stage_project"](source, project)
+        exporter = runpy.run_path(str(ROOT / "server/export-web.py"))
+        exporter["stage_project"](source, project)
         output.mkdir()
         command = [executable, "--headless", "--path", str(project)]
-        subprocess.run([*command, "--import"], check=True)
-        subprocess.run([*command, "--export-release", "Web Local", str(output / "index.html")], check=True)
+        exporter["import_web_project"](command)
+        exporter["run_godot"]([*command, "--export-release", "Web Local", str(output / "index.html")])
         if not all((output / name).is_file() for name in WEB_FILES):
             raise RuntimeError("Godot Web 导出不完整，请检查导出日志和模板。")
-        exporter = runpy.run_path(str(ROOT / "server/export-web.py"))
         runpy.run_path(str(ROOT / "server/split-web-pack.py"))["compact_web"](output)
         exporter["install_standalone_query"](output / "index.html")
         streamed = staging / "streamed"
@@ -114,9 +118,73 @@ def build(force=False):
         if DIST == ROOT / "dist-preview":
             report = streamed / "streaming-report.json"
             os.utime(report, ns=(report.stat().st_atime_ns, snapshot_ns))
+        previous = staging / "previous"
         if DIST.exists():
-            shutil.rmtree(DIST)
-        shutil.move(str(streamed), str(DIST))
+            DIST.rename(previous)
+        try:
+            streamed.rename(DIST)
+        except OSError:
+            if previous.exists():
+                previous.rename(DIST)
+            raise
+
+
+class LocalGameHandler(SimpleHTTPRequestHandler):
+    """Keep the save origin, but bypass older, heuristically cached startup URLs."""
+
+    def translate_path(self, path):
+        if path.startswith("/play/"):
+            path = path[len("/play"):]
+        return super().translate_path(path)
+
+    def send_head(self):
+        self.asset_tag = None
+        url = urlsplit(self.path)
+        if url.path in ("/", "/index.html", "/play"):
+            self.send_response(HTTPStatus.FOUND)
+            self.send_header("Location", "./play/" + ("?" + url.query if url.query else ""))
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return None
+
+        # Content-addressed chunks can stay cached. Named files (including
+        # the engine and full PCK) must be revalidated as a set on upgrades.
+        if not re.fullmatch(r"/(?:play/)?chunks/[a-f0-9]{64}\.bin", url.path):
+            path = Path(self.translate_path(self.path))
+            if url.path == "/play/":
+                path = path / "index.html"
+            try:
+                info = path.stat()
+            except OSError:
+                return super().send_head()
+            # Last-Modified only resolves whole seconds. Two exports can
+            # replace the same path within one second or copy an old mtime.
+            self.asset_tag = f'W/"{info.st_ino:x}-{info.st_size:x}-{info.st_mtime_ns:x}-{info.st_ctime_ns:x}"'
+            del self.headers["If-Modified-Since"]
+            if self.headers.get("If-None-Match") == self.asset_tag:
+                self.send_response(HTTPStatus.NOT_MODIFIED)
+                self.end_headers()
+                return None
+        return super().send_head()
+
+    def end_headers(self):
+        if getattr(self, "asset_tag", None):
+            self.send_header("ETag", self.asset_tag)
+            self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
+
+def serve_local(mode):
+    # The desktop launchers must never initiate an export or expose the
+    # project directory. Use the same ports as previous releases for IDBFS.
+    folder, port = (ROOT / "dist-preview", 8771) if mode == "studio" else (ROOT / "web", 8770)
+    if not (folder / "index.html").is_file():
+        raise FileNotFoundError(folder / "index.html")
+    handler = partial(LocalGameHandler, directory=folder)
+    with ThreadingHTTPServer(("127.0.0.1", port), handler) as server:
+        print(f"http://127.0.0.1:{port}/play/", flush=True)
+        server.serve_forever()
 
 
 def serve():
@@ -128,16 +196,17 @@ def serve():
         nonlocal build_error
         try:
             build()
-        except (OSError, RuntimeError, subprocess.CalledProcessError) as error:
+        except (OSError, RuntimeError, ValueError, subprocess.CalledProcessError) as error:
             build_error = str(error)
             print(build_error, flush=True)
 
-    class PreviewHandler(SimpleHTTPRequestHandler):
+    class PreviewHandler(LocalGameHandler):
         def __init__(self, *args):
             super().__init__(*args, directory=DIST)
 
         def send_head(self):
-            if has_web_build() or urlsplit(self.path).path not in ("/", "/index.html"):
+            entry = urlsplit(self.path).path in ("/", "/index.html", "/play", "/play/", "/play/index.html")
+            if not entry or has_web_build():
                 return super().send_head()
 
             if build_error:
@@ -204,8 +273,18 @@ def main():
     parser.add_argument("--build", action="store_true")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--preview-build", action="store_true")
+    parser.add_argument("--play", choices=("studio", "web"), help="Serve an existing local build on its usual port")
     args = parser.parse_args()
-    if args.build or args.preview_build:
+    if args.play:
+        if args.build or args.preview_build or args.force:
+            parser.error("--play cannot be combined with build options")
+        try:
+            serve_local(args.play)
+        except KeyboardInterrupt:
+            pass
+        except OSError as error:
+            parser.exit(1, f"无法启动本机试玩。{error}\n")
+    elif args.build or args.preview_build:
         try:
             if args.build:
                 if verify_release():

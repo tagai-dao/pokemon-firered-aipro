@@ -32,10 +32,24 @@ def check_maps(pck):
 
         maps = sorted((GAME / "data/maps").glob("*.json"))
         require(bool(maps), "Missing map sources")
+        baked = "data/web_scripts.json" in files
+        if baked:
+            require(bool(json.loads(payload("data/web_scripts.json"))), "Empty script dependency list")
+            require(sum(key.startswith("data/web_geometry/vista/") and key.endswith(".res")
+                        for key in files) >= 3, "Missing baked skyline meshes")
         checked = 0
         for path in maps:
             source = json.loads(path.read_text())
             exported = json.loads(payload("data/maps/" + path.name))
+            if baked:
+                if source.get("scatter"):
+                    cache = f"data/web_geometry/{source['id']}/scatter.bin"
+                    require(cache in files and files[cache][1] > 0, f"Missing scatter cache {cache}")
+                for plateau in source.get("plateaus", ()):
+                    if "round_rim" in plateau:
+                        for part in ("top", "wall"):
+                            mesh = f"data/web_geometry/{source['id']}/{plateau['id']}_{part}.res"
+                            require(mesh in files and files[mesh][1] > 0, f"Missing rim mesh {mesh}")
             if "foliage_cards" in source:
                 cards = source.pop("foliage_cards")
                 for field, folder, step in (("foliage_file", "zone_foliage", 1),
@@ -48,6 +62,10 @@ def check_maps(pck):
                         data = gzip.decompress(data)
                         require(len(data) <= 64 * 1024 * 1024, f"Foliage expansion limit {key}")
                     require(json.loads(data) == cards[::step], f"Foliage changed {key}")
+                    if baked:
+                        cache = f"data/{folder}/draw/{path.stem}.bin"
+                        require(cache in files and payload(cache).startswith(b"GCPF"),
+                                f"Missing or invalid draw cache {cache}")
                     checked += 1
             require(exported == source, f"Map changed {path.name}")
         print("Verified", len(maps), "maps and", checked, "foliage datasets against project sources.")

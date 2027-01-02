@@ -48,6 +48,8 @@ class Mount:
         self.files = {}
         self.owners = defaultdict(set)
         self.paths = {}
+        self.action_sheets = {}
+        self.field_models = {}
         self.sizes = {}
         self.duplicates = 0
 
@@ -80,6 +82,13 @@ class Mount:
                 self.owners[key].add(name)
                 if key.endswith((".import",".remap")):
                     self.paths[key]=[p.decode() for p in REMAP.findall(body)]
+                elif key=="data/web_field_models.json":
+                    self.field_models=json.loads(body.tobytes())
+                    require(self.field_models, f"{self.title} empty scenery index")
+                elif key.startswith("assets/pokemon/") and key.endswith(("/pmd/anims.json", "/pmd_shiny/anims.json")):
+                    actions = json.loads(body.tobytes())
+                    require("Idle" in actions, f"{self.title} missing idle pose in {key}")
+                    self.action_sheets[key] = {str(Path(key).parent / row["file"]) for row in actions.values()}
         require(ptr==len(whole), f"{name} unexpected trailing data {len(whole)-ptr}")
 
     def load(self, name, file):
@@ -116,6 +125,24 @@ class Mount:
             changed = [k for k in changed if not k.endswith((".ctex",".ctex3d",".ctexarray"))]
         for label, failures in [("missing",missing),("extra",extra),("different",changed)]:
             require(not failures, f"{self.title} {label} {len(failures)} entries {sorted(failures)[:6]}")
+        if "data/web_scripts.json" in reference.files:
+            # The browser defers individual actions. Check both the import
+            # descriptors and the textures they reference before publishing.
+            for table, sheets in self.action_sheets.items():
+                for sheet in sheets:
+                    for part in self.resolve(sheet):
+                        require(self.owners[table] & self.owners[part] or "boot" in self.owners[part],
+                                f"{self.title} unavailable action sheet: {table} -> {part}")
+            print(self.title, "action sheets verified", sum(map(len, self.action_sheets.values())), flush=True)
+            # Availability after mounting everything does not prove that
+            # Godot can compile its autoloads with just the boot pack.
+            preloads = set()
+            for script in (GAME / "scripts").rglob("*.gd"):
+                preloads.update(re.findall(r"""\bpreload\s*\(\s*['"]res://([^"'\n]+)['"]""", script.read_text()))
+            for name in sorted(preloads):
+                for key in self.resolve(name):
+                    require("boot" in self.owners[key], f"{self.title} preload outside boot: {name} -> {key}")
+            print(self.title, "boot preloads verified", len(preloads), flush=True)
         return self.summary()
 
     def summary(self):
@@ -136,6 +163,51 @@ def manifest(folder):
     return dict(zip(["engine","boot","world"], initial, strict=True)) | regions
 
 
+def check_field_models(mount, payloads):
+    """A map loaded straight from a save cannot rely on a previous city's models."""
+    if not mount.field_models:
+        return {}
+    owners = {}
+    images = palettes = 0
+    for kit, models in mount.field_models.items():
+        folder = "assets/models/" + kit + "/"
+        # Props._town_colour selects these by name at runtime. They are
+        # not part of the model's static dependencies.
+        for texture in (GAME / folder).glob("*_*.png"):
+            model, colour = texture.stem.rsplit("_", 1)
+            if model not in models or not colour.isalpha():
+                continue
+            source = mount.resolve(folder + model + ".glb")[0]
+            for part in mount.resolve(folder + texture.name):
+                require(mount.owners[source] <= mount.owners[part] or "boot" in mount.owners[part],
+                        f"{mount.title} detached palette for {source}: {part}")
+            palettes += 1
+        for model, textures in models.items():
+            name = kit + "/" + model
+            owners[name] = set(mount.owners[mount.resolve(folder + model + ".glb")[0]])
+            for texture in textures:
+                for part in mount.resolve(folder + texture):
+                    require(owners[name] <= mount.owners[part] or "boot" in mount.owners[part],
+                            f"{mount.title} unavailable texture for {name}: {part}")
+                images += 1
+    # Check the source placements independently of the exporter's kit graph.
+    links = 0
+    pattern = re.compile(r"(?:" + "|".join(map(re.escape, mount.field_models)) + r")/[\w-]+")
+    for data in (GAME / "data/maps").glob("*.json"):
+        zone = "zone-" + data.stem
+        scene = GAME / "scenes/world/zones" / (data.stem + ".tscn")
+        names = set(pattern.findall(data.read_text()))
+        if scene.is_file():
+            names.update(pattern.findall(scene.read_text()))
+        if names:
+            available = {zone, "boot", "world", *payloads[zone].get("requires", [])}
+            for name in names:
+                require(name in owners and available & owners[name], f"{mount.title} missing {name} in {zone}")
+            links += len(names)
+    print(mount.title, "scenery verified", len(owners), images, links, palettes, flush=True)
+    return dict(fieldModels=len(owners), fieldTextures=images, fieldPlacements=links, fieldPalettes=palettes)
+
+
 def check_regions(mount, payloads):
     """Follow every house mesh, its descriptor and maps into actual zone requests."""
     families = json.loads((ROOT/"server/coast-regions.json").read_text())
@@ -154,7 +226,7 @@ def check_regions(mount, payloads):
             for key in mount.resolve(f.relative_to(GAME).as_posix()):
                 require(mount.owners[key]=={pack}, f"{pack} has misplaced {key} {mount.owners[key]}")
             assets += 1
-    return dict(families=len(families), assets=assets, zoneLinks=references)
+    return dict(families=len(families), assets=assets, zoneLinks=references) | check_field_models(mount, payloads)
 
 
 def studio(folder, export):
@@ -298,6 +370,14 @@ def audit(export, target, report, raw):
     summary={full.title:full.summary()}
     for part in [split,mobile]:
         summary[part.title]=part.verify_against(full,mobile=part is mobile)
+        index = export / "native-dependencies.json"
+        if index.exists():
+            deps = json.loads(index.read_text())
+            for area, kits in deps.items():
+                require(area in part.sizes and all(kit in part.sizes for kit in kits),
+                        f"{part.title} missing area or shared resources for {area}")
+            payloads = {key: {"requires": deps.get(key, [])} for key in part.sizes}
+            summary[part.title]["architecture"] = check_regions(part, payloads)
         print(part.title,summary[part.title], flush=True)
     if target:
         local,extra=studio(target,export)

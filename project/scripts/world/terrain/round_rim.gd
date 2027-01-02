@@ -94,8 +94,13 @@ static func build(p: Dictionary) -> Dictionary:
 			_triangle(bank, p, a0, b1, b0, [factors[j], factors[j + 1], factors[j]], true)
 	return {"top": turf.commit(), "wall": bank.commit()}
 
-static func place(parent: Node3D, p: Dictionary, grass: Material) -> void :
-	var built: = build(p)
+static func place(parent: Node3D, p: Dictionary, grass: Material, zone_id := "") -> void :
+	var prefix := "res://data/web_geometry/%s/%s_" % [zone_id, p.id]
+	var built := {}
+	if ResourceLoader.exists(prefix + "top.res") and ResourceLoader.exists(prefix + "wall.res"):
+		built = {"top": load(prefix + "top.res"), "wall": load(prefix + "wall.res")}
+	else:
+		built = build(p)
 	var material: = ShaderMaterial.new()
 	material.shader = BLEND
 	material.set_shader_parameter("fractured_rock", bool(p.round_rim.get("fractured", false)))

@@ -25,12 +25,15 @@ var _rates: = {}
 func prepare_scene(scene: PackedScene, owner: = "") -> void :
 	# On iPhone, prepare the chosen species when it spawns instead of retaining
 	# every potential trainer and encounter animation sheet on map arrival.
-	if Settings.mobile_web:
+	if Settings.mobile_web and owner.is_empty():
 		return
 	var species: = {}
 	_collect_scene_species(scene.get_state(), species, {})
 	if owner != "":
 		PokemonSprites.claim(owner, species.keys())
+		if OS.has_feature("web") or Settings.mobile_web:
+			# Keep ownership for eviction without eagerly decoding every potential species.
+			return
 	for mon in Game.party:
 		species[String(mon.species)] = true
 	for name: String in species:
@@ -88,7 +91,7 @@ func _collect_scene_species(state: SceneState, species: Dictionary, visited: Dic
 
 
 func prepare_table(path: String) -> void :
-	if Settings.mobile_web:
+	if Settings.mobile_web or OS.has_feature("web"):
 		return
 	for entry in load_table(path):
 		await PokemonSprites.prepare_species(String(entry.species))

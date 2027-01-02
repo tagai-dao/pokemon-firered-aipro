@@ -1,8 +1,9 @@
 # Pokémon FireRed AIPRO · 场景重制开发版
 
-当前本机版本为 **v0.2.22**。可从[正式游戏](正式游戏.command)、[完整 Web](浏览器试玩.command) 或 [Studio 分包](Studio分包试玩.command) 进入已构建的本机游戏。构建输出不纳入版本控制。
+当前本机版本为 **v0.2.23**。可从[正式游戏](正式游戏.command)、[完整 Web](浏览器试玩.command) 或 [Studio 分包](Studio分包试玩.command) 进入已构建的本机游戏。构建输出不纳入版本控制。
 
 - [v0.2.21 账号、交易、PvP、高光和场景切换验收](docs/coast/local-sync/0.2.21/README.md)
+- [v0.2.23 浏览器性能与恢复测试](docs/coast/local-sync/0.2.23/README.md)
 - [v0.2.22 伙伴显示及 Web 与 Studio 验收](docs/coast/local-sync/0.2.22/README.md) · [151 种模型头像](docs/coast/local-sync/0.2.22/kanto.png)
 
 ## 版本沿革
@@ -11,7 +12,7 @@
 
 v0.1.1 曾加入 23 号道路、联盟关卡、常青市和尼比市的新住宅、六名训练家、三个存档槽、异色宝可梦和第二套招式配置。v0.1.0 的单槽存档在第一个槽位读取。
 
-[正常启动](http://127.0.0.1:8770/) · [大木博士拦路](http://127.0.0.1:8770/?preview=oak) · [真新镇](http://127.0.0.1:8770/?preview=pallet) · [1 号道路](http://127.0.0.1:8770/?preview=route1) · [常青市](http://127.0.0.1:8770/?preview=viridian) · [快龙飞行](http://127.0.0.1:8770/?preview=flight) · [19 号道路渡水](http://127.0.0.1:8770/?preview=surf) · [华蓝道馆](http://127.0.0.1:8770/?preview=gym) · [月见山救援](http://127.0.0.1:8770/?preview=moon) · [正辉海角](http://127.0.0.1:8770/?preview=cape) · [玉虹游戏城](http://127.0.0.1:8770/?preview=celadon) · [紫苑宝可梦塔](http://127.0.0.1:8770/?preview=tower) · [红莲研究所](http://127.0.0.1:8770/?preview=cinnabar) · [希鲁夫终局](http://127.0.0.1:8770/?preview=finale) · [常青决战](http://127.0.0.1:8770/?preview=showdown) · [3D 进化](http://127.0.0.1:8770/?preview=evolution) · [17 号道路骑行者](http://127.0.0.1:8770/?preview=cycling) · [联盟大门](http://127.0.0.1:8770/?preview=league) · [冠军之路](http://127.0.0.1:8770/?preview=victory) · [石英高原](http://127.0.0.1:8770/?preview=indigo) · [联盟报名](http://127.0.0.1:8770/?preview=tournament) · [联盟决赛](http://127.0.0.1:8770/?preview=league_final) · [发电厂](http://127.0.0.1:8770/?preview=plant)
+[正常启动](http://127.0.0.1:8770/play/) · [大木博士拦路](http://127.0.0.1:8770/play/?preview=oak) · [真新镇](http://127.0.0.1:8770/play/?preview=pallet) · [1 号道路](http://127.0.0.1:8770/play/?preview=route1) · [常青市](http://127.0.0.1:8770/play/?preview=viridian) · [快龙飞行](http://127.0.0.1:8770/play/?preview=flight) · [19 号道路渡水](http://127.0.0.1:8770/play/?preview=surf) · [华蓝道馆](http://127.0.0.1:8770/play/?preview=gym) · [月见山救援](http://127.0.0.1:8770/play/?preview=moon) · [正辉海角](http://127.0.0.1:8770/play/?preview=cape) · [玉虹游戏城](http://127.0.0.1:8770/play/?preview=celadon) · [紫苑宝可梦塔](http://127.0.0.1:8770/play/?preview=tower) · [红莲研究所](http://127.0.0.1:8770/play/?preview=cinnabar) · [希鲁夫终局](http://127.0.0.1:8770/play/?preview=finale) · [常青决战](http://127.0.0.1:8770/play/?preview=showdown) · [3D 进化](http://127.0.0.1:8770/play/?preview=evolution) · [17 号道路骑行者](http://127.0.0.1:8770/play/?preview=cycling) · [联盟大门](http://127.0.0.1:8770/play/?preview=league) · [冠军之路](http://127.0.0.1:8770/play/?preview=victory) · [石英高原](http://127.0.0.1:8770/play/?preview=indigo) · [联盟报名](http://127.0.0.1:8770/play/?preview=tournament) · [联盟决赛](http://127.0.0.1:8770/play/?preview=league_final) · [发电厂](http://127.0.0.1:8770/play/?preview=plant)
 
 浏览器使用方向键移动，Shift 奔跑，S 互动。战斗中用 Q/W/E/R 出招。渡水入口按 ↓ 入海。「大木博士拦路」会把主角放在原触发区前，按 ↑ 触发，再按 S 推进对话。各直达入口禁用存档，使用预设队伍和场景。服务停机后可双击「浏览器试玩.command」。
 

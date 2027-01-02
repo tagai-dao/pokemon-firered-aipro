@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {gzipSync} from 'node:zlib';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 
@@ -335,7 +336,7 @@ test('native startup reaches the engine before the world and exposes shared area
         body:{appendChild(node){panels.push(node);},append(node){panels.push(node);}}},
         navigator:{language:'en',userAgent:'Chrome'},location:new URL('https://test.invalid/?full=1'),
         caches:{open:async()=>null},performance,crypto,URLSearchParams,URL,AbortController,Response,Uint8Array,console,
-        setTimeout(fn,ms){if(ms===60000){timeout=fn;return -1;}return setTimeout(fn,ms);},
+        setTimeout(fn,ms){if(ms===6000 || ms===500){timeout=fn;return -1;}return setTimeout(fn,ms);},
         clearTimeout(id){if(id===-1) timeout=null;else clearTimeout(id);},setInterval,clearInterval,
         fetch:async url => {requests.push(url);if(url==='world') await worldReady;return new Response(wire);}});
     await window.aiproStartGame({async init(){assert.equal((await (await window.aiproFetchEngine('index.wasm')).arrayBuffer()).byteLength,wire.length);},
@@ -463,4 +464,329 @@ test('exit save handles quota fallback, stale/400 cleanup, and suppresses hidden
     assert.deepEqual(sent.at(-1),original);
     assert.deepEqual(pending(), []);
     assert.equal(localStorage[other], 'unrelated');
+});
+
+async function stagedLoader({regions = {}, cache, fetch, mount, local, world, mobile = false, shortWatchdog = false, clock} = {}) {
+    const listeners = {};
+    const panels = [];
+    const window = {
+        aiproRegions: regions, aiproNativeStreaming:true, DecompressionStream,
+        aiproBuildPayload:[{size:0, parts:[]}, {size:0, parts:[]}],
+        addEventListener(name, callback) { (listeners[name] ??= []).push(callback); },
+    };
+    if (world) window.aiproBuildPayload.push(world);
+    if (mobile) Object.assign(window, {pako:{}, aiproMountPack(){}});
+    window.parent = window;
+    const element = {after(){}, setAttribute(){}, removeAttribute(k){delete this[k];}, append(...children){this.children=children;}, appendChild(){}, addEventListener(){},
+        remove(){ const i=panels.indexOf(this); if (i>=0) panels.splice(i,1); }};
+    const document = {
+        readyState:'loading', addEventListener(){}, getElementById:()=>element,
+        createElement: tag => ({...element, tag, style:{}}),
+        body:{appendChild(panel){panels.push(panel);}},
+    };
+    vm.runInNewContext(loader, {window,document,navigator:{language:'en',userAgent:mobile?'Android':'Chrome'},
+        location:new URL('https://test.invalid/'), caches:{open:cache ?? (async()=>null)},
+        performance:clock ? {now:()=>clock.now} : performance,crypto,URLSearchParams,URL,AbortController,Blob,Response,ReadableStream,DecompressionStream,
+        Uint8Array, console:{warn(){},error(){}}, setInterval,clearInterval,
+        clearTimeout(id){if(clock && id===clock) clock.tick=null;else clearTimeout(id);},
+        requestAnimationFrame:queueMicrotask,
+        setTimeout(fn,ms){
+            if(clock && (ms===6000 || ms===500)) {
+                clock.delay=ms;
+                clock.tick=fn;
+                return clock;
+            }
+            const timer=setTimeout(fn, ms <= 1800 || (shortWatchdog && ms===12000) ? 5 : ms);
+            return ms >= 15000 ? timer.unref() : timer;
+        },
+        fetch:fetch ?? (async()=>new Response(bytes))});
+    const engine = {config:{fileSizes:{}},async init(){},async start(){},async startGame(){},copyToFS:mount ?? (()=>{})};
+    if (local) await window.aiproStartLocalGame(engine, {}, local);
+    else await window.aiproStartGame(engine, {args:[]}, {});
+    return {window,panels,online(){for (const callback of listeners.online) callback();}};
+}
+const area = url => ({size:bytes.length,parts:[{...part,url}]});
+const splitPack = (url,n) => ({size:n*bytes.length,parts:Array.from({length:n},(_,i)=>({
+    ...part,url:url+i,offset:bytes.length*i
+}))});
+async function eventually(check) {
+    for (let i=0; i<100; i++) {
+        if (check()) return;
+        await new Promise(resolve=>setTimeout(resolve,5));
+    }
+    assert.fail('The expected loader state was never reached');
+}
+
+test('area progress counts the mobile variant and required kits, never the neighbouring map', async()=>{
+    const clock={now:0};
+    let release;
+    const gate=new Promise(resolve=>{release=resolve;});
+    const {window,panels}=await stagedLoader({clock,mobile:true,
+        regions:{'zone-port':area('desktop'),'mobile-zone-port':splitPack('mobile',2),
+            'kit-trees':area('trees'),'zone-hill':area('optional')},
+        fetch:async url=>{
+            if(url==='mobile1') await gate;
+            return new Response(bytes);
+        }});
+    // A confirmed destination can already be in flight on the title screen.
+    window.aiproRegionStatus('zone-port');
+    window.aiproArrival(true);
+    try {
+        window.aiproRegionStatus('zone-port');
+        window.aiproRegionStatus('kit-trees');
+        window.aiproRegionStatus('zone-hill',true);
+        await eventually(()=>window.aiproRegionStatus('kit-trees')==='ready');
+        assert.equal(panels.length,0);
+        assert.equal(clock.delay,6000);
+        clock.now=6000;
+        clock.tick();
+        const [label,bar,reload]=panels[0].children;
+        assert.match(label.textContent,/Downloading area/);
+        assert.equal(bar.max,3*bytes.length);
+        await eventually(()=>{clock.tick();return bar.value===2*bytes.length;});
+        clock.now+=59000;
+        clock.tick();
+        assert.equal(reload.hidden,true);
+        release();
+        await eventually(()=>window.aiproRegionStatus('zone-port')==='ready');
+        clock.now+=5000;
+        clock.tick();
+        assert.match(label.textContent,/Preparing the scene/);
+        assert.equal('value' in bar,false);
+        assert.equal(reload.hidden,true);
+        clock.now+=60000;
+        clock.tick();
+        assert.equal(reload.hidden,false);
+        assert.match(label.textContent,/unsaved progress/);
+        const stale=clock.tick;
+        window.aiproArrival(false);
+        assert.equal(clock.tick,null);
+        stale();
+        assert.equal(panels.length,0);
+    } finally {release();window.aiproArrival(false);}
+});
+
+test('a failed building only asks for a retry and the panel goes away when the door opens', async()=>{
+    const clock={now:0};
+    let offline=true;
+    const {window,panels,online}=await stagedLoader({clock,regions:{'kit-door':area('door')},
+        fetch:async()=>{if(offline) throw Error('offline');return new Response(bytes);}});
+    window.aiproArrival(true);
+    window.aiproRegionStatus('kit-door');
+    clock.tick();
+    await eventually(()=>window.aiproRegionStatus('kit-door')==='failed');
+    clock.now=90000;
+    clock.tick();
+    assert.deepEqual(panels.filter(p=>!p.hidden).map(p=>p.id),['aipro-region-retry']);
+    offline=false;
+    online();
+    await eventually(()=>window.aiproRegionStatus('kit-door')==='ready');
+    clock.tick();
+    assert.equal(panels.length,1);
+    assert.equal(panels[0].hidden,false);
+    assert.equal(panels[0].children[2].hidden,true);
+    window.aiproArrival(false);
+    assert.equal(panels.length,0);
+});
+
+for (const blocked of ['open','match','put']) {
+    test('a stalled cache '+blocked+' cannot prevent a verified area mount', {timeout:2000}, async()=>{
+        const never = new Promise(()=>{});
+        const cache = async () => blocked==='open' ? never : {
+            match:()=> blocked==='match' ? never : null, put:()=>blocked==='put' ? never : null,
+        };
+        const mounts = [];
+        const {window} = await stagedLoader({regions:{trail:area('trail')}, cache, mount:path=>mounts.push(path)});
+        window.aiproRegionStatus('trail');
+        await eventually(()=>window.aiproRegionStatus('trail')==='ready');
+        assert.deepEqual(mounts,['index.pck','index-trail.pck']);
+        assert.equal(window.aiproRegions.trail.buffer,undefined);
+    });
+}
+
+test('optional art is nonblocking, one retry recovers both a destination and its dependency', async()=>{
+    let connected=false;
+    const requests=[];
+    const {window,panels} = await stagedLoader({
+        regions:{art:area('art'),zone:area('zone'),kit:area('kit')},
+        fetch:async url=>{requests.push(url); if(!connected) throw Error('offline'); return new Response(bytes);}
+    });
+    window.aiproRegionStatus('art',true);
+    await eventually(()=>window.aiproRegionStatus('art',true)==='failed');
+    assert.equal(panels.length,0);
+    for(const key of ['zone','kit']) window.aiproRegionStatus(key);
+    await eventually(()=>['zone','kit'].every(key=>window.aiproRegionStatus(key)==='failed'));
+    assert.equal(panels.length,1);
+    assert.equal(requests.length,9);
+    connected=true;
+    panels[0].onclick();
+    await eventually(()=>['zone','kit'].every(key=>window.aiproRegionStatus(key)==='ready'));
+    assert.equal(panels.length,0);
+    assert.equal(requests.length,11);
+});
+
+test('a hung regional response is aborted and the online event resumes the waiting map', async()=>{
+    let attempts=0;
+    const {window,panels,online} = await stagedLoader({
+        regions:{zone:area('zone')}, shortWatchdog:true,
+        fetch:async (_, {signal}) => ++attempts===1 ?
+            new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(signal.reason))) : new Response(bytes)
+    });
+    window.aiproRegionStatus('zone');
+    await eventually(()=>panels.length===1);
+    assert.equal(attempts,1);
+    online();
+    await eventually(()=>window.aiproRegionStatus('zone')==='ready');
+    assert.equal(panels.length,0);
+    assert.equal(attempts,2);
+});
+
+test('a slow world and several map dependencies share the same connection budget', async()=>{
+    const started=[];
+    let release, concurrent=0, peak=0;
+    const gate=new Promise(resolve=>{release=resolve;});
+    const regions={'zone-start':splitPack('town',2),'kit-a':area('a'),'kit-b':area('b')};
+    const {window,panels}=await stagedLoader({
+        world:splitPack('world',6), mobile:true, regions,
+        fetch:async url=>{
+            started.push(url);
+            peak=Math.max(peak,++concurrent);
+            await gate;
+            concurrent--;
+            return new Response(bytes);
+        },
+    });
+    try {
+        await eventually(()=>started.length===4);
+        for(const key of Object.keys(regions))window.aiproRegionStatus(key);
+        await eventually(()=>started.length>=5);
+        assert.deepEqual(started,['world0','world1','world2','world3','town0']);
+    } finally { release(); }
+    await eventually(()=>window.aiproWorldReady && Object.keys(regions).every(k=>window.aiproRegionStatus(k)==='ready'));
+    assert.equal(peak,5);
+    assert.equal(new Set(started).size,10);
+    assert.equal(panels.length,0);
+});
+
+test('a queued speculative transfer is promoted without waiting for background traffic', async()=>{
+    const started=[];
+    let release;
+    const gate=new Promise(resolve=>{release=resolve;});
+    const keys=['actor-a','actor-b','actor-c','actor-d','town-home'];
+    const {window}=await stagedLoader({
+        regions:Object.fromEntries(keys.map(k=>[k,area(k)])),
+        fetch:async url=>{
+            started.push(url);
+            if (url!=='actor-d' && url!=='town-home') await gate;
+            return new Response(bytes);
+        },
+    });
+    try {
+        for (const key of keys.slice(0,4)) window.aiproPrefetchRegion(key);
+        await eventually(()=>started.length>=3);
+        assert.deepEqual(started,keys.slice(0,3));
+        window.aiproRegionStatus('actor-d');
+        window.aiproRegionStatus('town-home');
+        await eventually(()=>keys.slice(3).every(k=>window.aiproRegionStatus(k)==='ready'));
+        assert.equal(started.length,5);
+    } finally { release(); }
+    await eventually(()=>keys.every(k=>window.aiproRegionStatus(k)==='ready'));
+});
+
+test('mount errors expose retry without an infinite download loop', async()=>{
+    let attempts=0;
+    const {window,panels} = await stagedLoader({
+        regions:{zone:area('zone')},
+        mount:path=>{if (path==='index-zone.pck' && ++attempts===1) throw Error('unavailable filesystem');}
+    });
+    window.aiproRegionStatus('zone');
+    await eventually(()=>panels.length===1);
+    panels[0].onclick();
+    await eventually(()=>window.aiproRegionStatus('zone')==='ready');
+    assert.equal(attempts,2);
+    // A subsequent failure in Godot itself must also support an in-place remount.
+    window.aiproRegionFailed('zone');
+    panels[0].onclick();
+    await eventually(()=>window.aiproRegionStatus('zone')==='ready');
+    assert.equal(attempts,3);
+});
+
+test('local mobile PCKs remain raw and a rejected world can be mounted again', async()=>{
+    const mounts=[];
+    const local = Object.fromEntries(['boot','world','zone'].map(key=>[key,{localUrl:key,size:bytes.length}]));
+    const {window,online} = await stagedLoader({local,mobile:true,
+        mount:(path,data)=>{assert.equal(data.byteLength,bytes.length); mounts.push(path);}});
+    await eventually(()=>window.aiproWorldReady);
+    window.aiproRequireWorld();
+    window.aiproWorldMountFailed();
+    assert.equal(window.aiproWorldReady,false);
+    online();
+    await eventually(()=>window.aiproWorldReady);
+    window.aiproWorldMounted();
+    window.aiproRegionStatus('zone');
+    await eventually(()=>window.aiproRegionStatus('zone')==='ready');
+    assert.deepEqual(mounts,['index-world.pck','index-world.pck','index-zone.pck']);
+});
+
+test('larger mobile pages decompress before the first synchronous filesystem read',async()=>{
+    const raw = new Uint8Array(3*1024*1024).fill(16);
+    const compressed = gzipSync(raw);
+    const region = {size:raw.length, parts:[{url:'large',offset:0,bytes:compressed.length,length:raw.length,
+        gzip:true,sha256:createHash('sha256').update(compressed).digest('hex')}]};
+    let mounted;
+    const {window} = await stagedLoader({mobile:true,regions:{zone:region},fetch:async()=>new Response(compressed),
+        mount:(path,pack)=>{if(path==='index-zone.pck') mounted=pack.pages[0];}});
+    window.aiproRegionStatus('zone');
+    await eventually(()=>window.aiproRegionStatus('zone')==='ready');
+    assert.equal(mounted.gzip,false);
+    assert.deepEqual(mounted.bytes,raw);
+});
+
+test('a delayed mobile model cannot occupy the last slot needed by a map', async()=>{
+    const started=[];
+    let release;
+    const stalled=new Promise(resolve=>{release=resolve;});
+    const {window}=await stagedLoader({
+        mobile:true,regions:{actor:area('actor'),theme:area('theme'),zone:area('zone')},
+        fetch:async url=>{
+            started.push(url);
+            if(url!=='zone')await stalled;
+            return new Response(bytes);
+        },
+    });
+    try {
+        for(const key of ['actor','theme','zone'])window.aiproRegionStatus(key,true);
+        await eventually(()=>started.length>0);
+        assert.deepEqual(started,['actor']);
+        window.aiproRegionStatus('zone');
+        await eventually(()=>window.aiproRegionStatus('zone')==='ready');
+        assert.deepEqual(started,['actor','zone']);
+    } finally { release(); }
+    await eventually(()=>window.aiproRegionStatus('theme',true)==='ready');
+    assert.deepEqual(started,['actor','zone','theme']);
+});
+
+test('mobile terrain bypasses queued models and still leaves room for an urgent door', async()=>{
+    const started=[];
+    let release;
+    const stalled=new Promise(resolve=>{release=resolve;});
+    const keys=['actor-idle','music-town','zone-trail','kit-tree','town-home'];
+    const {window}=await stagedLoader({
+        mobile:true,regions:Object.fromEntries(keys.map(key=>[key,area(key)])),
+        fetch:async url=>{
+            started.push(url);
+            if (url==='actor-idle'||url==='zone-trail') await stalled;
+            return new Response(bytes);
+        },
+    });
+    try {
+        for(const key of keys.slice(0,4))window.aiproRegionStatus(key,true);
+        await eventually(()=>started.length>=2);
+        assert.deepEqual(started,['actor-idle','zone-trail']);
+        window.aiproRegionStatus('town-home');
+        await eventually(()=>window.aiproRegionStatus('town-home')==='ready');
+        assert.deepEqual(started,['actor-idle','zone-trail','town-home']);
+    } finally { release(); }
+    await eventually(()=>window.aiproRegionStatus('music-town',true)==='ready');
+    assert.deepEqual(started.slice(-2),['kit-tree','music-town']);
 });

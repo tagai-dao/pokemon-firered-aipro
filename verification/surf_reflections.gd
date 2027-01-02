@@ -117,6 +117,7 @@ func run():
 		break
 	check(exercised,"wild swimmer sampled")
 	print("DONE REFLECTION errors=",failures)
+	await preload("compact.gd").settle(self)
 	quit(0 if failures==0 else 1)
 func refs(stage):
 	var wr=root.get_node("WaterReflections")

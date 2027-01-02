@@ -3,7 +3,23 @@
 window.prepareNativeStudioGame = async function () {
     const backend = window.TagClawPlayer?.backend;
     if (!backend) return;
-    const session = await backend.request("GET", "/api/session");
+    // The host bridge is not a fetch implementation. Forward cancellation
+    // and bound the wait even if a suspended host never answers its Promise.
+    async function hostCall(start, signal, timeout = 18000) {
+        if (signal?.aborted) throw signal.reason;
+        let timer, cancel;
+        try {
+            return await Promise.race([new Promise((_, reject) => {
+                cancel = () => reject(signal.reason);
+                signal?.addEventListener("abort", cancel, {once:true});
+                timer = setTimeout(() => reject(Error("连接游戏服务超时，请检查网络后重试。")), timeout);
+            }), start()]);
+        } finally {
+            clearTimeout(timer);
+            signal?.removeEventListener("abort", cancel);
+        }
+    }
+    const session = await hostCall(() => backend.request("GET", "/api/session"));
     if (session.code !== 200 || !/^[a-f0-9]{64}$/.test(session.body?.player))
         throw Error("游戏账号尚未连接，请返回作品页重新授权。");
     window.aiproNative = true;
@@ -39,7 +55,7 @@ window.prepareNativeStudioGame = async function () {
         opening = true;
         try {
             if (document.fullscreenElement) await document.exitFullscreen();
-            await backend.openGacha();
+            await hostCall(() => backend.openGacha());
             notice("请查看 TagClaw 商铺窗口。仅在出现「打开 NFT Gacha 商铺」链接后继续，抽取需在商铺单独确认。");
         } catch (error) {
             const reason = String(error?.message || error || "");
@@ -61,11 +77,20 @@ window.prepareNativeStudioGame = async function () {
             return fetchResource(input,init);
         const request = new Request(input instanceof Request ? input : url.href, init);
         const text = request.body ? await request.text() : "";
-        const result = await backend.request(request.method,url.pathname+url.search,text ? JSON.parse(text) : {});
-        if (result.code === 200 && url.pathname === "/api/session" && url.searchParams.has("profile")) {
+        // Match the longer deadlines granted by Net._http_call. In particular
+        // don't report an early failure while a save or claim might still finish.
+        const profile = url.pathname === "/api/session" && url.searchParams.has("profile");
+        const timeout = profile || url.pathname === "/api/collection" ? 46000 :
+            url.pathname === "/api/saves" ? 20000 : 18000;
+        const result = await hostCall(() => backend.request(request.method, url.pathname + url.search,
+            text ? JSON.parse(text) : {}), request.signal, timeout);
+        if (result.code === 200 && profile) {
             let account;
-            try { account = await window.TagClawPlayer?.tagai?.getAccount?.(); }
-            catch { /* The authenticated game profile remains available offline. */ }
+            try { account = await hostCall(() => window.TagClawPlayer?.tagai?.getAccount?.(), request.signal, 1800); }
+            catch (error) {
+                if (request.signal.aborted) throw error;
+                // The authenticated game profile remains available offline.
+            }
             result.body.displayName = account?.name || result.body.displayName || account?.id || shortAddress;
         }
         if (result.code === 200 && url.pathname === "/api/wallet/assets" && shortAddress)

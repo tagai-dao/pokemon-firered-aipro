@@ -1,8 +1,13 @@
+import contextlib
 import gzip
 import importlib.util
+import io
 import json
+import os
 import runpy
+import sys
 import tempfile
+from http.client import HTTPResponse
 from pathlib import Path
 import unittest
 from unittest.mock import MagicMock, patch
@@ -12,7 +17,94 @@ preview = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(preview)
 
 
+class LocalCacheTest(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        (self.root / "index.html").write_bytes(b"game")
+
+    def request(self, path, method="GET", headers=""):
+        # Run the real GET/HEAD handler without opening a listening socket.
+        raw = f"{method} {path} HTTP/1.0\r\n{headers}\r\n".encode()
+        connection = MagicMock()
+        connection.makefile.return_value = io.BytesIO(raw)
+        response = io.BytesIO()
+        connection.sendall.side_effect = response.write
+        with patch.object(preview.LocalGameHandler, "log_message"):
+            preview.LocalGameHandler(connection, ("127.0.0.1", 1234), None, directory=self.root)
+        connection.makefile.return_value = io.BytesIO(response.getvalue())
+        result = HTTPResponse(connection, method=method)
+        result.begin()
+        return result
+
+    def test_preserve_preview_and_save_origin(self):
+        for path in ("/", "/play", "/index.html"):
+            redirect = self.request(path + "?preview=surf")
+            self.assertEqual(redirect.status, 302)
+            self.assertEqual(redirect.getheader("Location"), "./play/?preview=surf")
+        document = self.request("/play/?preview=surf")
+        self.assertEqual(document.read(), b"game")
+        self.assertEqual(document.getheader("Cache-Control"), "no-cache")
+
+    def test_changed_scripts_and_full_pack_replace_cached_bytes(self):
+        for name in ("index.js", "mobile-pack.js", "game-loader.js", "index.wasm", "index.pck"):
+            asset = self.root / name
+            asset.write_bytes(b"old")
+            initial = self.request("/play/" + name)
+            self.assertEqual(initial.read(), b"old")
+            tag = initial.getheader("ETag")
+            headers = (f"If-None-Match: {tag}\r\n"
+                       f"If-Modified-Since: {initial.getheader('Last-Modified')}\r\n")
+            cached = self.request("/play/" + name, headers=headers)
+            self.assertEqual(cached.status, 304)
+            self.assertEqual(cached.read(), b"")
+            self.assertEqual(cached.getheader("ETag"), tag)
+            updated = self.root / "replacement"
+            updated.write_bytes(b"new")
+            timestamp = asset.stat().st_mtime_ns
+            os.utime(updated, ns=(timestamp, timestamp))
+            updated.replace(asset)
+            fresh = self.request("/play/" + name, headers=headers)
+            self.assertEqual(fresh.status, 200)
+            self.assertEqual(fresh.read(), b"new")
+            self.assertNotEqual(fresh.getheader("ETag"), tag)
+            self.assertEqual(fresh.getheader("Cache-Control"), "no-cache")
+
+    def test_local_checks_use_head_and_hashed_chunks_remain_cacheable(self):
+        (self.root / "index.pck").write_bytes(b"pack")
+        check = self.request("/play/index.pck", method="HEAD")
+        self.assertEqual(check.getheader("Content-Length"), "4")
+        self.assertEqual(check.read(), b"")
+        chunk = "chunks/" + "a" * 64 + ".bin"
+        (self.root / "chunks").mkdir()
+        (self.root / chunk).write_bytes(b"test")
+        resource = self.request("/play/" + chunk)
+        self.assertEqual(resource.read(), b"test")
+        self.assertNotIn(resource.getheader("Cache-Control"), ("no-cache", "no-store"))
+
+
 class PreviewStartupTest(unittest.TestCase):
+    def test_godot_errors_with_zero_exit_do_not_replace_a_working_preview(self):
+        exporter = runpy.run_path(str(Path(__file__).with_name("export-web.py")))
+        log = io.StringIO()
+        with tempfile.TemporaryDirectory() as temp, contextlib.redirect_stdout(log):
+            folder = Path(temp)
+            previous = folder / "dist-preview/index.html"
+            previous.parent.mkdir()
+            previous.write_text("working game")
+            command = [sys.executable, "-c", 'import sys; print("ERROR: cannot read image", file=sys.stderr)']
+            with patch.object(preview, "DIST", previous.parent), \
+                 patch.object(preview, "godot_path", return_value="godot"), \
+                 patch.object(preview.runpy, "run_path", return_value={
+                     "stage_project": MagicMock(), "import_web_project": MagicMock(),
+                     "run_godot": lambda _: exporter["run_godot"](command)}), \
+                 self.assertRaisesRegex(RuntimeError, "cannot read image"):
+                preview.build(force=True)
+            self.assertEqual(previous.read_text(), "working game")
+            self.assertIn("ERROR: cannot read image", log.getvalue())
+            self.assertEqual(list(folder.iterdir()), [previous.parent])
+
     def test_streamed_foliage_preserves_both_densities_and_region_keys(self):
         write = runpy.run_path(str(Path(__file__).with_name("export-web.py")))["write_foliage"]
         with tempfile.TemporaryDirectory() as temp:
@@ -67,6 +159,33 @@ class PreviewStartupTest(unittest.TestCase):
             self.assertEqual((coast / "folio.png.import").read_text(), meta)
             with self.assertRaises(ValueError):
                 stage(source, source / "nested")
+
+    def test_export_caps_only_uv_textures_and_collects_static_script_dependencies(self):
+        stage = runpy.run_path(str(Path(__file__).with_name("export-web.py")))["stage_project"]
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "source"
+            target = Path(temp) / "build"
+            (source / "data/maps").mkdir(parents=True)
+            (source / "scripts").mkdir()
+            (source / "export_presets.cfg").write_text("[preset.0]\n")
+            (source / "scripts/widget.gd").write_text(
+                'extends "res://scripts/base.gd"\nconst Art = preload("res://scripts/art.gd")\n'
+                'var optional = load("res://scripts/extra.gd")\n')
+            limits = [("coast/house_Paint.jpg", 1024), ("coast/leaf_Colour.jpg", 1024),
+                      ("coast/house_Relief.jpg", 512), ("models/pallet_kit/cup.png", 1024),
+                      ("aipro_3d/lets_go_actor.png", 512), ("ui/icon.png", 0),
+                      ("sprites/foliage/trees/v3/oak.png", 512), ("sprites/foliage/sheet.png", 0)]
+            for file, _ in limits:
+                path = source / "assets" / (file + ".import")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('importer="texture"\nprocess/size_limit=0\n')
+            stage(source, target)
+            for file, cap in limits:
+                original = source / "assets" / (file + ".import")
+                self.assertIn("size_limit=0", original.read_text())
+                self.assertIn("size_limit=" + str(cap), (target / original.relative_to(source)).read_text())
+            index = json.loads((target / "data/web_scripts.json").read_text())
+            self.assertEqual(index["res://scripts/widget.gd"], ["res://scripts/base.gd", "res://scripts/art.gd"])
 
     def test_existing_stale_preview_starts_rebuild(self):
         server = MagicMock()

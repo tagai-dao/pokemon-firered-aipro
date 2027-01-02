@@ -48,6 +48,8 @@ func set_period_mult(value: float) -> void :
 	_apply()
 
 func _process(_delta: float) -> void :
+	if _strength == 0.0 and (_night <= 0.0 or not Settings.is_high()):
+		return
 	_apply()
 
 func _apply() -> void :
