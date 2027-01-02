@@ -273,7 +273,7 @@
             previous = state;
             const stalled = now - current.changed >= 60000;
             if (failed) {
-                // The retry button resumes this transition without a reload.
+                // The retry notice replaces the ordinary progress panel.
                 if (current.panel) current.panel.hidden = true;
             } else {
                 if (!current.panel) {
@@ -448,15 +448,16 @@
         try {
             watchdog(true);
             const nativeStream = !!window.aiproNativeStreaming;
-            if (nativeStream && partial.loaded > 0) partial.loaded = 0;
+            // TagClaw serves byte ranges at the original immutable chunk URL.
+            // The hosted Web worker uses its own /_resume route instead.
             const start = partial.loaded;
             const end = !nativeStream && smallResponses ? Math.min(part.bytes, start + 192 * 1024) : part.bytes;
             const bounded = end < part.bytes;
-            const ranged = !nativeStream && (start > 0 || bounded);
+            const ranged = start > 0 || bounded;
             const headers = ranged ? {Range: 'bytes=' + start + '-' + (bounded ? end - 1 : '')} : {};
-            const url = ranged ? part.url.replace('/payload/sha256/', '/_resume/sha256/') +
+            const url = ranged && !nativeStream ? part.url.replace('/payload/sha256/', '/_resume/sha256/') +
                 '?from=' + start + (bounded ? '&end=' + end : '') : part.url;
-            const response = await fetch(url, {signal: controller.signal, credentials: nativeStream ? 'same-origin' : 'omit', headers, cache: attempt && !nativeStream ? 'reload' : 'default'});
+            const response = await fetch(url, {signal: controller.signal, credentials: nativeStream ? 'same-origin' : 'omit', headers, cache: attempt ? 'reload' : 'default'});
             if (!response.ok || !response.body) {
                 if (start && response.status === 416) partial.loaded = 0;
                 throw new Error('HTTP ' + response.status);
@@ -497,11 +498,13 @@
         }
     }
 
+    class CorruptChunk extends Error {}
+
     async function unpack(part, bytes, paged = false) {
         if (bytes.byteLength !== part.bytes) throw new Error('Unexpected download length');
         const digest = await crypto.subtle.digest('SHA-256', bytes);
         const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
-        if (hex !== part.sha256) throw new Error('Download checksum mismatch');
+        if (hex !== part.sha256) throw new CorruptChunk('Download checksum mismatch');
         // Small pages are inflated lazily. Studio also has 6–16 MiB pages.
         // Inflate those asynchronously while downloading, never inside a
         // synchronous Godot filesystem read on the browser main thread.
@@ -621,16 +624,55 @@
         }
     }
 
-    async function download(build, progress, lanes = 4, inGame = false, priority = inGame ? () => 0 : null) {
+    // A group of stalled transfers shares one timer. Going online or choosing
+    // Retry now cancels it before releasing the pending work.
+    function mapRetryTimer(resume) {
+        let timer, delay = 2000, retryAt = 0;
+        function cancel() {
+            clearTimeout(timer);
+            timer = undefined;
+            retryAt = 0;
+        }
+        function schedule() {
+            if (timer !== undefined || navigator.onLine === false) return;
+            retryAt = performance.now() + delay;
+            timer = setTimeout(() => {
+                timer = undefined;
+                retryAt = 0;
+                if (navigator.onLine !== false) resume();
+            }, delay);
+            delay = Math.min(delay * 2, 30000);
+        }
+        return {
+            schedule, cancel,
+            seconds: () => Math.max(0, Math.ceil((retryAt - performance.now()) / 1000)),
+            reset() { cancel(); delay = 2000; }
+        };
+    }
+
+    const startupLanes = () => window.aiproNativeStreaming && !mobileWeb ? 6 : 4;
+    async function download(build, progress, {
+        lanes = startupLanes(), inGame = false, priority = inGame ? () => 0 : null, waitForRetry
+    } = {}) {
         // Local exports serve whole region packs directly from the loopback server.
         if (build.length === 1 && build[0].localUrl) {
             const pack = build[0];
             const started = performance.now();
             const partial = {data:new Uint8Array(pack.size), loaded:0};
             const {signal} = new AbortController();
-            await transfer(signal, priority, () => timedDownload({url:pack.localUrl, bytes:pack.size}, signal,
-                loaded => progress(loaded, pack.size, false, {cached:0, rate:loaded * 1000 / Math.max(1, performance.now() - started)}),
-                0, partial, false, true));
+            let retries = 0;
+            while (partial.loaded < pack.size) {
+                try {
+                    await transfer(signal, priority, () => timedDownload({url:pack.localUrl, bytes:pack.size}, signal,
+                        loaded => progress(loaded, pack.size, false, {cached:0, retries, rate:loaded * 1000 / Math.max(1, performance.now() - started)}),
+                        retries, partial, false, true));
+                } catch (error) {
+                    if (!waitForRetry) throw error;
+                    if (partial.loaded >= pack.size) partial.loaded = 0;
+                    retries++;
+                    await waitForRetry();
+                }
+            }
             pack.buffer = partial.data;
             return;
         }
@@ -716,11 +758,13 @@
             let furthest = partial.loaded;
             while (true) {
                 if (abort.signal.aborted) throw new Error('Cancelled');
+                let transferring = true;
                 try {
                     await transfer(abort.signal, priority, () => timedDownload(part, abort.signal, (loaded, delta) => {
                         pending.set(part.url, loaded);
                         report(delta);
                     }, attempt, partial, batchFailures >= 2 || attempt >= 2, inGame));
+                    transferring = false;
                     if (partial.loaded < part.bytes) {
                         if (partial.loaded > furthest) {
                             furthest = partial.loaded;
@@ -743,10 +787,17 @@
                         furthest = partial.loaded;
                         attempt = 0;
                     } else attempt++;
-                    // Keep the startup resume policy. During play surface stalled
-                    // connections promptly, and retry ordinary transient errors in place.
-                    if (abort.signal.aborted || attempt >= (inGame ? 3 : 5) ||
-                        (inGame && (error.name === 'AbortError' || navigator.onLine === false))) throw error;
+                    if (abort.signal.aborted) throw error;
+                    const stalled = attempt >= (inGame ? 3 : 5) ||
+                        (inGame && (error.name === 'AbortError' || navigator.onLine === false));
+                    if (stalled) {
+                        // Keep the partially received chunk and all verified pages
+                        // alive even in sandboxed frames without Cache Storage.
+                        if (!waitForRetry || !(transferring || error instanceof CorruptChunk)) throw error;
+                        retries++;
+                        await waitForRetry();
+                        continue;
+                    }
                     retries++;
                     retrying++;
                     report();
@@ -880,26 +931,47 @@
         const regionLanes = mobileWeb ? 2 : 4;
         let retry;
 
-        function retryFailed() {
+        const interrupted = new Set();
+        const reconnect = mapRetryTimer(() => retryFailed(true));
+        function retryFailed(automatic = false) {
+            reconnect.cancel();
             retry?.remove();
             retry = null;
             for (const key of failedAt.keys()) {
+                if (automatic && !interrupted.has(key)) continue;
                 failedAt.delete(key);
                 states.delete(key);
                 if (required.has(key)) window.aiproRegionStatus(key);
             }
+            showRetry();
         }
-        function failed(key) {
+        function failed(key, network = false) {
             states.set(key, 'failed');
             failedAt.set(key, performance.now());
-            if (!required.has(key) || retry) return;
+            if (!required.has(key)) return;
+            if (network) {
+                interrupted.add(key);
+                reconnect.schedule();
+            } else interrupted.delete(key);
+            showRetry();
+        }
+        function showRetry() {
+            const pending = [...failedAt.keys()].filter(key => required.has(key));
+            if (!pending.length) return;
+            const automatic = pending.some(key => interrupted.has(key));
+            const label = automatic ? message('区域下载将自动重试 · 立即重试','Retrying area download automatically · Retry now')
+                : message('区域资源无法打开，点击重试','Could not open area. Tap to retry.');
+            if (retry) {
+                retry.textContent = label;
+                return;
+            }
             // One action retries the destination and every failed dependency.
             retry = document.createElement('button');
             retry.id = 'aipro-region-retry';
             retry.type = 'button';
             retry.style.cssText = 'position:fixed;z-index:12;left:50%;top:18%;transform:translate(-50%,-50%);padding:12px 20px;background:#19172f;color:#fff;border:1px solid #8174aa;border-radius:10px;font:15px system-ui;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)';
-            retry.textContent = message('区域资源加载中断，点击重试','Area download interrupted. Tap to retry.');
-            retry.onclick = retryFailed;
+            retry.textContent = label;
+            retry.onclick = () => retryFailed();
             document.body.appendChild(retry);
         }
         function priority(key) {
@@ -930,13 +1002,18 @@
                 received.set(key, progress);
                 pack.paged = pagePacks && !pack.localUrl;
                 active++;
-                download([pack], bytes => { progress.bytes = bytes; }, regionLanes, true, () => priority(key)).then(() => {
+                let downloading = true;
+                download([pack], bytes => { progress.bytes = bytes; }, {
+                    lanes: regionLanes, inGame: true, priority: () => priority(key)
+                }).then(() => {
+                    downloading = false;
+                    if (interrupted.delete(key) && !interrupted.size) reconnect.reset();
                     mount(engine, 'index-' + key + '.pck', pack);
                     states.set(key, 'ready');
                 }).catch(error => {
                     console.warn('[AIPRO region download]', key, error);
                     if (speculative.has(key)) states.delete(key);
-                    else failed(key);
+                    else failed(key, downloading);
                 }).finally(() => {
                     if (received.get(key) === progress) received.delete(key);
                     speculative.delete(key);
@@ -946,7 +1023,7 @@
             }
         }
         window.aiproRegionFailed = failed;
-        window.addEventListener('online', retryFailed);
+        window.addEventListener('online', () => retryFailed());
         window.aiproPrefetchRegion = key => {
             if (mobileWeb || !regions[key] || states.has(key)) return;
             speculative.add(key);
@@ -997,7 +1074,8 @@
         const retry = document.createElement('button');
         retry.type = 'button';
         retry.hidden = true;
-        retry.textContent = message('重试', 'Retry');
+        retry.textContent = message('立即重试', 'Retry now');
+        retry.style.cssText = 'margin-top:10px;padding:8px 16px;cursor:pointer';
         panel.append(text, bar, retry);
         window.aiproStagedWorld = true;
         window.aiproWorldReady = false;
@@ -1015,6 +1093,37 @@
             markLaunch(false, 20000);
         };
         let active = false;
+        let pendingRetry, wake;
+        const reconnect = mapRetryTimer(resumeTransfers);
+        function resumeTransfers() {
+            reconnect.cancel();
+            retry.hidden = true;
+            pendingRetry = null;
+            wake?.();
+            wake = null;
+        }
+        function waitForRetry() {
+            if (!pendingRetry) {
+                pendingRetry = new Promise(resolve => { wake = resolve; });
+                retry.hidden = false;
+                reconnect.schedule();
+            }
+            showInterruption();
+            return pendingRetry;
+        }
+        function showInterruption() {
+            const seconds = reconnect.seconds();
+            if (navigator.onLine === false)
+                text.textContent = message('网络已断开，联网后自动继续。', 'Offline. Download will resume when connected.');
+            else if (seconds > 0)
+                text.textContent = message(`地图下载中断，${seconds} 秒后自动重试`, `World download interrupted. Retrying automatically in ${seconds}s`);
+            else
+                text.textContent = message('正在自动重试…', 'Retrying automatically…');
+        }
+        function retryNow() {
+            if (pendingRetry) resumeTransfers();
+            else if (!retry.hidden) void loadWorld();
+        }
         async function loadWorld() {
             if (active || window.aiproWorldReady) return;
             active = true;
@@ -1022,27 +1131,34 @@
             try {
                 const attempt = {...world};
                 await download([attempt], (loaded, total, retrying, stats) => {
-                    text.textContent = (retrying ? message('正在重试 · ', 'Retrying · ') : '') +
-                        message('正在加载冒险地图 ', 'Downloading the world ') + mib(loaded) + ' / ' + mib(total) + ' MiB' + details(stats);
                     bar.max = total;
                     bar.value = loaded;
-                }, window.aiproNativeStreaming && !mobileWeb ? 6 : 4, true);
+                    if (pendingRetry) return showInterruption();
+                    text.textContent = (retrying ? message('正在重试 · ', 'Retrying · ') : '') +
+                        message('正在加载冒险地图 ', 'Downloading the world ') + mib(loaded) + ' / ' + mib(total) + ' MiB' + details(stats);
+                }, {inGame: true, waitForRetry});
                 text.textContent = message('正在打开地图…', 'Opening the world…');
                 markLaunch(true);
                 mount(engine, 'index-world.pck', attempt);
                 window.aiproWorldReady = true;
                 if (!waitingForWorld) markLaunch(false);
             } catch (error) {
+                resumeTransfers();
                 markLaunch(false);
                 console.error('[AIPRO world download]', error);
-                text.textContent = message('地图下载中断，重试可继续。', 'World download interrupted. Retry to resume.');
+                text.textContent = message('地图校验或打开失败，请重试。', 'Could not verify or open the world. Retry to continue.');
                 retry.hidden = false;
             } finally {
+                reconnect.reset();
                 active = false;
             }
         }
-        retry.addEventListener('click', loadWorld);
-        window.addEventListener('online', () => { if (!retry.hidden) void loadWorld(); });
+        retry.addEventListener('click', retryNow);
+        window.addEventListener('online', retryNow);
+        // An embedded page can miss the online event while frozen.
+        window.addEventListener('pageshow', () => {
+            if (pendingRetry && navigator.onLine !== false) resumeTransfers();
+        });
         let fallback;
         window.aiproWorldMountFailed = () => {
             window.aiproWorldReady = false;
@@ -1108,7 +1224,7 @@
                 progress.value = loaded;
                 output.textContent = (retrying ? message('正在重试网络连接 · ', 'Retrying connection · ') : '') +
                     message('加载游戏资源 ', 'Downloading game files ') + mib(loaded) + ' / ' + mib(total) + ' MiB' + details(stats);
-            }, window.aiproNativeStreaming && !mobileWeb ? 6 : 4);
+            });
             output.textContent = message('正在启动游戏…', 'Starting the game…');
             progress.removeAttribute('value');
             markLaunch(true);
