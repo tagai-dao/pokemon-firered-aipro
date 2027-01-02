@@ -1,0 +1,229 @@
+{
+  "scope": "local-only",
+  "tests": {
+    "node": 123,
+    "local": 10,
+    "split": 10
+  },
+  "hosted": {
+    "entries": 526,
+    "parts": 1357,
+    "mobile": 75,
+    "bundles": 88
+  },
+  "packagedStudio": {
+    "mode": "isolated",
+    "files": 483,
+    "bytes": 729913564,
+    "puts": 502,
+    "opens": 1,
+    "commits": 1,
+    "reads": 5,
+    "blockedDuplicates": 3,
+    "version": "0.2.27",
+    "hash": "41ccfec4efbb349f41712a76759255248b95e477f5dc9e9d22e23611b0b06a2c"
+  },
+  "browser": {
+    "sampleRate": 48000,
+    "framesPerQuantum": 128,
+    "observations": {
+      "baseline": {
+        "steady": {
+          "count": 1800,
+          "miss": 0,
+          "nonSilent": 1790,
+          "buffer": 2048,
+          "p95": 33,
+          "max": 50
+        },
+        "walk": {
+          "count": 540,
+          "miss": 48,
+          "nonSilent": 490,
+          "buffer": 2048,
+          "p95": 50,
+          "max": 50
+        },
+        "stalls": {
+          "count": 1440,
+          "miss": 665,
+          "nonSilent": 768,
+          "buffer": 2048,
+          "p95": 167,
+          "max": 167
+        }
+      },
+      "final": {
+        "steady": {
+          "count": 1800,
+          "miss": 0,
+          "nonSilent": 1790,
+          "buffer": 16896,
+          "p95": 33,
+          "max": 33
+        },
+        "walk": {
+          "count": 900,
+          "miss": 0,
+          "nonSilent": 895,
+          "buffer": 16896,
+          "p95": 33,
+          "max": 217
+        },
+        "stalls": {
+          "count": 1440,
+          "miss": 0,
+          "nonSilent": 1432,
+          "buffer": 16896,
+          "p95": 150,
+          "max": 167
+        }
+      },
+      "standalone": {
+        "steady": {
+          "count": 1800,
+          "miss": 0,
+          "nonSilent": 1790,
+          "buffer": 16896,
+          "p95": 33,
+          "max": 33
+        },
+        "walk": {
+          "count": 900,
+          "miss": 0,
+          "nonSilent": 895,
+          "buffer": 16896,
+          "p95": 33,
+          "max": 183
+        },
+        "stalls": {
+          "count": 1440,
+          "miss": 0,
+          "nonSilent": 1432,
+          "buffer": 16896,
+          "p95": 133,
+          "max": 167
+        }
+      },
+      "web350": {
+        "steady": {
+          "count": 1800,
+          "miss": 0,
+          "nonSilent": 1790,
+          "buffer": 16896,
+          "p95": 67,
+          "max": 67
+        },
+        "walk": {
+          "count": 1080,
+          "miss": 52,
+          "nonSilent": 1022,
+          "buffer": 16896,
+          "p95": 67,
+          "max": 417
+        },
+        "stalls": {
+          "count": 1440,
+          "miss": 0,
+          "nonSilent": 1432,
+          "buffer": 16896,
+          "p95": 183,
+          "max": 217
+        }
+      }
+    },
+    "tabs026": {
+      "playing": {
+        "contexts": 1,
+        "state": "running",
+        "time": 9.402666666666667,
+        "hidden": false,
+        "focus": true
+      },
+      "other-tab": {
+        "contexts": 1,
+        "state": "running",
+        "time": 10.389333333333333,
+        "hidden": false,
+        "focus": false
+      },
+      "other-tab-wait": {
+        "contexts": 1,
+        "state": "running",
+        "time": 11.002666666666666,
+        "hidden": false,
+        "focus": false
+      },
+      "returned": {
+        "contexts": 1,
+        "state": "running",
+        "time": 11.648,
+        "hidden": false,
+        "focus": true
+      },
+      "pagehide": {
+        "contexts": 1,
+        "state": "running",
+        "time": 12.293333333333333,
+        "hidden": false,
+        "focus": true
+      },
+      "pageshow": {
+        "contexts": 1,
+        "state": "running",
+        "time": 12.965333333333334,
+        "hidden": false,
+        "focus": true
+      }
+    },
+    "tabs027": {
+      "playing": {
+        "contexts": 1,
+        "state": "running",
+        "time": 9.504,
+        "hidden": false,
+        "focus": true
+      },
+      "other-tab": {
+        "contexts": 1,
+        "state": "suspended",
+        "time": 9.52,
+        "hidden": false,
+        "focus": false
+      },
+      "other-tab-wait": {
+        "contexts": 1,
+        "state": "suspended",
+        "time": 9.52,
+        "hidden": false,
+        "focus": false
+      },
+      "returned": {
+        "contexts": 1,
+        "state": "running",
+        "time": 10.117333333333333,
+        "hidden": false,
+        "focus": true
+      },
+      "pagehide": {
+        "contexts": 1,
+        "state": "suspended",
+        "time": 10.117333333333333,
+        "hidden": false,
+        "focus": true
+      },
+      "pageshow": {
+        "contexts": 1,
+        "state": "running",
+        "time": 10.72,
+        "hidden": false,
+        "focus": true
+      }
+    }
+  },
+  "music": {
+    "thresholdDb": -48,
+    "overlapFrames026": 57,
+    "overlapFrames027": 0
+  }
+}

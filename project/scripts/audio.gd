@@ -93,8 +93,7 @@ var _warned: = {}
 var _tweens: = {}
 
 
-var _mus_a: AudioStreamPlayer
-var _mus_b: AudioStreamPlayer
+var _switching_music := false
 var _music_player: AudioStreamPlayer
 var _jingle: AudioStreamPlayer
 var _stack: Array = []
@@ -125,14 +124,14 @@ var _loops: = {}
 func _ready() -> void :
 	_ensure_buses()
 	_load_volumes()
-	_mus_a = _make_player("Music")
-	_mus_b = _make_player("Music")
+	_music_player = _make_player("Music")
+	_jingle = _make_player("Music")
 	if OS.has_feature("web"):
 		# Sample playback decodes an entire song on the browser main thread
 		# at every first play. Stream long tracks and keep short cues as samples.
-		_mus_a.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
-		_mus_b.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
-	_jingle = _make_player("Music")
+		_music_player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
+		# Keep jingles on the same buffered timeline as the music they interrupt.
+		_jingle.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	_jingle.finished.connect( func(): _jingle_ended(_jingle_gen))
 	if FileAccess.file_exists(JINGLE_LENGTHS_PATH):
 		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(JINGLE_LENGTHS_PATH))
@@ -342,7 +341,14 @@ func _apply(fade: float) -> void :
 		_pending_fade = fade
 		return
 	var target: = _target()
+	if _switching_music:
+		# A rapid exit, route reversal or battle can supersede a queued switch.
+		_switching_music = false
+		_gain_tween(_music_player, true, 0.08, 0.0)
 	if target == current_music:
+		if _music_player.stream_paused:
+			_music_player.stream_paused = false
+			_gain_tween(_music_player, true, 0.1, 0.0)
 		return
 	var st: AudioStream = null
 	if target != "":
@@ -356,32 +362,31 @@ func _apply(fade: float) -> void :
 		st = stream(target)
 		if st == null:
 			return
-	var prev: = _music_player
-	if prev:
-		var old_slot: = current_music
-		var area: = _is_area_slot(old_slot)
-		if prev.stream_paused:
-			prev.stream_paused = false
-			_music_stop(prev, old_slot, area)
-		else:
-			_gain_tween(prev, false, fade, 0.0, _music_out_done.bind(prev, old_slot, area))
-	if target == "":
-		current_music = ""
-		_music_player = null
+	# Fade out before starting the next track. Only one background voice
+	# exists, even if loading a map takes longer than its transition.
+	var out_time := minf(0.12, fade * 0.5) if target != "" else fade
+	if current_music != "" and not _music_player.stream_paused and out_time > 0.0:
+		_switching_music = true
+		_gain_tween(_music_player, false, out_time, 0.0, _change_track.bind(target, st, fade - out_time))
+	else:
+		_change_track(target, st, fade)
+
+
+func _change_track(target: String, st: AudioStream, fade: float) -> void:
+	_switching_music = false
+	if target != _target() or _jingle_active:
 		return
-	_music_player = _mus_b if prev == _mus_a else _mus_a
+	_music_stop(_music_player, current_music, _is_area_slot(current_music))
+	current_music = target
 	_music_player.stream = st
+	if st == null:
+		return
 	_music_player.volume_db = SILENT_DB
 	_music_player.stream_paused = false
-	var at: = float(_resume.get(target, 0.0)) if _is_area_slot(target) else 0.0
+	var at := float(_resume.get(target, 0.0)) if _is_area_slot(target) else 0.0
 	_music_player.play(at)
 	_gain_tween(_music_player, true, fade, 0.0)
-	current_music = target
 	_log("music -> %s (fade %.1f)" % [target, fade])
-
-
-func _music_out_done(p: AudioStreamPlayer, slot: String, area: bool) -> void :
-	_music_stop(p, slot, area)
 
 
 func _music_stop(p: AudioStreamPlayer, slot: String, area: bool) -> void :
@@ -403,7 +408,8 @@ func jingle(slot: String, interrupt: = false, hold: = false) -> void :
 	if interrupt:
 		_jingle_queue.push_front(slot)
 		if _jingle_active:
-			_jingle_cut(_jingle_gen, INTERRUPT_FADE)
+			if _jingle_slot != "":
+				_jingle_cut(_jingle_gen, INTERRUPT_FADE)
 		else:
 			_start_jingles()
 		return
@@ -416,16 +422,19 @@ func jingle(slot: String, interrupt: = false, hold: = false) -> void :
 
 func _start_jingles() -> void :
 	_jingle_active = true
-	_paused_player = _music_player
-
-	if _paused_player:
-		_gain_tween(_paused_player, false, 0.15, 0.0, _jingle_pause_done)
-	_play_next_jingle()
+	_switching_music = false
+	_paused_player = _music_player if current_music != "" else null
+	if _paused_player and not _paused_player.stream_paused:
+		_gain_tween(_paused_player, false, 0.06, 0.0, _jingle_pause_done)
+	else:
+		_jingle_pause_done()
 
 
 func _jingle_pause_done() -> void :
 	if _jingle_active and _paused_player and _paused_player.playing:
 		_paused_player.stream_paused = true
+	if _jingle_active:
+		_play_next_jingle()
 
 
 func _play_next_jingle() -> void :
@@ -479,7 +488,7 @@ func _jingle_cut(gen: int, fade: = JINGLE_CUT_FADE) -> void :
 
 func clear_jingles() -> void :
 	_jingle_queue.clear()
-	if _jingle_active:
+	if _jingle_active and _jingle_slot != "":
 		_jingle_cut(_jingle_gen)
 
 

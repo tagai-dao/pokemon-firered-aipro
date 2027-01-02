@@ -256,7 +256,7 @@ test('repacking v4 drops the Firefox MSAA override and keeps existing GL hooks',
 
 test('the prior web runtime upgrades exactly once and rejects ambiguous GL hooks', () => {
     const patched = patchWebEngine(oldEngine);
-    assert.ok(patched.startsWith('/* AIPRO web runtime v6 */'));
+    assert.ok(patched.startsWith('/* AIPRO web runtime v7 */'));
     assert.equal(patchWebEngine(patched), patched);
     for (const table of tables) {
         const hook = 'GL.' + table + '[id]=null';

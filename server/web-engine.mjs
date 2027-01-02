@@ -4,7 +4,7 @@
 import {readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {patchMobileAudio} from './mobile-audio-build.mjs';
+import {patchMobileAudio, bindGameAudio, patchStreamWorklet} from './mobile-audio-build.mjs';
 
 // Godot releases action overrides on blur, but its physical-key state can
 // survive a lost keyup. Replay the missing releases through the same canvas
@@ -222,12 +222,22 @@ const previous = '/* AIPRO web runtime v3 */';
 const reused = '/* AIPRO web runtime v4 */';
 const desktopQuality = '/* AIPRO web runtime v5 */';
 const marker = '/* AIPRO web runtime v6 */';
+const audioMarker = '/* AIPRO web runtime v7 */';
 
 // Previously patched exports carry their own copy of prepareRenderer.
 function upgradeRenderer(source) {
     return source.replace(/function prepareRenderer\(fs\) \{[^{}]*\}/, () => prepareRenderer.toString());
 }
 export function patchWebEngine(original) {
+    if (original.startsWith(audioMarker)) return original;
+    const v6 = previousHooks(original).slice(marker.length);
+    if (!v6.includes('GodotAudio.ctx=ctx;')) return audioMarker + v6;
+    return audioMarker + patchHooks(v6, [
+        ['GodotAudio.ctx=ctx;', 'GodotAudio.ctx=ctx;GodotAudio.aiproBackground=(' + bindGameAudio.toString() + ')(ctx);'],
+        ['GodotAudio.ctx.resume().catch(()=>{})', 'if(!GodotAudio.aiproBackground?.())GodotAudio.ctx.resume().catch(()=>{})'],
+    ]);
+}
+function previousHooks(original) {
     if (original.startsWith(marker)) return original;
     if (original.startsWith(desktopQuality)) return marker + desktopHooks(original.slice(desktopQuality.length));
     if (original.startsWith(reused)) return marker + desktopHooks(upgradeRenderer(original.slice(reused.length)));
@@ -263,5 +273,9 @@ export function patchWebEngine(original) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
     const file = process.argv[2];
     const original = await readFile(file, 'utf8');
+    const worklet = resolve(file, '../index.audio.worklet.js');
+    const audio = await readFile(worklet, 'utf8');
+    const patched = patchStreamWorklet(audio);
     await writeFile(file, patchWebEngine(original));
+    await writeFile(worklet, patched);
 }
