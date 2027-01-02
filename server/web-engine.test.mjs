@@ -132,7 +132,7 @@ test('standalone WebGL loss offers a manual recovery and never silently reloads'
     assert.equal(lost,undefined);
 });
 
-test('macOS Firefox pacing leaves graphics and save files alone',()=>{
+test('macOS Firefox limits lights while preserving resolution, MSAA and save files',()=>{
     function writes(userAgent,maxTouchPoints=0) {
         const files=[];
         const fs={writeFile:(path,text)=>files.push({path,text})};
@@ -144,7 +144,8 @@ test('macOS Firefox pacing leaves graphics and save files alone',()=>{
     assert.equal(files.length,1);
     assert.equal(files[0].path,'/override.cfg');
     assert.match(files[0].text,/^compact_web=true$/m);
-    assert.doesNotMatch(files[0].text, /rendering|msaa|lights/);
+    assert.match(files[0].text,/^limits\/opengl\/max_renderable_lights\.web=8$/m);
+    assert.doesNotMatch(files[0].text, /msaa|scaling_3d|resolution/);
     assert.deepEqual(writes(mac,5),[]);
     for (const ua of ['Macintosh Chrome/159.0 Safari/537', 'Macintosh Safari/605.1.15',
         'iPhone FxiOS/153.0','Android Gecko/20100101 Firefox/153.0','Windows NT 10.0 Firefox/153.0'])
@@ -243,7 +244,7 @@ test('WebGL reuses deleted names only in the same table, with no alias of live h
     assert.ok(allocate(gl.programs) > program);
 });
 
-test('repacking v4 drops Firefox graphics overrides and keeps existing GL hooks', () => {
+test('repacking v4 drops the Firefox MSAA override and keeps existing GL hooks', () => {
     const old = "/* AIPRO web runtime v4 */\n(function prepareRenderer(fs) { fs.writeFile('/override.cfg', 'msaa_3d.web=0'); })(FS);";
     const patched = patchWebEngine(old);
     assert.ok(patched.includes(prepareRenderer.toString()));

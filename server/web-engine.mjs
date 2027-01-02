@@ -88,11 +88,12 @@ export function standaloneDisplay() {
     }
 }
 
-// Keep Firefox streaming and physics pacing without overriding graphics.
+// macOS Gecko spends seconds enumerating uniforms per material with 32
+// lights. Keep nearby lights and leave resolution and MSAA at desktop defaults.
 export function prepareRenderer(fs) {
     const ua = navigator.userAgent;
     if (!/Macintosh/.test(ua) || !/Firefox\//.test(ua) || navigator.maxTouchPoints > 1) return;
-    fs.writeFile('/override.cfg', '[aipro]\ncompact_web=true\n');
+    fs.writeFile('/override.cfg', '[aipro]\ncompact_web=true\n[rendering]\nlimits/opengl/max_renderable_lights.web=8\n');
 }
 
 // IDBFS can wait for a different tab to release an older database. This

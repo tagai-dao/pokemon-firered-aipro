@@ -78,6 +78,8 @@ func _ready() -> void :
 		if browser.aiproSoftwareRendering != null:
 			browser.aiproSoftwareRendering() # Show the hardware acceleration hint.
 	compact_web = OS.has_feature("web") and ProjectSettings.get_setting("aipro/compact_web", false)
+	if compact_web:
+		web_light_limit = int(ProjectSettings.get_setting_with_override("rendering/limits/opengl/max_renderable_lights"))
 	if mobile_web:
 		Engine.max_fps = 30
 	if mobile_web or compact_web or OS.has_feature("mobile") or "--mobile-physics-cap" in OS.get_cmdline_user_args():
