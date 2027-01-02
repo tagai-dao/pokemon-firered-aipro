@@ -1,5 +1,7 @@
 import contextlib
 import gzip
+import struct
+import hashlib
 import importlib.util
 import io
 import json
@@ -198,6 +200,49 @@ class PreviewStartupTest(unittest.TestCase):
         thread.assert_called_once()
         thread.return_value.start.assert_called_once()
         server.serve_forever.assert_called_once()
+
+
+class ReleaseVersionTest(unittest.TestCase):
+    def test_release_detects_wrong_engine_and_stale_html_even_if_files_match(self):
+        pack = runpy.run_path(str(Path(__file__).with_name("native-split.test.py")))["make_pack"]
+        def metadata(version):
+            return b"application/config/version" + struct.pack("<III", 16, 4, len(version)) + version
+        with tempfile.TemporaryDirectory() as tmp, patch.object(preview, "ROOT", Path(tmp)):
+            base = Path(tmp)
+            studio = base / "dist-streamed-0.2.26"
+            web = base / "web"
+            static = base / "server/static/v0.2.26"
+            for folder in [studio/"chunks", web, static, base/"project"]:
+                folder.mkdir(parents=True)
+            (base/"project/project.godot").write_text('config/version="0.2.26"')
+            (base/"tagclaw-scenes.json").write_text('{"version":"0.2.26"}')
+            (base/"tagclawgame.json").write_text(json.dumps({"nativeRelease":{"directory":studio.name}}))
+            (base/"server/wrangler.toml").write_text('ASSET_PREFIX = "v0.2.26"')
+            current = 'window.aiproVersion = "0.2.26";'
+            for out in [web, static]:
+                (out/"index.html").write_text(current)
+            pack(web/"index.pck", {"project.binary":metadata(b"0.2.26")})
+            (studio/"streaming-report.json").write_text('{"version":"0.2.26"}')
+            def boot(version):
+                pack(base/"boot.pck", {"project.binary":metadata(version)})
+                raw = gzip.compress((base/"boot.pck").read_bytes())
+                url = "chunks/" + hashlib.sha256(raw).hexdigest() + ".bin"
+                (studio/url).write_bytes(raw)
+                manifest = [{}, {"parts":[{"url":url,"offset":0,"gzip":True}]}, {}]
+                (studio/"index.html").write_text(current + "window.aiproBuildPayload=" + json.dumps(manifest))
+                return studio/url
+            old = boot(b"0.2.23")
+            with self.assertRaisesRegex(RuntimeError, "Studio Godot"):
+                preview.verify_release()
+            self.assertFalse((base/"dist").exists())
+            old.unlink()
+            boot(b"0.2.26")
+            self.assertTrue(preview.verify_release())
+            for folder in [studio,base/"dist"]:
+                entry = folder/"index.html"
+                entry.write_text(entry.read_text().replace("0.2.26","0.2.23"))
+            with self.assertRaisesRegex(RuntimeError, "不一致"):
+                preview.verify_release()
 
 
 if __name__ == '__main__':

@@ -243,15 +243,27 @@ def verify_release():
     name = config.get("nativeRelease", {}).get("directory")
     if not name:
         return False
-    source = (ROOT / name).resolve()
-    if source.parent != ROOT or not source.is_dir() or source == DIST:
+    if not isinstance(name, str) or not re.fullmatch(r"dist(?:-[a-zA-Z0-9][a-zA-Z0-9._-]{0,95})?", name):
+        raise RuntimeError("发布目录配置无效")
+    source = ROOT / name
+    if source.is_symlink() or not source.is_dir() or source == DIST:
         raise RuntimeError(f"发布目录无效：{name}")
     dest = ROOT / "dist"
+    def files(folder):
+        result = set()
+        for item in folder.rglob("*"):
+            if item.is_symlink():
+                raise RuntimeError(f"发布包不能使用符号链接：{item}")
+            if item.is_file():
+                result.add(item.relative_to(folder))
+        return result
+    paths = files(source)
+    check = runpy.run_path(str(Path(__file__).with_name("release_versions.py")))["check_versions"]
+    version = check(ROOT, source, ROOT / "web")
+    if dest.is_symlink():
+        raise RuntimeError("dist 不能使用符号链接")
     if not dest.exists():
         shutil.copytree(source, dest)
-    def files(folder):
-        return {f.relative_to(folder) for f in folder.rglob("*") if f.is_file()}
-    paths = files(source)
     if paths != files(dest):
         raise RuntimeError(f"dist 与 {name} 文件列表不同，请在发布结束后同步版本。")
     refs = set(re.findall(r"chunks/[0-9a-f]{64}\.bin", (source / "index.html").read_text()))
@@ -263,7 +275,7 @@ def verify_release():
             str(path) in refs and hashlib.sha256(data).hexdigest() != path.stem
         ):
             raise RuntimeError(f"发布文件校验失败：{path}")
-    print(f"发布包 {name} 校验通过，{len(paths)} 个文件，{len(refs)} 个分包。")
+    print(f"发布包 {name} v{version} 校验通过，{len(paths)} 个文件，{len(refs)} 个分包。")
     return True
 
 

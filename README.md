@@ -1,7 +1,8 @@
 # Pokémon FireRed AIPRO · 场景重制开发版
 
-当前本机版本为 **v0.2.23**。可从[正式游戏](正式游戏.command)、[完整 Web](浏览器试玩.command) 或 [Studio 分包](Studio分包试玩.command) 进入已构建的本机游戏。构建输出不纳入版本控制。
+当前本机版本为 **v0.2.26**。可从[正式游戏](正式游戏.command)、[完整 Web](浏览器试玩.command) 或 [Studio 分包](Studio分包试玩.command) 进入已构建的本机游戏。构建输出不纳入版本控制。
 
+- [v0.2.26 Web 与 Studio 构建核验、重复上传拦截测试](docs/coast/local-sync/0.2.26/README.md)
 - [v0.2.21 账号、交易、PvP、高光和场景切换验收](docs/coast/local-sync/0.2.21/README.md)
 - [v0.2.23 浏览器性能与恢复测试](docs/coast/local-sync/0.2.23/README.md)
 - [v0.2.22 伙伴显示及 Web 与 Studio 验收](docs/coast/local-sync/0.2.22/README.md) · [151 种模型头像](docs/coast/local-sync/0.2.22/kanto.png)
@@ -74,7 +75,7 @@ TagClaw 右侧预览使用根目录的 `npm run dev`。它读取 `dist-preview/`
 
 ### Studio 按需加载构建
 
-Studio 读取 `tagclawgame.json` 中的 `nativeRelease.directory`。该目录和本机 `dist/` 都使用按需加载的分包。`web/` 单独存放可离线启动的完整 Web 导出。
+Studio v0.2.26 在发布、试玩和商店核对时读取 `tagclawgame.json` 中的 `nativeRelease.directory`。该目录和本机 `dist/` 都使用按需加载的分包。`web/` 单独存放可离线启动的完整 Web 导出。
 
 先使用 `server/export-web.py` 导出经过纹理压缩和地图数据整理的 Web 版本。用以下命令准备新的本机 Studio 目录。
 
@@ -82,7 +83,7 @@ Studio 读取 `tagclawgame.json` 中的 `nativeRelease.directory`。该目录和
 node server/prepare-native.mjs /path/to/web-export /path/to/empty-studio-folder
 ```
 
-输出目录必须为空。更新时使用新的输出目录，验证后再调整 `nativeRelease.directory`，避免旧分包混入新版本。脚本不会修改输入的完整导出。
+输出目录必须为空。更新时使用新的输出目录，验证后再调整 `nativeRelease.directory`，避免旧分包混入新版本。确认没有进行中的上传后，使用同一候选包同步 dist 与 dist-preview，并用 npm run build 检查。旧版 Studio 只读取 dist。脚本不会修改输入的完整导出。
 
 启动只下载引擎和开场包，进入标题后在后台下载基础场景。地图数据、城市共用模型、人物、宝可梦和音乐由游戏已有的 `WebRegion` 接口按需获取。区域包声明共享模型依赖，先挂载依赖再实例化场景；同一模型包在一次游玩中只加载一次。分包按内容哈希命名，下载后校验 SHA-256；网络中断可续传和重试。构建包含独立的 `streaming-report.json`，记录启动下载量、基础场景下载量和各分包大小。
 
