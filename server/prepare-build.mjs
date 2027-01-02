@@ -118,4 +118,7 @@ for (const name of files) {
         }
     } finally { await file.close(); }
 }
-await writeFile(new URL('./build-manifest.mjs',here), 'export const builds = ' + JSON.stringify({[version]:manifest},null,2) + ';\n');
+const manifestFile = new URL('./build-manifest.mjs', here);
+const previous = await access(manifestFile).then(() => import(manifestFile).then(m => m.builds), () => ({}));
+// Keep existing asset versions available to in-flight clients and cached pages.
+await writeFile(manifestFile, 'export const builds = ' + JSON.stringify({[version]:manifest,...Object.fromEntries(Object.entries(previous).filter(([key]) => key !== version))},null,2) + ';\n');

@@ -90,7 +90,9 @@ const assets = {
 
 async function gameAsset(req, env, pathname, player) {
     const [, , version, file = 'index.html', extra] = pathname.split('/');
-    if (extra || version !== env.ASSET_PREFIX || !Object.hasOwn(assets, file || 'index.html')) return json({}, 404);
+    if (extra || !Object.hasOwn(builds, version) || !Object.hasOwn(assets, file || 'index.html')) return json({}, 404);
+    // Old pages may still request their original engine, PCK or audio worklet.
+    // New HTML navigations are redirected to the active version below.
     const name = file || 'index.html';
     if (!['GET', 'HEAD'].includes(req.method)) return json({}, 405);
     const fileInfo = builds[version]?.[name];
@@ -280,7 +282,7 @@ export default {
             headers: { ...confidential, 'Content-Type': 'text/javascript; charset=utf-8' },
         });
         if (['GET', 'HEAD'].includes(req.method) &&
-            /^\/game\/(?:v0\.2\.0-[a-z0-9-]+|v0\.1\.1-web(?:-mobile|-paged|-touch)?|v0\.1\.0-(?:title-login|web-compact|web-staged|web-recovery|web-regions|web-lean|web-return))(?:\/index\.html|\/)?$/.test(path) &&
+            /^\/game\/(?:v0\.2\.[1-9][0-9]*|v0\.2\.0-[a-z0-9-]+|v0\.1\.1-web(?:-mobile|-paged|-touch)?|v0\.1\.0-(?:title-login|web-compact|web-staged|web-recovery|web-regions|web-lean|web-return))(?:\/index\.html|\/)?$/.test(path) &&
             path.split('/')[2] !== env.ASSET_PREFIX) {
             const target = '/game/' + env.ASSET_PREFIX + '/index.html' + url.search;
             return new Response(null, {status: 302, headers: {...confidential, Location: target}});
