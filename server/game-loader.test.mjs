@@ -466,7 +466,7 @@ test('exit save handles quota fallback, stale/400 cleanup, and suppresses hidden
     assert.equal(localStorage[other], 'unrelated');
 });
 
-async function stagedLoader({regions = {}, cache, fetch, mount, local, world, mobile = false, shortWatchdog = false, clock} = {}) {
+async function stagedLoader({regions = {}, cache, fetch, mount, local, world, mobile = false, shortWatchdog = false, clock, retryClock, connected = true} = {}) {
     const listeners = {};
     const panels = [];
     const window = {
@@ -481,16 +481,26 @@ async function stagedLoader({regions = {}, cache, fetch, mount, local, world, mo
         remove(){ const i=panels.indexOf(this); if (i>=0) panels.splice(i,1); }};
     const document = {
         readyState:'loading', addEventListener(){}, getElementById:()=>element,
-        createElement: tag => ({...element, tag, style:{}}),
+        createElement: tag => ({...element, tag, style:{}, addEventListener(name,fn){this['on'+name]=fn;}}),
         body:{appendChild(panel){panels.push(panel);}},
     };
-    vm.runInNewContext(loader, {window,document,navigator:{language:'en',userAgent:mobile?'Android':'Chrome'},
+    const navigator = {language:'en',userAgent:mobile?'Android':'Chrome',onLine:connected};
+    vm.runInNewContext(loader, {window,document,navigator,
         location:new URL('https://test.invalid/'), caches:{open:cache ?? (async()=>null)},
         performance:clock ? {now:()=>clock.now} : performance,crypto,URLSearchParams,URL,AbortController,Blob,Response,ReadableStream,DecompressionStream,
         Uint8Array, console:{warn(){},error(){}}, setInterval,clearInterval,
-        clearTimeout(id){if(clock && id===clock) clock.tick=null;else clearTimeout(id);},
+        clearTimeout(id){
+            if (retryClock?.delete(id)) return;
+            if (clock && id===clock) clock.tick=null;
+            else clearTimeout(id);
+        },
         requestAnimationFrame:queueMicrotask,
         setTimeout(fn,ms){
+            if (retryClock && [2000,4000,8000,16000,30000].includes(ms)) {
+                const scheduled = {ms, fn};
+                retryClock.add(scheduled);
+                return scheduled;
+            }
             if(clock && (ms===6000 || ms===500)) {
                 clock.delay=ms;
                 clock.tick=fn;
@@ -503,7 +513,7 @@ async function stagedLoader({regions = {}, cache, fetch, mount, local, world, mo
     const engine = {config:{fileSizes:{}},async init(){},async start(){},async startGame(){},copyToFS:mount ?? (()=>{})};
     if (local) await window.aiproStartLocalGame(engine, {}, local);
     else await window.aiproStartGame(engine, {args:[]}, {});
-    return {window,panels,online(){for (const callback of listeners.online) callback();}};
+    return {window,panels,online(){navigator.onLine=true;for (const callback of listeners.online) callback();}};
 }
 const area = url => ({size:bytes.length,parts:[{...part,url}]});
 const splitPack = (url,n) => ({size:n*bytes.length,parts:Array.from({length:n},(_,i)=>({
@@ -566,7 +576,7 @@ test('area progress counts the mobile variant and required kits, never the neigh
     } finally {release();window.aiproArrival(false);}
 });
 
-test('a failed building only asks for a retry and the panel goes away when the door opens', async()=>{
+test('a failed building offers immediate retry and the panel goes away when the door opens', async()=>{
     const clock={now:0};
     let offline=true;
     const {window,panels,online}=await stagedLoader({clock,regions:{'kit-door':area('door')},
@@ -789,4 +799,190 @@ test('mobile terrain bypasses queued models and still leaves room for an urgent 
     } finally { release(); }
     await eventually(()=>window.aiproRegionStatus('music-town',true)==='ready');
     assert.deepEqual(started.slice(-2),['kit-tree','music-town']);
+});
+
+async function advanceRetry(clock, delay) {
+    await eventually(() => clock.size > 0);
+    assert.equal(clock.size, 1);
+    const [timer] = clock;
+    assert.equal(timer.ms, delay);
+    clock.delete(timer);
+    timer.fn();
+}
+
+test('world retries without input, preserving verified chunks without Cache Storage', async () => {
+    const retryClock = new Set();
+    const requests = [];
+    let mounted;
+    const {window, panels} = await stagedLoader({
+        retryClock, world: splitPack('world', 3),
+        fetch: async url => {
+            requests.push(url);
+            if (url === 'world1' && requests.filter(x => x === url).length <= 3)
+                return new Response(null,{status:503});
+            return new Response(bytes);
+        },
+        mount(path, data) {
+            if (path === 'index-world.pck') mounted = new Uint8Array(data);
+        }
+    });
+    window.aiproRequireWorld();
+    await eventually(() => retryClock.size === 1);
+    const [text, progress, button] = panels[0].children;
+    assert.match(text.textContent, /automatically/);
+    assert.equal(progress.value, bytes.length * 2);
+    assert.equal(button.hidden, false);
+    await advanceRetry(retryClock, 2000);
+    await eventually(() => window.aiproWorldReady);
+    assert.equal(button.hidden, true);
+    assert.equal(retryClock.size, 0);
+    assert.deepEqual(requests.sort(), ['world0','world1','world1','world1','world1','world2']);
+    assert.deepEqual(mounted, new Uint8Array(bytes.length * 3).fill(42));
+});
+
+test('native world resumes a partial page on its original URL after timeout', async () => {
+    const retryClock = new Set();
+    const requests = [];
+    let pages;
+    const {window} = await stagedLoader({
+        retryClock, mobile:true, world:area('chunks/terrain.bin'),
+        fetch: async (url, {headers}) => {
+            requests.push([url, headers.Range]);
+            if (requests.length === 1) {
+                let first = true;
+                return {ok:true,status:200,body:{getReader:()=>({
+                    async read() {
+                        if (!first) throw new DOMException('timeout', 'AbortError');
+                        first = false;
+                        return {value:bytes.subarray(0,128),done:false};
+                    },
+                    async cancel(){}, releaseLock(){}
+                })}};
+            }
+            return new Response(bytes.subarray(128), {status:206,
+                headers:{'Content-Range':'bytes 128-63999/64000'}});
+        },
+        mount(path, file) {if (path === 'index-world.pck') pages = file.pages;}
+    });
+    await advanceRetry(retryClock, 2000);
+    await eventually(() => window.aiproWorldReady);
+    assert.deepEqual(requests, [['chunks/terrain.bin',undefined],['chunks/terrain.bin','bytes=128-']]);
+    assert.deepEqual(pages[0].bytes,bytes);
+});
+
+test('repeated timeouts back off to 30s and a click plus online only resumes once', async () => {
+    const retryClock = new Set();
+    let attempts=0;
+    const {window, panels, online} = await stagedLoader({
+        retryClock, world:area('terrain'), shortWatchdog:true,
+        fetch: async (_, {signal}) => ++attempts <= 7
+            ? new Promise((_,reject) => signal.addEventListener('abort',()=>reject(signal.reason)))
+            : new Response(bytes)
+    });
+    window.aiproRequireWorld();
+    for (const ms of [2000,4000,8000,16000,30000,30000]) await advanceRetry(retryClock,ms);
+    await eventually(() => retryClock.size === 1);
+    panels[0].children[2].onclick();
+    online();
+    await eventually(() => window.aiproWorldReady);
+    assert.equal(retryClock.size,0);
+    assert.equal(attempts,8);
+});
+
+test('offline world waits for connectivity and resumes all lanes once', async () => {
+    const retryClock = new Set();
+    let requests = 0, restored = false;
+    const {window, panels, online} = await stagedLoader({
+        retryClock, connected:false, world:splitPack('world',3),
+        fetch: async () => {
+            requests++;
+            if (!restored) throw Error('network down');
+            return new Response(bytes);
+        }
+    });
+    window.aiproRequireWorld();
+    await eventually(() => panels[0].children[2].hidden === false && requests === 3);
+    assert.match(panels[0].children[0].textContent,/Offline/);
+    assert.equal(retryClock.size,0);
+    restored = true;
+    online();
+    online();
+    await eventually(() => window.aiproWorldReady);
+    assert.equal(requests,6);
+});
+
+test('required area and kit share automatic recovery while optional art stays idle', async () => {
+    const retryClock = new Set();
+    let connected = false;
+    const requests = [];
+    const {window, panels} = await stagedLoader({
+        retryClock, regions:{zone:area('zone'), kit:area('kit'), art:area('art')},
+        fetch: async url => {
+            requests.push(url);
+            if (!connected) throw Error('network down');
+            return new Response(bytes);
+        }
+    });
+    window.aiproRegionStatus('art',true);
+    for (const key of ['zone','kit']) window.aiproRegionStatus(key);
+    await eventually(() => ['zone','kit','art'].every(key => window.aiproRegionStatus(key,key==='art')==='failed'));
+    assert.equal(panels.length,1);
+    connected=true;
+    await advanceRetry(retryClock,2000);
+    await eventually(() => ['zone','kit'].every(key => window.aiproRegionStatus(key)==='ready'));
+    assert.equal(panels.length,0);
+    assert.equal(requests.filter(url=>url==='art').length,3);
+    assert.equal(requests.length,11);
+});
+
+test('a corrupt page is fetched again and never mounted before verification', async () => {
+    const retryClock = new Set();
+    let requests = 0, mounted;
+    const {window} = await stagedLoader({
+        retryClock, world:area('terrain'),
+        fetch: async () => new Response(++requests < 4 ? new Uint8Array(bytes.length) : bytes),
+        mount(path, data) {
+            if (path === 'index-world.pck') mounted = new Uint8Array(data);
+        }
+    });
+    await advanceRetry(retryClock,2000);
+    assert.equal(mounted,undefined);
+    await eventually(() => window.aiproWorldReady);
+    assert.deepEqual(mounted,bytes);
+    assert.equal(requests,4);
+});
+
+test('world mount errors offer a manual retry without starting a network retry loop', async () => {
+    const retryClock = new Set();
+    let mounts = 0;
+    const {window,panels} = await stagedLoader({
+        retryClock, world:area('terrain'),
+        mount(path) {
+            if (path === 'index-world.pck' && ++mounts === 1) throw Error('unavailable filesystem');
+        }
+    });
+    window.aiproRequireWorld();
+    const [label,,button] = panels[0].children;
+    await eventually(() => !button.hidden);
+    assert.match(label.textContent,/verify or open/);
+    assert.equal(retryClock.size,0);
+    button.onclick();
+    await eventually(() => window.aiproWorldReady);
+    assert.equal(mounts,2);
+});
+
+test('a local world pack automatically retries if its first transfer fails', async () => {
+    const retryClock = new Set();
+    let requests=0;
+    const local = {boot:{localUrl:'boot',size:bytes.length},world:{localUrl:'world',size:bytes.length}};
+    const {window} = await stagedLoader({
+        local, retryClock,
+        fetch:async () => {
+            if (++requests === 1) throw Error('interrupted');
+            return new Response(bytes);
+        }
+    });
+    await advanceRetry(retryClock,2000);
+    await eventually(() => window.aiproWorldReady);
+    assert.equal(requests,2);
 });
